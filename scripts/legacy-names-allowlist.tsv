@@ -47,3 +47,7 @@ i18n/de/docusaurus-plugin-content-docs/current/02-core-configuration/maintenance
 i18n/de/docusaurus-plugin-content-docs/current/05-vendor/security-privacy.md	MHM_RENTIVA_SENSITIVE_KEY	Du kannst einen eigenen	Same sentence, German mirror.
 i18n/de/docusaurus-plugin-content-docs/current/05-vendor/security-privacy.md	MHM_RENTIVA_SENSITIVE_KEY	vorhandene IBANs	Same sentence, German mirror.
 i18n/de/docusaurus-plugin-content-docs/current/05-vendor/security-privacy.md	MHM_RENTIVA_SENSITIVE_KEY	Pro 6.7.0 | Verschl	Same sentence, German mirror.
+docs/02-core-configuration/license.md	MHM_RENTIVA_LICENSE_PING_SECRET	no longer read	The sentence says the old constant is no longer read.
+i18n/tr/docusaurus-plugin-content-docs/current/02-core-configuration/license.md	MHM_RENTIVA_LICENSE_PING_SECRET	artık okunmaz	Same sentence, Turkish mirror.
+i18n/es/docusaurus-plugin-content-docs/current/02-core-configuration/license.md	MHM_RENTIVA_LICENSE_PING_SECRET	ya no se lee	Same sentence, Spanish mirror.
+i18n/de/docusaurus-plugin-content-docs/current/02-core-configuration/license.md	MHM_RENTIVA_LICENSE_PING_SECRET	nicht mehr gelesen	Same sentence, German mirror.
