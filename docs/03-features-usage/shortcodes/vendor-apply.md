@@ -62,6 +62,12 @@ The following parameters are available inside the shortcode:
 
 When **Require vendor agreement** is on (**Settings → Vendor Marketplace → Vendor Agreement**), the form shows the agreement text and a required consent checkbox; the application cannot be submitted without it. If the text is empty, a built-in template is shown instead. It is a starting point, not legal advice: review it and adapt it to your business and local law. The text accepts `# Heading`, `**bold**`, `- list item` and `---`. See [Vendor onboarding](/docs/vendor/onboarding).
 
+### 📝 Form sections and states
+
+The form has the sections **Personal Information** (the name and e-mail come from the account; phone and city are asked), **Financial Information** (**Account Holder Name**, **IBAN**, optional **Tax Office** and **Tax Number**), **About You** (**Short Bio**), **Required Documents** and, when the agreement is on, **Vendor Agreement**. The IBAN is checked when the form is sent. The same form opens in the **Become a Vendor** tab of My Account.
+
+What a visitor sees instead of the form: a login prompt (not logged in); *Your application is under review.* after sending; *You are already a vendor on this site.* with **Go to the vendor panel**; *Your vendor account is suspended.*; a notice that new applications are closed; and, for an account you cancelled and barred, *This account cannot apply to become a vendor.* with **Browse vehicles** and **Write to the site management**. See [Vendor onboarding](/docs/vendor/onboarding).
+
 ## Developer Notes
 
 - **HTML Structure:** All containers start with the `.mhm-rentiva-vendor-apply-wrapper` class.
@@ -73,6 +79,7 @@ When **Require vendor agreement** is on (**Settings → Vendor Marketplace → V
 ## Changelog
 | Date | Version | Note |
 |---|---|---|
+| 01.12.2026 | Pro 6.7.0 | Form sections and the states a visitor sees documented. |
 | 18.11.2026 | Pro 6.5.0 | Vendor agreement shown on the form, with the built-in template for an empty text, documented. |
 | 23.04.2026 | 4.27.2 | English translation added. |
 | 19.03.2026 | 4.21.0-docs | Page alphabetized and image placeholder added. |

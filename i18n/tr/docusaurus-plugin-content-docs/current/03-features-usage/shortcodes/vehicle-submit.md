@@ -76,6 +76,16 @@ Her secilen rota için vendor, admin tarafından belirlenen `min_price` / `max_p
 #### Araç Belgesi (Ruhsat) Yükleme
 Vendor, araç ruhsat belgesini form üzerinden yukleyebilir. Bu belge admin tarafından doğrulama için incelenir.
 
+### 🖥️ Bayi panelinde (6.7.0)
+
+Bayi panelindeki **+ Yeni ilan** bu formu panelin içinde açar ([Bayi Yönetimi](/docs/vendor/vendor-management#vendor-panel)). Bölümler: **Araç Ayrıntıları**, **Kısa Açıklama**, **Fiyat ve Teknik Ayrıntılar**, **Hizmet Türü**, **Araç Özellikleri ve Ekipmanları** ve **Belgeler ve fotoğraflar**.
+
+- **Şehir:** bayinin **Profilim** sayfasından gelir ve salt okunurdur (profile bir bağlantı vardır). Sunucu şehri, konumu ve güzergâhı da buna göre sınırlar.
+- **Teslim Alma Konumu:** bayinin seçebileceği kiralama konumları varsa sorulur; yalnızca transfer olan araçlarda sorulmaz. Renk ve kilometre isteğe bağlıdır. Elektrikli araçta **Motor Hacmi (L)** sorulmaz.
+- **Fotoğraflar:** bayi ekledikçe birikir; ilki ana görseldir, her biri kaldırılabilir ve bir sayaç kaç tane eklendiğini gösterir (**Ayarlar > Bayi Pazar Yeri** altında belirlenen en az ve en çok arasında; varsayılan 4 ve 8).
+- **Belgeler:** **Araç Ruhsat Belgesi** ve **Araç Sigortası** yalnızca site yöneticisi tarafından görülür.
+- **Gönderdikten sonra:** ilan ücreti varsa bayi ödeme sayfasına gider ve ilan ödeme yapılınca incelemeye girer; yoksa hemen incelemeye girer. Onaylanınca ilan süresi boyunca yayında kalır. **İlanlarıma git** panele döner.
+
 ## Geliştirici Notları
 
 - **HTML Yapısı:** Tum kapsayıcılar `.mhm-rentiva-vehicle-submit-wrapper` sınıfı ile başlar.
@@ -89,5 +99,6 @@ Vendor, araç ruhsat belgesini form üzerinden yukleyebilir. Bu belge admin tara
 ## Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 |---|---|---|
+| 01.12.2026 | Pro 6.7.0 | Bayi panelindeki form belgelendi. |
 | 27.03.2026 | 4.23.0 | Şehir-filtrelenmiş transfer lokasyon/rota seçimi, rota basi fiyatlandırma, kapasite alanları, ruhsat yükleme dokumante edildi. |
 | 19.03.2026 | 4.21.0-docs | Sayfa alfabetik olarak siralandi ve görsel yer tutucusu eklendi. |

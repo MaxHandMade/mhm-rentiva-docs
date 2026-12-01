@@ -13,19 +13,28 @@ Lite sürümünün parçası değildir; Lite'ın yanına kurulu Pro ve geçerli 
 Tam ayrım için: [Sürümler — Lite ve Pro farkı](/docs/). Pro'yu edinmek için: [wpalemi.com/rentiva](https://wpalemi.com/rentiva/).
 :::
 
-Vendor (Tedarikçi) ekosistemi aktif olduğunda, vendorların kazandığı kiralama bedellerinin onlara aktarılması süreci **MHM Rentiva > All Payout Requests** menüsünden yönetilir.
+Bayi pazar yeri etkinken bayilere kazandıklarının ödenmesi **Rentiva > Bayi Ödeme Talepleri** ekranından yönetilir.
+
+:::info Rentiva para aktarmaz
+Ödemeyi kendi bankanızdan, talepte görünen IBAN'a siz gönderirsiniz. Rentiva'da talebi onaylamak yalnızca ödediğinizi kaydeder: bayiye makbuz e-postayla gider ve tutar bakiyesinden düşer.
+:::
 
 ---
 
 ## 📅 Ödeme Talep Akışı
 
-Vendor kazancı, müşterinin ödemesi onaylandıktan sonra hesaba (Balance) geçer. Süreç şu şekilde işler:
-1. **Talep Oluşturma:** Vendor, panelinden bir ödeme talebi oluşturur (Payout Request).
-2. **Yönetici İncelemesi:** Yönetici bekleyen talepleri listeden görür.
-3. **Onay ve Ödeme:** Belirlenen banka veya ödeme kanalı üzerinden fiziksel para gönderimi yapılır.
-4. **Statü Güncelleme:** Ödeme bittiğinde talep "Paid" (Ödendi) olarak işaretlenir.
+1. **Talep:** bayi ödemeyi bayi panelinden ister (**Hakediş ve Ödemeler > Ödeme talep et**). Tutar asgari ödeme tutarına ulaşmalı ve bayinin kayıtlı bir IBAN'ı olmalıdır. Bir bayinin aynı anda tek açık talebi olabilir. Yönetici de talep açabilir: bayilik iptal edilip hesap engellendiğinde kalan bakiyenin tamamı asgari tutar aranmadan tek bir talebe konur (**Kapanış talebi** olarak işaretlenir).
+2. **İnceleme:** bekleyen talepleri ekranda görürsünüz.
+3. **Ödeme:** tutarı bankanızdan gönderirsiniz.
+4. **Onay:** talebi onaylar ve bankanın dekont numarasını yazarsınız. Makbuz kesilir ve talep **Ödendi** olur.
 
----
+### Ekran
+- **Kartlar:** **Bekleyen talep**, **Bekleyen toplam**, **Bu ay ödenen** ve **En eski bekleyen**.
+- **Sekmeler:** **Bekleyen**, **Ödendi**, **Reddedildi**, **Başarısız** ve **Tümü**; bayi araması ve **CSV olarak indir**.
+- **Tablo:** talep, bayi, tutar, kullanılabilir bakiye, IBAN, tarih, durum ve **Onayla** ile **Reddet** düğmeleri. IBAN'ı olmayan talepte *IBAN yok* yazar ve banka bilgisini alabileceğiniz bayi sayfasına bağlantı verir.
+- **Onayla:** pencere bayiyi, tutarı ve IBAN'ı gösterir (IBAN'ın görüntülenmesi kaydedilir). *Tutarı bu IBAN'a kendi bankamdan gönderdim* kutusunu işaretler, isterseniz makbuza yazılacak **Banka dekont no** girersiniz. **Onayla ve makbuz gönder** işlemi bitirir. Birkaç satırı seçip **Seçilenleri onayla** ile birlikte onaylayabilirsiniz.
+- **Reddet:** **Ret gerekçesi** zorunludur. Tutar bayinin bakiyesinde kalır; gerekçe bayiye e-postayla gider ve panelinde gösterilir.
+- **Dondurulmuş ödemeler:** **Ayarlar > Bayi Pazar Yeri > Bayi Ödemeleri > Tüm bayi ödemelerini dondur** açıkken hiçbir talep onaylanamaz ve ekran bunu söyler. **Minimum Ödeme Tutarı** aynı bölümdedir.
 
 ## 🏧 Kazanç Hesaplama Parametreleri
 
@@ -49,8 +58,8 @@ Makbuz, dönemdeki tüm defter hareketlerini — hakedişleri ve varsa cezaları
 
 ### Nereden bulunur
 
-- **Yönetici:** makbuz numarası ve bir **Görüntüle** bağlantısı, onaylanan ödemenin yanında **All Payout Requests** listesinde görünür.
-- **Bayi:** makbuz, bayinin ödeme geçmişinde yer alır ve e-posta doğrudan ona bağlanır (panelde bayinin kendi oturumundan açılır).
+- **Yönetici:** makbuz numarası ve bir **Görüntüle** bağlantısı, onaylanan ödemenin yanında **Bayi Ödeme Talepleri** ekranında görünür.
+- **Bayi:** makbuz, bayinin ödeme taleplerinde (**Makbuz**) yer alır ve e-posta doğrudan ona bağlanır (panelde bayinin kendi oturumundan açılır).
 
 ### Komisyon dökümü
 
@@ -66,7 +75,7 @@ Döneme ait bir **"Toplam komisyon kesintisi"** satırı, makbuzdaki tüm hakedi
 
 ### Makbuz markalama
 
-Makbuz firma kimliğinizi taşır. **Ayarlar → Vendor Marketplace → Makbuz Markalama** altında şunları ayarlayabilirsiniz:
+Makbuz firma kimliğinizi taşır. **Ayarlar → Bayi Pazar Yeri → Hakediş Makbuzu** altında şunları ayarlayabilirsiniz:
 
 - Firma adı, adres, vergi dairesi ve vergi numarası, telefon ve e-posta
 - Bir firma **logosu**
@@ -78,7 +87,7 @@ Markalama, makbuz **görüntülendiğinde** uygulanır; dolayısıyla bu ayarlar
 
 ## 🛠️ Teknik Altyapı
 
-Tüm kazanç logları `mhmrentiva_vendor_transactions` tablosunda atomik olarak saklanır. Bir rezervasyon iptal edildiğinde vendor hanesine borç (Debit) olarak yansıtılır. Makbuzlar, onaylanan ödeme kaydında değiştirilemez bir anlık görüntü olarak saklanır ve talep üzerine oluşturulur.
+Tüm kazanç logları `mhmrentiva_ledger` tablosunda atomik olarak saklanır. Bir iade, kredisini tersine çevirdiği bayiye borç olarak yazılır. Makbuzlar, onaylanan ödeme kaydında değiştirilemez bir anlık görüntü olarak saklanır ve talep üzerine oluşturulur.
 
 ---
 
@@ -90,5 +99,6 @@ Tüm kazanç logları `mhmrentiva_vendor_transactions` tablosunda atomik olarak 
 ### Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
+| 01.12.2026 | Pro 6.7.0 | Bayi Ödeme Talepleri ekranı anlatıldı: ödemeyi siz gönderirsiniz, dekont no ile onaylar ya da gerekçeyle reddedersiniz; toplu onay, CSV, kapanış talepleri, bayi başına tek açık talep. |
 | 29.06.2026 | 4.61.0 | Hakediş makbuzları (numaralı, yazdırılabilir), komisyon dökümü ve makbuz markalama dokümante edildi. |
 | 18.03.2026 | 4.21.2 | Yeni döküman oluşturuldu. |

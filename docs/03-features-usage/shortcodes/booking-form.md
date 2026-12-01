@@ -49,6 +49,10 @@ The following parameters are available inside the shortcode:
 | `show_vehicle_info` | `1` | Visibility toggle. `1` (on) or `0` (off). |
 | `show_time_select` | `1` | Visibility toggle. `1` (on) or `0` (off). |
 
+### Deposit and remaining payment
+
+When **Remaining payment** is set to **Online, by the end of the free cancellation period** (see [Remaining Payment](../../02-core-configuration/payments.md#remaining-payment)), the deposit option reads "Pay the deposit now and the remaining amount online before the free cancellation period ends". The deposit option is not offered when pickup is closer than the free cancellation hours plus 24 hours; the customer pays the full amount. A booking made this way is paid on its own: it cannot share a cart with other items, and coupons cannot be used.
+
 
 ## Features
 
@@ -91,6 +95,7 @@ Clear your page cache once after updating. See [Performance & Cache](../../06-fa
 | Date | Version | Note |
 |---|---|---|
 | 18.11.2026 | 6.4.0 | Rental agreement, date checks and similar-vehicle suggestions documented. |
+| 01.12.2026 | 6.5.0 | Deposit option wording and rules with online remaining payment. |
 | 11.10.2026 | 6.2.0 | `min_days`, `max_days`, `show_payment_options` and `default_payment` removed: 6.2.0 no longer reads them; the global settings still apply. |
 | 23.04.2026 | 4.27.2 | English translation added. |
 | 19.03.2026 | 4.21.0-docs | Page alphabetized and image placeholder added. |

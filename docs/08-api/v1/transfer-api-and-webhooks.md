@@ -25,6 +25,8 @@ Customer-side interactions are executed via AJAX for high performance:
 - **Security:** `rentiva_transfer_nonce` verification is required.
 - **Data Model:** Added to the WooCommerce cart with a `booking_type=transfer` tag.
 - **Workflow:** The selected vehicle type, passenger count, and route information are validated by `TransferPricingEngine` before being reflected in the cart.
+- **Add-ons:** `selected_addons` lists the chosen add-on IDs, and `addon_qty` maps an add-on ID to its quantity. A quantity is clamped to the add-on's **Maximum quantity**; an optional add-on asked for 0 times is dropped, and a request with no quantities gets one of each. The cart and order line read "Name × 2" when more than one is taken.
+- **Flight number:** `flight_number` is read only when the pick-up location is an airport and **Ask for the flight number** is on. It is stored on the booking in upper case, with single spaces, at most 16 characters.
 
 ---
 
@@ -63,5 +65,6 @@ Provides external observability (monitoring) of the system.
 ## Changelog
 | Date | Version | Note |
 |---|---|---|
+| 01.12.2026 | Pro 6.7.0 | Add-on quantities (`addon_qty`) and the flight number added to the add-to-cart request. |
 | 23.04.2026 | 4.27.2 | English translation added. |
 | 19.03.2026 | 4.21.2 | TransferPricingEngine integration, Health endpoint details, and HMAC verification flow added. |

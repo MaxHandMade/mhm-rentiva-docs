@@ -14,50 +14,64 @@ Lite sürümünün parçası değildir; Lite'ın yanına kurulu Pro ve geçerli 
 Tam ayrım için: [Sürümler — Lite ve Pro farkı](/docs/). Pro'yu edinmek için: [wpalemi.com/rentiva](https://wpalemi.com/rentiva/).
 :::
 
-Transfer Ayarları sekmesi, VIP transfer hizmetleri için ödeme yöntemlerini, depozito oranlarını ve özel lokasyon tiplerini yapılandırdığınız bölümdür. **MHM Rentiva > Ayarlar > Transfer Ayarları** sekmesinden ulaşılır.
+Transfer Ayarları sekmesi, VIP transfer hizmetleri için ödemeyi, kapora oranlarını, özel konum türlerini ve havalimanı alışı kurallarını yapılandırdığınız bölümdür. **MHM Rentiva > Ayarlar > Transfer Ayarları** sekmesinden ulaşılır.
 
 ---
 
-## 🛠️ Hızlı Erişim Araçları
+## 🛠️ Hızlı erişim araçları
 
-Sayfanın sağ üst köşesinde, transfer operasyonlarını yönetmek için kullanabileceğiniz kısayol butonları bulunur:
+Sayfanın sağ üst köşesinde iki kısayol düğmesi bulunur:
 
-- **Konum Yönetimi:** Havalimanı, otel veya özel bölgeleri tanımlayabileceğiniz sayfaya yönlendirir.
-- **Rotaları Yönet:** Tanımlı konumlar arasındaki transfer fiyatlarını ve hatları belirlediğiniz bölüme gider.
+- **Konum Yönetimi:** Havaalanı, otel ya da özel bölgeleri tanımlayabileceğiniz Konumlar ekranının **Konumlar** sekmesini açar.
+- **Rotaları Yönet:** Aynı ekranın **Güzergâhlar** sekmesini, yani konumlar arasındaki transfer fiyatlarını ve hatlarını tanımladığınız bölümü açar.
 
 ---
 
-## 💳 Transfer Yapılandırması
+## 💳 Transfer yapılandırması
 
 Müşterilerin transfer rezervasyonları için nasıl ödeme yapacağını belirleyen kurallar:
 
-- **Ödeme Türü:** 
-    - **Tam Ödeme Gerekli:** Rezervasyon sırasında ücretin tamamı tahsil edilir.
-    - **Mevduat (Deposit):** Sadece belirlenen bir yüzde tahsil edilir, kalan teslimatta ödenir.
-    - **Kapıda Ödeme (Cash):** Rezervasyon sırasında ücret alınmaz, tüm ödeme transfer anında yapılır.
-- **Mevduat Oranı (%):** Eğer ödeme türü "Mevduat" seçilirse, online tahsil edilecek yüzdeyi belirler (Varsayılan: %20).
-- **Özel Konum Türleri:** Standart (Havalimanı/Otel) dışındaki özel kategori isimlerini buraya girebilirsiniz (Örn: Stadium, Exhibition Center). Her satıra bir tane yazılmalıdır.
+- **Ödeme türü:**
+    - **Tam ödeme gerekli:** Rezervasyon sırasında tutarın tamamı tahsil edilir.
+    - **Kapora (yüzde):** Yalnızca belirlenen yüzde çevrimiçi tahsil edilir; kalanı daha sonra ödenir. Kendi kapora oranı olan araç, bu ayar yerine o oranı kullanır.
+- **Kapora oranı (%):** Ödeme türü kapora ise, aracın kendi kapora oranı yoksa çevrimiçi tahsil edilecek yüzdeyi belirler (1 ile 100 arası, varsayılan 20).
+- **Özel Konum Türleri:** Standart türlerin (Havaalanı, Otel, Liman / Kruvaziyer, Tren / Otobüs Terminali, Şehir Merkezi, Hastane / Klinik) dışındaki özel kategori adlarını buraya girin, örneğin Stadyum ya da Fuar Merkezi. Her satıra bir tane yazın. **MHM Rentiva > Konumlar** altında konum oluştururken **Tür** listesine eklenirler.
+
+---
+
+## ✈️ Havalimanı alışı
+
+Bu ayarlar, **Havaalanı** türündeki bir konumdan başlayan transferler için geçerlidir. Nasıl çalıştıkları için [VIP Transfer](../03-features-usage/vip-transfer.md#airport-pickup) sayfasına bakın.
+
+- **Uçak inince ücretsiz bekleme (dakika):** Şoförün iniş saatinden sonra ücretsiz bekleyeceği süre. 0, ücretsiz bekleme yok demektir (varsayılan 60, en çok 240).
+- **Ücretsiz süreden sonra bekleme ücreti:** Sitenin para biriminde her 15 dakika için bir tutar; yalnızca bilgi olarak gösterilir ve şoföre ödenir, site tahsil etmez. Ücret satırını göstermek istemiyorsanız boş bırakın. Ondalık ayracı olarak virgül kabul edilir ("12,5").
+- **Uçuş numarasını sor:** Müşteriye isteğe bağlı bir uçuş numarası alanı gösterir (varsayılan olarak açık).
+
+Değişiklikler yalnızca yeni rezervasyonlara uygulanır.
 
 ---
 
 ### 🖼️ GÖRSEL: TRANSFER AYARLARI PANELİ
-*(Ayarlar > Transfer Ayarları sekmesi, ödeme ve özel konum alanı)*
+*(Ayarlar > Transfer Ayarları sekmesi: ödeme, özel konum türü ve havalimanı alışı alanları)*
 
 ---
 
-## 💡 İlgili Bağlantılar
-Transfer sistemini tam kapasite kullanmak için aşağıdaki dökümanlara da göz atabilirsiniz:
-- [Konum Tanımlama](../03-features-usage/locations.md)
-- [Transfer Rotaları ve Fiyatlandırma](../03-features-usage/transfer-routes.md)
+## 💡 İlgili bağlantılar
+Transfer sisteminden tam yararlanmak için şu belgelere bakın:
+- [Konum Yönetimi](../03-features-usage/locations.md)
+- [Transfer Güzergâhları ve Fiyatlandırma](../03-features-usage/transfer-routes.md)
+- [VIP Transfer](../03-features-usage/vip-transfer.md)
 
 ---
 
-### Bölüm Özeti
-- **Ödeme Türleri** ile tahsilat stratejinizi (tam/parçalı) belirleyin.
-- **Özel Konumlar** ile sistemin taksonomisini genişletin.
-- **Hızlı Erişim** butonlarıyla konum ve rota sayfalarına anında geçiş yapın.
+### Bölüm özeti
+- Tahsilat stratejinizi (tam/kısmi) **Ödeme türü** ile belirleyin.
+- Konum türleri listesini **Özel Konum Türleri** ile genişletin.
+- Ücretsiz bekleme süresini ve uçuş numarası sorusunu **Havalimanı alışı** bölümünden ayarlayın.
+- **Hızlı erişim** düğmeleriyle Konumlar ve Güzergâhlar sekmelerine geçin.
 
-### Değişiklik Günlüğü
+### Değişiklik günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
-| 19.03.2026 | 4.21.2 | Transfer Ayarları dökümanı panel ekran görüntüsü ve kod analizine göre güncellendi. |
+| 01.12.2026 | Pro 6.7.0 | Havalimanı alışı bölümü eklendi; hızlı erişim düğmeleri Konumlar ekranının sekmelerini açıyor; ödeme türleri eklentiyle uyumlu hale getirildi. |
+| 19.03.2026 | 4.21.2 | Transfer Ayarları belgesi panel ekran görüntüsüne ve kod analizine göre güncellendi. |

@@ -35,6 +35,7 @@ The export operation runs through a standard WordPress `admin_post` hook:
 The system uses **UTF-8 with BOM (Byte Order Mark)** to ensure CSV files open correctly in Excel:
 - **BOM:** The `\xEF\xBB\xBF` character sequence is prepended to the file.
 - **Delimiter:** Standard comma (`,`) is used as the delimiter.
+- **Formula escape:** Every cell goes through the same rule as the other Pro exports (`CsvCell`). A cell that starts with `=`, `+`, `-` or `@` (also after invisible characters, or after a `;`, `,`, tab, `|` or line break inside the cell) gets a `'` in front, so a spreadsheet opens it as text. Vendor names are the kind of value this protects.
 
 ---
 
@@ -81,5 +82,6 @@ $export_url = \MHMRentiva\Admin\PostTypes\Payouts\PayoutCsvExporter::get_export_
 ## Changelog
 | Date | Version | Note |
 |---|---|---|
+| 01.12.2026 | Pro 6.7.0 | Formula escape in every cell documented. |
 | 23.04.2026 | 4.27.2 | English translation added. |
 | 19.03.2026 | 4.21.2 | Page updated to reflect streaming logic and Excel BOM structure in PayoutCsvExporter. |

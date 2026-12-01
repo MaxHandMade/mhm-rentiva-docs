@@ -19,7 +19,7 @@ Hangi özelliği arıyorsunuz? Aşağıdaki ana kategoriler aracılığıyla iht
 
 ## Sürümler — Lite ve Pro farkı
 
-**MHM Rentiva (Lite)**, WordPress.org'da yayınlanan ücretsiz sürümdür. Kiralama çekirdeğinin tamamını kapsar — filo yönetimi, uygunluk, rezervasyonlar, müşteriler, WooCommerce ödemesi, e-posta bildirimleri, müşteri hesap sayfaları ve tüm kısa kodlar, bloklar ve Elementor widget'ları — **araç, rezervasyon veya ilan sınırı, özellik sayacı ya da kilitli ekran olmadan**.
+**MHM Rentiva (Lite)**, WordPress.org'da yayınlanan ücretsiz sürümdür. Kiralama çekirdeğinin tamamını kapsar — filo yönetimi, uygunluk, rezervasyonlar, müşteriler, WooCommerce ödemesi, e-posta bildirimleri, müşteri hesap sayfaları ve tüm kısa kodlar, bloklar ve Elementor widget'ları — **araç, rezervasyon veya ilan sınırı, özellik sayacı ya da kilitli ekran olmadan**. Altı dilde tam çevrilmiş olarak gelir (Türkçe, Almanca, İspanyolca, Fransızca, İtalyanca ve Brezilya Portekizcesi): arayüz, uyarılar ve e-postalar.
 
 **MHM Rentiva Pro**, Lite'ın yanına kurulan *ayrı ücretli bir eklentidir*. Lite'ın yerini almaz; üzerine pazaryeri, transfer ve uyumluluk katmanını ekler:
 

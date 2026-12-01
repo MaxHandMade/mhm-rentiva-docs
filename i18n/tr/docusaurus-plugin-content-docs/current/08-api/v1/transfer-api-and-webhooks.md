@@ -25,6 +25,8 @@ Müşteri tarafındaki etkileşimler yüksek performans için AJAX tabanlı yür
 - **Güvenlik:** `rentiva_transfer_nonce` kontrolü zorunludur.
 - **Veri Modeli:** `booking_type=transfer` etiketi ile WooCommerce sepetine eklenir.
 - **İş Akışı:** Seçilen araç tipi, kişi sayısı ve rota bilgileri `TransferPricingEngine` tarafından doğrulanarak sepete yansıtılır.
+- **Ek hizmetler:** `selected_addons` seçilen ek hizmet kimliklerini, `addon_qty` ise bir ek hizmet kimliğini adedine eşler. Adet, ek hizmetin **En çok adet** değerine kırpılır; isteğe bağlı bir ek hizmet 0 adet istenirse düşer, adet göndermeyen istek her birinden bir tane alır. Birden fazla alındığında sepet ve sipariş satırında "Ad × 2" yazar.
+- **Uçuş numarası:** `flight_number` yalnızca alış konumu bir havaalanıysa ve **Uçuş numarasını sor** açıksa okunur. Rezervasyonda büyük harfle, tek boşluklarla ve en çok 16 karakter olarak saklanır.
 
 ---
 
@@ -63,4 +65,5 @@ Sistemin dışarıdan izlenebilirliğini (Monitoring) sağlar.
 ## Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 |---|---|---|
+| 01.12.2026 | Pro 6.7.0 | Add-to-cart isteğine ek hizmet adetleri (`addon_qty`) ve uçuş numarası eklendi. |
 | 19.03.2026 | 4.21.2 | TransferPricingEngine entegrasyonu, Health endpoint detayları ve HMAC doğrulama akışı eklendi. |

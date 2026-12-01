@@ -33,6 +33,8 @@ Kartların altındaki durum çipleri listeyi süzer: **Tümü**, **Bekleyen**, *
 
 **Bekleyen** bir rezervasyonun satırında, rezervasyonu açmadan onaylayan bir **Onayla** bağlantısı bulunur.
 
+(Pro) Lisansınız dışa aktarmayı içeriyorsa yöneticiler liste araç çubuğunda ayrıca bir **Dışa Aktar** düğmesi görür; düğme Dışa aktarma ekranını açar. Editörler ve dışa aktarma özelliği olmayan siteler bu düğmeyi görmez.
+
 ### Takvim görünümü
 
 Tablonun üstündeki **Liste** / **Takvim** anahtarı aynı rezervasyonları filo takvimi olarak gösterir: her araç bir satır, seçili ayın her günü bir sütundur. Aylar arasında ay okları ile gezinirsiniz; durum çipleri ve filtreler takvime de uygulanır.
@@ -103,6 +105,14 @@ Kutuları sürükleyebilirsiniz; düzen kullanıcı başına hatırlanır. Siz y
 
 Rezervasyonun aracı çöpe atılmışsa ya da yayında değilse araç listesi onu yine seçili gösterir ve adının yanında "— Çöpte" yazar; altında müşterilerin artık araç sayfasını açamadığını, aracı Araçlar listesinden geri yükleyebileceğinizi ya da başka bir araç seçebileceğinizi söyleyen bir not çıkar. Başka bir araç seçildiğinde not gizlenir.
 
+### Aracı değiştirme
+
+**Güncelle** ile bir rezervasyonu başka bir araca taşıyabilirsiniz. Ne olacağı paraya bağlıdır:
+
+- **Henüz ödeme yoksa:** rezervasyon yeni araçta yapılmış sayılır ve o aracın kalan ödeme koşullarını alır. Kalan tutarı çevrimiçi ödenen bir araçta rezervasyon, ödeme bağlantısıyla ödenen tam ödemeli bir rezervasyona dönüşür.
+- **Tahsil edilmiş ya da yolda bir ödeme varsa** (örneğin beklemedeki bir havale, bitmemiş bir ödeme ya da yeniden denenebilir bir kart ödemesi): rezervasyon, ödendiği koşulları korur ve kalan tutar kaybolmaz. Aynı türden bir araca taşıyabilirsiniz: kendi araçlarınızı kendi aranızda ya da bayi araçlarını kendi aralarında.
+- **Kendi araçlarınızla bayi araçları arasında**, parası tahsil edilmiş ya da yolda olan rezervasyon taşınmaz. Araç olduğu gibi kalır, formun geri kalanı kaydedilir ve bir uyarı ödemeyi beklemenizi ya da siparişini iptal etmenizi, ödenmiş bir rezervasyonda ise onu iptal edip yeni bir rezervasyon oluşturmanızı söyler.
+
 ### Tarihler ve kapalı günler
 
 Dönüş tarihi ve saati teslim almadan sonra olmalıdır. Olmazsa tarayıcı kaydı durdurur; hatalı bir aralık yine de sunucuya ulaşırsa kaydedilmez ve tarihler değişmeden kalır. Aracın o dönemde kapalı günleri varsa rezervasyon kaydedilir ve bir bildirim bu günleri adıyla söyler.
@@ -124,6 +134,8 @@ Fiyat değiştiğinde:
 
 Hiç ödeme alınmamış (tahsilat yok, siparişe bağlı değil) yüzde kaporalı bir rezervasyonda kapora, yeni toplama rezervasyonun kendi oranıyla uyar: %10'luk kapora yeni toplamın %10'u olur ve kalan tutar buna göre yazılır. Ayarlardaki bugünkü kapora oranı eski rezervasyona uygulanmaz. Sabit tutarlı kapora, siparişe bağlı ya da ödemesi olan rezervasyonda kapora olduğu gibi kalır; yalnızca kalan tutar yeni toplamı izler.
 
+**Fiyatları vergisiz giren mağazalar.** Böyle bir rezervasyon, kapora ödendikten sonra yeniden fiyatlandırıldığında kalan tutar kaporanın vergisini hesaba katar ve düzenleme ekranı geçerli her yeni toplamı kabul eder. Rentiva bir iadeden sonra ne kadar para elinde kaldığını hesaplarken iadeyi vergisiz sayar.
+
 ---
 
 ## 💰 Kapora ve Kalan Ödeme
@@ -136,6 +148,9 @@ Kaporası ödenmiş ama bakiyesi kalan bir kapora rezervasyonu hem kutuda hem li
 - **Ödeme alındı olarak işaretle:** Bekleyen ya da Onaylandı durumundaki, henüz ödenmemiş rezervasyon için (örneğin kontrol ettiğiniz bir havale). Ödemeyi alındı olarak işaretler ve rezervasyonu onaylar.
 - **Kalan tutarı işle:** kaporası ödenmiş ve bakiyesi kalmış kapora rezervasyonu için. Bakiyeyi tahsil edilmiş olarak kaydeder; rezervasyon Onaylandı olur, kiralama bitmişse Tamamlandı olur.
 - **Ödeme bağlantısı gönder:** müşteriye kalan tutar için ödeme bağlantısını e-postayla gönderir. Kapora WooCommerce dışında ödendiyse sunulmaz; orada **Kalan tutarı işle** kullanılır.
+- **İadesiz iptal et:** yalnızca kalan tutarı çevrimiçi ödenen bir rezervasyonda (bkz. [Kalan Ödeme](../02-core-configuration/payments.md#remaining-payment)) ve müşterinin ödeme süresi dolduktan sonra görünür. Rezervasyon geçmişi için bir neden yazmanız gerekir. Müşterinin ödediği tutar kalır ve müşteriye iptal e-postası gider.
+
+Kalan tutarı çevrimiçi ödenen bir rezervasyonda **Ödeme alındı olarak işaretle** ve **Kalan tutarı işle** gösterilmez ve müşteri dekont yükleyemez: her ödeme bir WooCommerce siparişinden geçer. Araç teslim edildikten sonra hâlâ borç varsa kutuda bir **Ödenmemiş borç** satırı görünür; müşteriye bir ödeme bağlantısı gönderin.
 
 ### Müşteri kalan tutarı öder
 
@@ -143,6 +158,7 @@ Kapora rezervasyonunda müşteri, **Hesabım** içinde rezervasyon ayrıntısın
 
 - Yalnızca rezervasyonun güncel ödeme bağlantısı ödeme alır. Eski bağlantı, tutarın artık geçerli olmadığını söyler ve müşteri yeni bağlantı ister. Reddedilen kart aynı bağlantıyla yeniden denenebilir.
 - Kalan ödeme siparişi başarısız olursa ya da iptal edilirse rezervasyon iptal edilmez. Ödenmiş bir kalan sipariş sonradan iptal edilirse para o siparişte durur; iade ya da geri yükleme size kalır.
+- Güncel bağlantıdan gelen ödeme, bakiyeyi yalnızca borcun tamamını karşılıyorsa kapatır. Daha önce ödenmiş ve sonra yeniden ödendi durumuna dönen bir sipariş (örneğin Beklemede ya da İptal edildi durumundan) sonradan eklenen bir borcu asla silmez; bir uyarı ödemesinin durum değişikliğinden önce alındığını söyler. 6.3 ve öncesinde oluşturulmuş bir bağlantı aynı kurala tabidir; vergili bir mağazada böyle eski bir bağlantı bu uyarıyı verebilir.
 - Tutarı artık güncel olmayan bir ödeme gelirse kalan tutar sıfırlanmaz. Rezervasyon düzenleme ekranında, sipariş numarasını, tahsil edilen tutarı ve kalan tutarı söyleyen kalıcı bir uyarı kalır; **Kontrol ettim** düğmesine basana kadar durur. Bakiyeyi elle düzeltin.
 
 :::info 6.4.0'da değişti
@@ -216,6 +232,7 @@ Rezervasyon listeleri ve widget'lar, WooCommerce entegrasyonu etkinse WooCommerc
 ### Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
+| 01.12.2026 | 6.5.0 | Düzenleme ekranında çevrimiçi kalan ödeme (İadesiz iptal et, gizlenen düğmeler), ödeme sürerken aracı değiştirme, vergisiz fiyatlı yeniden fiyatlandırma, kalan ödeme siparişi kuralı ve Dışa aktar düğmesi (Pro). |
 | 18.11.2026 | 6.4.0 | Rezervasyon listesi kartları, filtreler ve filo takvimi; yeni rezervasyon ve düzenleme ekranı düzeni; geçmişli Ödeme yönetimi kutusu; yeniden fiyatlama kuralları; düzenleme ekranından iptal ve iade; elden transfer onayı; elle girilen çevrim dışı rezervasyonlar artık otomatik iptal edilmiyor. |
 | 23.04.2026 | 4.27.2 | Dokümantasyon güncel eklenti sürümüyle senkronize edildi. |
 | 27.03.2026 | 4.23.0 | Takvim popup saat bilgisi, Display ID ve durum kancaları belgelendi. |

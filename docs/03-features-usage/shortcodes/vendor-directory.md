@@ -109,8 +109,8 @@ The default filter bar is a horizontal row of four `<select>` dropdowns + an "Ap
 | Control | Query param | Options |
 | :--- | :--- | :--- |
 | City | `city` | All cities (vendor headquarters ∪ vehicle pickup locations, distinct) |
-| Badge | `badge` | All / Verified vendors / New vendors |
-| Minimum rating | `min_rating` | All ratings / 3+ ★ / 4+ ★ / 5 ★ |
+| Badge | `badge` | All vendors / Verified only / New only |
+| Minimum rating | `min_rating` | All ratings / 3+ stars / 4+ stars / 5 stars |
 | Sort | `sort` | Highest rated (default) / Newest / A → Z |
 
 On mobile (≤600px), the filter bar collapses into two buttons ("Filter (N)" + "Sort") that open a full-screen sheet via a native `<details>` element — still no JS required.
@@ -119,13 +119,17 @@ On mobile (≤600px), the filter bar collapses into two buttons ("Filter (N)" + 
 
 Rating-DESC is the default because it surfaces the strongest vendors first. Vendors with no ratings (or identical ratings) tie-break on `user_registered` DESC — newer accounts surface above older accounts at the same rating, so a fresh marketplace doesn't feel stagnant.
 
+## What the directory shows
+
+Each card shows the vendor's photo, name, city and number of vehicles, the **Verified vendor** or **New vendor** tag, the rating with its review count, and **View profile →**. Under the grid a note explains the badge: *the "Verified vendor" badge is given to companies that have been a vendor for at least N days, have a trust score of at least N and at least N completed rentals; the others are shown as "New vendor"* (defaults 180 days, 80 and 10; set them under **Settings > Vendor Marketplace**). A vendor needs a public profile address to be linked; one without it is shown as a plain card.
+
 ## Pagination
 
-Classic page-number pagination — `?paged=N` query parameter, no AJAX. The default is 12 per page (4 columns × 3 rows on desktop, 2 × 6 on tablet, 1 × 12 on mobile). The `.current` selector is scoped under `.mhm-vendor-directory-pagination` to prevent theme `.current` rules from hijacking the styling (verified in regression tests since [v4.38.1](/blog/rentiva-v4.38.1-release)).
+Classic page-number pagination (previous and next buttons and *Page 1 / 3*) — `?paged=N` query parameter, no AJAX. The default is 12 per page (4 columns × 3 rows on desktop, 2 × 6 on tablet, 1 × 12 on mobile). The `.current` selector is scoped under `.mhm-vendor-directory-pagination` to prevent theme `.current` rules from hijacking the styling (verified in regression tests since [v4.38.1](/blog/rentiva-v4.38.1-release)).
 
 ## Attribute reference
 
-All 8 attributes accept the canonical snake_case form (used by the shortcode) and a camelCase alias (used by the block / widget).
+All 9 attributes accept the canonical snake_case form (used by the shortcode) and a camelCase alias (used by the block / widget).
 
 | Attribute | Default | Type | Purpose |
 | :--- | :--- | :--- | :--- |
@@ -134,6 +138,7 @@ All 8 attributes accept the canonical snake_case form (used by the shortcode) an
 | `show_filter_bar` | `yes` | bool | Render the filter bar above the grid. |
 | `show_breadcrumb` | `yes` | bool | Render the plugin's `Anasayfa › Bayiler` breadcrumb (auto-disabled when an SEO plugin is active — see Schema/SEO below). |
 | `show_pagination` | `yes` | bool | Render the page-number nav at the bottom of the grid. |
+| `show_heading` | `no` | bool | Render the page's own **Vendors** heading with a **Become a vendor** button next to it (the button leads to the application form and is shown only to visitors who may apply). The automatic `/vendors/` page turns it on. |
 | `empty_message` | empty | string | Override the "No vendors matched these criteria." copy (filter-result empty branch). |
 | `class` | empty | string | Extra CSS class(es) on the wrapper. Multiple tokens accepted; each is sanitized individually. |
 | `id` | empty | string | DOM id on the wrapper element. Sanitized via `sanitize_html_class()`. |

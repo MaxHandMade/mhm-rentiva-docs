@@ -10,20 +10,20 @@ slug: /core-configuration/transfer-settings
 
 :::info Pro-Funktion
 Diese Seite dokumentiert eine Funktion des Add-ons **MHM Rentiva Pro**. Sie ist nicht Teil der kostenlosen
-Lite-Edition auf WordPress.org und setzt voraus, dass Pro zusätzlich zu Lite installiert ist und eine gültige Lizenz vorliegt.
-Siehe [Editionen – Lite vs. Pro](/docs/) für die vollständige Aufteilung oder hol dir Pro unter [wpalemi.com/rentiva](https://wpalemi.com/rentiva/).
+Lite-Edition auf WordPress.org und erfordert, dass Pro zusätzlich zu Lite installiert ist und eine gültige Lizenz vorliegt.
+Die vollständige Aufteilung findest du unter [Editionen – Lite vs. Pro](/docs/), Pro erhältst du unter [wpalemi.com/rentiva](https://wpalemi.com/rentiva/).
 :::
 
-Im Tab „Transfer-Einstellungen“ konfigurierst du Zahlungsmethoden, Anzahlungssätze und benutzerdefinierte Standorttypen für VIP-Transferdienste. Du erreichst ihn über den Tab **MHM Rentiva > Einstellungen > Transfer-Einstellungen**.
+Im Tab „Transfer-Einstellungen“ konfigurierst du Zahlung, Anzahlungssätze, individuelle Standorttypen und Regeln für die Flughafenabholung bei VIP-Transfer-Services. Du erreichst ihn über den Tab **MHM Rentiva > Einstellungen > Transfer-Einstellungen**.
 
 ---
 
-## 🛠️ Schnellzugriff-Werkzeuge
+## 🛠️ Schnellzugriffs-Werkzeuge
 
-In der oberen rechten Ecke der Seite erscheinen Schaltflächen als Abkürzungen zur Verwaltung von Transfer-Vorgängen:
+Oben rechts auf der Seite erscheinen zwei Schnellzugriffs-Buttons:
 
-- **Standortverwaltung:** Leitet zu der Seite weiter, auf der du Flughäfen, Hotels oder benutzerdefinierte Zonen festlegen kannst.
-- **Routen verwalten:** Führt zu dem Bereich, in dem du Transferpreise und Verbindungen zwischen festgelegten Standorten definierst.
+- **Standorte verwalten:** Öffnet den Tab **Standorte** des Standorte-Bildschirms, auf dem du Flughäfen, Hotels oder individuelle Zonen festlegst.
+- **Routen verwalten:** Öffnet den Tab **Routen** desselben Bildschirms, auf dem du Transferpreise und Verbindungen zwischen Standorten festlegst.
 
 ---
 
@@ -32,33 +32,47 @@ In der oberen rechten Ecke der Seite erscheinen Schaltflächen als Abkürzungen 
 Regeln, die festlegen, wie Kunden für Transfer-Buchungen bezahlen:
 
 - **Zahlungsart:**
-    - **Vollständige Zahlung erforderlich:** Der gesamte Betrag wird zum Zeitpunkt der Buchung eingezogen.
-    - **Anzahlung:** Nur ein festgelegter Prozentsatz wird eingezogen; der Rest wird bei der Leistungserbringung bezahlt.
-    - **Zahlung vor Ort (bar):** Bei der Buchung wird nichts berechnet; die vollständige Zahlung erfolgt zum Zeitpunkt des Transfers.
-- **Anzahlungssatz (%):** Wenn die Zahlungsart auf „Anzahlung“ gesetzt ist, legt dieser Wert den Prozentsatz fest, der online eingezogen wird (Standard: 20 %).
-- **Benutzerdefinierte Standorttypen:** Gib hier Namen für benutzerdefinierte Kategorien ein, die über die Standardtypen (Flughafen/Hotel) hinausgehen (z. B. Stadion, Messezentrum). Gib einen Eintrag pro Zeile ein.
+    - **Vollständige Zahlung erforderlich:** Der volle Betrag wird zum Zeitpunkt der Buchung eingezogen.
+    - **Anzahlung (Prozentsatz):** Online wird nur ein festgelegter Prozentsatz eingezogen; der Rest wird später bezahlt. Hat ein Fahrzeug einen eigenen Anzahlungssatz, wird dieser statt dieser Einstellung verwendet.
+- **Anzahlungssatz (%):** Ist die Zahlungsart eine Anzahlung, ist dies der Prozentsatz, der online eingezogen wird, wenn das Fahrzeug keinen eigenen Anzahlungssatz hat (1 bis 100, Standard 20).
+- **Individuelle Standorttypen:** Gib Namen für individuelle Kategorien ein, die über die Standardtypen (Flughafen, Hotel, Hafen / Kreuzfahrt, Bahnhof / Busbahnhof, Stadtzentrum, Krankenhaus / Klinik) hinausgehen, zum Beispiel Stadion oder Messezentrum. Gib einen pro Zeile ein. Sie werden der Liste **Typ** hinzugefügt, wenn du einen Standort unter **MHM Rentiva > Standorte** anlegst.
+
+---
+
+## ✈️ Flughafenabholung
+
+Diese Einstellungen gelten für Transfers, die an einem Standort vom Typ **Flughafen** beginnen. Wie sie funktionieren, erfährst du unter [VIP-Transfer](../03-features-usage/vip-transfer.md#airport-pickup).
+
+- **Kostenlose Wartezeit (Minuten):** Wie lange der Fahrer nach der Landezeit kostenlos wartet. 0 bedeutet keine kostenlose Wartezeit (Standard 60, höchstens 240).
+- **Wartegebühr nach der kostenlosen Zeit:** Ein Betrag pro 15 Minuten in der Währung der Website, der nur zur Information angezeigt und an den Fahrer bezahlt wird; die Website zieht ihn nicht ein. Lass das Feld leer, um die Gebührenzeile auszublenden. Ein Komma funktioniert als Dezimaltrennzeichen („12,5“).
+- **Nach der Flugnummer fragen:** Zeigt dem Kunden ein optionales Feld für die Flugnummer an (standardmäßig aktiviert).
+
+Änderungen gelten nur für neue Buchungen.
 
 ---
 
 ### 🖼️ BILD: TRANSFER-EINSTELLUNGEN-PANEL
-*(Tab „Einstellungen > Transfer-Einstellungen“, Zahlungs- und benutzerdefinierte Standortfelder)*
+*(Tab „Einstellungen > Transfer-Einstellungen“: Felder für Zahlung, individuelle Standorttypen und Flughafenabholung)*
 
 ---
 
 ## 💡 Verwandte Links
-Für die vollständige Nutzung des Transfer-Systems siehe die folgende Dokumentation:
-- [Standortdefinitionen](../03-features-usage/locations.md)
+Um das Transfer-System vollständig zu nutzen, sieh dir die folgende Dokumentation an:
+- [Standortverwaltung](../03-features-usage/locations.md)
 - [Transfer-Routen & Preise](../03-features-usage/transfer-routes.md)
+- [VIP-Transfer](../03-features-usage/vip-transfer.md)
 
 ---
 
 ### Zusammenfassung des Abschnitts
-- Verwende **Zahlungsarten**, um deine Einzugsstrategie (vollständig/teilweise) festzulegen.
-- Verwende **Benutzerdefinierte Standorte**, um die Taxonomie des Systems zu erweitern.
-- Verwende die **Schnellzugriff**-Schaltflächen, um direkt zu den Standort- und Routenseiten zu springen.
+- Lege mit **Zahlungsart** deine Inkasso-Strategie fest (vollständig/teilweise).
+- Erweitere mit **Individuelle Standorttypen** die Liste der Standorttypen.
+- Lege im Abschnitt **Flughafenabholung** das kostenlose Wartezeitfenster und die Abfrage der Flugnummer fest.
+- Springe mit den **Schnellzugriffs**-Buttons zu den Tabs „Standorte“ und „Routen“.
 
 ### Änderungsprotokoll
 | Datum | Version | Hinweis |
 | :--- | :--- | :--- |
+| 01.12.2026 | Pro 6.7.0 | Abschnitt „Flughafenabholung“ hinzugefügt; Schnellzugriffs-Buttons öffnen die Tabs des Standorte-Bildschirms; Zahlungsarten entsprechen dem Plugin. |
 | 23.04.2026 | 4.27.2 | Englische Übersetzung hinzugefügt. |
-| 19.03.2026 | 4.21.2 | Dokumentation der Transfer-Einstellungen anhand eines Panel-Screenshots und einer Code-Analyse aktualisiert. |
+| 19.03.2026 | 4.21.2 | Dokumentation der Transfer-Einstellungen auf Basis eines Panel-Screenshots und einer Code-Analyse aktualisiert. |

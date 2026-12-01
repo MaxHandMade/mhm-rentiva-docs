@@ -8,7 +8,7 @@ slug: /core-configuration/notification-templates
 
 ![Version](https://img.shields.io/github/v/release/MaxHandMade/mhm-rentiva?style=flat-square&label=version&color=blue) ![Docs](https://img.shields.io/badge/docs-premium_standard-0f766e?style=flat-square) ![Updated](https://img.shields.io/github/release-date/MaxHandMade/mhm-rentiva?style=flat-square&label=last%20updated&color=orange)
 
-Der Tab „Benachrichtigungs-Templates“ ist die zentrale Stelle, an der du alle an Kunden und Administratoren gesendeten E-Mail-Inhalte (HTML) anpassen, testen und wiederherstellen kannst – einschließlich der Rückkehr zum „Gold Standard“-Design. Du erreichst ihn über **MHM Rentiva > Einstellungen > Benachrichtigungs-Templates**. Ist ein Feld leer, verwendet das System das Gold-Standard-Layout.
+Der Tab „Benachrichtigungs-Templates“ ist die zentrale Stelle, an der du alle E-Mail-Inhalte (HTML), die an Kunden und Administratoren gesendet werden, anpassen, testen und wiederherstellen kannst – einschließlich der Rückkehr zum „Gold-Standard“-Design. Du erreichst ihn über **MHM Rentiva > Einstellungen > Benachrichtigungs-Templates**. Wenn ein Feld leer ist, verwendet das System das Gold-Standard-Layout.
 
 ---
 
@@ -16,38 +16,47 @@ Der Tab „Benachrichtigungs-Templates“ ist die zentrale Stelle, an der du all
 
 Oben rechts auf der Seite befinden sich zwei wichtige Buttons:
 - **E-Mail-Einstellungen:** Bietet schnellen Zugriff auf globale Einstellungen wie Absendername und Farbe.
-- **Gold Standard wiederherstellen:** Dient dazu, Fehler in Templates zu beheben oder zum ursprünglichen professionellen Design zurückzukehren.
+- **Gold-Standard wiederherstellen:** Dient dazu, Fehler in Templates zu beheben oder zum ursprünglichen professionellen Design zurückzukehren.
 
 ---
 
 ## 📂 Template-Kategorien
 
-Benachrichtigungen sind in Tabs gruppiert:
+Die Benachrichtigungen sind in Tabs gruppiert:
 
 ### 1. Buchungsbenachrichtigungen
-Kernnachrichten rund um den Mietprozess des Kunden. Jede hat ihren eigenen Schalter **Aktiviert** (sofern zutreffend), **Betreff** und **Inhalt (HTML)**:
-- **E-Mail zu neuer Buchung:** Wird an den Kunden gesendet, wenn eine Buchung erstellt wird. Ihr Standardbetreff lautet „Booking Received: #…“ – die Buchung ist eingegangen, aber noch nicht bestätigt; die Bestätigung erhält der Kunde über die Status-E-Mail, sobald die Zahlung eingeht.
-- **E-Mail zur Änderung des Buchungsstatus:** Statusaktualisierungen wie Bestätigt oder Ausstehend.
-- **Admin-Benachrichtigungs-E-Mail:** Die Benachrichtigung, die du bei einer neuen Buchung erhältst (die Empfängeradresse legst du selbst fest).
-- **E-Mail zur automatischen Stornierung:** Wird gesendet, wenn die Zahlungsfrist abläuft.
-- **E-Mail zur manuellen Stornierung:** Wird gesendet, wenn Mitarbeiter eine Buchung stornieren.
-- **E-Mail zur Abholungserinnerung:** Wird kurz vor der Abholung gesendet; nennt Abholung und Rückgabe.
+Grundlegende Nachrichten rund um den Mietvorgang des Kunden. Jede hat (sofern zutreffend) einen eigenen Schalter **Aktiviert**, einen **Betreff** und einen **Inhalt (HTML)**:
+- **E-Mail bei neuer Buchung:** Wird an den Kunden gesendet, wenn eine Buchung angelegt wird. Der Standard-Betreff lautet „Buchung eingegangen: #…“ – die Buchung ist eingegangen, aber noch nicht bestätigt; die Bestätigung erhält der Kunde über die Status-E-Mail, sobald die Zahlung eingeht.
+- **E-Mail bei Statusänderung der Buchung:** Statusaktualisierungen wie „Bestätigt“ oder „Ausstehend“.
+- **Admin-Benachrichtigung:** Die Meldung an dich, wenn eine neue Buchung eingeht (die Empfängeradresse legst du selbst fest).
+- **E-Mail bei automatischer Stornierung:** Wird gesendet, wenn die Zahlungsfrist abläuft.
+- **E-Mail bei manueller Stornierung:** Wird gesendet, wenn Mitarbeiter eine Buchung stornieren.
+- **Erinnerung an die Abholung:** Wird kurz vor der Abholung gesendet; führt Abholung und Rückgabe auf.
 - **Willkommens-E-Mail für Kunden:** Wird nach der ersten Buchung des Kunden gesendet.
+- **E-Mails zur Restzahlung:** vier Kunden-E-Mails für die Online-Restzahlung (siehe [Restzahlung](./payments.md#remaining-payment)). Jede hat nur einen Schalter **Aktiviert**; ihr Text wird hier nicht bearbeitet.
+  - **Erinnerung an die Restzahlung (Kunde):** wird 24 Stunden vor Fälligkeit der Zahlung gesendet.
+  - **Storniert: Restzahlung nicht eingegangen (Kunde):** wird gesendet, wenn ein unbezahlter Restbetrag zur Stornierung der Buchung führt.
+  - **Buchung geändert: Restzahlung (Kunde):** wird gesendet, wenn eine Änderung durch dein Team die Zahlungsfrist verschiebt; die Buchung wird nicht automatisch storniert.
+  - **Zahlung nach Stornierung eingegangen (Kunde):** wird gesendet, wenn eine Zahlung eingeht, nachdem die Buchung storniert wurde.
+  Den Zahlungslink selbst sendet **Link zur Restzahlung (Kunde)**, wenn du bei einer Buchung auf **Zahlungslink senden** klickst.
 
-Betreff und Inhalt, die du in diesen Feldern siehst, werden genau so versendet. Wenn du die Einstellungsseite mit einem früheren Standardbetreff gespeichert hast, wird der neue Standardbetreff angezeigt und verwendet; einen selbst geschriebenen Betreff behält das System bei.
+Betreff und Inhalt, die du in diesen Feldern siehst, werden genau so gesendet. Wenn du die Einstellungsseite mit einem früheren Standard-Betreff gespeichert hast, wird der neue Standard angezeigt und verwendet; ein selbst geschriebener Betreff bleibt erhalten.
 
 ### 2. Erstattungs-E-Mails
-Templates speziell für Erstattungsprozesse:
-- **Erstattungs-E-Mail an den Kunden:** Der erstattete Betrag, die Buchungsnummer und wie das Geld den Kunden erreicht.
-- **Erstattungs-E-Mail an den Admin:** Informationen an den Administrator für Buchhaltung und betriebliche Nachverfolgung.
+Templates speziell für Erstattungsvorgänge:
+- **Erstattungs-E-Mail an den Kunden:** Der erstattete Betrag, die Buchungsnummer und wie das Geld zum Kunden gelangt.
+- **Erstattungs-E-Mail an den Administrator:** Informationen für den Administrator zur buchhalterischen und betrieblichen Nachverfolgung.
 
 Wenn eine Erstattung manuell ausgezahlt wird (Banküberweisung, bar), erhält der Kunde statt der WooCommerce-E-Mail „Deine Bestellung wurde erstattet“ die Rentiva-E-Mail „Die Erstattung wird dir manuell ausgezahlt“. Ist die Rentiva-E-Mail deaktiviert oder hat die Buchung keine gültige Adresse, wird wie bisher die WooCommerce-E-Mail gesendet. Bei einer Erstattung, die das Zahlungs-Gateway selbst zurückzahlt, bleibt die WooCommerce-E-Mail unverändert. Wenn du die manuelle Auszahlung einer Erstattung bestätigst, erhält der Kunde eine zweite E-Mail: „…deine Erstattung wurde dir ausgezahlt“, mit der Auszahlungsreferenz, falls du eine eingegeben hast.
 
-### 3. Nachrichten- und Anbieter-Benachrichtigungen (Pro)
+### 3. Nachrichten- und Anbieterbenachrichtigungen (Pro)
 > Diese Tabs erscheinen, wenn **MHM Rentiva Pro** aktiv ist.
 
-- **Nachrichten-Benachrichtigungen:** Benachrichtigung über neue Nachrichten an Mitarbeiter, die Antwort-E-Mail an den Kunden und die automatische Eingangsbestätigung.
-- **Anbieter-Benachrichtigungen:** E-Mails für den Anbieter-Marktplatz.
+- **Nachrichtenbenachrichtigungen:** Hinweis auf neue Nachrichten an die Mitarbeiter, die Antwort-E-Mail an den Kunden und die automatische Eingangsbestätigung.
+- **Anbieterbenachrichtigungen:** E-Mails für den Anbieter-Marktplatz. Der Bereich **Buchungsbenachrichtigungen** (**Neue Reservierung (Anbieter)** und **Reservierungsstatus geändert (Anbieter)**) akzeptiert diese Platzhalter: `{{customer.name}}`, `{{vehicle.title}}`, `{{booking.display_id}}`, `{{booking.pickup_date}}`, `{{booking.return_date}}`, `{{booking.total_price}}`, `{{booking.service_type_label}}` (die Art der Leistung, **Autovermietung** oder **Transfer**), `{{booking.payment_status_label}}` und `{{status_change.new_status_label}}`. Ein selbst geschriebener Inhalt enthält keine Tabelle der Transfer-Route; das Standard-Template zeigt sie bei Transfers an.
+- Eine Statusänderung, die der Anbieter selbst vorgenommen hat, wird ihm nicht per E-Mail zurückgemeldet. Eine Änderung durch das System (die Stornierung einer abgelaufenen Buchung, ein Abschluss) erreicht den Anbieter immer.
+- **Anbieterkonto**-Templates (bearbeite sie über **Betreff** und **Inhalt (HTML)**; sie haben keinen Schalter **Aktiviert**): **Anbieter freigegeben**, **Anbieter abgelehnt**, **Anbieter gesperrt**, **Website-Verwarnung** (wird nur an den Anbieter gesendet, wenn die Website ihn verwarnt), **Anbieterstatus gekündigt** (wird einmalig gesendet, wenn die Website den Anbieterstatus kündigt und das Konto sperrt), **Bankdaten von der Website gespeichert** (wird an einen Anbieter mit gekündigtem Status gesendet, jedes Mal wenn die Website seine Bankdaten speichert), **Antrag eingegangen** und **Neuer Antrag (Admin)**.
+- **Transfer-E-Mails (Pro).** Diese werden vom Transfer-Ablauf gesendet. Sie haben keinen Schalter **Aktiviert** und ihr Text wird nicht auf dieser Seite bearbeitet: **Überschneidung durch Flugverspätung (Anbieter)** und **Überschneidung durch Flugverspätung (Admin)** (eine gemeldete Flugverspätung überschneidet sich mit der nächsten Buchung des Fahrzeugs), **Fahrzeugwechsel (Kunde)** (fragt den Kunden nach dem Ersatzfahrzeug), **Fahrzeugwechsel (Anbieter und Administrator)** (die Antwort des Kunden oder die Bestätigung des Teams) und **Kunden anrufen (Anbieter und Administrator)** (weniger als zwei Stunden bis zur Übergabe und der Kunde hat nicht zugestimmt).
 
 ### 4. E-Mail-Vorschau
 Siehe unten.
@@ -56,20 +65,26 @@ Siehe unten.
 
 ## 🔍 E-Mail-Vorschau & Tests
 
-Mit dem Tab **E-Mail-Vorschau** prüfst du den aktuellen Stand der Templates:
-- **Live-Vorschau:** Zeigt, wie die E-Mail im Posteingang des Kunden erscheinen wird.
-- **Test senden:** Wähle ein bestimmtes Template aus und sende eine „Test-E-Mail“ an eine beliebige Adresse, um die Zustellung zu prüfen.
+Nutze den Tab **E-Mail-Vorschau**, um den aktuellen Stand der Templates zu prüfen:
+- **Live-Vorschau:** Zeigt, wie die E-Mail im Posteingang des Kunden aussehen wird.
+- **Test senden:** Wähle ein bestimmtes Template aus und sende eine „Test-E-Mail“ an eine beliebige Adresse, um die Zustellung zu überprüfen.
+
+---
+
+## 🎨 Boxen und Buttons in Templates
+
+Template-Inhalte können Boxen (`div`), Links im Button-Stil (die Klasse `cta-button`) und Kleingedrucktes verwenden. Sie behalten ihre Klasse und ihren Stil in der E-Mail, sodass ein Button oder eine Infobox wie gestaltet angezeigt wird und nicht als einfacher Link. Skripte, Event-Handler und Skript-Adressen werden weiterhin entfernt. Entwickler können das erlaubte HTML mit dem Filter `mhmrentiva_email_layout_allowed_html` erweitern (siehe [Hooks und Filter](../04-developer/core/hooks-and-filters.md)).
 
 ---
 
 ## 🏷️ Verfügbare dynamische Tags (Platzhalter)
 
-Füge die folgenden Codes in `{}`-Klammern in den Template-Inhalt ein, damit Daten automatisch eingesetzt werden. Die Tag-Liste wird außerdem über jedem Tab angezeigt. Die vollständige Liste findest du auf der Seite [E-Mails & Benachrichtigungen](./emails.md):
+Füge die folgenden Codes in `{}`-Klammern in den Template-Inhalt ein, damit die Daten automatisch eingesetzt werden. Die Tag-Liste wird außerdem oberhalb jedes Tabs angezeigt. Die vollständige Liste findest du auf der Seite [E-Mails & Benachrichtigungen](./emails.md):
 - `{booking_id}`: Buchungsnummer.
 - `{vehicle_title}`: Fahrzeugname.
 - `{pickup_date}` / `{dropoff_date}`: Daten.
 - `{pickup_time}` / `{return_time}`: Uhrzeiten.
-- `{pickup_datetime}` / `{return_datetime}`: Datum und Uhrzeit zusammen (nur Datum, wenn keine Uhrzeit gespeichert ist).
+- `{pickup_datetime}` / `{return_datetime}`: Datum und Uhrzeit zusammen (nur das Datum, wenn keine Uhrzeit gespeichert ist).
 - `{total_price}`: Gesamtbetrag.
 - `{contact_name}` / `{salutation_name}`: Kundenname; der zweite ist für Anreden gedacht und gibt „geschätzter Kunde“ aus, wenn kein Name vorhanden ist.
 - `{site_name}`: Der Name deiner Website.
@@ -78,7 +93,7 @@ Füge die folgenden Codes in `{}`-Klammern in den Template-Inhalt ein, damit Dat
 
 ## ✉️ Eine E-Mail aus einer Buchung an einen Kunden senden
 
-Auf der Bearbeitungsseite einer Buchung kannst du in der Box **E-Mail an Kunden senden** einen Typ auswählen – Buchungsbestätigung, Buchungserinnerung, Buchungsstornierung oder Individuelle Nachricht. Betreff und Text werden hier aus dem Template befüllt, und du kannst sie vor dem Senden ändern. Ein unverändertes Template wird genau wie die automatische E-Mail versendet; änderst du den Betreff, wird er zum Titel der E-Mail. Ist der Versand deaktiviert oder der Testmodus aktiv, weist dich die Box darauf hin; hat der Kunde Benachrichtigungen deaktiviert, wird ein Hinweis hinzugefügt. Der Versand wird im Buchungsverlauf protokolliert.
+Auf der Bearbeitungsseite einer Buchung kannst du in der Box **E-Mail an Kunden senden** einen Typ auswählen – Buchungsbestätigung, Buchungserinnerung, Buchungsstornierung oder individuelle Nachricht. Betreff und Inhalt werden hier aus dem Template befüllt und du kannst sie vor dem Senden ändern. Ein unverändertes Template wird genau wie die automatische E-Mail versendet; wenn du den Betreff änderst, wird dieser zum Titel der E-Mail. Ist das Senden deaktiviert oder der Testmodus aktiv, weist dich die Box darauf hin; hat der Kunde Benachrichtigungen deaktiviert, wird ein Hinweis hinzugefügt. Der Versand wird im Buchungsverlauf protokolliert.
 
 ---
 
@@ -89,13 +104,14 @@ Auf der Bearbeitungsseite einer Buchung kannst du in der Box **E-Mail an Kunden 
 ---
 
 ### Zusammenfassung des Abschnitts
-- Starte mit einem professionellen E-Mail-Design auf Basis des **Gold Standard**.
+- Starte mit einem professionellen E-Mail-Design mithilfe des **Gold-Standards**.
 - Personalisiere Nachrichten mit **dynamischen Tags**.
 - Nutze das **Vorschau-Werkzeug**, um Fehler vor der Veröffentlichung zu beheben.
 
 ### Änderungsprotokoll
 | Datum | Version | Hinweis |
 | :--- | :--- | :--- |
-| 18.11.2026 | 6.4.0 | Template-Typen, Datum-und-Uhrzeit-Tags, `{salutation_name}`, Betreff „Booking Received“ für neue Buchungen, Erstattungs-E-Mails für manuelle Auszahlungen und die Box „E-Mail an Kunden senden“ dokumentiert. |
+| 01.12.2026 | 6.5.0 | Vier E-Mails zur Restzahlung, Boxen und Buttons in Templates sowie die Platzhalterliste für Anbieter hinzugefügt. |
+| 18.11.2026 | 6.4.0 | Template-Typen, Datum-und-Uhrzeit-Tags, `{salutation_name}`, Betreff „Buchung eingegangen“ für neue Buchungen, Erstattungs-E-Mails für manuell ausgezahlte Erstattungen und die Box „E-Mail an Kunden senden“ dokumentiert. |
 | 23.04.2026 | 4.27.2 | Englische Übersetzung hinzugefügt. |
-| 19.03.2026 | 4.21.2 | Dokumentation zu Benachrichtigungs-Templates mit 4 Tabs und Details zum Vorschau-Werkzeug erstellt. |
+| 19.03.2026 | 4.21.2 | Dokumentation der Benachrichtigungs-Templates mit 4 Tabs und Details zum Vorschau-Werkzeug erstellt. |

@@ -35,7 +35,7 @@ The Ledger is the single source of truth for all financial data in the system.
 ### Entry Types
 | Type | Direction | Description |
 |---|---|---|
-| `commission_credit` | `+` | Earnings from a completed booking. |
+| `commission_credit` | `+` | Earnings from one paid order of a booking, written when the order is Processing (cash on delivery: Completed). |
 | `payout_debit` | `−` | Balance reduction from an approved payout request. |
 | `refund` | `−` | Refund from a cancelled booking. |
 
@@ -46,6 +46,16 @@ The Ledger is the single source of truth for all financial data in the system.
 - **A refund reverses the credit it follows.** A refund is deducted from the vendor whose credit it reverses, at that credit's commission rate, even if the vehicle later changed hands.
 - **No credit, no debit.** A refund on an order that was never paid (for example a bank transfer refunded while it was still processing) writes nothing and the vendor is not debited. If the order is paid later, the credit and the refund are written together, at the credit's commission rate; a bank-transfer order refunded in full before it is paid leaves nothing on the vendor's account.
 - **The vendor profile badge** is updated when a rental is completed.
+
+### Credit status
+
+| Status | Meaning |
+|---|---|
+| `pending` | Just written. Shown as **Pending (clearing)** in the vendor panel; not payable yet. |
+| `cleared` | An hourly job clears a credit 7 days after it was written. Only cleared credits count in the **Available balance**. |
+| `held` | The order stopped being paid without a full refund. No balance, pending figure, earnings total or payout counts it; the vendor panel shows **On hold**. You release it, or refund the order in WooCommerce (a full refund releases it by itself). |
+
+See [Vendor Management](/docs/vendor/vendor-management#commission-and-the-remainder) for when a credit is written and how the notice works.
 
 :::info Changed in Pro 6.5.0
 Before 6.5.0 the commission could be credited to the customer who made the booking, and a refund on the site's own vehicle could debit the customer. Rows written before the update are not corrected.
@@ -113,6 +123,7 @@ $balance = Ledger::get_balance($vendor_id);
 ## Changelog
 | Date | Version | Note |
 |---|---|---|
+| 01.12.2026 | Pro 6.7.0 | Credit written per paid order at Processing; the `held` status documented. |
 | 18.11.2026 | Pro 6.5.0 | Commission credited to the vehicle's owner, refunds against the original credit, no row for the site's own fleet documented. |
 | 23.04.2026 | 4.27.2 | English translation added. |
 | 19.03.2026 | 4.21.2 | Model B Engine, Atomic Transactions, and SaaS isolation details added. |

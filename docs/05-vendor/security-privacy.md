@@ -23,37 +23,33 @@ Vendor data is protected by four main layers, from the database level to the app
 
 ---
 
-## 🔒 1. Financial Data Encryption (IBAN Security)
+## 🔒 1. Financial Data Encryption (IBAN and documents)
 
-Vendors' IBAN data is never stored as plain text in the database.
+Vendors' IBANs and identity documents are never stored as plain text.
 
-### AES-256-CBC Encryption
-- **Algorithm:** Industry-standard `AES-256-CBC`.
-- **Key Management:** Keys derived from WordPress `AUTH_KEY` and `SECURE_AUTH_SALT` constants.
-- **Fail-Safe:** If the encryption library (OpenSSL) is not available, the system returns an empty value and stops the save to prevent data leakage.
+- **Cipher:** modern authenticated encryption (XChaCha20-Poly1305). A value is tied to its owner and field, so it cannot be copied to another record and still open. IBANs stored by Rentiva before 6.3.0 were converted on update; one that could not be converted is listed in a notice, and the vendor enters it again under **My profile** (you approve it).
+- **Key:** by default derived from the WordPress keys (salts). You can add a key of your own: define `MHM_RENTIVA_SENSITIVE_KEY` in `wp-config.php` (a base64-encoded 32-byte value). While none is set, the Vendor Management page shows a notice with a ready-made line. Add it once, above "That's all, stop editing!", and do not change the WordPress keys in the same edit. **Got it, do not show this again** hides the notice for you when your salts live in `wp-config.php`; the advice stays under **Tools > Site Health**.
+- **Keep the line.** Data saved with the key cannot be read without it. If the key is missing or different you see an error notice and IBANs and documents cannot be read; putting the previous value back fixes it, defining a new key recovers nothing. Move the line together with the WordPress keys when you move the site.
+- **Viewing is recorded.** The IBAN is masked everywhere; **Show** on the vendor's page or in the approval window reveals it, and every reveal, every document opening, IBAN decision, payout decision and commission change is written to an audit log with the administrator and the time.
+- **Documents** are kept in private storage, not in the public media library.
 
-```php
-// VendorApplicationManager::encrypt_iban();
-// Encrypted data is stored using base64_encode().
-```
-
-:::warning Critical Warning
-Changing the security keys in `wp-config.php` renders all existing encrypted IBAN data unreadable. These keys must always be backed up.
+:::warning Keys
+If you rely on the WordPress keys only, changing them in `wp-config.php` makes existing IBANs and documents unreadable. Back the keys up, or define `MHM_RENTIVA_SENSITIVE_KEY`.
 :::
 
 ---
 
 ## 🚦 2. High-Criticality Field Change Approval
 
-Changes to critical fields such as IBAN by the vendor do not take effect immediately — an **Admin Approval Process** is triggered.
+A vendor cannot change the IBAN on their own; an **Admin Approval Process** applies.
 
 ### IBAN Change Workflow
-1. **Request:** The vendor enters a new IBAN.
-2. **Temporary Storage:** The new IBAN is encrypted and stored in the `_mhmrentiva_pending_iban` meta field.
-3. **Admin Notification:** A counter badge appears in the admin panel.
-4. **Approve/Reject:** If the admin approves, the temporary IBAN is moved to the main IBAN field. If rejected, the temporary data is deleted and the vendor receives an email.
+1. **Request:** in the vendor panel (**My profile > Payout account**) the vendor enters the new IBAN and asks for a code.
+2. **Code:** a 6-digit code is e-mailed to the account's address (valid for 15 minutes, single use). The vendor enters it to send the request. While the account's e-mail address was changed in the last 72 hours, no request is accepted.
+3. **Waiting:** the new IBAN is stored encrypted as a pending request; payouts keep going to the IBAN on record. You and the vendor are e-mailed.
+4. **Decision:** under **Vendor Management > IBAN Requests** you approve or reject it. The vendor is e-mailed the result.
 
----
+**Reset the IBAN** on the vendor's page removes the IBAN (the vendor is e-mailed) and the vendor enters a new one the same way. For a cancelled account you enter the bank details yourself.
 
 ## 📁 3. Data & Media Isolation
 
@@ -87,12 +83,13 @@ Logs can be monitored from the **System Logs** section of the admin panel and ar
 | **Masking** | Privacy | Only the last 4 digits of IBANs are shown in the UI. |
 
 ## Section Summary
-- IBAN data is stored encrypted with `AES-256-CBC`.
+- IBANs and identity documents are stored encrypted, optionally with a key of your own in `wp-config.php`.
 - Critical changes are subject to admin approval.
 - Multi-layer isolation keeps vendor data separated from one another.
 
 ## Changelog
 | Date | Version | Note |
 |---|---|---|
+| 01.12.2026 | Pro 6.7.0 | Encryption, the optional `MHM_RENTIVA_SENSITIVE_KEY`, the vendor-side IBAN change with an e-mailed code and the audit log documented. |
 | 23.04.2026 | 4.27.2 | English translation added. |
 | 19.03.2026 | 4.21.2 | Data encryption, IBAN approval workflow, and media isolation details added. |

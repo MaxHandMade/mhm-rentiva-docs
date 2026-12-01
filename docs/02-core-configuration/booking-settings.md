@@ -25,6 +25,7 @@ The lifecycle and operational lead times of bookings are managed here.
 - **Cancellation Deadline (Hours):** Defines how many hours before the booking start time the customer retains the right to cancel (e.g., 24 Hours).
 - **Payment Deadline (Minutes):** The time allowed to complete payment after a booking is created. Entering `0` disables the time limit.
 - **Enable Auto-Cancel:** Automatically moves bookings whose payment period has expired to "Cancelled" status.
+- **Remaining payment:** How the rest of a deposit booking is collected. **At pickup** (default) works as before. **Online, by the end of the free cancellation period** makes the customer pay the rest through a payment link before free cancellation ends; a booking still unpaid at that deadline is cancelled and the deposit is not refunded. Saving the setting as Online shows a notice that explains what changes. Bookings that already exist keep the terms they were made under. See [Remaining Payment](./payments.md#remaining-payment).
 - **Buffer Time (Minutes):** A "preparation and cleaning" gap inserted between two bookings. During this period the vehicle appears as busy in the calendar.
 
 ---
@@ -43,6 +44,8 @@ Controls the automatic email notifications sent at critical steps in the process
 - **Send Reminder Emails:** Sends the customer a reminder email before the booking start time.
 - **Admin Notifications:** Sends the site administrator an email notification when a new booking is created.
 - **Send Auto-Cancel Email:** Notifies the customer when a booking is cancelled automatically due to payment timeout.
+
+The four e-mails of the online remaining payment flow have their own **Enabled** switches on the [Notification Templates](./notification-templates.md) page.
 
 ---
 
@@ -79,6 +82,7 @@ The "Auto-Cancel" and "Reminder Emails" features require the WordPress Cron syst
 ### Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
+| 01.12.2026 | 6.5.0 | Remaining payment setting added. |
 | 18.11.2026 | 6.4.0 | Rental agreement section added. |
 | 23.04.2026 | 4.27.2 | English translation added. |
 | 19.03.2026 | 4.21.2 | Booking Management documentation updated based on panel screenshot and code analysis. |

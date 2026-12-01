@@ -18,19 +18,19 @@ El sistema gestiona los pagos a través de dos canales principales:
 
 ### 1. Pagos en la parte pública (cliente)
 Todas las transacciones de alquiler que realizan los clientes en tu web pasan por el carrito de **WooCommerce**.
-- **Proceso:** El cliente selecciona un vehículo > establece las fechas > hace clic en «Alquilar ahora» > el producto se añade al carrito > se introducen los datos de la tarjeta en la página de pago.
-- **Nota importante:** Cuando el cliente completa el pago, el pedido de WooCommerce pasa a «En proceso» o «Completado»; en consecuencia, la reserva de Rentiva se marca automáticamente como «Confirmado».
-- **Invitados:** Un visitante que no ha iniciado sesión puede reservar sin cuenta. El formulario de reserva no pide nada más; el nombre, el correo electrónico y el teléfono de los datos de facturación de la página de pago se guardan en la reserva.
+- **Proceso:** El cliente selecciona un vehículo > fija las fechas > hace clic en «Alquilar ahora» > el producto se añade al carrito > introduce los datos de la tarjeta en la página de pago.
+- **Nota importante:** Cuando el cliente completa el pago, el pedido de WooCommerce pasa a «En proceso» o «Completado»; en consecuencia, la reserva de Rentiva se establece automáticamente como «Confirmado».
+- **Invitados:** Un visitante que no ha iniciado sesión puede reservar sin cuenta. El formulario de reserva no pide nada adicional; el nombre, el correo electrónico y el teléfono de los datos de facturación de la página de pago se guardan en la reserva.
 
 ### 2. Aspecto del carrito y de la página de pago
 
-Las páginas del carrito y de pago muestran los pasos de la reserva y un resumen del alquiler (vehículo, fechas, desglose del precio) encima del formulario de WooCommerce. Los importes se etiquetan según lo que paga el cliente:
+Las páginas de carrito y de pago muestran los pasos de la reserva y un resumen del alquiler (vehículo, fechas, desglose del precio) encima del formulario de WooCommerce. Los importes se etiquetan según lo que paga el cliente:
 
 | Dónde | Etiqueta | Significado |
 | :--- | :--- | :--- |
 | Carrito y página de pago | **A pagar ahora** | El importe que se cobra ahora (el anticipo o el precio completo). |
-| Resumen de la reserva | **A pagar en la recogida** | El importe restante que se paga cuando se entrega el vehículo. |
-| Página de agradecimiento | **Anticipo pagado** / **Anticipo por enviar** | La fila del anticipo refleja el estado del dinero: pago recibido o transferencia bancaria aún pendiente de enviar. |
+| Resumen de la reserva | **A pagar en la recogida** | El importe restante que se paga cuando se entrega el vehículo. Cuando el importe restante se paga en línea, esta fila muestra en su lugar, por ejemplo, **En línea antes del 24 de diciembre de 2026 a las 10:00**. |
+| Página de agradecimiento | **Anticipo pagado** / **Anticipo a enviar** | La fila del anticipo refleja el estado del dinero: pago recibido o transferencia bancaria aún pendiente de enviar. |
 
 ### 3. Página de carrito clásica
 
@@ -38,45 +38,119 @@ Cuando el carrito contiene un alquiler, Rentiva muestra las páginas de carrito 
 
 - **Ajuste:** MHM Rentiva > Ajustes > pestaña Pago > **Página de carrito clásica** (activado por defecto). Desactívalo solo si has personalizado el propio bloque Carrito.
 - El carrito clásico se mantiene hasta que se vacía ese carrito.
-- Si tu página de carrito o de pago usa un bloque, un administrador ve un aviso en las pantallas de Rentiva y en la página Plugins que lo explica. Haz clic en **Entendido, no volver a mostrar** para ocultarlo; la elección se guarda para cada administrador.
+- Si tu página de carrito o de pago usa un bloque, un administrador ve un aviso en las pantallas de Rentiva y en la página Plugins que lo explica. Haz clic en **Entendido, no volver a mostrar esto** para ocultarlo; la elección se guarda por administrador.
 - Con el ajuste desactivado, el bloque Finalizar compra puede seguir mostrando todos los métodos de pago para un alquiler, pero un método que no está permitido para alquileres (ver más abajo) se rechaza al elegirlo.
 
-### 4. El pago contra reembolso no se ofrece para alquileres
+### 4. El contra reembolso no se ofrece para alquileres
 
-El método **Contra reembolso** de WooCommerce nunca se ofrece para un alquiler: un anticipo pagado en la puerta no es un anticipo, y lo que queda se paga de todos modos en la recogida. Esto se aplica a cualquier carrito que contenga una reserva, incluido un carrito mixto (un pedido tiene un único método de pago). El ajuste de contra reembolso de tu tienda no se modifica, así que los pedidos solo de la tienda lo mantienen.
+El método **Contra reembolso** de WooCommerce nunca se ofrece para un alquiler: un anticipo pagado en la puerta no es un anticipo, y lo restante se paga de todos modos en la recogida. Esto se aplica a cualquier carrito que contenga una reserva, incluido un carrito mixto (un pedido tiene un solo método de pago). El ajuste de contra reembolso de tu tienda no se modifica, así que los pedidos solo de la tienda lo conservan.
 
-- Si el contra reembolso es el único método activado, el cliente ve: «El pago contra reembolso no se ofrece para alquileres y todavía no hay ningún otro método de pago configurado. Ponte en contacto con nosotros para completar tu reserva.» Activa otro método (tarjeta, transferencia bancaria) en WooCommerce > Ajustes > Pagos.
-- Si aun así se elige el método (por ejemplo, en el bloque Finalizar compra con el ajuste de carrito clásico desactivado), se rechaza con «El pago contra reembolso no está disponible para una reserva. Elige otro método de pago.» y no se crea ninguna reserva.
+- Si el contra reembolso es el único método activado, el cliente ve: «El contra reembolso no se ofrece para alquileres y todavía no hay ningún otro método de pago configurado. Ponte en contacto con nosotros para completar tu reserva.» Activa otro método (tarjeta, transferencia bancaria) en WooCommerce > Ajustes > Pagos.
+- Si aun así se elige este método (por ejemplo, en el bloque Finalizar compra con el ajuste de carrito clásico desactivado), se rechaza con «El contra reembolso no está disponible para una reserva. Elige otro método de pago.» y no se crea ninguna reserva.
 
 ### 5. Oferta de cuenta para invitados
 
-Mientras haya un alquiler en el carrito, un invitado ve la casilla «¿Crear una cuenta?» de WooCommerce en la página de pago, aunque el ajuste de tu tienda para crear cuentas al finalizar la compra esté desactivado. Ese ajuste de la tienda no se modifica y los demás carritos lo siguen. Un invitado que crea una cuenta ve la reserva en **Mi cuenta**; un invitado que no la crea no tiene página Mi cuenta, así que la página de agradecimiento y los correos electrónicos son donde ve la reserva.
+Mientras haya un alquiler en el carrito, un invitado ve la casilla «¿Crear una cuenta?» de WooCommerce en la página de pago, aunque el ajuste de tu tienda para crear cuentas al finalizar la compra esté desactivado. Ese ajuste de la tienda no se modifica y los demás carritos lo siguen. Un invitado que crea una cuenta ve la reserva en **Mi cuenta**; un invitado que no la crea no tiene página Mi cuenta, así que ve la reserva en la página de agradecimiento y en los correos electrónicos.
 
 ### 6. Elegir de nuevo el mismo vehículo
 
-Si el mismo vehículo se envía de nuevo al carrito con fechas que se solapan (por ejemplo, el cliente pulsa el botón Atrás del navegador y vuelve a hacer clic en «Alquilar ahora»), la nueva elección **sustituye** a la línea anterior en lugar de añadirse junto a ella. El cliente ve: «Tu carrito ya contenía "Vehículo" para fechas que se solapan. Ahora contiene tu última elección (fecha - fecha).» El importe no se duplica. Un vehículo distinto, o fechas consecutivas (un alquiler se devuelve cuando se recoge el siguiente), se mantienen como líneas separadas.
+Si el mismo vehículo se vuelve a enviar al carrito con fechas que se solapan (por ejemplo, el cliente pulsa el botón Atrás del navegador y vuelve a hacer clic en «Alquilar ahora»), la nueva elección **sustituye** a la línea anterior en lugar de añadirse junto a ella. El cliente ve: «Tu carrito ya contenía "Vehículo" para fechas que se solapan. Ahora contiene tu última elección (fecha - fecha).» El importe no se duplica. Un vehículo distinto, o fechas consecutivas (un alquiler se devuelve cuando se recoge el siguiente), se mantienen como líneas separadas.
 
-Si aun así un carrito acaba conteniendo el mismo vehículo dos veces para fechas que se solapan, la página de pago no culpa a otro cliente; indica: «Tu carrito contiene "Vehículo" más de una vez para fechas que se solapan. Elimina la línea sobrante para continuar.»
+Si aun así un carrito acaba conteniendo el mismo vehículo dos veces para fechas que se solapan, la página de pago no culpa a otro cliente; dice: «Tu carrito contiene "Vehículo" más de una vez para fechas que se solapan. Elimina la línea sobrante para continuar.»
 
 Cuando dos clientes compiten por las mismas fechas, el que pierde ve un único mensaje indicando que el vehículo ya no está disponible para esas fechas. En la página del carrito se elimina la línea y se muestra ese motivo.
 
-### 7. Pagos en la administración y fuera de línea
+### 7. Pagos desde la administración y fuera de línea
 Se usan para las reservas creadas manualmente desde el panel de administración.
 - **Cobro en efectivo:** Si cobras en efectivo al entregar el vehículo, puedes marcarlo como «Pago fuera de línea» desde los detalles de la reserva.
-- **Transferencia bancaria:** Funciona integrada con el método «BACS» (transferencia bancaria) de WooCommerce. Tras un pedido por transferencia, la página de agradecimiento muestra una tarjeta **Tu transferencia** con el número de pedido como referencia, el importe que hay que enviar (el total del pedido tal como lo cobra WooCommerce, incluidos impuestos, cupones y cargos) y el importe a pagar en la recogida. Un cliente que ha iniciado sesión sube el comprobante de la transferencia desde la reserva en Mi cuenta (**Subir comprobante**); a un invitado se le pide que envíe el comprobante por correo electrónico, con el número de pedido, a la dirección de correo de la tienda. La reserva se confirma en cuanto apruebas el pago.
-- **Pedidos sin pagar:** Un pedido que no tiene ninguna reserva detrás (por ejemplo, una página de pago que se interrumpió) no se puede pagar, así que no puede llegar dinero sin una reserva.
+- **Transferencia bancaria:** Funciona integrada con el método «BACS» (transferencia bancaria) de WooCommerce. Tras un pedido por transferencia, la página de agradecimiento muestra una tarjeta **Tu transferencia** con el número de pedido como referencia, el importe a enviar (el total del pedido tal como lo cobra WooCommerce, incluidos impuestos, cupones y cargos) y el importe a pagar en la recogida. Un cliente con sesión iniciada sube el justificante de la transferencia desde la reserva en Mi cuenta (**Subir comprobante**); a un invitado se le pide que envíe el justificante por correo electrónico, con el número de pedido, a la dirección de correo de la tienda. La reserva se confirma cuando apruebas el pago.
+- **Pedidos no pagados:** Un pedido que no tiene una reserva detrás (por ejemplo, una página de pago que se interrumpió) no se puede pagar, así que no puede llegar dinero sin una reserva.
 
 ---
 
-## 💰 Sistema de anticipos
+## 💰 Sistema de anticipo
 
-MHM Rentiva incluye una lógica avanzada de anticipos (pago por adelantado).
-- **Configuración:** Establece el anticipo por vehículo o para todo el sitio en MHM Rentiva > Ajustes > pestaña Pago: **Tipo de pago del alquiler** (*Pago completo obligatorio* o *Anticipo (porcentaje)*) y **Porcentaje de anticipo (%)**. Un vehículo con su propio porcentaje de anticipo usa ese porcentaje en su lugar. El anticipo predeterminado para todo el sitio es del 10 %.
-- **Cómo funciona:** Si el coste total del alquiler del vehículo es 1000 y el anticipo está configurado en el 20 %, solo se refleja 200 en el carrito de WooCommerce. Los 800 restantes aparecen como **A pagar en la recogida**.
+MHM Rentiva incluye una lógica avanzada de anticipo (pago por adelantado).
+- **Configuración:** Establece el anticipo por vehículo o para todo el sitio en MHM Rentiva > Ajustes > pestaña Pago: **Tipo de pago del alquiler** (*Pago completo obligatorio* o *Anticipo (porcentaje)*) y **Porcentaje de anticipo (%)**. Un vehículo con su propio porcentaje de anticipo usa ese porcentaje en su lugar. El anticipo por defecto para todo el sitio es del 10 %.
+- **Cómo funciona:** Si el coste total del alquiler del vehículo es 1000 y el anticipo está configurado al 20 %, solo se reflejan 200 en el carrito de WooCommerce. Los 800 restantes aparecen como **A pagar en la recogida**, o como **En línea antes del 24 de diciembre de 2026 a las 10:00** cuando el importe restante se paga en línea (ver más abajo).
+- **Las dos partes siempre suman el total.** El importe restante es el total menos el anticipo, así que una reserva con anticipo nunca cuesta ni un céntimo más que su total.
 
 :::tip Nota para desarrolladores
-Para los cálculos del anticipo se usa la clase `DepositCalculator::calculate_deposit()`. Esta clase también tiene en cuenta los servicios adicionales y los impuestos.
+La clase `DepositCalculator::calculate_deposit()` se usa para los cálculos del anticipo. Esta clase también tiene en cuenta los servicios adicionales y los impuestos.
 :::
+
+---
+
+## ⏰ Pago restante: en la recogida o en línea {#remaining-payment}
+
+En una reserva con anticipo, **Pago restante** determina cómo se cobra el resto. Configúralo en **MHM Rentiva > Ajustes > Gestión de reservas**, en **Ajustes de gestión de tiempos**.
+
+| Opción | Qué ocurre |
+| :--- | :--- |
+| **En la recogida** (por defecto) | El cliente paga el importe restante cuando se le entrega el vehículo. Así es como Rentiva ha funcionado siempre. |
+| **En línea, antes de que termine el periodo de cancelación gratuita** | El cliente paga el importe restante a través de tu web, mediante un enlace de pago, antes de que termine la cancelación gratuita. Si no lo ha pagado para entonces, la reserva se cancela y el anticipo no se reembolsa. |
+
+El periodo de cancelación gratuita es el **Plazo de cancelación (horas)** de la misma sección. El plazo de pago vence ese número de horas antes de la recogida.
+
+Cuando guardas el ajuste como **En línea**, un aviso enumera lo que cambia: ya no puedes marcar un importe restante como pagado en efectivo para tus propios vehículos (se paga mediante un enlace de pago), las reservas manuales de estos vehículos se crean por el importe completo con un enlace de pago en lugar de un pago fuera de línea, y la opción de anticipo no se ofrece cuando faltan menos del periodo de cancelación más 24 horas para la recogida.
+
+:::info Las reservas existentes no cambian
+Una reserva registra sus condiciones de pago restante al crearse: la política, las horas de cancelación gratuita y el plazo. Cambiar el ajuste más adelante no afecta a las reservas que ya existen. Las reservas hechas antes de la 6.5.0 se pagan en la recogida, como antes. No se ejecuta ningún paso en la base de datos al actualizar.
+:::
+
+### Qué ve el cliente
+
+- **Página del vehículo:** la línea del anticipo dice «Se paga al reservar; el resto, en línea antes de que termine el periodo de cancelación gratuita».
+- **Carrito y página de pago:** la fila que antes mostraba **A pagar en la recogida** muestra, por ejemplo, **En línea antes del 24 de diciembre de 2026 a las 10:00**, con una frase debajo: «Si el resto no se paga antes del 24 de diciembre de 2026 a las 10:00, la reserva se cancela y el anticipo no se reembolsa.» El resumen de la reserva, la tarjeta de transferencia bancaria y el correo de confirmación usan la misma redacción.
+- **Mi cuenta:** la reserva muestra la fecha límite de pago y un botón **Pagar el importe restante**. Este abre un pedido de WooCommerce por el importe pendiente, que se paga con cualquier método de pago activo en tu web.
+- **Correo electrónico:** se envía un recordatorio con el importe y el enlace de pago 24 horas antes del plazo.
+
+Solo se ofrece un anticipo cuando hay tiempo para pagar el resto: cuando faltan menos de las horas de cancelación gratuita más 24 horas para la recogida, el cliente paga el importe completo.
+
+### Qué puedes hacer como administrador
+
+En la pantalla de edición de la reserva, en la caja **Gestión de pagos**:
+
+- **Enviar enlace de pago** envía al cliente por correo electrónico el enlace del importe restante, en cualquier momento.
+- **Cancelar sin reembolso** aparece cuando el plazo del cliente ha vencido y el importe restante sigue sin pagar. Introduce el motivo (es obligatorio y se guarda en el historial de la reserva) y confirma. Al cliente no se le reembolsa nada y recibe el mismo correo que en la cancelación automática.
+- **Marcar como pagado**, **Procesar importe restante** y la subida del comprobante por parte del cliente no se ofrecen en estas reservas, porque todos los pagos pasan por un pedido de WooCommerce. Tampoco se ofrece aprobar un justificante de transferencia bancaria.
+
+Rentiva también muestra avisos en su lista de reservas y en el escritorio para los casos que requieren tu atención: una deuda sin pagar después de entregar el vehículo, una retención que venció sin pago, un pago que llegó después de la cancelación, una transferencia bancaria todavía pendiente después del plazo y una reserva introducida a mano que nadie ha pagado. Cada aviso enlaza a las reservas correspondientes.
+
+### Qué ocurre al vencer el plazo
+
+- Una reserva que todavía debe el importe restante se **cancela sin reembolso**, y solo antes de la recogida. Lo que el cliente pagó se conserva y el cliente recibe el correo de cancelación.
+- **Una transferencia bancaria en espera aplaza la cancelación.** Un pedido que espera en WooCommerce como **En espera** (una transferencia que aún no has confirmado) no se cancela por ti: confirma la transferencia o usa **Cancelar sin reembolso**. Un pedido que solo está **Pendiente** no la aplaza.
+- Una reserva **no la cancela el sistema** cuando se ha modificado sin que el cliente lo pidiera (cambiaste la recogida, le recalculaste el precio o la reabriste tras una cancelación). Se avisa al cliente por correo electrónico y dispone de al menos 24 horas para pagar o cancelar sin coste. Después, la decisión es tuya.
+- Una reserva cuyos pagos no se pueden distinguir (un pedido que también contiene otros artículos, pagos en más de una moneda o registros que no coinciden) se deja retenida para ti en lugar de cancelarse, y no se hace ningún reembolso automáticamente. Resuélvelo en WooCommerce.
+- **Un pago que llega después de la cancelación no se aplica** y no reabre la reserva. Verás una advertencia en la reserva con **Reembolsar este pago** y **Reabrir la reserva**, y al cliente se le informa por correo electrónico de que el pago se está revisando.
+
+### Se paga por separado
+
+Una reserva cuyo importe restante se paga en línea se paga sola:
+
+- No se puede añadir a un carrito que contenga otros artículos, y no se puede añadir nada más junto a ella. El cliente ve «Esta reserva se paga por separado. Completa o elimina primero los demás artículos de tu carrito y vuelve a añadir esta reserva.»
+- **Por ahora no se pueden usar cupones** con ella: «No se pueden usar cupones con una reserva cuyo resto se paga en línea antes de un plazo.»
+
+### Correos electrónicos
+
+Cuatro correos para el cliente forman parte de este flujo. Cada uno tiene su propio interruptor **Activado** en **MHM Rentiva > Ajustes > Plantillas de aviso** (su texto no se edita ahí): **Recordatorio del pago restante (cliente)**, **Cancelada: pago restante no recibido (cliente)**, **Reserva modificada: pago restante (cliente)** y **Pago recibido después de la cancelación (cliente)**. El correo del enlace de pago, **Enlace de pago del importe restante (cliente)**, se envía cuando pulsas **Enviar enlace de pago**. Consulta [Plantillas de aviso](./notification-templates.md).
+
+:::info Rentiva Pro
+Con Rentiva Pro 6.7.0, el vehículo de un vendedor siempre cobra el importe restante en línea, diga lo que diga este ajuste. Consulta las páginas de vendedores para ver qué ven los vendedores y sus clientes.
+:::
+
+---
+
+## 🔁 Detalles de pago que conviene conocer
+
+- **Una tarjeta rechazada no cancela la reserva.** La reserva queda a la espera del pago y el cliente puede volver a pagar con el enlace **Pagar** de WooCommerce. Solo se cancela automáticamente si no llega ningún pago dentro del **Plazo de pago (minutos)** (consulta [Ajustes de reservas](./booking-settings.md)).
+- **Una transferencia reservada demasiado tarde para un anticipo** (Pro): cuando el importe restante del vehículo se paga en línea, una transferencia cuyo inicio está a menos de las horas de cancelación gratuita más 24 horas se paga por completo, igual que un alquiler. Esto incluye el vehículo de un vendedor, que siempre cobra el importe restante en línea.
+- **Mover una reserva a otro vehículo** mientras el pago de su anticipo sigue en curso (por ejemplo, una transferencia bancaria en espera) conserva las condiciones de pago de la reserva, y el importe restante no se pierde. Un cambio entre tus propios vehículos y vehículos de vendedores espera hasta que el pago se completa o su pedido se cancela.
+- **Un pedido de pago restante solo salda el saldo con dinero nuevo.** Un pago a través del enlace actual de la reserva, por el importe total adeudado, salda el saldo. Un enlace caducado, o un pedido que se vuelve a pagar después de un pago anterior, deja el saldo como está y muestra una advertencia en la reserva hasta que haces clic en **Lo he comprobado**.
+- **Tiendas que introducen los precios sin impuestos:** cuando se recalcula el precio de una reserva después de pagar su anticipo, el importe restante tiene en cuenta el impuesto del anticipo, y los reembolsos se cuentan sin su impuesto cuando Rentiva calcula cuánto dinero ha conservado.
+- **Una transferencia en el carrito** muestra su ruta y la hora de recogida, y ninguna fecha de devolución.
+- **La página de agradecimiento de un alquiler cancelado o reembolsado** ya no dice que se ha recibido la reserva ni muestra los datos bancarios para pagarla.
 
 ---
 
@@ -100,11 +174,13 @@ Todos los plugins compatibles con WooCommerce funcionan con Rentiva. Los más ut
 - **WooCommerce es obligatorio** para los pagos en la parte pública.
 - Los alquileres usan las páginas de carrito y de pago clásicas; el **contra reembolso** no se ofrece para alquileres.
 - La función **Anticipo** te permite cobrar pagos por adelantado.
-- Hay compatibilidad con pagos **Fuera de línea** para las reservas creadas manualmente.
+- Hay soporte para pagos **Fuera de línea** en las reservas creadas manualmente.
+- El ajuste **Pago restante** te permite cobrar el resto de un anticipo en línea, antes de que termine la cancelación gratuita.
 
 ### Registro de cambios
 | Fecha | Versión | Nota |
 | :--- | :--- | :--- |
+| 01.12.2026 | 6.5.0 | Se han añadido el ajuste de pago restante (En la recogida o En línea), qué ocurre al vencer el plazo, la regla de pago por separado y notas sobre tarjetas rechazadas, cambio de vehículo e impuestos. |
 | 18.11.2026 | 6.4.0 | Se han añadido el ajuste de página de carrito clásica, las etiquetas de la página de pago, la regla del contra reembolso, la oferta de cuenta para invitados y la tarjeta de transferencia bancaria. |
 | 23.04.2026 | 4.27.2 | Se ha añadido la traducción al inglés. |
 | 18.03.2026 | 4.21.2 | Contenido actualizado al modelo híbrido. |

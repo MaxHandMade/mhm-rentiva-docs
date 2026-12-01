@@ -1,7 +1,7 @@
 ---
 id: transfer-routes
-title: "Rutas de traslado y gestión de rutas"
-sidebar_label: "Rutas de traslado"
+title: "Rutas de transferencia y gestión de rutas"
+sidebar_label: "Rutas de transferencia"
 sidebar_position: 8
 slug: /features-usage/transfer-routes
 ---
@@ -10,80 +10,88 @@ slug: /features-usage/transfer-routes
 
 :::info Función Pro
 Esta página documenta una funcionalidad del complemento **MHM Rentiva Pro**. No forma parte de la edición gratuita
-Lite de WordPress.org y requiere tener Pro instalado junto a Lite, además de una licencia válida.
-Consulta [Ediciones: Lite frente a Pro](/docs/) para ver la división completa, o consigue Pro en [wpalemi.com/rentiva](https://wpalemi.com/rentiva/).
+Lite de WordPress.org y requiere tener Pro instalado junto con Lite, además de una licencia válida.
+Consulta [Ediciones — Lite vs Pro](/docs/) para ver la división completa, o consigue Pro en [wpalemi.com/rentiva](https://wpalemi.com/rentiva/).
 :::
 
-En Rutas de traslado defines las rutas principales de tu servicio de transferencia VIP y los precios de esas rutas. Accede desde **MHM Rentiva > Rutas de traslado**.
+Las rutas son las conexiones entre dos lugares, con el precio de recorrerlas. Las gestionas en la pestaña **Rutas** de la pantalla de ubicaciones: **MHM Rentiva > Ubicaciones** y, después, **Rutas**.
 
-Aquí creas las conexiones entre los puntos que definiste previamente en [Gestión de ubicaciones](./locations.md).
-
----
-
-## Creación de rutas (definición de rutas)
-
-Una ruta expresa la relación entre al menos dos ubicaciones:
-
-- **Punto de recogida:** El punto donde el vehículo recoge al pasajero.
-- **Punto de destino:** El punto principal donde se deja al pasajero.
-- **Ruta de vuelta:** Permite guardar en el sistema la ruta inversa (p. ej., Aeropuerto-Hotel y Hotel-Aeropuerto).
+Ya no existe una entrada de menú independiente para las rutas de transferencia. Un marcador antiguo que apunte a ella abre la pestaña Rutas. Los lugares que conecta una ruta se definen en la otra pestaña; consulta [Gestión de ubicaciones](./locations.md).
 
 ---
 
-## Precios y cargos adicionales
+## La pestaña Rutas
 
-El precio de alquiler de una ruta cambia de forma dinámica según las solicitudes del cliente:
+Encima de la lista hay tres tarjetas: el número de rutas (y cuántas están en el escaparate), cuántas rutas tienen vehículos asignados (y cuántos vehículos) y cuántas rutas tienen precio por kilómetro (y cuántas tienen un precio fijo).
 
-- **Tarifa fija:** Un importe fijo por ruta (`base_price`).
-- **Precio máximo (v4.23.0):** El límite de precio fijado por el administrador para una ruta (`max_price`). Los vendedores pueden establecer sus propios precios dentro de este rango.
-- **Precio por kilómetro:** Una tarifa que aumenta a medida que crece la distancia.
-- **Límite de pasajeros/equipaje:** El precio cambia o el vehículo se excluye de los resultados de búsqueda según la capacidad (p. ej., 8 personas).
-- **Tarifa nocturna:** Un multiplicador de recargo que se aplica en determinadas horas (p. ej., 00:00 - 06:00) (p. ej., 1,25x).
+Puedes buscar en la lista y filtrarla por ubicación o por escaparate. Un filtro de ubicación elegido desde la pestaña Ubicaciones aparece como «Ubicación: …» con un enlace para quitarlo. Cada fila muestra la ruta, su distancia y duración, el precio, el tope del vendedor y el número de vehículos. Selecciona el recuento de vehículos para ver la lista de vehículos que ofrecen la ruta.
 
-### Modelo de precios para vendedores (v4.23.0)
-
-En una estructura multivendedor, cada vendedor puede establecer su propio precio específico por ruta dentro del rango `min_price` — `max_price` definido por el administrador:
-
-- **El administrador** define `base_price` y `max_price` al crear una ruta.
-- **El vendedor** introduce su precio dentro de este rango para las rutas que cubre en el formulario de envío de vehículos.
-- **El motor de búsqueda** usa el precio del vendedor al filtrar por ruta; si no hay precio del vendedor, recurre al `base_price` de la ruta.
-- Los precios de los vendedores se guardan como JSON en la clave meta `_mhmrentiva_transfer_route_prices`.
+Una ruta cuya ubicación de salida o de llegada se haya cerrado después a las transferencias permanece en la lista, marcada como «Ubicación cerrada a traslados», y no aparece en las búsquedas.
 
 ---
 
-### 🖼️ IMAGEN: GESTIÓN DE RUTAS DE TRASLADO
-*(Lista de rutas, tabla de precios y restricciones de capacidad)*
+## Añadir o editar una ruta
+
+Usa el formulario que hay junto a la lista. Una ruta tiene estos campos:
+
+- **Salida** y **Llegada:** Solo se muestran las ubicaciones abiertas a transferencias.
+- **Distancia (km)** y **Duración (min):** Ambos deben ser mayores que cero.
+- **Tarificación:** **Precio fijo** o **Por kilómetro**.
+- **Precio:** El precio fijo o el precio por km.
+- **Mínimo del vendedor** (precio fijo) o **Precio mínimo** (por kilómetro): El precio más bajo que puede pedir un vendedor. Déjalo vacío para no fijar mínimo. En una ruta por kilómetro, también es lo mínimo que paga un cliente.
+- **Tope del vendedor:** El precio más alto que puede pedir un vendedor en esta ruta. Déjalo vacío para no fijar tope. No puede ser inferior al precio ni al mínimo.
+- **Escaparate:** Muestra la ruta en primer lugar en la sección de [rutas populares](./shortcodes/popular-routes.md).
+- **Añadir también la vuelta** (solo rutas nuevas): Crea también la ruta de la llegada a la salida con la misma distancia, duración y precios. No está disponible cuando ya existe una ruta de vuelta. Si no se puede añadir la vuelta, no se guarda ninguna de las dos rutas.
+
+En una ruta por kilómetro, el formulario muestra una vista previa, como «12 km × 1.50 = 18.00. El cliente ve 18.00.», y te avisa cuando se aplica en su lugar el precio mínimo.
+
+Una ruta debe tener un precio. Un precio vacío se rechaza, así que una ruta ya no puede quedar gratuita por accidente. Un precio de 0 que escribas tú mismo se conserva.
+
+### Reglas que aplica el formulario
+
+- La salida y la llegada deben ser lugares distintos.
+- Se rechaza una segunda ruta entre los mismos dos lugares en el mismo sentido. La vuelta es una ruta independiente.
+- El tope del vendedor no puede ser inferior al precio ni al precio mínimo.
 
 ---
 
-## Motor de búsqueda de transferencias (v4.23.0)
-
-El motor de búsqueda de transferencias incorporó en la v4.23.0 compatibilidad con el **filtrado de vehículos por ruta** y los **precios de los vendedores**:
-
-- Durante la búsqueda se localizan las rutas que coinciden con los puntos de recogida y destino seleccionados.
-- Los vehículos asignados a estas rutas se filtran por capacidad de pasajeros y equipaje.
-- Los resultados muestran el precio del vendedor para la ruta; si no hay precio del vendedor, se usa el `base_price` de la ruta.
+## 🖼️ IMAGEN: PESTAÑA RUTAS
+*(Tarjetas, filtros, lista de rutas con una lista de vehículos abierta y el formulario de ruta)*
 
 ---
 
-## Experiencia del cliente en la transferencia VIP
+## Borrar una ruta
 
-Cuando un cliente realiza una búsqueda en la parte pública, los vehículos se muestran a través de estas rutas:
-1. **Selección de ruta:** El cliente selecciona los puntos de recogida y destino.
-2. **Número de pasajeros:** Se muestran los vehículos adecuados para el tamaño del grupo (furgoneta VIP, minibús, etc.).
-3. **Comparación de precios:** Se pueden comparar los precios ofrecidos por distintos vendedores para la misma ruta.
-4. **Reserva:** Una vez confirmada, aparece en el panel de operaciones una reserva de tipo "Transferencia".
+No se puede borrar una ruta que algunos vehículos todavía ofrecen o tarifican. **Borrar** está desactivado y el servidor rechaza la solicitud. Quita primero la ruta de las rutas de transferencia del vehículo; el recuento de vehículos de la fila muestra la lista de vehículos.
+
+---
+
+## Precios del vendedor
+
+En una configuración multivendedor, cada vendedor fija su propio precio para las rutas que cubre, dentro del rango que hayas definido:
+
+- Tú fijas el precio, el **Mínimo del vendedor** y el **Tope del vendedor** al crear la ruta.
+- El vendedor introduce un precio dentro de ese rango en el formulario de envío de vehículos.
+- La búsqueda de transferencias usa el precio del vendedor. Si el vendedor no ha fijado ninguno, usa el precio de la ruta.
+
+---
+
+## Búsqueda de transferencias
+
+Cuando un cliente realiza una búsqueda, se localizan las rutas que coinciden con la salida y la llegada elegidas, y los vehículos asignados a esas rutas se filtran por capacidad de pasajeros y de equipaje. Se pueden comparar los precios de distintos vendedores para la misma ruta. La búsqueda en sí se describe en [Transferencia VIP](./vip-transfer.md).
 
 ---
 
 ### Resumen de la sección
-- Define tus servicios **de punto a punto**.
-- Mantén la rentabilidad con **precios dinámicos**.
-- Evita reservas de vehículos incorrectas con el **control de capacidad**.
+- Define **rutas** entre lugares abiertos a transferencias.
+- Elige un **precio fijo** o un **precio por kilómetro**, y un rango para el vendedor.
+- Usa **Añadir también la vuelta** para crear ambos sentidos a la vez.
+- No se puede borrar una ruta que ofrece un vehículo.
 
 ### Registro de cambios
 | Fecha | Versión | Nota |
 | :--- | :--- | :--- |
+| 01.12.2026 | Pro 6.7.0 | Las rutas se trasladan a la pestaña Rutas de la pantalla de ubicaciones; se añaden la vuelta, la vista previa por kilómetro y la lista de vehículos; no se puede borrar una ruta en uso; se rechazan las rutas con el mismo lugar y las duplicadas; se rechaza un precio vacío. |
 | 23.04.2026 | 4.27.2 | Documentación sincronizada con la versión actual del plugin. |
-| 26.03.2026 | 4.23.0 | Se añadieron el modelo de precios para vendedores, max_price, el motor de búsqueda por rutas y la jerarquía Ciudad-Punto. |
-| 19.03.2026 | 4.21.2 | Se creó la guía de uso de Rutas de traslado (gestión de rutas). |
+| 26.03.2026 | 4.23.0 | Se añaden el modelo de precios del vendedor, max_price, el motor de búsqueda basado en rutas y la jerarquía Ciudad-a-Punto. |
+| 19.03.2026 | 4.21.2 | Se crea la guía de uso de las rutas de transferencia (gestión de rutas). |

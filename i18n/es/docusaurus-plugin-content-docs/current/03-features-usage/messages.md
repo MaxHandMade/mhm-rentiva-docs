@@ -7,88 +7,124 @@ slug: /features-usage/messages
 ![Version](https://img.shields.io/github/v/release/MaxHandMade/mhm-rentiva?style=flat-square&label=version&color=blue) ![Pro](https://img.shields.io/badge/license-Pro-purple?style=flat-square) ![Updated](https://img.shields.io/github/release-date/MaxHandMade/mhm-rentiva?style=flat-square&label=last%20updated&color=orange)
 
 :::info Función Pro
-Esta página documenta una funcionalidad del complemento **MHM Rentiva Pro**. No forma parte de la edición gratuita
-Lite de WordPress.org y requiere tener Pro instalado junto con Lite, además de una licencia válida.
-Consulta [Ediciones — Lite vs Pro](/docs/) para ver la división completa, o consigue Pro en [wpalemi.com/rentiva](https://wpalemi.com/rentiva/).
+Esta página documenta una función del complemento **MHM Rentiva Pro**. No forma parte de la edición gratuita
+Lite de WordPress.org y requiere tener Pro instalado junto a Lite, además de una licencia válida.
+Consulta [Ediciones — Lite frente a Pro](/docs/) para ver la división completa, o consigue Pro en [wpalemi.com/rentiva](https://wpalemi.com/rentiva/).
 :::
 
-:::info SPA de React (desde la v4.40.0)
-La página de administración de Mensajes se migró por completo a una **SPA de React** en la v4.40.0 (el pulido de CSS se finalizó en la v4.41.0). Los 6 componentes de React se sirven desde `build/admin/messages.js`. La página se carga sin un renderizado PHP de página completa: los datos se obtienen mediante endpoints REST de `/wp-json/mhm-rentiva/v1/messages/*`. Se eliminaron los métodos de renderizado PHP heredados.
-:::
-
-El sistema de mensajería es un canal de soporte centralizado que te permite comunicarte de forma directa y segura con tus clientes antes o después de un alquiler. Gestiona todas las solicitudes entrantes desde **MHM Rentiva > Mensajes**.
-
----
-
-## 📩 Lista de mensajes y filtrado
-
-La bandeja de entrada se organiza según la urgencia y el tipo de solicitud. La lista incluye las siguientes columnas principales:
-
-- **Asunto y etiquetas:** Los mensajes nuevos (NEW) se resaltan con una etiqueta naranja.
-- **Prioridad:** Nivel de urgencia establecido como «Normal», «Alta» o «Urgente».
-- **Categoría:** El tema del mensaje (General, Reserva, Pago, Soporte técnico, etc.; la lista se gestiona en [Ajustes de mensajes](../02-core-configuration/message-settings.md)).
-- **Estado:** Seguimiento del estado como «Pendiente», «Respondido» o «Cerrado».
+Los mensajes son las conversaciones entre tus clientes, tus vendedores y tú. Un cliente escribe desde **Mi cuenta > Mensajes**, un vendedor desde la pestaña **Mensajes** del panel del vendedor, y tú lees y respondes todo en **Rentiva > Mensajes**. Un número en el elemento del menú muestra cuántas conversaciones no se han leído.
 
 :::note Mensajes del formulario de contacto
-Los mensajes que los visitantes envían a través del [formulario de contacto](./shortcodes/contact.md) del sitio web están en una lista distinta: **MHM Rentiva > Mensajes de contacto**. Allí se muestra en el mensaje la reserva seleccionada, el filtro de tipo coincide con los tipos del formulario, y es donde se encuentran la protección antispam del formulario y el filtro **Spam**.
+Los mensajes que los visitantes envían a través del [formulario de contacto](./shortcodes/contact.md) del sitio web forman una lista distinta: **Rentiva > Mensajes de contacto**. Allí se muestra en el mensaje la reserva seleccionada, el filtro de tipo coincide con los tipos del formulario y se encuentran la protección contra spam del formulario y el filtro **Spam**. Esta página trata sobre las conversaciones de clientes y vendedores que han iniciado sesión.
 :::
 
 ---
 
-## 💬 Comunicación y flujo de respuesta
+## Quién recibe la pregunta de un cliente {#who-gets-a-customers-question}
 
-Al hacer clic en un mensaje se abre una página de detalles que presenta el diálogo con el cliente en una estructura de hilo:
+Un cliente nunca elige a qué persona escribir. Lo decide el sitio:
 
-1.  **Identidad del cliente:** El nombre de usuario y la dirección de correo electrónico del remitente aparecen en la parte superior.
-2.  **Contenido del mensaje:** El texto real enviado por el cliente y la hora de envío (p. ej., «hace 3 semanas»).
-3.  **Botón de respuesta:** Te permite escribir al instante una respuesta al cliente desde el panel de administración.
+- Una pregunta sobre **el vehículo de un vendedor** o **el perfil de un vendedor** va a ese vendedor. Tú sigues viendo la conversación y puedes escribir en ella.
+- Una pregunta sobre **un vehículo propio del sitio** y una **pregunta general** te llegan a ti.
+- Una pregunta sobre una **reserva** va al vendedor del vehículo reservado, o a ti si el vehículo es propio del sitio.
 
-<div style={{ border: '1px solid #e5e7eb', padding: '20px', borderRadius: '8px', background: '#f9fafb', marginBottom: '20px' }}>
-  <strong>📸 IMAGEN: DETALLES DEL MENSAJE Y FLUJO DE RESPUESTA</strong><br/>
-  <em>mhm-rentiva-message-details-reply</em>
-</div>
+En su lugar, puedes hacer que todas las preguntas te lleguen a ti: abre **Rentiva > Mensajes**, elige **Ajustes de mensajes** y, en la pestaña **Preguntas de clientes**, selecciona **A la administración del sitio**. Consulta [Ajustes de mensajes](../02-core-configuration/message-settings.md#customer-questions). Sin el marketplace de vendedores, todas las preguntas te llegan a ti.
 
----
-
-## ⚙️ Gestión técnica y asociación con reservas
-
-La pantalla de edición de mensajes tiene una función clave para mantener el contexto operativo: la **asociación con reservas.**
-
-- **Cambio de categoría y estado:** El administrador puede actualizar manualmente el tipo de mensaje y su estado (p. ej., de Pendiente a Respondido).
-- **Vinculación con reservas:** Puedes vincular un mensaje entrante a un número de reserva existente (como #3037). Así, al ver los detalles de la reserva, puedes consultar toda la correspondencia histórica relacionada con esa transacción.
+Cuando se actualiza un sitio que ya usaba mensajes, un aviso te indica una sola vez que las preguntas de los clientes ahora van al vendedor; **Configurar** abre el ajuste y **Descartar** cierra el aviso.
 
 ---
 
-## 📱 Adaptable a móviles (v4.48.0+)
+## La pantalla Mensajes
 
-La tabla de mensajes cambia a un **diseño de tarjetas apiladas** en pantallas pequeñas (≤782px). Los encabezados de columna se insertan en línea mediante CSS `attr(data-label)`, sin desplazamiento horizontal. La vista de hilo también se apila verticalmente.
+En la parte superior, tres cifras muestran **Pendiente de respuesta**, **No leídos** y **Total de conversaciones**. Debajo, la lista se acota de dos maneras.
 
----
+Las **bandejas** (visibles mientras el marketplace de vendedores está activado) ordenan las conversaciones según con quién son:
 
-## Componentes de React (v4.40.0+)
-
-| Componente | Finalidad |
+| Bandeja | Qué contiene |
 | :--- | :--- |
-| `MessagesPage` | Raíz: vista de lista + vista de hilo + vista de ajustes |
-| `MessageTable` | Bandeja de entrada de mensajes ordenable y filtrable |
-| `ThreadView` | Hilo con burbujas de chat y formulario de respuesta |
-| `SettingsView` | Gestión de categorías y estados |
+| **Todos** | Todas las conversaciones. |
+| **Vehículos propios** | Preguntas sobre tus propios vehículos y reservas. |
+| **Preguntas generales** | Preguntas que no tratan sobre un vehículo. |
+| **Conversaciones con vendedores** | Conversaciones entre un cliente y un vendedor. |
+| **Denunciadas** | Conversaciones que un cliente o un vendedor te ha denunciado. |
+| **Sin respuesta en 24 horas** | Conversaciones con vendedores que nadie ha respondido en 24 horas. |
 
-**Espacio de nombres REST:** `GET/POST /wp-json/mhm-rentiva/v1/messages/*`
+Una línea encima de la lista te indica adónde van ahora las preguntas de los clientes, con un enlace **Cambio** al ajuste.
+
+Las **pestañas de estado** (**Todos**, **Pendiente**, **Respondido**, **Cerrado**) acotan aún más la lista, y el cuadro de búsqueda y los filtros de categoría y prioridad funcionan sobre ambas. Las columnas son **Asunto**, **Cliente**, una columna que depende de la bandeja (a quién se dirigió, el vehículo, la reserva, la categoría o el vendedor), **Estado**, **Prioridad** y **Última actividad**. Marca varias filas para cambiar su estado a la vez o moverlas a la papelera con **Acciones en lote**.
+
+En una pantalla de 782 px de ancho o menos, cada fila se convierte en una tarjeta.
+
+---
+
+## Leer y responder una conversación
+
+Abre una conversación para ver todo el hilo, los datos del cliente y la reserva relacionada. En la parte inferior escribes tu respuesta; **Responder y cerrar** responde y cierra en un solo paso. En la columna lateral puedes cambiar el **Estado**, la **Prioridad** y la **Categoría**; los cambios se guardan al instante. Una conversación cerrada puede volver a abrirse con **Reabrir conversación**.
+
+Lo que escribes en una conversación con un vendedor lo ven ambas partes.
+
+### Sobre una conversación con un vendedor
+
+Una conversación entre un cliente y un vendedor tiene un cuadro **Sobre esta conversación** que indica el cliente, el vendedor, el vehículo y la reserva.
+
+- **Los datos de contacto se ocultan.** Hasta que un cliente tenga una reserva confirmada, en curso o completada con ese vendedor, los números de teléfono, las direcciones de correo electrónico y los enlaces se eliminan de sus mensajes para la otra parte. Tú siempre ves el original: **Mostrar lo oculto** resalta lo que se ha eliminado, y el asunto se muestra tal como se escribió.
+- **Denuncias.** Cualquiera de las dos partes puede denunciarte una conversación. El cuadro muestra lo que ha denunciado cada parte; **Cerrar la denuncia** indica que la has revisado. La conversación en sí se queda tal cual.
+
+### Avisar a un vendedor
+
+Si un vendedor incumple las normas en una conversación, elige **Avisar al vendedor** en el mismo cuadro. Un diálogo te pide un **Motivo** (desviar al cliente fuera del sitio, compartir datos de contacto, lenguaje grosero o irrespetuoso, información engañosa u otro) y una **Nota para el vendedor** de hasta 500 caracteres, y te indica cuántos avisos tiene ya el vendedor y a partir de qué número se sugiere suspenderlo. Puedes cerrar la denuncia del cliente en el mismo paso. Solo el vendedor ve el aviso, en el panel del vendedor y por correo electrónico; el cliente no. El botón está desactivado para un vendedor que no esté activo.
+
+Los avisos, la puntuación de confianza y la suspensión de un vendedor se tratan en [Gestión de vendedores](../05-vendor/vendor-management.md).
+
+---
+
+## El recordatorio de 24 horas
+
+Cuando el mensaje de un cliente a un vendedor lleva 24 horas sin respuesta, el sitio envía un correo electrónico sobre esa conversación al vendedor (si todavía se le puede escribir) y otro a ti. La espera termina con cualquier respuesta, incluida la tuya, o cuando se cierra la conversación. Esas mismas conversaciones llenan la bandeja **Sin respuesta en 24 horas**.
+
+---
+
+## Lo que ven los clientes y los vendedores
+
+- **Clientes:** **Mi cuenta > Mensajes** muestra la lista de conversaciones y la conversación abierta una al lado de la otra (de una en una en un móvil), un botón **Nuevo mensaje** y los filtros **Todos**, **Vendedores** y **Administración del sitio**. Dentro de una conversación, un cliente puede responder, usar **Denunciar a la administración** y cerrar la conversación. Consulta [Mensajes de la cuenta](./shortcodes/messages.md).
+- **Vendedores:** el panel del vendedor tiene una pestaña **Mensajes** con los filtros **Esperando respuesta**, **Todos** y **Administración del sitio**, y un botón **Escribir a la administración**. Tras al menos tres respuestas, muestra lo rápido que suele responder el vendedor.
+- **Preguntar por este vehículo:** debajo del cuadro de reserva de la página de un vehículo, una línea indica quién responde (el nombre del vendedor, su valoración y su tiempo habitual de respuesta, o "Responde la administración del sitio") y **Preguntar por este vehículo** abre el formulario de pregunta en Mi cuenta. A un visitante que no ha iniciado sesión se le pide que la inicie y vuelve al formulario. Si el cliente ya tiene una conversación abierta sobre ese vehículo, se abre esa en lugar de un formulario nuevo.
+
+### Límites
+
+| Regla | Valor |
+| :--- | :--- |
+| Conversaciones nuevas por cliente | 5 por hora |
+| Mensajes por cliente (respuestas incluidas) | 30 por hora |
+| Longitud de un mensaje | 2.000 caracteres |
+| Longitud de una denuncia | 500 caracteres |
+
+Una segunda pregunta sobre el mismo vehículo o la misma reserva se añade a la conversación abierta. Las respuestas de un vendedor no cuentan para el límite.
+
+---
+
+## Correos electrónicos
+
+- Un mensaje nuevo en una conversación se envía por correo electrónico a la otra parte, el vendedor o el cliente. Se envía un solo correo hasta que esa parte lee la conversación o pasa un día. El correo incluye el texto pero ninguna dirección, y la respuesta se escribe en el sitio, no respondiendo al correo.
+- Una denuncia te llega cada vez.
+- El recordatorio de 24 horas va al vendedor y a ti.
+
+Puedes editar el texto de estos correos en **Rentiva > Ajustes > Plantillas de aviso**; consulta [Plantillas de aviso](../02-core-configuration/notification-templates.md).
 
 ---
 
 ### Resumen de la sección
-- Organiza las solicitudes de soporte con el **filtrado de mensajes**.
-- Mejora la satisfacción del cliente con el **flujo de respuesta**.
-- Relaciona el historial de comunicación con los datos operativos mediante la **asociación con reservas**.
+- Los clientes y los vendedores escriben desde Mi cuenta y el panel del vendedor; tú lees todo en **Rentiva > Mensajes**.
+- Elige adónde van las preguntas de los clientes en **Ajustes de mensajes > Preguntas de clientes**.
+- Los datos de contacto permanecen ocultos hasta que se confirma una reserva; puedes avisar a un vendedor desde la conversación.
+- Un cliente puede abrir 5 conversaciones nuevas y enviar 30 mensajes por hora.
 
 ### Registro de cambios
 | Fecha | Versión | Nota |
 | :--- | :--- | :--- |
+| 01.12.2026 | Pro 6.7.0 | Pantallas de mensajería para clientes y vendedores, seis bandejas de administración, enrutamiento de preguntas, denuncias, avisos, límites y recordatorio de 24 horas. |
 | 11.05.2026 | 4.48.0 | Diseño apilado para móviles en la tabla de mensajes (≤782px). |
-| 11.05.2026 | 4.41.0 | Pulido de CSS finalizado. Se añadió el menú de administración de pagos a proveedores. |
-| 11.05.2026 | 4.40.0 | Migración completa a SPA de React. Componentes MessagesPage, MessageTable, ThreadView y SettingsView. |
+| 11.05.2026 | 4.40.0 | Migración completa de la pantalla Mensajes a una SPA en React. |
 | 23.04.2026 | 4.27.2 | Documentación sincronizada con la versión actual del plugin. |
-| 19.03.2026 | 4.21.2 | Documentación de mensajes actualizada con las funciones de flujo de respuesta y asociación con reservas, según la interfaz real. |
+| 19.03.2026 | 4.21.2 | Documentación de mensajes actualizada con el flujo de respuesta y la asociación con reservas, comprobada con la interfaz real. |
 | 26.02.2026 | 4.21.0 | Versión inicial creada. |

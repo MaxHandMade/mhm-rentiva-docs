@@ -29,7 +29,7 @@ The cart and payment pages show the booking steps and a summary of the rental (v
 | Where | Label | Meaning |
 | :--- | :--- | :--- |
 | Cart and payment page | **Due now** | The amount charged now (the deposit, or the full price). |
-| Booking summary | **Due at pickup** | The remaining amount paid when the vehicle is handed over. |
+| Booking summary | **Due at pickup** | The remaining amount paid when the vehicle is handed over. When the remaining amount is paid online, this row reads, for example, **Online by 24 December 2026 10:00** instead. |
 | Thank-you page | **Deposit paid** / **Deposit to send** | The deposit row follows how the money stands: payment received, or bank transfer still to be sent. |
 
 ### 3. Classic Cart Page
@@ -72,11 +72,85 @@ Used for bookings created manually from the admin panel.
 
 MHM Rentiva features an advanced deposit (upfront payment) logic.
 - **Setup:** Set the deposit per vehicle, or site-wide in MHM Rentiva > Settings > Payment tab: **Rental Payment Type** (*Full Payment Required* or *Deposit (Percentage)*) and **Deposit Rate (%)**. A vehicle with its own deposit rate uses that rate instead. The default site-wide deposit is 10%.
-- **How it Works:** If the total vehicle rental cost is 1000 and the deposit is set to 20%, only 200 is reflected in the WooCommerce cart. The remaining 800 appears as **Due at pickup**.
+- **How it Works:** If the total vehicle rental cost is 1000 and the deposit is set to 20%, only 200 is reflected in the WooCommerce cart. The remaining 800 appears as **Due at pickup**, or as **Online by 24 December 2026 10:00** when the remaining amount is paid online (see below).
+- **The two parts always add up.** The remaining amount is the total minus the deposit, so a deposit booking never costs a cent more than its total.
 
 :::tip Developer Note
 The `DepositCalculator::calculate_deposit()` class is used for deposit calculations. This class also accounts for add-ons and taxes.
 :::
+
+---
+
+## ⏰ Remaining Payment: At Pickup or Online {#remaining-payment}
+
+For a deposit booking, **Remaining payment** decides how the rest is collected. Set it at **MHM Rentiva > Settings > Booking Management**, in **Time Management Settings**.
+
+| Option | What happens |
+| :--- | :--- |
+| **At pickup** (default) | The customer pays the remaining amount when the vehicle is handed over. This is how Rentiva has always worked. |
+| **Online, by the end of the free cancellation period** | The customer pays the remaining amount through your site, by a payment link, before free cancellation ends. If it is not paid by then, the booking is cancelled and the deposit is not refunded. |
+
+The free cancellation period is **Cancellation Deadline (Hours)** in the same section. The payment deadline is that many hours before pickup.
+
+When you save the setting as **Online**, a notice lists what it changes: you can no longer mark a remaining amount as paid in cash for your own vehicles (it is paid through a payment link), manual bookings on these vehicles are created in full with a payment link instead of an offline payment, and the deposit option is not offered when pickup is less than the cancellation period plus 24 hours away.
+
+:::info Existing bookings do not change
+A booking records its remaining-payment terms when it is made: the policy, the free cancellation hours and the deadline. Changing the setting later does not touch bookings that already exist. Bookings made before 6.5.0 are paid at pickup, as before. No database step runs on update.
+:::
+
+### What the customer sees
+
+- **Vehicle page:** the deposit line says "Paid when booking; the rest online before the free cancellation period ends."
+- **Cart and payment page:** the row that used to read **Due at pickup** reads, for example, **Online by 24 December 2026 10:00**, with a sentence under it: "If the remainder is not paid by 24 December 2026 10:00, the booking is cancelled and the deposit is not refunded." The booking summary, the bank transfer card and the confirmation e-mail use the same wording.
+- **My Account:** the booking shows when to pay by and a **Pay Remaining Amount** button. It opens a WooCommerce order for the outstanding amount, paid with any payment method active on your site.
+- **E-mail:** a reminder with the amount and the payment link goes out 24 hours before the deadline.
+
+A deposit is offered only when there is time to pay the rest: when pickup is closer than the free cancellation hours plus 24 hours, the customer pays the full amount.
+
+### What you can do as the administrator
+
+On the booking's edit screen, in the **Payment Management** box:
+
+- **Send Payment Link** e-mails the customer the link for the remaining amount, at any time.
+- **Cancel without refund** appears once the customer's time has run out and the remaining amount is still unpaid. Enter the reason (it is required and goes to the booking history) and confirm. The customer is not refunded and receives the same e-mail as for the automatic cancellation.
+- **Mark Payment Received**, **Process Remaining Amount** and the customer's receipt upload are not offered on these bookings, because every payment goes through a WooCommerce order. Approving a bank transfer receipt is not offered either.
+
+Rentiva also shows notices on its booking list and dashboard for the cases that need you: an unpaid debt after the vehicle was handed over, a hold that ran out unpaid, a payment that arrived after the cancellation, a bank transfer still waiting after the deadline, and a hand-entered booking nobody has paid. Each links to the matching bookings.
+
+### What happens at the deadline
+
+- A booking that still owes the remaining amount is **cancelled without a refund**, and only before pickup. What the customer paid is kept, and the customer receives the cancellation e-mail.
+- **A bank transfer on hold postpones the cancellation.** An order waiting in WooCommerce as **On hold** (a transfer you have not yet confirmed) is not cancelled for you: confirm the transfer or use **Cancel without refund**. An order that is only **Pending** does not postpone it.
+- A booking is **not cancelled by the system** when it was changed without the customer asking (you moved the pickup, re-priced it, or reopened it after a cancellation). The customer is e-mailed and has at least 24 hours to pay or to cancel free of charge. After that the decision is yours.
+- A booking whose payments cannot be told apart (an order that also holds other items, payments in more than one currency, or records that do not agree) is held for you instead of being cancelled, and no refund is made automatically. Settle it in WooCommerce.
+- **A payment that arrives after the cancellation is not applied** and does not reopen the booking. You see a warning on the booking with **Refund this payment** and **Reopen the booking**, and the customer is e-mailed that the payment is being reviewed.
+
+### Paid on its own
+
+A booking whose remaining amount is paid online is paid alone:
+
+- It cannot be added to a cart that holds other items, and nothing else can be added next to it. The customer sees "This booking is paid on its own. Complete or remove the other items in your cart first, then add this booking again."
+- **Coupons cannot be used** with it for now: "Coupons cannot be used with a booking whose remainder is paid online by a deadline."
+
+### E-mails
+
+Four customer e-mails belong to this flow. Each has its own **Enabled** switch under **MHM Rentiva > Settings > Notification Templates** (their text is not edited there): **Remaining Payment Reminder (Customer)**, **Cancelled: Remaining Payment Not Received (Customer)**, **Booking Changed: Remaining Payment (Customer)** and **Payment Received After Cancellation (Customer)**. The payment link e-mail, **Remaining Payment Link (Customer)**, is sent when you press **Send Payment Link**. See [Notification Templates](./notification-templates.md).
+
+:::info Rentiva Pro
+With Rentiva Pro 6.7.0, a vendor's vehicle always collects the remaining amount online, whatever this setting says. See the vendor pages for what vendors and their customers see.
+:::
+
+---
+
+## 🔁 Payment Details Worth Knowing
+
+- **A declined card does not cancel the booking.** The booking waits for payment and the customer can pay again with WooCommerce's **Pay** link. It is cancelled automatically only if no payment arrives within the **Payment Deadline (Minutes)** (see [Booking Settings](./booking-settings.md)).
+- **A transfer booked too late for a deposit** (Pro): when the vehicle's remaining amount is paid online, a transfer whose start is closer than the free cancellation hours plus 24 hours is paid in full, like a rental. This includes a vendor's vehicle, which always collects the remaining amount online.
+- **Moving a booking to another vehicle** while its deposit payment is still in progress (for example a bank transfer on hold) keeps the booking's payment terms, and the remaining amount is not lost. A move between your own vehicles and vendor vehicles waits until the payment completes or its order is cancelled.
+- **A remaining-payment order clears the balance only with new money.** A payment through the booking's current link, for the full amount due, closes the balance. A link that is out of date, or an order that is paid again after an earlier payment, leaves the balance as it is and puts a warning on the booking until you click **I have checked it**.
+- **Stores that enter prices without tax:** when a booking is re-priced after its deposit was paid, the remaining amount takes the deposit's tax into account, and refunds are counted without their tax when Rentiva works out how much money it kept.
+- **A transfer in the cart** shows its route and pickup time, and no return date.
+- **A cancelled or refunded rental's thank-you page** no longer says the booking was received and no longer shows bank details to pay for it.
 
 ---
 
@@ -101,10 +175,12 @@ All WooCommerce-compatible plugins work with Rentiva. The most commonly used:
 - Rentals use the classic cart and payment pages; **cash on delivery** is not offered for rentals.
 - The **Deposit** feature lets you collect upfront payments.
 - **Offline** payment support is available for manually created bookings.
+- The **Remaining payment** setting lets you collect the rest of a deposit online, before free cancellation ends.
 
 ### Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
+| 01.12.2026 | 6.5.0 | Remaining payment setting (At pickup or Online), what happens at the deadline, paid-alone rule, declined card, vehicle move and tax notes added. |
 | 18.11.2026 | 6.4.0 | Classic cart page setting, payment page labels, cash on delivery rule, guest account offer and bank transfer card added. |
 | 23.04.2026 | 4.27.2 | English translation added. |
 | 18.03.2026 | 4.21.2 | Content updated to hybrid model. |

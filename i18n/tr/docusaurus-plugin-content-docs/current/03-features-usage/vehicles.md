@@ -16,7 +16,7 @@ Araçlar, MHM Rentiva sisteminin temel yapı taşlarıdır. **MHM Rentiva > Ara�
 
 Araç listesi, filonuzun genel dökümünü sunar. Listenin üstünde dört kart yer alır: **Toplam araç sayısı** (bu ay kaç aracın rezerve edildiğiyle birlikte), **Bugün aktif** (şu anda müşteride olan araçlar), **Bu ayki doluluk** ve **Bu ay rezervasyon tutarı** (geçen ayla karşılaştırmalı). **Liste / Kartlar / Takvim** düğmeleri filonun görünümünü değiştirir.
 
-- **Liste Sütunları:** Araç (fotoğraf, başlık; altında plaka, kategori ve ekleyenin adı), Konum (yalnız Konumlar özelliği etkinse), Özellikler (koltuk, vites ve yakıt), Fiyat/gün, Bu hafta (7 günlük müsaitlik şeridi), Müsait, Yaşam döngüsü ve Öne çıkarılmış.
+- **Liste Sütunları:** Araç (fotoğraf, başlık; altında plaka, kategori ve ekleyenin adı), Konum (yalnız Konumlar özelliği etkinse), Özellikler (koltuk, vites ve yakıt), Fiyat/gün, Bu hafta (7 günlük müsaitlik şeridi), Müsait, Yaşam döngüsü ve Öne çıkarılmış. **Bu hafta** şeridinde boş günler ile dolu günler aynı boyda çizilir. Geniş ekranlarda (1700 px ve üzeri) **Müsait** sütunu içeriğine göre daralır ve **Yaşam döngüsü** için yer açar.
 - **Hızlı Düzenleme:** Satırdaki **"Hızlı Düzenle"** ile sayfayı yenilemeden plaka, fiyat, müsaitlik ve diğer hızlı alanları güncelleyebilirsiniz.
 - **Filtreleme:** Araçları kategoriye, müsaitlik durumuna, konuma (etkinse) veya yaşam döngüsü durumuna (Aktif, Duraklatılmış, Süresi dolmuş, Geri çekilmiş ya da Arşiv) göre süzebilirsiniz.
 - **Rezervasyon tutarı:** "Bu ay rezervasyon tutarı" kartı, bu ayın onaylı, devam eden ve tamamlanan rezervasyonlarının fiyatını toplar. Bu, rezerve edilen tutardır; tahsilat değildir. İptal edilen ya da iade edilen rezervasyonlar sayılmaz.
@@ -91,7 +91,7 @@ Bu alan önceden bayi başvuru formunda bulunuyordu; her araca özel sigorta bel
 
 ## Kapalı Tarihler
 
-Aracı belirli tarihlerde kapatmak için **Kapalı tarihler** kutusunu kullanın. Takvimde günlere tıklayarak kapatın; kapalı günler kırmızı gösterilir ve bir rozet **"N gün kapalı"** der. Kapalı her gün **Kapalı günler** altında, isteğe bağlı bir notla (**"Not ekle... (isteğe bağlı)"**) listelenir; **Tümünü temizle** bu aracın tüm günlerini yeniden açar. Değişiklikler **Güncelle** ile kaydedilir.
+Aracı belirli tarihlerde kapatmak için **Kapalı tarihler** kutusunu kullanın. Takvimde günlere tıklayarak kapatın (masaüstünde takvim bu ayı ve sonraki ayı yan yana gösterir; dar ekranda tek ay gösterir); kapalı günler kırmızı gösterilir ve bir rozet **"N gün kapalı"** der. Kapalı her gün **Kapalı günler** altında, isteğe bağlı bir notla (**"Not ekle... (isteğe bağlı)"**) listelenir; **Tümünü temizle** bu aracın tüm günlerini yeniden açar. Değişiklikler **Güncelle** ile kaydedilir.
 
 - **Tüm araçlara uygula:** Yayımlanmış diğer tüm araçların kapalı günlerini bu aracın kapalı günleriyle değiştirir.
 - **Tüm araçlardan kaldır:** Yalnız bu aracın kapalı günlerini yayımlanmış diğer araçlardan kaldırır; onların diğer kapalı günleri durur.
@@ -136,6 +136,7 @@ v4.22.0 itibarıyla `AssetManager::enqueue_admin_assets()` yalnızca Rentiva yö
 ### Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
+| 01.12.2026 | 6.5.0 | Kapalı tarihler takvimi masaüstünde iki ay gösterir; araç listesi sütun notları. |
 | 18.11.2026 | 6.4.0 | Araç listesi kartları ve sütunları, yeni araç düzenleme ekranı, Kapalı tarihler kutusu ile çöp uyarısı ve Aracı geri yükle belgelendi. |
 | 29.06.2026 | 4.61.0 | "Ekleyen" (bayi/operatör) araç-listesi sütunu ve Aylık Rezervasyon Takvimi'nden hızlı gün kapatma belgelendi. |
 | 28.03.2026 | 4.23.1 | Araç sigorta belgesi yükleme bölümü eklendi. Şehir seçimi SelectWoo'ya dönüştürüldü. |

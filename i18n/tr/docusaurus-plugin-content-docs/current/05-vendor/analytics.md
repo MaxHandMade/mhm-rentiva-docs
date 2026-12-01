@@ -86,7 +86,7 @@ Analiz verileri pahalı SQL sorguları olduğu için çok katmanlı bir önbelle
 ```
 
 ## Bölüm Sonu Özeti
-- Finansal raporlarda sadece `cleared` durumundaki ledger kayıtları baz alınır.
+- Finansal raporlarda sadece `cleared` durumundaki ledger kayıtları baz alınır; `pending` ya da `held` (sipariş artık ödenmiş değil) kredileri sayılmaz.
 - Büyüme oranları lineer zaman kaydırma algoritmasıyla hesaplanır.
 - `MetricCacheManager` ile veritabanı yükü minimuma indirilmiştir.
 

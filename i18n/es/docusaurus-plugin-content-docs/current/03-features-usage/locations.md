@@ -6,63 +6,94 @@ sidebar_position: 7
 slug: /features-usage/locations
 ---
 
-![Version](https://img.shields.io/github/v/release/MaxHandMade/mhm-rentiva?style=flat-square&label=version&color=blue) ![Docs](https://img.shields.io/badge/docs-usage_guide-0f766e?style=flat-square) ![Updated](https://img.shields.io/github/release-date/MaxHandMade/mhm-rentiva?style=flat-square&label=last%20updated&color=orange)
+![Version](https://img.shields.io/github/v/release/MaxHandMade/mhm-rentiva?style=flat-square&label=version&color=blue) ![Pro](https://img.shields.io/badge/license-Pro-purple?style=flat-square) ![Updated](https://img.shields.io/github/release-date/MaxHandMade/mhm-rentiva?style=flat-square&label=last%20updated&color=orange)
 
-La gestión de ubicaciones es donde defines los puntos físicos (aeropuerto, oficina, hotel, etc.) para tus operaciones de alquiler de vehículos y de transferencia. Accede a ella desde **MHM Rentiva > Ubicaciones**.
+:::info Función Pro
+Esta página documenta una funcionalidad del complemento **MHM Rentiva Pro**. No forma parte de la edición gratuita
+Lite de WordPress.org y requiere tener Pro instalado junto a Lite, además de una licencia válida.
+Consulta [Ediciones — Lite frente a Pro](/docs/) para ver la división completa, o consigue Pro en [wpalemi.com/rentiva](https://wpalemi.com/rentiva/).
+:::
 
-Los vehículos y las rutas de transferencia del sistema se basan en estas ubicaciones.
+La pantalla Ubicaciones es donde defines los lugares (aeropuerto, hotel, centro de la ciudad, etc.) desde los que funciona tu servicio de alquiler de vehículos y de transferencia, así como las rutas de transferencia entre ellos. Ábrela desde **MHM Rentiva > Ubicaciones**.
 
----
+La pantalla tiene dos pestañas: **Ubicaciones** y **Rutas**. Esta página trata la pestaña Ubicaciones. La pestaña Rutas se describe en [Rutas de traslado](./transfer-routes.md).
 
-## 📍 Añadir una nueva ubicación y sus detalles
-
-Al definir una ubicación, introduce la siguiente información:
-
-- **Nombre de la ubicación:** El título que verá el cliente (p. ej., Aeropuerto de Estambul (IST)).
-- **Tipo de ubicación:** Selección de categoría, como aeropuerto, hotel u oficina.
-- **Ciudad:** La ciudad a la que pertenece la ubicación. Este campo es fundamental para la **jerarquía Ciudad → Punto**. Los vendedores solo pueden ver las ubicaciones y rutas de su propia ciudad. *(Añadido en la v4.23.0)*
-- **Dirección y coordenadas:** La posición exacta en el mapa (necesaria para la integración con Google Maps).
-- **Horario de apertura:** Las franjas horarias en las que esta ubicación está abierta para la recogida y la devolución de vehículos.
-- **Tarifas adicionales:** Aquí se configuran las tarifas de entrega/devolución (solo ida) específicas de cada ubicación.
+:::note Actualización
+La entrada de menú independiente **Rutas de traslado** ya no existe. Un marcador o enlace antiguo a ella abre la pestaña **Rutas** de esta pantalla.
+:::
 
 ---
 
-### 🖼️ IMAGEN: PANEL DE GESTIÓN DE UBICACIONES
-*(Lista de ubicaciones y formulario de alta de una nueva ubicación)*
+## 📍 La pestaña Ubicaciones
+
+Encima de la lista hay tres tarjetas: el número de ubicaciones (con cuántas están abiertas al alquiler y cuántas a transferencias), el número de rutas y la fecha de la última reserva de transferencia.
+
+Puedes buscar en la lista por nombre y filtrarla por tipo, ciudad y servicio (alquiler o transferencia). Cada fila muestra la ciudad de la ubicación, su tipo, los servicios para los que está abierta, el número de rutas que empiezan o terminan en ella y su orden. Selecciona el recuento de rutas para abrir la pestaña Rutas filtrada por esa ubicación.
+
+---
+
+## ➕ Añadir o editar una ubicación
+
+Usa el formulario situado junto a la lista (en un móvil se pliega encima de la lista). Tiene estos campos:
+
+- **Nombre:** Lo que ve el cliente, por ejemplo "Aeropuerto de Dalaman".
+- **Ciudad:** Elige la ciudad de la lista. Los vendedores solo ven las ubicaciones y rutas de su propia ciudad.
+- **Tipo:** Aeropuerto, Hotel, Puerto / Crucero, Estación de tren / autobús, Centro urbano, Hospital / Clínica, o uno de tus propios tipos (consulta [Ajustes de transferencia](../02-core-configuration/transfer-settings.md)). Una transferencia que empieza en una ubicación de tipo **Aeropuerto** obtiene las funciones de [recogida en el aeropuerto](./vip-transfer.md#airport-pickup).
+- **Orden:** Los números más bajos aparecen primero en las listas.
+- **Dónde se muestra:** Marca **Búsquedas de alquiler de coches** si el lugar puede ser un punto de recogida y devolución para alquileres, y **Búsquedas de traslado** si puede ser la salida o la llegada de una ruta de transferencia. Una ubicación con la transferencia desactivada no puede usarse en una ruta nueva. Una ruta que ya la utiliza se mantiene, se marca como "Ubicación cerrada a traslados" y deja de mostrarse en las búsquedas.
+
+Una ubicación nueva no aparece en las búsquedas de transferencia hasta que la vinculas a una ruta.
+
+---
+
+## 🖼️ IMAGEN: PESTAÑA UBICACIONES
+*(Tarjetas, filtros, lista de ubicaciones y el formulario)*
+
+---
+
+## 🗑️ Borrar una ubicación
+
+Una ubicación que todavía está en uso no se puede borrar: su botón **Borrar** está desactivado y el servidor también rechaza la solicitud. Una ubicación está en uso cuando cualquiera de estos elementos apunta a ella:
+
+- una ruta (como salida o llegada),
+- la ubicación de alquiler de un vehículo,
+- las ubicaciones de transferencia de un vehículo,
+- la ubicación de un vendedor,
+- una reserva de transferencia, incluidas las pasadas,
+- el ajuste de ubicación de alquiler predeterminada.
+
+Si se rechaza un borrado, el mensaje indica qué está usando la ubicación. Si ya no necesitas el lugar, desactiva en su lugar **Búsquedas de alquiler de coches** y **Búsquedas de traslado** para él.
 
 ---
 
 ## 🚘 Asignación de vehículos
 
-Puedes «asignar» cada vehículo a una o varias ubicaciones. Así, cuando un cliente selecciona el Aeropuerto de Estambul, solo se muestran los vehículos que dan servicio en esa zona.
+Un vehículo está vinculado a una ubicación mediante su ubicación de alquiler. Cuando un cliente elige una ubicación, solo se muestran los vehículos que dan servicio en ella.
 
 ---
 
-## 🗺️ Conexión con las transferencias
+## 🗺️ Conexión con transferencias
 
-Las ubicaciones constituyen los puntos de recogida y de destino del módulo de transferencia VIP. No se puede crear una ruta de transferencia hasta que se haya definido una ubicación aquí.
+Las ubicaciones son los puntos de salida y llegada de las rutas de transferencia VIP. No se puede crear una ruta hasta que sus lugares existan aquí y estén abiertos a transferencias.
 
-### Jerarquía Ciudad → Punto (v4.23.0)
+### Jerarquía ciudad → punto
 
-A partir de la v4.23.0, cada ubicación tiene un campo **ciudad**. Esta jerarquía permite lo siguiente:
-- **Administrador:** Puede ver y editar todas las ubicaciones y rutas.
-- **Vendedor:** Solo puede ver las ubicaciones de la ciudad indicada en su solicitud. El formulario de envío de vehículos solo muestra las ubicaciones y rutas de su propia ciudad.
-- **Motor de búsqueda:** El filtrado por rutas muestra al cliente únicamente los vehículos activos de la ciudad correspondiente.
-
-:::tip Base de datos
-Esta función se basa en la columna `city` VARCHAR(100) introducida con `DatabaseMigrator v3.4.0`.
-:::
+Cada ubicación tiene una **ciudad**. Esto mantiene a los vendedores en su propia zona:
+- **Administrador:** Ve y edita todas las ubicaciones y rutas.
+- **Vendedor:** Solo ve las ubicaciones de su propia ciudad. El formulario de envío de vehículos solo muestra ubicaciones y rutas de esa ciudad.
+- **Búsqueda:** La búsqueda por rutas muestra al cliente solo los vehículos activos de la ciudad correspondiente.
 
 ---
 
 ### Resumen de la sección
-- **Define los puntos:** Delimita tus zonas de operación.
-- **Horario de apertura:** Bloquea las entregas fuera de horario o define recargos.
-- **Inventario por ubicación:** Muestra tus vehículos en las regiones adecuadas.
+- **Define tus puntos** en la pestaña Ubicaciones y luego conéctalos con rutas en la pestaña Rutas.
+- **Dónde se muestra** decide si un lugar se usa para alquileres, transferencias o ambos.
+- **Una ubicación en uso no se puede borrar;** desactívala en su lugar.
 
 ### Registro de cambios
 | Fecha | Versión | Nota |
 | :--- | :--- | :--- |
+| 01.12.2026 | Pro 6.7.0 | Ubicaciones y Rutas forman una sola pantalla con dos pestañas; una ubicación en uso no se puede borrar; se han eliminado de esta página los campos que el formulario no tiene. |
 | 23.04.2026 | 4.27.2 | Documentación sincronizada con la versión actual del plugin. |
-| 26.03.2026 | 4.23.0 | Se añadió la documentación del campo Ciudad y de la jerarquía Ciudad→Punto. |
-| 19.03.2026 | 4.21.2 | Se creó la guía de uso de la gestión de ubicaciones. |
+| 26.03.2026 | 4.23.0 | Se ha añadido la documentación del campo Ciudad y de la jerarquía Ciudad→Punto. |
+| 19.03.2026 | 4.21.2 | Se ha creado la guía de uso de la gestión de ubicaciones. |

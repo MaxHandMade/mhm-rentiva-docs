@@ -38,7 +38,7 @@ CREATE TABLE wp_mhmrentiva_ledger (
     type VARCHAR(30) NOT NULL,          -- Transaction Type
     amount DECIMAL(12,2) NOT NULL,      -- Net Impact Amount
     gross_amount DECIMAL(12,2) NULL,    -- WC Order Total
-    status VARCHAR(30) NOT NULL,        -- 'cleared', 'pending', 'void'
+    status VARCHAR(30) NOT NULL,        -- 'pending', 'cleared', 'reserved', 'revoked', 'held'
     policy_id BIGINT UNSIGNED NULL,     -- Associated Policy ID
     policy_version_hash CHAR(64) NULL,  -- Policy Hash for Auditing
     created_at DATETIME NOT NULL,
@@ -78,11 +78,11 @@ All transactions are stamped in UTC via the `created_at` column. The `policy_id`
 
 ## 📊 Balance Calculation Logic
 
-A vendor's current balance is always derived by summing all "cleared" rows:
+A vendor's available balance is derived by summing the "cleared" and "reserved" rows. A `pending` credit is not payable yet (a job clears it 7 days after it was written), and a `held` credit (its order stopped being paid without a full refund) is counted by no balance, pending figure, earnings total or payout until an administrator releases it:
 
 ```sql
 SELECT SUM(amount) FROM wp_mhmrentiva_ledger 
-WHERE vendor_id = %d AND status = 'cleared';
+WHERE vendor_id = %d AND status IN ('cleared', 'reserved');
 ```
 
 ## Section Summary
@@ -93,5 +93,6 @@ WHERE vendor_id = %d AND status = 'cleared';
 ## Changelog
 | Date | Version | Note |
 |---|---|---|
+| 01.12.2026 | Pro 6.7.0 | Status values, including `held`, and the balance rule corrected. |
 | 23.04.2026 | 4.27.2 | English translation added. |
 | 19.03.2026 | 4.21.2 | Page updated with LedgerMigration schema and balance impact matrix. |

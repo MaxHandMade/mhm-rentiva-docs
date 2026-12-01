@@ -12,96 +12,96 @@ Lite sürümünün parçası değildir; Lite'ın yanına kurulu Pro ve geçerli 
 Tam ayrım için: [Sürümler — Lite ve Pro farkı](/docs/). Pro'yu edinmek için: [wpalemi.com/rentiva](https://wpalemi.com/rentiva/).
 :::
 
-Dışa Aktar aracı, kiralama verilerinizi analiz, muhasebe veya yedekleme amacıyla farklı formatlarda sistem dışına almanızı sağlar. **MHM Rentiva > Dışa Aktar** menüsü üzerinden kapsamlı veri ihracatı yapabilirsiniz.
+Dışa Aktar ekranı, kiralama verilerinizi analiz, muhasebe veya yedekleme için bir dosyaya yazar. **MHM Rentiva > Dışa Aktar** menüsünden ya da rezervasyon listesinin sağ üstündeki **Dışa Aktar** düğmesinden açılır.
 
-:::info React SPA (v4.52.0'dan beri)
-Dışa Aktar sayfası v4.52.0 sürümünde tamamen **REST API destekli bir React SPA**'ya taşındı. Yaklaşık 780 satırlık eski PHP render kodu değiştirildi ve üç eski AJAX işleyicisi (`wp_ajax_mhmrentiva_export_*`) kaldırıldı. Sayfa artık canlı kayıt önizlemesi, girdi başına silme özellikli REST destekli dışa aktarma geçmişi ve korunan `admin-post.php` CSV indirme akışı sunuyor — tamamı sayfa yenilemesi olmadan.
+:::info Kimler dışa aktarabilir
+Ekranı yalnızca **seçenekleri yönetme** iznine sahip kullanıcılar (yöneticiler) açabilir, dosya indirebilir ve REST yollarını kullanabilir. Yalnızca WordPress "dışa aktar" izni olan bir rol 403 hatasıyla reddedilir.
 :::
 
 ---
 
-## 📂 Veri İhracat Modülleri
+## Neyi dışa aktaracağınızı seçin
 
-Sistem, verileri amacına göre 4 farklı kategoride sunar:
+Her biri tuttuğu kayıt sayısını gösteren üç sekme vardır:
 
-1.  **Rezervasyonların Dışa Aktarılması:** Müşteri bilgileri, kiralama detayları ve durumlarını içerir. (Format: **CSV**, **JSON**)
-2.  **Ödeme Günlükleri Dışa Aktarma:** Muhasebe ve finansal analiz için ödeme işlemlerini raporlar. (Format: **CSV**, **JSON**)
-3.  **Araç İhracı:** Araç envanteri, özellikleri ve fiyatlandırma ölçütlerini dışa aktarır. (Format: **CSV**, **JSON**)
-4.  **Raporları Dışa Aktar:** Gelir, müşteri ve araç performans özetlerini içeren analiz raporlarına yönlendirir.
+1. **Rezervasyonlar:** müşteri, araç ve ödeme bilgileriyle rezervasyon kayıtları.
+2. **Araçlar:** araç envanteri, özellikleri ve fiyatları.
+3. **Uygulama kayıtları:** uygulama günlüğü kayıtları.
 
----
-
-## ⚙️ Gelişmiş Dışa Aktarım Filtreleri
-
-İhracat yapmadan önce veriyi daraltmak ve sadece ihtiyacınız olan seti almak için gelişmiş filtreleri kullanabilirsiniz:
-
-- **Tarih Aralığı:** Sadece belirli bir zaman dilimine ait (Bugün, Bu Ay vb.) kayıtları seçin.
-- **Rezervasyon ve Ödeme Durumu:** Sadece "Tamamlandı" veya "Ödendi" gibi spesifik durumlardaki kayıtları filtreleyin.
-- **Ödeme Ağ Geçidi:** Belirli ödeme yöntemleriyle (Nakit, Kredi Kartı vb.) yapılmış işlemleri ayırın.
-- **Miktar Aralığı (Min/Max):** Belirli bir fiyat aralığındaki (Örn: 5.000 TL - 20.000 TL) rezervasyonları hedefleyin.
-
-<div style={{ border: '1px solid #e5e7eb', padding: '20px', borderRadius: '8px', background: '#f9fafb', marginBottom: '20px' }}>
-  <strong>📸 GÖRSEL: DIŞA AKTARIM PANELİ VE FİLTRELEME</strong><br/>
-  <em>mhm-rentiva-export-filters-history</em>
-</div>
+Seçtiğiniz sekme sayfa adresinde tutulur.
 
 ---
 
-## 📜 Dışa Aktar Geçmişi
+## Süzgeçler
 
-Sistem, yapılan her ihracat etkinliğini kayıt altında tutar:
-- **Biçim ve Kayıt Sayısı:** İhracatın hangi formatta (CSV/JSON) yapıldığı ve kaç adet satır/kayıt içerdiği.
-- **Durum:** İşlemin "TAMAMLANDI" olup olmadığı takibi.
-- **Detaylar:** Geçmiş bir dışa aktarımın hangi filtrelerle yapıldığını inceleyebilirsiniz.
+**Hangi rezervasyonlar / Hangi araçlar / Hangi kayıtlar** kutusu dosyayı daraltır. Boş bırakılan süzgeç tüm kayıtları alır.
 
----
-
-## v4.23.0 Dışa Aktarım Düzeltmeleri
-
-Bu sürümde dışa aktarım modülünde 4 kritik hata düzeltilmiştir:
-
-1. **Ödeme Günlükleri post_type hatası:** Dışa aktarım formu `mhmrentiva_payment_log` gönderiyordu ancak gerçek CPT `mhmrentiva_app_log` idi. "Geçersiz dışa aktarım türü" hatası giderildi.
-2. **Kayıt sayısı 0 hatası:** `no_found_rows => true` query parametresi `found_posts` değerinin daima 0 dönmesine neden oluyordu. Sayım sorgusu ayrı bir override ile düzeltildi.
-3. **Geçmiş silme:** Dışa aktarım geçmişi silme işlemi placeholder kodda kalmıştı ve çalışmıyordu. Transient tabanlı doğrudan silme mekanizması eklendi.
-4. **Araç CSV/JSON PHP 8 hatası:** `get_status_label()` fonksiyonuna yanlış parametre tipi (int yerine string) gönderiliyordu. PHP 8 strict types ile fatal error oluşuyordu.
-
----
-
-## 🔎 Canlı Önizleme (v4.52.0+)
-
-Dışa aktarmayı onaylamadan önce **Önizleme** eylemi, seçili post türü ve tarih filtreleri için toplam kayıt sayısını artı 5 satırlık bir örnek döndürür. Kayıt sayısı `0` olduğunda **CSV Dışa Aktar** butonu otomatik devre dışı bırakılır, böylece boş bir dışa aktarım tetiklemezsiniz.
-
----
-
-## React Bileşenleri (v4.52.0+)
-
-| Bileşen | Amaç |
+| Sekme | Süzgeçler |
 | :--- | :--- |
-| `ExportCards` | Üç dışa aktarma türü için görsel kart seçici (Rezervasyonlar, Araçlar, Uygulama Logları) |
-| `AdvancedFilters` | Katlanabilir tarih filtresi paneli — hazır aralıklar + özel başlangıç/bitiş girdileri |
-| `PreviewBar` | Önizleme çağrısı sonrası kayıt sayısı + 5 satırlık örnek gösterir; sayı 0'da dışa aktarmayı devre dışı bırakır |
-| `ExportForm` | `useRef` ile gizli bir `admin-post.php` form gönderimi tetikler — yenileme yok, SPA navigasyonu yok |
-| `ExportHistory` | Mount sırasında REST üzerinden dışa aktarma logunu yükler; satır başına satır içi silme, iyimser kaldırma |
+| **Rezervasyonlar** | **Oluşturulma dönemi** (Her zaman, Bugün, Dün, Son 7 gün, Son 30 gün, Bu ay, Geçen ay, Bu yıl, Geçen yıl ya da başlangıç ve bitiş tarihli Özel aralık), **Rezervasyon durumu**, **Ödeme durumu**, **Ödeme yöntemi** |
+| **Araçlar** | **Kategori**, **Yayın durumu** (Yayımlandı ya da Tüm durumlar), **Sahibi** (Tüm sahipler, Bu site ya da Bayiler) |
+| **Uygulama kayıtları** | **Oluşturulma dönemi** |
 
-**REST Uç Noktaları:**
-- `GET /wp-json/mhm-rentiva/v1/admin/export/history` — sayfalandırılmış dışa aktarma logu (transient tabanlı, maks. 50 kayıt, 1 hafta TTL)
-- `DELETE /wp-json/mhm-rentiva/v1/admin/export/{id}` — belirli bir geçmiş kaydını siler
-- `POST /wp-json/mhm-rentiva/v1/admin/export/preview` — seçili tür ve tarih filtreleri için kayıt sayısı + 5 satırlık örnek
+Tarih süzgeci, kaydın oluşturulduğu güne ve sitenizin saat dilimine göre çalışır. Başlangıç tarihi bitişten sonraysa hiçbir şey gönderilmeden reddedilir. Telefonda süzgeç kutusu katlanabilir.
 
-Tüm uç noktalar `manage_options` yetkisi gerektirir.
+## Önizleme
+
+**Önizle**, kaç kaydın eşleştiğini ve beş satırlık bir örneği gösterir (rezervasyon örneğinde iletişim bilgisi yoktur). Herhangi bir süzgeci değiştirmek önizlemeyi temizler; eski bir sayı yeni süzgeçlerin yanında kalmaz.
+
+Hiçbir kayıt eşleşmezse ekran bunu söyler (rezervasyonlarda ilk onaylı rezervasyonun ne zaman yapıldığını da bildirir) ve indirme düğmesi **İndirilecek kayıt yok** yazar. Boş dosya hiçbir zaman indirilmez; yine de boş bir seçim gönderirseniz bir bildirimle ekrana dönersiniz.
+
+## Dosya kutusu
+
+- **Biçim:** **CSV** (Excel, Numbers ve Google E-Tablolar'da açılır) ya da **JSON** (verileri başka bir sisteme taşımak için).
+- **Dosyaya girecek sütunlar:** dosyada olacak sütunların listesi.
+- **İndir:** önizleme aldıktan sonra düğme, dosyadaki kayıt sayısını gösterir.
+
+### CSV dosyaları
+
+- Bayt sırası işaretli UTF-8; Excel aksanlı harfleri doğru okur.
+- **Başlıklar sitenin dilindedir.** Tarih ve saatler **sitenizin saatindedir** ve `2026-11-30 14:30` gibi yazılır. Tutarlar iki ondalıklıdır; kimlikler ve tutarlar sayı olarak kalır.
+- Rezervasyon dosyalarında şu sütunlar bulunur: ID, Oluşturuldu, Durumu, Ödeme durumu, Ödeme yolu, Araç, Teslim alma, İade, Alış yeri, İade yeri, Araç konumu (bugün), Toplam, Ödenen tutar, Para birimi, Müşteri adı, Müşteri e-postası ve Müşteri telefonu. Teslim alma ve iade **yerleri** yalnızca transfer rezervasyonlarında dolar. **Araç konumu (bugün)**, aracın rezervasyon anındaki değil bugünkü kiralama konumudur; transferlerde boştur.
+- **Formül kaçışı:** bir e-tablonun formül olarak çalıştırabileceği hücrenin (başında `=`, `+`, `-` ya da `@` olan, öncesinde görünmez karakter olsa da olmasa da) önüne `'` konur; böylece düz metin olarak açılır. Aynı denetim hücre içindeki `;`, `,`, sekme, `|` ya da satır sonundan sonra da yapılır, çünkü bazı dillerdeki (Türkçe ve Almanca gibi) e-tablolar CSV dosyasını `;` yerinden böler. Bu, Pro'nun yazdığı her CSV ve XLS dosyası için geçerlidir: dışa aktarmalar, rapor dosyaları ve ödeme CSV'si.
+
+### JSON dosyaları
+
+- Alan adları İngilizcedir ve değişmez. Tarihler sitenizin saat farkıyla ISO 8601 biçimindedir; sayılar sayıdır.
+- JSON dışa aktarma 50 satırda kesilmez ve kayıt sayısı önizlemeyle aynıdır.
+
+:::caution Kullanımdan kalkan JSON anahtarları, 7.0'da kaldırılacak
+Rezervasyon ve kayıt JSON dosyalarında eski `date` anahtarı (rezervasyonlarda ayrıca eski `contact` bloğu), yeni `created` ile `customer_name`, `customer_email`, `customer_phone` anahtarlarının yanında durmaya devam ediyor. Eski anahtarlar 7.0'da kaldırılacak; yenilerini okuyun.
+:::
 
 ---
 
-### Bölüm Özeti
-- **CSV ve JSON** desteği ile verilerinizi üçüncü taraf yazılımlara taşıyın.
-- **Miktar Bazlı Filtrelemesi** ile finansal segmentasyon yapın.
-- **İhracat Geçmişi** ile geçmiş veri setlerinizi denetleyin.
+## Geçmiş
+
+İndirdiğiniz her dosya **Geçmiş** tablosuna eklenir: tarihi, kayıt türü, biçimi, satır sayısı ve kullanıcı. Tablo **son 50** dışa aktarmayı tutar. **Sil** yalnızca geçmişteki girdiyi kaldırır; dosyanın kendisi silinmez.
+
+---
+
+## Geliştiriciler için
+
+`/wp-json/mhm-rentiva/v1/admin/export/` altındaki yollar (hepsi `manage_options` gerektirir):
+
+- `GET history` geçmişi döndürür.
+- `DELETE {id}` bir geçmiş girdisini kaldırır.
+- `POST preview` seçilen tür ve süzgeçler için kayıt sayısını ve beş satırlık örneği döndürür.
+
+Dosyanın kendisi, bir nonce ile `admin-post.php`'ye (eylem `mhmrentiva_export`) yapılan düz bir form POST'udur.
+
+---
+
+### Bölüm özeti
+- Rezervasyonları, Araçları ya da Uygulama kayıtlarını süzgeç ve önizlemeyle CSV veya JSON olarak dışa aktarın.
+- Yalnızca yöneticiler (seçenekleri yönetme izni) dışa aktarabilir; her e-tablo dosyası formülleri kaçırır.
+- Boş seçim hiçbir şey indirmez; geçmiş son 50 dışa aktarmayı tutar.
 
 ### Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
+| 01.12.2026 | Pro 6.7.0 | Dışa aktarma yeniden yapıldı: Rezervasyonlar, Araçlar ve Uygulama kayıtları sekmeleri, süzgeçler, önizleme, dosya kutusu, son 50 dışa aktarmanın geçmişi. Seçenekleri yönetme izni gerekir. CSV tarihleri site saatinde, yeni rezervasyon sütunları, sitenin dilinde başlıklar, JSON düzeltmeleri, her CSV ve XLS dosyasında formül kaçışı. Rezervasyon listesinde Dışa Aktar düğmesi. |
 | 12.05.2026 | 4.52.0 | Tam React SPA geçişi. Canlı kayıt önizlemesi, girdi başına silme özellikli REST destekli dışa aktarma geçmişi, korunan admin-post.php CSV indirme. ~780 satır eski PHP render kaldırıldı. |
 | 26.03.2026 | 4.23.0 | 4 kritik dışa aktarım hatası düzeltildi (post_type, kayıt sayısı, geçmiş silme, PHP 8 tip hatası). |
 | 19.03.2026 | 4.21.2 | Dışa aktarma modülleri, filtreleme seçenekleri ve ihracat geçmişi gerçek arayüze göre açıklandı. |
 | 26.02.2026 | 4.21.0 | İlk sürüm oluşturuldu. |
-

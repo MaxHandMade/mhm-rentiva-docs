@@ -12,7 +12,7 @@ See [Editions — Lite vs Pro](/docs/) for the full split, or get Pro at [wpalem
 :::
 
 :::info Purpose
-This page documents the `[rentiva_vendor_bookings]` shortcode — the vendor-side inbox that lists every reservation customers have made on the current vendor's vehicles. Used in the vendor panel (`/panel/`); not for public placement.
+This page documents the `[rentiva_vendor_bookings]` shortcode — the vendor-side inbox that lists every reservation customers have made on the current vendor's vehicles. Not for public placement; the vendor panel has its own bookings tab.
 :::
 
 # 📥 Vendor Bookings (vendor panel inbox)
@@ -31,7 +31,7 @@ This page documents the `[rentiva_vendor_bookings]` shortcode — the vendor-sid
 
 This is **not** the customer-side "my bookings" list (`[rentiva_my_bookings]` is for that). Customer "my bookings" reads bookings the **current user made**; vendor bookings reads bookings the **current user owns the inventory for**. The two are intentionally separate shortcodes because vendor-side queries also need to surface the customer's identity, whereas customer-side queries surface the vehicle and the vendor.
 
-Used internally by the vendor panel page at `/panel/` (the dashboard switches between Listings, Booking Requests, and Ledger & Payouts). Authors building a custom vendor panel layout can drop this shortcode into a Pro-gated page as needed.
+The vendor panel does not use it any more (see below). Authors building a custom vendor page can drop this shortcode into a Pro-gated page as needed.
 
 ## Authentication & role gate
 
@@ -40,7 +40,7 @@ Two layers protect the output:
 1. **Auth required.** `requires_auth = true` in the registry — non-logged-in visitors see an "Auth error" notice via the `mhmrentiva_shortcode_auth_error` filter (default: "Please login to view this content.").
 2. **Role required.** The handler bails with `error => 'not_vendor'` when the current user is missing the `rentiva_vendor` role. The template renders nothing for that branch.
 
-Pro gate is **inherited from the page** — typical placement is `/panel/`, which already requires the `vendor_marketplace` Pro feature. Lite vendors do not have access to the panel page in the first place.
+Pro gate is **inherited from the page** — a typical placement is a page for vendors, which requires the `vendor_marketplace` Pro feature. Lite vendors do not have access to the panel page in the first place.
 
 ## Frontend usage
 
@@ -79,13 +79,7 @@ Pagination is server-side and reads `?paged=N` from the request.
 
 ## Where this fits in the vendor panel
 
-The vendor panel at `/panel/` is composed of three sections (the customer's `/hesabim/` and the vendor's `/panel/` are deliberately separate routes):
-
-| Panel section | Shortcode |
-| :--- | :--- |
-| Listings | `[rentiva_vehicle_submit]` (add/edit) + native vendor vehicle list |
-| Booking Requests | `[rentiva_vendor_bookings]` ← **this page** |
-| Ledger & Payouts | `[rentiva_vendor_ledger]` ([reference](./vendor-ledger)) |
+The vendor panel no longer builds its **Bookings** tab from this shortcode: the panel has its own bookings tab (All, Upcoming, Past, Cancelled, a **Details** page per booking), described in [Vendor Management](/docs/vendor/vendor-management#vendor-panel). `[rentiva_vendor_bookings]` stays available as a simple list for a custom page for logged-in vendors.
 
 Customer-side equivalent is `[rentiva_my_bookings]` ([reference](./my-bookings)) — that one runs against `_mhmrentiva_customer_user_id` meta, this one runs against the vehicle's author.
 

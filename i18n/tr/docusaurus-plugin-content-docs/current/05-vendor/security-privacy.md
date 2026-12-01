@@ -23,37 +23,33 @@ Tedarikçi verileri, veritabanı seviyesinden uygulama arayüzüne kadar dört a
 
 ---
 
-## 🔒 1. Finansal Veri Şifreleme (IBAN Security)
+## 🔒 1. Finansal Veri Şifreleme (IBAN ve belgeler)
 
-Tedarikçilerin IBAN bilgileri veritabanında hiçbir zaman yalın metin (plain-text) olarak saklanmaz.
+Bayilerin IBAN'ları ve kimlik belgeleri hiçbir zaman düz metin olarak saklanmaz.
 
-### AES-256-CBC Şifreleme
-- **Algoritma:** Endüstri standardı `AES-256-CBC`.
-- **Anahtar Yönetimi:** WordPress `AUTH_KEY` ve `SECURE_AUTH_SALT` sabitleri kullanılarak türetilen anahtarlar.
-- **Fail-Safe:** Eğer şifreleme kütüphanesi (OpenSSL) mevcut değilse, sistem veri sızıntısını önlemek için boş değer döner ve kaydı durdurur.
+- **Şifreleme:** modern, kimlik doğrulamalı şifreleme (XChaCha20-Poly1305). Değer sahibine ve alanına bağlıdır; başka bir kayda kopyalanırsa açılmaz. Rentiva'nın 6.3.0'dan önce sakladığı IBAN'lar güncellemede dönüştürüldü; dönüştürülemeyen bir IBAN bir bildirimde listelenir, bayi onu **Profilim** altında yeniden girer (siz onaylarsınız).
+- **Anahtar:** varsayılan olarak WordPress anahtarlarından (salt) türetilir. Kendi anahtarınızı ekleyebilirsiniz: `wp-config.php` içinde `MHM_RENTIVA_SENSITIVE_KEY` tanımlayın (base64 kodlu 32 baytlık değer). Tanımlı değilken Bayi Yönetimi sayfası hazır bir satırla bir uyarı gösterir. Satırı bir kez, "That's all, stop editing!" satırının üstüne ekleyin ve aynı düzenlemede WordPress anahtarlarını değiştirmeyin. Salt'larınız `wp-config.php` içindeyse **Anladım, bunu bir daha gösterme** uyarıyı sizin için gizler; öneri **Araçlar > Site Sağlığı** altında kalır.
+- **Satırı silmeyin.** Anahtarla kaydedilen veri anahtarsız okunamaz. Anahtar kayıpsa ya da farklıysa bir hata bildirimi görürsünüz ve IBAN'lar ile belgeler okunamaz; önceki değeri geri koymak çözer, yeni anahtar tanımlamak hiçbir şeyi kurtarmaz. Siteyi taşırken satırı WordPress anahtarlarıyla birlikte taşıyın.
+- **Görüntüleme kaydedilir.** IBAN her yerde maskelidir; bayinin sayfasında ya da onay penceresinde **Göster** açar. Her açılış, her belge açılışı, IBAN kararı, ödeme kararı ve komisyon değişikliği yönetici ve saatle birlikte bir denetim günlüğüne yazılır.
+- **Belgeler** herkese açık ortam kütüphanesinde değil, özel depoda tutulur.
 
-```php
-// VendorApplicationManager::encrypt_iban();
-// Şifrelenen veri base64_encode() edilerek saklanır.
-```
-
-:::warning Kritik Uyarı
-`wp-config.php` içerisindeki güvenlik anahtarlarının değiştirilmesi, mevcut tüm şifreli IBAN verilerini okunamaz hale getirir. Bu anahtarların yedeği mutlaka alınmalıdır.
+:::warning Anahtarlar
+Yalnızca WordPress anahtarlarına güveniyorsanız, bunları `wp-config.php` içinde değiştirmek mevcut IBAN'ları ve belgeleri okunamaz yapar. Anahtarları yedekleyin ya da `MHM_RENTIVA_SENSITIVE_KEY` tanımlayın.
 :::
 
 ---
 
 ## 🚦 2. Kritiği Yüksek Alan Değişiklik Onayı
 
-IBAN gibi kritik alanların tedarikçi tarafından değiştirilmesi doğrudan gerçekleşmez, bir **Admin Onay Süreci** tetiklenir.
+Bayi IBAN'ını tek başına değiştiremez; **Yönetici Onayı** süreci işler.
 
-### IBAN Değişiklik İş Akışı
-1. **Talep:** Tedarikçi yeni IBAN'ı girer.
-2. **Geçici Saklama:** Yeni IBAN şifrelenerek `_mhmrentiva_pending_iban` meta alanında saklanır.
-3. **Admin Bildirimi:** Admin panelinde bir sayaç rozeti (badge) belirir.
-4. **Onay/Red:** Admin onaylarsa, geçici IBAN ana IBAN alanına taşınır. Reddedilirse geçici veri silinir ve tedarikçiye e-posta gönderilir.
+### IBAN Değişiklik Akışı
+1. **Talep:** bayi, bayi panelinde (**Profilim > Ödeme hesabı**) yeni IBAN'ı girer ve kod ister.
+2. **Kod:** hesabın e-posta adresine 6 haneli bir kod gider (15 dakika geçerli, tek kullanımlık). Bayi talebi göndermek için kodu girer. Hesabın e-posta adresi son 72 saatte değiştiyse talep alınmaz.
+3. **Bekleme:** yeni IBAN şifreli, bekleyen bir talep olarak saklanır; ödemeler kayıtlı IBAN'a gitmeye devam eder. Size ve bayiye e-posta gider.
+4. **Karar:** **Bayi Yönetimi > IBAN Talepleri** altında onaylar ya da reddedersiniz. Sonuç bayiye e-postayla gider.
 
----
+Bayinin sayfasındaki **IBAN'ı sıfırla** IBAN'ı kaldırır (bayiye e-posta gider) ve bayi yenisini aynı yoldan girer. İptal edilen hesap için banka bilgilerini siz girersiniz.
 
 ## 📁 3. Veri ve Medya İzolasyonu
 
@@ -87,11 +83,12 @@ Kayıtlar, admin panelindeki **Sistem Günlükleri** bölümünden takip edilebi
 | **Masking** | Gizlilik | Arayüzlerde IBAN'ların sadece son 4 hanesi gösterilir. |
 
 ## Bölüm Sonu Özeti
-- IBAN verileri `AES-256-CBC` ile şifrelenmiş olarak saklanır.
+- IBAN'lar ve kimlik belgeleri şifreli saklanır; isterseniz `wp-config.php` içinde kendi anahtarınızla.
 - Kritik değişiklikler admin onayına tabidir.
 - Çok katmanlı izolasyon ile tedarikçi verileri birbirinden ayrıştırılır.
 
 ## Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 |---|---|---|
+| 01.12.2026 | Pro 6.7.0 | Şifreleme, isteğe bağlı `MHM_RENTIVA_SENSITIVE_KEY`, e-postayla gelen kodla bayi tarafı IBAN değişikliği ve denetim günlüğü belgelendi. |
 | 19.03.2026 | 4.21.2 | Veri şifreleme, IBAN onay akışı ve medya izolasyonu detayları eklendi. |

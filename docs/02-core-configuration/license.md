@@ -24,19 +24,23 @@ To work on a local or staging copy, activate your license there as you would on 
 
 ## 🟢 License Status & Activation
 
-The page's admin panel is divided into three main blocks:
+**Rentiva > License** is one screen that always shows the state of your license, from the first activation to an expired key. It never prints the full key: the key is shown masked and is not displayed in full again after you activate it.
 
-1. **License Status:**
-   Shows the validity of the current license. When the license is active, the page shows **"✅ Pro License Active"** and, below it, a line listing the Pro features your license actually grants, for example *"Active Pro features: Vendor & Payout, Advanced Reports, Messages, Expanded Export"*. Without an active license it shows **"⚠️ Lite Version Active"** and asks for your key.
+The screen shows one of these states:
 
-2. **License Activation:**
-   Paste the license key you purchased into the `XXXX-XXXX-XXXX-XXXX` format field and click the **"Activate License"** button. The API validates instantly.
+1. **Activate your license** (no key yet): paste the key from your purchase e-mail into **License key** and press **Activate license**. The key is stored on this site.
+2. **License active:** the pill reads **Updates on**, and the card lists what is on for this site, the masked **Key**, the **Last check** and, under **Subscription**, a **Manage subscription** button.
+3. **License ending soon:** shown when 30 days or fewer are left. It names the end date and the days left (the pill turns red at 7 days or fewer) and offers **Manage subscription** and an explanation of how renewal works. Pro stays on until the end.
+4. **Offline grace period:** the license server cannot be reached, but the last check was less than seven days ago. Pro features stay on for the days that remain, and nothing changes if the connection comes back in time.
+5. **License server not reached for 7 days:** after the grace period, the card says the server has not been reached for 7 days, so the Pro features are paused while rentals keep working. Check the site's connection and press **Check now**. The activation is kept; the features return at the next successful check.
+6. **Could not verify:** the key is saved but cannot be verified on this site. Pro features and updates are off for now. The card lists the steps: press **Check now**; if you changed the site address or copied the site, deactivate the license on this site and activate it again; if it keeps happening, **Contact support**.
+7. **License expired** or **License not active:** the end date has passed (or the key was refused). **Renew license** and a **New license key** field are offered. Rentals keep working; only the Pro features, updates and support stop.
 
-3. **License Management (Release):**
-   If you want to move the plugin to another website (domain), or deactivate a real license for testing or cancellation, use the **"Deactivate License"** button at the bottom. Otherwise, you may receive an activation error (Too many activations) on the new domain.
+When two states could apply, the screen picks the first that fits in this order: offline grace, offline past the grace period, could not verify, expired, not active, ending soon, active. **Check now** asks the license server again at once.
+
+**Move the license to another site:** a license works on one site. **Deactivate on this site** (after you confirm with **Yes, deactivate**) releases it, so you can activate the key on another site. Otherwise the new site can answer that the license has too many activations.
 
 ---
-
 ## 💎 What Lite includes and what Pro adds
 
 Lite has **no vehicle, booking, customer or add-on caps, no feature timers and no locked screens**. Pro does not raise any limit in Lite; it adds its own modules. Each Pro module opens only when your license includes it.
@@ -60,7 +64,7 @@ Lite has **no vehicle, booking, customer or add-on caps, no feature timers and n
 
 - **Renewal reminder:** In the last 14 days before the license expires, a notice names the **expiry date** and has a **Manage license** button that opens the License page. It shows only on the Rentiva screens, on **Plugins** and on the WordPress dashboard, not on every admin page. **Remind me in 3 days** hides it for you for three days; the button is offered only while at least four days remain, and on the last day the reminder always shows.
 - **License server problems:** If the license server cannot be reached, answers with a temporary fault (HTTP 5xx) or a rate limit (HTTP 429), or the answer is not the server's own (for example a captive-portal page), Pro does not switch off: it keeps working for up to **seven days** after the last successful license check and shows a **Connection Warning** notice.
-- **Longer than seven days:** If the license still cannot be verified after seven days, Pro **pauses** its features and shows a notice with a **Check now** button. The activation is kept: the features come back on their own at the next successful check (the scheduled check runs every six hours, and opening the License page checks at once), so you do not need to activate again.
+- **Longer than seven days:** If the license still cannot be verified after seven days, Pro **pauses** its features and shows a notice with a **Check now** button; the License screen says the server has not been reached for 7 days. The activation is kept: the features come back on their own at the next successful check (the scheduled check runs every six hours; **Check now** checks at once), so you do not need to activate again.
 - **A real refusal:** Any refusal from the license server (for example an invalid, revoked or unknown license) still deactivates Pro.
 
 :::info Changed in Pro 6.5.0
@@ -82,6 +86,7 @@ When the license cannot be verified for more than seven days, Pro pauses instead
 ### Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
+| 01.12.2026 | Pro 6.7.0 | The License screen redesigned: masked key, one card per state in a fixed order, a clear message after the offline grace period, and a layout that fits a phone. |
 | 19.11.2026 | Pro 6.5.1 | Pause after seven days without a verified license, and recovery without activating again, documented. |
 | 18.11.2026 | 6.4.0 / Pro 6.5.0 | Renewal reminder, seven-day allowance during license server problems and the Privacy / GDPR split between Lite and Pro documented. |
 | 09.11.2026 | 6.3.1 | Correction: Lite has had no vehicle, booking, customer or add-on caps since 5.2.0. The old "Lite (Limit) / Pro (Unlimited)" table was replaced with what Lite includes and what Pro adds, checked against the plugin code. "Full REST API" and "Email Notifications" were removed as Pro-only items. |

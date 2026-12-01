@@ -6,24 +6,24 @@ sidebar_position: 4
 slug: /core-configuration/transfer-settings
 ---
 
-![Versión](https://img.shields.io/github/v/release/MaxHandMade/mhm-rentiva?style=flat-square&label=version&color=blue) ![Pro](https://img.shields.io/badge/license-Pro-purple?style=flat-square) ![Actualizado](https://img.shields.io/github/release-date/MaxHandMade/mhm-rentiva?style=flat-square&label=last%20updated&color=orange)
+![Version](https://img.shields.io/github/v/release/MaxHandMade/mhm-rentiva?style=flat-square&label=version&color=blue) ![Pro](https://img.shields.io/badge/license-Pro-purple?style=flat-square) ![Updated](https://img.shields.io/github/release-date/MaxHandMade/mhm-rentiva?style=flat-square&label=last%20updated&color=orange)
 
 :::info Función Pro
-Esta página documenta una funcionalidad del complemento **MHM Rentiva Pro**. No forma parte de la edición gratuita
+Esta página documenta una función del complemento **MHM Rentiva Pro**. No forma parte de la edición gratuita
 Lite de WordPress.org y requiere tener Pro instalado junto a Lite, además de una licencia válida.
 Consulta [Ediciones — Lite frente a Pro](/docs/) para ver la división completa, o consigue Pro en [wpalemi.com/rentiva](https://wpalemi.com/rentiva/).
 :::
 
-La pestaña Ajustes de transferencias es donde configuras los métodos de pago, los porcentajes de anticipo y los tipos de ubicación personalizados para los servicios de transferencia VIP. Accede a ella desde la pestaña **MHM Rentiva > Ajustes > Ajustes de transferencias**.
+La pestaña Ajustes de transferencias es donde configuras el pago, los porcentajes de anticipo, los tipos de ubicación personalizados y las reglas de recogida en el aeropuerto para los servicios de transferencia VIP. Accede a ella desde la pestaña **MHM Rentiva > Ajustes > Ajustes de transferencias**.
 
 ---
 
 ## 🛠️ Herramientas de acceso rápido
 
-En la esquina superior derecha de la página aparecen botones de acceso directo para gestionar las operaciones de transferencia:
+En la esquina superior derecha de la página aparecen dos botones de acceso directo:
 
-- **Gestión de ubicaciones:** Te lleva a la página donde puedes definir aeropuertos, hoteles o zonas personalizadas.
-- **Gestionar rutas:** Te lleva a la sección donde defines los precios y las líneas de transferencia entre las ubicaciones definidas.
+- **Gestionar ubicaciones:** Abre la pestaña **Ubicaciones** de la pantalla Ubicaciones, donde defines aeropuertos, hoteles o zonas personalizadas.
+- **Gestionar rutas:** Abre la pestaña **Rutas** de la misma pantalla, donde defines los precios de las transferencias y los trayectos entre ubicaciones.
 
 ---
 
@@ -33,32 +33,46 @@ Reglas que determinan cómo pagan los clientes las reservas de transferencias:
 
 - **Tipo de pago:**
     - **Pago completo obligatorio:** El importe total se cobra en el momento de la reserva.
-    - **Anticipo:** Solo se cobra un porcentaje definido; el resto se paga en la entrega.
-    - **Pago en destino (efectivo):** No se realiza ningún cargo en el momento de la reserva; el pago completo se efectúa en el momento de la transferencia.
-- **Porcentaje de anticipo (%):** Si el tipo de pago está configurado como «Anticipo», define el porcentaje que se cobrará en línea (por defecto: 20 %).
-- **Tipos de ubicación personalizados:** Introduce aquí los nombres de categorías personalizadas más allá de los tipos estándar (Aeropuerto/Hotel) (p. ej., Estadio, Centro de exposiciones). Introduce uno por línea.
+    - **Anticipo (porcentaje):** Solo se cobra en línea un porcentaje definido; el resto se paga más tarde. Un vehículo con su propio porcentaje de anticipo usa ese porcentaje en lugar de este ajuste.
+- **Porcentaje de anticipo (%):** Si el tipo de pago es un anticipo, este es el porcentaje que se cobra en línea cuando el vehículo no tiene un porcentaje de anticipo propio (de 1 a 100, 20 por defecto).
+- **Tipos de ubicación personalizados:** Introduce nombres para categorías personalizadas además de los tipos estándar (Aeropuerto, Hotel, Puerto / Crucero, Estación de tren / autobús, Centro de la ciudad, Hospital / Clínica), por ejemplo, Estadio o Recinto ferial. Introduce uno por línea. Se añaden a la lista **Tipo** cuando creas una ubicación en **MHM Rentiva > Ubicaciones**.
+
+---
+
+## ✈️ Recogida en el aeropuerto
+
+Estos ajustes se aplican a las transferencias que empiezan en una ubicación del tipo **Aeropuerto**. Consulta [Transferencia VIP](../03-features-usage/vip-transfer.md#airport-pickup) para ver cómo funcionan.
+
+- **Tiempo de espera gratuito (minutos):** Cuánto tiempo espera el conductor sin coste tras la hora de aterrizaje. 0 significa que no hay espera gratuita (60 por defecto, 240 como máximo).
+- **Tarifa de espera tras el tiempo gratuito:** Un importe por cada 15 minutos en la moneda del sitio, que se muestra solo a título informativo y se paga al conductor; el sitio no lo cobra. Déjalo vacío para ocultar la línea de la tarifa. Se puede usar la coma como separador decimal ("12,5").
+- **Solicitar el número de vuelo:** Muestra al cliente un campo opcional para el número de vuelo (activado por defecto).
+
+Los cambios solo se aplican a las reservas nuevas.
 
 ---
 
 ### 🖼️ IMAGEN: PANEL DE AJUSTES DE TRANSFERENCIAS
-*(Pestaña Ajustes > Ajustes de transferencias, campos de pago y de ubicaciones personalizadas)*
+*(Pestaña Ajustes > Ajustes de transferencias: campos de pago, tipo de ubicación personalizado y recogida en el aeropuerto)*
 
 ---
 
 ## 💡 Enlaces relacionados
 Para sacar el máximo partido al sistema de transferencias, consulta la siguiente documentación:
-- [Definiciones de ubicaciones](../03-features-usage/locations.md)
+- [Gestión de ubicaciones](../03-features-usage/locations.md)
 - [Rutas y precios de transferencias](../03-features-usage/transfer-routes.md)
+- [Transferencia VIP](../03-features-usage/vip-transfer.md)
 
 ---
 
 ### Resumen de la sección
-- Usa **Tipos de pago** para definir tu estrategia de cobro (total/parcial).
-- Usa **Ubicaciones personalizadas** para ampliar la taxonomía del sistema.
-- Usa los botones de **Acceso rápido** para ir al instante a las páginas de ubicaciones y rutas.
+- Usa **Tipo de pago** para definir tu estrategia de cobro (completo/parcial).
+- Usa **Tipos de ubicación personalizados** para ampliar la lista de tipos de ubicación.
+- Usa la sección **Recogida en el aeropuerto** para establecer el margen de espera gratuito y la pregunta sobre el número de vuelo.
+- Usa los botones de **acceso rápido** para ir a las pestañas Ubicaciones y Rutas.
 
 ### Registro de cambios
 | Fecha | Versión | Nota |
 | :--- | :--- | :--- |
-| 23.04.2026 | 4.27.2 | Añadida la traducción al inglés. |
-| 19.03.2026 | 4.21.2 | Documentación de Ajustes de transferencias actualizada a partir de la captura de pantalla del panel y del análisis del código. |
+| 01.12.2026 | Pro 6.7.0 | Se añade la sección Recogida en el aeropuerto; los botones de acceso rápido abren las pestañas de la pantalla Ubicaciones; los tipos de pago coinciden con el plugin. |
+| 23.04.2026 | 4.27.2 | Se añade la traducción al inglés. |
+| 19.03.2026 | 4.21.2 | Documentación de Ajustes de transferencias actualizada a partir de una captura de pantalla del panel y del análisis del código. |

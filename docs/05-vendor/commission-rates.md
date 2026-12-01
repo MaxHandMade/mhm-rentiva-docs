@@ -20,6 +20,8 @@ This document explains how MHM Rentiva decides **which commission rate** applies
 
 # 💰 Commission Rate Configuration
 
+The commission is written for each paid order of a booking (deposit, remainder, price change) when the order is **Processing**; cash on delivery is written when the order is **Completed**. See [Vendor Management](/docs/vendor/vendor-management#commission-and-the-remainder).
+
 Every paid booking of a vendor's vehicle generates a commission credit for the vendor who owns that vehicle, whoever opened the booking. Vehicles that belong to the site itself, not to a vendor, generate none. The **rate** used for that calculation is resolved through a 4-layer hierarchy — the most specific layer that has a value wins, and any layer left empty simply falls through to the next one.
 
 ---
@@ -28,8 +30,8 @@ Every paid booking of a vendor's vehicle generates a commission credit for the v
 
 | Priority | Layer | Where it's set | Applies to |
 |---|---|---|---|
-| 1 (highest) | **Vehicle Override** | Vehicle edit screen → "Commission Rate Override" metabox | A single vehicle |
-| 2 | **Vendor Override** | Vendor Management → vendor detail page → "Commission Rate Override" field | All of one vendor's bookings (unless a vehicle override applies) |
+| 1 (highest) | **Vehicle Override** | No screen; only a rate stored earlier on the vehicle | A single vehicle |
+| 2 | **Vendor Override** | Vendor Management → vendor's page → Commission card → **Vendor rate** field | All of one vendor's bookings (unless a vehicle override applies) |
 | 3 | **Volume Discount Tier** | Vendor Management → Commission tab → "Volume Discount Tiers" | Vendors whose trailing 30-day cleared revenue crosses a threshold |
 | 4 (lowest) | **Global Rate** | Vendor Management → Commission tab → current rate | The platform-wide default; always defined |
 
@@ -41,17 +43,13 @@ Leaving the Vehicle Override or Vendor Override field blank does **not** mean "0
 
 ## 🚗 2. Vehicle-Level Override
 
-**Location:** Edit any vehicle → sidebar → **Commission Rate Override** metabox.
-
-Set a percentage (0–100, decimals allowed, e.g. `4.5`) to charge that vehicle's bookings a fixed commission rate regardless of the vendor's own rate or the platform's tier/global rate. Leave the field empty to fall back to the vendor-level (or lower) rate.
-
-This is the most specific layer — use it for a single vehicle that has a special commercial arrangement (e.g. a promotional listing, a partner vehicle with a negotiated rate).
+No screen sets a per-vehicle rate in this release. A rate that was stored on a vehicle earlier is still honoured and wins over every other layer; a vehicle without one falls through to the vendor-level rate. To negotiate a rate for one vendor, use the vendor-level override below.
 
 ---
 
 ## 🧑‍💼 3. Vendor-Level Override
 
-**Location:** Vendor Management → **Active Vendors** → click a vendor → **Commission Rate Override** field on the vendor detail page.
+**Location:** Vendor Management → **Active Vendors** → **Details** → **Commission** card → **Vendor rate** field.
 
 Set a percentage to apply a fixed commission rate to all of that vendor's bookings (any vehicle without its own override). Leave empty to fall back to the vendor's volume-discount tier or the global rate.
 
@@ -111,5 +109,6 @@ If neither the vehicle nor the vendor had an override, and the vendor's 30-day c
 ## Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
+| 01.12.2026 | Pro 6.7.0 | Commission is written per paid order when the order is Processing (cash on delivery: Completed). The vendor rate field is on the vendor's Commission card; no screen sets a per-vehicle rate. |
 | 18.11.2026 | Pro 6.5.0 | Credit goes to the vendor who owns the booked vehicle; the site's own vehicles write no commission. |
 | 07.07.2026 | Unreleased | Initial version — documents the Vehicle Override, Vendor Override, and Volume Discount Tier admin screens. |

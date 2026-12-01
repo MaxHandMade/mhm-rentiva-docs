@@ -81,18 +81,22 @@ Aşağıdaki kartlar üzerinden tedarikçi oryantasyonu, hakediş (Payout) süre
 
 ## 🔝 Hızlı Başvurular
 - 💰 [Payout Talebi Nasıl Oluşturulur?](/docs/vendor/payout-requests)
-- 🏢 [Vendor Paneli Kullanım Kılavuzu](/docs/vendor/vendor-management)
+- 🏢 [Bayi paneli: bayinin gördükleri](/docs/vendor/vendor-management#vendor-panel)
+- 🛠️ [Bayi Yönetimi ekranı: uyarı, askıya alma, engel](/docs/vendor/vendor-management#vendor-management-screen)
+- 💵 [Komisyon ve kalan tutar](/docs/vendor/vendor-management#commission-and-the-remainder)
 - 💳 [Ücretli İlan Sistemi](/docs/vendor/vendor-management#-ücretli-i̇lan-sistemi-v4241)
 
 ---
 
 ### Bölüm Özeti
 - Bu alan, Admin ve Vendor arasındaki ticari ve teknik köprüyü tanımlar.
-- Tüm finansal işlemler **MHM Ledger** modeli üzerinden kriptografik olarak denetlenir.
+- Tüm finansal işlemler yalnızca eklenebilen **MHM Ledger** defterine yazılır.
+- Bayiler bayi panelinde çalışır; başvuruları, uyarıları, ödemeleri ve engelleri **Rentiva > Bayi Yönetimi** ve **Rentiva > Bayi Ödeme Talepleri** altından yönetirsiniz.
 
 ## Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 |---|---|---|
+| 01.12.2026 | Pro 6.7.0 | Hızlı başvurular yeniden kurulan bayi paneline ve Bayi Yönetimi ekranına götürür. |
 | 01.04.2026 | 4.24.1 | Ücretli İlan Sistemi ve Araç Yaşam Döngüsü kartları eklendi. Hızlı başvurular güncellendi. |
 | 28.03.2026 | 4.23.1 | Versiyon rozeti güncellendi; v4.23.1 vendor form yeniden tasarımı ve SelectWoo migrasyonu referansları. |
 | 26.03.2026 | 4.23.0 | Versiyon rozeti güncellendi; v4.23.0 transfer lokasyon mimarisi referansları. |

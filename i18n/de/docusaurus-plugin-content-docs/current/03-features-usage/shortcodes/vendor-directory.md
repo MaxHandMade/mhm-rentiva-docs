@@ -1,6 +1,6 @@
 ---
 title: "Anbieterverzeichnis"
-description: "Nutzungsanleitung und technische Referenz für das Modul „Anbieterverzeichnis“ – öffentlicher Katalog aktiver Anbieter mit Filtern für Stadt, Abzeichen und Bewertung."
+description: "Bedienungsanleitung und technische Referenz für das Modul „Anbieterverzeichnis“ – öffentlicher Katalog aktiver Anbieter mit Filtern für Stadt, Abzeichen und Bewertung."
 sidebar_position: 27
 ---
 ![Version](https://img.shields.io/github/v/release/MaxHandMade/mhm-rentiva?style=flat-square&label=version&color=blue) ![Pro](https://img.shields.io/badge/license-Pro-purple?style=flat-square) ![Updated](https://img.shields.io/github/release-date/MaxHandMade/mhm-rentiva?style=flat-square&label=last%20updated&color=orange)
@@ -8,13 +8,13 @@ sidebar_position: 27
 :::info Pro-Funktion
 Diese Seite dokumentiert eine Funktion des Add-ons **MHM Rentiva Pro**. Sie ist nicht Teil der kostenlosen
 Lite-Edition auf WordPress.org und erfordert, dass Pro zusätzlich zu Lite installiert ist, sowie eine gültige Lizenz.
-Siehe [Editionen – Lite vs. Pro](/docs/) für die vollständige Aufteilung oder hol dir Pro unter [wpalemi.com/rentiva](https://wpalemi.com/rentiva/).
+Die vollständige Aufteilung findest du unter [Editionen – Lite vs. Pro](/docs/), Pro erhältst du unter [wpalemi.com/rentiva](https://wpalemi.com/rentiva/).
 :::
 
 :::info Zweck
-Diese Seite dokumentiert das Modul „Anbieterverzeichnis“ – den Pro-pflichtigen öffentlichen Katalog unter `/vendors/` (EN) / `/bayiler/` (TR), der jeden aktiven Anbieter mit Filtern für Stadt, Abzeichen und Mindestbewertung auflistet. Behandelt werden die Nutzung im Betrieb, die Attributreferenz, Schema/SEO und Erweiterungspunkte für Entwickler.
+Diese Seite dokumentiert das Modul „Anbieterverzeichnis“ – den Pro-geschützten öffentlichen Katalog unter `/vendors/` (EN) / `/bayiler/` (TR), der jeden aktiven Anbieter mit Filtern für Stadt, Abzeichen und Mindestbewertung auflistet. Behandelt werden die Nutzung im Betrieb, die Attributreferenz, Schema/SEO und Erweiterungspunkte für Entwickler.
 
-Eingeführt in [v4.38.0](/blog/rentiva-v4.38.0-release); Lebenszyklus-Parität der Fahrzeuganzahl, Strict-Type-Korrektur der Paginierung sowie Paritätsprüfungen für SEO/Cache kamen in [v4.38.1](/blog/rentiva-v4.38.1-release) hinzu.
+Eingeführt in [v4.38.0](/blog/rentiva-v4.38.0-release); Lebenszyklus-Parität bei der Fahrzeuganzahl, die Strict-Type-Korrektur der Seitennummerierung sowie Paritätsprüfungen für SEO und Cache kamen in [v4.38.1](/blog/rentiva-v4.38.1-release) hinzu.
 :::
 
 # 🗂️ Anbieterverzeichnis
@@ -24,7 +24,7 @@ Eingeführt in [v4.38.0](/blog/rentiva-v4.38.0-release); Lebenszyklus-Parität d
 - URL-Struktur (`/vendors/` EN, `/bayiler/` TR)
 - Verwendung im Frontend (Shortcode / Gutenberg-Block / Elementor-Widget)
 - Filter-Oberfläche (Stadt, Abzeichen, Mindestbewertung, Sortierung)
-- Paginierung
+- Seitennummerierung
 - Attributreferenz (8 Attribute)
 - Schema.org `ItemList` + `BreadcrumbList` JSON-LD
 - Cache-Strategie (30-Minuten-Transient + Invalidierung per Präfix-Platzhalter)
@@ -32,11 +32,11 @@ Eingeführt in [v4.38.0](/blog/rentiva-v4.38.0-release); Lebenszyklus-Parität d
 - Zweistufige Pro-Sperre
 - Leere Zustände
 
-Das Anbieterverzeichnis schließt den Entdeckungskreislauf des Marktplatzes. Profilseiten gibt es bereits (eingeführt in [v4.37.0](/blog/rentiva-v4.37.0-release)), sie sind aber ohne eine Liste nicht erreichbar. Das Verzeichnis ist diese Liste – serverseitig gerendert, ohne JavaScript nutzbar, SEO-orientiert, im Stil von Dokan.
+Das Anbieterverzeichnis schließt den Kreislauf der Anbieter-Entdeckung im Marktplatz. Profilseiten gibt es bereits (eingeführt in [v4.37.0](/blog/rentiva-v4.37.0-release)), sie sind aber ohne eine Liste nicht erreichbar. Das Verzeichnis ist diese Liste – serverseitig gerendert, ohne JS nutzbar, SEO-orientiert, im Dokan-Stil.
 
 ## Was dieses Modul ist
 
-Eine **Entdeckungsoberfläche für Anbieter**, analog dazu, wie `[rentiva_vehicles_grid]` eine Entdeckungsoberfläche für Fahrzeuge ist. Kunden kennen die Namen der Anbieter in der Regel nicht im Voraus; sie möchten eine Liste durchsehen, nach Ort filtern und ein Profil anklicken. Das Anbieterverzeichnis ist genau diese Übersichtsliste – in einer Form, die auch Crawler und Screenreader verstehen.
+Eine **Entdeckungsoberfläche für Anbieter**, analog dazu, wie `[rentiva_vehicles_grid]` eine Entdeckungsoberfläche für Fahrzeuge ist. Kunden kennen Anbieternamen in der Regel nicht vorab; sie möchten eine Liste durchsehen, nach Ort filtern und ein Profil aufrufen. Das Anbieterverzeichnis ist diese Übersichtsliste – in einer Form, die auch Crawler und Screenreader verstehen.
 
 Drei Darstellungsoberflächen nutzen einen gemeinsamen kanonischen Renderer (Render-Paritäts-Vertrag):
 
@@ -46,9 +46,9 @@ Drei Darstellungsoberflächen nutzen einen gemeinsamen kanonischen Renderer (Ren
 | Gutenberg-Block | `mhm-rentiva/vendor-directory` (Titel „MHM Vendor Directory“) |
 | Elementor-Widget | `mhmrentiva_vendor_directory` (Titel „MHM Vendor Directory“) |
 
-Block und Widget delegieren über `do_shortcode()` an den Shortcode. Was auch immer der Shortcode rendert, rendern Block und Widget identisch – kein doppelter Codepfad.
+Block und Widget delegieren über `do_shortcode()` an den Shortcode. Was immer der Shortcode rendert, rendern Block und Widget identisch – kein doppelter Codepfad.
 
-Zusätzlich zur manuellen Platzierung registriert das Modul eine **Rewrite-Regel**, die unter `/{base}/` automatisch eine ganzseitige Hülle ausliefert – es ist keine WordPress-Seite nötig.
+Zusätzlich zur manuellen Platzierung registriert das Modul eine **Rewrite-Regel**, die unter `/{base}/` automatisch eine ganzseitige Hülle ausliefert – keine WordPress-Seite erforderlich.
 
 ## URL-Struktur
 
@@ -58,17 +58,17 @@ Das Basissegment ist übersetzbar:
 | :--- | :--- |
 | EN (Standard) | `/vendors/` |
 | TR | `/bayiler/` (`.po`-Übersetzung von `_x('vendors', 'URL slug', ...)`) |
-| Benutzerdefiniert | Mit dem Filter `mhmrentiva_vendor_directory_url_base` überschreiben |
+| Benutzerdefiniert | Überschreiben mit dem Filter `mhmrentiva_vendor_directory_url_base` |
 
-Die Basis steht neben der Basis des Anbieterprofils, ist aber davon getrennt – das Profil betrifft einen einzelnen Anbieter mit einer Slug-Erfassungsgruppe (`/vendor/{slug}/`), das Verzeichnis besteht nur aus der Basis (`/vendors/`).
+Die Basis steht neben der Basis des Anbieterprofils (ist aber von ihr getrennt) – das Profil betrifft einen einzelnen Anbieter mit einer Slug-Capture-Gruppe (`/vendor/{slug}/`), das Verzeichnis besteht nur aus der Basis (`/vendors/`).
 
-Filter-, Sortier- und Paginierungsstatus werden im Query-String übertragen:
+Filter-, Sortier- und Seitenstatus werden im Query-String übertragen:
 
 ```
 /vendors/?city=Istanbul&badge=verified&min_rating=4&sort=rating&paged=2
 ```
 
-Jede Kombination ist eine eindeutige, indexierbare URL – Suchmaschinen crawlen die vollständige Filtermatrix.
+Jede Kombination ist eine eindeutige, indexierbare URL – Suchmaschinen crawlen die gesamte Filtermatrix.
 
 ## Verwendung im Frontend
 
@@ -80,7 +80,7 @@ Füge den Shortcode in eine beliebige Seite ein:
 [rentiva_vendor_directory]
 ```
 
-Damit wird die Standardansicht gerendert – 12 Anbieter pro Seite, absteigend nach Bewertung sortiert, alle Oberflächenbereiche sichtbar.
+Damit wird die Standardansicht gerendert – 12 Anbieter pro Seite, absteigende Sortierung nach Bewertung, alle Bereiche der Oberfläche sichtbar.
 
 Konfiguriertes Beispiel:
 
@@ -96,60 +96,65 @@ Konfiguriertes Beispiel:
 
 ### Gutenberg-Block
 
-Füge den Block **MHM Vendor Directory** über den Inserter hinzu (Kategorie: Widgets). Die Inspector-Steuerelemente stellen jedes Shortcode-Attribut in Inspector-Panels bereit.
+Füge den Block **MHM Vendor Directory** über den Inserter hinzu (Kategorie: Widgets). Die Inspector-Steuerelemente stellen jedes Shortcode-Attribut in Inspector-Bereichen bereit.
 
 ### Elementor-Widget
 
-Füge das Widget **MHM Vendor Directory** über das Elementor-Panel hinzu (Kategorie: MHM Rentiva). Automatisch angeglichene Steuerelemente entsprechen den Shortcode-Attributen.
+Füge das Widget **MHM Vendor Directory** über das Elementor-Panel hinzu (Kategorie: MHM Rentiva). Automatisch abgeglichene Steuerelemente entsprechen den Shortcode-Attributen.
 
 ## Filter-Oberfläche
 
-Die Standard-Filterleiste ist eine horizontale Reihe aus vier `<select>`-Dropdowns + einem Absende-Button „Anwenden“ (`<form method="get">`). Jedes Steuerelement ist ein natives HTML-Element – das Formular funktioniert ohne JavaScript. Die JS-Schicht (sofern aktiviert) ergänzt als Progressive Enhancement ein optionales automatisches Absenden beim `change`-Ereignis.
+Die Standard-Filterleiste ist eine horizontale Reihe aus vier `<select>`-Dropdowns plus einem Absende-Button „Anwenden“ (`<form method="get">`). Jedes Steuerelement ist ein natives HTML-Element – das Formular funktioniert ohne JavaScript. Die JS-Schicht ergänzt (wenn aktiviert) als progressive Verbesserung ein optionales automatisches Absenden beim `change`-Event.
 
 | Steuerelement | Query-Parameter | Optionen |
 | :--- | :--- | :--- |
 | Stadt | `city` | Alle Städte (Firmensitze der Anbieter ∪ Abholorte der Fahrzeuge, ohne Duplikate) |
-| Abzeichen | `badge` | Alle / Verifizierte Anbieter / Neue Anbieter |
-| Mindestbewertung | `min_rating` | Alle Bewertungen / 3+ ★ / 4+ ★ / 5 ★ |
-| Sortieren | `sort` | Beste Bewertung (Standard) / Neueste / A → Z |
+| Abzeichen | `badge` | Alle Anbieter / Nur verifizierte / Nur neue |
+| Mindestbewertung | `min_rating` | Alle Bewertungen / 3+ Sterne / 4+ Sterne / 5 Sterne |
+| Sortieren | `sort` | Am besten bewertet (Standard) / Neueste / A → Z |
 
-Auf Mobilgeräten (≤600px) klappt die Filterleiste zu zwei Buttons zusammen („Filter (N)“ + „Sortieren“), die über ein natives `<details>`-Element ein Vollbild-Panel öffnen – weiterhin ohne JS.
+Auf Mobilgeräten (≤600px) klappt die Filterleiste zu zwei Buttons („Filter (N)“ + „Sortieren“) zusammen, die über ein natives `<details>`-Element ein Vollbild-Panel öffnen – weiterhin ohne JS.
 
 ### Standardsortierung: Bewertung absteigend, Neueste als Gleichstandsregel
 
-Absteigende Bewertung ist der Standard, weil so die stärksten Anbieter zuerst erscheinen. Anbieter ohne Bewertungen (oder mit identischer Bewertung) werden nach `user_registered` absteigend sortiert – neuere Konten erscheinen bei gleicher Bewertung vor älteren, damit ein junger Marktplatz nicht stagnierend wirkt.
+Absteigend nach Bewertung ist der Standard, weil so die stärksten Anbieter zuerst erscheinen. Anbieter ohne Bewertungen (oder mit identischen Bewertungen) werden nach `user_registered` absteigend sortiert – neuere Konten erscheinen bei gleicher Bewertung vor älteren, sodass ein junger Marktplatz nicht festgefahren wirkt.
 
-## Paginierung
+## Was das Verzeichnis anzeigt
 
-Klassische Paginierung mit Seitenzahlen – Query-Parameter `?paged=N`, kein AJAX. Standard sind 12 pro Seite (4 Spalten × 3 Zeilen auf dem Desktop, 2 × 6 auf dem Tablet, 1 × 12 auf dem Smartphone). Der Selektor `.current` ist unter `.mhm-vendor-directory-pagination` eingegrenzt, damit `.current`-Regeln des Themes das Styling nicht übernehmen (seit [v4.38.1](/blog/rentiva-v4.38.1-release) in Regressionstests geprüft).
+Jede Karte zeigt das Foto des Anbieters, Name, Stadt und Anzahl der Fahrzeuge, das Kennzeichen **Verifizierter Anbieter** oder **Neuer Anbieter**, die Bewertung mit der Anzahl der Rezensionen sowie **Profil ansehen →**. Unter dem Raster erklärt ein Hinweis das Abzeichen: *Das Abzeichen „Verifizierter Anbieter“ erhalten Unternehmen, die seit mindestens N Tagen Anbieter sind, einen Vertrauenswert von mindestens N und mindestens N abgeschlossene Mieten haben; die übrigen werden als „Neuer Anbieter“ angezeigt* (Standardwerte 180 Tage, 80 und 10; festlegen kannst du sie unter **Einstellungen > Anbieter-Marktplatz**). Ein Anbieter benötigt eine öffentliche Profiladresse, um verlinkt zu werden; ein Anbieter ohne diese wird als einfache Karte angezeigt.
+
+## Seitennummerierung
+
+Klassische Seitennummerierung mit Seitenzahlen (Buttons für zurück und weiter sowie *Seite 1 / 3*) – Query-Parameter `?paged=N`, kein AJAX. Standard sind 12 pro Seite (4 Spalten × 3 Zeilen auf dem Desktop, 2 × 6 auf dem Tablet, 1 × 12 auf Mobilgeräten). Der Selektor `.current` ist unter `.mhm-vendor-directory-pagination` eingegrenzt, damit `.current`-Regeln des Themes das Styling nicht übernehmen (seit [v4.38.1](/blog/rentiva-v4.38.1-release) in Regressionstests geprüft).
 
 ## Attributreferenz
 
-Alle 8 Attribute akzeptieren die kanonische snake_case-Form (vom Shortcode verwendet) und einen camelCase-Alias (von Block / Widget verwendet).
+Alle 9 Attribute akzeptieren die kanonische snake_case-Form (vom Shortcode verwendet) und einen camelCase-Alias (von Block / Widget verwendet).
 
 | Attribut | Standard | Typ | Zweck |
 | :--- | :--- | :--- | :--- |
 | `per_page` | `12` | int (1-50) | Karten pro Seite. Wird auf den Bereich begrenzt. |
 | `default_sort` | `rating` | enum | Standardsortierung, wenn `?sort=` fehlt. Optionen: `rating`, `newest`, `alpha`. |
-| `show_filter_bar` | `yes` | bool | Filterleiste über dem Raster rendern. |
-| `show_breadcrumb` | `yes` | bool | `Anasayfa › Bayiler`-Breadcrumb des Plugins rendern (automatisch deaktiviert, wenn ein SEO-Plugin aktiv ist – siehe Schema/SEO unten). |
-| `show_pagination` | `yes` | bool | Seitenzahlen-Navigation unterhalb des Rasters rendern. |
-| `empty_message` | leer | string | Überschreibt den Text „No vendors matched these criteria.“ (leerer Zweig beim Filterergebnis). |
-| `class` | leer | string | Zusätzliche CSS-Klasse(n) auf dem Wrapper. Mehrere Tokens möglich; jedes wird einzeln bereinigt. |
+| `show_filter_bar` | `yes` | bool | Filterleiste oberhalb des Rasters rendern. |
+| `show_breadcrumb` | `yes` | bool | Die `Anasayfa › Bayiler`-Breadcrumb des Plugins rendern (automatisch deaktiviert, wenn ein SEO-Plugin aktiv ist – siehe Schema/SEO unten). |
+| `show_pagination` | `yes` | bool | Die Seitenzahlen-Navigation unterhalb des Rasters rendern. |
+| `show_heading` | `no` | bool | Die eigene Überschrift **Anbieter** der Seite mit einem Button **Anbieter werden** daneben rendern (der Button führt zum Bewerbungsformular und wird nur Besuchern angezeigt, die sich bewerben dürfen). Die automatische Seite `/vendors/` aktiviert dies. |
+| `empty_message` | leer | string | Den Text „No vendors matched these criteria.“ überschreiben (Zweig für leeres Filterergebnis). |
+| `class` | leer | string | Zusätzliche CSS-Klasse(n) am Wrapper. Mehrere Tokens werden akzeptiert; jedes wird einzeln bereinigt. |
 | `id` | leer | string | DOM-ID am Wrapper-Element. Bereinigt über `sanitize_html_class()`. |
 
 ## Schema.org `ItemList` + `BreadcrumbList` JSON-LD
 
 Das Modul gibt für die Verzeichnisseite zwei `<script type="application/ld+json">`-Blöcke in `<head>` aus:
 
-- **`ItemList`** – geordnete Liste der URLs der Anbieterprofile (nur die gerenderte Seite, nicht die gesamte Ergebnismenge, damit die Datenmenge begrenzt bleibt).
-- **`BreadcrumbList`** – der `Home › Vendors`-Pfad, der den sichtbaren Breadcrumb widerspiegelt.
+- **`ItemList`** – geordnete Liste der Anbieterprofil-URLs (nur die gerenderte Seite, nicht die gesamte Ergebnismenge, damit die Datenmenge begrenzt bleibt).
+- **`BreadcrumbList`** – der `Home › Vendors`-Pfad, der die sichtbare Breadcrumb widerspiegelt.
 
-Die JSON-Kodierung nutzt `JSON_HEX_TAG | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES` – türkische Zeichen bleiben erhalten, schädliche `</script>`-Injektionen werden hex-kodiert.
+Die JSON-Kodierung verwendet `JSON_HEX_TAG | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES` – türkische Zeichen bleiben erhalten, schädliche `</script>`-Injektionen werden hex-kodiert.
 
-### SEO-Plugin-Prüfung – zieht sich automatisch zurück
+### SEO-Plugin-Erkennung – tritt automatisch zurück
 
-Sowohl die JSON-LD-Ausgabe als auch der sichtbare Breadcrumb sind **wirkungslos, wenn ein gängiges SEO-Plugin aktiv ist**. Geprüft wird auf:
+Sowohl die JSON-LD-Ausgabe als auch die sichtbare Breadcrumb sind **inaktiv, sobald ein bedeutendes SEO-Plugin aktiv ist**. Die geprüften Plugins:
 
 - Yoast SEO (Konstante `WPSEO_VERSION` oder Klasse `WPSEO_Frontend`)
 - Rank Math (Konstante `RANK_MATH_VERSION` oder Klasse `RankMath`)
@@ -158,13 +163,13 @@ Sowohl die JSON-LD-Ausgabe als auch der sichtbare Breadcrumb sind **wirkungslos,
 - The SEO Framework (Konstante `THE_SEO_FRAMEWORK_VERSION`)
 - SmartCrawl (Konstante `SMARTCRAWL_VERSION` oder Klasse `Smartcrawl_Init`)
 
-Google straft doppeltes Schema ab, und diese Plugins bieten umfangreichere Einstellungsoberflächen als unseres, daher überlassen wir ihnen den Vortritt. Die Prüfung läuft sowohl beim frühen Return in `register()` (seit [v4.38.1](/blog/rentiva-v4.38.1-release)) als auch in jedem Callback als defensive zweite Ebene (falls ein SEO-Plugin erst nach unserer Verdrahtung geladen wird).
+Google straft doppeltes Schema ab, und diese Plugins bieten umfangreichere Einstellungsoberflächen als unseres, daher überlassen wir ihnen den Vortritt. Die Prüfung läuft sowohl beim frühen Return in `register()` (seit [v4.38.1](/blog/rentiva-v4.38.1-release)) als auch in jedem Callback als defensive zweite Ebene (für den Fall, dass ein SEO-Plugin nach unserer Verdrahtung geladen wird).
 
-Seitentitel (Standard: `Vendors — {site name}`) und Meta-Beschreibung (Standard: `Discover all our vendors. {N} vendors · {M} vehicles`) folgen derselben Prüfung – sie werden nur ausgegeben, wenn kein SEO-Plugin aktiv ist. Beide Standardwerte lassen sich per Filter überschreiben (siehe Erweiterungspunkte für Entwickler).
+Seitentitel (Standard: `Vendors — {site name}`) und Meta-Beschreibung (Standard: `Discover all our vendors. {N} vendors · {M} vehicles`) folgen derselben Prüfung – sie werden nur ausgegeben, wenn kein SEO-Plugin aktiv ist. Beide Standardwerte kannst du per Filter überschreiben (siehe Erweiterungspunkte für Entwickler).
 
 ## Cache-Strategie
 
-Jede eindeutige Kombination aus Filter + Sortierung + Seite wird in einem Transient mit 30 Minuten TTL zwischengespeichert:
+Jede eindeutige Kombination aus Filter + Sortierung + Seite wird in einem Transient mit einer TTL von 30 Minuten zwischengespeichert:
 
 ```
 mhmrentiva_vendor_dir_{md5(query_args)}
@@ -172,23 +177,23 @@ mhmrentiva_vendor_dir_{md5(query_args)}
 
 Die Invalidierung ist eine **Teilmenge des Invalidators für Anbieterprofile** – nur Felder, die die Verzeichnisliste beeinflussen, lösen ein Leeren aus:
 
-- Änderung des user_meta `_mhmrentiva_vendor_status` (aktiv ↔ gesperrt)
-- Änderung des user_meta `_mhmrentiva_vendor_city` (Filter-Dropdown + Ergebnismenge pro Stadt)
-- Änderung des user_meta `_mhmrentiva_vendor_reliability_score` (Gruppen des Abzeichenfilters)
-- `save_post_mhmrentiva_vehicle` (Hinzufügen/Entfernen von Fahrzeugen ändert vehicle_count + Städtepool)
+- Änderung der user_meta `_mhmrentiva_vendor_status` (aktiv ↔ gesperrt)
+- Änderung der user_meta `_mhmrentiva_vendor_city` (Filter-Dropdown + Ergebnismenge pro Stadt)
+- Änderung der user_meta `_mhmrentiva_vendor_reliability_score` (Gruppen des Abzeichenfilters)
+- `save_post_mhmrentiva_vehicle` (Hinzufügen/Entfernen eines Fahrzeugs ändert vehicle_count + Städtepool)
 - `mhmrentiva_vehicle_lifecycle_changed` (aktiv/zurückgezogen/pausiert beeinflusst die Aufnahme)
-- `transition_comment_status` (Freigabe einer Bewertung ändert den Bewertungsdurchschnitt)
+- `transition_comment_status` (Freigabe einer Rezension ändert die aggregierte Bewertung)
 - `profile_update` (Änderung des Anzeigenamens beeinflusst Kartenbeschriftung + alphabetische Sortierung)
 
-Änderungen der Biografie und Avatar-Uploads werden **absichtlich nicht invalidiert** – Verzeichniskarten zeigen diese Felder nicht an, ein Leeren wäre also verschwendete Arbeit. Der Cache wird über ein SQL-`DELETE` mit Präfix-Platzhalter geleert (eine Abfrage entfernt alle zwischengespeicherten Varianten auf einmal).
+Änderungen der Biografie und Avatar-Uploads werden **bewusst nicht invalidiert** – Verzeichniskarten rendern diese Felder nicht, ein Leeren wäre dort also vergebliche Arbeit. Der Cache steht vor einem SQL-`DELETE` mit Präfix-Platzhalter (eine Abfrage löscht jede zwischengespeicherte Variante auf einen Schlag).
 
-Wenn sich der Lebenszyklusstatus nicht tatsächlich ändert, tut der Invalidator nichts (analog zum No-op beim Kommentarstatus seit [v4.38.1](/blog/rentiva-v4.38.1-release)) – erneutes Speichern von Fahrzeugen ohne Lebenszyklusübergang hebelt den Cache nicht aus.
+Wenn sich der Lebenszyklusstatus tatsächlich nicht ändert, tut der Invalidator nichts (Parität mit dem No-op beim Kommentarstatus seit [v4.38.1](/blog/rentiva-v4.38.1-release)) – erneutes Speichern von Fahrzeugen ohne Lebenszyklusübergang hebelt den Cache nicht aus.
 
 ## Erweiterungspunkte für Entwickler
 
 ### `mhmrentiva_vendor_directory_url_base`
 
-Überschreibt das URL-Basissegment. Nützlich für eigene Marktplatz-Slugs.
+Überschreibt das URL-Basissegment. Nützlich für benutzerdefinierte Marktplatz-Slugs.
 
 ```php
 add_filter('mhmrentiva_vendor_directory_url_base', function ($base) {
@@ -196,11 +201,11 @@ add_filter('mhmrentiva_vendor_directory_url_base', function ($base) {
 });
 ```
 
-Der Sprachwechsel-Watcher erkennt den neuen Wert und leert die Rewrite-Regeln automatisch.
+Der Watcher für Sprachwechsel erkennt den neuen Wert und leert die Rewrite-Regeln automatisch.
 
 ### `mhmrentiva_vendor_directory_per_page`
 
-Überschreibt die Obergrenze pro Seite von außerhalb des Shortcodes. So kannst du eine websiteweite Vorgabe festlegen, ohne jede Block-/Widget-Instanz zu bearbeiten.
+Überschreibt die Obergrenze pro Seite außerhalb des Shortcodes. So kannst du eine websiteweite Vorgabe festlegen, ohne jede Block-/Widget-Instanz zu bearbeiten.
 
 ```php
 add_filter('mhmrentiva_vendor_directory_per_page', function () {
@@ -212,10 +217,10 @@ add_filter('mhmrentiva_vendor_directory_per_page', function () {
 
 Filtert den Text „keine Anbieter gefunden“. Zwei Kontexte:
 
-- Leeres Filterergebnis (der Nutzer hat bis auf null Treffer gefiltert)
-- Websiteweit null (nirgendwo aktive Anbieter)
+- Leeres Filterergebnis (der Nutzer hat auf null Treffer gefiltert)
+- Websiteweit null (nirgends aktive Anbieter)
 
-Überschreibe abhängig vom Kontext:
+Überschreiben je nach Kontext:
 
 ```php
 add_filter('mhmrentiva_vendor_directory_empty_message', function ($message, $context) {
@@ -228,11 +233,11 @@ add_filter('mhmrentiva_vendor_directory_empty_message', function ($message, $con
 
 ### `mhmrentiva_vendor_directory_page_title`
 
-Überschreibt den Seitentitel (Standard: `Vendors — {site name}`). Wird von `VendorDirectorySeo::build_title()` zurückgegeben. Wirkungslos, wenn ein SEO-Plugin aktiv ist.
+Überschreibt den Seitentitel (Standard: `Vendors — {site name}`). Wird von `VendorDirectorySeo::build_title()` zurückgegeben. Inaktiv, wenn ein SEO-Plugin aktiv ist.
 
 ### `mhmrentiva_vendor_directory_meta_description`
 
-Überschreibt die Meta-Beschreibung. Der Filter erhält drei Argumente – Standardtext, Anzahl der Anbieter, Anzahl der Fahrzeuge –, sodass du kontextbezogene Texte erstellen kannst.
+Überschreibt die Meta-Beschreibung. Der Filter erhält drei Argumente – Standardtext, Anzahl der Anbieter, Anzahl der Fahrzeuge –, sodass du kontextabhängige Texte erstellen kannst.
 
 ```php
 add_filter('mhmrentiva_vendor_directory_meta_description',
@@ -250,7 +255,7 @@ add_filter('mhmrentiva_vendor_directory_meta_description',
 
 ### `mhmrentiva_vendor_directory_seo_disable`
 
-Globaler Notschalter sowohl für das Schema-JSON-LD als auch für die Ausgabe von Titel/Beschreibung. Gibt standardmäßig `false` zurück; setze ihn auf `true`, um dich vollständig abzumelden (typischerweise, weil dein Theme die Verzeichnis-Metadaten auf eigene Weise verarbeitet).
+Globaler Notschalter sowohl für das Schema-JSON-LD als auch für die Ausgabe von Titel/Beschreibung. Gibt standardmäßig `false` zurück; setze ihn auf `true`, um dies vollständig abzuschalten (typischerweise, weil dein Theme die Verzeichnis-Metadaten auf eigene Weise verarbeitet).
 
 ```php
 add_filter('mhmrentiva_vendor_directory_seo_disable', '__return_true');
@@ -260,23 +265,23 @@ add_filter('mhmrentiva_vendor_directory_seo_disable', '__return_true');
 
 Das Anbieterverzeichnis ist eine **reine Pro-Funktion** – es erfordert das Flag `vendor_marketplace`. Lite-Nutzer stoßen auf zwei Sperren:
 
-1. **Sperre beim Dispatch** – der `template_redirect`-Handler gibt für `/{base}/`-Anfragen einen WordPress-404 zurück, wenn `Mode::canUseVendorMarketplace()` false ist. Der Nutzer sieht die 404-Seite des Themes.
+1. **Sperre beim Dispatch** – der Handler `template_redirect` gibt für `/{base}/`-Anfragen einen WordPress-404 zurück, wenn `Mode::canUseVendorMarketplace()` false ist. Der Nutzer sieht die 404-Seite des Themes.
 2. **Sperre beim Rendern** – manuelle Shortcode-Nutzung durch Lite-Nutzer (Block / Widget / Shortcode in einer Seite) gibt einen leeren String zurück. Kein Upsell-Modal, kein Fehlerprotokoll, kein halb gerendertes HTML.
 
 Upgrade-Hinweise befinden sich auf `/pricing` und im bestehenden Shortcode `[mhmrentiva_pricing_table]`.
 
 ## Leere Zustände
 
-| Zustand | Darstellung |
+| Zustand | Ausgabe |
 | :--- | :--- |
-| Leeres Filterergebnis (aktive Anbieter vorhanden, Filter schließen alle aus) | „Bu kriterlere uyan bayi bulunamadı.“ + Link „Filtreleri Temizle“, der zu `/{base}/` zurückführt |
-| Websiteweit null (nirgendwo aktive Anbieter) | „Henüz kayıtlı bayimiz yok. Yakında!“ – per Filter überschreibbar |
+| Leeres Filterergebnis (aktive Anbieter existieren, Filter schließen alle aus) | „Bu kriterlere uyan bayi bulunamadı.“ + Link „Filtreleri Temizle“, der zu `/{base}/` zurückführt |
+| Websiteweit null (nirgends aktive Anbieter) | „Henüz kayıtlı bayimiz yok. Yakında!“ – per Filter überschreibbar |
 | Lite-Nutzer | WordPress-404 (Dispatch-Sperre) oder leerer String (manuelle Platzierung) |
 
 ## Siehe auch
 
-- [Versionshinweise v4.38.0](/blog/rentiva-v4.38.0-release) – ursprüngliche Einführung der Funktion
-- [Versionshinweise v4.38.1](/blog/rentiva-v4.38.1-release) – Lebenszyklus-Parität der Fahrzeuganzahl, Strict-Type-Korrektur der Paginierung, Paritätsprüfungen für SEO/Cache
+- [Versionshinweise zu v4.38.0](/blog/rentiva-v4.38.0-release) – ursprüngliche Einführung der Funktion
+- [Versionshinweise zu v4.38.1](/blog/rentiva-v4.38.1-release) – Lebenszyklus-Parität bei der Fahrzeuganzahl, Strict-Type-Korrektur der Seitennummerierung, Paritätsprüfungen für SEO/Cache
 - [Shortcode für das öffentliche Anbieterprofil](./vendor-profile) – die Zielseite, auf die jede Verzeichniskarte verlinkt
 - [Shortcode für das Anbieter-Bewerbungsformular](./vendor-apply) – das Onboarding-Formular
 - [Anbieter-Onboarding](/docs/vendor/onboarding) – wie Anbieter überhaupt ins Verzeichnis gelangen

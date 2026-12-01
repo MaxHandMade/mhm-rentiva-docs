@@ -14,75 +14,83 @@ Lite sürümünün parçası değildir; Lite'ın yanına kurulu Pro ve geçerli 
 Tam ayrım için: [Sürümler — Lite ve Pro farkı](/docs/). Pro'yu edinmek için: [wpalemi.com/rentiva](https://wpalemi.com/rentiva/).
 :::
 
-Transfer Güzergâhları, VIP transfer hizmetini gerçekleştirdiğiniz ana rotaları ve bu rotaların fiyatlarını belirlediğiniz alandır. **MHM Rentiva > Transfer Güzergâhları** menüsünden ulaşılır.
+Güzergâhlar, iki yer arasındaki bağlantılar ve o yolun fiyatıdır. Konumlar ekranının **Güzergâhlar** sekmesinden yönetilir: **MHM Rentiva > Konumlar**, ardından **Güzergâhlar**.
 
-Burada, daha önce [Konum Yönetimi](./locations.md) kısmında tanımladığınız noktalar arasındaki bağlantıları kurarsınız.
-
----
-
-## 🗺️ Rota Oluşturma (Route Definition)
-
-Bir rota, en az iki konum arasındaki ilişkiyi ifade eder:
-
-- **Başlangıç Noktası (Pickup):** Aracın yolcuyu alacağı nokta.
-- **Bitiş Noktası (Dropoff):** Yolcunun bırakılacağı ana nokta.
-- **Dönüş Rotası:** Sisteme "Ters Rota" (Örn: Havalimanı-Otel ve Otel-Havalimanı) olarak kaydedilmesini sağlar.
+Artık ayrı bir Transfer Güzergâhları menü öğesi yoktur. Eski bir yer imi Güzergâhlar sekmesini açar. Güzergâhın bağladığı yerler öbür sekmede tanımlanır, bkz. [Konum Yönetimi](./locations.md).
 
 ---
 
-## 💳 Fiyatlandırma ve Ek Ücretler (Pricing)
+## Güzergâhlar sekmesi
 
-Rotanın kiralama bedeli müşteri taleplerine göre dinamik değişir:
+Listenin üstünde üç kart bulunur: güzergâh sayısı (kaçının vitrinde olduğuyla), araç bağlı güzergâh sayısı (kaç araç olduğuyla) ve km başı fiyatlı güzergâh sayısı (kaçının sabit fiyatlı olduğuyla).
 
-- **Sabit Ücret (Flat Fee):** Rota başına belirlenen net bir tutar (`base_price`).
-- **Maksimum Fiyat (v4.23.0):** Admin tarafından rota için belirlenen tavan fiyat (`max_price`). Vendor'lar bu aralık dahilinde kendi fiyatlarını belirleyebilir.
-- **Km Bazlı Fiyatlandırma:** Mesafe arttıkça artan fiyat tarifesi.
-- **Yolcu/Bagaj Limiti:** Aracın kapasitesine (örn: 8 kişi) göre fiyatın değişmesi veya arama sonuçlarında çıkıp çıkmaması.
-- **Gece Tarifi:** Belirli saatler arasında (örn: 00:00 - 06:00) uygulanan ek çarpan (Örn: 1.25x).
+Listede arama yapabilir, konuma ya da vitrine göre süzebilirsiniz. Konumlar sekmesinden seçilen bir konum süzgeci "Konum: …" olarak görünür ve yanında süzgeci kaldıran bir bağlantı bulunur. Her satırda güzergâh, mesafe ve süre, fiyat, bayi tavanı ve araç sayısı yer alır. Araç sayısını seçerseniz güzergâhı sunan araçlar listelenir.
 
-### Vendor Fiyatlandırma Modeli (v4.23.0)
-
-Çoklu tedarikçi (Multi-Vendor) yapısında her vendor, admin tarafından belirlenen `min_price` — `max_price` aralığında rota bazlı kendi fiyatını belirleyebilir:
-
-- **Admin** rota oluştururken `base_price` ve `max_price` değerlerini tanımlar.
-- **Vendor** araç ekleme formunda, hizmet verdiği rotalar için bu aralıkta fiyat girer.
-- **Arama motoru** rota bazlı filtreleme yaparken vendor fiyatını kullanır; vendor fiyatı yoksa rotanın `base_price` değerine düşer (fallback).
-- Vendor fiyatları `_mhmrentiva_transfer_route_prices` meta key'inde JSON olarak saklanır.
+Kalkış ya da varış konumu sonradan transfere kapatılan güzergâh listede kalır, "Konum transferde kapalı" etiketi alır ve aramalarda görünmez.
 
 ---
 
-### 🖼️ GÖRSEL: TRANSFER ROTA YÖNETİMİ
-*(Rota listesi, fiyat tablosu ve kapasite kısıtlamaları)*
+## Güzergâh ekleme ve düzenleme
+
+Listenin yanındaki formu kullanın. Bir güzergâhın alanları şunlardır:
+
+- **Kalkış** ve **Varış:** Yalnızca transfere açık konumlar listelenir.
+- **Mesafe (km)** ve **Süre (dk):** İkisi de sıfırdan büyük olmalıdır.
+- **Fiyatlandırma:** **Sabit fiyat** ya da **Km başı**.
+- **Fiyat:** Sabit fiyat ya da km başı fiyat.
+- **Bayi alt sınırı** (sabit fiyat) ya da **En az fiyat** (km başı): Bayinin isteyebileceği en düşük fiyat. Alt sınır istemiyorsanız boş bırakın. Km başı güzergâhta aynı zamanda müşterinin ödeyeceği en düşük tutardır.
+- **Bayi tavanı:** Bayinin bu güzergâhta isteyebileceği en yüksek fiyat. Tavan istemiyorsanız boş bırakın. Fiyattan ya da en az fiyattan düşük olamaz.
+- **Vitrin:** Güzergâhı [popüler güzergâhlar](./shortcodes/popular-routes.md) bölümünde ilk sırada gösterir.
+- **Ters yönünü de ekle** (yalnızca yeni güzergâhta): Varıştan kalkışa, aynı mesafe, süre ve fiyatlarla ikinci güzergâhı da oluşturur. Ters yönde zaten bir güzergâh varsa kullanılamaz. Ters yön eklenemiyorsa iki güzergâh da kaydedilmez.
+
+Km başı güzergâhta form, "12 km × 1,50 = 18,00. Müşteri 18,00 görür." gibi bir önizleme gösterir; en az fiyat devreye giriyorsa bunu da söyler.
+
+Güzergâhın bir fiyatı olmalıdır. Boş fiyat reddedilir; böylece güzergâh yanlışlıkla ücretsiz kalamaz. Kendiniz yazdığınız 0 fiyatı korunur.
+
+### Formun uyguladığı kurallar
+
+- Kalkış ve varış farklı yerler olmalıdır.
+- Aynı iki yer arasında aynı yönde ikinci bir güzergâh reddedilir. Ters yön ayrı bir güzergâhtır.
+- Bayi tavanı fiyattan ya da en az fiyattan düşük olamaz.
 
 ---
 
-## 🔍 Transfer Arama Motoru (v4.23.0)
-
-Transfer arama motoru v4.23.0 ile **rota bazlı araç filtreleme** ve **vendor fiyatı** desteğine kavuşmuştur:
-
-- Arama sırasında seçilen başlangıç ve bitiş noktalarına uyan rotalar bulunur.
-- Bu rotalara atanmış araçlar, yolcu ve bagaj kapasitesine göre filtrelenir.
-- Sonuçlarda vendor'un rota için belirlediği fiyat gösterilir; vendor fiyatı tanımlanmamışsa rotanın `base_price` değeri kullanılır.
+## 🖼️ GÖRSEL: GÜZERGÂHLAR SEKMESİ
+*(Kartlar, süzgeçler, araç listesi açık güzergâh listesi ve güzergâh formu)*
 
 ---
 
-## 🛒 VIP Transfer Müşteri Deneyimi
+## Güzergâh silme
 
-Müşteri önyüzde arama yaparken bu rotalar üzerinden araçları listeler.
-1. **Güzergâh Seçimi:** Başlangıç ve bitiş noktalarını seçer.
-2. **Kişi Sayısı:** Grup büyüklüğüne göre uygun (VIP Vito, Minibüs vb.) araçlar listelenir.
-3. **Fiyat Karşılaştırma:** Farklı vendor'ların aynı rota için sunduğu fiyatlar karşılaştırılabilir.
-4. **Rezervasyon:** Onaylandığı an operasyon paneline "Transfer" tipinde rezervasyon düşer.
+Araçların hâlâ sunduğu ya da fiyatladığı bir güzergâh silinemez. **Sil** düğmesi devre dışıdır ve sunucu da isteği reddeder. Önce güzergâhı aracın transfer güzergâhlarından çıkarın; satırdaki araç sayısı araçları listeler.
 
 ---
 
-### Bölüm Özeti
-- **Noktadan Noktaya** hizmetlerinizi tanımlayın.
-- **Dinamik Fiyatlandırma** ile kârlılığınızı koruyun.
-- **Kapasite Denetimi** ile yanlış araç rezervasyonlarının önüne geçin.
+## Bayi fiyatlandırması
 
-### Değişiklik Günlüğü
+Çok bayili yapıda her bayi, hizmet verdiği güzergâhlar için sizin belirlediğiniz aralıkta kendi fiyatını girer:
+
+- Güzergâhı oluştururken fiyatı, **Bayi alt sınırı**nı ve **Bayi tavanı**nı siz belirlersiniz.
+- Bayi, araç ekleme formunda bu aralık içinde bir fiyat girer.
+- Transfer araması bayinin fiyatını kullanır. Bayi fiyat girmediyse güzergâh fiyatı kullanılır.
+
+---
+
+## Transfer araması
+
+Müşteri arama yaptığında seçilen kalkış ve varışa uyan güzergâhlar bulunur; bu güzergâhlara atanmış araçlar yolcu ve bagaj kapasitesine göre süzülür. Aynı güzergâh için farklı bayilerin fiyatları karşılaştırılabilir. Aramanın kendisi [VIP Transfer](./vip-transfer.md) sayfasında anlatılır.
+
+---
+
+### Bölüm özeti
+- Transfere açık yerler arasında **güzergâh** tanımlayın.
+- **Sabit fiyat** ya da **km başı fiyat** ile bir bayi aralığı seçin.
+- İki yönü birden oluşturmak için **Ters yönünü de ekle** seçeneğini kullanın.
+- Bir aracın sunduğu güzergâh silinemez.
+
+### Değişiklik günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
-| 26.03.2026 | 4.23.0 | Vendor fiyatlandırma modeli, max_price, rota bazlı arama motoru ve Şehir→Nokta hiyerarşisi eklendi. |
+| 01.12.2026 | Pro 6.7.0 | Güzergâhlar, Konumlar ekranının Güzergâhlar sekmesine taşındı; ters yön, km başı önizleme ve araç listesi eklendi; kullanımdaki güzergâh silinemez; aynı yerli ve yinelenen güzergâh reddedilir; boş fiyat reddedilir. |
+| 26.03.2026 | 4.23.0 | Bayi fiyat modeli, max_price, güzergâh bazlı arama motoru ve Şehir→Nokta hiyerarşisi eklendi. |
 | 19.03.2026 | 4.21.2 | Transfer Güzergâhları (Rota Yönetimi) kullanım rehberi oluşturuldu. |

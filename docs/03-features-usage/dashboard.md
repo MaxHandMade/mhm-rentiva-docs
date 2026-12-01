@@ -12,6 +12,8 @@ The Dashboard shows your business at a glance: booking figures, what is still ow
 
 ![MHM Rentiva Dashboard](/img/docs/screens/dashboard.webp)
 
+Admin notices appear under the page title, as on every Rentiva screen. When an online remaining payment needs a decision (an unpaid debt after pickup, a hold that ran out, a payment that arrived after a cancellation and so on), a notice here counts the bookings and links to them; see [Remaining Payment](../02-core-configuration/payments.md#remaining-payment). On a phone, wide tables such as **Recent Bookings** scroll inside their own box instead of widening the page.
+
 ---
 
 ## 📊 Summary Cards
@@ -61,6 +63,7 @@ Every dashboard box works in Lite. No box is held back for Pro.
 ### Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
+| 01.12.2026 | 6.5.0 | Notices under the title, remaining payment notices, phone layout. |
 | 18.11.2026 | 6.4.0 | Dashboard rewritten for the current screen: Bookings Value card, cancelled bookings no longer counted, Pending payment includes deposit balances and unpaid offline bookings, newest created bookings first, "Last 30 days" selector removed. |
 | 09.11.2026 | 6.3.1 | Correction: the Revenue Chart and Upcoming Operations are not Pro-only; every dashboard widget works in Lite. Pro's quick-action shortcuts are noted. |
 | 10.05.2026 | 4.36.0 | Full React SPA migration. Legacy PHP widgets removed. |

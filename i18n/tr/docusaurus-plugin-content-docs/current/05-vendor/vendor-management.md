@@ -1,7 +1,7 @@
 ---
 id: vendor-management
-title: Tedarikçi Ekosistemi (Vendor Management)
-sidebar_label: Vendor Yönetimi
+title: Bayi Ekosistemi (Bayi Yönetimi)
+sidebar_label: Bayi Yönetimi
 sidebar_position: 1
 ---
 
@@ -13,293 +13,332 @@ Lite sürümünün parçası değildir; Lite'ın yanına kurulu Pro ve geçerli 
 Tam ayrım için: [Sürümler — Lite ve Pro farkı](/docs/). Pro'yu edinmek için: [wpalemi.com/rentiva](https://wpalemi.com/rentiva/).
 :::
 
-:::info React SPA — Yönetici Sayfası (v4.40.0'dan beri)
-**Bayi Yönetimi** yönetici sayfası v4.40.0 sürümünde bir **React SPA**'ya taşındı. `VendorManagementRestController`, `/wp-json/mhm-rentiva/v1/vendor-management/*` altında 7 REST rotası kaydeder. Bileşenler: `VendorManagementPage`, `ApplicationTable`, `VendorTable`, `VendorDetailPanel`, `ActionBar`. Veri istemci tarafında çekilir — tam PHP sayfa render'ı yok.
-:::
-
 :::info Amaç
-Rentiva, merkezi bir araç kiralama sisteminden çoklu tedarikçili (Multi-Vendor) bir pazar yerine dönüşebilir. Bu doküman, tedarikçi döngüsünü teknik detaylarıyla açıklar.
+Rentiva, tek bir kiralama sitesini çok bayili bir pazar yerine dönüştürebilir. Bu sayfa pazar yerini iki taraftan anlatır: bayinin **bayi panelinde** gördükleri ve yönetici olarak **Bayi Yönetimi** ekranında yaptıklarınız.
 :::
 
-# 🤝 Tedarikçi Yönetimi
+# 🤝 Bayi Yönetimi
 
-Sistemde bir kullanıcının "Vendor" (Tedarikçi) olması için geçmesi gereken aşamalar ve bu sürecin arkasındaki teknik yapılar aşağıda özetlenmiştir.
+Bayi Yönetimi **Rentiva > Bayi Yönetimi** altındadır. Sayfa tek sayfalık bir uygulamadır (React): aşağıdaki sekmeler sayfa yenilenmeden açılır.
 
 ---
 
-## 🏗️ 1. Tedarikçi Rolü ve Yetkilendirme
+## 🏗️ 1. Bayi Rolü ve Yetkilendirme
 
 ### `rentiva_vendor` Rolü
-Onaylı her tedarikçiye atanan bu rol, şu yetkileri (capabilities) beraberinde getirir:
+Onaylanan her bayiye bu rol verilir. Rolün yetkileri:
 - `edit_posts`: Kendi araçlarını ekleyebilir.
 - `upload_files`: Araç görselleri yükleyebilir.
-- `read`: Vendor paneline erişebilir.
+- `read`: Bayi panelini açabilir.
+
+### Bayi durumları
+Bir bayi hesabı şu durumlardan birindedir:
+
+| Durum | Anlamı |
+| :--- | :--- |
+| **Aktif** | Normal durum. Panel açıktır, ilanlar yayındadır. |
+| **Askıya Alındı** | Sizin verdiğiniz karar. İlanlar gizlenir, müşteriler bayiye yazamaz, panel bölümler yerine kısa bir not gösterir. |
+| **İptal edildi ve engellendi** | **İptal et ve engelle** ile sizin verdiğiniz karar. Bayi rolü kalkar, hesap yeniden başvuramaz. Hesap müşteri hesabı olarak kalır. |
+| **İptal edildi, engel kaldırıldı** | Engelini kaldırdığınız hesap. Yeniden başvurabilir; rol kendiliğinden geri gelmez. |
 
 ### 🛡️ Mülkiyet Zorunluluğu (`VendorOwnershipEnforcer`)
-Tedarikçilerin birbirlerinin araçlarına veya rezervasyonlarına erişmesini engellemek için `user_has_cap` filtresi kullanılır:
-- Bir vendor sadece `post_author` değeri kendi `user_id`'si ile eşleşen `mhmrentiva_vehicle` kayıtlarını düzenleyebilir.
-- Admin portalında "All Vehicles" listesi vendor için sadece kendi kayıtlarına filtrelenir.
+Bayiler birbirinin araçlarına ve rezervasyonlarına ulaşamaz:
+- Bayi yalnızca kendisine ait araçları düzenleyebilir.
+- wp-admin'deki araç listesi bayinin kendi kayıtlarıyla sınırlanır.
+- Ortam kütüphanesinde bayi yalnızca kendi yüklediği dosyaları görür.
 
 ---
 
-## 📋 2. Başvuru Yönetimi (`mhmrentiva_vendor_app`)
+## 📋 2. Başvurular
 
-Tedarikçi adaylarının verileri `mhmrentiva_vendor_app` Custom Post Type (CPT) içinde saklanır:
-- **Onboarding Akışı:** `Pending` (İnceleme) → `Approved` (Onaylandı) / `Rejected` (Reddedildi).
-- **Veri Güvenliği:** Başvuru sırasında alınan IBAN bilgileri `VendorApplicationManager::encrypt_iban()` ile **AES-256-CBC** metoduna göre şifrelenir.
-- **Evrak Takibi:** Kimlik, ehliyet ve ikametgah belgeleri `_vendor_doc_*` meta anahtarları altında WordPress Media Library ile ilişkilendirilir.
+Başvuru verileri `mhmrentiva_vendor_app` kayıtları olarak saklanır: `Beklemede` → `Onaylandı` / `Reddedildi`. Form, belgeler ve sözleşme [Bayi Başvurusu](/docs/vendor/onboarding) sayfasında anlatılır.
+
+**Bekleyen Başvurular** sekmesi: bir başvuruyu açıp okuyabilir, belgelere bakabilir (her açılış kaydedilir) ve onaylayabilir ya da reddedebilirsiniz. Onayda kullanıcıya `rentiva_vendor` rolü verilir, başvuru verileri kullanıcının profiline kopyalanır ve hoş geldin e-postası gider.
 
 ---
 
-## ⚙️ 3. Operasyonel Kontroller
+## 🖥️ Bayi paneli (bayinin gördükleri) {#vendor-panel}
 
-### Onay ve Meta Senkronizasyonu (`VendorOnboardingController`)
-Admin bir başvuruyu onayladığında:
-1. `mhmrentiva_vendor_app` kaydındaki telefon, şehir ve IBAN bilgileri kullanıcının (WP_User) meta tablolarına kopyalanır.
-2. Kullanıcının rolü `customer`'dan `rentiva_vendor`'a yükseltilir.
-3. `mhmrentiva_vendor_approved` kancası (hook) tetiklenerek hoş geldin e-postası gönderilir.
+Bayi paneli **Bayi Paneli** adlı sayfadır. Rentiva bu sayfayı kendisi oluşturur; adresi varsayılan olarak `/satici-panel/` olur. Bayi panele Hesabım'daki **Bayi Paneli** sekmesinden ulaşır. Giriş yapmamış ziyaretçi giriş sayfasına, bayi olmayan giriş yapmış müşteri başvuru formuna (başvurular kapalıyken Hesabım'a) yönlendirilir. Başvurusu beklemede olan ya da hesabı askıya alınmış bayi, bölümler yerine kısa bir not görür. Yönetici olarak siz de paneli açabilirsiniz; panel bayi verisi göstermez ve bunu söyler.
 
-### Profil Yonetimi (`VendorProfileExtension`)
-WordPress profil sayfasi (`wp-admin/profile.php`), vendorlara ozel alanlarla genisletilmistir:
-- **Magaza Bilgileri:** Bio, vergi numarasi ve hizmet bolgeleri.
-- **Finansal Bilgiler:** Maskelenmis IBAN gorunumu (orn: TR***5678).
+### Yerleşim
+- **Üst satır:** bayinin adı ve `★ 4,8 · 214 değerlendirme · 38 ilan · 31 aktif` gibi bir özet (değerlendirme yoksa *Henüz değerlendirme yok*).
+- **Düğmeler:** **+ Yeni ilan** ve **Çıkış**.
+- **Menü:** içeriğin üstünde, Hesabım gibi tek satırlık sekmeler. Sığmayan sekmeler **Daha fazla** altına iner; telefonda satır yana kayar.
+- **Sayfa başlığı:** gösterilen bölümün adı.
 
-### Vendor Ayarlar Sayfasi (v4.23.1)
+### Bölümler
 
-Vendor panelindeki ayarlar sayfasi (`vendor-settings.php`) v4.23.1 ile tamamen yeniden tasarlandi:
+| Sekme | Ne gösterir |
+| :--- | :--- |
+| **Panel** (başlığı **Genel bakış**) | Okunmamış en yeni **site uyarısı**, sonra kartlar: **Aktif ilanlar**, **Rezervasyonlar, son 30 gün**, **Hakediş, son 30 gün**, **Kullanılabilir bakiye** (**Ödeme talep et** ile) ve **Güven puanı** (**Puanı neler etkiliyor?** ile). Altında **Yapılacaklar** listesi (boşsa görünmez) ve **Son rezervasyonlar** ile **Tüm rezervasyonlar**. |
+| **İlanlarım** | Her ilan bir satır; sayfada 50 ilan. |
+| **Rezervasyonlar** | Bayinin araçlarındaki tüm rezervasyonlar. |
+| **Hakediş ve Ödemeler** | Bakiye kartları, ödeme talebi, ödeme geçmişi ve hesap hareketleri. |
+| **Yorumlar** | Ortalama puan ve bayinin araçlarına yazılan tüm yorumlar. |
+| **Güven puanı** | Puanın nasıl hesaplandığı, Doğrulanmış bayi rozeti, site uyarıları, kurallar ve geçmiş. |
+| **Mesajlar** | Müşterilerle ve site yönetimiyle yazışmalar (yalnız mesajlaşma lisanslıysa görünür). |
+| **Profilim** | Genel profil bilgileri ve ödeme hesabı. |
 
-- **CSS Mimarisi:** Tum inline stiller kaldirildi, `.mhm-vendor-form__*` CSS sinif yapisi ile `vendor-forms.css` dosyasina tasindi.
-- **Yeni Alanlar:** Hesap Sahibi (Account Holder) ve Vergi Dairesi (Tax Office) alanlari eklendi.
-- **Sehir Secimi:** Metin girisi yerine SelectWoo bileseni (`CityHelper::render_select()`) kullanilir.
-- **Bildirim Sistemi:** Basari/hata bildirimleri `mhm-vendor-notice` sinif yapisi ile standartlastirildi.
+Sekme adının yanındaki sayılar: ilan sayısı (**İlanlarım**), güven puanı (**Güven puanı**) ve bayiyi bekleyen yazışmalar (**Mesajlar**).
 
-:::tip Teknik Not
-Vendor ayarlar sayfasindaki tum form alanlari `.mhm-vendor-form__group`, `.mhm-vendor-form__label`, `.mhm-vendor-form__input` gibi BEM-benzeri siniflarla stillendirilir. Yeni alan eklemek icin ayni sinif yapisini takip edin.
+#### Genel bakış: yapılacaklar
+**Yapılacaklar** listesi en acilden başlayarak en fazla beş kalem taşır: süresi dolmuş ama hâlâ yenilenebilir ilan (**Yenile**), **Süresi doluyor** uyarısı olan ilan, **İlan ücreti bekliyor** (**Ödemeyi tamamla**), **İncelemede** olan bir ceza gerekçesi, **Yanıtınızı bekliyor** diyen bir müşteri (**Yanıtla**) ve site yönetiminden gelen yeni bir yanıt.
+
+#### İlanlarım
+Sütunlar: **Araç** (ad, plaka ve yıl), **Kategori**, **Günlük fiyat**, **Süre**, **Durum**, **Eylemler**. **Süre** sütunu ilanın ne kadar süre daha yayında kalacağını aciliyet rengiyle gösterir.
+
+| İlan durumu | Düğmeler |
+| :--- | :--- |
+| Aktif | **Duraklat**, **Geri çek**, **Sorun bildir** |
+| Duraklatıldı | **Devam ettir**, **Geri çek** |
+| Süresi doldu | **Yenile** (yenileme süresi içinde; sonra ilan kendiliğinden geri çekilir) |
+| Geri çekildi | **Yeniden Listeleme** (bekleme süresinden sonra; yeniden listelenen ilan tekrar incelenir) |
+| Ödeme bekleniyor | **Ödemeyi tamamla** (ilan ücreti ödenmemiştir) |
+| Reddedildi | Sizin yazdığınız gerekçe |
+
+İlanın kategorisi, fiyatı ve fotoğrafları panelden düzenlenemez; bayi değişiklik için **Sorun bildir** ile size yazar.
+
+**Geri çek** ve **Duraklat** önce bedeli gösteren bir pencere açar: son 12 aydaki geri çekme sayısı, para cezası, güven puanının önceki ve sonraki değeri ve yeniden listelemeden önceki bekleme süresi. Sebep isteğe bağlıdır. Boş bırakılırsa işlem ceza kabul edilerek yapılır; en az 20 karakter yazılırsa itiraz sayılır ve ceza kararınıza kadar askıda kalır. Duraklatmak güven puanına mal olur, para cezası yoktur; pencere ve ilan satırı bu ay kaç duraklatma hakkı kaldığını gösterir.
+
+#### Yeni ilan
+**+ Yeni ilan** ilan formunu panelin içinde açar (**İlanlarım** sekmesi seçili kalır). Aynı form `[rentiva_vehicle_submit]` kısa koduyla ayrı bir sayfada da kullanılabilir: bkz. [Bayi araç gönderimi](../03-features-usage/shortcodes/vehicle-submit.md). Telefonda form üst satır ve menü olmadan açılır; geri dönmek için **İlanlarım** bağlantısı vardır.
+
+#### Rezervasyonlar
+**Tümü**, **Yaklaşan**, **Geçmiş** ve **İptal** sekmeleri (her biri sayılı), sayfada 20 rezervasyon. Sütunlar: **No.**, **Araç**, **Müşteri**, **Tarihler**, **Toplam**, **Durum**, **Eylemler** (**Ayrıntılar** ve **Sorun bildir**). Ödenen sipariş rezervasyonu kendiliğinden onaylar; bayinin onaylayacağı bir şey yoktur. Bayi müşterinin rezervasyonunu iptal edemez; bir rezervasyonu karşılayamıyorsa **Sorun bildir** ile size yazar.
+
+**Ayrıntılar** sayfası rezervasyon numarasını, hizmet türünü, aracı, teslim alma ve dönüşü, toplamı, **Ödeme durumu** ve müşteriyi gösterir. Müşteri bölümünde ad her zaman görünür. Telefon ile il / ülke rezervasyon onaylanınca görünür (o zamana kadar *Rezervasyon onaylanınca görünür* yazar); e-posta adresi hiçbir zaman gösterilmez. Transfer rezervasyonlarında güzergâh, yolcu ve bagaj da eklenir.
+
+Rezervasyonun kalan tutarı çevrimiçi ödeniyorsa (bayi aracında her zaman böyledir, bkz. [Komisyon ve kalan tutar](#commission-and-the-remainder)) bir **Kalan tutar** satırı durumu gösterir:
+
+| Satır | Anlamı |
+| :--- | :--- |
+| *Kalan tutarın son ödeme tarihi: (tarih ve saat)* | Müşterinin o zamana kadar süresi var. |
+| *Kalan tutar için havale bekleniyor — süre doldu (karar siteye ait)* | Havale bekleniyor ve süre doldu; karar sizindir. |
+| *Beklemede — karar siteye ait* | Rezervasyonu beklemeye aldınız ya da kayıtları otomatik okunamıyor. |
+| *Ödenmemiş borç* | Kiralama başladı ya da bitti, kalan tutar hâlâ ödenmedi. |
+| *Ödendi* | Ödenecek bir şey kalmadı. |
+
+Kalan tutarı teslimde ödenecek rezervasyonda sayfa bunun yerine **Teslimde ödenecek** gösterir.
+
+#### Hakediş ve Ödemeler
+- **Bakiye kartları:** **Kullanılabilir bakiye**, **Beklemede (tahsilat sürecinde)** ve **Toplam ödenen**. Eksi bakiyenin nedeni kartta yazar: iadeler ya da cezalar tahsil edilmiş kazancı aştı; ödeme talep edilmeden önce sonraki kazançlar farkı kapatır. Başka para biriminde tutulan tutarlar ayrı listelenir ve ödeme taleplerine dahil değildir.
+- **Ödeme talep et:** bayi bir tutar girer. Form en az ödeme tutarını, ödemenin gideceği maskeli IBAN'ı ve **IBAN'ı değiştir** bağlantısını gösterir. Kullanılabilir IBAN yoksa ya da bakiye asgari tutarın altındaysa form yerine nedeni yazılır. Açık bir talep varken form yerine **Bekleyen ödeme talebi** kartı görünür: bir bayinin aynı anda tek açık talebi olabilir.
+- **Ödeme talepleri:** talep, son değişiklik, tutar, durum ve **Makbuz**; talep reddedildiyse ret gerekçeniz. Makbuz fatura değildir.
+- **Hesap hareketleri:** sayfada 20 hareket; tarih, açıklama (sipariş, araç, tür), **Brüt**, **Komisyon**, **Net** ve durum. Siparişi artık ödenmiş olmayan bir kredi **Beklemede** görünür ([Komisyon ve kalan tutar](#commission-and-the-remainder)).
+
+#### Güven puanı
+Puan 0 ile 100 arasındadır ve her gün yeniden hesaplanır. Sayfa **Doğrulanmış bayi rozeti**ni (her koşul *tamam* ya da *henüz değil* işaretiyle), puanı satır satır açıklayan bir tabloyu, puana sayılan **Site uyarıları**nı, duraklatma, geri çekme ve iptal kurallarını ve **Puan ve ceza geçmişi**ni gösterir. Geçmişte kesilmiş bir cezanın yanında **Cezaya itiraz et** düğmesi vardır; açık itirazın durumu görünür. **Yöneticiye yaz** size serbest bir mesaj açar.
+
+#### Profilim
+- **Dizinde ve profilde görünenler:** profil fotoğrafı (JPG veya PNG, en fazla 2 MB), genel profil adresi (eski adres yenisine yönlendirir; başka bir bayinin bıraktığı adres alınamaz), telefon (genel profilde görünmez), şehir (yeni ilanların şehri buradan gelir) ve **Hakkında**. **Profilimi görüntüle** genel sayfayı açar.
+- **Ödeme hesabı:** maskeli IBAN. Değiştirmek için bayi yeni IBAN'ı girer, e-postasına 6 haneli bir kod gelir (15 dakika geçerli, tek kullanımlık) ve talebi gönderir; talebi siz **IBAN Talepleri** altında onaylarsınız. O zamana kadar ödemeler kayıtlı IBAN'a gider. Kayıtlı IBAN'ı olmayan bayi ilk IBAN'ını aynı yoldan girer. Hesabın e-posta adresi son 72 saatte değiştiyse değişiklik talebi alınmaz.
+
+#### Panelde site uyarıları
+Bir bayiyi uyardığınızda (aşağıya bakın) **Genel bakış**'ın en üstünde bir kutu görünür: sebep, tarih, yazışmaya bağlantı, notunuz, düşen güven puanı ve hesabın askıya almaya ne kadar yaklaştığı. **Okudum** kutuyu kapatır, **Site yönetimine yaz** size mesaj açar; okunmamış başka uyarılar sayılır. **Güven puanı** sayfası sayılan her uyarıyı **Site uyarıları** altında listeler. Adınız hiçbir zaman gösterilmez. Geri alınmış ya da süresi geçmiş uyarı bayiye görünmez.
+
+#### Mesajlar
+**Mesajlar** sekmesi bayinin yazışmalarını geniş ekranda iki sütunda (liste ve yazışma), telefonda tek tek gösterir. Süzgeçler: **Yanıt bekliyor**, **Tümü** ve **Site yönetimi**. Sekmenin yanındaki sayı ve **Yapılacaklar** kalemleri bayiyi bekleyen yazışmaları sayar. En az 3 yanıttan sonra sayfa *Genelde (süre) içinde yanıtlıyorsunuz* der ve 24 saat yanıtlanmayan sorunun site yönetimine bildirileceğini hatırlatır. **Site yönetimine yaz** sizinle bir yazışma başlatır. Rezervasyon onaylanmadan önce müşteri mesajındaki telefon, e-posta ve bağlantılar gizlenir. Müşteri tarafı ve yönetici Mesajlar ekranınız için bkz. [Mesajlar](../03-features-usage/messages.md).
+
+#### Bayiye rezervasyon e-postası
+Bayi, aracına rezervasyon yapıldığında ve rezervasyonun durumu değiştiğinde e-posta alır (**Yeni rezervasyon (bayi)** ve **Rezervasyon durumu değişti (bayi)** şablonları). E-postada müşterinin adı, rezervasyon numarası, tarihler, mağaza para biriminde toplam ve rezervasyon listesindeki adıyla **Ödeme durumu** bulunur. Müşterinin e-posta adresi, telefonu ve iptal gerekçesi e-postaya hiç girmez. Sitenin kendi araçları için, askıdaki ya da engelli bayiye e-posta gitmez. Düğme **Rezervasyonlar** sekmesini açar.
+
+---
+
+## 🛠️ Bayi Yönetimi ekranı (sizin yaptıklarınız) {#vendor-management-screen}
+
+Sekmeler: **Aktif Bayiler**, **Bekleyen Başvurular**, **IBAN Talepleri**, **Komisyon** ve **Engellenenler**; sizi bekleyen işi olanların üzerinde sayaç vardır. **Bayi Ödeme Talepleri** ve **Bayi ayarları** bağlantıları sayfa başlığındadır.
+
+### Aktif Bayiler
+Aranabilir bir tablo (durum süzgeci: **Aktif**, **Askıya Alındı**, **İptal edildi, engel kaldırıldı** ya da herkes); şehir, araç sayısı, komisyon oranı ve puan gösterir. **Ayrıntılar** bayinin sayfasını açar.
+
+Bayinin sayfasında şunlar vardır:
+- **Göstergeler:** kullanılabilir bakiye, ödenen rezervasyon, iadeler ve güvenilirlik puanı.
+- **Komisyon:** geçerli oran ve kaynağı, bir de **Bayiye özel oran** alanı ([Komisyon Oranları](/docs/vendor/commission-rates)).
+- **Durum:** bayinin durumu, **Bayiyi askıya al** / **Bayiyi yeniden etkinleştir** ve **Bayiyi uyar**.
+- **İletişim** ve **Hizmet şehri** (şehri değiştirebilirsiniz), **Ödeme ve vergi bilgileri** (IBAN maskelidir; **Göster** açar ve açılış kaydedilir; **IBAN'ı sıfırla** IBAN'ı kaldırır, bayi yenisini girer).
+- **Başvuru:** tarihler, kimin onayladığı, sözleşme kabulü ve **Belgeler** (her açılış kaydedilir).
+- **Uyarılar**, **Güvenilirlik ve ceza geçmişi**, **Ödeme Geçmişi** ve **Araçlar** listesi.
+
+### Askıya alma ve yeniden etkinleştirme
+**Bayiyi askıya al** yalnızca aktif bayide, **Bayiyi yeniden etkinleştir** yalnızca askıdaki bayide çalışır; başka istek reddedilir. Askıya alma bayi rolünü kaldırır, bayinin yayındaki ve bekleyen araçlarını taslağa çeker (siteden kalkarlar), müşterilerin bayiye yazmasını durdurur ve bayiye e-posta gönderir. **Bayiyi yeniden etkinleştir** rolü geri verir ve araçları incelemeye alır: siz onayladıkça yeniden yayına girerler.
+
+### Bayiyi uyarma
+**Bayiyi uyar** bayinin sayfasında ve bayi yazışmaları için **Mesajlar** ekranında bulunur. Pencerede bir neden (*Müşteriyi site dışına yönlendirme*, *İletişim bilgisi paylaşma*, *Kaba ya da saygısız dil*, *Yanıltıcı bilgi* ya da *Diğer*), bayiye not (en fazla 500 karakter) ve bir yazışmadan açıldıysa **Müşterinin bildirimini de kapat** seçeneği vardır. Uyarıyı yalnızca bayi görür: panelinde ve e-postayla (**Site uyarısı (bayi)** şablonu).
+
+Uyarı belli bir ay boyunca güvenilirlik puanına ve askıya alma önerisine sayılır, sonra soluk bir satır olarak kayıtta kalır. Yanlışlıkla verilen uyarıyı **Geri al** ile geri alabilirsiniz; puanı geri gelir. Sayılan uyarı sayısı eşiğe ulaşınca sayfa bayiyi askıya almayı önerir; kendiliğinden hiçbir şey olmaz. Üç sayı **Ayarlar > Bayi Pazar Yeri > Güvenilirlik Skoru Ağırlıkları** altındadır:
+
+| Ayar | Varsayılan |
+| :--- | :--- |
+| Site Uyarısı Başına Düşülen Puan | 10 |
+| Uyarının Geçerli Kaldığı Ay | 12 |
+| Askıya Almanın Önerildiği Uyarı Sayısı | 3 |
+
+### İptal et ve engelle
+Bayinin sayfasının altındaki **İptal et ve engelle…** bayilik ilişkisini bitirir. Bir gerekçe (kayıtta kalır ve bayiye e-postayla gider) yazar ve *Geri alınamayacağını anladım* kutusunu işaretlersiniz. Sonra:
+- bayi rolü kalkar ve panel kapanır;
+- ilanlar siteden kalkar;
+- açık yazışmalar kapanır ve kayıtta kalır;
+- kalan bakiyenin tamamı için tek bir ödeme talebi açılır (asgari tutar aranmaz);
+- bayiye tek bir e-posta gider (**Bayilik iptal edildi (bayi)**);
+- engeli kaldırana dek hesap ve e-posta adresi bir daha başvuramaz.
+
+Yapılmış rezervasyonlar sürer; onları müşterilerle siz çözersiniz. Hesap müşteri hesabı olarak kalır ve kiralama yapabilir. Engellenen hesabın sayfasında bir **Kalan bakiye** kartı (talep açılmadıysa **Kalan bakiye için ödeme talebi oluştur**) ve bir **Banka bilgisi** kartı görünür: iptal edilen hesap kendi IBAN'ını giremez, bu yüzden IBAN'ı ve hesap sahibini orada siz girersiniz (şifreli saklanır; bayiye son dört haneyi içeren bir e-posta gider).
+
+### Engellenenler
+**Engellenenler** sekmesi engellenen hesapları listeler: hesap, e-posta, tarih, neden, uyarı sayısı ve bakiye. **Engeli kaldır** hesabın yeniden başvurmasına izin verir; bayi rolünü, ilanları ya da yazışmaları geri vermez ve kaldırma kayıtta (kim, ne zaman) kalır.
+
+### IBAN Talepleri ve Komisyon
+**IBAN Talepleri** bayilerin istediği IBAN değişikliklerini listeler (geçerli IBAN maskeli, istenen IBAN); her birini onaylar ya da reddedersiniz. Satır, bayinin e-posta adresinin en son değiştiği tarihi gösterir; siz karar verirken talep değiştiyse karar reddedilir ve yeniden karar verirsiniz. **Komisyon** sekmesi genel oranı ve hacim kademelerini taşır: bkz. [Komisyon Oranları](/docs/vendor/commission-rates).
+
+### Geliştiriciler için: uyarılar
+- REST (`mhm-rentiva/v1` ad alanı, yalnız yöneticiler): `GET` ve `POST /vendors/vendors/{id}/warnings` uyarıları listeler ve uyarı verir; `POST /vendors/vendors/{id}/warnings/{warning_id}/revoke` bir uyarıyı geri alır.
+- `mhmrentiva_vendor_warned( int $vendor_id, array $warning )` eylemi uyarı kaydedildikten sonra çalışır (bayi e-postası bunu dinler).
+
+### İlgili ekranlar
+- **Rentiva > Bayi Ödeme Talepleri**: ödemeleri onaylama ve reddetme, bkz. [Ödeme Talepleri](/docs/vendor/payout-requests).
+- **Rentiva > Bayi Raporları**: bayilerin bildirdikleri ve itirazları, bkz. [Bayi Raporları](../03-features-usage/vendor-reports.md).
+- **Rentiva > Ayarlar > Bayi Pazar Yeri**: ödemeler (**Tüm bayi ödemelerini dondur**, **Minimum Ödeme Tutarı**), ilan ve geri çekme kuralları, güvenilirlik skoru ağırlıkları, **İlan Ücreti**, **Bayi Sözleşmesi** ve **Hakediş Makbuzu**.
+
+:::note IBAN ve kimlik belgeleri için şifreleme anahtarı
+IBAN'lar ve kimlik belgeleri şifreli saklanır. En güçlü koruma için `wp-config.php` dosyasına kendi anahtarınızı ekleyin. Anahtar tanımlı değilken Bayi Yönetimi sayfası hazır bir satırla bir uyarı gösterir; satırı bir kez, "That's all, stop editing!" satırının üstüne `wp-config.php` içine kopyalayın. Sonra silmeyin: bu anahtarla kaydedilen veri anahtarsız okunamaz, farklı ya da kayıp anahtar veriyi okunamaz bırakır. Siteyi taşırken satırı WordPress anahtarlarıyla birlikte taşıyın. **Anladım, bunu bir daha gösterme** uyarıyı sizin için gizler; öneri **Araçlar > Site Sağlığı** altında kalır. Bkz. [Güvenlik ve Gizlilik](/docs/vendor/security-privacy).
 :::
 
 ---
 
-## Yasam Dongusu Ozeti
+## 🚐 5. Bayi Transfer Konum ve Güzergâh Yönetimi (v4.23.0)
 
-```mermaid
-graph LR
-    A[Aday Basvurusu] --> B{Admin Inceleme}
-    B -- Red --> C[E-posta Bildirimi]
-    B -- Onay --> D[Rol Atama: rentiva_vendor]
-    D --> E[Meta Veri Senkronizasyonu]
-    E --> F[Arac Ekleme Yetkisi]
-```
+Bayiler transfer hizmeti için konum ve güzergâh seçebilir.
 
----
+### Şehre Göre Filtreleme
+Bayi araç formunda (`[rentiva_vehicle_submit]`) yalnızca bayi profilindeki şehrin **konumları** ve **güzergâhları** listelenir. Bayinin şehri **Profilim**'den gelir; sunucu da ilanın şehrini, konumunu ve güzergâhını buna göre sınırlar.
 
-## 🚐 5. Vendor Transfer Lokasyon ve Rota Yönetimi (v4.23.0)
-
-v4.23.0 ile birlikte vendor'lar, transfer hizmetleri için lokasyon ve rota seçimi yapabilir:
-
-### Şehir Bazlı Filtreleme
-Vendor araç ekleme formunda (`[rentiva_vehicle_submit]`), yalnızca vendor'un başvurusunda belirttiği **şehirdeki lokasyonlar** ve **rotalar** listelenir. Bu, **Şehir → Nokta** hiyerarşisinin bir parçasıdır.
-
-### Rota Bazlı Fiyatlandırma
-- Vendor, hizmet vermek istediği rotaları seçer.
-- Her rota için admin'in belirlediği `min_price` — `max_price` aralığında kendi fiyatını girer.
+### Güzergâh Bazlı Fiyat
+- Bayi hizmet vermek istediği güzergâhları seçer.
+- Her güzergâh için, sizin belirlediğiniz en az ve en çok fiyat arasında kendi fiyatını girer.
 - Kapasite bilgileri (yolcu, bagaj) araç düzeyinde tanımlanır.
 
-### Meta Yapısı
-- `_mhmrentiva_transfer_locations`: Vendor'un hizmet verdiği lokasyonlar (array)
-- `_mhmrentiva_transfer_routes`: Vendor'un hizmet verdiği rotalar (array)
-- `_mhmrentiva_transfer_route_prices`: Rota bazlı vendor fiyatları (JSON)
-
-### Admin Görünümü
-Admin araç düzenleme ekranında (`VehicleTransferMetaBox`), vendor'un şehir bilgisi ve seçtiği lokasyon/rotalar görüntülenir.
+### Yönetici Görünümü
+Araç düzenleme ekranında bayinin şehri ile seçtiği konumlar ve güzergâhlar görünür.
 
 ---
 
 ## 🔄 Araç Yaşam Döngüsü Yönetimi (v4.24.0)
 
-v4.24.0 ile kapsamlı araç yaşam döngüsü sistemi uygulanmıştır:
-
-| Özellik | Detay |
+| Özellik | Ayrıntı |
 |---------|-------|
-| **Durumlar** | Aktif / Duraklatıldı / Geri Çekildi / Süresi Doldu / İnceleme Bekliyor |
-| **Listeleme süresi** | 90 gün (admin ayarlanabilir), vendor tarafından yenilenebilir |
-| **İptal ceza sistemi** | Kademeli ceza puanları (2. çekilme %10, 3.+ %25) |
-| **Güvenilirlik skoru** | 0-100 arası performans değerlendirmesi |
-| **Soğuma süresi** | Geri çekilmeden sonra 7 gün bekleme |
-| **Anti-gaming** | İptal edilen rezervasyon tarihlerinin 30 gün engellenmesi |
+| **Durumlar** | Aktif / Duraklatıldı / Geri çekildi / Süresi doldu / İnceleme bekliyor |
+| **İlan süresi** | **Ayarlar > Bayi Pazar Yeri > İlan ve Süre Ayarları** altında belirlenir, bayi yenileyebilir |
+| **Geri çekme cezası** | Kademeli: kayan dönemdeki 1., 2. ve 3. ve sonraki geri çekme için bayinin aylık ortalama gelirinin yüzdesi (varsayılan %10, %25, %50); **Geri Çekilme Cezası Ayarları** altında |
+| **Güvenilirlik puanı** | 0–100 performans puanı |
+| **Duraklatma** | Aylık ve duraklatma başına sınırlıdır; güven puanına mal olur, para cezası yoktur |
+| **Bekleme süresi** | Geri çekmeden sonra bayi yeniden listelemeden önce bekler; yeniden listelenen ilan tekrar incelenir |
 
-### Vendor Araç Kartlarında Kalan Süre Gösterimi (v4.24.1)
-
-Vendor panelindeki araç listesinde her araç kartında kalan listeleme süresi gösterilir:
-
-| Durum | Gösterim | Renk |
-|-------|----------|------|
-| > %50 süre kaldı | "Kalan: X gün" | 🟢 Yeşil |
-| %20–%50 süre kaldı | "Kalan: X gün" | 🟡 Sarı |
-| < %20 süre kaldı | "Kalan: X gün" | 🔴 Kırmızı |
-| Süresi dolmuş | "Süresi Doldu" rozeti | — |
-
-**CSS sınıfları:** `.mhm-vendor-listing-card__remaining` ve `.is-green`, `.is-yellow`, `.is-red` varyantları.
+Bayi bunların hepsini yukarıda anlatıldığı gibi **İlanlarım** ve **Güven puanı** sayfalarında görür.
 
 ---
 
 ## 💰 Ücretli İlan Sistemi (v4.24.1)
 
-Vendor'ların araç ilanı yayınlaması için WooCommerce üzerinden ödeme yapması gerekebilir. Bu özellik admin tarafından açılıp kapatılabilir.
+Bayilerden ilan yayınlamak için WooCommerce üzerinden ödeme istenebilir. Bu özelliği açıp kapatabilirsiniz.
 
-### Admin Ayarları (Ayarlar → Vendor Marketplace → İlan Ücreti)
+### Yönetici Ayarları (Ayarlar → Bayi Pazar Yeri → İlan Ücreti)
 
-| Ayar | Tip | Varsayılan | Açıklama |
+| Ayar | Tür | Varsayılan | Açıklama |
 |------|-----|-----------|----------|
-| İlan Ücretini Etkinleştir | Checkbox | Kapalı | Ücretli ilan sistemini aç/kapat |
-| Ücret Modeli | Select | Tek Seferlik | `one_time` (tek seferlik) veya `per_period` (her 90 günlük dönem) |
-| İlan Ücreti Tutarı | Sayı | 0 | Mağaza para biriminde ücret tutarı |
+| İlan ücretini etkinleştir | Onay kutusu | Kapalı | Ücretli ilan sistemini açar/kapatır |
+| Ücret modeli | Seçim | Tek seferlik | `one_time` ya da `per_period` (her ilan döneminde) |
+| İlan ücreti tutarı | Sayı | 0 | Mağaza para biriminde ücret |
 
 ### Ödeme Akışı
 
 ```mermaid
 graph TD
-    A[Vendor: Araç Ekle / Yenile / Yeniden Listele] --> B{İlan Ücreti Etkin mi?}
+    A[Bayi: Araç Ekle / Yenile / Yeniden Listele] --> B{İlan ücreti açık mı?}
     B -- Hayır --> C[Mevcut ücretsiz akış]
     B -- Evet --> D[Araç taslak olarak kaydedilir]
-    D --> E[WC sepetine ilan ücreti ürünü eklenir]
-    E --> F[WC Ödeme sayfasına yönlendirme]
-    F --> G{Ödeme tamamlandı?}
-    G -- Evet --> H[Araç: İnceleme Bekliyor / Yenilendi]
-    G -- Hayır --> I[Araç taslak kalır, vendor tekrar deneyebilir]
+    D --> E[İlan ücreti ürünü WC sepetine eklenir]
+    E --> F[WC ödeme sayfasına yönlendirme]
+    F --> G{Ödeme tamamlandı mı?}
+    G -- Evet --> H[Araç: İnceleme bekliyor / Yenilendi]
+    G -- Hayır --> I[Araç taslak kalır, bayi yeniden deneyebilir]
 ```
+
+Panelde ödenmemiş ilan **Ödeme bekleniyor** olarak ve **Ödemeyi tamamla** düğmesiyle görünür; Genel bakış'taki **Yapılacaklar** listesi de bayiyi hatırlatır.
 
 ### Tetik Noktaları
 
 | Eylem | Ücretsiz Akış | Ücretli Akış |
 |-------|---------------|-------------|
-| **Yeni Araç** | Form → İnceleme Bekliyor | Form → Taslak → WC Ödeme → İnceleme Bekliyor |
-| **Yenileme** (süresi dolmuş) | AJAX → Yaşam döngüsü yenileme | AJAX → WC Ödeme → Yaşam döngüsü yenileme |
-| **Yeniden Listeleme** (geri çekilmiş) | AJAX → Yaşam döngüsü yeniden listeleme | AJAX → WC Ödeme → Yaşam döngüsü yeniden listeleme |
+| **Yeni Araç** | Form → İnceleme bekliyor | Form → Taslak → WC Ödeme → İnceleme bekliyor |
+| **Yenileme** (süresi dolmuş) | AJAX → Yaşam döngüsü yenilemesi | AJAX → WC Ödeme → Yaşam döngüsü yenilemesi |
+| **Yeniden listeleme** (geri çekilmiş) | AJAX → Yaşam döngüsü yeniden listeleme | AJAX → WC Ödeme → Yaşam döngüsü yeniden listeleme |
 
 ### WooCommerce Ürünü
 
-- **Tip:** `WC_Product_Simple` (sanal, gizli)
+- **Tür:** `WC_Product_Simple` (sanal, gizli)
 - **SKU:** `mhm-rentiva-listing-fee`
-- **Görünürlük:** Mağazada gizli (shop/arama sonuçlarında gösterilmez)
-- **Fiyat:** Admin ayarlarından dinamik olarak okunur
+- **Görünürlük:** Mağazada gizli (mağaza/arama sonuçlarında çıkmaz)
+- **Fiyat:** Yönetici ayarlarından dinamik okunur
 - **Sepet meta:** `_mhmrentiva_listing_vehicle_id`, `_mhmrentiva_listing_action` (new/renew/relist)
-- **Otomatik oluşturma:** Özellik ilk etkinleştirildiğinde otomatik oluşturulur
+- **Otomatik oluşturma:** Özellik ilk kez etkinleştirilince kendiliğinden oluşur
 
-### Büyükbaba Kuralı (Grandfather Rule)
+### Mevcut İlan Kuralı
 
-- Özellik etkinleştirildiğinde mevcut aktif araçlar etkilenmez
-- 90 günlük listeleme süreleri dolduğunda yenileme ödemesi gerekir
-- Geriye dönük ücret uygulanmaz
+- Özellik açıldığında mevcut aktif araçlar etkilenmez
+- İlan süresi dolunca yenileme ödemesi gerekir
+- Geriye dönük ücret alınmaz
 
-### Komisyon İlişkisi
+### Komisyonla İlişkisi
 
 İlan ücreti ve komisyon **birbirinden bağımsızdır:**
-- Vendor, ilan ücreti öder (ön ödeme, ilan başına)
-- Vendor, komisyon öder (yüzde, rezervasyon başına)
-- İkisi arasında indirim veya mahsup yoktur
+- Bayi ilan ücretini öder (peşin, ilan başına)
+- Bayi komisyon öder (yüzde, rezervasyon başına)
+- İkisi arasında indirim ya da mahsup yoktur
 
 ### Teknik Sınıf
 
 **`ListingFeeManager`** (`src/Admin/Vehicle/ListingFeeManager.php`):
-- `is_enabled()` — Özellik aktif mi kontrol eder
-- `requires_payment(string $action)` — Belirtilen eylem için ödeme gerekiyor mu
-- `get_or_create_product()` — WC ürünü oluşturur veya mevcut olanı döner
-- `add_to_cart(int $vehicle_id, string $action)` — Sepete ekler, ödeme URL'si döner
-- `on_order_completed()` — Sipariş tamamlandığında aracı yayına alır
+- `is_enabled()` — Özelliğin açık olup olmadığını denetler
+- `requires_payment(string $action)` — Eylem için ödeme gerekip gerekmediğini belirler
+- `get_or_create_product()` — WC ürününü oluşturur ya da mevcut olanı döndürür
+- `add_to_cart(int $vehicle_id, string $action)` — Sepete ekler ve ödeme adresini döndürür
+- `on_order_completed()` — Sipariş tamamlanınca aracı yayınlar
 
 ---
 
-## 🔗 WooCommerce Hesabım — Satıcı Paneli Menü Linki (v4.24.1)
+## 💵 Komisyon ve kalan tutar {#commission-and-the-remainder}
 
-Vendor rolündeki kullanıcılar WooCommerce Hesabım sayfasında sidebar'da **"Satıcı Paneli"** menü linkini görür. Bu link `/panel/` sayfasına yönlendirir.
+Bu kurallar bir bayiye ait araçlar için geçerlidir. Sitenin kendi araçları Lite'ın **Kalan ödeme** ayarına uyar ve komisyon yazmaz.
 
-| Kullanıcı Rolü | Menü Öğesi | URL |
-|----------------|------------|-----|
-| `rentiva_vendor` | Satıcı Paneli | `/panel/` |
-| Diğer roller (customer, vb.) | Satıcı Olun | `/hesabim/vendor-apply/` |
+- **Kalan tutar her zaman çevrimiçi ödenir.** Bayinin aracında müşteri, kapora ödenen rezervasyonun kalanını ücretsiz iptal süresi bitmeden bir ödeme bağlantısıyla öder. Lite'ın **Ayarlar > Rezervasyon > Kalan ödeme** ayarı yalnızca sitenin kendi araçlarına uygulanır. Kapora almak için çok geç yapılan bayi transferi tam ödenir. Süre dolduğunda kalanı ödenmemiş rezervasyon, Lite'ta anlatıldığı gibi iade yapılmadan iptal edilir.
+- **Komisyon rezervasyonun ödenen her siparişi için yazılır:** kapora, kalan tutar ve fiyat değişikliği; her biri ayrı bir kredi olarak, sipariş **İşleniyor** durumuna geçtiği anda. Kapıda ödeme sipariş **Tamamlandı** olunca yazılır.
+- **Bir sipariş ödenmiş olmaktan çıkarsa** (iptal, beklemede, bekleyen ya da başarısız) ve tam iade yoksa komisyonu **askıda tutulur**: bayinin bakiyesinden, bekleyen tutarlardan ve ödemelerden çıkar, bayinin hesap hareketlerinde **Beklemede** görünür. Yönetici bildirimi siparişi anar ve **Komisyonu serbest bırak**, **Siparişi iade et** (WooCommerce'te) ya da **Siparişi aç** seçeneklerini sunar. Tam iade, askıyı kendiliğinden kaldırır. Çevrimiçi ödenen bir rezervasyonun başka ürünlerle aynı siparişte olması kredi yazmayı engeller; bildirim bu durumda **Komisyonsuz kapat** seçeneğini sunar.
+- **Parası ödenmiş ya da ödemesi sürmekte olan rezervasyon, sitenin araçları ile bayi araçları arasında taşınamaz.** Aynı tarafta kalırsa rezervasyon koşullarını korur.
 
-**Teknik Detay:**
-- `WooCommerceIntegration::add_menu_items()` — Vendor rolü kontrolü ile menü öğesi değiştirilir
-- `WooCommerceIntegration::vendor_panel_endpoint_url()` — `vendor-panel` endpoint'ini `/panel/` sayfasına yönlendirir
-- Vendor başvuru URL slug'ı `_x()` fonksiyonu ile çevrilebilir (SEO uyumlu)
+Rakamlar için bkz. [Hakediş ve Ödemeler](/docs/vendor/payouts-ledger) ve [Komisyon Oranları](/docs/vendor/commission-rates).
 
 ---
 
-## 🔓 Askıdan Alma Eylemi (v4.43.0)
+## 🔗 WooCommerce Hesabım — Bayi Paneli Sekmesi {#my-account-vendor-panel-tab}
 
-Yöneticiler artık bir bayiyi kullanıcı profiline gitmeden doğrudan Bayi Yönetimi yönetici sayfasından **askıdan alabilir**. Askıdan alma eylemi:
-
-- Bayinin `rentiva_vendor` rolünü (askıya alınmış durumdan) geri yükler.
-- Askıya alma sırasında yayından kaldırılan araçları yeniden yayınlar.
-- Bayiye bir yeniden etkinleştirme e-postası gönderir.
-- Eylemi komisyon denetim günlüğüne kaydeder.
-
-**REST uç noktası:** `POST /wp-json/mhm-rentiva/v1/vendor-management/unsuspend` (`manage_options` gerektirir).
-
----
-
-## 📋 Komisyon Denetim Günlüğü (v4.43.0)
-
-Her komisyon işlemi artık kalıcı bir denetim günlüğüne yazılır ve Bayi Yönetimi detay panelinden erişilebilir. Her girdi şunları kaydeder:
-
-| Alan | Açıklama |
-| :--- | :--- |
-| `event_type` | `commission_applied`, `commission_reversed`, `vendor_suspended`, `vendor_unsuspended`, `penalty_applied`, `penalty_deferred` |
-| `vendor_id` | Bayi kullanıcı ID'si |
-| `booking_id` | İlişkili rezervasyon (varsa) |
-| `amount` | Komisyon veya ceza tutarı (işaretli float) |
-| `note` | Yönetici veya sistem tarafından üretilen not |
-| `created_at` | Zaman damgası |
-| `admin_user_id` | Olayı tetikleyen yönetici (sistem olayları için NULL) |
-
-Denetim günlüğü yalnızca eklenebilir (append-only) — girdiler asla silinmez veya değiştirilmez. Anlaşmazlıkları izlemek, ödemeleri doğrulamak ve otomatik ceza olaylarını denetlemek için kullanın.
-
-**REST uç noktası:** `GET /wp-json/mhm-rentiva/v1/vendor-management/{vendor_id}/audit-log`
-
----
-
-## React Bileşenleri (v4.40.0+)
-
-| Bileşen | Amaç |
-| :--- | :--- |
-| `VendorManagementPage` | Kök — sekme navigasyonu (Başvurular / Bayiler / Denetim) |
-| `ApplicationTable` | Onayla/reddet eylemli sayfalandırılmış bekleyen başvuru listesi |
-| `VendorTable` | Arama ve durum filtreli aktif bayi listesi |
-| `VendorDetailPanel` | Kayan panel: IBAN (maskeli), belgeler, denetim günlüğü, eylemler |
-| `ActionBar` | Askıya Al / Askıdan Al / Düzenle hızlı eylem satırı |
-
-**REST Ad Alanı:** `GET/POST /wp-json/mhm-rentiva/v1/vendor-management/*`
-
----
-
-## Bilinen Sorunlar (v4.23.1 Keşfedilen)
-
-| Sorun | Detay | Durum |
-|-------|-------|-------|
-| Arac durumu filtresi | `_mhmrentiva_vehicle_status` arama sorgularinda kontrol edilmiyor — bakimdaki araclar gorunur. | Kesfedildi |
-| Vendor askiya alma | `VendorOnboardingController::suspend()` vendor araclarini yayindan kaldirmiyor. | Kesfedildi |
+Bayi, Hesabım'da bayi paneli sayfasını açan bir **Bayi Paneli** sekmesi görür. Diğer herkes **Bayi Ol** (başvuru) sekmesini, başvuru yapmış olan ise **Bayi başvurum** sekmesini görür. Bayi panelinin eski Hesabım adresi panel sayfasına yönlenir.
 
 ---
 
 ## Bölüm Sonu Özeti
-- `VendorOwnershipEnforcer` ile veri izolasyonu garanti altına alınmıştır.
-- Tüm kritik başvuru verileri şifrelenmiş olarak saklanır.
-- `rentiva_vendor` yetkileri sadece kendi mülkiyetindeki postlar için geçerlidir.
-- Vendor'lar yalnızca kendi şehirlerindeki lokasyonlara ve rotalara erişebilir. *(v4.23.0)*
-- Vendor ayarlar sayfası BEM-benzeri CSS sınıf yapısı ile yeniden tasarlandı. *(v4.23.1)*
-- Şehir seçimi tüm formlarda SelectWoo bileşeni ile yapılır. *(v4.23.1)*
-- Araç yaşam döngüsü sistemi (90 gün listeleme, duraklatma, yenileme, geri çekilme) uygulandı. *(v4.24.0)*
-- Ücretli ilan sistemi: WooCommerce checkout tabanlı ödeme kapısı, admin ayarlanabilir. *(v4.24.1)*
-- Vendor araç kartlarında kalan süre gösterimi (renk kodlu). *(v4.24.1)*
-- WC Hesabım menüsünde vendor'lar için "Satıcı Paneli" linki eklendi. *(v4.24.1)*
+- Başvuruları, bayileri, IBAN değişikliklerini, komisyonu ve engelleri tek ekrandan, **Rentiva > Bayi Yönetimi**'nden yönetirsiniz.
+- Bayiler bayi panelinde çalışır: genel bakış, ilanlar, rezervasyonlar, hakediş ve ödemeler, yorumlar, güven puanı, mesajlar ve profil.
+- Uyarı, askıya alma ve **İptal et ve engelle** kural ihlaline karşı araçlarınızdır; bayi uyarıları panelinde görür.
+- Komisyon ödenen her siparişte yazılır, sipariş ödenmiş olmaktan çıkınca askıya alınır.
 
 ## Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
-| 07.05.2026 | 4.43.0 | Askıdan alma eylemi (rol geri yükleme + araç yeniden yayınlama + e-posta). Komisyon denetim günlüğü (append-only, 6 olay tipi). |
-| 06.05.2026 | 4.40.0 | Tam React SPA geçişi. VendorManagementRestController (7 REST rotası). VendorManagementPage, ApplicationTable, VendorTable, VendorDetailPanel, ActionBar bileşenleri. |
-| 01.04.2026 | 4.24.1 | Ücretli ilan sistemi (ListingFeeManager), kalan süre gösterimi, WC Hesabım "Satıcı Paneli" menü linki, 18 yeni test. |
-| 29.03.2026 | 4.24.0 | Araç yaşam döngüsü sistemi uygulandı (Faz 0-4, 6-7). Duraklatma, yenileme, geri çekilme, güvenilirlik skoru. |
-| 28.03.2026 | 4.23.1 | Vendor ayarlar sayfası yeniden tasarımı, Hesap Sahibi ve Vergi Dairesi alanları, şehir SelectWoo migrasyonu. |
-| 26.03.2026 | 4.23.0 | Vendor Transfer Lokasyon/Rota yönetimi, Şehir→Nokta hiyerarşisi ve rota bazlı fiyatlandırma eklendi. |
-| 19.03.2026 | 4.21.2 | CPT, Enforcer ve Onboarding detayları eklendi. |
+| 01.12.2026 | Pro 6.7.0 | Yeniden kurulan bayi paneli (genel bakış, ilanlar, rezervasyonlar, hakediş ve ödemeler, güven puanı, mesajlar, profil), site uyarıları, İptal et ve engelle ile Engellenenler sekmesi, askıya alma ve yeniden etkinleştirme kuralları, bayi araçlarında her zaman çevrimiçi kalan tutar, askıdaki komisyon. |
+| 07.05.2026 | 4.43.0 | Askıdan alma eylemi. |
+| 06.05.2026 | 4.40.0 | Tek sayfalık React Bayi Yönetimi ekranı. |
+| 01.04.2026 | 4.24.1 | Ücretli ilan sistemi, kalan süre gösterimi, Hesabım menü bağlantısı. |
+| 29.03.2026 | 4.24.0 | Araç yaşam döngüsü sistemi. |
+| 26.03.2026 | 4.23.0 | Bayi transfer konum/güzergâh yönetimi ve güzergâh bazlı fiyat. |
+| 19.03.2026 | 4.21.2 | Roller, mülkiyet zorunluluğu ve başvuru ayrıntıları. |

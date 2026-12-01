@@ -42,6 +42,10 @@ Aşağıdaki başlıklar, destek taleplerinde en sık karşılaşılan senaryola
 - **Neden:** Araç için tanımlanan para birimi ile ödeme yönteminin kabul ettiği para birimi uyuşmuyor.
 - **Çözüm:** `CurrencyHelper` ayarlarını ve WooCommerce ödeme yöntemi kısıtlamalarını kontrol edin.
 
+### Kapora seçeneği yok, kupon reddediliyor ya da bir rezervasyon ödenmeyen kalan tutar yüzünden iptal edildi?
+- **Neden:** **Ayarlar > Rezervasyon Yönetimi** altında **Kalan ödeme** ayarı **Çevrimiçi** durumda. Kapora yalnızca kalanı ödemeye zaman varsa sunulur, çevrimiçi ödenen rezervasyon kuponsuz ve tek başına ödenir, ödenmeyen kalan tutar da rezervasyonu son tarihte iptal eder.
+- **Çözüm:** Bkz. [Çevrimiçi Kalan Ödeme: Sık Sorulanlar](./payment-troubleshooting.md#remaining-payment-faq).
+
 ---
 
 ## 👤 3. Tedarikçi (Vendor) Sorunları
@@ -83,5 +87,6 @@ Sorun devam ederse şu adımları izleyin:
 ## Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 |---|---|---|
+| 01.12.2026 | 6.5.0 | Kalan ödeme sorusu eklendi. |
 | 18.11.2026 | 6.4.0 | Çok dilli (Polylang/WPML) notu eklendi. |
 | 19.03.2026 | 4.21.2 | Rezervasyon, ödeme ve tedarikçi bazlı detaylı sorun giderme maddeleri eklendi. |

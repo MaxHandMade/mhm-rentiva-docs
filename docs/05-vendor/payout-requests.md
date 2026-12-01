@@ -13,19 +13,28 @@ Lite edition on WordPress.org and requires Pro installed alongside Lite plus a v
 See [Editions — Lite vs Pro](/docs/) for the full split, or get Pro at [wpalemi.com/rentiva](https://wpalemi.com/rentiva/).
 :::
 
-When the Vendor ecosystem is active, the process of transferring earned rental fees to vendors is managed through the **MHM Rentiva > All Payout Requests** menu.
+When the vendor marketplace is active, paying vendors what they earned is managed on the **Rentiva > Payout Requests** screen.
+
+:::info Rentiva moves no money
+You send the payment from your own bank, to the IBAN shown on the request. Approving a request in Rentiva only records that you paid: the vendor gets the receipt by e-mail and the amount leaves their balance.
+:::
 
 ---
 
 ## 📅 Payout Request Flow
 
-Vendor earnings move to the balance after the customer's payment is confirmed. The process works as follows:
-1. **Request Creation:** The vendor creates a payout request from their dashboard.
-2. **Admin Review:** The admin sees the pending requests in the list.
-3. **Approval & Payment:** The physical transfer is made via the designated bank or payment channel.
-4. **Status Update:** Once the payment is complete, the request is marked as "Paid".
+1. **Request:** the vendor asks for a payout in the vendor panel (**Earnings & payouts > Request a payout**). The amount must reach the minimum payout amount and the vendor needs an IBAN on record. A vendor can have one open request at a time. An administrator can also open one: when a vendor is cancelled and barred, the whole remaining balance goes into one request, with no minimum (it is marked **Closing request**).
+2. **Review:** you see the waiting requests on the screen.
+3. **Payment:** you send the amount from your bank.
+4. **Approval:** you approve the request and enter the bank's transfer number. The receipt is issued and the request becomes **Paid**.
 
----
+### The screen
+- **Cards:** **Waiting requests**, **Waiting total**, **Paid this month** and **Waiting longest**.
+- **Tabs:** **Waiting**, **Paid**, **Rejected**, **Failed** and **All**, with a vendor search and **Download as CSV**.
+- **Table:** request, vendor, amount, available balance, IBAN, date, status and the buttons **Approve** and **Reject**. A request with no IBAN says *No IBAN* and links to the vendor's page, where you can get the bank details.
+- **Approve:** the window shows the vendor, amount and IBAN (viewing the IBAN is recorded). You tick *I sent the amount to this IBAN from my own bank* and may add the **Bank reference**, which is printed on the receipt. **Approve and send the receipt** finishes it. Select several rows and use **Approve selected** to approve them together.
+- **Reject:** a **Rejection reason** is required. The amount stays in the vendor's balance; the vendor gets the reason by e-mail and sees it in the panel.
+- **Frozen payouts:** while **Settings > Vendor Marketplace > Vendor Payouts > Freeze all vendor payouts** is on, nothing can be approved and the screen says so. **Minimum payout amount** is in the same section.
 
 ## 🏧 Earnings Calculation Parameters
 
@@ -49,8 +58,8 @@ The statement lists every ledger movement in the period — earnings and any pen
 
 ### Where to find it
 
-- **Admin:** the statement number and a **View** link appear on the **All Payout Requests** list, next to the approved payout.
-- **Vendor:** the statement appears in the vendor's payout history, and the email links straight to it (opened from inside the vendor's own session in the panel).
+- **Admin:** the statement number and a **View** link appear on the **Payout Requests** screen, next to the approved payout.
+- **Vendor:** the statement appears in the vendor's payout requests (**Receipt**), and the email links straight to it (opened from inside the vendor's own session in the panel).
 
 ### Commission breakdown
 
@@ -66,7 +75,7 @@ A period **"Total commission deducted"** row sums the commission across all earn
 
 ### Statement branding
 
-The statement carries your company identity. Under **Settings → Vendor Marketplace → Statement Branding** you can set:
+The statement carries your company identity. Under **Settings → Vendor Marketplace → Payout Statement** you can set:
 
 - Company name, address, tax office and tax number, phone, and email
 - A company **logo**
@@ -78,7 +87,7 @@ Branding is applied **when the statement is viewed**, so updating these settings
 
 ## 🛠️ Technical Infrastructure
 
-All earnings logs are stored atomically in the `mhmrentiva_vendor_transactions` table. When a booking is cancelled, it is reflected as a debit on the vendor's account. Statements are stored as an immutable snapshot on the approved payout record and rendered on demand.
+All earnings logs are stored atomically in the `mhmrentiva_ledger` table. A refund is written as a debit against the vendor whose credit it reverses. Statements are stored as an immutable snapshot on the approved payout record and rendered on demand.
 
 ---
 
@@ -90,6 +99,7 @@ All earnings logs are stored atomically in the `mhmrentiva_vendor_transactions` 
 ### Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
+| 01.12.2026 | Pro 6.7.0 | Payout Requests screen documented: you send the payment, approve with the bank reference or reject with a reason, bulk approval, CSV, closing requests, one open request per vendor. |
 | 29.06.2026 | 4.61.0 | Payout statements (numbered, printable), commission breakdown, and statement branding documented. |
 | 23.04.2026 | 4.27.2 | English translation added. |
 | 18.03.2026 | 4.21.2 | New document created. |

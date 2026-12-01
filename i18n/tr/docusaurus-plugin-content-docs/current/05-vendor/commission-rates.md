@@ -20,6 +20,8 @@ Bu doküman, MHM Rentiva'nın bir rezervasyona **hangi komisyon oranını** uygu
 
 # 💰 Komisyon Oranı Yapılandırması
 
+Komisyon, bir rezervasyonun ödenen her siparişi için (kapora, kalan tutar, fiyat değişikliği) sipariş **İşleniyor** durumuna geçince yazılır; kapıda ödeme sipariş **Tamamlandı** olunca yazılır. Bkz. [Bayi Yönetimi](/docs/vendor/vendor-management#commission-and-the-remainder).
+
 Bir bayinin aracına yapılan ödenmiş her rezervasyon, rezervasyonu kimin açtığına bakılmaksızın, o aracın sahibi olan bayi için bir komisyon kaydı (credit) oluşturur. Bayiye değil siteye ait araçlar kayıt oluşturmaz. Bu hesaplamada kullanılan **oran**, 4 katmanlı bir hiyerarşi üzerinden çözümlenir — en spesifik değeri olan katman kazanır; boş bırakılan herhangi bir katman basitçe bir alttaki katmana devredilir.
 
 ---
@@ -28,8 +30,8 @@ Bir bayinin aracına yapılan ödenmiş her rezervasyon, rezervasyonu kimin açt
 
 | Öncelik | Katman | Nerede ayarlanır | Kimi etkiler |
 |---|---|---|---|
-| 1 (en yüksek) | **Araç Geçersiz Kılma** | Araç düzenleme ekranı → "Komisyon Oranı Geçersiz Kılma" kutusu | Tek bir araç |
-| 2 | **Bayi Geçersiz Kılma** | Bayi Yönetimi → bayi detay sayfası → "Komisyon Oranı Geçersiz Kılma" alanı | Bir bayinin tüm rezervasyonları (araç geçersiz kılması yoksa) |
+| 1 (en yüksek) | **Araç Geçersiz Kılma** | Ekran yok; yalnızca araca daha önce kaydedilmiş oran | Tek bir araç |
+| 2 | **Bayi Geçersiz Kılma** | Bayi Yönetimi → bayi sayfası → Komisyon kartı → **Bayiye özel oran** alanı | Bir bayinin tüm rezervasyonları (araç geçersiz kılması yoksa) |
 | 3 | **Hacim İndirimi Kademesi** | Bayi Yönetimi → Komisyon sekmesi → "Hacim İndirimi Kademeleri" | Son 30 günlük onaylanmış geliri bir eşiği aşan bayiler |
 | 4 (en düşük) | **Genel Oran** | Bayi Yönetimi → Komisyon sekmesi → geçerli oran | Platform genelindeki varsayılan; her zaman tanımlıdır |
 
@@ -41,17 +43,13 @@ Araç veya Bayi Geçersiz Kılma alanını boş bırakmak "**%0 komisyon**" anla
 
 ## 🚗 2. Araç Bazlı Geçersiz Kılma
 
-**Konum:** Herhangi bir aracı düzenle → yan panel → **Komisyon Oranı Geçersiz Kılma** kutusu.
-
-Bir yüzde değeri (0–100 arası, ondalıklı, örn. `4.5`) girerek, bayinin kendi oranından veya platformun kademe/genel oranından bağımsız olarak o aracın rezervasyonlarına sabit bir komisyon oranı uygulayabilirsiniz. Bayi seviyesindeki (veya daha alt) orana dönmek için alanı boş bırakın.
-
-Bu en spesifik katmandır — özel bir ticari anlaşması olan tek bir araç için kullanın (örn. promosyonlu bir ilan, özel oranlı bir ortak aracı).
+Bu sürümde araç başına oran belirleyen bir ekran yoktur. Bir araca daha önce kaydedilmiş oran hâlâ geçerlidir ve diğer tüm katmanların önüne geçer; oranı olmayan araç bayi bazlı orana düşer. Tek bir bayi için oran pazarlığı yapacaksanız aşağıdaki bayi bazlı geçersiz kılmayı kullanın.
 
 ---
 
 ## 🧑‍💼 3. Bayi Bazlı Geçersiz Kılma
 
-**Konum:** Bayi Yönetimi → **Aktif Bayiler** → bir bayiye tıklayın → bayi detay sayfasındaki **Komisyon Oranı Geçersiz Kılma** alanı.
+**Konum:** Bayi Yönetimi → **Aktif Bayiler** → bir bayiye tıklayın → **Ayrıntılar** → **Komisyon** kartı → **Bayiye özel oran** alanı.
 
 Bir yüzde değeri girerek, o bayinin (kendi geçersiz kılması olmayan tüm araçlar dahil) tüm rezervasyonlarına sabit bir komisyon oranı uygulayabilirsiniz. Bayinin hacim indirimi kademesine veya genel orana dönmek için boş bırakın.
 
@@ -111,5 +109,6 @@ Ne araçta ne de bayide geçersiz kılma olmasaydı ve bayinin 30 günlük onayl
 ## Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
+| 01.12.2026 | Pro 6.7.0 | Komisyon, ödenen her sipariş için sipariş İşleniyor olunca yazılır (kapıda ödeme: Tamamlandı). Bayiye özel oran alanı bayinin Komisyon kartındadır; araç başına oran belirleyen ekran yoktur. |
 | 18.11.2026 | Pro 6.5.0 | Kredi, rezerve edilen aracın sahibi olan bayiye yazılır; sitenin kendi araçları komisyon yazmaz. |
 | 07.07.2026 | Yayınlanmadı | İlk sürüm — Araç Geçersiz Kılma, Bayi Geçersiz Kılma ve Hacim İndirimi Kademesi admin ekranlarını belgeler. |

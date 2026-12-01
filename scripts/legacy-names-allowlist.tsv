@@ -27,3 +27,9 @@ docs/02-core-configuration/maintenance.md	vehicle_booking	pre-6.0.0 post types	T
 docs/02-core-configuration/maintenance.md	vehicle	pre-6.0.0 post types	Same sentence.
 i18n/tr/docusaurus-plugin-content-docs/current/02-core-configuration/maintenance.md	vehicle_booking	6.0.0 öncesi	Same sentence, Turkish mirror.
 i18n/tr/docusaurus-plugin-content-docs/current/02-core-configuration/maintenance.md	vehicle	6.0.0 öncesi	Same sentence, Turkish mirror.
+docs/05-vendor/security-privacy.md	MHM_RENTIVA_SENSITIVE_KEY	You can add a key of your own	Current name, not a legacy spelling: Pro's Keyring reads this wp-config constant today (Keyring.php CONSTANT).
+docs/05-vendor/security-privacy.md	MHM_RENTIVA_SENSITIVE_KEY	makes existing IBANs	Current name, not a legacy spelling: Pro's Keyring reads this wp-config constant today (Keyring.php CONSTANT).
+docs/05-vendor/security-privacy.md	MHM_RENTIVA_SENSITIVE_KEY	Pro 6.7.0 | Encryption	Current name, not a legacy spelling: Pro's Keyring reads this wp-config constant today (Keyring.php CONSTANT).
+i18n/tr/docusaurus-plugin-content-docs/current/05-vendor/security-privacy.md	MHM_RENTIVA_SENSITIVE_KEY	Anahtar:	Current name, not a legacy spelling: Pro's Keyring reads this wp-config constant today (Keyring.php CONSTANT).
+i18n/tr/docusaurus-plugin-content-docs/current/05-vendor/security-privacy.md	MHM_RENTIVA_SENSITIVE_KEY	Yalnızca WordPress anahtarlarına	Current name, not a legacy spelling: Pro's Keyring reads this wp-config constant today (Keyring.php CONSTANT).
+i18n/tr/docusaurus-plugin-content-docs/current/05-vendor/security-privacy.md	MHM_RENTIVA_SENSITIVE_KEY	Pro 6.7.0 | Şifreleme	Current name, not a legacy spelling: Pro's Keyring reads this wp-config constant today (Keyring.php CONSTANT).

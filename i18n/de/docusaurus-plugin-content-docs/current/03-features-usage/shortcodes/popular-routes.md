@@ -1,20 +1,20 @@
 ---
 title: "Beliebte Routen"
-description: "Anleitung und technische Referenz für das Showcase-Modul „Beliebte Routen“."
+description: "Nutzungsanleitung und technische Referenz für das Schaufenster-Modul „Beliebte Routen“."
 sidebar_position: 18
 ---
 ![Version](https://img.shields.io/github/v/release/MaxHandMade/mhm-rentiva?style=flat-square&label=version&color=blue) ![Pro](https://img.shields.io/badge/license-Pro-purple?style=flat-square) ![Updated](https://img.shields.io/github/release-date/MaxHandMade/mhm-rentiva?style=flat-square&label=last%20updated&color=orange)
 
 :::info Pro-Funktion
 Diese Seite dokumentiert eine Funktion des Add-ons **MHM Rentiva Pro**. Sie ist nicht Teil der kostenlosen
-Lite-Edition auf WordPress.org und setzt voraus, dass Pro zusätzlich zu Lite installiert ist und eine gültige Lizenz vorliegt.
-Die vollständige Aufteilung findest du unter [Editionen – Lite vs. Pro](/docs/), Pro erhältst du unter [wpalemi.com/rentiva](https://wpalemi.com/rentiva/).
+Lite-Edition auf WordPress.org und erfordert, dass Pro zusätzlich zu Lite installiert ist und eine gültige Lizenz vorliegt.
+Siehe [Editionen – Lite vs. Pro](/docs/) für die vollständige Aufteilung oder hol dir Pro unter [wpalemi.com/rentiva](https://wpalemi.com/rentiva/).
 :::
 
 :::info Zweck
-Diese Seite beschreibt das Modul „Beliebte Routen“ – das Startseiten-Showcase für VIP-Transferrouten – und behandelt die Nutzung im Betrieb, die vollständige Attributreferenz sowie die Erweiterungspunkte für Entwickler.
+Diese Seite beschreibt das Modul „Beliebte Routen“ – das Schaufenster auf der Startseite für VIP-Transferrouten – und behandelt die praktische Nutzung, die vollständige Attributreferenz sowie die Erweiterungspunkte für Entwickler.
 
-Eingeführt in [v4.34.0](/blog/rentiva-v4.34.0-release); klickbare Karten und Vorbelegung per Deep-Link kamen in [v4.34.1](/blog/rentiva-v4.34.1-release) hinzu.
+Eingeführt in [v4.34.0](/blog/rentiva-v4.34.0-release); anklickbare Karten und Deep-Link-Vorausfüllung kamen mit [v4.34.1](/blog/rentiva-v4.34.1-release).
 :::
 
 # 🌟 Beliebte Routen
@@ -24,12 +24,12 @@ Eingeführt in [v4.34.0](/blog/rentiva-v4.34.0-release); klickbare Karten und Vo
 - Admin-Ablauf – Routen anheften
 - Verwendung im Frontend (Shortcode / Gutenberg-Block / Elementor-Widget)
 - Attributreferenz (16 Attribute)
-- Klickverhalten der Karten – Vorbelegung per Deep-Link
+- Verhalten beim Klick auf eine Karte – Deep-Link-Vorausfüllung
 - Erweiterungspunkte für Entwickler (Filter-Hooks)
 - Verhalten in Lite vs. Pro
 - Leerer Zustand
 
-Das Modul „Beliebte Routen“ präsentiert deine stärksten VIP-Transferrouten auf der Startseite als A → B-Karten (Start → Ziel, durchschnittliche Dauer, Entfernung, Preis ab). Jede Karte ist ein klickbarer Link, der per Deep-Link zum Transfer-Suchformular führt, in dem Start und Ziel bereits ausgewählt sind – der Besucher ergänzt nur noch Datum/Uhrzeit und sendet ab.
+Das Modul „Beliebte Routen“ präsentiert deine stärksten VIP-Transferrouten auf der Startseite als A → B-Karten (Start → Ziel, durchschnittliche Dauer, Entfernung, Startpreis). Jede Karte ist ein anklickbarer Link, der per Deep-Link zum Transfer-Suchformular führt, in dem Start und Ziel bereits ausgewählt sind – der Besucher ergänzt nur noch Datum/Uhrzeit und sendet ab.
 
 ## Was dieses Modul ist
 
@@ -43,27 +43,27 @@ Drei Darstellungsflächen teilen sich einen einzigen kanonischen Renderer (Rende
 | Gutenberg-Block | `mhm-rentiva/popular-routes` (Titel „MHM Popular Transfer Routes“) |
 | Elementor-Widget | `mhmrentiva_popular_routes` (Titel „MHM Popular Routes“) |
 
-Block und Widget delegieren über `do_shortcode()` an den Shortcode. Was der Shortcode ausgibt, geben Block und Widget identisch aus – kein doppelter Codepfad.
+Block und Widget delegieren über `do_shortcode()` an den Shortcode. Was immer der Shortcode ausgibt, geben Block und Widget identisch aus – kein doppelter Codepfad.
 
 ## Admin-Ablauf – Routen anheften
 
-Das Modul liest aus der bestehenden Tabelle **Transferrouten** – es gibt keine separate Datenquelle für „beliebte Routen“. Welche Routen beliebt sind, legst du durch Aktivieren eines Kontrollkästchens fest.
+Das Modul liest aus deinen Transferrouten – es gibt keine separate Datenquelle für „beliebte Routen“. Du legst fest, welche Routen beliebt sind, indem du ein Kästchen ankreuzt.
 
 ### 1. Routen definieren
 
-Gehe zu **MHM Rentiva → Transferrouten** und erstelle oder bearbeite Routen wie gewohnt: Wähle Start- und Zielort, lege Entfernung und Dauer fest, wähle eine Preismethode (Festpreis oder pro km) und gib den Preis ein.
+Gehe zu **MHM Rentiva → Standorte** und öffne den Tab **Routen**. Erstelle oder bearbeite Routen wie gewohnt: Wähle Abfahrt und Ankunft, lege Entfernung und Dauer fest, wähle eine Preismethode (Festpreis oder pro Kilometer) und gib den Preis ein. Siehe [Transferrouten](../transfer-routes.md).
 
 ### 2. Gewünschte Routen auf der Startseite anheften
 
-Im Bearbeitungsformular jeder Route befindet sich unten ein Kontrollkästchen:
+Das Routenformular enthält ein Kontrollkästchen:
 
-> **🌟 Vitrine Koy (an den Block „Beliebte Routen“ anheften)**
+> **Schaufenster**
 >
-> Hervorgehobene Routen werden im `[rentiva_popular_routes]`-Block, im Gutenberg-Block und im Elementor-Widget auf der Startseite zuerst angezeigt.
+> Wird im Bereich der beliebten Routen zuerst angezeigt.
 
-Aktiviere das Kästchen und speichere. Die Route erscheint nun mit dem Badge „🌟 Showcase“ in der Routenliste und ist in jeder Fläche, die den Shortcode/Block/das Widget ausgibt, ganz oben im Bereich „Beliebte Routen“ angeheftet.
+Kreuze das Kästchen an und speichere. Die Route trägt nun in der Routenliste die Kennzeichnung „In der Vitrine“ und ist auf jeder Fläche, die den Shortcode/Block/das Widget ausgibt, oben im Bereich „Beliebte Routen“ angeheftet. Auf der Karte sehen Besucher die Markierung „Hervorgehoben“.
 
-Der Transient-Cache (1 Stunde TTL) wird bei jedem Speichern und Löschen automatisch invalidiert, sodass Änderungen beim nächsten Seitenaufruf live sind.
+Der Transient-Cache (TTL von 1 Stunde) wird bei jedem Speichern und Löschen automatisch invalidiert, sodass Änderungen beim nächsten Seitenaufruf live sind.
 
 ## Verwendung im Frontend
 
@@ -75,7 +75,7 @@ Füge den Shortcode in eine beliebige Seite oder einen Beitrag ein:
 [rentiva_popular_routes]
 ```
 
-Damit wird die Standardansicht ausgegeben – sechs Karten, drei Spalten auf dem Desktop, Sortierung „hervorgehobene zuerst“, alle Sichtbarkeitsoptionen aktiv, helles Theme.
+Dies gibt die Standardansicht aus – sechs Karten, drei Spalten auf dem Desktop, Sortierung „hervorgehobene zuerst“, alle Sichtbarkeitsoptionen aktiv, helles Theme.
 
 Ein stärker konfiguriertes Beispiel:
 
@@ -97,15 +97,15 @@ Füge den Block **MHM Popular Transfer Routes** über den Block-Inserter hinzu (
 | Bereich | Steuerelemente |
 | :--- | :--- |
 | Layout | Spalten (2/3/4), maximale Kartenanzahl, Theme (hell/dunkel) |
-| Überschrift | Titel, Untertitel, Schalter „Alle anzeigen“, URL-Überschreibung für „Alle anzeigen“ |
-| Sortierung & Filter | Sortierreihenfolge (5 Optionen), Schalter „nur angeheftete“, Filter nach Startstadt, Filter nach Starttyp |
-| Kartenanzeige | Dauer anzeigen, Entfernung anzeigen, Verkehrshinweis anzeigen, Preis ab anzeigen, Währungssymbol |
+| Überschrift | Titel, Untertitel, Schalter für „Alle anzeigen“, URL-Überschreibung für „Alle anzeigen“ |
+| Sortierung & Filter | Sortierung (5 Optionen), Schalter „nur angeheftete“, Filter nach Startstadt, Filter nach Starttyp |
+| Kartenanzeige | Dauer anzeigen, Entfernung anzeigen, Verkehrshinweis anzeigen, Startpreis anzeigen, Währungssymbol |
 
-Der Block verwendet `ServerSideRender`, daher entspricht die Vorschau im Editor exakt dem Live-Frontend.
+Der Block verwendet `ServerSideRender`, sodass die Vorschau im Editor exakt dem Live-Frontend entspricht.
 
 ### Elementor-Widget
 
-Füge das Widget **MHM Popular Routes** über das Elementor-Panel hinzu (Kategorie: MHM Rentiva). Es stehen dieselben vier Steuerungsbereiche zur Verfügung, dazu die Standard-Wrapper-Stilsteuerungen von Elementor (Außenabstand, Innenabstand, Farbe, Typografie).
+Füge das Widget **MHM Popular Routes** über das Elementor-Panel hinzu (Kategorie: MHM Rentiva). Es stehen dieselben vier Steuerbereiche zur Verfügung, dazu die Standard-Steuerelemente von Elementor für das Wrapper-Styling (Außenabstand, Innenabstand, Farbe, Typografie).
 
 ## Attributreferenz
 
@@ -118,28 +118,28 @@ Alle 16 Attribute akzeptieren die kanonische snake_case-Form (vom Shortcode verw
 | `order` | `featured` | enum | `featured` / `price_asc` / `price_desc` / `alphabetical` / `newest` |
 | `heading` | „Beliebte Routen“ | string | Titel des Bereichs (übersetzbar). |
 | `subheading` | „Beliebteste VIP-Transferrouten“ | string | Untertitel des Bereichs (übersetzbar). |
-| `show_view_all` | `true` | bool | Zeigt den Link „Transfers suchen“ im Kopf des Bereichs an. |
+| `show_view_all` | `true` | bool | Zeigt den Link „Transfers suchen“ im Kopf des Bereichs. |
 | `view_all_url` | leer | url | Überschreibt das Linkziel. Ist es leer, wird der Filter `mhmrentiva_popular_routes_view_all_url` verwendet; ist auch dieser leer, wird der Link ausgeblendet. |
 | `show_duration` | `true` | bool | Gibt auf jeder Karte die Zeile „Ca. X Min.“ aus. |
 | `show_distance` | `true` | bool | Gibt auf jeder Karte die Zeile „X km“ aus. |
 | `show_traffic_note` | `true` | bool | Gibt den Hinweis „Kann je nach Verkehr variieren“ aus. |
-| `show_price` | `true` | bool | Gibt auf jeder Karte die Zeile mit dem Preis ab aus. |
-| `currency_symbol` | `₺` | string | Präfix für den Preis (einzelnes Zeichen oder kurzer Code). |
+| `show_price` | `true` | bool | Gibt auf jeder Karte die Startpreis-Zeile aus. |
+| `currency_symbol` | `₺` | string | Präfix für den Preis (einzelnes Zeichen oder kurzes Kürzel). |
 | `filter_origin_city` | leer | string | Zeigt nur Routen, deren Startort in dieser Stadt liegt (ohne Beachtung der Groß-/Kleinschreibung). |
-| `filter_origin_type` | leer | enum | Zeigt nur Routen, deren Start von diesem Typ ist – ein gespeicherter Ortstyp: `airport` / `hotel` / `port` / `station` / `city_center` / `hospital` oder ein von dir hinzugefügter eigener Typ. Seit Pro 6.3.0 listen die Editoren diese Typen auf; die alten festen Optionen `train` und `marina` passten zu keinem Ort und wurden entfernt. |
-| `featured_only` | `false` | bool | Gibt nur Routen aus, bei denen das Kontrollkästchen „🌟 Showcase“ aktiviert ist. |
+| `filter_origin_type` | leer | enum | Zeigt nur Routen, deren Start diesem Typ entspricht – einem gespeicherten Standorttyp: `airport` / `hotel` / `port` / `station` / `city_center` / `hospital` oder einem eigenen, von dir hinzugefügten Typ. Seit Pro 6.3.0 listen die Editoren diese Typen auf; die alten festen Optionen `train` und `marina` passten zu keinem Standort und wurden entfernt. |
+| `featured_only` | `false` | bool | Gibt nur Routen aus, bei denen **Schaufenster** angekreuzt ist. |
 | `theme` | `light` | enum | `light` / `dark` (hell ist der im Produktivbetrieb getestete Standard). |
 
-### Details zur Sortierreihenfolge
+### Details zur Sortierung
 
-- **`featured`** – angeheftete Routen zuerst (innerhalb der angehefteten Routen in `created_at DESC`-Reihenfolge), danach nicht angeheftete Routen (ebenfalls `created_at DESC`). Dies ist der Standard und die vorgesehene Showcase-Reihenfolge.
+- **`featured`** – angeheftete Routen zuerst (innerhalb der angehefteten Gruppe in `created_at DESC`-Reihenfolge), danach nicht angeheftete Routen (ebenfalls `created_at DESC`). Dies ist der Standard und die vorgesehene Schaufenster-Reihenfolge.
 - **`price_asc`** / **`price_desc`** – sortiert auf- oder absteigend nach `min_price` (berechnete Preise) bzw. `base_price` (Festpreise).
-- **`alphabetical`** – sortiert nach Startname, dann nach Zielname.
-- **`newest`** – rein nach `created_at DESC`, unabhängig vom Anheftstatus.
+- **`alphabetical`** – sortiert nach dem Namen des Starts, dann nach dem Namen des Ziels.
+- **`newest`** – reine `created_at DESC`-Reihenfolge, unabhängig vom Anheftstatus.
 
-### Symbole für Starttypen
+### Symbole für den Starttyp
 
-In der oberen rechten Ecke der Karte wird ein Symbol abhängig vom Typ des Startorts angezeigt:
+Oben auf der Karte zeigt neben der Stadt ein Symbol den Typ des Startorts an:
 
 | Typ | Standardsymbol |
 | :--- | :--- |
@@ -150,32 +150,46 @@ In der oberen rechten Ecke der Karte wird ein Symbol abhängig vom Typ des Start
 | `city_center` | 🏙️ |
 | (sonstige) | ↗ |
 
-Die Zuordnung kannst du mit dem Filter `mhmrentiva_popular_routes_type_icon` überschreiben (siehe Erweiterungspunkte für Entwickler weiter unten).
+Überschreibe die Zuordnung mit dem Filter `mhmrentiva_popular_routes_type_icon` (siehe Erweiterungspunkte für Entwickler weiter unten).
 
-## Klickverhalten der Karten – Vorbelegung per Deep-Link
+## Was eine Karte anzeigt
 
-Jede Karte ist von einem `<a>`-Element umschlossen. Ein Klick darauf führt zur Transfer-Suchseite (über Filter ermittelt, siehe unten), wobei die gewählten Werte `origin_id` und `destination_id` als Query-Parameter angehängt werden:
+Jede Karte ist ein Link. Von oben nach unten zeigt sie:
+
+- das Typsymbol des Starts und seine Stadt (in Großbuchstaben) sowie bei Schaufenster-Routen die Markierung **Hervorgehoben**;
+- die Route als „von – nach“;
+- die ungefähre Dauer und die Entfernung (sofern aktiviert);
+- **Ab** und den Preis (sofern der Preis aktiviert ist);
+- **Fahrzeuge ansehen →**.
+
+## Verhalten beim Klick auf eine Karte – Deep-Link-Vorausfüllung
+
+Jede Karte ist in ein `<a>`-Element eingebettet. Ein Klick führt zur Transfer-Suchseite (über Filter ermittelt, siehe unten), wobei die gewählten Werte `origin_id` und `destination_id` als Query-Parameter angehängt werden:
 
 ```
 .../transfer/?origin_id=73&destination_id=76
 ```
 
-Der Transfer-Such-Shortcode liest diese Query-Parameter und wählt die passenden Optionen in seinen `<select>`-Elementen vor. Der Besucher sieht:
+Der Transfer-Such-Shortcode liest diese Query-Parameter aus und wählt die passenden Optionen in seinen Listen vor. Der Besucher sieht:
 
-> **TESLİM ALMA KONUMU:** İstanbul Havalimanı (IST)
-> **BIRAKMA KONUMU:** Taksim Ofis
-> **TARİH:** _(leer – Besucher gibt es ein)_
-> **SAAT:** 10:00
+> **Von:** Istanbul Airport (IST)
+> **Zielort:** Taksim Office
+> **Datum:** _(leer – vom Besucher einzugeben)_
+> **Uhrzeit:** 10:00
 
-… und muss nur noch das Datum ergänzen und absenden. Der Weg von „Klick auf eine Karte auf der Startseite“ bis „Ergebnisse sehen“ umfasst zwei statt vier Interaktionen.
+…und muss nur noch das Datum ergänzen und absenden. Der Weg von „Klick auf eine Karte auf der Startseite“ bis „Ergebnisse sehen“ umfasst zwei statt vier Interaktionen.
 
-Die Vorbelegung ist **abwärtskompatibel**: Eine Transfer-Suchseite, die ohne Query-Parameter geladen wird, verhält sich genau wie vor v4.34.1. Die Änderung ist rein additiv.
+Die Vorausfüllung ist **abwärtskompatibel**: Eine Transfer-Suchseite, die ohne Query-Parameter geladen wird, verhält sich genau wie vor v4.34.1. Die Änderung ist rein additiv.
 
 ## Erweiterungspunkte für Entwickler
 
+### Karten-Markup
+
+Die Karten verwenden die Klassen `.rvs-transfer-routes`, `.rvs-transfer-routes__grid` und `.rvs-transfer-route` (mit `.rvs-transfer-route__line`, `__meta` und `__go`). Die älteren Klassen `mhm-popular-route-card*` und `mhm-popular-route-duration|distance` entfallen: Eigenes CSS oder ein Theme, das sie anspricht, muss angepasst werden.
+
 ### `mhmrentiva_popular_routes_view_all_url`
 
-Filter für das Ziel des **Links im Bereichskopf** (Link „Transfers suchen“). Wird von `resolve_view_all_url()` zurückgegeben.
+Filter für das Ziel des **Links im Kopf des Bereichs** (Link „Transfers suchen“). Wird von `resolve_view_all_url()` zurückgegeben.
 
 ```php
 add_filter('mhmrentiva_popular_routes_view_all_url', function ($url) {
@@ -183,11 +197,11 @@ add_filter('mhmrentiva_popular_routes_view_all_url', function ($url) {
 });
 ```
 
-Gibt dieser Filter einen leeren Wert zurück, wird der Link im Bereichskopf ausgeblendet – nützlich für Installationen, die noch keine Transfer-Suchseite haben.
+Gibt dieser Filter einen leeren Wert zurück, wird der Link im Kopf des Bereichs ausgeblendet – nützlich für Installationen, die noch keine Transfer-Suchseite haben.
 
 ### `mhmrentiva_popular_routes_search_url`
 
-Filter für die Basis-URL des **Klickziels der Karten** (eingeführt in v4.34.1). Unabhängig vom Link im Bereichskopf, sodass Themes beide auf unterschiedliche Seiten leiten können.
+Filter für die Basis-URL des **Klickziels der Karten** (eingeführt in v4.34.1). Unabhängig vom Link im Kopf des Bereichs, sodass Themes beide auf unterschiedliche Seiten leiten können.
 
 ```php
 add_filter('mhmrentiva_popular_routes_search_url', function ($url) {
@@ -231,23 +245,23 @@ foreach ($routes as $route) {
 }
 ```
 
-Das Abfrageergebnis wird 1 Stunde lang als Transient gecacht. Ein Aufruf von `TransferRouteProvider::clear_cache()` invalidiert alle gecachten Varianten – das CRUD für Routen im Admin erledigt dies automatisch.
+Das Abfrageergebnis wird 1 Stunde lang als Transient zwischengespeichert. Ein Aufruf von `TransferRouteProvider::clear_cache()` invalidiert alle zwischengespeicherten Varianten – das Speichern oder Löschen einer Route erledigt dies automatisch.
 
 ## Verhalten in Lite vs. Pro
 
-VIP-Transfer und damit auch dieser Shortcode gehören zu Rentiva Pro und werden mit jeder aktiven Pro-Lizenz freigeschaltet. Es gibt kein Routenkontingent: Der Admin kann beliebig viele Routen definieren, und der Bereich gibt so viele Karten aus, wie das Attribut `limit` verlangt (Standard 6, max. 50). Ohne aktive Pro-Lizenz gibt der Tag nichts aus.
+VIP-Transfer und damit auch dieser Shortcode sind Teil von Rentiva Pro und werden mit jeder aktiven Pro-Lizenz freigeschaltet. Es gibt kein Routenkontingent: Der Admin kann beliebig viele Routen definieren, und der Bereich gibt so viele Karten aus, wie das Attribut `limit` verlangt (Standard 6, maximal 50). Ohne aktive Pro-Lizenz gibt das Tag nichts aus.
 
 ## Leerer Zustand
 
-Wenn keine Route den Eignungsfilter besteht (beide Endpunkte `is_active=1` UND `allow_transfer=1`, zuzüglich aller vom Benutzer angegebenen Filter), gibt der Bereich **überhaupt nichts** aus – keinen Platzhalter „Demnächst …“, kein leeres Raster, keine Konsolenmeldungen. Neue Installationen sehen aufgeräumt aus; befüllte Installationen zeigen nur, was sie haben.
+Erfüllt keine Route den Eignungsfilter (beide Endpunkte `is_active=1` UND `allow_transfer=1` sowie alle vom Benutzer angegebenen Filter), gibt der Bereich **überhaupt nichts** aus – keinen Platzhalter „Demnächst verfügbar …“, kein leeres Raster, keine Konsolenmeldungen. Neue Installationen wirken aufgeräumt; befüllte Installationen zeigen nur, was vorhanden ist.
 
 Das ist beabsichtigt. Ein leerer, aber vorhandener Bereich wirkt defekt; ein fehlender Bereich fällt nicht auf.
 
 ## Siehe auch
 
-- [Release Notes v4.34.0](/blog/rentiva-v4.34.0-release) – ursprüngliche Einführung der Funktion
-- [Release Notes v4.34.1](/blog/rentiva-v4.34.1-release) – klickbare Karten und Vorbelegung per Deep-Link
-- [Release Notes v4.34.2](/blog/rentiva-v4.34.2-release) – Hotfix für das Styling der Transferkarten-Symbole
-- [Shortcode für die Transfersuche](./transfer-search) – das Formular, zu dem „Beliebte Routen“ per Deep-Link führt
-- [Shortcode für Transferergebnisse](./transfer-results) – die Ergebnisseite, die nach dem Absenden der Suche angezeigt wird
-- [Modul VIP-Transfer](../vip-transfer) – Betriebsanleitung für die übergeordnete Transfer-Funktion
+- [Versionshinweise zu v4.34.0](/blog/rentiva-v4.34.0-release) – ursprüngliche Einführung der Funktion
+- [Versionshinweise zu v4.34.1](/blog/rentiva-v4.34.1-release) – anklickbare Karten und Deep-Link-Vorausfüllung
+- [Versionshinweise zu v4.34.2](/blog/rentiva-v4.34.2-release) – Hotfix für das Styling der Symbole auf Transferkarten
+- [Transfer-Such-Shortcode](./transfer-search) – das Formular, zu dem „Beliebte Routen“ per Deep-Link führt
+- [Transfer-Ergebnis-Shortcode](./transfer-results) – die Ergebnisseite, die nach dem Absenden der Suche ausgegeben wird
+- [VIP-Transfer-Modul](../vip-transfer) – Betriebsanleitung für die übergeordnete Transfer-Funktion

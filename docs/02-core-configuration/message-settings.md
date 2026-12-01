@@ -14,7 +14,7 @@ Lite edition on WordPress.org and requires Pro installed alongside Lite plus a v
 See [Editions — Lite vs Pro](/docs/) for the full split, or get Pro at [wpalemi.com/rentiva](https://wpalemi.com/rentiva/).
 :::
 
-The Message Settings tab is where you configure the internal chat system between customers and staff, notification preferences, and workflow categories. Access it via **MHM Rentiva > Settings > Message Settings**.
+The Message Settings tab is where you configure the internal chat system between customers and staff, notification preferences, and workflow categories. Access it via **Rentiva > Settings > Message Settings**. The **Rentiva > Messages** screen also has a **Message settings** link; its page has the tabs **Email**, **Categories**, **Statuses** and **Customer questions**, and saves to the same settings.
 
 :::important Pro Feature
 The messaging system is available as part of the Premium package. Your license must support this feature for the settings to be active.
@@ -55,8 +55,21 @@ Used to track the lifecycle of messages:
 - *The three states are fixed; you can rename how each is displayed. Urgency is set with the message priority (Normal, High, Urgent), not with a status.*
 
 :::note Contact form messages
-Messages sent through the website's contact form are a separate list (**MHM Rentiva > Contact Messages**) with their own spam protection; see [Contact form](../03-features-usage/shortcodes/contact.md).
+Messages sent through the website's contact form are a separate list (**Rentiva > Contact Messages**) with their own spam protection; see [Contact form](../03-features-usage/shortcodes/contact.md).
 :::
+
+---
+
+## Customer questions {#customer-questions}
+
+This setting decides who receives a customer's question about a vendor's vehicle or profile. It is on the **Customer questions** tab of **Rentiva > Messages > Message settings**.
+
+- **To the vehicle's vendor** (default): the question goes to that vendor; you see every conversation and can write in it. Questions about the site's own vehicles and general questions still come to you.
+- **To the site management:** every question comes to you. Conversations already open with a vendor go on.
+
+Without the vendor marketplace every question goes to the site management, and the tab says so. When a site that already used messages is updated, a notice tells you once that questions now go to the vendor. Saving this tab or choosing **Dismiss** removes the notice. The **Change** link above the list on the Messages screen opens this tab.
+
+See [Messaging System](../03-features-usage/messages.md#who-gets-a-customers-question) for what happens next.
 
 ---
 
@@ -73,6 +86,7 @@ Messages sent through the website's contact form are a separate list (**MHM Rent
 ### Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
+| 01.12.2026 | Pro 6.7.0 | New **Customer questions** setting: questions about a vendor's vehicle go to the vendor by default. |
 | 18.11.2026 | 6.5.0 | Field names, categories and the fixed workflow statuses corrected to match the screen; pointer to Contact Messages and spam protection added. |
 | 23.04.2026 | 4.27.2 | English translation added. |
 | 19.03.2026 | 4.21.2 | Message Settings documentation created with 4 sub-tabs and category management details. |

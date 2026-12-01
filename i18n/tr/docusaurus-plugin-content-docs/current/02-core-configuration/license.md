@@ -24,19 +24,23 @@ Yerel ya da staging kopyada çalışmak için lisansınızı orada da normal şe
 
 ## 🟢 Lisans Durumu ve Etkinleştirme
 
-Sayfanın yönetim paneli üç ana bloğa bölünmüştür:
+**MHM Rentiva > Lisans**, ilk etkinleştirmeden süresi dolmuş bir anahtara kadar lisansınızın durumunu her zaman gösteren tek bir ekrandır. Tam anahtarı hiçbir yerde yazdırmaz: anahtar maskeli gösterilir ve etkinleştirdikten sonra bir daha tam olarak görünmez.
 
-1. **Lisans Durumu:**
-   Mevcut lisansın geçerliliğini gösterir. Lisans etkinse sayfada **"✅ Pro Lisans Etkin"** yazar; altındaki satır, lisansınızın gerçekten açtığı Pro özelliklerini sayar. Örneğin: *"Aktif Pro özellikler: Bayi ve Ödeme, Gelişmiş Raporlar, Mesajlar, Genişletilmiş Dışa Aktarım"*. Etkin lisans yoksa **"⚠️ Lite Sürüm Aktif"** yazar ve anahtarınızı ister.
+Ekran şu durumlardan birini gösterir:
 
-2. **Lisans Etkinleştirme:**
-   Satın aldığınız lisans anahtarını `XXXX-XXXX-XXXX-XXXX` formatındaki kutuya yapıştırıp **"Lisansı Etkinleştir"** butonuna basmanız yeterlidir. API anında doğrulama yapar.
+1. **Lisansınızı etkinleştirin** (henüz anahtar yok): satın alma e-postanızdaki anahtarı **Lisans anahtarı** alanına yapıştırıp **Lisansı etkinleştir**'e basın. Anahtar bu sitede saklanır.
+2. **Lisans etkin:** hap etiketi **Güncellemeler açık** der; kart bu sitede açık olanları, maskeli **Anahtar**'ı, **Son kontrol**'ü ve **Abonelik** altında bir **Aboneliği yönet** düğmesini listeler.
+3. **Lisans yakında bitiyor:** 30 gün ya da daha az kaldığında görünür. Bitiş tarihini ve kalan günleri söyler (7 gün ve altında etiket kırmızıya döner); **Aboneliği yönet** düğmesi ile yenilemenin nasıl işlediğini açıklayan bir bağlantı sunar. Pro bitişe kadar açık kalır.
+4. **Çevrim dışı ek süre:** lisans sunucusuna ulaşılamıyor ama son kontrol yedi günden daha yeni. Pro özellikleri kalan günler boyunca açık kalır; bağlantı bu sürede geri gelirse hiçbir şey değişmez.
+5. **Lisans sunucusuna 7 gündür ulaşılamadı:** ek süreden sonra kart, sunucuya 7 gündür ulaşılamadığını, bu yüzden Pro özelliklerinin duraklatıldığını ve kiralamanın çalışmaya devam ettiğini söyler. Sitenin bağlantısını kontrol edin ve **Şimdi kontrol et**'e basın. Etkinleştirme korunur; özellikler bir sonraki başarılı kontrolde geri gelir.
+6. **Doğrulanamadı:** anahtar kaydedildi ama bu sitede doğrulanamıyor. Pro özellikleri ve güncellemeler şimdilik kapalı. Kart adımları sıralar: **Şimdi kontrol et**'e basın; site adresini değiştirdiyseniz ya da siteyi kopyaladıysanız lisansı bu sitede devre dışı bırakıp yeniden etkinleştirin; sürerse **Destekle iletişime geç**.
+7. **Lisansın süresi doldu** ya da **Lisans etkin değil:** bitiş tarihi geçti (ya da anahtar reddedildi). **Lisansı yenile** düğmesi ve yeni bir lisans anahtarı alanı sunulur. Kiralama çalışmaya devam eder; yalnızca Pro özellikleri, güncellemeler ve destek durur.
 
-3. **Lisans Yönetimi (Serbest Bırakma):**
-   Eklentiyi başka bir web sitesine (domaine) taşımak isterseniz veya gerçek bir lisansı test/iptal etmek isterseniz, alttaki **"Lisansı Devre Dışı Bırak"** düğmesini kullanmalısınız. Aksi takdirde yeni domainde aktivasyon hatası (Too many activations) alabilirsiniz.
+İki durum birden uyuyorsa ekran şu sırayla ilk uyanı seçer: çevrim dışı ek süre, ek süre sonrası çevrim dışı, doğrulanamadı, süresi doldu, etkin değil, yakında bitiyor, etkin. **Şimdi kontrol et**, lisans sunucusuna hemen yeniden sorar.
+
+**Lisansı başka bir siteye taşıyın:** bir lisans tek sitede çalışır. **Bu sitede devre dışı bırak** (**Evet, devre dışı bırak** ile onayladıktan sonra) lisansı serbest bırakır; anahtarı başka bir sitede etkinleştirebilirsiniz. Aksi hâlde yeni site, lisansın çok fazla etkinleştirmesi olduğunu söyleyebilir.
 
 ---
-
 ## 💎 Lite'ta neler var, Pro neler ekler
 
 Lite'ta **araç, rezervasyon, müşteri ya da ek hizmet sınırı yoktur; süreli özellik ya da kilitli ekran da yoktur**. Pro, Lite'taki hiçbir sınırı kaldırmaz, çünkü kaldırılacak sınır yoktur; kendi modüllerini ekler. Her Pro modülü yalnızca lisansınız onu kapsıyorsa açılır.
@@ -60,7 +64,7 @@ Lite'ta **araç, rezervasyon, müşteri ya da ek hizmet sınırı yoktur; sürel
 
 - **Yenileme hatırlatması:** Lisansın bitmesine son 14 günde, **bitiş tarihini** yazan ve Lisans sayfasını açan **Lisansı yönet** düğmeli bir bildirim görünür. Yalnız Rentiva ekranlarında, **Eklentiler**'de ve WordPress panosunda görünür; her yönetici sayfasında değil. **3 gün sonra hatırlat** bildirimi sizin için üç gün gizler; düğme yalnız bitişe en az dört gün varken sunulur ve son gün hatırlatma hep görünür.
 - **Lisans sunucusu sorunları:** Lisans sunucusuna ulaşılamazsa, sunucu geçici bir hata (HTTP 5xx) ya da istek sınırı (HTTP 429) yanıtı verirse veya gelen yanıt sunucunun kendi yanıtı değilse (örneğin bir ağ giriş sayfası) Pro kapanmaz: son başarılı lisans denetiminden itibaren en fazla **yedi gün** çalışmaya devam eder ve **Bağlantı Uyarısı** bildirimi gösterir.
-- **Yedi günden uzun sürerse:** Lisans yedi günün sonunda hâlâ doğrulanamıyorsa Pro özelliklerini **duraklatır** ve **Şimdi kontrol et** düğmeli bir bildirim gösterir. Etkinleştirme korunur: özellikler bir sonraki başarılı denetimde kendiliğinden geri gelir (zamanlanmış denetim altı saatte bir çalışır, Lisans sayfasını açmak da hemen denetler); lisansı yeniden etkinleştirmeniz gerekmez.
+- **Yedi günden uzun sürerse:** Lisans yedi günün sonunda hâlâ doğrulanamıyorsa Pro özelliklerini **duraklatır** ve **Şimdi kontrol et** düğmeli bir bildirim gösterir. Lisans ekranı sunucuya 7 gündür ulaşılamadığını söyler. Etkinleştirme korunur: özellikler bir sonraki başarılı denetimde kendiliğinden geri gelir (zamanlanmış denetim altı saatte bir çalışır; **Şimdi kontrol et** hemen denetler); lisansı yeniden etkinleştirmeniz gerekmez.
 - **Gerçek bir ret:** Lisans sunucusundan gelen her ret (örneğin geçersiz, iptal edilmiş ya da bilinmeyen lisans) Pro'yu yine kapatır.
 
 :::info Pro 6.5.0'da değişti
@@ -82,6 +86,7 @@ Lisans yedi günden uzun süre doğrulanamazsa Pro sitenin etkinleştirmesini si
 ### Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
+| 01.12.2026 | Pro 6.7.0 | Lisans ekranı yeniden tasarlandı: maskeli anahtar, sabit sırada her durum için bir kart, çevrim dışı ek süreden sonra açık bir ileti ve telefona sığan düzen. |
 | 19.11.2026 | Pro 6.5.1 | Lisans yedi günden uzun doğrulanamadığında duraklama ve yeniden etkinleştirmeden geri gelme belgelendi. |
 | 18.11.2026 | 6.4.0 / Pro 6.5.0 | Yenileme hatırlatması, lisans sunucusu sorunlarında yedi günlük ek süre ve Gizlilik / KVKK'nın Lite ile Pro arasındaki ayrımı belgelendi. |
 | 09.11.2026 | 6.3.1 | Düzeltme: Lite'ta 5.2.0'dan beri araç, rezervasyon, müşteri ya da ek hizmet sınırı yok. Eski "Lite (Sınır) / Pro (Limitsiz)" tablosunun yerine, eklenti koduna karşı denetlenmiş "Lite'ta var / Pro ile eklenir" tablosu kondu. "Tam REST API" ve "E-posta Bildirimleri" Pro'ya özel kalemler arasından çıkarıldı. |

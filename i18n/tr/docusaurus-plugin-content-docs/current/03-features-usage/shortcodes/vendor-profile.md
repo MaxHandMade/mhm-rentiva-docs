@@ -142,9 +142,9 @@ Yapılandırılmış örnek:
 | `vehicle_sort` | `rating-newest` | enum | Araç grid sıralaması. Şu anda tek mod (rating DESC, sonra `post_date` DESC). |
 | `show_reviews` | `yes` | bool | Son yorumlar bölümünü render et. |
 | `max_reviews` | `10` | int (1-50) | Maksimum yorum girdisi. Her yorum kaynak araca link verir. |
-| `show_location` | `no` | bool | Adanmış Konum bölümünü render et. **Varsayılan v4.37.2'de `no`'ya çevrildi** — hero zaten şehri gösteriyor. Adanmış bölüm v4.40.0+ Transfer Map zenginleştirmesi için saklı; o gelene kadar hero meta'sını tekrarlıyor. |
+| `show_location` | `yes` | bool | Adanmış Konum bölümünü (şehir) render et. |
 | `empty_vehicles_message` | boş | string | "Bu bayi şu anda araç listelememektedir." metnini override et. |
-| `empty_reviews_message` | boş | string | "Henüz değerlendirme yok — ilk değerlendirmeyi siz yapın." metnini override et. |
+| `empty_reviews_message` | boş | string | "Henüz değerlendirme yok." metnini override et. |
 | `class` | boş | string | Wrapper'a ek CSS class(lar)ı. Birden fazla token kabul edilir; her biri ayrı sanitize edilir. |
 
 ### Gizlilik sözleşmesi
@@ -248,7 +248,7 @@ Yükseltme istemleri `/pricing` ve mevcut `[mhmrentiva_pricing_table]` kısa kod
 | :--- | :--- |
 | Bayi bulunamadı / askıya alındı / slug eksik | WordPress 404 (status header 404, temanın 404 şablonu) |
 | 0 aktif araç | "Bu bayi şu anda araç listelememektedir." (`empty_vehicles_message` ile override edilebilir) |
-| 0 yorum | "Henüz değerlendirme yok — ilk değerlendirmeyi siz yapın." (`empty_reviews_message` ile override edilebilir) |
+| 0 yorum | "Henüz değerlendirme yok." (`empty_reviews_message` ile override edilebilir) |
 | 0 araç + 0 yorum (yeni bayi) | İki boş durum da render edilir. Hero hâlâ görünür. "Yeni Bayi" etiketi bağlam ekler. |
 
 ## Ayrıca bakınız

@@ -12,7 +12,7 @@ Tam ayrım için: [Sürümler — Lite ve Pro farkı](/docs/). Pro'yu edinmek i�
 :::
 
 :::info Amaç
-Bu sayfa `[rentiva_vendor_bookings]` kısa kodunu belgeler — bayi panelinde (`/panel/`) müşterilerin mevcut bayinin araçlarına yaptığı tüm rezervasyonları listeleyen gelen kutusu. Halka açık yerleştirme için değil.
+Bu sayfa `[rentiva_vendor_bookings]` kısa kodunu belgeler — bayi panelinde müşterilerin mevcut bayinin araçlarına yaptığı tüm rezervasyonları listeleyen gelen kutusu. Halka açık yerleştirme için değil.
 :::
 
 # 📥 Bayi Rezervasyonları (panel gelen kutusu)
@@ -31,7 +31,7 @@ Bu sayfa `[rentiva_vendor_bookings]` kısa kodunu belgeler — bayi panelinde (`
 
 Bu, müşteri-tarafı "rezervasyonlarım" listesi **değildir** (`[rentiva_my_bookings]` o iş için). Müşteri "rezervasyonlarım" **mevcut kullanıcının yaptığı** rezervasyonları okur; bayi rezervasyonları **mevcut kullanıcının envanterine sahip olduğu** rezervasyonları okur. İkisi bilinçli olarak ayrı kısa kodlar çünkü bayi-tarafı sorgular müşterinin kimliğini de yüzeye çıkarmak zorunda, müşteri-tarafı sorgular ise aracı ve bayiyi yüzeye çıkarır.
 
-`/panel/` adresindeki bayi panel sayfası tarafından dahili kullanılır (panel İlanlar, Rezervasyon Talepleri ve Defter & Ödemeler arasında geçiş yapar). Özel bir bayi panel düzeni kuran geliştiriciler bu kısa kodu Pro-kilitli bir sayfaya isteğe bağlı olarak yerleştirebilir.
+Bayi paneli artık bunu kullanmaz (aşağıya bakın). Özel bir bayi sayfası kuran geliştiriciler bu kısa kodu Pro-kilitli bir sayfaya isteğe bağlı olarak yerleştirebilir.
 
 ## Kimlik doğrulama ve rol kilidi
 
@@ -40,7 +40,7 @@ Bu, müşteri-tarafı "rezervasyonlarım" listesi **değildir** (`[rentiva_my_bo
 1. **Auth zorunlu.** Registry'de `requires_auth = true` — giriş yapmamış ziyaretçiler `mhmrentiva_shortcode_auth_error` filtresi üzerinden bir "Auth error" bildirimi görür (varsayılan: "Bu içeriği görüntülemek için lütfen giriş yapın.").
 2. **Rol zorunlu.** Mevcut kullanıcı `rentiva_vendor` rolünden yoksunsa handler `error => 'not_vendor'` ile çıkar. Şablon o dalda hiçbir şey render etmez.
 
-Pro kilidi **sayfadan miras alınır** — tipik yerleştirme `/panel/`'dir, ki o zaten `vendor_marketplace` Pro özelliğini gerektirir. Lite bayilerin panel sayfasına erişimi en başta yoktur.
+Pro kilidi **sayfadan miras alınır** — tipik yerleştirme bayilere ayrılmış bir sayfadır, ki o zaten `vendor_marketplace` Pro özelliğini gerektirir. Lite bayilerin panel sayfasına erişimi en başta yoktur.
 
 ## Frontend kullanım
 
@@ -79,15 +79,9 @@ Pagination sunucu-tarafıdır ve istekten `?paged=N` okur.
 
 ## Bayi panelinde nereye oturuyor
 
-`/panel/` adresindeki bayi paneli üç bölümden oluşur (müşterinin `/hesabim/`'i ve bayinin `/panel/`'i bilinçli olarak ayrı route'lardır):
+Bayi paneli **Rezervasyonlar** sekmesini artık bu kısa koddan kurmaz: panelin kendi rezervasyon sekmesi vardır (Tümü, Yaklaşan, Geçmiş, İptal; her rezervasyon için bir **Ayrıntılar** sayfası) ve [Bayi Yönetimi](/docs/vendor/vendor-management#vendor-panel) sayfasında anlatılır. `[rentiva_vendor_bookings]`, giriş yapmış bayiler için özel bir sayfada basit bir liste olarak kullanılabilir.
 
-| Panel bölümü | Kısa kod |
-| :--- | :--- |
-| İlanlar | `[rentiva_vehicle_submit]` (ekle/düzenle) + yerel bayi araç listesi |
-| Rezervasyon Talepleri | `[rentiva_vendor_bookings]` ← **bu sayfa** |
-| Defter & Ödemeler | `[rentiva_vendor_ledger]` ([referans](./vendor-ledger)) |
-
-Müşteri-tarafı eşdeğeri `[rentiva_my_bookings]` ([referans](./my-bookings)) — o `_mhmrentiva_customer_user_id` meta'sı üzerinde çalışır, bu ise aracın author'ı üzerinde çalışır.
+Müşteri-tarafı eşdeğeri `[rentiva_my_bookings]` ([referans](./my-bookings)) — o `_mhmrentiva_customer_user_id` meta'sı üzerinde çalışır, bu ise aracın yazarı üzerinde.
 
 ## Ayrıca bakınız
 

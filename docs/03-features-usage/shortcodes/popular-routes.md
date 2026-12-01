@@ -47,21 +47,21 @@ The block and widget delegate to the shortcode via `do_shortcode()`. Whatever th
 
 ## Admin workflow — pinning routes
 
-The module reads from the existing **Transfer Routes** table — there is no separate "popular routes" data source. You decide which routes are popular by checking a box.
+The module reads from your transfer routes — there is no separate "popular routes" data source. You decide which routes are popular by ticking a box.
 
 ### 1. Define your routes
 
-Go to **MHM Rentiva → Transfer Routes** and create or edit routes the usual way: pick origin and destination locations, set distance and duration, choose a pricing method (fixed price or per-km), and enter the price.
+Go to **MHM Rentiva → Locations** and open the **Routes** tab. Create or edit routes the usual way: pick the departure and arrival, set distance and duration, choose a pricing method (fixed price or per kilometre), and enter the price. See [Transfer Routes](../transfer-routes.md).
 
 ### 2. Pin the routes you want on the homepage
 
-Each route's edit form has a checkbox at the bottom:
+The route form has a checkbox:
 
-> **🌟 Vitrine Koy (pin to popular routes block)**
+> **Showcase**
 >
-> Featured routes are pinned first in the `[rentiva_popular_routes]` block, Gutenberg block, and Elementor widget on the homepage.
+> Shown first in the popular routes section.
 
-Tick the box and save. The route now appears with a "🌟 Showcase" badge in the routes list, and it's pinned to the top of the Popular Routes section on every surface that renders the shortcode/block/widget.
+Tick the box and save. The route now carries an "In the showcase" label in the routes list, and it is pinned to the top of the Popular Routes section on every surface that renders the shortcode/block/widget. On the card, visitors see a "Featured" tag.
 
 The transient cache (1-hour TTL) is automatically invalidated on every save and delete, so changes go live on the next page request.
 
@@ -127,7 +127,7 @@ All 16 attributes accept the canonical snake_case form (used by the shortcode) a
 | `currency_symbol` | `₺` | string | Prefix for the price (single character or short code). |
 | `filter_origin_city` | empty | string | Show only routes whose origin location is in this city (case-insensitive). |
 | `filter_origin_type` | empty | enum | Show only routes whose origin is of this type — a stored location type: `airport` / `hotel` / `port` / `station` / `city_center` / `hospital`, or a custom type you added. Since Pro 6.3.0 the editors list these types; the old fixed `train` and `marina` options matched no location and were removed. |
-| `featured_only` | `false` | bool | Render only routes that have the "🌟 Showcase" checkbox ticked. |
+| `featured_only` | `false` | bool | Render only routes that have **Showcase** ticked. |
 | `theme` | `light` | enum | `light` / `dark` (light is the production-tested default). |
 
 ### Sort order details
@@ -139,7 +139,7 @@ All 16 attributes accept the canonical snake_case form (used by the shortcode) a
 
 ### Origin type icons
 
-The card top-right corner shows an icon based on the origin location's type:
+At the top of the card, beside the city, an icon shows the origin location's type:
 
 | Type | Default icon |
 | :--- | :--- |
@@ -152,6 +152,16 @@ The card top-right corner shows an icon based on the origin location's type:
 
 Override the mapping with the `mhmrentiva_popular_routes_type_icon` filter (see Developer extension points below).
 
+## What a card shows
+
+Each card is one link. From top to bottom it shows:
+
+- the origin's type icon and its city (in capitals), and a **Featured** tag on showcase routes;
+- the route as "from — to";
+- the approximate duration and the distance (when those are switched on);
+- **Starting from** and the price (when the price is switched on);
+- **See vehicles →**.
+
 ## Card click behavior — deep-link pre-fill
 
 Each card is wrapped in an `<a>` element. Clicking it lands on the transfer-search page (resolved via filters, see below) with the chosen `origin_id` and `destination_id` appended as query parameters:
@@ -160,18 +170,22 @@ Each card is wrapped in an `<a>` element. Clicking it lands on the transfer-sear
 .../transfer/?origin_id=73&destination_id=76
 ```
 
-The transfer-search shortcode reads these query parameters and pre-selects the matching options in its `<select>` elements. The visitor sees:
+The transfer-search shortcode reads these query parameters and pre-selects the matching options in its lists. The visitor sees:
 
-> **TESLİM ALMA KONUMU:** İstanbul Havalimanı (IST)
-> **BIRAKMA KONUMU:** Taksim Ofis
-> **TARİH:** _(empty — visitor enters)_
-> **SAAT:** 10:00
+> **From:** Istanbul Airport (IST)
+> **Drop-off point:** Taksim Office
+> **Date:** _(empty — visitor enters)_
+> **Time:** 10:00
 
 …and only needs to add date and submit. The path from "click on a homepage card" to "see results" is two interactions instead of four.
 
 The pre-fill is **backwards compatible**: a transfer-search page loaded without query parameters behaves exactly as it did before v4.34.1. The change is purely additive.
 
 ## Developer extension points
+
+### Card markup
+
+The cards use the classes `.rvs-transfer-routes`, `.rvs-transfer-routes__grid` and `.rvs-transfer-route` (with `.rvs-transfer-route__line`, `__meta` and `__go`). The older `mhm-popular-route-card*` and `mhm-popular-route-duration|distance` classes are gone: custom CSS or a theme that targets them must be updated.
 
 ### `mhmrentiva_popular_routes_view_all_url`
 
@@ -231,7 +245,7 @@ foreach ($routes as $route) {
 }
 ```
 
-The query result is transient-cached for 1 hour. Calling `TransferRouteProvider::clear_cache()` invalidates all cached variants — admin route CRUD does this automatically.
+The query result is transient-cached for 1 hour. Calling `TransferRouteProvider::clear_cache()` invalidates all cached variants — saving or deleting a route does this automatically.
 
 ## Lite vs Pro behavior
 

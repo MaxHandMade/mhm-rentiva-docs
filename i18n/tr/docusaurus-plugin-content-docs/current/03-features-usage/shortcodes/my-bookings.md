@@ -44,6 +44,18 @@ Aşağıdaki parametreler kısa kod içerisinde kullanılabilir:
 | `hide_nav` | `false` | Görünürlük kontrolü. `1` (Açık) veya `0` (Kapalı). |
 
 
+## Hesabım Sayfası {#my-account-page}
+
+Rezervasyonlar, favoriler, ödemeler ve mesajlar ekranları WooCommerce'in **Hesabım** sayfasının içinde yer alır. Menü, **içeriğin üstünde tek satır sekmedir**. Sayfa genişliğine sığmayan sekmeler **Daha fazla** menüsüne girer; telefonda satır yana kayar. Sayılacak bir şey varsa sekme sayıyı da gösterir; örneğin yaklaşan rezervasyonlar için "Rezervasyonlarım (2)".
+
+### Rezervasyon ayrıntısı
+
+Bir rezervasyonu açtığınızda aracını, tarihlerini, tutarlarını ve zaman çizelgesini görürsünüz.
+
+- **Teslim alma** ve **Dönüş**, tarih ve saati gösterir; konum her birinin altındadır.
+- **Transfer** rezervasyonunda ikinci satırın adı **Varış**'tır: teslim alma satırı kalkış noktasını, varış satırı varış noktasını gösterir; zaman çizelgesi de aynı iki yeri kullanır. Yazdırılabilir özet **Güzergâh** (kalkış → varış) gösterir. Kiralamada aracın konumu görünmeye devam eder.
+- Rezervasyonda kalan tutar varsa **Kalan tutarı öde** düğmesi bunun için bir ödeme açar. Kalan tutar çevrimiçi ödeniyorsa rezervasyon ayrıca son ödeme zamanını ve ödenmezse ne olacağını gösterir (bkz. [Kalan Ödeme](../../02-core-configuration/payments.md#remaining-payment)). Böyle bir rezervasyonda dekont yükleme sunulmaz.
+
 ## Özellikler
 
 ### 📱 Responsive Tasarım
@@ -66,5 +78,6 @@ Aşağıdaki parametreler kısa kod içerisinde kullanılabilir:
 ## Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 |---|---|---|
+| 01.12.2026 | 6.5.0 | Hesabım menüsü Daha fazla menülü sekme satırı oldu; rezervasyon ayrıntısında transfer kalkış ve varış noktaları; kalan ödeme satırları. |
 | 11.10.2026 | 6.2.0 | `orderby` kaldırıldı: 6.2.0 bunu artık okumuyor. |
 | 19.03.2026 | 4.21.0-docs | Sayfa alfabetik olarak sıralandı ve görsel yer tutucusu eklendi. |

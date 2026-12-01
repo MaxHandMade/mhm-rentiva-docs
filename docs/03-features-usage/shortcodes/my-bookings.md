@@ -44,6 +44,18 @@ The following parameters are available inside the shortcode:
 | `hide_nav` | `false` | Visibility toggle. `1` (on) or `0` (off). |
 
 
+## The My Account Page {#my-account-page}
+
+The bookings, favorites, payments and messages screens sit inside WooCommerce's **My Account** page. The menu is a **single row of tabs above the content**. Tabs that do not fit under the page width go into a **More** menu, and on a phone the row scrolls sideways. A tab shows a count when there is something to count, for example "My bookings (2)" for upcoming bookings.
+
+### Booking detail
+
+Open a booking to see its vehicle, dates, amounts and timeline.
+
+- **Pickup** and **Return** show the date and time, with the location under each.
+- For a **transfer** booking the second row reads **Arrival**: the pickup row shows the departure point and the arrival row shows the destination, and the timeline uses the same two places. The printable summary shows **Route** (origin → destination). A rental keeps showing the vehicle's location.
+- When the booking has a remaining amount, a **Pay Remaining Amount** button opens a payment for it. If the remaining amount is paid online, the booking also shows when to pay by and what happens if it is not paid (see [Remaining Payment](../../02-core-configuration/payments.md#remaining-payment)). A receipt upload is not offered for such a booking.
+
 ## Features
 
 ### 📱 Responsive Design
@@ -66,6 +78,7 @@ The following parameters are available inside the shortcode:
 ## Changelog
 | Date | Version | Note |
 |---|---|---|
+| 01.12.2026 | 6.5.0 | My Account menu as a row of tabs with a More menu; transfer origin and destination in the booking detail; remaining payment lines. |
 | 11.10.2026 | 6.2.0 | `orderby` removed: 6.2.0 no longer reads it. |
 | 23.04.2026 | 4.27.2 | English translation added. |
 | 19.03.2026 | 4.21.0-docs | Page alphabetized and image placeholder added. |

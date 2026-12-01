@@ -25,6 +25,7 @@ Rezervasyonların yaşam döngüsü ve operasyonel hazırlık süreleri buradan 
 - **İptal Son Tarihi (Saat):** Rezervasyon başlamadan ne kadar süre öncesine kadar müşterinin iptal hakkı olduğunu belirler (Örn: 24 Saat).
 - **Ödeme Son Tarihi (Dakika):** Rezervasyon oluşturulduktan sonra ödemenin tamamlanması için tanınan süredir. `0` girilirse süre sınırı devre dışı kalır.
 - **Otomatik İptal'i Etkinleştir:** Ödeme süresi dolan rezervasyonların sistem tarafından otomatik olarak "İptal Edildi" statüsüne alınmasını sağlar.
+- **Kalan ödeme:** Kapora ödenen bir rezervasyonun geri kalanının nasıl tahsil edileceği. **Teslimde** (varsayılan) eskisi gibi çalışır. **Çevrimiçi, ücretsiz iptal süresi bitene kadar** seçildiğinde müşteri kalanı ücretsiz iptal süresi bitmeden bir ödeme bağlantısıyla öder; o son tarihte hâlâ ödenmemiş rezervasyon iptal edilir ve kapora iade edilmez. Ayarı Çevrimiçi olarak kaydetmek neyin değiştiğini anlatan bir uyarı gösterir. Var olan rezervasyonlar yapıldıkları koşulları korur. Bkz. [Kalan Ödeme](./payments.md#remaining-payment).
 - **Tampon Süresi (Dakika):** İki rezervasyon arasına eklenen "hazırlık ve temizlik" payıdır. Bu süre içinde araç takvimde meşgul görünür.
 
 ---
@@ -43,6 +44,8 @@ Süreçteki kritik adımlarda gönderilecek otomatik e-posta bildirimlerini kont
 - **Hatırlatma E-postaları Gönder:** Rezervasyon başlangıç saatinden önce müşteriye hatırlatma e-postası gönderilir.
 - **Yönetici Bildirimleri:** Yeni bir rezervasyon oluşturulduğunda site yöneticisine e-posta bildirimi gider.
 - **Otomatik İptal E-postası Gönder:** Ödeme zaman aşımı nedeniyle sistem tarafından iptal edilen kayıtlar için müşteriye bilgilendirme yapılır.
+
+Çevrimiçi kalan ödeme akışının dört e-postasının kendi **Etkin** anahtarları [Bildirim Şablonları](./notification-templates.md) sayfasındadır.
 
 ---
 
@@ -79,5 +82,6 @@ Açıkken olanlar:
 ### Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
+| 01.12.2026 | 6.5.0 | Kalan ödeme ayarı eklendi. |
 | 18.11.2026 | 6.4.0 | Kiralama sözleşmesi bölümü eklendi. |
 | 19.03.2026 | 4.21.2 | Rezervasyon Yönetimi dökümanı panel ekran görüntüsü ve kod analizine göre güncellendi. |

@@ -81,18 +81,22 @@ Use the cards below to find detailed information about vendor onboarding, payout
 
 ## 🔝 Quick References
 - 💰 [How to Create a Payout Request?](/docs/vendor/payout-requests)
-- 🏢 [Vendor Dashboard Usage Guide](/docs/vendor/vendor-management)
+- 🏢 [The vendor panel: what vendors see](/docs/vendor/vendor-management#vendor-panel)
+- 🛠️ [Vendor Management screen: warnings, suspension, bans](/docs/vendor/vendor-management#vendor-management-screen)
+- 💵 [Commission and the remainder](/docs/vendor/vendor-management#commission-and-the-remainder)
 - 💳 [Paid Listing System](/docs/vendor/vendor-management#-paid-listing-system-v4241)
 
 ---
 
 ### Section Summary
 - This section defines the commercial and technical bridge between Admin and Vendor.
-- All financial transactions are cryptographically audited through the **MHM Ledger** model.
+- All financial transactions are recorded in the append-only **MHM Ledger**.
+- Vendors work in the vendor panel; you manage applications, warnings, payouts and bans from **Rentiva > Vendor Management** and **Rentiva > Payout Requests**.
 
 ## Changelog
 | Date | Version | Note |
 |---|---|---|
+| 01.12.2026 | Pro 6.7.0 | Quick references now lead to the rebuilt vendor panel and the Vendor Management screen. |
 | 23.04.2026 | 4.27.2 | English translation added. |
 | 01.04.2026 | 4.24.1 | Paid Listing System and Vehicle Lifecycle cards added. Quick references updated. |
 | 28.03.2026 | 4.23.1 | Version badge updated; v4.23.1 vendor form redesign and SelectWoo migration references. |

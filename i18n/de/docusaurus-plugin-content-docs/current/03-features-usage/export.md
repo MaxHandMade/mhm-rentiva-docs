@@ -8,100 +8,101 @@ slug: /features-usage/export
 
 :::info Pro-Funktion
 Diese Seite beschreibt eine Funktion des Add-ons **MHM Rentiva Pro**. Sie ist nicht Teil der kostenlosen
-Lite-Edition auf WordPress.org und erfordert, dass Pro zusätzlich zu Lite installiert ist, sowie eine gültige Lizenz.
-Siehe [Editionen — Lite vs. Pro](/docs/) für die vollständige Aufteilung oder hol dir Pro unter [wpalemi.com/rentiva](https://wpalemi.com/rentiva/).
+Lite-Edition auf WordPress.org und erfordert, dass Pro zusätzlich zu Lite installiert ist und eine gültige Lizenz vorliegt.
+Eine vollständige Gegenüberstellung findest du unter [Editionen — Lite vs. Pro](/docs/), Pro erhältst du unter [wpalemi.com/rentiva](https://wpalemi.com/rentiva/).
 :::
 
-Mit dem Export-Werkzeug kannst du deine Vermietungsdaten in verschiedenen Formaten für Analysen, Buchhaltung oder Datensicherung exportieren. Umfassende Datenexporte findest du unter **MHM Rentiva > Export**.
+Der Export-Bildschirm schreibt deine Vermietungsdaten für Auswertungen, Buchhaltung oder Sicherungen in eine Datei. Du öffnest ihn über **Rentiva > Export** oder über die Schaltfläche **Export** oben rechts in der Buchungsliste.
 
-:::info React SPA (seit v4.52.0)
-Die Export-Seite wurde in v4.52.0 vollständig auf eine **React SPA** migriert, die auf der REST-API basiert. Rund 780 Zeilen veralteter PHP-Render-Code wurden ersetzt und drei veraltete AJAX-Handler (`wp_ajax_mhmrentiva_export_*`) entfernt. Die Seite bietet jetzt eine Live-Vorschau der Datensätze, einen REST-basierten Exportverlauf mit Löschfunktion pro Eintrag sowie den beibehaltenen CSV-Download-Ablauf über `admin-post.php` — alles ohne Neuladen der Seite.
+:::info Wer exportieren darf
+Nur Benutzer mit der Berechtigung **manage options** (Administratoren) können den Bildschirm öffnen, eine Datei herunterladen oder die zugehörigen REST-Routen verwenden. Eine Rolle, die nur die WordPress-Berechtigung „export“ besitzt, wird mit einem 403-Fehler abgewiesen.
 :::
 
 ---
 
-## 📂 Datenexport-Module
+## Auswählen, was exportiert wird
 
-Das System stellt die Daten je nach Zweck in vier Kategorien bereit:
+Drei Tabs, jeweils mit der Anzahl der enthaltenen Datensätze:
 
-1.  **Buchungsexport:** Enthält Kundeninformationen, Mietdetails und Status. (Formate: **CSV**, **JSON**)
-2.  **Zahlungsprotokoll-Export:** Gibt Zahlungsvorgänge für Buchhaltung und Finanzanalyse aus. (Formate: **CSV**, **JSON**)
-3.  **Fahrzeugexport:** Exportiert den Fahrzeugbestand, technische Daten und Preiskriterien. (Formate: **CSV**, **JSON**)
-4.  **Berichtsexport:** Leitet zu Analyseberichten mit Zusammenfassungen zu Umsatz, Kunden und Fahrzeugleistung weiter.
+1. **Buchungen:** die Buchungsdatensätze mit Kunden-, Fahrzeug- und Zahlungsdetails.
+2. **Fahrzeuge:** der Fahrzeugbestand mit Ausstattungsmerkmalen und Preisen.
+3. **App-Protokolle:** die Protokolleinträge der Anwendung.
 
----
-
-## ⚙️ Erweiterte Exportfilter
-
-Nutze erweiterte Filter, um die Daten vor dem Export einzugrenzen und nur die benötigten Datensätze abzurufen:
-
-- **Zeitraum:** Wähle Datensätze aus einem bestimmten Zeitraum aus (Heute, Dieser Monat usw.).
-- **Buchungs- und Zahlungsstatus:** Filtere nach Datensätzen mit bestimmten Status wie „Abgeschlossen“ oder „Bezahlt“.
-- **Zahlungsgateway:** Trenne Transaktionen, die über eine bestimmte Zahlungsmethode getätigt wurden (Bargeld, Kreditkarte usw.).
-- **Betragsbereich (Min./Max.):** Ziele auf Buchungen innerhalb einer bestimmten Preisspanne ab (z. B. 5.000 $ – 20.000 $).
-
-<div style={{ border: '1px solid #e5e7eb', padding: '20px', borderRadius: '8px', background: '#f9fafb', marginBottom: '20px' }}>
-  <strong>📸 BILD: EXPORT-BEREICH UND FILTER</strong><br/>
-  <em>mhm-rentiva-export-filters-history</em>
-</div>
+Der gewählte Tab wird in der Seitenadresse gespeichert.
 
 ---
 
-## 📜 Exportverlauf
+## Filter
 
-Das System protokolliert jeden Exportvorgang:
-- **Format und Anzahl der Datensätze:** Das verwendete Format (CSV/JSON) und die Anzahl der enthaltenen Zeilen/Datensätze.
-- **Status:** Ob der Vorgang „ABGESCHLOSSEN“ ist.
-- **Details:** Prüfe, welche Filter bei einem früheren Export angewendet wurden.
+Das Feld **Welche Buchungen / Welche Fahrzeuge / Welche Einträge** grenzt die Datei ein. Ein leerer Filter berücksichtigt alle Datensätze.
 
----
-
-## v4.23.0 Fehlerbehebungen beim Export
-
-In dieser Version wurden vier kritische Fehler im Exportmodul behoben:
-
-1. **Abweichender post_type beim Zahlungsprotokoll:** Das Exportformular sendete `mhmrentiva_payment_log`, der tatsächliche CPT war jedoch `mhmrentiva_app_log`. Der Fehler „Ungültiger Exporttyp“ wurde behoben.
-2. **Anzahl der Datensätze lieferte 0:** Der Abfrageparameter `no_found_rows => true` führte dazu, dass `found_posts` immer 0 zurückgab. Die Zählabfrage wurde mit einer separaten Überschreibung korrigiert.
-3. **Löschen des Verlaufs:** Die Löschfunktion für den Exportverlauf war Platzhaltercode und funktionierte nicht. Es wurde ein direkter, Transient-basierter Löschmechanismus hinzugefügt.
-4. **PHP-8-Fehler bei Fahrzeug-CSV/JSON:** An `get_status_label()` wurde der falsche Parametertyp (String statt Int) übergeben. Dies verursachte unter PHP 8 mit strikten Typen einen fatalen Fehler.
-
----
-
-## 🔎 Live-Vorschau (v4.52.0+)
-
-Bevor du einen Export startest, liefert die Aktion **Vorschau** die Gesamtzahl der Datensätze sowie eine Stichprobe von 5 Zeilen für den ausgewählten Beitragstyp und die Datumsfilter. Die Schaltfläche **CSV-Datei exportieren** wird automatisch deaktiviert, wenn die Anzahl `0` beträgt, sodass du nie einen leeren Export auslöst.
-
----
-
-## React-Komponenten (v4.52.0+)
-
-| Komponente | Zweck |
+| Tab | Filter |
 | :--- | :--- |
-| `ExportCards` | Visuelle Kartenauswahl für die drei Exporttypen (Buchungen, Fahrzeuge, App-Protokolle) |
-| `AdvancedFilters` | Einklappbarer Datumsfilter-Bereich — vordefinierte Zeiträume + eigene Von/Bis-Eingaben |
-| `PreviewBar` | Zeigt nach einem Vorschau-Aufruf die Anzahl der Datensätze + eine Stichprobe von 5 Zeilen; deaktiviert den Export bei Anzahl 0 |
-| `ExportForm` | Löst über `useRef` das Absenden eines versteckten `admin-post.php`-Formulars aus — kein Neuladen, keine SPA-Navigation |
-| `ExportHistory` | Lädt das Exportprotokoll beim Einbinden über REST; Inline-Löschen pro Zeile mit optimistischem Entfernen |
+| **Buchungen** | **Erstellt im Zeitraum** (Beliebiger Zeitraum, Heute, Gestern, Letzte 7 Tage, Letzte 30 Tage, Dieser Monat, Letzter Monat, Dieses Jahr, Letztes Jahr oder Benutzerdefinierter Zeitraum mit Start- und Enddatum), **Buchungsstatus**, **Zahlungsstatus**, **Zahlungsmethode** |
+| **Fahrzeuge** | **Kategorie**, **Veröffentlichungsstatus** (Veröffentlicht oder Beliebiger Status), **Besitzer** (Alle Besitzer, Diese Website oder Anbieter) |
+| **App-Protokolle** | **Erstellt im Zeitraum** |
 
-**REST-Endpunkte:**
-- `GET /wp-json/mhm-rentiva/v1/admin/export/history` — paginiertes Exportprotokoll (Transient-basiert, max. 50 Einträge, TTL von 1 Woche)
-- `DELETE /wp-json/mhm-rentiva/v1/admin/export/{id}` — entfernt einen bestimmten Verlaufseintrag
-- `POST /wp-json/mhm-rentiva/v1/admin/export/preview` — Anzahl der Datensätze + Stichprobe von 5 Zeilen für den ausgewählten Typ und die Datumsfilter
+Der Datumsfilter bezieht sich auf den Tag, an dem der Datensatz erstellt wurde, in der Zeitzone deiner Website. Ein Startdatum nach dem Enddatum wird abgewiesen, bevor etwas gesendet wird. Auf dem Smartphone lässt sich das Filterfeld einklappen.
 
-Alle Endpunkte erfordern die Berechtigung `manage_options`.
+## Vorschau
+
+**Vorschau** zeigt, wie viele Datensätze passen, und eine Stichprobe von fünf Zeilen (eine Buchungsstichprobe enthält keine Kontaktdaten). Wenn du einen Filter änderst, wird die Vorschau geleert, sodass nie eine alte Anzahl neben neuen Filtern steht.
+
+Wenn nichts passt, weist der Bildschirm darauf hin (bei Buchungen wird außerdem angezeigt, wann die erste bestätigte Buchung erfolgt ist), und die Download-Schaltfläche lautet **Nichts zum Herunterladen**. Eine leere Datei wird nie heruntergeladen; wenn du trotzdem eine leere Auswahl absendest, kehrst du mit einem Hinweis zum Bildschirm zurück.
+
+## Das Dateifeld
+
+- **Format:** **CSV** (lässt sich in Excel, Numbers und Google Sheets öffnen) oder **JSON** (zum Übertragen der Daten in ein anderes System).
+- **Spalten in der Datei:** die Liste der Spalten, die die Datei enthalten wird.
+- **Herunterladen:** Die Schaltfläche zeigt, sobald eine Vorschau vorliegt, wie viele Datensätze die Datei enthält.
+
+### CSV-Dateien
+
+- UTF-8 mit Byte Order Mark, damit Excel Buchstaben mit Akzenten und Umlaute korrekt liest.
+- **Die Spaltenüberschriften sind in der Sprache der Website.** Datum und Uhrzeit sind in der **Zeit deiner Website** angegeben, im Format `2026-11-30 14:30`. Beträge haben zwei Dezimalstellen; IDs und Beträge bleiben Zahlen.
+- Buchungsdateien enthalten: ID, Erstellt, Status, Zahlungsstatus, Gateway, Fahrzeug, Abholung, Rückgabe, Abholort, Rückgabeort, Fahrzeugstandort (heute), Gesamt, Gezahlter Betrag, Währung, Kundenname, Kunden-E-Mail und Kundentelefon. Die **Orte** für Abholung und Rückgabe werden nur bei Transfer-Buchungen ausgefüllt. **Fahrzeugstandort (heute)** ist der heutige Vermietungsstandort des Fahrzeugs, nicht der zum Zeitpunkt der Buchung, und bleibt bei Transfers leer.
+- **Formel-Escaping:** Eine Zelle, die eine Tabellenkalkulation als Formel ausführen könnte (sie beginnt mit `=`, `+`, `-` oder `@`, mit oder ohne unsichtbare Zeichen davor), erhält ein vorangestelltes `'`, sodass sie als reiner Text geöffnet wird. Dieselbe Prüfung erfolgt nach einem `;`, `,`, Tabulator, `|` oder Zeilenumbruch innerhalb einer Zelle, da Tabellenkalkulationen in manchen Sprachen (etwa Türkisch und Deutsch) eine CSV-Datei bei `;` trennen. Das gilt für jede CSV- und XLS-Datei, die Pro schreibt: Exporte, Berichtsdateien und die Auszahlungs-CSV.
+
+### JSON-Dateien
+
+- Die Feldnamen sind englisch und fest vorgegeben. Datumsangaben sind im Format ISO 8601 mit dem Zeitzonen-Offset deiner Website; Zahlen sind Zahlen.
+- Ein JSON-Export wird nicht bei 50 Zeilen abgeschnitten, und seine Anzahl an Datensätzen entspricht der Vorschau.
+
+:::caution Veraltete JSON-Schlüssel, entfernt in 7.0
+JSON-Dateien für Buchungen und Protokolle enthalten weiterhin den alten Schlüssel `date` (und bei Buchungen den alten Block `contact`) neben den neuen Schlüsseln `created` und `customer_name`, `customer_email`, `customer_phone`. Die alten Schlüssel werden in 7.0 entfernt; verwende die neuen.
+:::
+
+---
+
+## Verlauf
+
+Jede heruntergeladene Datei wird in die Tabelle **Verlauf** eingetragen: mit Datum, Datensatztyp, Format, Zeilenanzahl und Benutzer. Die Tabelle speichert die **letzten 50** Exporte. **Löschen** entfernt nur einen Eintrag aus dem Verlauf; die Datei selbst wird nicht gelöscht.
+
+---
+
+## Für Entwickler
+
+Routen unter `/wp-json/mhm-rentiva/v1/admin/export/` (alle erfordern `manage_options`):
+
+- `GET history` gibt den Verlauf zurück.
+- `DELETE {id}` entfernt einen Verlaufseintrag.
+- `POST preview` gibt die Anzahl der Datensätze und eine Stichprobe von fünf Zeilen für den gewählten Typ und die gewählten Filter zurück.
+
+Die Datei selbst wird über einen einfachen Formular-POST an `admin-post.php` (Action `mhmrentiva_export`) mit einer Nonce erzeugt.
 
 ---
 
 ### Zusammenfassung des Abschnitts
-- Übertrage deine Daten dank **CSV- und JSON**-Unterstützung in Software von Drittanbietern.
-- Nimm mit der **betragsbasierten Filterung** eine finanzielle Segmentierung vor.
-- Prüfe frühere Datensätze mit dem **Exportverlauf**.
+- Exportiere Buchungen, Fahrzeuge oder App-Protokolle als CSV oder JSON, mit Filtern und Vorschau.
+- Nur Administratoren (manage options) können exportieren; jede Tabellenkalkulationsdatei maskiert Formeln.
+- Bei leerer Auswahl wird nichts heruntergeladen; der Verlauf speichert die letzten 50 Exporte.
 
 ### Änderungsprotokoll
 | Datum | Version | Hinweis |
 | :--- | :--- | :--- |
-| 12.05.2026 | 4.52.0 | Vollständige Migration auf React SPA. Live-Vorschau der Datensätze, REST-basierter Exportverlauf mit Löschfunktion pro Eintrag, beibehaltener CSV-Download über admin-post.php. ~780 Zeilen veralteter PHP-Render-Code entfernt. |
+| 01.12.2026 | Pro 6.7.0 | Export neu aufgebaut: Tabs für Buchungen, Fahrzeuge und App-Protokolle, Filter, Vorschau, Dateifeld, Verlauf der letzten 50 Exporte. Berechtigung manage options erforderlich. CSV-Datumsangaben in der Zeit der Website, neue Buchungsspalten, Spaltenüberschriften in der Sprache der Website, JSON-Korrekturen, Formel-Escaping in jeder CSV- und XLS-Datei. Export-Schaltfläche in der Buchungsliste. |
+| 12.05.2026 | 4.52.0 | Vollständige Migration zur React-SPA. Live-Vorschau der Datensätze, REST-gestützter Exportverlauf mit Löschen einzelner Einträge, beibehaltener CSV-Download über admin-post.php. ~780 Zeilen veraltetes PHP-Rendering entfernt. |
 | 23.04.2026 | 4.27.2 | Dokumentation mit der aktuellen Plugin-Version synchronisiert. |
-| 26.03.2026 | 4.23.0 | 4 kritische Exportfehler behoben (post_type, Anzahl der Datensätze, Löschen des Verlaufs, PHP-8-Typfehler). |
+| 26.03.2026 | 4.23.0 | 4 kritische Export-Fehler behoben (post_type, Datensatzanzahl, Löschen im Verlauf, PHP-8-Typfehler). |
 | 19.03.2026 | 4.21.2 | Exportmodule, Filteroptionen und Exportverlauf anhand der tatsächlichen Oberfläche erklärt. |
 | 26.02.2026 | 4.21.0 | Erste Version erstellt. |

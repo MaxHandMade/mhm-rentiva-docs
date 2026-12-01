@@ -81,6 +81,31 @@ Blok tabanlı sepet ya da ödeme sayfası bilgi notunu yalnızca sizin için giz
 ### Müşteri misafir. Rezervasyonunu nasıl görür?
 Sepette kiralama varken misafir, ödeme sayfasında WooCommerce'in **Hesap oluştur?** kutusunu görür. Hesap açarsa rezervasyon **Hesabım**'da görünür. Hesap açmayan misafirin Hesabım sayfası olmaz; rezervasyon bilgilerini teşekkür sayfası ve e-postalar taşır.
 
+## 🙋 6. Çevrimiçi Kalan Ödeme: Sık Sorulanlar {#remaining-payment-faq}
+
+Bu sorular **Kalan ödeme** ayarı **Çevrimiçi, ücretsiz iptal süresi bitene kadar** olduğunda geçerlidir. Bkz. [Kalan Ödeme](../02-core-configuration/payments.md#remaining-payment).
+
+### Bir rezervasyon neden iade yapılmadan iptal edildi?
+Müşteri kalan tutarı son tarihe kadar ödemedi (teslim saatinden **İptal son tarihi (saat)** kadar önce). Ödenen tutar kalır ve müşteri iptal e-postasını aldı. Rezervasyon geçmişi nedenini yazar. Müşterinin süresi dolduktan sonra böyle bir rezervasyonu kendiniz iptal etmek isterseniz **Ödeme yönetimi** kutusundaki **İadesiz iptal et**'i kullanın.
+
+### Son tarih geçti, rezervasyon iptal edilmedi.
+Kalan tutar için bir havale WooCommerce'te **Beklemede** ise (onaylayın ya da **İadesiz iptal et**'i kullanın), rezervasyon müşteri istemeden değiştiyse (müşterinin e-postadan sonra en az 24 saati vardır) ya da ödemeleri birbirinden ayırt edilemiyorsa (başka ürünlerle paylaşılan bir sipariş, birden fazla para birimi ya da birbirini tutmayan kayıtlar) Rentiva kendiliğinden iptal etmez. Rezervasyon listesindeki ve panodaki bir uyarı bu rezervasyonları sayar ve onlara bağlanır.
+
+### Müşteri rezervasyon iptal edildikten sonra ödedi.
+Ödeme işlenmez ve rezervasyon yeniden açılmaz. Rezervasyondaki bir uyarı **Bu ödemeyi iade et** ya da (tarihler hâlâ boşsa) **Rezervasyonu yeniden aç** seçeneğini sunar. Müşteriye ödemenin incelendiği söylenir.
+
+### Bir rezervasyonda kapora seçeneği sunulmuyor.
+Kalan ödeme çevrimiçiyken kapora yalnızca teslim, ücretsiz iptal saati artı 24 saatten uzaktaysa sunulur. Daha yakınsa müşteri tutarın tamamını öder.
+
+### Müşteri bir rezervasyonla birlikte başka ürün ekleyemiyor ya da kupon kullanamıyor.
+Kalan tutarı çevrimiçi ödenen rezervasyon tek başına ödenir ve şimdilik kupon kullanılamaz. Müşteri önce onu tamamlar, sonra alışverişe devam eder.
+
+### Ödeme alındı olarak işaretle, Kalan tutarı işle ya da dekont yükleme yok.
+Kalan tutarı çevrimiçi ödenen rezervasyonda sunulmazlar; çünkü her ödeme bir WooCommerce siparişinden geçer. Kalanı tahsil etmek için **Ödeme bağlantısı gönder**'i kullanın.
+
+### Kart reddedildi. Rezervasyon iptal olur mu?
+Hayır. Rezervasyon ödemeyi bekler ve müşteri WooCommerce'in **Öde** bağlantısından yeniden ödeyebilir. Yalnızca **Ödeme son tarihi (dakika)** içinde ödeme gelmezse otomatik iptal edilir.
+
 ## Denetim Listesi
 1. API anahtarlarının doğruluğu (Test vs Live).
 2. Güvenlik duvarı (WAF) blokları.
@@ -91,5 +116,6 @@ Sepette kiralama varken misafir, ödeme sayfasında WooCommerce'in **Hesap oluş
 ## Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 |---|---|---|
+| 01.12.2026 | 6.5.0 | Kalan ödeme soruları eklendi. |
 | 18.11.2026 | 6.4.0 | Sepet, ödeme sayfası ve misafir soruları eklendi. |
 | 19.03.2026 | 4.21.2 | API Hata Kodları, Status Mapping ve Ledger tutarlılık detayları eklendi. |

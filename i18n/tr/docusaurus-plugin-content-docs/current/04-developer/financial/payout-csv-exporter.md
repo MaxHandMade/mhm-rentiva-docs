@@ -35,6 +35,7 @@ Dışa aktarma işlemi standart bir WordPress `admin_post` kancası üzerinden y
 Sistem, CSV dosyalarının özellikle Excel'de düzgün açılabilmesi için **UTF-8 with BOM (Byte Order Mark)** kullanır:
 - **BOM:** `\xEF\xBB\xBF` karakter dizisi dosyanın başına eklenir.
 - **Ayrıcı:** Standart virgül (`,`) ayrıcı olarak kullanılır.
+- **Formül kaçışı:** Her hücre, Pro'nun diğer dışa aktarmalarıyla aynı kuraldan (`CsvCell`) geçer. Başında `=`, `+`, `-` ya da `@` olan hücrenin (görünmez karakterlerden sonra ya da hücre içindeki `;`, `,`, sekme, `|` veya satır sonundan sonra gelenler de dahil) önüne `'` konur; e-tablo onu metin olarak açar. Bayi adları bu korumanın hedeflediği türden değerlerdir.
 
 ---
 
@@ -81,4 +82,5 @@ $export_url = \MHMRentiva\Admin\PostTypes\Payouts\PayoutCsvExporter::get_export_
 ## Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 |---|---|---|
+| 01.12.2026 | Pro 6.7.0 | Her hücrede formül kaçışı belgelendi. |
 | 19.03.2026 | 4.21.2 | Sayfa, PayoutCsvExporter sınıfındaki streaming mantığı ve Excel BOM yapısına göre güncellendi. |

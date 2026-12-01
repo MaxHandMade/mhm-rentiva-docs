@@ -13,7 +13,7 @@ Esta página describe el módulo Detalles del vehículo como referencia estánda
 
 ## Contenido
 - Uso
-- Funcionalidades
+- Características
 - Notas para desarrolladores
 
 El módulo Detalles del vehículo está diseñado para gestionar y mostrar a los visitantes la información detallada del **vehículo** en la plataforma Rentiva.
@@ -22,21 +22,21 @@ El módulo Detalles del vehículo está diseñado para gestionar y mostrar a los
 
 ![Vista en el front-end de este shortcode](/img/docs/screens/sc-vehicle-details.webp)
 
-Para añadir este módulo a cualquier página o entrada, usa el siguiente shortcode:
+Para añadir este módulo a cualquier página o entrada, utiliza el siguiente shortcode:
 
 ```shortcode
 [rentiva_vehicle_details vehicle_id=""]
 ```
 
-También puedes insertarlo visualmente desde el editor de bloques de Gutenberg seleccionando **"MHM Rentiva → Detalles del vehículo"**.
+También puedes insertarlo de forma visual desde el editor de bloques de Gutenberg seleccionando **"MHM Rentiva → Detalles del vehículo"**.
 
 ### Parámetros
 
 Dentro del shortcode están disponibles los siguientes parámetros:
 
-| Parámetro | Valor predeterminado | Descripción |
+| Parámetro | Predeterminado | Descripción |
 | :--- | :--- | :--- |
-| `vehicle_id` | `(empty)` | Controla el comportamiento del filtro de **funcionalidades** del módulo. |
+| `vehicle_id` | `(empty)` | Controla el comportamiento del filtro de **características** del módulo. |
 | `show_gallery` | `1` | Interruptor de visibilidad. `1` (activado) o `0` (desactivado). |
 | `show_features` | `1` | Controla el comportamiento de visualización **general** del módulo. |
 | `show_pricing` | `1` | Controla el comportamiento de visualización **general** del módulo. |
@@ -49,23 +49,26 @@ Dentro del shortcode están disponibles los siguientes parámetros:
 | `class` | `(empty)` | Controla el comportamiento de diseño **general** del módulo. |
 
 
-## Funcionalidades
+## Características
 
 ### 📱 Diseño adaptable
 - **Móvil:** diseño de una sola columna.
 - **Tableta (menos de 782px):** vista optimizada.
 - **Escritorio:** vista completa con el número de columnas o el ancho configurados.
 
-### 🚀 Orientado al rendimiento
+### 🚀 Centrado en el rendimiento
 - **Caché inteligente:** el sistema optimiza y almacena en caché las consultas a la base de datos.
-- **Carga condicional:** los recursos estáticos solo se cargan en las páginas donde se usa el módulo.
+- **Carga condicional:** los recursos estáticos solo se cargan en las páginas en las que se utiliza el módulo.
 
 ## Conviene saber
 
-- **Fechas ocupadas:** si la página se abre con fechas que ya están reservadas (por ejemplo, desde una búsqueda), la tarjeta de reserva muestra el precio diario en lugar de un total o un anticipo y, en "Vehículos alternativos", sugiere hasta dos vehículos similares que están libres en esas fechas. Cada uno tiene un botón **Seleccionar este vehículo** que abre la página de ese vehículo con las mismas fechas. Cuando el cliente cambia las fechas, la disponibilidad y el precio se actualizan al instante.
-- **Fechas pasadas o no válidas:** no se calcula el precio si la hora de recogida ya ha pasado o si la devolución es anterior a la recogida; la tarjeta muestra el motivo ("La hora de recogida ya ha pasado. Elige una fecha u hora posterior." / "La fecha de devolución debe ser posterior a la fecha de recogida.").
-- **Teléfono:** la leyenda de disponibilidad (Seleccionado, Parcialmente disponible, Reservado, Cerrado) pasa a una segunda línea en lugar de desbordarse.
+- **Galería:** las fotos se colocan en una cuadrícula de dos filas. Con cinco o más fotos, la primera es grande y a su lado aparecen cuatro pequeñas; si hay más de cinco, el último recuadro muestra "Todas las fotos (N)". Con entre una y cuatro fotos, la cuadrícula mantiene las mismas dos filas (una sola foto ocupa todo el ancho; con cuatro hay una foto grande, dos recuadros a su lado y una foto ancha debajo), de modo que el cuadro de reserva no se desplaza hacia abajo. Al hacer clic se abre el visor a pantalla completa. En el móvil, las fotos se desplazan lateralmente con un contador como "1 / 4".
+- **Título del navegador:** la pestaña del navegador, los resultados de búsqueda y los enlaces compartidos muestran el nombre del vehículo seguido del nombre del sitio. Cuando la dirección no indica ningún vehículo, la página conserva su propio título, y si un plugin de SEO establece el título por su cuenta, sigue teniendo el control.
+- **Fechas ocupadas:** si la página se abre con fechas que ya están reservadas (por ejemplo, desde una búsqueda), la tarjeta de reserva muestra el precio diario en lugar del total o del anticipo, y en "Vehículos alternativos" sugiere hasta dos vehículos similares que estén libres en esas fechas. Cada uno tiene un botón **Seleccionar este vehículo** que abre la página de ese vehículo con las mismas fechas. Cuando el cliente cambia las fechas, la disponibilidad y el precio se actualizan al instante.
+- **Fechas pasadas o no válidas:** no se calcula el precio para una hora de recogida que ya ha pasado ni para una devolución anterior a la recogida; la tarjeta muestra el motivo ("La hora de recogida ya ha pasado. Elige una fecha u hora posterior." / "La fecha de devolución debe ser posterior a la fecha de recogida.").
+- **Móvil:** la leyenda de disponibilidad (Seleccionado, Parcialmente disponible, Reservado, Cerrado) pasa a una segunda línea en lugar de desbordarse.
 - **Formato de números:** el kilometraje y la cilindrada siguen el idioma de la página ("18,500 km" y "1.6 L" en inglés, "18.500 km" y "1,6 L" en turco).
+- **Preguntar por este vehículo (Pro):** debajo del cuadro de reserva, una línea indica quién responde: el vendedor (nombre, valoración y "Suele responder en 2 horas" una vez que el vendedor ha respondido al menos tres veces) o "¿Tienes una pregunta? Responde la administración del sitio.". El botón **Preguntar por este vehículo** abre el formulario de pregunta en Mi cuenta > Mensajes; un visitante que no ha iniciado sesión primero inicia sesión y después vuelve al formulario. La línea no se muestra en tu propio anuncio ni para un vendedor al que no se le puede escribir. Consulta [Sistema de mensajería](../messages.md).
 - **Varios idiomas:** en un sitio con Polylang o WPML, el mensaje de disponibilidad aparece en el idioma de cada visitante.
 
 ## Notas para desarrolladores
@@ -74,11 +77,12 @@ Dentro del shortcode están disponibles los siguientes parámetros:
 - **Personalización:** las variables CSS (`--mhm-color-primary`, etc.) se heredan del archivo global `css-variables.css`.
 
 ## Resumen de la sección
-- La página Detalles del vehículo se ha adaptado a la estructura de documentación estándar con encabezados de referencia coherentes.
+- La página Detalles del vehículo se ha adaptado a la estructura estándar de la documentación con encabezados de referencia coherentes.
 
 ## Registro de cambios
 | Fecha | Versión | Nota |
 |---|---|---|
+| 01.12.2026 | 6.5.0 / Pro 6.7.0 | Galería con entre una y cuatro fotos, nombre del vehículo en el título del navegador, "Preguntar por este vehículo" debajo del cuadro de reserva. |
 | 18.11.2026 | 6.4.0 | Sugerencias para fechas ocupadas, mensajes de fechas, formato de números y mensaje de disponibilidad multilingüe. |
-| 23.04.2026 | 4.27.2 | Se ha añadido la traducción al inglés. |
-| 19.03.2026 | 4.21.0-docs | Página ordenada alfabéticamente y marcador de posición de imagen añadido. |
+| 23.04.2026 | 4.27.2 | Se añadió la traducción al inglés. |
+| 19.03.2026 | 4.21.0-docs | Página ordenada alfabéticamente y marcador de imagen añadido. |
