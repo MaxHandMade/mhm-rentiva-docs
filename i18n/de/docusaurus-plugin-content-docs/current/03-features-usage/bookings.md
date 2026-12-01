@@ -117,7 +117,7 @@ Mit **Aktualisieren** kannst du eine Buchung auf ein anderes Fahrzeug verlegen. 
 
 Datum und Uhrzeit der Rückgabe müssen nach der Abholung liegen. Ist das nicht der Fall, verhindert der Browser das Speichern, und falls ein ungültiger Zeitraum dennoch den Server erreicht, wird er nicht gespeichert und die Daten bleiben unverändert. Hat das Fahrzeug im Zeitraum geschlossene Tage, wird die Buchung gespeichert und ein Hinweis nennt diese Tage.
 
-### Beleg des Kunden
+### Beleg des Kunden {#customer-receipt}
 
 Hat der Kunde einen Beleg für eine Banküberweisung hochgeladen, zeigt die Box **Zahlungsbeleg** die Datei (**Anzeigen/Herunterladen**), ihren Status (Eingereicht, Freigegeben oder Abgelehnt), eine **Admin-Notiz** und die Buttons **Beleg freigeben** und **Beleg ablehnen**.
 

@@ -223,7 +223,7 @@ En la pantalla de edición del vehículo se muestran la ciudad del vendedor y la
 
 ---
 
-## 🔄 Gestión del ciclo de vida de los vehículos (v4.24.0)
+## 🔄 Gestión del ciclo de vida de los vehículos (v4.24.0) {#-vehicle-lifecycle-management-v4240}
 
 | Función | Detalle |
 |---------|-------|
@@ -238,7 +238,7 @@ El vendedor ve todo esto en **Mis anuncios** y **Puntuación de confianza**, com
 
 ---
 
-## 💰 Sistema de anuncios de pago (v4.24.1)
+## 💰 Sistema de anuncios de pago (v4.24.1) {#-paid-listing-system-v4241}
 
 Puede exigirse a los vendedores que paguen a través de WooCommerce para publicar el anuncio de un vehículo. Puedes activarlo o desactivarlo.
 

@@ -223,7 +223,7 @@ Auf dem Bearbeitungsbildschirm des Fahrzeugs werden die Stadt des Anbieters sowi
 
 ---
 
-## 🔄 Verwaltung des Fahrzeug-Lebenszyklus (v4.24.0)
+## 🔄 Verwaltung des Fahrzeug-Lebenszyklus (v4.24.0) {#-vehicle-lifecycle-management-v4240}
 
 | Funktion | Detail |
 |---------|-------|
@@ -238,7 +238,7 @@ Der Anbieter sieht all das unter **Meine Inserate** und **Vertrauenswert**, wie 
 
 ---
 
-## 💰 Kostenpflichtiges Inseratssystem (v4.24.1)
+## 💰 Kostenpflichtiges Inseratssystem (v4.24.1) {#-paid-listing-system-v4241}
 
 Anbieter können verpflichtet werden, über WooCommerce zu bezahlen, um ein Fahrzeuginserat zu veröffentlichen. Du kannst dies ein- oder ausschalten.
 

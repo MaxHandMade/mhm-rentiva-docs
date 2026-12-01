@@ -117,7 +117,7 @@ Puedes pasar una reserva a otro vehículo con **Actualizar**. Lo que ocurre depe
 
 La fecha y la hora de devolución deben ser posteriores a la recogida. Si no lo son, el navegador impide guardar y, si un rango incorrecto llega aun así al servidor, no se guarda y las fechas no cambian. Si el vehículo tiene días cerrados en el periodo, la reserva se guarda y un aviso los indica.
 
-### Comprobante del cliente
+### Comprobante del cliente {#customer-receipt}
 
 Cuando el cliente ha subido un comprobante de transferencia bancaria, la caja **Recibo de pago** muestra el archivo (**Ver / Descargar**), su estado (Enviado, Aprobado o Rechazado), una **Nota del administrador** y los botones **Aprobar recibo** y **Rechazar recibo**.
 
