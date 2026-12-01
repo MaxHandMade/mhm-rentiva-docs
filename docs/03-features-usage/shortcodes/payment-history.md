@@ -41,7 +41,7 @@ The following parameters are available inside the shortcode:
 | `limit` | `20` | Maximum number of items to display. |
 | `hide_nav` | `false` | Visibility toggle. `1` (on) or `0` (off). |
 
-The **Hide navigation** option is no longer offered in the editors. It had no effect there, and existing pages are unchanged.
+The **Hide navigation** option is no longer offered in the editors. With WooCommerce active (Rentiva requires it) it never had an effect, so pages that still carry it render the same.
 
 
 ## Features

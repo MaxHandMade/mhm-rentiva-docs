@@ -33,14 +33,14 @@ En düşük PHP ve WordPress sürümleri eklentinin kendisinden okunur; bu adım
 
 Rentiva; arama, araç ayrıntıları, rezervasyon ve iletişim için özel WordPress sayfaları (kısa kod sayfaları) kullanır. Bu sayfaları **Eksik sayfaları oluştur** düğmesiyle oluşturabilir ya da mevcut sayfaları bağlamak için **Kısa kod sayfalarını aç** düğmesini kullanabilirsiniz. Sihirbazın yapılandırdığı sayfalar (önerilen adresleriyle):
 
-1. **Rezervasyon formu** (`[rentiva_booking_form]`) -> `/rentiva/booking-form/`
-2. **Araç arama** (`[rentiva_unified_search]`) -> `/rentiva/search/`
-3. **Arama sonuçları** (`[rentiva_search_results]`) -> `/rentiva/search-results/`
-4. **Araç ayrıntıları** (`[rentiva_vehicle_details]`) -> `/rentiva/vehicle/`
-5. **Araç listesi** (`[rentiva_vehicles_list]`) -> `/rentiva/vehicles/`
-6. **İletişim formu** (`[rentiva_contact]`) -> `/rentiva/contact/`
+1. **Rezervasyon formu** (`[rentiva_booking_form]`) -> `/rezervasyon-formu/`
+2. **Araç arama** (`[rentiva_unified_search]`) -> `/arac-arama/`
+3. **Arama sonuçları** (`[rentiva_search_results]`) -> `/arama-sonuclari/`
+4. **Araç ayrıntıları** (`[rentiva_vehicle_details]`) -> `/arac-ayrintilari/`
+5. **Araç listesi** (`[rentiva_vehicles_list]`) -> `/arac-listesi/`
+6. **İletişim formu** (`[rentiva_contact]`) -> `/iletisim-formu/`
 
-Sihirbazın önerdiği adresler gerçek adreslerdir (kalıcı bağlantılar **Düz** olsa da böyledir) ve oluşturduğu sayfalar geniş sayfa düzenini kullanır.
+Sayfa tablosu, var olan bir sayfanın gerçek adresini gösterir; eksik bir sayfa için **Eksik sayfaları oluştur** düğmesinin oluşturacağı adresi, yani sayfa adını site dilinde gösterir (adres doluysa sonuna bir sayı eklenir). Kalıcı bağlantıları Düz olan sitede tablo bunun yerine `?page_id=` bağlantılarını gösterir. Oluşturduğu sayfalar geniş sayfa düzenini kullanır.
 
 :::info İsteğe Bağlı Sayfalar
 **Araç Izgarası** (`[rentiva_vehicles_grid]`) ve **Araç Karşılaştırma** (`[rentiva_vehicle_comparison]`) sayfaları isteğe bağlıdır ve sihirbaz tarafından zorunlu tutulmaz. Bunları gerektiğinde elle oluşturabilirsiniz.

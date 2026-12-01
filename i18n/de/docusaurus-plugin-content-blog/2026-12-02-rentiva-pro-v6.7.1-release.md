@@ -17,7 +17,7 @@ date: 2026-12-02T12:30
 - **Mietfahrzeugkarten zeigen den Anbieter:** das Etikett **Händler**, den Namen des Anbieters als Link und seine Bewertung.
 - **Anbieter-Hauptbuch:** Die Spalte **Status** ist übersetzt.
 - **Bildschirm der Anbieterbewerbung:** **Vereinbarung akzeptiert** zeigt die Zeit in der Zeitzone der Website.
-- **Die Warnung „Provisionssatz nicht festgelegt“** wird auf einer Website ohne Anbieter ausgeblendet.
+- **Die Warnung „Anbieterprovisionen werden nicht erfasst“** wird auf einer Website ohne Anbieter ausgeblendet.
 
 ## Auszahlungsabrechnungen
 

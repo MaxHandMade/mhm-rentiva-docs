@@ -33,14 +33,14 @@ The minimum PHP and WordPress versions are read from the plugin itself, so this 
 
 Rentiva uses custom WordPress pages for search, vehicle details, booking and contact (shortcode pages). You can create these pages with the **Create Missing Pages** button, or open **Open Shortcode Pages** to link existing ones. The pages configured by the wizard (with their recommended URLs) are:
 
-1. **Booking Form** (`[rentiva_booking_form]`) -> `/rentiva/booking-form/`
-2. **Unified Search** (`[rentiva_unified_search]`) -> `/rentiva/search/`
-3. **Search Results** (`[rentiva_search_results]`) -> `/rentiva/search-results/`
-4. **Vehicle Details** (`[rentiva_vehicle_details]`) -> `/rentiva/vehicle/`
-5. **Vehicles List** (`[rentiva_vehicles_list]`) -> `/rentiva/vehicles/`
-6. **Contact Form** (`[rentiva_contact]`) -> `/rentiva/contact/`
+1. **Booking Form** (`[rentiva_booking_form]`) -> `/booking-form/`
+2. **Unified Search** (`[rentiva_unified_search]`) -> `/unified-search/`
+3. **Search Results** (`[rentiva_search_results]`) -> `/search-results/`
+4. **Vehicle Details** (`[rentiva_vehicle_details]`) -> `/vehicle-details/`
+5. **Vehicles List** (`[rentiva_vehicles_list]`) -> `/vehicles-list/`
+6. **Contact Form** (`[rentiva_contact]`) -> `/contact-form/`
 
-The addresses the wizard recommends are the real ones, also under **Plain** permalinks, and the pages it creates use the wide page layout.
+The page table shows the real address of a page that already exists; for a missing page it shows the address **Create Missing Pages** will create, which is the page name in the site language (a number is added if the address is taken). On a site with Plain permalinks the table shows `?page_id=` links instead. The pages it creates use the wide page layout.
 
 :::info Optional Pages
 The **Vehicles Grid** (`[rentiva_vehicles_grid]`) and **Vehicle Comparison** (`[rentiva_vehicle_comparison]`) pages are optional and are not required by the wizard. You can create these manually as needed.

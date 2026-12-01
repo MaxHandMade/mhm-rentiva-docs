@@ -43,7 +43,7 @@ Aşağıdaki parametreler kısa kod içerisinde kullanılabilir:
 | `order` | `DESC` | Modülün **general** davranışını kontrol eder. |
 | `hide_nav` | `false` | Görünürlük kontrolü. `1` (Açık) veya `0` (Kapalı). |
 
-**Gezinmeyi gizle** ve **Aracın görselini göster** seçenekleri artık düzenleyicilerde sunulmuyor. Bunların orada bir etkisi yoktu; mevcut sayfalar değişmez.
+**Gezinmeyi gizle** ve **Aracın görselini göster** seçenekleri artık düzenleyicilerde sunulmuyor. WooCommerce etkinken (Rentiva onu gerektirir) hiçbir zaman etkileri olmadı; bu yüzden hâlâ taşıyan sayfalar aynı görünür.
 
 
 ## Hesabım Sayfası {#my-account-page}

@@ -41,7 +41,7 @@ Los siguientes parámetros están disponibles dentro del shortcode:
 | `limit` | `20` | Número máximo de elementos que se mostrarán. |
 | `hide_nav` | `false` | Interruptor de visibilidad. `1` (activado) o `0` (desactivado). |
 
-La opción **Ocultar navegación** ya no se ofrece en los editores. No tenía efecto allí, y las páginas existentes no cambian.
+La opción **Ocultar navegación** ya no se ofrece en los editores. Con WooCommerce activo (Rentiva lo requiere) nunca tuvo efecto, así que las páginas que aún la conservan se muestran igual.
 
 
 ## Características

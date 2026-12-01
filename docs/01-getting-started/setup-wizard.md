@@ -30,7 +30,7 @@ The first step verifies that your server is ready to run MHM Rentiva.
 ### 2. Required Pages
 The plugin requires dedicated pages for features such as vehicle search, listing, details and booking.
 - With a **single click** (**Create Missing Pages**), you can automatically create all required pages together with their shortcodes. A total of **6 required pages** are checked: Booking Form, Unified Search, Search Results, Vehicle Details, Vehicles List and Contact Form.
-- The addresses the wizard recommends for these pages are the real ones, also under **Plain** permalinks, and the pages it creates use the wide page layout.
+- The page table shows the real address of a page that already exists; for a missing page it shows the address **Create Missing Pages** will create, which is the page name in the site language (a number is added if the address is taken). On a site with Plain permalinks the table shows `?page_id=` links instead. The pages it creates use the wide page layout.
 - If these pages already exist, the wizard detects them and marks them as "Present".
 - **Note:** The Vehicles Grid (`rentiva_vehicles_grid`) and Vehicle Comparison (`rentiva_vehicle_comparison`) pages are optional and are not enforced by the wizard.
 

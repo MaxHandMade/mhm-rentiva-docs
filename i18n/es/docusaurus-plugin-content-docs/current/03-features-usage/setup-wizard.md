@@ -33,14 +33,14 @@ Las versiones mínimas de PHP y WordPress se leen del propio plugin, por lo que 
 
 Rentiva utiliza páginas personalizadas de WordPress para la búsqueda, los detalles del vehículo, la reserva y el contacto (páginas de shortcodes). Puedes crear estas páginas con el botón **Crear páginas que faltan** o usar **Abrir páginas de shortcodes** para enlazar páginas existentes. Las páginas que configura el asistente (con sus URL recomendadas) son:
 
-1. **Formulario de reserva** (`[rentiva_booking_form]`) -> `/rentiva/booking-form/`
-2. **Búsqueda unificada** (`[rentiva_unified_search]`) -> `/rentiva/search/`
-3. **Resultados de búsqueda** (`[rentiva_search_results]`) -> `/rentiva/search-results/`
-4. **Detalles del vehículo** (`[rentiva_vehicle_details]`) -> `/rentiva/vehicle/`
-5. **Lista de vehículos** (`[rentiva_vehicles_list]`) -> `/rentiva/vehicles/`
-6. **Formulario de contacto** (`[rentiva_contact]`) -> `/rentiva/contact/`
+1. **Formulario de reserva** (`[rentiva_booking_form]`) -> `/formulario-de-reserva/`
+2. **Búsqueda unificada** (`[rentiva_unified_search]`) -> `/busqueda-unificada/`
+3. **Resultados de búsqueda** (`[rentiva_search_results]`) -> `/resultados-de-busqueda/`
+4. **Detalles del vehículo** (`[rentiva_vehicle_details]`) -> `/detalles-del-vehiculo/`
+5. **Lista de vehículos** (`[rentiva_vehicles_list]`) -> `/lista-de-vehiculos/`
+6. **Formulario de contacto** (`[rentiva_contact]`) -> `/formulario-de-contacto/`
 
-Las direcciones que recomienda el asistente son las reales, también con enlaces permanentes **simples**, y las páginas que crea usan el diseño de página ancha.
+La tabla de páginas muestra la dirección real de una página que ya existe; para una página que falta, muestra la dirección que creará **Crear páginas que faltan**, es decir, el nombre de la página en el idioma del sitio (si la dirección está ocupada se añade un número). En un sitio con enlaces permanentes simples, la tabla muestra enlaces `?page_id=` en su lugar. Las páginas que crea usan el diseño de página ancha.
 
 :::info Páginas opcionales
 Las páginas **Cuadrícula de vehículos** (`[rentiva_vehicles_grid]`) y **Comparación de vehículos** (`[rentiva_vehicle_comparison]`) son opcionales y el asistente no las exige. Puedes crearlas manualmente según las necesites.

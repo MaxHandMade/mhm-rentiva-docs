@@ -43,7 +43,7 @@ The following parameters are available inside the shortcode:
 | `order` | `DESC` | Controls the module's **general** sorting direction. |
 | `hide_nav` | `false` | Visibility toggle. `1` (on) or `0` (off). |
 
-The **Hide navigation** and **Show vehicle image** options are no longer offered in the editors. They had no effect there, and existing pages are unchanged.
+The **Hide navigation** and **Show vehicle image** options are no longer offered in the editors. With WooCommerce active (Rentiva requires it) they never had an effect, so pages that still carry them render the same.
 
 
 ## The My Account Page {#my-account-page}

@@ -41,7 +41,7 @@ Im Shortcode stehen die folgenden Parameter zur Verfügung:
 | `limit` | `20` | Maximale Anzahl der angezeigten Einträge. |
 | `hide_nav` | `false` | Sichtbarkeitsschalter. `1` (an) oder `0` (aus). |
 
-Die Option **Navigation ausblenden** wird in den Editoren nicht mehr angeboten. Sie hatte dort keine Wirkung; bestehende Seiten bleiben unverändert.
+Die Option **Navigation ausblenden** wird in den Editoren nicht mehr angeboten. Bei aktivem WooCommerce (Rentiva setzt es voraus) hatte sie nie eine Wirkung, daher sehen Seiten, die sie noch enthalten, unverändert aus.
 
 
 ## Funktionen

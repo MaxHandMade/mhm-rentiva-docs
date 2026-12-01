@@ -38,7 +38,7 @@ Every paid booking of a vendor's vehicle generates a commission credit for the v
 :::tip How "empty" works
 Leaving the Vehicle Override or Vendor Override field blank does **not** mean "0% commission" — it means "no override here, check the next layer down." A literal `0` is a real, deliberate override (0% commission for that vehicle/vendor).
 
-The **Commission rate not set** warning is hidden on a site that has no vendors.
+The warning "Vendor commissions are not being recorded: no platform commission rate is set." is hidden on a site that has no vendors.
 :::
 
 ---
@@ -111,7 +111,7 @@ If neither the vehicle nor the vendor had an override, and the vendor's 30-day c
 ## Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
-| 02.12.2026 | Pro 6.7.1 | The Commission rate not set warning is hidden on a site without vendors. |
+| 02.12.2026 | Pro 6.7.1 | The warning about unrecorded vendor commissions is hidden on a site without vendors. |
 | 01.12.2026 | Pro 6.7.0 | Commission is written per paid order when the order is Processing (cash on delivery: Completed). The vendor rate field is on the vendor's Commission card; no screen sets a per-vehicle rate. |
 | 18.11.2026 | Pro 6.5.0 | Credit goes to the vendor who owns the booked vehicle; the site's own vehicles write no commission. |
 | 07.07.2026 | Unreleased | Initial version — documents the Vehicle Override, Vendor Override, and Volume Discount Tier admin screens. |

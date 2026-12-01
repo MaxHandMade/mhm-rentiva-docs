@@ -49,7 +49,7 @@ Los siguientes parámetros están disponibles dentro del shortcode:
 | `show_thread_preview` | `0` | `1` muestra las primeras palabras del último mensaje debajo de cada asunto. |
 | `class` | `(empty)` | Añade tu propia clase CSS al módulo. |
 
-La opción **Ocultar navegación** ya no se ofrece en los editores. No tenía efecto allí, y las páginas existentes no cambian.
+La opción **Ocultar navegación** ya no se ofrece en los editores. Con WooCommerce activo (Rentiva lo requiere) nunca tuvo efecto, así que las páginas que aún la conservan se muestran igual.
 
 ## Lo que ve el cliente
 

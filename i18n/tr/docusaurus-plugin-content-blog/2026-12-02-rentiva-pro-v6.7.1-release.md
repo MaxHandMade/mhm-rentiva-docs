@@ -17,7 +17,7 @@ date: 2026-12-02T12:30
 - **Kiralık araç kartlarında bayi görünür:** **Bayi** etiketi, bağlantı olarak bayinin adı ve puanı.
 - **Bayi defteri:** **Durum** sütunu çevrildi.
 - **Bayi başvuru ekranı:** **Sözleşme kabul edildi** zamanı sitenin saat diliminde gösterilir.
-- **"Komisyon oranı ayarlanmadı" uyarısı** bayisi olmayan sitede gizlenir.
+- **"Bayi komisyonları kaydedilmiyor" uyarısı** bayisi olmayan sitede gizlenir.
 
 ## Ödeme makbuzları
 

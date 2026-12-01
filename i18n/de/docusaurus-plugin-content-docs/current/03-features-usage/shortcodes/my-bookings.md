@@ -43,7 +43,7 @@ Folgende Parameter stehen im Shortcode zur Verfügung:
 | `order` | `DESC` | Steuert die **allgemeine** Sortierrichtung des Moduls. |
 | `hide_nav` | `false` | Sichtbarkeitsschalter. `1` (an) oder `0` (aus). |
 
-Die Optionen **Navigation ausblenden** und **Fahrzeugbild anzeigen** werden in den Editoren nicht mehr angeboten. Sie hatten dort keine Wirkung; bestehende Seiten bleiben unverändert.
+Die Optionen **Navigation ausblenden** und **Fahrzeugbild anzeigen** werden in den Editoren nicht mehr angeboten. Bei aktivem WooCommerce (Rentiva setzt es voraus) hatten sie nie eine Wirkung, daher sehen Seiten, die sie noch enthalten, unverändert aus.
 
 
 ## Die Seite „Mein Konto“ {#my-account-page}

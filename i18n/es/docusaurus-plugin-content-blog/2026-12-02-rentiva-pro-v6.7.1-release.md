@@ -17,7 +17,7 @@ date: 2026-12-02T12:30
 - **Las tarjetas de vehículos de alquiler muestran al vendedor:** una etiqueta **Concesionario**, el nombre del vendedor como enlace y su valoración.
 - **Libro mayor del vendedor:** la columna **Estado** está traducida.
 - **Pantalla de solicitud de vendedor:** **Acuerdo aceptado** muestra la hora en la zona horaria del sitio.
-- **El aviso «Tasa de comisión no establecida»** se oculta en un sitio sin vendedores.
+- **El aviso «No se están registrando las comisiones de los vendedores»** se oculta en un sitio sin vendedores.
 
 ## Extractos de pago
 

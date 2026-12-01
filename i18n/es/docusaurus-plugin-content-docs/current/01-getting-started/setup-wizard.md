@@ -30,7 +30,7 @@ El primer paso verifica que tu servidor está preparado para ejecutar MHM Rentiv
 ### 2. Páginas necesarias
 El plugin necesita páginas específicas para funciones como la búsqueda, el listado, los detalles y la reserva de vehículos.
 - Con un **solo clic** (**Crear páginas que faltan**), puedes crear automáticamente todas las páginas necesarias junto con sus shortcodes. Se comprueban un total de **6 páginas necesarias**: Formulario de reserva, Búsqueda unificada, Resultados de búsqueda, Detalles del vehículo, Lista de vehículos y Formulario de contacto.
-- Las direcciones que el asistente recomienda para estas páginas son las reales, también con enlaces permanentes **simples**, y las páginas que crea usan el diseño de página ancha.
+- La tabla de páginas muestra la dirección real de una página que ya existe; para una página que falta, muestra la dirección que creará **Crear páginas que faltan**, es decir, el nombre de la página en el idioma del sitio (si la dirección está ocupada se añade un número). En un sitio con enlaces permanentes simples, la tabla muestra enlaces `?page_id=` en su lugar. Las páginas que crea usan el diseño de página ancha.
 - Si estas páginas ya existen, el asistente las detecta y las marca como «Presente».
 - **Nota:** Las páginas Cuadrícula de vehículos (`rentiva_vehicles_grid`) y Comparación de vehículos (`rentiva_vehicle_comparison`) son opcionales y el asistente no las exige.
 

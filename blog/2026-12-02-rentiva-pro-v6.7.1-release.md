@@ -17,7 +17,7 @@ date: 2026-12-02T12:30
 - **Rental vehicle cards show the vendor:** a **Dealer** tag, the vendor's name as a link, and the rating.
 - **Vendor ledger:** the **Status** column is translated.
 - **Vendor application screen:** **Agreement accepted** shows the time in the site's time zone.
-- **The "Commission rate not set" warning** is hidden on a site without vendors.
+- **The warning "Vendor commissions are not being recorded"** is hidden on a site without vendors.
 
 ## Payout statements
 

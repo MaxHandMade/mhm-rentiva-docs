@@ -38,7 +38,7 @@ Cada reserva pagada de un vehículo de un vendedor genera un crédito de comisi�
 :::tip Cómo funciona «vacío»
 Dejar en blanco el campo de anulación por vehículo o por vendedor **no** significa «0 % de comisión», sino «aquí no hay anulación, consulta el siguiente nivel». Un `0` literal es una anulación real y deliberada (0 % de comisión para ese vehículo/vendedor).
 
-El aviso **Tasa de comisión no establecida** se oculta en un sitio sin vendedores.
+El aviso «No se están registrando las comisiones de los vendedores: no se ha establecido ninguna tasa de comisión de la plataforma.» se oculta en un sitio sin vendedores.
 :::
 
 ---
@@ -111,7 +111,7 @@ Si ni el vehículo ni el vendedor tuvieran anulación, y los ingresos liquidados
 ## Registro de cambios
 | Fecha | Versión | Nota |
 | :--- | :--- | :--- |
-| 02.12.2026 | Pro 6.7.1 | El aviso de tasa de comisión no establecida se oculta en un sitio sin vendedores. |
+| 02.12.2026 | Pro 6.7.1 | El aviso de comisiones de vendedores sin registrar se oculta en un sitio sin vendedores. |
 | 01.12.2026 | Pro 6.7.0 | La comisión se registra por cada pedido pagado cuando el pedido está En proceso (contra reembolso: Completado). El campo de tasa del vendedor está en la tarjeta Comisión del vendedor; ninguna pantalla configura una tasa por vehículo. |
 | 18.11.2026 | Pro 6.5.0 | El crédito va al vendedor propietario del vehículo reservado; los vehículos propios del sitio no registran comisión. |
 | 07.07.2026 | Sin publicar | Versión inicial: documenta las pantallas de administración de anulación por vehículo, anulación por vendedor y nivel de descuento por volumen. |

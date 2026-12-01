@@ -49,7 +49,7 @@ The following parameters are available inside the shortcode:
 | `show_thread_preview` | `0` | `1` shows the first words of the last message under each subject. |
 | `class` | `(empty)` | Adds your own CSS class to the module. |
 
-The **Hide navigation** option is no longer offered in the editors. It had no effect there, and existing pages are unchanged.
+The **Hide navigation** option is no longer offered in the editors. With WooCommerce active (Rentiva requires it) it never had an effect, so pages that still carry it render the same.
 
 ## What the customer sees
 

@@ -43,7 +43,7 @@ Los siguientes parámetros están disponibles dentro del shortcode:
 | `order` | `DESC` | Controla la dirección de ordenación **general** del módulo. |
 | `hide_nav` | `false` | Interruptor de visibilidad. `1` (activado) o `0` (desactivado). |
 
-Las opciones **Ocultar navegación** y **Mostrar imagen del vehículo** ya no se ofrecen en los editores. No tenían efecto allí, y las páginas existentes no cambian.
+Las opciones **Ocultar navegación** y **Mostrar imagen del vehículo** ya no se ofrecen en los editores. Con WooCommerce activo (Rentiva lo requiere) nunca tuvieron efecto, así que las páginas que aún las conservan se muestran igual.
 
 
 ## La página Mi cuenta {#my-account-page}

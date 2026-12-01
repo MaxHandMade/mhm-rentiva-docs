@@ -30,7 +30,7 @@ Im ersten Schritt wird geprüft, ob dein Server bereit ist, MHM Rentiva auszufü
 ### 2. Erforderliche Seiten
 Das Plugin benötigt eigene Seiten für Funktionen wie Fahrzeugsuche, Auflistung, Details und Buchung.
 - Mit **einem einzigen Klick** (**Fehlende Seiten erstellen**) kannst du alle erforderlichen Seiten samt ihren Shortcodes automatisch erstellen. Insgesamt werden **6 erforderliche Seiten** geprüft: Buchungsformular, einheitliche Suche, Suchergebnisse, Fahrzeugdetails, Fahrzeugliste und Kontaktformular.
-- Die Adressen, die der Assistent für diese Seiten vorschlägt, sind die tatsächlichen, auch bei **einfachen** Permalinks, und die Seiten, die er anlegt, verwenden das breite Seitenlayout.
+- Die Seitentabelle zeigt die tatsächliche Adresse einer vorhandenen Seite; bei einer fehlenden Seite zeigt sie die Adresse, die **Fehlende Seiten erstellen** anlegen wird, nämlich den Seitennamen in der Sprache der Website (ist die Adresse vergeben, wird eine Zahl angehängt). Auf einer Website mit einfachen Permalinks zeigt die Tabelle stattdessen `?page_id=`-Links. Die Seiten, die er anlegt, verwenden das breite Seitenlayout.
 - Wenn diese Seiten bereits existieren, erkennt der Assistent sie und markiert sie als „Vorhanden“.
 - **Notiz:** Die Seiten Fahrzeugraster (`rentiva_vehicles_grid`) und Fahrzeugvergleich (`rentiva_vehicle_comparison`) sind optional und werden vom Assistenten nicht vorausgesetzt.
 

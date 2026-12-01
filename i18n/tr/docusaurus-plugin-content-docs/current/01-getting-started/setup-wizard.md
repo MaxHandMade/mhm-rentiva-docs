@@ -30,7 +30,7 @@ Kurulum Sihirbazı 5 adımdan oluşur:
 ### 2. Gerekli sayfalar
 Eklenti; araç arama, listeleme, ayrıntı ve rezervasyon gibi özellikler için özel sayfalara ihtiyaç duyar.
 - **Tek tıkla** (**Eksik sayfaları oluştur**) gerekli tüm sayfaları kısa kodlarıyla birlikte otomatik oluşturabilirsiniz. Toplam **6 gerekli sayfa** denetlenir: Rezervasyon formu, Araç arama, Arama sonuçları, Araç ayrıntıları, Araç listesi ve İletişim formu.
-- Sihirbazın bu sayfalar için önerdiği adresler gerçek adreslerdir (kalıcı bağlantılar **Düz** olsa da böyledir) ve oluşturduğu sayfalar geniş sayfa düzenini kullanır.
+- Sayfa tablosu, var olan bir sayfanın gerçek adresini gösterir; eksik bir sayfa için **Eksik sayfaları oluştur** düğmesinin oluşturacağı adresi, yani sayfa adını site dilinde gösterir (adres doluysa sonuna bir sayı eklenir). Kalıcı bağlantıları Düz olan sitede tablo bunun yerine `?page_id=` bağlantılarını gösterir. Oluşturduğu sayfalar geniş sayfa düzenini kullanır.
 - Bu sayfalar zaten varsa sihirbaz bunları algılar ve "Mevcut" olarak işaretler.
 - **Not:** Araç Izgarası (`rentiva_vehicles_grid`) ve Araç Karşılaştırma (`rentiva_vehicle_comparison`) sayfaları isteğe bağlıdır ve sihirbaz tarafından zorunlu tutulmaz.
 
