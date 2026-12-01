@@ -14,76 +14,84 @@ Lite edition on WordPress.org and requires Pro installed alongside Lite plus a v
 See [Editions — Lite vs Pro](/docs/) for the full split, or get Pro at [wpalemi.com/rentiva](https://wpalemi.com/rentiva/).
 :::
 
-Transfer Routes is where you define the main routes for your VIP transfer service and the pricing for those routes. Access it via **MHM Rentiva > Transfer Routes**.
+Routes are the connections between two places, with the price of travelling them. You manage them on the **Routes** tab of the Locations screen: **MHM Rentiva > Locations**, then **Routes**.
 
-Here you create the connections between the points you defined earlier in [Location Management](./locations.md).
-
----
-
-## Route Creation (Route Definition)
-
-A route expresses the relationship between at least two locations:
-
-- **Pickup Point:** The point where the vehicle picks up the passenger.
-- **Dropoff Point:** The main point where the passenger is dropped off.
-- **Return Route:** Allows the reverse route to be saved in the system (e.g. Airport-Hotel and Hotel-Airport).
+There is no separate Transfer Routes menu entry any more. An old bookmark to it opens the Routes tab. The places a route connects are defined on the other tab, see [Location Management](./locations.md).
 
 ---
 
-## Pricing and Additional Fees
+## The Routes tab
 
-The rental price for a route changes dynamically based on customer requests:
+Three cards sit above the list: the number of routes (and how many are in the showcase), how many routes have vehicles on them (and how many vehicles), and how many routes are priced per kilometre (and how many have a fixed price).
 
-- **Flat Fee:** A fixed amount per route (`base_price`).
-- **Maximum Price (v4.23.0):** The price ceiling set by the admin for a route (`max_price`). Vendors can set their own prices within this range.
-- **Kilometer-Based Pricing:** A price tariff that increases as distance grows.
-- **Passenger/Luggage Limit:** The price changes or the vehicle is excluded from search results based on capacity (e.g. 8 persons).
-- **Night Rate:** A surcharge multiplier applied during specific hours (e.g. 00:00 - 06:00) (e.g. 1.25x).
+You can search the list, and filter it by location or showcase. A location filter chosen from the Locations tab shows as "Location: …" with a link to remove it. Each row shows the route, its distance and time, the price, the vendor ceiling and the number of vehicles. Select the vehicle count to list the vehicles that offer the route.
 
-### Vendor Pricing Model (v4.23.0)
-
-In a multi-vendor structure, each vendor can set their own route-specific price within the `min_price` — `max_price` range defined by the admin:
-
-- **Admin** defines `base_price` and `max_price` when creating a route.
-- **Vendor** enters their price within this range for the routes they serve in the vehicle submission form.
-- **Search engine** uses the vendor price when filtering by route; if no vendor price is set, it falls back to the route's `base_price`.
-- Vendor prices are stored as JSON in the `_mhmrentiva_transfer_route_prices` meta key.
+A route whose departure or arrival location was later closed to transfers stays in the list, marked "Location closed to transfers", and does not show in searches.
 
 ---
 
-### 🖼️ IMAGE: TRANSFER ROUTE MANAGEMENT
-*(Route list, price table, and capacity restrictions)*
+## Adding or editing a route
+
+Use the form next to the list. A route has these fields:
+
+- **Departure** and **Arrival:** Only locations that are open for transfers are listed.
+- **Distance (km)** and **Duration (min):** Both must be greater than zero.
+- **Pricing:** **Fixed price** or **Per kilometre**.
+- **Price:** The fixed price, or the price per km.
+- **Vendor minimum** (fixed price) or **Minimum price** (per kilometre): The lowest price a vendor may ask. Leave it empty for no minimum. On a per-kilometre route it is also the least a customer pays.
+- **Vendor ceiling:** The highest price a vendor may ask on this route. Leave it empty for no ceiling. It cannot be lower than the price or the minimum.
+- **Showcase:** Shows the route first in the [popular routes](./shortcodes/popular-routes.md) section.
+- **Add the way back too** (new routes only): Also creates the route from arrival to departure with the same distance, duration and prices. It is unavailable when a route back already exists. If the way back cannot be added, neither route is saved.
+
+On a per-kilometre route the form shows a preview, such as "12 km × 1.50 = 18.00. The customer sees 18.00.", and tells you when the minimum price applies instead.
+
+A route must have a price. An empty price is refused, so a route can no longer end up free by accident. A price of 0 you type yourself is kept.
+
+### Rules the form enforces
+
+- Departure and arrival must be different places.
+- A second route between the same two places in the same direction is refused. The way back is a separate route.
+- The vendor ceiling cannot be lower than the price or the minimum price.
 
 ---
 
-## Transfer Search Engine (v4.23.0)
-
-The transfer search engine gained **route-based vehicle filtering** and **vendor pricing** support in v4.23.0:
-
-- Routes matching the selected pickup and dropoff points are found during a search.
-- Vehicles assigned to these routes are filtered by passenger and luggage capacity.
-- Results show the vendor's price for the route; if no vendor price is set, the route's `base_price` is used.
+## 🖼️ IMAGE: ROUTES TAB
+*(Cards, filters, route list with a vehicle list open, and the route form)*
 
 ---
 
-## VIP Transfer Customer Experience
+## Deleting a route
 
-When a customer searches on the frontend, vehicles are listed via these routes:
-1. **Route Selection:** The customer selects pickup and dropoff points.
-2. **Passenger Count:** Vehicles appropriate for the group size (VIP Van, Minibus, etc.) are listed.
-3. **Price Comparison:** Prices offered by different vendors for the same route can be compared.
-4. **Booking:** Once confirmed, a "Transfer" type booking appears in the operations panel.
+A route that vehicles still offer or price cannot be deleted. **Delete** is disabled and the server refuses the request. Remove the route from the vehicle's transfer routes first; the vehicle count on the row lists the vehicles.
+
+---
+
+## Vendor pricing
+
+In a multi-vendor setup each vendor sets their own price for the routes they serve, inside the range you defined:
+
+- You set the price, the **Vendor minimum** and the **Vendor ceiling** when you create the route.
+- The vendor enters a price within that range in the vehicle submission form.
+- The transfer search uses the vendor's price. If the vendor set none, it uses the route price.
+
+---
+
+## Transfer search
+
+When a customer searches, the routes matching the chosen departure and arrival are found, and vehicles assigned to those routes are filtered by passenger and luggage capacity. Prices from different vendors for the same route can be compared. The search itself is described in [VIP Transfer](./vip-transfer.md).
 
 ---
 
 ### Section Summary
-- Define your **Point-to-Point** services.
-- Maintain profitability with **Dynamic Pricing**.
-- Prevent incorrect vehicle bookings with **Capacity Control**.
+- Define **routes** between places that are open for transfers.
+- Choose a **fixed price** or a **price per kilometre**, and a vendor range.
+- Use **Add the way back too** to create both directions at once.
+- A route a vehicle offers cannot be deleted.
 
 ### Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
+| 01.12.2026 | Pro 6.7.0 | Routes moved to the Routes tab of the Locations screen; the way back, per-kilometre preview and vehicle list added; a route in use cannot be deleted; same-place and duplicate routes refused; an empty price is refused. |
 | 23.04.2026 | 4.27.2 | Documentation synchronized with the current plugin release. |
 | 26.03.2026 | 4.23.0 | Vendor pricing model, max_price, route-based search engine, and City-to-Point hierarchy added. |
 | 19.03.2026 | 4.21.2 | Transfer Routes (Route Management) usage guide created. |

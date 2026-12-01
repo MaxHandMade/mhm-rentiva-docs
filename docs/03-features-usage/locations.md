@@ -6,63 +6,94 @@ sidebar_position: 7
 slug: /features-usage/locations
 ---
 
-![Version](https://img.shields.io/github/v/release/MaxHandMade/mhm-rentiva?style=flat-square&label=version&color=blue) ![Docs](https://img.shields.io/badge/docs-usage_guide-0f766e?style=flat-square) ![Updated](https://img.shields.io/github/release-date/MaxHandMade/mhm-rentiva?style=flat-square&label=last%20updated&color=orange)
+![Version](https://img.shields.io/github/v/release/MaxHandMade/mhm-rentiva?style=flat-square&label=version&color=blue) ![Pro](https://img.shields.io/badge/license-Pro-purple?style=flat-square) ![Updated](https://img.shields.io/github/release-date/MaxHandMade/mhm-rentiva?style=flat-square&label=last%20updated&color=orange)
 
-Location Management is where you define the physical points (Airport, Office, Hotel, etc.) for your vehicle rental and transfer operations. Access it via **MHM Rentiva > Locations**.
+:::info Pro feature
+This page documents a capability of the **MHM Rentiva Pro** add-on. It is not part of the free
+Lite edition on WordPress.org and requires Pro installed alongside Lite plus a valid licence.
+See [Editions — Lite vs Pro](/docs/) for the full split, or get Pro at [wpalemi.com/rentiva](https://wpalemi.com/rentiva/).
+:::
 
-Vehicles and transfer routes in the system are built on top of these locations.
+The Locations screen is where you define the places (airport, hotel, city centre and so on) your vehicle rental and transfer service works from, and the transfer routes between them. Open it from **MHM Rentiva > Locations**.
 
----
+The screen has two tabs: **Locations** and **Routes**. This page covers the Locations tab. The Routes tab is described in [Transfer Routes](./transfer-routes.md).
 
-## 📍 Adding a New Location and Details
-
-When defining a location, enter the following information:
-
-- **Location Name:** The title the customer will see (e.g. Istanbul Airport (IST)).
-- **Location Type:** Category selection such as Airport, Hotel, or Office.
-- **City:** The city the location belongs to. This field is critical for the **City → Point hierarchy**. Vendors can only see locations and routes in their own city. *(Added in v4.23.0)*
-- **Address and Coordinates:** The exact position on the map (required for Google Maps integration).
-- **Working Hours:** The time slots during which this location is open for vehicle pickup and return.
-- **Additional Fees:** Any location-specific delivery/return (One-way) fees are set here.
-
----
-
-### 🖼️ IMAGE: LOCATION MANAGEMENT PANEL
-*(Location list and the new location entry form)*
-
----
-
-## 🚘 Vehicle Assignment
-
-You can "Assign" each vehicle to one or more locations. This way, when a customer selects Istanbul Airport, only vehicles serving that area are listed.
-
----
-
-## 🗺️ Transfer Connection
-
-Locations form the pickup and dropoff points for the VIP Transfer module. A transfer route cannot be created until a location is defined here.
-
-### City → Point Hierarchy (v4.23.0)
-
-As of v4.23.0, every location has a **city** field. This hierarchy enables:
-- **Admin:** Can view and edit all locations and routes.
-- **Vendor:** Can only view locations in the city specified in their application. The vehicle submission form only lists locations and routes in their own city.
-- **Search Engine:** Route-based filtering presents only active vehicles in the relevant city to the customer.
-
-:::tip Database
-This feature is built on the `city` VARCHAR(100) column introduced with `DatabaseMigrator v3.4.0`.
+:::note Upgrading
+The separate **Transfer Routes** menu entry is gone. An old bookmark or link to it opens the **Routes** tab of this screen.
 :::
 
 ---
 
+## 📍 The Locations tab
+
+Three cards sit above the list: the number of locations (with how many are open for rental and how many for transfers), the number of routes, and the date of the latest transfer booking.
+
+The list can be searched by name and filtered by type, city and service (Rental or Transfer). Each row shows the location's city, type, the services it is open for, the number of routes that start or end there, and its order. Select the route count to open the Routes tab filtered to that location.
+
+---
+
+## ➕ Adding or editing a location
+
+Use the form next to the list (on a phone it folds above the list). It has these fields:
+
+- **Name:** What the customer sees, for example "Dalaman Airport".
+- **City:** Pick the city from the list. Vendors only see the locations and routes of their own city.
+- **Type:** Airport, Hotel, Port / Cruise, Train / Bus Station, City Center, Hospital / Clinic, or one of your own types (see [Transfer Settings](../02-core-configuration/transfer-settings.md)). A transfer that starts at an **Airport** location gets the [airport pick-up](./vip-transfer.md#airport-pickup) features.
+- **Order:** Lower numbers come first in lists.
+- **Where it shows:** Tick **Car rental searches** if the place can be a pick-up and return point for rentals, and **Transfer searches** if it can be the departure or arrival of a transfer route. A location with transfer turned off cannot be used on a new route. A route that already uses it stays, is marked "Location closed to transfers", and no longer shows in searches.
+
+A new location does not show in transfer searches until you link it to a route.
+
+---
+
+## 🖼️ IMAGE: LOCATIONS TAB
+*(Cards, filters, location list and the form)*
+
+---
+
+## 🗑️ Deleting a location
+
+A location that is still in use cannot be deleted: its **Delete** button is disabled, and the server refuses the request as well. A location is in use when any of these point at it:
+
+- a route (as departure or arrival),
+- a vehicle's rental location,
+- a vehicle's transfer locations,
+- a vendor's location,
+- a transfer booking, past ones included,
+- the default rental location setting.
+
+If a delete is refused, the message names what uses the location. If you no longer need the place, turn off **Car rental searches** and **Transfer searches** for it instead.
+
+---
+
+## 🚘 Vehicle assignment
+
+A vehicle is tied to a location through its rental location. When a customer picks a location, only the vehicles that serve it are listed.
+
+---
+
+## 🗺️ Transfer connection
+
+Locations are the departure and arrival points of VIP Transfer routes. A route cannot be created until its places exist here and are open for transfers.
+
+### City → point hierarchy
+
+Every location has a **city**. This keeps vendors to their own area:
+- **Administrator:** Sees and edits all locations and routes.
+- **Vendor:** Sees only the locations in their own city. The vehicle submission form lists only locations and routes of that city.
+- **Search:** Route-based search shows the customer only active vehicles of the relevant city.
+
+---
+
 ### Section Summary
-- **Define Points:** Clarify your areas of operation.
-- **Working Hours:** Block after-hours deliveries or define surcharges.
-- **Location-Based Inventory:** List your vehicles in the right regions.
+- **Define your points** on the Locations tab, then link them with routes on the Routes tab.
+- **Where it shows** decides whether a place is used for rentals, transfers or both.
+- **A location in use cannot be deleted;** turn it off instead.
 
 ### Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
+| 01.12.2026 | Pro 6.7.0 | Locations and Routes are one screen with two tabs; a location in use cannot be deleted; fields the form does not have removed from this page. |
 | 23.04.2026 | 4.27.2 | Documentation synchronized with the current plugin release. |
 | 26.03.2026 | 4.23.0 | City field and City→Point hierarchy documentation added. |
 | 19.03.2026 | 4.21.2 | Location Management usage guide created. |

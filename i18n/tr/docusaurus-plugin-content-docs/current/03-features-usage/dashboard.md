@@ -12,6 +12,8 @@ Kontrol Paneli işletmenizi tek bakışta gösterir: rezervasyon rakamları, hen
 
 ![MHM Rentiva Başlangıç ekranı](/img/docs/screens/dashboard.webp)
 
+Yönetici uyarıları, her Rentiva ekranında olduğu gibi sayfa başlığının altında görünür. Çevrimiçi kalan ödemede bir karar gerektiren durum olduğunda (teslimden sonra kalan borç, süresi dolan bekletme, iptalden sonra gelen ödeme gibi) buradaki bir uyarı rezervasyonları sayar ve onlara bağlanır; bkz. [Kalan Ödeme](../02-core-configuration/payments.md#remaining-payment). Telefonda **Son rezervasyonlar** gibi geniş tablolar sayfayı genişletmek yerine kendi kutuları içinde kayar.
+
 ---
 
 ## 📊 Özet Kartları
@@ -61,6 +63,7 @@ Panodaki her kutu Lite'ta çalışır. Hiçbir kutu Pro'ya ayrılmamıştır.
 ### Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
+| 01.12.2026 | 6.5.0 | Başlığın altındaki uyarılar, kalan ödeme uyarıları, telefon düzeni. |
 | 18.11.2026 | 6.4.0 | Başlangıç ekranı güncel hâline göre yeniden yazıldı: Rezervasyon tutarı kartı, iptallerin sayılmaması, kapora bakiyelerini ve ödenmemiş çevrim dışı kayıtları sayan Bekleyen ödeme, en yeni oluşturulan önce sıralama, "Son 30 gün" seçicisinin kalkması. |
 | 09.11.2026 | 6.3.1 | Düzeltme: Gelir Grafiği ve Yaklaşan İşlemler yalnız Pro değildir; tüm pano parçaları Lite'ta çalışır. Pro'nun hızlı kısayolları eklendi. |
 | 10.05.2026 | 4.36.0 | Tam React SPA geçişi. Eski PHP parçaları kaldırıldı. |

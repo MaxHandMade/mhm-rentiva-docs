@@ -22,7 +22,7 @@ This page describes the Transfer Search Form module as a standard reference, cov
 - Features
 - Developer Notes
 
-The Transfer Search Form module is designed to manage and present **transfer** search processes to visitors on the Rentiva platform.
+The Transfer Search Form is the search bar visitors use to look for a **transfer**. They pick where the transfer starts and ends, when, and how many people and bags, and the [results](./transfer-results.md) page shows the vehicles that can do it.
 
 ## Usage
 
@@ -44,8 +44,18 @@ The following parameters are available inside the shortcode:
 
 | Parameter | Default | Description |
 | :--- | :--- | :--- |
-| - | - | This shortcode accepts no parameters. |
+| `button_text` | empty | Text of the search button. Empty shows "Search Transfer". |
+| `show_pickup` | `1` | `0` hides the **From** field. |
+| `show_dropoff` | `1` | `0` hides the **Drop-off point** field. |
 
+## What the bar contains
+
+- **From** and **Drop-off point:** Lists of the locations open for transfers. A button between them swaps the two. Choosing the same place for both is refused, and so is a pair with no route between them.
+- **Date** and **Time.**
+- **Passengers and luggage:** One button that shows a short summary, for example "2 passengers · 1 bag". It opens counters for **Adults** (12 years and over, at least 1), **Children** (up to 11 years), **Big Bags** and **Small Bags**, with **Done** to close it.
+- **Search Transfer:** Opens the results page.
+
+A link from the [popular routes](./popular-routes.md) section opens the bar with **From** and **Drop-off point** already chosen (the `origin_id` and `destination_id` query parameters).
 
 ## Features
 
@@ -60,14 +70,15 @@ The following parameters are available inside the shortcode:
 
 ## Developer Notes
 
-- **HTML Structure:** All containers start with the `.mhm-rentiva-transfer-search-wrapper` class.
+- **HTML Structure:** The bar is wrapped in an element with the `.rvs-transfer-search` class.
 - **Customization:** CSS variables (`--mhm-color-primary`, etc.) are inherited from the global `css-variables.css` file.
 
 ## Section Summary
-- The Transfer Search Form page has been aligned to the standard documentation structure with consistent reference headings.
+- The search bar takes a route, a date, a time and one combined passengers and luggage control.
 
 ## Changelog
 | Date | Version | Note |
 |---|---|---|
+| 01.12.2026 | Pro 6.7.0 | Search bar redrawn: swap button and one passengers and luggage control; parameters listed. |
 | 23.04.2026 | 4.27.2 | English translation added. |
 | 19.03.2026 | 4.21.0-docs | Page alphabetized and image placeholder added. |

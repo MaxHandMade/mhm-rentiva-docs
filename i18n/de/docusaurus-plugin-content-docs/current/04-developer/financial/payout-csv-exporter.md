@@ -9,8 +9,8 @@ sidebar_position: 13
 
 :::info Pro-Funktion
 Diese Seite dokumentiert eine Funktion des Add-ons **MHM Rentiva Pro**. Sie ist nicht Teil der kostenlosen
-Lite-Edition auf WordPress.org und erfordert, dass Pro zusätzlich zu Lite installiert ist, sowie eine gültige Lizenz.
-Siehe [Editionen — Lite vs. Pro](/docs/) für die vollständige Aufteilung oder hol dir Pro unter [wpalemi.com/rentiva](https://wpalemi.com/rentiva/).
+Lite-Edition auf WordPress.org und erfordert, dass Pro zusätzlich zu Lite installiert ist und eine gültige Lizenz vorliegt.
+Die vollständige Aufteilung findest du unter [Editionen – Lite vs. Pro](/docs/), Pro erhältst du unter [wpalemi.com/rentiva](https://wpalemi.com/rentiva/).
 :::
 
 :::info Zweck
@@ -19,22 +19,23 @@ Diese Seite beschreibt die technische Funktionsweise und die Datensicherheitsreg
 
 # 📊 Auszahlungs-CSV-Exporter
 
-`PayoutCsvExporter` ist eine Hilfsklasse, mit der Administratoren den Auszahlungsverlauf prüfen oder Massendaten für Bankintegrationen abrufen. Sie streamt die Daten direkt an den Browser, ohne sie in den Speicher zu laden, und sorgt so für hohe Performance.
+`PayoutCsvExporter` ist eine Hilfsklasse, die Administratoren verwenden, um den Auszahlungsverlauf zu prüfen oder Massendaten für Bankintegrationen abzurufen. Sie streamt die Daten direkt an den Browser, ohne sie in den Speicher zu laden, und sorgt so für hohe Performance.
 
 ---
 
 ## 🛠️ Technische Funktionsweise
 
 ### 1. Zugriff und Sicherheit
-Der Exportvorgang läuft über einen standardmäßigen WordPress-`admin_post`-Hook:
+Der Export läuft über einen standardmäßigen WordPress-Hook `admin_post`:
 - **Endpunkt:** `/wp-admin/admin-post.php?action=mhmrentiva_export_payouts`
 - **Berechtigungsprüfung:** Nur Benutzer mit der Berechtigung `manage_options` (Administrator) können darauf zugreifen.
-- **Nonce-Prüfung:** Die Gültigkeit der Anfrage wird über eine **WP-Nonce** mit dem Schlüssel `mhmrentiva_export_payouts` geprüft.
+- **Nonce-Überprüfung:** Die Gültigkeit der Anfrage wird über eine **WP-Nonce** mit dem Schlüssel `mhmrentiva_export_payouts` überprüft.
 
 ### 2. Datenformat (Excel-Kompatibilität)
 Das System verwendet **UTF-8 mit BOM (Byte Order Mark)**, damit CSV-Dateien in Excel korrekt geöffnet werden:
-- **BOM:** Die Zeichenfolge `\xEF\xBB\xBF` wird dem Dateianfang vorangestellt.
+- **BOM:** Die Zeichenfolge `\xEF\xBB\xBF` wird an den Anfang der Datei gestellt.
 - **Trennzeichen:** Als Trennzeichen wird das Standard-Komma (`,`) verwendet.
+- **Formel-Escaping:** Jede Zelle durchläuft dieselbe Regel wie die anderen Pro-Exporte (`CsvCell`). Eine Zelle, die mit `=`, `+`, `-` oder `@` beginnt (auch nach unsichtbaren Zeichen oder nach einem `;`, `,`, Tabulator, `|` oder Zeilenumbruch innerhalb der Zelle), erhält ein vorangestelltes `'`, sodass eine Tabellenkalkulation sie als Text öffnet. Anbieternamen sind die Art von Werten, die dadurch geschützt werden.
 
 ---
 
@@ -45,10 +46,10 @@ Die Spalten in der exportierten Datei und ihre Quellen sind wie folgt:
 | Spaltenname | Datenquelle | Beschreibung |
 | :--- | :--- | :--- |
 | `Payout ID` | `Post ID` | Vom System vergebene eindeutige Kennung. |
-| `Vendor Name` | `WP_User` Anzeigename | Vollständiger Name des Anbieters, der die Zahlung erhält. |
+| `Vendor Name` | `WP_User` Anzeigename | Vollständiger Name des Anbieters, an den ausgezahlt wird. |
 | `Amount` | `_mhmrentiva_payout_amount` | Auszahlungsbetrag (Dezimalformat). |
-| `Currency` | WC-Währung | Basiswährung von WooCommerce. |
-| `CPT Status` | `post_status` | Status auf WordPress-Seite (Ausstehend, Genehmigt usw.). |
+| `Currency` | WC-Währung | WooCommerce-Basiswährung. |
+| `CPT Status` | `post_status` | Status auf WordPress-Seite („Ausstehend“, „Genehmigt“ usw.). |
 | `Processor Status`| `_mhmrentiva_payout_status` | Vom Zahlungsabwickler zurückgegebener Statuscode (n/a, falls ausstehend). |
 | `Requested At` | `post_date_gmt` | UTC-Zeitstempel der Anfrage. |
 
@@ -56,11 +57,11 @@ Die Spalten in der exportierten Datei und ihre Quellen sind wie folgt:
 
 ## 🔒 Sicherheitsprotokolle
 
-### Maskierung personenbezogener Daten (PII)
-Da CSV-Ausgaben für die Finanzprüfung gedacht sind, sind sensible Anbieterinformationen (IBAN, Steuernummer) standardmäßig nicht in diesem Export enthalten. Diese Daten sind nur über die verschlüsselte Meta-Ebene innerhalb des Auszahlungsdatensatzes zugänglich.
+### Maskierung von PII (personenbezogenen Daten)
+Da CSV-Ausgaben für Finanzprüfungen gedacht sind, sind sensible Anbieterinformationen (IBAN, Steuernummer) standardmäßig nicht in diesem Export enthalten. Diese Daten sind nur über die verschlüsselte Meta-Ebene innerhalb des Auszahlungsdatensatzes zugänglich.
 
 ### Protokollierung
-Jeder Exportvorgang wird in der Tabelle `mhmrentiva_payout_audit` mit der Aktion „export_triggered“ erfasst. Wer wann Daten heruntergeladen hat, ist im Forensiksystem nachvollziehbar.
+Jeder Export wird in der Tabelle `mhmrentiva_payout_audit` mit der Aktion „export_triggered“ erfasst. Wer wann Daten heruntergeladen hat, ist im Forensik-System nachvollziehbar.
 
 ---
 
@@ -76,10 +77,11 @@ $export_url = \MHMRentiva\Admin\PostTypes\Payouts\PayoutCsvExporter::get_export_
 ## Zusammenfassung des Abschnitts
 - `PayoutCsvExporter` verwendet für große Datenmengen die **Streaming**-Methode.
 - Der gesamte Vorgang ist durch **Nonce**- und **Berechtigungs**prüfungen geschützt.
-- Die Ausgaben liegen im Format **Excel-fertig (UTF-8 BOM)** vor.
+- Die Ausgaben liegen im Format **Excel-ready (UTF-8 BOM)** vor.
 
 ## Änderungsprotokoll
 | Datum | Version | Hinweis |
 |---|---|---|
+| 01.12.2026 | Pro 6.7.0 | Formel-Escaping in jeder Zelle dokumentiert. |
 | 23.04.2026 | 4.27.2 | Englische Übersetzung hinzugefügt. |
 | 19.03.2026 | 4.21.2 | Seite aktualisiert, um die Streaming-Logik und die Excel-BOM-Struktur in PayoutCsvExporter abzubilden. |

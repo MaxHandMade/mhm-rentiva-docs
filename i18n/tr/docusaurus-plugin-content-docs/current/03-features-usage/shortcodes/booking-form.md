@@ -49,6 +49,10 @@ Aşağıdaki parametreler kısa kod içerisinde kullanılabilir:
 | `show_vehicle_info` | `1` | Görünürlük kontrolü. `1` (Açık) veya `0` (Kapalı). |
 | `show_time_select` | `1` | Görünürlük kontrolü. `1` (Açık) veya `0` (Kapalı). |
 
+### Kapora ve kalan ödeme
+
+**Kalan ödeme** ayarı **Çevrimiçi, ücretsiz iptal süresi bitene kadar** olduğunda (bkz. [Kalan Ödeme](../../02-core-configuration/payments.md#remaining-payment)) kapora seçeneği "Kaporayı şimdi ödeyin, kalan tutarı ücretsiz iptal süresi bitmeden çevrimiçi ödeyin" yazar. Teslime ücretsiz iptal saati artı 24 saatten az kaldığında kapora seçeneği sunulmaz; müşteri tutarın tamamını öder. Bu şekilde yapılan rezervasyon tek başına ödenir: başka ürünlerle aynı sepette bulunamaz ve kupon kullanılamaz.
+
 
 ## Özellikler
 
@@ -91,5 +95,6 @@ Güncellemeden sonra sayfa önbelleğinizi bir kez temizleyin. Bkz. [Performans 
 | Tarih | Sürüm | Not |
 |---|---|---|
 | 18.11.2026 | 6.4.0 | Kiralama sözleşmesi, tarih denetimleri ve benzer araç önerileri eklendi. |
+| 01.12.2026 | 6.5.0 | Çevrimiçi kalan ödemede kapora seçeneği ifadesi ve kuralları. |
 | 11.10.2026 | 6.2.0 | `min_days`, `max_days`, `show_payment_options` ve `default_payment` kaldırıldı: 6.2.0 bunları artık okumuyor; genel ayarlar uygulanmaya devam ediyor. |
 | 19.03.2026 | 4.21.0-docs | Sayfa alfabetik olarak sıralandı ve görsel yer tutucusu eklendi. |

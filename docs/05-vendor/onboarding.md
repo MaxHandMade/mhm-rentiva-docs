@@ -38,7 +38,7 @@ Vendor applications are submitted through a form rendered by the `[rentiva_vendo
 | Full Name | `_vendor_full_name` | Text | No |
 | Phone | `_vendor_phone` | Text | No |
 | City / Region | `_vendor_city` | SelectWoo | No |
-| **IBAN** | `_vendor_iban` | Text | **Yes (AES-256)** |
+| **IBAN** | `_vendor_iban` | Text | **Yes (encrypted)** |
 | **Account Holder** | `_vendor_account_holder` | Text | No |
 | ID Document | `_vendor_doc_id` | File | No |
 | Driver's License | `_vendor_doc_license` | File | No |
@@ -82,16 +82,8 @@ Before a user can apply, the following rules are checked via `VendorApplicationM
 
 Applications are stored as `mhmrentiva_vendor_app` CPT entries.
 
-### IBAN Encryption Protocol
-IBAN data is never written to the database as plain text:
-```php
-// VendorApplicationManager::encrypt_iban()
-$key = substr(hash('sha256', AUTH_KEY . SECURE_AUTH_SALT), 0, 32);
-$iv  = openssl_random_pseudo_bytes(16);
-$cipher = openssl_encrypt($raw_iban, 'AES-256-CBC', $key, OPENSSL_RAW_DATA, $iv);
-return base64_encode($iv . $cipher);
-```
-**Note:** If `AUTH_KEY` or `SECURE_AUTH_SALT` change, previously encrypted IBANs can no longer be decrypted.
+### IBAN and document encryption
+IBANs and identity documents are never written to the database as plain text; they are encrypted and tied to their record, and documents are kept in private storage. You can protect them with a key of your own. See [Security & Privacy](/docs/vendor/security-privacy).
 
 ---
 
@@ -153,9 +145,15 @@ Vendor vehicles are marked with a vendor badge on vehicle cards.
 
 ---
 
+### What the applicant sees (6.7.0)
+The form (**Personal Information**, **Financial Information**, **About You**, **Required Documents** and, when switched on, **Vendor Agreement**) is also in the **Become a Vendor** tab of My Account. **Tax Number** (10 or 11 digits) and **Tax Office** are optional; **Short Bio** is shown on the public profile. The IBAN is checked when the form is sent. After sending, the applicant sees *Your application is under review.* and is e-mailed the result. A suspended vendor sees *Your vendor account is suspended.* An approved vendor sees *You are already a vendor on this site.* with a **Go to the vendor panel** button. An account whose vendor status you cancelled and barred sees *This account cannot apply to become a vendor.* with **Browse vehicles** and **Write to the site management**.
+
+### The listing form in the vendor panel (6.7.0)
+**+ New listing** in the vendor panel opens the vehicle form inside the panel. The city is the one in **My profile** and is read-only; the pickup location is not asked for transfer-only vehicles; colour and mileage are optional; engine size is not asked for an electric vehicle. Photos pile up as the vendor adds them (the first is the main photo, each can be removed, a counter shows how many of the minimum and maximum are used). The registration and insurance documents are seen only by you. With a listing fee the vendor is taken to the payment page after sending; otherwise the listing goes to review, and once approved it stays live for the listing period.
+
 ## Section Summary
 - The onboarding process is fully AJAX-based and requires no page refresh.
-- Sensitive financial data (IBAN) is encrypted at the hardware/server level.
+- Sensitive financial data (IBAN) and identity documents are stored encrypted.
 - Role and meta synchronization runs as an atomic operation.
 - The application form supports 3 document uploads (ID, license, proof of address). Insurance document was moved to the vehicle submission form in v4.23.1.
 - The vehicle submission form includes city-filtered location/route selection, per-route pricing, and insurance document upload.
@@ -165,6 +163,7 @@ Vendor vehicles are marked with a vendor badge on vehicle cards.
 ## Changelog
 | Date | Version | Note |
 |---|---|---|
+| 01.12.2026 | Pro 6.7.0 | Application states, the listing form inside the vendor panel and the encryption of IBANs and documents updated. |
 | 18.11.2026 | Pro 6.5.0 | Built-in agreement template for an empty text and the light formatting documented. |
 | 29.06.2026 | 4.61.0 | Vendor agreement gate documented: required consent checkbox on the apply form, server-side enforcement, and timestamped acceptance proof on the application. |
 | 23.04.2026 | 4.27.2 | English translation added. |

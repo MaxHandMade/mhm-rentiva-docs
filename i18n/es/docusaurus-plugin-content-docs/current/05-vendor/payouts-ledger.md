@@ -1,15 +1,15 @@
 ---
 id: payouts-ledger
-title: "Liquidaciones y libro mayor"
-sidebar_label: "Liquidaciones y libro mayor"
+title: "Pagos a proveedores y libro mayor"
+sidebar_label: "Pagos y libro mayor"
 sidebar_position: 10
 ---
 
 ![Version](https://img.shields.io/github/v/release/MaxHandMade/mhm-rentiva?style=flat-square&label=version&color=blue) ![Pro](https://img.shields.io/badge/license-Pro-purple?style=flat-square) ![Updated](https://img.shields.io/github/release-date/MaxHandMade/mhm-rentiva?style=flat-square&label=last%20updated&color=orange)
 
 :::info Función Pro
-Esta página documenta una funcionalidad del complemento **MHM Rentiva Pro**. No forma parte de la edición gratuita
-Lite de WordPress.org y requiere tener Pro instalado junto a Lite, además de una licencia válida.
+Esta página documenta una funcionalidad del complemento **MHM Rentiva Pro**. No forma parte de la edición
+Lite gratuita de WordPress.org y requiere tener Pro instalado junto con Lite, además de una licencia válida.
 Consulta [Ediciones — Lite frente a Pro](/docs/) para ver la división completa, o consigue Pro en [wpalemi.com/rentiva](https://wpalemi.com/rentiva/).
 :::
 
@@ -17,7 +17,7 @@ Consulta [Ediciones — Lite frente a Pro](/docs/) para ver la división complet
 MHM Rentiva utiliza un motor financiero llamado «Model B», inmutable y siempre auditable. Este documento explica cómo se calculan las ganancias de los vendedores y cómo se gestionan de forma atómica los procesos de pago al proveedor.
 :::
 
-# 💳 Motor financiero y ciclo de liquidaciones
+# 💳 Motor financiero y ciclo de pagos al proveedor
 
 El sistema calcula los saldos de los vendedores mediante un libro mayor de solo anexado (append-only) en lugar de un campo de saldo dinámico.
 
@@ -28,42 +28,52 @@ El sistema calcula los saldos de los vendedores mediante un libro mayor de solo 
 El libro mayor es la única fuente de verdad para todos los datos financieros del sistema.
 
 ### Principio de inmutabilidad
-- **Prohibido actualizar/eliminar:** ninguna fila del libro mayor puede actualizarse ni eliminarse.
+- **Prohibido actualizar o eliminar:** ninguna fila del libro mayor puede actualizarse ni eliminarse.
 - **Asientos de corrección:** una transacción errónea solo puede corregirse mediante un asiento de reversión.
 - **Aislamiento SaaS:** cada asiento está asociado a un `tenant_id`.
 
 ### Tipos de asiento
 | Tipo | Dirección | Descripción |
 |---|---|---|
-| `commission_credit` | `+` | Ganancias de una reserva completada. |
-| `payout_debit` | `−` | Reducción del saldo por una solicitud de liquidación aprobada. |
+| `commission_credit` | `+` | Ganancias de un pedido pagado de una reserva, registradas cuando el pedido está en Procesando (contra reembolso: Completado). |
+| `payout_debit` | `−` | Reducción del saldo por una solicitud de pago al proveedor aprobada. |
 | `refund` | `−` | Reembolso de una reserva cancelada. |
 
 ### A quién se abona y cómo funcionan los reembolsos
 
-- **El abono es para el propietario del vehículo.** El abono de la comisión se registra a favor del vendedor propietario del vehículo alquilado, independientemente de quién haya creado la reserva (un cliente al finalizar la compra o un administrador que la introduce manualmente). Los importes **Pendiente (en compensación)** y **Reservas, últimos 30 días** del panel del vendedor cuentan las reservas de los vehículos de ese vendedor.
-- **Tu propia flota no genera ninguna fila.** Un vehículo que pertenece al sitio y no a un vendedor no genera ninguna fila en el libro mayor.
-- **Un reembolso revierte el abono al que corresponde.** El reembolso se descuenta al vendedor cuyo abono revierte, con la tasa de comisión de ese abono, aunque el vehículo haya cambiado de propietario después.
-- **Sin abono no hay cargo.** Un reembolso de un pedido que nunca se pagó (por ejemplo, una transferencia bancaria reembolsada mientras aún estaba en proceso) no registra nada y no se carga nada al vendedor. Si el pedido se paga más tarde, el abono y el reembolso se registran juntos, con la tasa de comisión del abono; un pedido por transferencia bancaria reembolsado íntegramente antes de pagarse no deja nada en la cuenta del vendedor.
+- **El abono es para el propietario del vehículo.** El abono de la comisión se registra a favor del vendedor propietario del vehículo alquilado, independientemente de quién haya creado la reserva (un cliente en el proceso de pago o un administrador que la introduce manualmente). El importe **Pendiente (en compensación)** y **Reservas, últimos 30 días** del panel del vendedor cuentan las reservas de los vehículos de ese vendedor.
+- **Tu propia flota no registra ninguna fila.** Un vehículo que pertenece al sitio y no a un vendedor no genera ninguna fila en el libro mayor.
+- **Un reembolso revierte el abono al que corresponde.** El reembolso se descuenta al vendedor cuyo abono revierte, con el porcentaje de comisión de ese abono, aunque el vehículo haya cambiado de propietario después.
+- **Sin abono no hay cargo.** Un reembolso de un pedido que nunca se pagó (por ejemplo, una transferencia bancaria reembolsada mientras aún se estaba procesando) no registra nada y no se carga nada al vendedor. Si el pedido se paga más tarde, el abono y el reembolso se registran juntos, con el porcentaje de comisión del abono; un pedido por transferencia bancaria reembolsado íntegramente antes de pagarse no deja nada en la cuenta del vendedor.
 - **La insignia del perfil del vendedor** se actualiza cuando se completa un alquiler.
 
-:::info Cambiado en Pro 6.5.0
-Antes de la 6.5.0, la comisión podía abonarse al cliente que hizo la reserva, y un reembolso sobre un vehículo propio del sitio podía cargarse al cliente. Las filas registradas antes de la actualización no se corrigen.
+### Estado del abono
+
+| Estado | Significado |
+|---|---|
+| `pending` | Recién registrado. Se muestra como **Pendiente (en compensación)** en el panel del vendedor; todavía no es pagable. |
+| `cleared` | Una tarea que se ejecuta cada hora compensa un abono 7 días después de registrarse. Solo los abonos compensados cuentan en el **Saldo disponible**. |
+| `held` | El pedido dejó de estar pagado sin un reembolso completo. No lo cuenta ningún saldo, cifra pendiente, total de ganancias ni pago al proveedor; el panel del vendedor muestra **En espera**. Puedes liberarlo tú, o reembolsar el pedido en WooCommerce (un reembolso completo lo libera por sí solo). |
+
+Consulta [Gestión de vendedores](/docs/vendor/vendor-management#commission-and-the-remainder) para saber cuándo se registra un abono y cómo funciona el aviso.
+
+:::info Cambio en Pro 6.5.0
+Antes de la 6.5.0, la comisión podía abonarse al cliente que hizo la reserva, y un reembolso de un vehículo propio del sitio podía cargarse al cliente. Las filas registradas antes de la actualización no se corrigen.
 :::
 
 ---
 
-## ⚛️ 2. Proceso atómico de liquidación (`AtomicPayoutService`)
+## ⚛️ 2. Proceso atómico de pago al proveedor (`AtomicPayoutService`)
 
-Las aprobaciones de liquidaciones se realizan dentro de una **transacción** a nivel de base de datos. Esto garantiza que todo el proceso se revierta si falla algún paso.
+Las aprobaciones de pagos al proveedor se realizan dentro de una **transacción** a nivel de base de datos. Así se garantiza que todo el proceso se revierta si falla cualquier paso.
 
 ### Pasos del proceso:
 1. **Comprobación previa:** verificación del saldo y del estado (fuera de la transacción).
 2. **START TRANSACTION:** se inicia el bloqueo de la base de datos.
 3. **Protección de concurrencia:** `post_status` se vuelve a leer de la base de datos (prevención de condiciones de carrera).
 4. **Escritura en el libro mayor:** se crea el asiento `payout_pending_debit`.
-5. **Actualización del CPT:** la entrada de liquidación se establece con el estado `publish`.
-6. **COMMIT:** si todo va bien, se confirman todas las operaciones.
+5. **Actualización del CPT:** la entrada del pago al proveedor pasa al estado `publish`.
+6. **COMMIT:** si todo va bien, se guardan todas las operaciones.
 
 ---
 
@@ -75,20 +85,20 @@ Existen cuatro capas de protección frente al riesgo de doble gasto:
 |---|---|---|
 | **L1: Aplicación** | Comprobación de `vendor_has_pending_payout()`. | PHP / AJAX |
 | **L2: Saldo** | Validación de `Ledger::get_balance() >= amount`. | Lógica de dominio |
-| **L3: Transacción** | Bloqueo de fila de InnoDB y protección del estado ante concurrencia. | Base de datos |
-| **L4: Idempotencia** | UUID único en formato `payout_{id}`. | Clave única de la BD |
+| **L3: Transacción** | Bloqueo de fila de InnoDB y protección de estado concurrente. | Base de datos |
+| **L4: Idempotencia** | UUID único en formato `payout_{id}`. | Clave única de la base de datos |
 
 ---
 
 ## ⚙️ 4. Referencia técnica de la API
 
-### Consulta de saldo
+### Consulta del saldo
 ```php
 // Returns the sum of entries with 'cleared' and 'reserved' statuses only.
 $balance = Ledger::get_balance($vendor_id);
 ```
 
-### Crear una solicitud de liquidación
+### Crear una solicitud de pago al proveedor
 ```php
 // PayoutService::request_payout()
 // 1. Minimum limit (mhmrentiva_min_payout_amount) is checked.
@@ -102,8 +112,8 @@ $balance = Ledger::get_balance($vendor_id);
 
 | Hook | Disparador | Destinatario |
 |---|---|---|
-| `mhmrentiva_payout_approved` | Cuando la liquidación se aprueba de forma atómica. | Vendedor |
-| `mhmrentiva_payout_rejected` | Cuando el administrador rechaza la liquidación. | Vendedor |
+| `mhmrentiva_payout_approved` | Cuando el pago al proveedor se aprueba de forma atómica. | Vendedor |
+| `mhmrentiva_payout_rejected` | Cuando el administrador rechaza el pago al proveedor. | Vendedor |
 
 ## Resumen de la sección
 - La tabla del libro mayor utiliza una arquitectura `APPEND-ONLY`.
@@ -113,6 +123,7 @@ $balance = Ledger::get_balance($vendor_id);
 ## Registro de cambios
 | Fecha | Versión | Nota |
 |---|---|---|
-| 18.11.2026 | Pro 6.5.0 | Documentado: la comisión se abona al propietario del vehículo, los reembolsos se aplican contra el abono original y no se registra ninguna fila para la flota propia del sitio. |
-| 23.04.2026 | 4.27.2 | Se añadió la traducción al inglés. |
-| 19.03.2026 | 4.21.2 | Se añadieron detalles del motor Model B, las transacciones atómicas y el aislamiento SaaS. |
+| 01.12.2026 | Pro 6.7.0 | Abono registrado por cada pedido pagado al pasar a Procesando; documentado el estado `held`. |
+| 18.11.2026 | Pro 6.5.0 | Documentado: comisión abonada al propietario del vehículo, reembolsos contra el abono original y ninguna fila para la flota propia del sitio. |
+| 23.04.2026 | 4.27.2 | Añadida la traducción al inglés. |
+| 19.03.2026 | 4.21.2 | Añadidos detalles del motor Model B, las transacciones atómicas y el aislamiento SaaS. |

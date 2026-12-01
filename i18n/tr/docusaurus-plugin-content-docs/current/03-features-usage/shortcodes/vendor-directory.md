@@ -25,7 +25,7 @@ Bu sayfa Bayi Dizini modülünü belgeler — `/vendors/` (EN) / `/bayiler/` (TR
 - Frontend kullanım (kısa kod / Gutenberg bloğu / Elementor widget'ı)
 - Filtre UI'ı (şehir, rozet, minimum puan, sıralama)
 - Pagination
-- Attribute referansı (8 attribute)
+- Attribute referansı (9 attribute)
 - Schema.org `ItemList` + `BreadcrumbList` JSON-LD
 - Cache stratejisi (30dk transient + prefix-wildcard invalidation)
 - Geliştirici uzantı noktaları (5 filter hook + `seo_disable` kill switch)
@@ -109,8 +109,8 @@ Varsayılan filtre bar'ı yatay bir dört `<select>` dropdown satırı + "Uygula
 | Kontrol | Query parametresi | Seçenekler |
 | :--- | :--- | :--- |
 | Şehir | `city` | Tüm şehirler (bayi merkezi ∪ araç teslim noktası, distinct) |
-| Rozet | `badge` | Tümü / Doğrulanmış bayiler / Yeni bayiler |
-| Minimum puan | `min_rating` | Tüm puanlar / 3+ ★ / 4+ ★ / 5 ★ |
+| Rozet | `badge` | Tüm bayiler / Sadece doğrulanmış / Sadece yeni |
+| Minimum puan | `min_rating` | Tüm puanlar / 3+ yıldız / 4+ yıldız / 5 yıldız |
 | Sıralama | `sort` | Puanı en yüksek (varsayılan) / En yeni / A → Z |
 
 Mobilde (≤600px) filtre bar'ı iki butona daralır ("Filtre (N)" + "Sırala") ve native bir `<details>` elementi üzerinden tam-ekran sheet açılır — yine JS gerektirmez.
@@ -119,13 +119,17 @@ Mobilde (≤600px) filtre bar'ı iki butona daralır ("Filtre (N)" + "Sırala") 
 
 Varsayılanın rating-DESC olmasının sebebi en güçlü bayileri öne çıkarmasıdır. Puanı olmayan (veya aynı puanlı) bayiler `user_registered` DESC ile tiebreak'lenir — aynı puanda yeni hesaplar eski hesapların üstüne çıkar; taze bir pazaryeri durağan hissetmez.
 
+## Dizin ne gösterir
+
+Her kart bayinin fotoğrafını, adını, şehrini ve araç sayısını, **Doğrulanmış bayi** ya da **Yeni bayi** etiketini, yorum sayısıyla puanı ve **Profili görüntüle →** bağlantısını gösterir. Izgaranın altındaki bir not rozeti açıklar: *"Doğrulanmış bayi" rozeti en az N gündür bayi olan, en az N güven puanı ve en az N tamamlanmış kiralaması bulunan firmalara verilir; henüz ulaşamayanlar "Yeni bayi" olarak gösterilir* (varsayılanlar 180 gün, 80 ve 10; **Ayarlar > Bayi Pazar Yeri** altından değiştirilir). Bağlantı verilebilmesi için bayinin genel bir profil adresi olmalıdır; olmayan bayi düz kart olarak gösterilir.
+
 ## Pagination
 
-Klasik sayfa-numarası pagination — `?paged=N` query parametresi, AJAX yok. Varsayılan 12/sayfa (masaüstünde 4 sütun × 3 satır, tablette 2 × 6, mobilde 1 × 12). `.current` selector'ı `.mhm-vendor-directory-pagination` altına scope'lanmıştır; tema `.current` kuralları stillendirmeyi hijack edemez (regression test'leriyle [v4.38.1](/blog/rentiva-v4.38.1-release)'den itibaren doğrulanır).
+Klasik sayfa-numarası pagination (önceki ve sonraki düğmeleri ile *Sayfa 1 / 3*) — `?paged=N` query parametresi, AJAX yok. Varsayılan 12/sayfa (masaüstünde 4 sütun × 3 satır, tablette 2 × 6, mobilde 1 × 12). `.current` selector'ı `.mhm-vendor-directory-pagination` altına scope'lanmıştır; tema `.current` kuralları stillendirmeyi hijack edemez (regression test'leriyle [v4.38.1](/blog/rentiva-v4.38.1-release)'den itibaren doğrulanır).
 
 ## Attribute referansı
 
-8 attribute kanonik snake_case (kısa kod kullanır) ve camelCase alias (blok/widget kullanır) formatlarını kabul eder.
+9 attribute kanonik snake_case (kısa kod kullanır) ve camelCase alias (blok/widget kullanır) formatlarını kabul eder.
 
 | Attribute | Varsayılan | Tip | Amaç |
 | :--- | :--- | :--- | :--- |
@@ -134,6 +138,7 @@ Klasik sayfa-numarası pagination — `?paged=N` query parametresi, AJAX yok. Va
 | `show_filter_bar` | `yes` | bool | Grid üstüne filtre bar'ını render et. |
 | `show_breadcrumb` | `yes` | bool | Eklenti `Anasayfa › Bayiler` breadcrumb'ını render et (aktif SEO eklentisi varsa otomatik devre-dışı — bkz. Schema/SEO). |
 | `show_pagination` | `yes` | bool | Grid altına sayfa-numarası nav'ını render et. |
+| `show_heading` | `no` | bool | Sayfanın kendi **Bayiler** başlığını ve yanında **Bayi olun** düğmesini gösterir (düğme başvuru formuna götürür ve yalnızca başvurabilecek ziyaretçilere görünür). Otomatik `/bayiler/` sayfası bunu açar. |
 | `empty_message` | boş | string | "Bu kriterlere uyan bayi bulunamadı." metnini override et (filtre-sonucu boş dalı). |
 | `class` | boş | string | Wrapper'a ek CSS class(lar)ı. Birden fazla token kabul; her biri ayrı sanitize. |
 | `id` | boş | string | Wrapper element'i üzerinde DOM id. `sanitize_html_class()` ile sanitize. |

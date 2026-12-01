@@ -26,8 +26,18 @@ This page describes how the `CommissionBridge` component manages the data flow b
 The bridge operates by monitoring the following critical WooCommerce events:
 
 - **`woocommerce_payment_complete`**: Fired when payment is successfully completed.
+- **`woocommerce_order_status_processing`**: Fired when an order moves to Processing. The commission is written here, as soon as the money is there.
 - **`woocommerce_order_status_completed`**: Fired when an order is marked complete, manually or automatically.
+- **`woocommerce_order_status_changed`**: Used to hold a credit when a paid order stops being paid.
 - **`woocommerce_order_refunded`**: Used to create a Reverse Entry for refund operations.
+
+### When the commission is written
+
+A credit is written for **every paid order** of a booking on a vendor's vehicle (deposit, remainder, price change), each with its own UUID, when the order is Processing, Completed or Refunded. Payment methods listed in the filter `mhmrentiva_pro_unpaid_processing_methods` (default `array( 'cod' )`, cash on delivery) reach Processing before the money is taken, so their commission is written only when the order is **Completed**.
+
+### Held credits
+
+If a paid order moves to `cancelled`, `on-hold`, `pending` or `failed` without a full refund, no reversal row is written. The credit's ledger status becomes `held`, which no balance, pending figure, earnings total or payout counts, and the clearing job skips. An administrator notice (**Release the commission**, **Refund the order**, **Open the order**) decides it; a full refund through WooCommerce releases the hold once its refund rows cancel the credit. An order that holds a booking paid online together with other items cannot be attributed: no credit is written and the notice offers **Close without commission**.
 
 ---
 
@@ -84,5 +94,6 @@ As soon as a financial entry is written to the Ledger, `MetricCacheManager` is t
 ## Changelog
 | Date | Version | Note |
 |---|---|---|
+| 01.12.2026 | Pro 6.7.0 | Commission written at Processing for every paid order; held credits. |
 | 23.04.2026 | 4.27.2 | English translation added. |
 | 19.03.2026 | 4.21.2 | Page updated with Refund logic and Idempotency details. |

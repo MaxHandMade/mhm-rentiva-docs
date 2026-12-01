@@ -22,7 +22,7 @@ Bu sayfa, Transfer results modülü konusunu teknik ve operasyonel açıdan stan
 - Özellikler
 - Geliştirici Notları
 
-Transfer results modülü, Rentiva platformundaki **transfer** süreçlerini yönetmek ve kullanıcılara sunmak için tasarlanmıştır.
+Transfer sonuçları modülü, bir ziyaretçinin [arama formuyla](./transfer-search.md) aradığı transferi yapabilecek araçları listeler.
 
 ## Kullanım
 
@@ -44,8 +44,27 @@ Aşağıdaki parametreler kısa kod içerisinde kullanılabilir:
 
 | Parametre | Varsayılan | Açıklama |
 | :--- | :--- | :--- |
-| - | - | Bu kısa kod parametre almaz. |
+| `layout` | `list` | `list` satır başına bir geniş kart, `grid` birden çok kart gösterir. Ziyaretçiler **Liste** ve **Izgara** düğmeleriyle geçiş yapabilir. |
+| `columns` | `2` | Izgara görünümünde satırdaki kart sayısı (1 ile 4 arası). |
+| `order` | `asc` | `asc` en ucuzu, `desc` en pahalıyı başa koyar. Sayfa bu sırayla açılır, yüklenirken yeniden sıralanmaz. |
+| `show_price` | `1` | Her kartta fiyat. |
+| `show_booking_button` | `1` | **Seç** düğmesi. |
+| `show_passenger_count` | `1` | Her kartta "En fazla N yolcu". |
+| `show_luggage_info` | `1` | Her kartta bagaj kapasitesi. |
+| `show_route_info` | `1` | Her kartta mesafe. |
+| `show_vehicle_details` | `1` | Her kartta süre. |
+| `show_favorite_button`, `show_compare_button` | `1` | Favori ve karşılaştır düğmeleri. |
+| `show_summary_route`, `show_summary_date`, `show_summary_pax` | `1` | Arama özetinde güzergâh, tarih ve saat, kişi ve bagaj sayısı. |
 
+## Sayfanın gösterdikleri
+
+- **Aramanız:** Güzergâh, tarih ve saat, kişi ve bagaj sayısı; arama formuna dönen bir **Aramayı değiştir** bağlantısı.
+- **Araç türü:** Bir süzgeç satırı (**Tümü** ve her araç türü) ve güzergâhtaki araç sayısı.
+- **Sırala:** **Fiyat: düşükten yükseğe**, **Fiyat: yüksekten düşüğe** ya da **Kapasite: en büyük önce**.
+- **Liste ya da ızgara:** Her araç; fotoğrafı, türü, kapasitesi, bagajı ve süresiyle ayrı bir karttır; **Toplam** fiyat gösterilir. Birden çok kişi seyahat ediyorsa kişi başı fiyat da görünür. Telefonda kart; fiyatı, favori düğmesini ve **Seç** düğmesini tek satırda gösterir.
+- **Bayi satırı:** Bir bayiye ait araçta **Bayi** etiketi, bayinin adı (bayi profiline bağlantı) ve varsa puanı bulunur.
+- **Seç:** **Yolculuğunuzu tamamlayın** penceresini açar (havalimanı alışı için uçuş numarası, ek hizmetler ve toplam); ardından transferi sepete ekler. Bkz. [VIP Transfer](../vip-transfer.md).
+- **Sonuç yoksa:** "Transfer bulunamadı" ve bir **Aramayı değiştir** düğmesi.
 
 ## Özellikler
 
@@ -60,13 +79,14 @@ Aşağıdaki parametreler kısa kod içerisinde kullanılabilir:
 
 ## Geliştirici Notları
 
-- **HTML Yapısı:** Tüm kapsayıcılar `.mhm-rentiva-transfer-results-wrapper` sınıfı ile başlar.
+- **HTML Yapısı:** Sayfa, `.rvs-transfer-results` sınıfına sahip bir öğeyle sarılır; her araç kartı `.rvs-transfer-card` sınıfını kullanır.
 - **Özelleştirme:** CSS değişkenleri (`--mhm-color-primary` vb.) global `css-variables.css` dosyasından miras alınır.
 
 ## Bölüm Sonu Özeti
-- Transfer results sayfası, tekil referans başlıklarıyla standart dokümantasyon yapısına alınmıştır.
+- Sonuç sayfası her araç için bir kart, bir tür süzgeci, sıralama, liste ya da ızgara görünümü ve bayi satırı gösterir.
 
 ## Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 |---|---|---|
+| 01.12.2026 | Pro 6.7.0 | Sonuç sayfası yeniden çizildi: güzergâh özeti, tür süzgeci, sıralama, liste ve ızgara, bayi satırı; parametreler listelendi. |
 | 19.03.2026 | 4.21.0-docs | Sayfa alfabetik olarak sıralandı ve görsel yer tutucusu eklendi. |

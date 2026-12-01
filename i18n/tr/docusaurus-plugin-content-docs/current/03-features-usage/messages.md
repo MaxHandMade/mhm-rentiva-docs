@@ -12,83 +12,118 @@ Lite sürümünün parçası değildir; Lite'ın yanına kurulu Pro ve geçerli 
 Tam ayrım için: [Sürümler — Lite ve Pro farkı](/docs/). Pro'yu edinmek için: [wpalemi.com/rentiva](https://wpalemi.com/rentiva/).
 :::
 
-:::info React SPA (v4.40.0'dan beri)
-Mesajlar yönetici sayfası v4.40.0 sürümünde tam bir **React SPA**'ya taşındı (CSS rötuşları v4.41.0'da tamamlandı). 6 React bileşeninin tamamı `build/admin/messages.js` üzerinden sunulur. Sayfa, PHP tam sayfa render'ı olmadan yüklenir — veri `/wp-json/mhm-rentiva/v1/messages/*` REST uç noktaları üzerinden çekilir. Eski PHP render metotları kaldırıldı.
-:::
-
-Mesajlaşma Sistemi, kiralama öncesi veya sonrası müşterilerinizle doğrudan ve güvenli iletişim kurmanızı sağlayan merkezi bir destek hattıdır. **MHM Rentiva > Mesajlar** menüsü üzerinden tüm gelen talepleri yönetebilirsiniz.
-
----
-
-## 📩 Mesaj Listesi ve Filtreleme
-
-Gelen kutusu, taleplerin aciliyetine ve türüne göre organize edilmiştir. Liste şu ana kolonları içerir:
-
-- **Konu & Etiketler:** "Yeni" (YENİ) mesajlar turuncu etiketle vurgulanır.
-- **Öncelik:** "Normal", "Önemli" veya "Acil" olarak belirlenmiş aciliyet seviyesi.
-- **Kategori:** Mesajın konusu (Genel, Rezervasyon, Ödeme, Teknik Destek vb.; listeyi [Mesaj Ayarları](../02-core-configuration/message-settings.md) sayfasından yönetirsiniz).
-- **Durum:** "Beklemede", "Cevaplandı" veya "Kapalı" durum takibi.
+Mesajlar; müşterileriniz, bayileriniz ve sizin aranızdaki yazışmalardır. Müşteri **Hesabım > Mesajlar** sayfasından, bayi bayi panelinin **Mesajlar** sekmesinden yazar; her şeyi **Rentiva > Mesajlar** altında okur ve yanıtlarsınız. Menü öğesindeki sayı kaç yazışmanın okunmadığını gösterir.
 
 :::note İletişim formundan gelen mesajlar
-Ziyaretçilerin sitenizdeki [iletişim formu](./shortcodes/contact.md) üzerinden gönderdiği mesajlar ayrı bir listedir: **MHM Rentiva > İletişim iletileri**. Seçilen rezervasyon mesajda görünür, tür süzgeci formdaki türlerle aynıdır; formun spam koruması ve **Spam** süzgeci de orada bulunur.
+Ziyaretçilerin sitenizdeki [iletişim formu](./shortcodes/contact.md) üzerinden gönderdiği mesajlar ayrı bir listedir: **Rentiva > İletişim iletileri**. Seçilen rezervasyon mesajda görünür, tür süzgeci formdaki türlerle aynıdır; formun spam koruması ve **Spam** süzgeci de orada bulunur. Bu sayfa, giriş yapmış müşteri ve bayilerin yazışmalarını anlatır.
 :::
 
 ---
 
-## 💬 İletişim ve Yanıt Akışı
+## Müşterinin sorusu kime gider {#who-gets-a-customers-question}
 
-Bir mesaj tıkladığınızda açılan detay sayfası, müşteriyle olan diyaloğu bir "Thread" (İleti Dizisi) yapısında sunar:
+Müşteri kime yazacağını seçmez; bunu site belirler:
 
-1.  **Müşteri Kimliği:** Mesajı gönderen kişinin kullanıcı adı ve e-posta adresi en üstte yer alır.
-2.  **Mesaj İçeriği:** Müşterinin gönderdiği asıl metin ve gönderim zamanı (Örn: "3 hafta önce").
-3.  **Cevapla Butonu:** Admin panelinden müşteriye anında yanıt yazmanıza olanak tanır.
+- **Bir bayinin aracı** ya da **bir bayinin profili** hakkındaki soru o bayiye gider. Yazışmayı siz de görür ve içine yazabilirsiniz.
+- **Sitenin kendi aracı** hakkındaki soru ve **genel sorular** size gelir.
+- Bir **rezervasyon** hakkındaki soru, kiralanan aracın bayisine; araç sitenin kendisine aitse size gider.
 
-<div style={{ border: '1px solid #e5e7eb', padding: '20px', borderRadius: '8px', background: '#f9fafb', marginBottom: '20px' }}>
-  <strong>📸 GÖRSEL: MESAJ DETAYLARI VE YANIT AKIŞI</strong><br/>
-  <em>mhm-rentiva-message-details-reply</em>
-</div>
+Bütün soruların size gelmesini isterseniz: **Rentiva > Mesajlar** sayfasında **Mesaj ayarları**'nı açın, **Müşteri soruları** sekmesinde **Site yönetimine**'yi seçin. Bkz. [Mesaj Ayarları](../02-core-configuration/message-settings.md#customer-questions). Bayi pazar yeri kapalıysa bütün sorular size gelir.
 
----
-
-## ⚙️ Teknik Yönetim ve Rezervasyon İlişkilendirme
-
-Mesaj düzenleme ekranı, operasyonel bağlamı korumak için kritik bir özelliğe sahiptir: **Rezervasyon Derneği.**
-
-- **Kategori ve Durum Değişimi:** Mesajın türünü ve sürecini (Örn: Beklemede'den Cevaplandı'ya) admin manuel olarak güncelleyebilir.
-- **Rezervasyonla İlişkilendirme (Booking Mapping):** Gelen mesajı mevcut bir rezervasyon numarasına (#3037 gibi) bağlayabilirsiniz. Bu sayede, rezervasyon detaylarına baktığınızda o işlemle ilgili tüm geçmiş yazışmaları görebilirsiniz.
+Mesajlaşmayı daha önce kullanan bir site güncellenince bir bildirim, müşteri sorularının artık bayiye gittiğini bir kez söyler; **Ayarla** ayara götürür, **Kapat** bildirimi kapatır.
 
 ---
 
-## 📱 Mobil Duyarlı (v4.48.0+)
+## Mesajlar ekranı
 
-Mesaj tablosu küçük ekranlarda (≤782px) **yığılmış kart düzenine** geçer. Sütun başlıkları CSS `attr(data-label)` ile satır içi enjekte edilir — yatay kaydırma yok. İleti dizisi görünümü de dikey olarak yığılır.
+En üstte üç sayı görünür: **Yanıt bekleyen**, **Okunmamış** ve **Toplam yazışma**. Liste altında iki yolla daraltılır.
 
----
+**Kutular** (bayi pazar yeri açıkken görünür) yazışmaları kiminle olduğuna göre ayırır:
 
-## React Bileşenleri (v4.40.0+)
-
-| Bileşen | Amaç |
+| Kutu | İçindekiler |
 | :--- | :--- |
-| `MessagesPage` | Kök — liste görünümü + ileti dizisi görünümü + ayarlar görünümü |
-| `MessageTable` | Sıralanabilir, filtrelenebilir mesaj gelen kutusu |
-| `ThreadView` | Yanıt formlu sohbet baloncuğu ileti dizisi |
-| `SettingsView` | Kategori ve durum yönetimi |
+| **Tümü** | Bütün yazışmalar. |
+| **Kendi araçlarım** | Kendi araçlarınız ve rezervasyonlarınız hakkındaki sorular. |
+| **Genel sorular** | Bir araçla ilgili olmayan sorular. |
+| **Bayi yazışmaları** | Bir müşteri ile bir bayi arasındaki yazışmalar. |
+| **Bildirilenler** | Bir müşterinin ya da bayinin size bildirdiği yazışmalar. |
+| **24 saattir yanıtsız** | 24 saattir kimsenin yanıtlamadığı bayi yazışmaları. |
 
-**REST Ad Alanı:** `GET/POST /wp-json/mhm-rentiva/v1/messages/*`
+Listenin üstündeki bir satır, müşteri sorularının şu anda nereye gittiğini söyler; **Değiştir** bağlantısı ayara götürür.
+
+**Durum sekmeleri** (**Tümü**, **Beklemede**, **Cevaplandı**, **Kapalı**) listeyi daha da daraltır; arama kutusu ile kategori ve öncelik süzgeçleri ikisinin üstünde çalışır. Sütunlar: **Konu**, **Müşteri**, kutuya göre değişen bir sütun (kime gittiği, araç, rezervasyon, kategori ya da bayi), **Durum**, **Öncelik** ve **Son hareket**. Birkaç satırı işaretleyip **Toplu işlemler** ile durumlarını birlikte değiştirebilir ya da çöpe taşıyabilirsiniz.
+
+782 px ve daha dar ekranlarda her satır bir karta dönüşür.
+
+---
+
+## Bir yazışmayı okumak ve yanıtlamak
+
+Bir yazışmayı açınca bütün ileti dizisini, müşterinin bilgilerini ve ilgili rezervasyonu görürsünüz. Altta yanıtınızı yazarsınız; **Yanıtla ve kapat** tek adımda yanıtlar ve kapatır. Yan sütunda **Durum**, **Öncelik** ve **Kategori**'yi değiştirebilirsiniz; değişiklik hemen kaydedilir. Kapalı bir yazışma **Yazışmayı yeniden aç** ile yeniden açılır.
+
+Bir bayi yazışmasında yazdığınızı iki taraf da görür.
+
+### Bayi yazışması hakkında
+
+Bir müşteri ile bir bayi arasındaki yazışmada müşteriyi, bayiyi, aracı ve rezervasyonu adıyla gösteren bir **Bu konuşma hakkında** kutusu bulunur.
+
+- **İletişim bilgileri gizlenir.** Müşterinin o bayiyle onaylanmış, süren ya da tamamlanmış bir rezervasyonu olana kadar telefon numaraları, e-posta adresleri ve bağlantılar iletilerden karşı taraf için çıkarılır. Siz her zaman aslını görürsünüz: **Gizlenenleri göster** çıkarılanı vurgular, konu da yazıldığı haliyle görünür.
+- **Bildirimler.** İki taraftan biri bir yazışmayı size bildirebilir. Kutu her tarafın bildirdiğini gösterir; **Bildirimi kapat**, bildirime baktığınızı söyler. Yazışmanın kendisi olduğu gibi kalır.
+
+### Bayiyi uyarmak
+
+Bir bayi yazışmada kuralları çiğnerse aynı kutuda **Bayiyi uyar**'ı seçin. Açılan pencere bir **Neden** (müşteriyi site dışına yönlendirme, iletişim bilgisi paylaşma, kaba ya da saygısız dil, yanıltıcı bilgi veya diğer) ve en çok 500 karakterlik bir **Bayiye not** ister; bayinin şimdiden kaç uyarısı olduğunu ve kaçıncı uyarıda askıya almanın önerildiğini söyler. Aynı adımda müşterinin bildirimini de kapatabilirsiniz. Uyarıyı yalnızca bayi görür: bayi panelinde ve e-postayla; müşteri görmez. Etkin olmayan bir bayi için düğme devre dışıdır.
+
+Uyarılar, güven puanı ve bayiyi askıya alma için bkz. [Bayi Yönetimi](../05-vendor/vendor-management.md).
+
+---
+
+## 24 saatlik hatırlatma
+
+Bir müşterinin bayiye yazdığı mesaj 24 saattir yanıtsız kalırsa site, o yazışma için bayiye (hâlâ yazılabiliyorsa) ve size birer e-posta gönderir. Bekleme, sizinki de dahil herhangi bir yanıtla ya da yazışma kapanınca biter. Aynı yazışmalar **24 saattir yanıtsız** kutusunu doldurur.
+
+---
+
+## Müşteri ve bayi neler görür
+
+- **Müşteriler:** **Hesabım > Mesajlar** sayfası yazışma listesini ve açık yazışmayı yan yana gösterir (telefonda birer birer), bir **Yeni mesaj** düğmesi ve **Tümü**, **Bayiler** ve **Site yönetimi** süzgeçleri vardır. Bir yazışmanın içinde müşteri yanıt yazabilir, **Yöneticiye bildir** ile bildirebilir ve konuşmayı kapatabilir. Bkz. [Hesap mesajları](./shortcodes/messages.md).
+- **Bayiler:** bayi panelinde **Yanıt bekliyor**, **Tümü** ve **Site yönetimi** süzgeçli bir **Mesajlar** sekmesi ve **Site yönetimine yaz** düğmesi bulunur. En az üç yanıttan sonra bayinin genelde ne kadar sürede yanıtladığı da gösterilir.
+- **Bu araç hakkında soru sor:** araç sayfasında rezervasyon kutusunun altındaki bir satır kimin yanıtladığını söyler (bayinin adı, puanı ve genelde yanıtlama süresi ya da "Sorunuz mu var? Site yönetimi yanıtlar.") ve **Bu araç hakkında soru sor** soru formunu Hesabım'da açar. Giriş yapmamış ziyaretçiden önce giriş istenir, giriş sonrası forma dönülür. Müşterinin o araç hakkında açık bir yazışması varsa yeni form yerine o açılır.
+
+### Sınırlar
+
+| Kural | Değer |
+| :--- | :--- |
+| Müşteri başına yeni yazışma | saatte 5 |
+| Müşteri başına mesaj (yanıtlar dahil) | saatte 30 |
+| Bir mesajın uzunluğu | 2.000 karakter |
+| Bir bildirimin uzunluğu | 500 karakter |
+
+Aynı araç ya da rezervasyon hakkındaki ikinci soru açık yazışmaya eklenir. Bayinin yanıtları sınıra sayılmaz.
+
+---
+
+## E-postalar
+
+- Bir yazışmadaki yeni mesaj karşı tarafa, yani bayiye ya da müşteriye e-postayla bildirilir. O taraf yazışmayı okuyana ya da bir gün geçene kadar tek e-posta gider. E-postada metin vardır ama adres yoktur; yanıt, e-postayı yanıtlayarak değil sitede yazılır.
+- Bir bildirim her seferinde size gelir.
+- 24 saatlik hatırlatma bayiye ve size gider.
+
+Bu e-postaların metnini **Rentiva > Ayarlar > Bildirim şablonları** altında düzenleyebilirsiniz; bkz. [Bildirim Şablonları](../02-core-configuration/notification-templates.md).
 
 ---
 
 ### Bölüm Özeti
-- **Mesaj Filtreleme** ile destek taleplerini organize edin.
-- **Yanıt Akışı** ile müşteri memnuniyetini artırın.
-- **Rezervasyon İlişkilendirme** ile iletişim geçmişini operasyonel verilerle eşleştirin.
+- Müşteri ve bayiler Hesabım ile bayi panelinden yazar; her şeyi **Rentiva > Mesajlar** altında okursunuz.
+- Müşteri sorularının nereye gideceğini **Mesaj ayarları > Müşteri soruları** ile seçin.
+- İletişim bilgileri rezervasyon onaylanana kadar gizli kalır; bayiyi yazışmanın içinden uyarabilirsiniz.
+- Bir müşteri saatte 5 yeni yazışma açabilir ve 30 mesaj gönderebilir.
 
 ### Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
+| 01.12.2026 | Pro 6.7.0 | Müşteri ve bayi mesaj ekranları, altı yönetici kutusu, soru yönlendirme, bildirimler, uyarılar, sınırlar ve 24 saatlik hatırlatma. |
 | 11.05.2026 | 4.48.0 | Mesaj tablosu için mobil yığılmış düzen (≤782px). |
-| 11.05.2026 | 4.41.0 | CSS rötuşları tamamlandı. Ödemeler yönetici menüsü eklendi. |
-| 11.05.2026 | 4.40.0 | Tam React SPA geçişi. MessagesPage, MessageTable, ThreadView, SettingsView bileşenleri. |
+| 11.05.2026 | 4.40.0 | Mesajlar ekranının tam React SPA geçişi. |
 | 19.03.2026 | 4.21.2 | Mesaj dökümanı, yanıt akışı ve rezervasyon ilişkilendirme özellikleriyle gerçek arayüze göre güncellendi. |
 | 26.02.2026 | 4.21.0 | İlk sürüm oluşturuldu. |
-

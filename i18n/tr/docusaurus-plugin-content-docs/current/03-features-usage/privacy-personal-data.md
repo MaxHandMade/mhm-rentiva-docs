@@ -16,7 +16,7 @@ MHM Rentiva, WordPress'in kendi kişisel veri araçlarına bağlanır. Bir müş
 
 ## Kişisel Verileri Dışa Aktar
 
-Müşterinin e-posta adresini girin; dışa aktarma şunları toplar (WordPress hesabını WordPress'in kendi araçları, fatura alanlarını WooCommerce dışa aktarır):
+Müşterinin e-posta adresini girin; dışa aktarma şunları toplar (WordPress hesabını WordPress'in kendi araçları, fatura alanlarını WooCommerce dışa aktarır). Mesaj yazışmaları **Araçlar > Dışa aktar** ile alınan içerik dosyasında yer almaz; yalnız burada dışa aktarılır:
 
 | Grup | Neler dahil |
 | :--- | :--- |
@@ -24,8 +24,10 @@ Müşterinin e-posta adresini girin; dışa aktarma şunları toplar (WordPress 
 | **MHM Rentiva iletişim mesajları** | Tarih, tür, ad, e-posta, telefon, şirket, mesaj, onay, IP adresi, tarayıcı ve ek dosya adı. |
 | **MHM Rentiva e-posta günlüğü** | Gönderilen e-postaların tarihi ve konusu. |
 | **MHM Rentiva hesap bilgileri** | Telefon, adres, favori araçlar, karşılaştırılacak araçlar, son giriş ve etkinlik ile bildirim tercihleri (hoş geldin e-postası, rezervasyon bildirimleri, pazarlama e-postaları). |
-| **MHM Rentiva Pro mesajları (Pro)** | Kişinin mesaj yazışmaları. |
+| **MHM Rentiva Pro mesajları (Pro)** | Kişinin mesaj yazışmaları: konu, rezervasyon numarası ve her mesaj (kimin yazdığıyla: kişi, bayi ya da site) ile varsa kişinin site yönetimine bildirimi. Yazışma hesabın e-posta adresiyle, ayrıca silinmiş bir hesabın son adresiyle de bulunur. |
+| **MHM Rentiva Pro müşterilere yazılan iletiler (Pro)** | Bir bayinin müşterilere yazdıkları (tarihleriyle) ve bayinin kendi bildirimleri. |
 | **MHM Rentiva Pro bayi verileri (Pro)** | Bayi profili, tüm başvurular, tüm ödemeler (reddedilenler dahil, durumuyla) ve raporlar; sayfa sayfa. Banka hesabı (IBAN) yalnızca **son 4 hanesiyle** görünür. |
+| **MHM Rentiva Pro bayi uyarıları ve engeli (Pro)** | Sitenin bir bayiye verdiği uyarılar (neden, not, tarih, geldiği yazışma, bayinin ne zaman okuduğu ve ne zaman geri alındığı) ve bayilik iptal edilip engellendiyse engel kaydı (tarih, gerekçe). Engel kaldırıldıktan sonra kayıt adresle bulunur ve düz adresi göstermez. |
 | **MHM Rentiva Pro onay kayıtları (Pro)** | Gizlilik onayının ne zaman verildiği ya da geri çekildiği. |
 
 ---
@@ -38,8 +40,10 @@ Silme şu kurallara göre çalışır:
 - **İletişim mesajları, e-posta günlüğü ve uygulama günlüğü:** silinir.
 - **Hesap bilgileri:** Rentiva'nın hesap bilgileri silinir. WordPress kullanıcı hesabı **silinmez**; gerekirse **Kullanıcılar**'dan silin. Müşteri bir e-posta bildirimini **kapatmışsa** bu tercih korunur; böylece silinen hesap yeniden e-posta almaya başlamaz.
 - **Bağlı WooCommerce siparişleri** fatura bilgilerini WooCommerce gizlilik ayarınıza göre korur.
-- **Mesajlar (Pro):** kişinin yazışmaları, sizin yanıtlarınız dahil tümüyle silinir.
+- **Mesajlar (Pro):** kişinin yazışmaları, sizin yanıtlarınız dahil tümüyle silinir. Açık bildirimi olan bir yazışma, siz bildirimi kapatana kadar kalır; sonuç bunu söyler.
+- **Müşterilere yazılan iletiler (Pro):** bir bayinin yazışmaları müşterilerde kalır; kapatılır, bayinin adı ve iletişim bilgileri çıkarılır.
 - **Bayi verileri (Pro):** başvurular, ödemeler, defter ve raporlar yasal saklama için **tutulur**; sonuç bunu belirtir.
+- **Bayi uyarıları ve engeli (Pro):** uyarılar silinir ve bayinin güven puanı yeniden hesaplanır. Engel kaydı, engellenmiş bir adresin yeniden başvuru yapamaması için kötüye kullanımı önlemek amacıyla **tutulur**; sonuç bunu belirtir. Uyarılar o anda silinemezse sonuç silmeyi yeniden çalıştırmanızı ister.
 - **Onay kayıtları (Pro):** silinir. Sonuç ayrıca rapor önbelleklerindeki kopyaların 24 saat içinde yenilendiğini hatırlatır.
 
 ---
@@ -49,7 +53,7 @@ Silme şu kurallara göre çalışır:
 **Ayarlar > Gizlilik** altındaki politika rehberine Rentiva iki öneri ekler; kendi gizlilik politikanıza kopyalarsınız. Sitenize uyanları tutun ve saklama sürelerini kendinize göre düzenleyin:
 
 - **MHM Rentiva:** **Rezervasyonlar**, **İletişim formu**, **E-postalar ve günlükler** ve **Hesabınız** bölümleri; ayrıca Rentiva'nın veritabanı araçlarıyla alınan yedeklerin bu verileri içerdiği ve silme talebiyle değişmediği, eski yedekleri kendinizin silmesi gerektiği hatırlatması.
-- **MHM Rentiva Pro (Pro):** **Mesajlar**, **Bayiler** ve **Onay** bölümleri; ayrıca rapor önbelleklerinin müşteri adı ve e-posta kopyalarını en fazla 24 saat tuttuğu, `uploads/mhm-rentiva-exports/` içine kaydedilen rapor CSV dosyalarının otomatik silinmediği (artık gerekmediğinde silin) ve hangi personelin banka ya da belge bilgisine baktığını kaydeden yönetici denetim günlüğünün tutulduğu hatırlatması.
+- **MHM Rentiva Pro (Pro):** **Mesajlar** (bayinin müşterinin adını ve soyadının baş harfini görmesi ile iletişim bilgilerinin rezervasyon onaylanana kadar gizlenmesi dahil), **Bayiler** (uyarılar ve engel kaydı dahil) ve **Onay** bölümleri; ayrıca rapor önbelleklerinin müşteri adı ve e-posta kopyalarını en fazla 24 saat tuttuğu, `uploads/mhm-rentiva-exports/` içine kaydedilen rapor CSV dosyalarının otomatik silinmediği (artık gerekmediğinde silin) ve hangi personelin banka ya da belge bilgisine baktığını kaydeden yönetici denetim günlüğünün tutulduğu hatırlatması.
 
 ---
 
@@ -69,11 +73,12 @@ Kişisel veri dışa aktarma ve silme, politika rehberi metni ve Hesabım talepl
 ---
 
 ### Bölüm Özeti
-- **Araçlar > Kişisel Verileri Dışa Aktar / Sil** kullanın; Rentiva rezervasyonları, iletişim mesajlarını, e-posta günlüğünü, hesap bilgilerini ve uygulama günlüğünü (yalnız silme) ekler. Pro; mesajları, bayi verilerini ve onay kayıtlarını ekler.
+- **Araçlar > Kişisel Verileri Dışa Aktar / Sil** kullanın; Rentiva rezervasyonları, iletişim mesajlarını, e-posta günlüğünü, hesap bilgilerini ve uygulama günlüğünü (yalnız silme) ekler. Pro; mesajları, bayi verilerini, bayi uyarıları ve engel kayıtlarını ve onay kayıtlarını ekler.
 - Kapanmış rezervasyonlar anonimleştirilir, süren rezervasyonlar tutulur.
 - Politika rehberi bölümlerini gizlilik politikanıza kopyalayın.
 
 ### Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
+| 01.12.2026 | Pro 6.7.0 | Yazışmalar **Araçlar > Dışa aktar** dosyasında yok ve silinmiş hesabın son adresiyle bulunur; bayi uyarıları, engel kaydı ve müşterilere yazılan iletiler için dışa aktarıcı ve silici. |
 | 18.11.2026 | 6.4.0 / Pro 6.5.0 | Sayfa oluşturuldu: kişisel veri dışa aktarma ve silme, politika rehberi metni, Hesabım gizlilik denetimleri. |

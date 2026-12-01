@@ -1,24 +1,24 @@
 ---
 id: vendor-reports
-title: "Informes y apelaciones de vendedores"
+title: "Informes y recursos de vendedores"
 sidebar_label: "Informes de vendedores"
 sidebar_position: 12
 slug: /features-usage/vendor-reports
 ---
 
-![Versión](https://img.shields.io/github/v/release/MaxHandMade/mhm-rentiva?style=flat-square&label=version&color=blue) ![Pro](https://img.shields.io/badge/license-Pro-purple?style=flat-square) ![Actualizado](https://img.shields.io/github/release-date/MaxHandMade/mhm-rentiva?style=flat-square&label=last%20updated&color=orange)
+![Version](https://img.shields.io/github/v/release/MaxHandMade/mhm-rentiva?style=flat-square&label=version&color=blue) ![Pro](https://img.shields.io/badge/license-Pro-purple?style=flat-square) ![Updated](https://img.shields.io/github/release-date/MaxHandMade/mhm-rentiva?style=flat-square&label=last%20updated&color=orange)
 
 :::info Función Pro
-Esta página documenta una función del complemento **MHM Rentiva Pro**. No forma parte de la edición gratuita
-Lite de WordPress.org y requiere tener Pro instalado junto con Lite, además de una licencia válida.
+Esta página documenta una funcionalidad del complemento **MHM Rentiva Pro**. No forma parte de la edición gratuita
+Lite de WordPress.org y requiere tener Pro instalado junto a Lite, además de una licencia válida.
 Consulta [Ediciones — Lite frente a Pro](/docs/) para ver la división completa, o consigue Pro en [wpalemi.com/rentiva](https://wpalemi.com/rentiva/).
 :::
 
-:::info React SPA (desde v4.40.0)
-La página de administración de informes de vendedores se migró a una **SPA de React** en la v4.40.0 (Faz 6). Los datos se obtienen mediante endpoints REST `/wp-json/mhm-rentiva/v1/vendor-reports/*`. Componentes: `VendorReportsPage`, `FilterBar`, `ReportTable`, `DetailView`, `ActionForm`, `StatusBadge`. Los mensajes flash usan el patrón `window.mhmRentivaVendorReports.flash` (PHP `enqueue_assets()` lee `$_GET['updated']`/`$_GET['error']` antes de que `history.replaceState` elimine los parámetros).
+:::info SPA de React (desde la v4.40.0)
+La página de administración de Informes de vendedores se migró a una **SPA de React** en la v4.40.0 (Faz 6). Los datos se obtienen mediante endpoints REST `/wp-json/mhm-rentiva/v1/vendor-reports/*`. Componentes: `VendorReportsPage`, `FilterBar`, `ReportTable`, `DetailView`, `ActionForm`, `StatusBadge`. Los mensajes flash usan el patrón `window.mhmRentivaVendorReports.flash` (PHP `enqueue_assets()` lee `$_GET['updated']`/`$_GET['error']` antes de que `history.replaceState` elimine los parámetros).
 :::
 
-El sistema de informes de vendedores ofrece a los vendedores un canal estructurado para escalar incidencias al administrador de la plataforma y para apelar acciones automáticas (como las penalizaciones por retirada). Una tabla personalizada, un modal compartido, una página de administración: cinco contextos distintos lo activan. **Requiere una licencia Pro.**
+El sistema de informes de vendedores ofrece a los vendedores un canal estructurado para trasladar incidencias al administrador de la plataforma y recurrir acciones automáticas (como las penalizaciones por retirada). Una tabla personalizada, un modal compartido, una página de administración: cinco contextos distintos lo activan. **Requiere una licencia Pro.**
 
 Introducido en la [v4.35.0](/blog/rentiva-v4.35.0-release).
 
@@ -26,76 +26,60 @@ Introducido en la [v4.35.0](/blog/rentiva-v4.35.0-release).
 
 ## ¿Qué es un informe de vendedor?
 
-Un informe de vendedor es un mensaje estructurado de un vendedor al administrador de la plataforma. **No** es un mensaje dirigido al cliente y **no** es una reseña pública. El sistema admite cinco contextos distintos:
+Un informe de vendedor es un mensaje estructurado de un vendedor dirigido a ti, el administrador. **No** es un mensaje visible para el cliente ni **tampoco** una reseña pública. El sistema admite cinco contextos:
 
-| Contexto | Se usa para | Dónde está el activador |
+| Contexto | Se usa para | Dónde lo inicia el vendedor (panel del vendedor) |
 | :--- | :--- | :--- |
-| `booking` | Incidencias con clientes (no presentado, daños, disputa) | Botón "Sorun Bildir" en cada tarjeta de reserva del vendedor |
-| `mhmrentiva_vehicle` | Apelaciones contra un vehículo pausado/retirado | Botón "İtiraz Et" en la página de anuncios (solo en estados pausado/retirado) |
-| `vehicle_action` | Registro del motivo al retirar/pausar: suspende la penalización | El modal se abre automáticamente cuando el vendedor hace clic en Retirar o Pausar |
-| `penalty` | Apelar una entrada del libro contable de penalización ya aplicada | Botón "Appeal" en cada fila de la tabla del historial de puntuación |
-| `general` | "Yöneticiye Yaz": línea directa con el administrador | Enlace en el pie de cada página del panel del vendedor |
+| `booking` | Incidencias con clientes (no presentación, daños, disputa), o una reserva que el vendedor no puede atender | **Informar de un problema** en una fila de reserva y en la página **Detalles** de la reserva |
+| `mhmrentiva_vehicle` | Un cambio en un anuncio que el panel no permite editar (categoría, precio, fotos), o un problema con un anuncio pausado | **Informar de un problema** en una fila de anuncio, y en una fila pausada del historial de **Puntuación de confianza** |
+| `vehicle_action` | Motivo indicado al retirar o pausar: suspende la penalización | La ventana que se abre cuando el vendedor hace clic en **Retirar** o **Pausar** |
+| `penalty` | Recurrir una penalización ya cobrada | **Recurrir la penalización** en el historial de **Puntuación de confianza** |
+| `general` | Un mensaje libre para ti | **Escribir al administrador** en **Puntuación de confianza** y **Mi perfil** |
 
-Los cinco comparten la misma estructura de datos (una fila en `wp_mhmrentiva_vendor_reports`) y la misma interfaz de administración. Los efectos secundarios al resolverlos varían según el contexto.
+Los cinco comparten una misma estructura de datos (una fila en `wp_mhmrentiva_vendor_reports`) y la misma pantalla de administración. Un vendedor solo puede informar sobre su propio anuncio, una reserva de su propio vehículo o una penalización asignada a él.
 
 ---
 
 ## Flujo del vendedor: enviar un informe
 
-### Desde la tarjeta de reserva
+### Desde una reserva
+1. El vendedor abre **Reservas** en el panel del vendedor.
+2. Cada fila tiene **Informar de un problema** (la página **Detalles** de la reserva también lo tiene).
+3. Se abre una ventana con un título y una descripción (al menos 20 caracteres).
+4. Al enviarlo, el informe se guarda como `open` y se te envía un correo electrónico.
 
-1. El vendedor abre **Hesabım → Rezervasyonlar**
-2. Cada tarjeta de reserva tiene un botón "Sorun Bildir" junto a "Ver detalles"
-3. Clic → se abre un modal con los campos de título y descripción
-4. Enviar → el informe se guarda con `context_type=booking`, `context_id=<booking_id>`, `status=open`
-5. Se envía un correo electrónico al administrador de la plataforma
+### Retirar o pausar un anuncio
+Por defecto, retirar un anuncio cuesta puntos de confianza y registra una penalización en el libro de cuentas: un porcentaje de los ingresos mensuales medios del vendedor que aumenta con el número de retiradas en los últimos 12 meses (por defecto 10 %, 25 % y 50 %, en **Ajustes > Mercado de vendedores > Ajustes de penalización por retirada**). El vendedor puede explicar el motivo:
 
-### Retirar un vehículo (la ampliación de la Not 2)
+1. En **Mis anuncios**, el vendedor hace clic en **Retirar** (o **Pausar**).
+2. La ventana muestra el coste: las retiradas hasta la fecha, la penalización, la puntuación de confianza antes y después, y el periodo de espera antes de volver a publicar.
+3. El motivo es opcional. **Vacío:** el vendedor acepta la penalización. **Al menos 20 caracteres:** es un recurso, se guarda como informe `vehicle_action` y la penalización queda a la espera de tu decisión.
+4. En ambos casos, el anuncio se retira (o se pausa) de inmediato.
+5. Mientras el recurso esté abierto o en revisión, la penalización queda en suspenso. Si lo rechazas, se cobra la penalización; si lo aceptas, la penalización se anula y la retirada no cuenta.
 
-El flujo de retirada es el contexto con más consecuencias. De forma predeterminada, retirar un vehículo resta 10 puntos de la puntuación de fiabilidad del vendedor y escribe un cargo en el libro contable financiero (su importe depende del historial de retiradas del vendedor: la primera es gratuita y después es el 10 % / 25 % de los ingresos medios mensuales).
+Si un vendedor vuelve a retirar un anuncio mientras hay un recurso abierto, el nuevo motivo se añade al mismo informe; los importes se suman y tu decisión los cubre todos. La decisión se toma una sola vez: un informe cerrado no puede reabrirse. Un anuncio que el vendedor no puede retirar no tiene recurso. **Pausar** cuesta puntos de confianza pero no dinero, así que no hay ninguna penalización que recurrir.
 
-Con la v4.35.0, el vendedor puede indicar un motivo al retirar:
-
-1. El vendedor abre **Hesabım → İlanlar**
-2. Hace clic en "Çek" en un vehículo activo
-3. **Se abre el modal de registro del motivo** (sustituye al anterior cuadro de diálogo `confirm()` del navegador)
-4. El vendedor introduce un motivo: se requiere un mínimo de 20 caracteres
-5. Enviar → ocurren dos cosas en secuencia:
-   - Se crea un informe `vehicle_action` con `status=open`
-   - Se llama al AJAX de retirada
-6. Dentro de `VehicleLifecycleManager::withdraw()` se ejecuta el nuevo filtro `mhmrentiva_before_apply_penalty`. El callback `PenaltySuspensionHook` detecta el informe abierto y devuelve `false`. **Se omiten la deducción de puntuación y el cargo en el libro contable.**
-7. El vehículo sigue pasando a `withdrawn` (se establecen el estado de la entrada, los metadatos del ciclo de vida y la fecha de espera), pero la penalización económica queda suspendida a la espera de la revisión del administrador.
-
-El mismo flujo se aplica a las acciones de pausa.
-
-### Apelar una penalización pasada
-
-1. El vendedor abre **Hesabım → Güvenilirlik & Cezalar → Score History**
-2. Cada fila que representa una penalización (variación negativa vinculada a un vehículo) tiene un botón "Appeal"
-3. Clic → se abre el modal con el título prerrellenado con `Appeal: <event> on <vehicle>`
-4. Enviar → el informe se guarda con `context_type=penalty`, `context_id=<ledger_uuid>`
-
-Nota: actualmente, las apelaciones de penalizaciones no revierten la entrada aplicada en el libro contable; para ello hace falta el asistente de asientos compensatorios que llegará en la v4.36.0+. La resolución actualiza el estado del informe, envía un correo electrónico al vendedor y marca la apelación como aceptada a efectos de registro.
+### Recurrir una penalización cobrada
+En **Puntuación de confianza > Historial de puntuación y penalizaciones**, una penalización cobrada tiene **Recurrir la penalización**. El vendedor escribe el motivo y el informe se guarda como `penalty`. A continuación, la fila muestra el estado del recurso (**Abrir**, **En revisión**, **Resuelto**, **Rechazado**). Un recurso aceptado devuelve la penalización y el historial muestra *Recurso estimado*.
 
 ### Contactar con el administrador
-
-Cada página del panel del vendedor tiene un enlace "Yöneticiye Yaz" en el pie. Abre el modal con `context_type=general` (sin `context_id`) y permite al vendedor enviar un mensaje libre al administrador. Úsalo para sugerencias de funciones, preguntas sobre la cuenta o cualquier cosa que no encaje en ninguno de los otros cuatro contextos.
+**Escribir al administrador** (en **Puntuación de confianza** y **Mi perfil**) abre la ventana con el contexto `general` para un mensaje libre: sugerencias, preguntas sobre la cuenta o cualquier cosa que no encaje en los otros cuatro. Para conversar con el sitio, el vendedor también puede usar **Mensajes > Escribir a la administración**.
 
 ---
 
 ## Flujo del administrador: resolver un informe
 
-### Página de lista
+### Página de listado
 
-**Yönetim → MHM Rentiva → Bayi Raporları** abre una lista paginada filtrada por estado (predeterminado: `open`) y contexto. Columnas:
+**Rentiva > Informes de vendedores** abre un listado paginado filtrado por estado (por defecto: `open`) y contexto. Columnas:
 
 - ID del informe
-- Nombre e ID del vendedor
-- Etiqueta del contexto (Rezervasyon / Araç / Araç işlemi / Ceza itirazı / Genel)
+- Nombre del vendedor + ID
+- Etiqueta de contexto (Reserva / Vehículo / Acción sobre vehículo / Recurso de penalización / General)
 - Título (enlace al detalle)
 - Etiqueta de estado
 - Fecha de creación
-- Botón de acción (abrir detalle)
+- Botón de acción (Abrir detalle)
 
 ### Página de detalle
 
@@ -105,7 +89,7 @@ Al hacer clic en un informe se abre la vista de detalle con:
 - Estado, vendedor, contexto (con enlace a context_id si procede)
 - Fecha y hora de envío
 - Descripción completa en un bloque con estilo
-- Nota existente del administrador (si la hay)
+- Nota del administrador existente (si la hay)
 - Formulario de acción (solo para informes no finalizados):
   - Área de texto opcional para la nota del administrador
   - Tres botones de envío: **Marcar como resuelto**, **Rechazar**, **Marcar como en revisión**
@@ -114,23 +98,23 @@ Al hacer clic en un informe se abre la vista de detalle con:
 
 | Contexto | "Marcar como resuelto" | "Rechazar" |
 | :--- | :--- | :--- |
-| `booking` | Actualización del estado + correo electrónico al vendedor | Igual |
+| `booking` | Actualización de estado + correo electrónico al vendedor | Igual |
 | `mhmrentiva_vehicle` | Igual | Igual |
-| `vehicle_action` | **Sin efecto**: la penalización ya se suspendió en el momento de la retirada y el vendedor conserva su puntuación | **Se ejecuta `apply_deferred_penalty()`**: `ReliabilityScoreCalculator::update()` recalcula (la retirada figura en el estado, así que la puntuación baja) y `PenaltyRecorder::record_penalty()` escribe el cargo diferido en el libro contable |
-| `penalty` | (v4.36.0+: asistente de asientos compensatorios en el libro contable) | Sin efecto (la penalización ya está aplicada; el rechazo solo cierra la apelación) |
-| `general` | Actualización del estado + correo electrónico | Igual |
+| `vehicle_action` | La retirada no cuenta y la penalización retenida se anula | Se cobra la penalización retenida: la puntuación baja y se registra el cargo en el libro de cuentas |
+| `penalty` | La penalización se anula (un asiento compensatorio en el libro de cuentas) y el historial muestra *Recurso estimado* | La penalización se mantiene; el recurso se cierra |
+| `general` | Actualización de estado + correo electrónico | Igual |
 
 Ambas resoluciones envían al vendedor un correo electrónico (plantilla `vendor_report_resolved`) con la nota del administrador y el nuevo estado.
 
 ### Marcar como en revisión
 
-Establece `status=in_review`. La suspensión de la penalización sigue activa (in_review cuenta como "abierto" para el callback del filtro). No se envía correo electrónico al vendedor: es un indicador interno para la clasificación.
+Establece `status=in_review`. La suspensión de la penalización sigue activa (in_review cuenta como "abierto" para el callback del filtro). No se envía correo al vendedor: es un indicador interno para la clasificación.
 
 ---
 
 ## El filtro de penalización: `mhmrentiva_before_apply_penalty`
 
-Dos puntos de enganche del filtro envuelven la deducción de puntuación y la entrada del libro contable. Los plugins o temas pueden engancharse a este filtro para introducir motivos de suspensión adicionales, además de los informes de vendedores:
+Dos puntos de enganche de filtro envuelven la deducción de puntuación y el asiento en el libro de cuentas. Los plugins o temas pueden engancharse a este filtro para introducir motivos de suspensión adicionales, más allá de los informes de vendedores:
 
 ```php
 /**
@@ -148,7 +132,7 @@ add_filter('mhmrentiva_before_apply_penalty', function ($apply, $vehicle_id, $ve
 }, 20, 5);
 ```
 
-El propio `PenaltySuspensionHook` del plugin se registra con prioridad 10. Cualquier callback del filtro que devuelva `false` bloquea la penalización en esa ejecución del hook; un informe vendor_action abierto es solo uno de los múltiples motivos posibles.
+El propio `PenaltySuspensionHook` del plugin se registra con prioridad 10. Cualquier callback del filtro que devuelva `false` bloquea la penalización en esa ejecución del hook; un informe vendor_action abierto es solo uno de los varios motivos posibles.
 
 ---
 
@@ -161,19 +145,19 @@ Nueva tabla personalizada `{prefix}mhmrentiva_vendor_reports`:
 | `id` | BIGINT UNSIGNED AUTO_INCREMENT | Clave primaria |
 | `vendor_id` | BIGINT UNSIGNED | Indexada |
 | `context_type` | VARCHAR(20) | `booking` / `mhmrentiva_vehicle` / `vehicle_action` / `penalty` / `general` |
-| `context_id` | VARCHAR(64) | ID entero, UUID del libro contable o NULL |
+| `context_id` | VARCHAR(64) | ID entero, UUID del libro de cuentas o NULL |
 | `title` | VARCHAR(255) | |
-| `description` | LONGTEXT | Mínimo de 20 caracteres exigido en la capa de servicio |
+| `description` | LONGTEXT | Mínimo de 20 caracteres aplicado en la capa de servicio |
 | `status` | VARCHAR(20) | `open` / `in_review` / `resolved` / `rejected` |
 | `admin_note` | LONGTEXT | NULL hasta la primera acción del administrador |
 | `admin_user_id` | BIGINT UNSIGNED | NULL hasta la primera acción del administrador |
 | `created_at` | DATETIME | |
 | `updated_at` | DATETIME | |
-| `resolved_at` | DATETIME | Se establece cuando el estado pasa a uno final (resuelto/rechazado) |
+| `resolved_at` | DATETIME | Se establece cuando el estado pasa a uno final (resolved/rejected) |
 
 Índices: `vendor_id`, `context_type`, `context_id`, `status`, compuesto `(vendor_id, status)`, compuesto `(context_type, context_id, status)` (la ruta crítica de búsqueda de informes abiertos), `created_at`.
 
-Clase de migración: `src/Core/Database/Migrations/VendorReportsMigration.php`. Registrada en `DatabaseMigrator::run_migrations()`. `DatabaseMigrator::CURRENT_VERSION` se incrementó de 3.5.0 a 3.6.0 para lanzar la migración en las instalaciones existentes.
+Clase de migración: `src/Core/Database/Migrations/VendorReportsMigration.php`. Registrada en `DatabaseMigrator::run_migrations()`. `DatabaseMigrator::CURRENT_VERSION` se incrementó de 3.5.0 a 3.6.0 para activar la migración en instalaciones existentes.
 
 ---
 
@@ -181,14 +165,14 @@ Clase de migración: `src/Core/Database/Migrations/VendorReportsMigration.php`. 
 
 Todo el sistema de informes de vendedores está condicionado por `Mode::canUseVendorMarketplace()`. En los planes Lite:
 
-- El submenú de administración "Bayi Raporları" no se registra.
-- El gestor AJAX devuelve 403.
+- El submenú de administración **Informes de vendedores** no se registra.
+- El manejador AJAX devuelve 403.
 - El modal compartido no se encola.
-- El callback del filtro de penalización sigue registrado, pero siempre devuelve `apply` sin cambios (no hay informes abiertos porque los vendedores no pueden enviar ninguno).
+- El callback del filtro de penalización sigue registrado, pero siempre devuelve `apply` sin cambios (no hay informes abiertos porque los vendedores no pueden presentar ninguno).
 
-En la práctica, los vendedores de Lite retiran vehículos a la manera antigua: penalización directa, sin registro del motivo y sin vía de apelación. La actualización a Pro desbloquea el sistema completo.
+En la práctica, los vendedores de Lite retiran vehículos a la manera antigua: penalización directa, sin registro del motivo ni vía de recurso. La actualización a Pro desbloquea el sistema completo.
 
-Para probarlo en local, activa una licencia real en el sitio local: desde la 5.0.0 no existe ninguna constante ni ajuste que desbloquee Pro sin un token de licencia verificado.
+Para probarlo en local, activa una licencia real en el sitio local: desde la 5.0.0 no hay ninguna constante ni ajuste que desbloquee Pro sin un token de licencia verificado.
 
 ---
 
@@ -196,9 +180,9 @@ Para probarlo en local, activa una licencia real en el sitio local: desde la 5.0
 
 | Hook / Clase | Finalidad |
 | :--- | :--- |
-| `mhmrentiva_before_apply_penalty` | Filtro: condiciona la deducción de puntuación y la entrada del libro contable. Firma de 5 argumentos. |
+| `mhmrentiva_before_apply_penalty` | Filtro: condiciona la deducción de puntuación y el asiento en el libro de cuentas. Firma de 5 argumentos. |
 | `mhmrentiva_vendor_report_created` | Acción: se ejecuta después de guardar un informe. El subsistema de correo electrónico la escucha. 3 argumentos. |
-| `mhmrentiva_vendor_report_resolved` | Acción: se ejecuta después de que el estado cambie a uno final. 3 argumentos (report_id, vendor_id, new_status). |
+| `mhmrentiva_vendor_report_resolved` | Acción: se ejecuta después de que el estado pase a uno final. 3 argumentos (report_id, vendor_id, new_status). |
 | `VendorReportRepository` | API pública: `create()`, `find()`, `update_status()`, `find_by_vendor()`, `has_open_report_for()`, `reset_has_open_cache()` |
 | `VendorReportService` | API pública: `create_report()`, `resolve_report()`, `reject_report()` |
 
@@ -208,16 +192,16 @@ Para probarlo en local, activa una licencia real en el sitio local: desde la 5.0
 
 | Componente | Finalidad |
 | :--- | :--- |
-| `VendorReportsPage` | Raíz: orquestación de la vista de lista y la vista de detalle |
-| `FilterBar` | Controles de filtro de estado y contexto |
-| `ReportTable` | Lista de informes paginada y filtrable |
+| `VendorReportsPage` | Raíz: orquestación de la vista de listado + vista de detalle |
+| `FilterBar` | Controles de filtro por estado y contexto |
+| `ReportTable` | Listado de informes paginado y filtrable |
 | `DetailView` | Detalle completo del informe con información del vendedor y descripción |
 | `ActionForm` | Formulario Resolver / Rechazar / Marcar como en revisión con nota del administrador |
 | `StatusBadge` | Etiqueta de estado con código de colores (open / in_review / resolved / rejected) |
 
 **Endpoints REST:**
-- `GET /wp-json/mhm-rentiva/v1/vendor-reports` — lista paginada, filtrable por estado y contexto
-- `GET /wp-json/mhm-rentiva/v1/vendor-reports/{id}` — detalle de un único informe
+- `GET /wp-json/mhm-rentiva/v1/vendor-reports`: listado paginado, filtrable por estado y contexto
+- `GET /wp-json/mhm-rentiva/v1/vendor-reports/{id}`: detalle de un informe
 
 Todos los endpoints requieren la capacidad `manage_options`.
 
@@ -227,6 +211,7 @@ Todos los endpoints requieren la capacidad `manage_options`.
 
 | Fecha | Versión | Nota |
 | :--- | :--- | :--- |
+| 01.12.2026 | Pro 6.7.0 | Parte del vendedor reescrita para el panel del vendedor rediseñado: dónde se inicia cada informe, la ventana de retirada y pausa, los recursos, las decisiones aceptadas y rechazadas. |
 | 06.05.2026 | 4.40.0 | Migración completa a SPA de React. VendorReportsPage, FilterBar, ReportTable, DetailView, ActionForm, StatusBadge. Patrón de indicador flash mediante `window.mhmRentivaVendorReports.flash`. |
 | 23.04.2026 | 4.27.2 | Documentación sincronizada con la versión actual del plugin. |
 | 05.04.2026 | 4.35.0 | Versión inicial: se introduce el sistema de informes de vendedores. 5 contextos (booking, vehicle, vehicle_action, penalty, general), filtro de suspensión de penalizaciones, tabla personalizada en la base de datos. |
@@ -235,6 +220,6 @@ Todos los endpoints requieren la capacidad `manage_options`.
 
 ## Consulta también
 
-- [Notas de la versión v4.35.0](/blog/rentiva-v4.35.0-release) — introducción de la función
-- [Ciclo de vida del vehículo](./vehicle-lifecycle) — flujo de pausa/retirada/caducidad con el que se integra el contexto `vehicle_action`
-- [Solicitud de vendedor](./shortcodes/vendor-apply) — cómo se unen los vendedores al marketplace en primer lugar
+- [Notas de la versión v4.35.0](/blog/rentiva-v4.35.0-release): presentación de la función
+- [Ciclo de vida del vehículo](./vehicle-lifecycle): flujo de pausa/retirada/caducidad con el que se integra el contexto `vehicle_action`
+- [Solicitud de vendedor](./shortcodes/vendor-apply): cómo se unen los vendedores al mercado en primer lugar

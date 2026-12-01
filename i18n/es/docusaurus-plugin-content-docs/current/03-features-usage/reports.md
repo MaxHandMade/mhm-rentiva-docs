@@ -7,110 +7,112 @@ slug: /features-usage/reports
 ![Version](https://img.shields.io/github/v/release/MaxHandMade/mhm-rentiva?style=flat-square&label=version&color=blue) ![Pro](https://img.shields.io/badge/license-Pro-purple?style=flat-square) ![Updated](https://img.shields.io/github/release-date/MaxHandMade/mhm-rentiva?style=flat-square&label=last%20updated&color=orange)
 
 :::info Función Pro
-Esta página documenta una funcionalidad del complemento **MHM Rentiva Pro**. No forma parte de la edición gratuita
-Lite de WordPress.org y requiere tener Pro instalado junto a Lite, además de una licencia válida.
-Consulta [Ediciones — Lite vs Pro](/docs/) para ver la división completa, o consigue Pro en [wpalemi.com/rentiva](https://wpalemi.com/rentiva/).
+Esta página documenta una función del complemento **MHM Rentiva Pro**. No forma parte de la edición
+gratuita Lite de WordPress.org y requiere tener Pro instalado junto a Lite, además de una licencia válida.
+Consulta [Ediciones: Lite frente a Pro](/docs/) para ver la división completa, o consigue Pro en [wpalemi.com/rentiva](https://wpalemi.com/rentiva/).
 :::
 
-:::info SPA de React (desde la v4.37.x)
-La página de informes se migró a una **SPA de React con Chart.js** en la v4.37.x (Faz 1b). Todo el renderizado de gráficos y la obtención de datos se realizan en el lado del cliente mediante la API REST. Se eliminaron 9 archivos de informes heredados en PHP/JS. El filtro de fechas y los 5 componentes de pestañas son componentes de React.
+Informes convierte tus reservas en cifras y gráficos. Ábrelo desde **Rentiva > Informes**. Tiene cinco pestañas (Resumen, Ingresos, Reservas, Vehículos, Clientes) y un único control de **Periodo** que se aplica a todas ellas.
+
+:::caution Diferencia Lite / Pro
+La pantalla **Informes** viene con Rentiva Pro y se abre cuando tu licencia incluye la función de informes avanzados. Lite no tiene pantalla de Informes; el escritorio de Lite tiene sus propias tarjetas de estadísticas, su gráfico de ingresos y sus próximas operaciones.
 :::
 
-Los informes son el centro de análisis avanzado que convierte todos los datos operativos de MHM Rentiva en resultados financieros y estadísticos. Supervisa las tendencias de crecimiento y la eficiencia de tu negocio en **MHM Rentiva > Informes**.
-
-:::caution Diferencia entre Lite y Pro
-La pantalla **Informes** viene con Rentiva Pro y se abre cuando tu licencia incluye la función de informes avanzados (condición: `Edition::canUseAdvancedReports()`). Lite no tiene pantalla de informes; el escritorio de Lite tiene sus propias tarjetas de estadísticas, su gráfico de ingresos y sus próximas operaciones.
-:::
-
----
-
-## Métricas globales de rendimiento (widget de estadísticas)
-
-En la parte superior de la página se muestran, en una **cuadrícula de 2x2** enriquecida con iconos y colores, cuatro indicadores principales de rendimiento que se actualizan según el rango de fechas seleccionado:
-
-- **Total de reservas:** Todas las transacciones dentro del rango definido.
-- **Ingresos de este mes:** Facturación total del mes en curso (con el símbolo de moneda).
-- **Reservas activas:** Número de vehículos actualmente en uso (en poder del cliente).
-- **Tasa de ocupación (%):** El porcentaje de utilización de la capacidad de tu flota.
-
-:::info Nota técnica
-El widget de estadísticas se almacena en caché con el prefijo de clave de caché `mhmrentiva_dashboard_stats`. Todos los cálculos de fechas usan la zona horaria de WordPress (`wp_date`).
+:::info Las cifras pueden diferir de las de la 6.6.0
+Ahora varias cifras se calculan de otra forma (consulta [Cómo se calcula cada cifra](#how-figures-are-computed)). Para el mismo periodo, el promedio diario, la ocupación media, los días alquilados, los ingresos por vehículo y los clientes nuevos pueden diferir de lo que mostraba la 6.6.0. Las cifras nuevas son las correctas.
 :::
 
 ---
 
-## Pestañas de informes y detalles
+## El periodo
 
-MHM Rentiva te permite procesar los datos desde 5 perspectivas diferentes:
+El control de **Periodo** está junto a las pestañas. Elige **Últimos 7 días**, **Últimos 30 días**, **Últimos 90 días**, **Este año** o **Rango personalizado…** (elige **Desde** y **Hasta** y, después, **Aplicar**). La pantalla se abre con los últimos 90 días.
 
-### 1. Resumen
-Un resumen tipo "instantánea" de todos los informes. Presenta análisis de ingresos, reservas, clientes y vehículos en gráficos comparativos en una sola pantalla.
+- Un periodo es una serie de días naturales de tu sitio, **con el primer y el último día incluidos**.
+- La pestaña y el periodo elegidos se guardan en la dirección de la página, así que puedes guardar una vista en marcadores o compartir su enlace.
+- La primera tarjeta de la mayoría de las pestañas muestra la variación respecto al **periodo anterior**: el periodo de la misma duración inmediatamente anterior. Si nada contó como ingreso en ese periodo anterior, la tarjeta indica que no hay nada con qué comparar en lugar de mostrar un porcentaje.
+- Si no se hizo ninguna reserva en el periodo, el Resumen lo indica, te dice cuándo se hizo la primera reserva y ofrece **Volver a los últimos 90 días**.
 
-### 2. Informe de ingresos — Solo Pro
-Detalla tu salud financiera.
-- **Análisis de ingresos:** Media de ingresos diarios y ganancias totales.
-- **Tendencia de ingresos:** Gráficos de barras que muestran qué días de la semana (lun-dom) son más rentables. El formato de fecha se localiza mediante `date_i18n(get_option('date_format'))`.
-- **Conjunto de datos de cancelaciones:** Las reservas canceladas se reflejan en el gráfico como un conjunto de datos independiente con una línea discontinua roja.
-- **Detalles diarios:** Una lista transparente de ingresos fecha por fecha.
+## Las pestañas
 
-### 3. Distribución de reservas
-Analiza la distribución por estado de las reservas y las tasas de cancelación.
-- **Tasa de cancelación (%):** El porcentaje de reservas canceladas sobre el total de reservas.
-- **Distribución por estado:** Un desglose de las reservas confirmadas, pendientes, completadas y canceladas por número y porcentaje.
+- **Resumen:** tarjetas de Ingresos, Reservas (con el número de completadas y canceladas), Ocupación media y Clientes; ingresos mensuales, estado de las reservas, los cinco vehículos que más ingresan e ingresos por método de pago. Los enlaces llevan al informe completo de cada parte.
+- **Ingresos:** tarjetas de Ingresos totales, Promedio diario, Por reserva y Cancelado. Un gráfico de ingresos que puedes agrupar por **Día**, **Semana** o **Mes**, los ingresos por método de pago (con la cuota de cada método) y una tabla de ingresos cancelados por día.
+- **Reservas:** tarjetas de Reservas, Tasa de cancelación, Alquiler medio y Pendiente de aprobación; reservas por estado (cada recuento abre las reservas con ese estado), por día de la semana y por hora del día.
+- **Vehículos:** tarjetas de Vehículos, Ocupación media, Ingresos por vehículo con ingresos y El que más ingresa; una tabla de vehículos que se puede ordenar y en la que se puede buscar (filtro por categoría; reservas, días alquilados, ocupación, ingresos) y una tabla por categoría.
+- **Clientes:** tarjetas de Clientes, Alquilaron de nuevo, Gasto medio y Clientes nuevos; los clientes que más gastan, dos grupos por gasto y un resumen Nuevos / Alquilaron de nuevo. La pantalla muestra solo los nombres de los clientes: las direcciones de correo electrónico ya no se envían al navegador y la ruta REST de Informes no las devuelve.
 
-### 4. Informe de vehículos (rendimiento de vehículos)
-Mide qué vehículos o categorías generan más ingresos.
-- **Vehículos más populares:** Modelos con mayor número de alquileres.
-- **Número de alquileres frente a ingresos totales:** Ingresos totales generados por cada vehículo.
+### Gráficos y tablas
 
-### 5. Informe de clientes (análisis de clientes)
-Hace un seguimiento de la fidelidad de los clientes y de sus hábitos de gasto.
-- **Resumen de clientes:** Total de clientes, clientes recurrentes e importe medio de gasto.
-- **Ciclo de vida (LTV):** Visualiza en un gráfico la proporción de clientes nuevos frente a los recurrentes.
+Cada gráfico tiene un resumen en texto para lectores de pantalla, y **Mostrar como tabla**, debajo de él, abre las mismas cifras en forma de tabla.
 
 ---
 
-## Filtrado y exportación de datos
+## Cómo se calcula cada cifra {#how-figures-are-computed}
 
-- **Rango de fechas personalizado:** Selecciona las fechas de inicio y fin para realizar análisis históricos o de previsión.
-- **Actualización dinámica:** El calendario y los gráficos se recalculan al instante en cuanto se aplica un filtro.
+Definiciones breves, tal como las calcula ahora el plugin.
+
+**Qué cuenta como ingreso:** el precio total de las reservas con el estado **Confirmado** o **Completado**. Las reservas canceladas, reembolsadas, pendientes y no pagadas no son ingresos. Los ingresos se asignan al día en que **se hizo la reserva**, no al día de recogida.
+
+| Cifra | Definición |
+| :--- | :--- |
+| **Ingresos totales** | La suma de las reservas con ingresos hechas en el periodo. |
+| **Promedio diario** | Los ingresos totales divididos entre **todos los días del periodo**, incluidos los días sin ingresos. (La 6.6.0 dividía solo entre los días con ingresos). |
+| **Por reserva** | Los ingresos totales divididos entre el número de reservas con ingresos. |
+| **Cancelado** | El precio de las reservas canceladas hechas en el periodo. No se cuenta como ingreso. |
+| **Método de pago** | El método registrado en la reserva. Una reserva confirmada sin una vía de pago registrada aparece como **No registrado**. |
+| **Reservas** | Las reservas **hechas** en el periodo, sea cual sea su estado. |
+| **Tasa de cancelación** | Las reservas canceladas divididas entre todas las reservas hechas en el periodo. |
+| **Alquiler medio** | La duración media, en días, desde la recogida hasta la devolución. |
+| **Pendiente de aprobación** | Las reservas en estado Pendiente: a la espera de tu confirmación. |
+| **Días alquilados** (por vehículo) | Los días del periodo durante los que una reserva pendiente, confirmada, en curso o completada ocupa el vehículo. La estancia se recorta al periodo y cuenta cada día iniciado, así que **se cuenta el último día del periodo**. Las reservas canceladas y reembolsadas no ocupan ningún vehículo. |
+| **Ocupación** (por vehículo) | Los días alquilados divididos entre los días del periodo. |
+| **Ocupación media** | La ocupación media de **todos los vehículos publicados**, incluidos los que no se alquilaron nunca en el periodo. (La 6.6.0 los excluía). |
+| **Ingresos por vehículo** | Los ingresos de las reservas hechas en el periodo para ese vehículo. El total abarca todos los vehículos; ya no se detiene en 20. |
+| **Ingresos por vehículo con ingresos** | Los ingresos por vehículo divididos entre el número de vehículos que generaron algún ingreso en el periodo. |
+| **El que más ingresa** | El vehículo con más ingresos en el periodo. |
+| **Clientes** | Los clientes, contados por dirección de correo electrónico, con una reserva con ingresos hecha en el periodo. |
+| **Alquilaron de nuevo** | La proporción de esos clientes que hicieron **más de una** reserva con ingresos en el periodo. |
+| **Gasto medio** | El gasto total dividido entre el número de clientes. Las reservas canceladas no son gasto. |
+| **Clientes nuevos** | Los clientes cuya **primera** reserva con ingresos de la historia cae en el periodo. (La 6.6.0 también contaba a los clientes recurrentes). Un mismo cliente puede ser nuevo y haber alquilado de nuevo. |
+| **Grupos por gasto** | **Gasto alto**: gastaron 5.000 o más en el periodo; **Habitual**: gastaron desde 1.000 hasta 5.000. Los importes están en tu moneda y, por ahora, son fijos. |
+
+:::note Límite de la pestaña Clientes
+La pestaña Clientes se construye a partir de los 100 clientes que más gastaron en el periodo.
+:::
+
+:::info Eliminado
+La cifra de «distribución regional» siempre estaba vacía. Ya no se muestra y se elimina de los datos del informe en la 7.0.
+:::
+
+---
 
 <div style={{ border: '1px solid #e5e7eb', padding: '20px', borderRadius: '8px', background: '#f9fafb', marginBottom: '20px' }}>
-  <strong>IMAGEN: PANELES DE INFORMES Y ANÁLISIS</strong><br/>
+  <strong>IMAGEN: PANELES DE INFORMES Y ANALÍTICA</strong><br/>
   <em>mhm-rentiva-reports-all-tabs</em>
 </div>
 
 ---
 
 ### Resumen de la sección
-- Obtén una radiografía de tu negocio con el **Resumen**.
-- Identifica los segmentos más rentables con los **informes de ingresos/vehículos**.
-- Desarrolla estrategias de fidelización con los **informes de clientes**.
+- Un único control de **Periodo** controla todas las pestañas; la primera tarjeta de la mayoría de las pestañas compara con el periodo anterior.
+- Los ingresos son las reservas en estado Confirmado y Completado, asignadas al día en que se hicieron.
+- Los gráficos tienen un resumen para lectores de pantalla y una versión en tabla.
 
-## Componentes de React (v4.37.x+)
+## Para desarrolladores
 
-| Componente | Finalidad |
-| :--- | :--- |
-| `ReportsPage` | Raíz — estadísticas de cabecera + navegación por pestañas + filtro de rango de fechas |
-| `BookingsTab` | Gráfico de distribución de reservas + tabla de estados |
-| `RevenueTab` | Gráfico de barras de ingresos (Chart.js) + lista de detalle diario |
-| `VehiclesTab` | KPI de rendimiento de vehículos + tabla de vehículos principales |
-| `CustomersTab` | Gráfico del ciclo de vida de clientes + métricas de resumen |
-
-**Filtro de fechas:** Se apila verticalmente en móviles (≤782px) — clase `.mhm-reports__date-filter`.
-
-**Espacio de nombres REST:** `GET /wp-json/mhm-rentiva/v1/reports/*`
+La pantalla es una página de React. Sus datos proceden de `GET /wp-json/mhm-rentiva/v1/reports` (parámetros `tab`, `start_date`, `end_date`; `manage_options` es obligatorio). El bloque `kpis` de cada pestaña contiene el valor de cada tarjeta y la misma cifra para el periodo `previous` (`null` cuando no hay nada con qué comparar). La ruta no devuelve las direcciones de correo electrónico de los clientes.
 
 ---
 
 ### Registro de cambios
 | Fecha | Versión | Nota |
 | :--- | :--- | :--- |
-| 09.11.2026 | 6.3.1 | Corrección: la nota sobre Lite / Pro ahora indica lo correcto: la pantalla de informes es un módulo Pro; el gráfico de ingresos y las próximas operaciones del escritorio están en Lite. |
-| 12.05.2026 | 4.49.0 | Corrección del apilado vertical del filtro de fechas en móviles (punto de ruptura de 782px). |
-| 11.05.2026 | 4.48.0 | Diseño de 2 columnas de la cuadrícula de estadísticas en móviles. |
-| 06.05.2026 | 4.37.x | Migración completa a SPA de React con Chart.js. Se eliminaron 9 archivos heredados en PHP/JS. ReportsRestController + 5 componentes de pestañas. |
+| 01.12.2026 | Pro 6.7.0 | Informes reconstruido: un único control de periodo, comparación con el periodo anterior, gráficos con versión en tabla. Documentada la definición de cada cifra; corregidos el promedio diario, la ocupación media, el último día, el total de ingresos por vehículo y los clientes nuevos. |
+| 09.11.2026 | 6.3.1 | Corrección: la nota Lite / Pro ahora dice lo correcto: la pantalla Informes es un módulo Pro; el gráfico de ingresos y las próximas operaciones del escritorio están en Lite. |
+| 12.05.2026 | 4.49.0 | Corrección para móvil del apilado vertical del filtro de fechas (punto de corte de 782px). |
+| 11.05.2026 | 4.48.0 | Diseño para móvil de la cuadrícula de estadísticas en 2 columnas. |
+| 06.05.2026 | 4.37.x | Migración completa a SPA de React con Chart.js. Eliminados 9 archivos PHP/JS heredados. ReportsRestController + 5 componentes de pestaña. |
 | 23.04.2026 | 4.27.2 | Documentación sincronizada con la versión actual del plugin. |
-| 27.03.2026 | 4.23.0 | Se documentaron la restricción Lite/Pro (gráfico de ingresos + próximas operaciones), el diseño en cuadrícula de 2x2 del widget de estadísticas, las correcciones de zona horaria (`wp_date`), el conjunto de datos de cancelaciones y la corrección del prefijo de clave de caché. |
-| 19.03.2026 | 4.21.2 | Página de informes actualizada conforme a la interfaz real con 5 pestañas y todos los detalles de los gráficos. |
+| 27.03.2026 | 4.23.0 | Documentados la restricción Lite/Pro (gráfico de ingresos + próximas operaciones), el diseño en cuadrícula 2x2 del widget de estadísticas, las correcciones de zona horaria (`wp_date`), el conjunto de datos de cancelaciones y la corrección del prefijo de la clave de caché. |
+| 19.03.2026 | 4.21.2 | Página de Informes actualizada según la interfaz real con 5 pestañas y todos los detalles de los gráficos. |
 | 26.02.2026 | 4.21.0 | Versión inicial creada. |

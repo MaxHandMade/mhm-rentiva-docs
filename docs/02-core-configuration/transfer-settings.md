@@ -14,16 +14,16 @@ Lite edition on WordPress.org and requires Pro installed alongside Lite plus a v
 See [Editions — Lite vs Pro](/docs/) for the full split, or get Pro at [wpalemi.com/rentiva](https://wpalemi.com/rentiva/).
 :::
 
-The Transfer Settings tab is where you configure payment methods, deposit rates, and custom location types for VIP transfer services. Access it from the **MHM Rentiva > Settings > Transfer Settings** tab.
+The Transfer Settings tab is where you configure payment, deposit rates, custom location types and airport pick-up rules for VIP transfer services. Access it from the **MHM Rentiva > Settings > Transfer Settings** tab.
 
 ---
 
 ## 🛠️ Quick Access Tools
 
-Shortcut buttons for managing transfer operations appear in the top-right corner of the page:
+Two shortcut buttons appear in the top-right corner of the page:
 
-- **Location Management:** Redirects to the page where you can define airports, hotels, or custom zones.
-- **Manage Routes:** Goes to the section where you define transfer prices and lines between defined locations.
+- **Manage Locations:** Opens the **Locations** tab of the Locations screen, where you define airports, hotels or custom zones.
+- **Manage Routes:** Opens the **Routes** tab of the same screen, where you define transfer prices and lines between locations.
 
 ---
 
@@ -33,32 +33,46 @@ Rules that determine how customers pay for transfer bookings:
 
 - **Payment Type:**
     - **Full Payment Required:** The full amount is collected at the time of booking.
-    - **Deposit:** Only a defined percentage is collected; the remainder is paid on delivery.
-    - **Pay at Door (Cash):** No charge is taken at the time of booking; the full payment is made at the time of transfer.
-- **Deposit Rate (%):** If the payment type is set to "Deposit", this defines the percentage to be collected online (Default: 20%).
-- **Custom Location Types:** Enter names for custom categories beyond the standard (Airport/Hotel) types here (e.g., Stadium, Exhibition Center). Enter one per line.
+    - **Deposit (Percentage):** Only a defined percentage is collected online; the remainder is paid later. A vehicle with its own deposit rate uses that rate instead of this setting.
+- **Deposit Rate (%):** If the payment type is a deposit, this is the percentage collected online when the vehicle has no deposit rate of its own (1 to 100, default 20).
+- **Custom Location Types:** Enter names for custom categories beyond the standard types (Airport, Hotel, Port / Cruise, Train / Bus Station, City Center, Hospital / Clinic), for example Stadium or Exhibition Center. Enter one per line. They are added to the **Type** list when you create a location under **MHM Rentiva > Locations**.
+
+---
+
+## ✈️ Airport pickup
+
+These settings apply to transfers that start at a location of the **Airport** type. See [VIP Transfer](../03-features-usage/vip-transfer.md#airport-pickup) for how they work.
+
+- **Free waiting time (minutes):** How long the driver waits at no charge after the landing time. 0 means no free wait (default 60, at most 240).
+- **Waiting fee after the free time:** An amount per 15 minutes in the site's currency, shown for information only and paid to the driver; the site does not collect it. Leave it empty to hide the fee line. A comma works as the decimal mark ("12,5").
+- **Ask for the flight number:** Shows an optional flight number field to the customer (on by default).
+
+Changes apply to new bookings only.
 
 ---
 
 ### 🖼️ IMAGE: TRANSFER SETTINGS PANEL
-*(Settings > Transfer Settings tab, payment and custom location fields)*
+*(Settings > Transfer Settings tab: payment, custom location type and airport pickup fields)*
 
 ---
 
 ## 💡 Related Links
 For full use of the transfer system, see the following documentation:
-- [Location Definitions](../03-features-usage/locations.md)
+- [Location Management](../03-features-usage/locations.md)
 - [Transfer Routes & Pricing](../03-features-usage/transfer-routes.md)
+- [VIP Transfer](../03-features-usage/vip-transfer.md)
 
 ---
 
 ### Section Summary
-- Use **Payment Types** to define your collection strategy (full/partial).
-- Use **Custom Locations** to extend the system's taxonomy.
-- Use **Quick Access** buttons to jump instantly to location and route pages.
+- Use **Payment Type** to define your collection strategy (full/partial).
+- Use **Custom Location Types** to extend the list of location types.
+- Use the **Airport pickup** section to set the free waiting window and the flight number question.
+- Use the **Quick Access** buttons to jump to the Locations and Routes tabs.
 
 ### Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
+| 01.12.2026 | Pro 6.7.0 | Airport pickup section added; quick access buttons open the tabs of the Locations screen; payment types match the plugin. |
 | 23.04.2026 | 4.27.2 | English translation added. |
 | 19.03.2026 | 4.21.2 | Transfer Settings documentation updated based on panel screenshot and code analysis. |

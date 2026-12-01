@@ -27,3 +27,23 @@ docs/02-core-configuration/maintenance.md	vehicle_booking	pre-6.0.0 post types	T
 docs/02-core-configuration/maintenance.md	vehicle	pre-6.0.0 post types	Same sentence.
 i18n/tr/docusaurus-plugin-content-docs/current/02-core-configuration/maintenance.md	vehicle_booking	6.0.0 öncesi	Same sentence, Turkish mirror.
 i18n/tr/docusaurus-plugin-content-docs/current/02-core-configuration/maintenance.md	vehicle	6.0.0 öncesi	Same sentence, Turkish mirror.
+docs/05-vendor/security-privacy.md	MHM_RENTIVA_SENSITIVE_KEY	You can add a key of your own	Current name, not a legacy spelling: Pro's Keyring reads this wp-config constant today (Keyring.php CONSTANT).
+docs/05-vendor/security-privacy.md	MHM_RENTIVA_SENSITIVE_KEY	makes existing IBANs	Current name, not a legacy spelling: Pro's Keyring reads this wp-config constant today (Keyring.php CONSTANT).
+docs/05-vendor/security-privacy.md	MHM_RENTIVA_SENSITIVE_KEY	Pro 6.7.0 | Encryption	Current name, not a legacy spelling: Pro's Keyring reads this wp-config constant today (Keyring.php CONSTANT).
+i18n/tr/docusaurus-plugin-content-docs/current/05-vendor/security-privacy.md	MHM_RENTIVA_SENSITIVE_KEY	Anahtar:	Current name, not a legacy spelling: Pro's Keyring reads this wp-config constant today (Keyring.php CONSTANT).
+i18n/tr/docusaurus-plugin-content-docs/current/05-vendor/security-privacy.md	MHM_RENTIVA_SENSITIVE_KEY	Yalnızca WordPress anahtarlarına	Current name, not a legacy spelling: Pro's Keyring reads this wp-config constant today (Keyring.php CONSTANT).
+i18n/tr/docusaurus-plugin-content-docs/current/05-vendor/security-privacy.md	MHM_RENTIVA_SENSITIVE_KEY	Pro 6.7.0 | Şifreleme	Current name, not a legacy spelling: Pro's Keyring reads this wp-config constant today (Keyring.php CONSTANT).
+i18n/es/docusaurus-plugin-content-docs/current/03-features-usage/additional-services-usage.md	vehicle_addon	actualizar a la v4.36.0	Same sentence, Spanish mirror.
+i18n/es/docusaurus-plugin-content-docs/current/04-developer/ui-components/dashboard-widgets.md	mhm_dashboard_stats	prefijo incorrecto anterior	Same sentence, Spanish mirror.
+i18n/es/docusaurus-plugin-content-docs/current/02-core-configuration/maintenance.md	vehicle_booking	anteriores a la 6.0.0	Same sentence, Spanish mirror.
+i18n/es/docusaurus-plugin-content-docs/current/02-core-configuration/maintenance.md	vehicle	anteriores a la 6.0.0	Same sentence, Spanish mirror.
+i18n/es/docusaurus-plugin-content-docs/current/05-vendor/security-privacy.md	MHM_RENTIVA_SENSITIVE_KEY	Puedes añadir una clave propia	Same sentence, Spanish mirror.
+i18n/es/docusaurus-plugin-content-docs/current/05-vendor/security-privacy.md	MHM_RENTIVA_SENSITIVE_KEY	hace que los IBAN	Same sentence, Spanish mirror.
+i18n/es/docusaurus-plugin-content-docs/current/05-vendor/security-privacy.md	MHM_RENTIVA_SENSITIVE_KEY	Pro 6.7.0 | Documentados	Same sentence, Spanish mirror.
+i18n/de/docusaurus-plugin-content-docs/current/03-features-usage/additional-services-usage.md	vehicle_addon	Update auf v4.36.0	Same sentence, German mirror.
+i18n/de/docusaurus-plugin-content-docs/current/04-developer/ui-components/dashboard-widgets.md	mhm_dashboard_stats	vorheriges falsches	Same sentence, German mirror.
+i18n/de/docusaurus-plugin-content-docs/current/02-core-configuration/maintenance.md	vehicle_booking	vor 6.0.0	Same sentence, German mirror.
+i18n/de/docusaurus-plugin-content-docs/current/02-core-configuration/maintenance.md	vehicle	vor 6.0.0	Same sentence, German mirror.
+i18n/de/docusaurus-plugin-content-docs/current/05-vendor/security-privacy.md	MHM_RENTIVA_SENSITIVE_KEY	Du kannst einen eigenen	Same sentence, German mirror.
+i18n/de/docusaurus-plugin-content-docs/current/05-vendor/security-privacy.md	MHM_RENTIVA_SENSITIVE_KEY	vorhandene IBANs	Same sentence, German mirror.
+i18n/de/docusaurus-plugin-content-docs/current/05-vendor/security-privacy.md	MHM_RENTIVA_SENSITIVE_KEY	Pro 6.7.0 | Verschl	Same sentence, German mirror.

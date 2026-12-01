@@ -35,7 +35,7 @@ Ledger, sistemdeki tek finansal gerçeklik kaynağıdır (`Single Source of Trut
 ### Kayıt Tipleri (`Entry Types`)
 | Tip | Yön | Açıklama |
 |---|---|---|
-| `commission_credit` | `+` | Tamamlanan rezervasyondan gelen hak ediş. |
+| `commission_credit` | `+` | Bir rezervasyonun ödenen tek bir siparişinden gelen hak ediş; sipariş İşleniyor olunca yazılır (kapıda ödeme: Tamamlandı). |
 | `payout_debit` | `−` | Onaylanan ödeme talebi sonucu bakiye düşümü. |
 | `refund` | `−` | İptal edilen rezervasyonun geri iadesi. |
 
@@ -46,6 +46,16 @@ Ledger, sistemdeki tek finansal gerçeklik kaynağıdır (`Single Source of Trut
 - **İade, izlediği krediyi ters çevirir.** İade, kredisini ters çevirdiği bayiden, o kredinin komisyon oranıyla düşülür; araç sonradan el değiştirmiş olsa bile.
 - **Kredi yoksa borç da yok.** Hiç ödenmemiş bir siparişe yapılan iade (örneğin işleniyorken iade edilen havale) bir şey yazmaz; bayiye borç kaydedilmez. Sipariş sonradan ödenirse kredi ve iade birlikte, kredinin komisyon oranıyla yazılır; havale siparişi ödenmeden tam iade edilirse bayinin hesabına hiçbir şey yazılmaz.
 - **Bayi profil rozeti,** kiralama tamamlandığında güncellenir.
+
+### Kredi durumu
+
+| Durum | Anlamı |
+|---|---|
+| `pending` | Yeni yazıldı. Bayi panelinde **Beklemede (tahsilat sürecinde)** görünür; henüz ödenebilir değildir. |
+| `cleared` | Saatlik bir iş, krediyi yazılmasından 7 gün sonra onaylar. **Kullanılabilir bakiye**ye yalnızca onaylanmış krediler sayılır. |
+| `held` | Sipariş tam iade olmadan ödenmiş olmaktan çıktı. Hiçbir bakiye, bekleyen tutar, kazanç toplamı ya da ödeme bunu saymaz; bayi panelinde **Beklemede** görünür. Siz serbest bırakırsınız ya da siparişi WooCommerce'te iade edersiniz (tam iade askıyı kendiliğinden kaldırır). |
+
+Kredinin ne zaman yazıldığı ve bildirimin nasıl çalıştığı için bkz. [Bayi Yönetimi](/docs/vendor/vendor-management#commission-and-the-remainder).
 
 :::info Pro 6.5.0'da değişti
 6.5.0 öncesinde komisyon rezervasyonu açan müşteriye yazılabiliyor, sitenin kendi aracındaki iade müşteriye borç yazabiliyordu. Güncellemeden önce yazılmış satırlar düzeltilmez.
@@ -113,5 +123,6 @@ $balance = Ledger::get_balance($vendor_id);
 ## Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 |---|---|---|
+| 01.12.2026 | Pro 6.7.0 | Kredi, ödenen her siparişte İşleniyor aşamasında yazılır; `held` durumu belgelendi. |
 | 18.11.2026 | Pro 6.5.0 | Komisyonun aracın sahibine yazılması, iadelerin özgün krediye karşı işlenmesi ve sitenin kendi filosu için satır yazılmaması belgelendi. |
 | 19.03.2026 | 4.21.2 | Model B Engine, Atomic Transactions ve SaaS izolasyonu detayları eklendi. |

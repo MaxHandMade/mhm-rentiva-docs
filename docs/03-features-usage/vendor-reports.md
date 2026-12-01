@@ -26,60 +26,44 @@ Introduced in [v4.35.0](/blog/rentiva-v4.35.0-release).
 
 ## What is a vendor report?
 
-A vendor report is a structured message from a vendor to the platform administrator. It is **not** a customer-facing message and **not** a public review. The system supports five distinct contexts:
+A vendor report is a structured message from a vendor to you, the administrator. It is **not** a customer-facing message and **not** a public review. The system supports five contexts:
 
-| Context | Used for | Where the trigger lives |
+| Context | Used for | Where the vendor starts it (vendor panel) |
 | :--- | :--- | :--- |
-| `booking` | Customer issues (no-show, damage, dispute) | "Sorun Bildir" button on each vendor booking card |
-| `mhmrentiva_vehicle` | Appeals against a paused/withdrawn vehicle | "İtiraz Et" button on listings page (paused/withdrawn states only) |
-| `vehicle_action` | Reason capture during withdraw/pause — suspends the penalty | Modal opens automatically when the vendor clicks Withdraw or Pause |
-| `penalty` | Appeal an already-applied penalty ledger entry | "Appeal" button on each row of the score history table |
-| `general` | "Yöneticiye Yaz" — direct line to admin | Footer link on every vendor panel page |
+| `booking` | Customer issues (no-show, damage, dispute), or a booking the vendor cannot honour | **Report a problem** on a booking row and on the booking's **Details** page |
+| `mhmrentiva_vehicle` | A change to a listing the panel cannot edit (category, price, photos), or a problem with a paused listing | **Report a problem** on a listing row, and on a paused row in the **Trust score** history |
+| `vehicle_action` | Reason given while withdrawing or pausing: it suspends the penalty | The window that opens when the vendor clicks **Withdraw** or **Pause** |
+| `penalty` | Appeal an already charged penalty | **Appeal the penalty** in the **Trust score** history |
+| `general` | A free message to you | **Write to the administrator** on **Trust score** and **My profile** |
 
-All five share the same data structure (one row in `wp_mhmrentiva_vendor_reports`) and the same admin UI. Side-effects on resolution differ per context.
+All five share one data structure (one row in `wp_mhmrentiva_vendor_reports`) and the same admin screen. A vendor can only report their own listing, a booking on their own vehicle, or a penalty written to them.
 
 ---
 
 ## Vendor flow — submitting a report
 
-### From the booking card
+### From a booking
+1. The vendor opens **Bookings** in the vendor panel.
+2. Each row has **Report a problem** (the booking's **Details** page has it too).
+3. A window opens with a title and a description (at least 20 characters).
+4. Submitting saves the report as `open` and e-mails you.
 
-1. Vendor opens **Hesabım → Rezervasyonlar**
-2. Each booking card has a "Sorun Bildir" button next to "View Details"
-3. Click → modal opens with title and description fields
-4. Submit → the report is saved with `context_type=booking`, `context_id=<booking_id>`, `status=open`
-5. Email goes to the platform administrator
+### Withdrawing or pausing a listing
+By default withdrawing a listing costs trust points and writes a penalty to the ledger: a share of the vendor's average monthly revenue that grows with the number of withdrawals in the last 12 months (defaults 10%, 25% and 50%, under **Settings > Vendor Marketplace > Withdrawal Penalty Settings**). The vendor can explain why:
 
-### Withdrawing a vehicle (the Not 2 augment)
+1. In **My listings** the vendor clicks **Withdraw** (or **Pause**).
+2. The window shows the cost: withdrawals so far, the penalty, the trust score before and after, and the waiting period before relisting.
+3. The reason is optional. **Empty:** the vendor accepts the penalty. **At least 20 characters:** it is an appeal, saved as a `vehicle_action` report, and the penalty waits for your decision.
+4. The listing is withdrawn (or paused) at once either way.
+5. While the appeal is open or in review the penalty is on hold. If you reject it the penalty is charged; if you accept it the penalty is taken back and the withdrawal does not count.
 
-The withdrawal flow is the most consequential context. By default, withdrawing a vehicle deducts 10 points from the vendor's reliability score and writes a debit entry to the financial ledger (the size depending on the vendor's withdrawal history — first one is free, then 10% / 25% of monthly average revenue).
+A vendor who withdraws again while an appeal is open adds the new reason to the same report; the amounts add up and your decision covers all of them. A decision is made once: a closed report cannot be reopened. A listing the vendor cannot withdraw gets no appeal. **Pause** costs trust points but no money, so there is no penalty to appeal.
 
-With v4.35.0 the vendor can capture a reason while withdrawing:
-
-1. Vendor opens **Hesabım → İlanlar**
-2. Click "Çek" on an active vehicle
-3. **The reason capture modal opens** (replacing the previous browser `confirm()` dialog)
-4. Vendor enters a reason — minimum 20 characters required
-5. Submit → two things happen in sequence:
-   - A `vehicle_action` report is created with `status=open`
-   - The withdrawal AJAX is called
-6. Inside `VehicleLifecycleManager::withdraw()`, the new `mhmrentiva_before_apply_penalty` filter runs. The `PenaltySuspensionHook` callback sees the open report and returns `false`. **Score deduction and ledger debit are skipped.**
-7. The vehicle still transitions to `withdrawn` (post status, lifecycle meta, cooldown date all set), but the financial penalty is suspended pending admin review.
-
-Same flow applies to pause actions.
-
-### Appealing a past penalty
-
-1. Vendor opens **Hesabım → Güvenilirlik & Cezalar → Score History**
-2. Each row that represents a penalty (negative delta tied to a vehicle) has an "Appeal" button
-3. Click → modal opens, title pre-filled with `Appeal: <event> on <vehicle>`
-4. Submit → report saved with `context_type=penalty`, `context_id=<ledger_uuid>`
-
-Note: penalty appeals do not currently reverse the applied ledger entry — that requires the compensating-entry helper landing in v4.36.0+. Resolution updates the report status, sends the vendor an email, and marks the appeal as upheld for record-keeping.
+### Appealing a charged penalty
+In **Trust score > Score and penalty history** a charged penalty has **Appeal the penalty**. The vendor writes the reason and the report is saved as `penalty`. The row then shows the state of the appeal (**Open**, **In Review**, **Resolved**, **Rejected**). An accepted appeal returns the penalty and the history shows *Appeal upheld*.
 
 ### Contacting the administrator
-
-Every vendor panel page has a "Yöneticiye Yaz" link in the footer. This opens the modal with `context_type=general` (no `context_id`) and lets the vendor send a free-form message to the admin. Use this for feature suggestions, account questions, or anything that doesn't fit one of the other four contexts.
+**Write to the administrator** (on **Trust score** and **My profile**) opens the window with the `general` context for a free-form message: suggestions, account questions, or anything that fits none of the other four. For conversations with the site, the vendor can also use **Messages > Write to the site management**.
 
 ---
 
@@ -87,11 +71,11 @@ Every vendor panel page has a "Yöneticiye Yaz" link in the footer. This opens t
 
 ### List page
 
-**Yönetim → MHM Rentiva → Bayi Raporları** opens a paginated list filtered by status (default: `open`) and context. Columns:
+**Rentiva > Vendor Reports** opens a paginated list filtered by status (default: `open`) and context. Columns:
 
 - Report ID
 - Vendor name + ID
-- Context label (Rezervasyon / Araç / Araç işlemi / Ceza itirazı / Genel)
+- Context label (Booking / Vehicle / Vehicle action / Penalty appeal / General)
 - Title (link to detail)
 - Status pill
 - Created date
@@ -116,8 +100,8 @@ Clicking a report opens the detail view with:
 | :--- | :--- | :--- |
 | `booking` | Status update + email to vendor | Same |
 | `mhmrentiva_vehicle` | Same | Same |
-| `vehicle_action` | **No-op** — penalty was already suspended at withdrawal time, vendor keeps their score | **`apply_deferred_penalty()` runs** — `ReliabilityScoreCalculator::update()` recomputes (the withdrawal is in state, so score drops) and `PenaltyRecorder::record_penalty()` writes the deferred ledger debit |
-| `penalty` | (v4.36.0+ — ledger compensating entry helper) | No-op (penalty already applied; rejection just closes the appeal) |
+| `vehicle_action` | The withdrawal does not count and the held penalty is taken back | The held penalty is charged: the score drops and the ledger debit is written |
+| `penalty` | The penalty is taken back (a compensating ledger entry) and the history shows *Appeal upheld* | The penalty stays; the appeal is closed |
 | `general` | Status update + email | Same |
 
 Both resolutions send the vendor an email (`vendor_report_resolved` template) with the admin note and the new status.
@@ -181,7 +165,7 @@ Migration class: `src/Core/Database/Migrations/VendorReportsMigration.php`. Regi
 
 The entire vendor report system is gated by `Mode::canUseVendorMarketplace()`. On Lite plans:
 
-- The admin "Bayi Raporları" submenu is not registered.
+- The admin **Vendor Reports** submenu is not registered.
 - The AJAX handler returns 403.
 - The shared modal is not enqueued.
 - The penalty filter callback is still registered but always returns `apply` unchanged (no open reports because vendors can't file any).
@@ -227,6 +211,7 @@ All endpoints require `manage_options` capability.
 
 | Date | Version | Note |
 | :--- | :--- | :--- |
+| 01.12.2026 | Pro 6.7.0 | Vendor side rewritten for the rebuilt vendor panel: where each report starts, the withdraw and pause window, appeals, accepted and rejected decisions. |
 | 06.05.2026 | 4.40.0 | Full React SPA migration. VendorReportsPage, FilterBar, ReportTable, DetailView, ActionForm, StatusBadge. Flash flag pattern via `window.mhmRentivaVendorReports.flash`. |
 | 23.04.2026 | 4.27.2 | Documentation synchronized with the current plugin release. |
 | 05.04.2026 | 4.35.0 | Initial version — vendor report system introduced. 5 contexts (booking, vehicle, vehicle_action, penalty, general), penalty suspension filter, custom DB table. |

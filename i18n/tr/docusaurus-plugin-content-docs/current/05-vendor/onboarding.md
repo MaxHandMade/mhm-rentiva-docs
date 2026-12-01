@@ -38,7 +38,7 @@ Tedarikçi başvuruları `[rentiva_vendor_apply]` kısa kodu ile render edilen b
 | Ad Soyad | `_vendor_full_name` | Metin | Hayır |
 | Telefon | `_vendor_phone` | Metin | Hayır |
 | Şehir / Bölge | `_vendor_city` | SelectWoo | Hayır |
-| **IBAN** | `_vendor_iban` | Metin | **Evet (AES-256)** |
+| **IBAN** | `_vendor_iban` | Metin | **Evet (şifreli)** |
 | **Hesap Sahibi** | `_vendor_account_holder` | Metin | Hayır |
 | Kimlik Belgesi | `_vendor_doc_id` | Dosya | Hayır |
 | Ehliyet | `_vendor_doc_license` | Dosya | Hayır |
@@ -82,16 +82,8 @@ Bir kullanıcı başvuru yapmadan önce `VendorApplicationManager::can_apply()` 
 
 Başvurular `mhmrentiva_vendor_app` CPT'si olarak saklanır.
 
-### IBAN Şifreleme Protokolü
-IBAN bilgileri veritabanına asla düz metin olarak yazılmaz:
-```php
-// VendorApplicationManager::encrypt_iban()
-$key = substr(hash('sha256', AUTH_KEY . SECURE_AUTH_SALT), 0, 32);
-$iv  = openssl_random_pseudo_bytes(16);
-$cipher = openssl_encrypt($raw_iban, 'AES-256-CBC', $key, OPENSSL_RAW_DATA, $iv);
-return base64_encode($iv . $cipher);
-```
-**Not:** `AUTH_KEY` veya `SECURE_AUTH_SALT` değişirse eski şifrelenmiş IBAN'lar çözülemez.
+### IBAN ve belge şifreleme
+IBAN'lar ve kimlik belgeleri veritabanına asla düz metin olarak yazılmaz; şifrelenir ve kendi kayıtlarına bağlanır, belgeler özel depoda tutulur. Bunları kendi anahtarınızla da koruyabilirsiniz. Bkz. [Güvenlik ve Gizlilik](/docs/vendor/security-privacy).
 
 ---
 
@@ -153,6 +145,12 @@ Vendor araçları, araç kartlarinda vendor badge'i ile işaretlenir.
 
 ---
 
+### Başvuru sahibinin gördükleri (6.7.0)
+Form (**Kişisel Bilgiler**, **Finansal Bilgiler**, **Hakkınızda**, **Gerekli Belgeler** ve açıksa **Bayi Sözleşmesi**) Hesabım'daki **Bayi Ol** sekmesinde de bulunur. **Vergi Numarası** (10 ya da 11 hane) ve **Vergi Dairesi** isteğe bağlıdır; **Kısa Biyografi** genel profilde görünür. IBAN, form gönderilirken denetlenir. Gönderdikten sonra başvuru sahibi *Başvurunuz inceleniyor.* yazısını görür ve sonuç e-postayla bildirilir. Askıya alınmış bayi *Bayi hesabınız askıya alındı.* yazısını görür. Onaylanmış bayi **Bayi paneline git** düğmesiyle birlikte *Bu sitede zaten bayisiniz.* yazısını görür. Bayiliğini iptal edip engellediğiniz hesap, **Araçlara göz at** ve **Site yönetimine yaz** ile birlikte *Bu hesap bayi olmak için başvuramaz.* yazısını görür.
+
+### Bayi panelindeki ilan formu (6.7.0)
+Bayi panelindeki **+ Yeni ilan** araç formunu panelin içinde açar. Şehir **Profilim**'deki şehirdir ve salt okunurdur; teslim alma konumu yalnızca transfer olan araçlarda sorulmaz; renk ve kilometre isteğe bağlıdır; elektrikli araçta motor hacmi sorulmaz. Fotoğraflar bayi ekledikçe birikir (ilki ana fotoğraftır, her biri kaldırılabilir, bir sayaç en az ve en çok sayının ne kadarının kullanıldığını gösterir). Ruhsat ve sigorta belgelerini yalnızca siz görürsünüz. İlan ücreti varsa bayi gönderdikten sonra ödeme sayfasına götürülür; yoksa ilan incelemeye girer ve onaylanınca ilan süresi boyunca yayında kalır.
+
 ## Bölüm Sonu Özeti
 - Onboarding süreci tamamen AJAX tabanldir ve sayfa yenileme gerektirmez.
 - Hassas finansal veriler (IBAN) donanim/sunucu seviyesinde şifrelenir.
@@ -165,6 +163,7 @@ Vendor araçları, araç kartlarinda vendor badge'i ile işaretlenir.
 ## Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 |---|---|---|
+| 01.12.2026 | Pro 6.7.0 | Başvuru durumları, bayi panelindeki ilan formu ve IBAN ile belgelerin şifrelenmesi güncellendi. |
 | 18.11.2026 | Pro 6.5.0 | Metin boşken hazır sözleşme şablonu ve basit biçimlendirme belgelendi. |
 | 29.06.2026 | 4.61.0 | Bayi sözleşmesi onayı dokümante edildi: başvuru formunda zorunlu onay kutusu, sunucu tarafı uygulama ve başvuruda zaman damgalı kabul kanıtı. |
 | 01.04.2026 | 4.24.1 | Ücretli ilan kapısı: araç ekleme → taslak → WC ödeme → inceleme bekliyor akışı eklendi. |

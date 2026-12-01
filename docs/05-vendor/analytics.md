@@ -86,7 +86,7 @@ Analytics data involves expensive SQL queries, so a multi-layer caching mechanis
 ```
 
 ## Section Summary
-- Only `cleared` ledger entries are used as the basis for financial reports.
+- Only `cleared` ledger entries are used as the basis for financial reports; credits that are `pending` or `held` (the order stopped being paid) are not counted.
 - Growth rates are calculated using a linear time-shift algorithm.
 - `MetricCacheManager` minimizes database load.
 

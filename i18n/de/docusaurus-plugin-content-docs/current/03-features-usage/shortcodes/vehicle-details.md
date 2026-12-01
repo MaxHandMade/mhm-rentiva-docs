@@ -16,7 +16,7 @@ Diese Seite beschreibt das Modul „Fahrzeugdetails“ als Standardreferenz und 
 - Funktionen
 - Hinweise für Entwickler
 
-Das Modul „Fahrzeugdetails“ dient dazu, Detailinformationen zum **Fahrzeug** auf der Rentiva-Plattform zu verwalten und Besuchern anzuzeigen.
+Das Modul „Fahrzeugdetails“ dient dazu, Detailinformationen zu **Fahrzeugen** auf der Rentiva-Plattform zu verwalten und Besuchern zu präsentieren.
 
 ## Verwendung
 
@@ -32,11 +32,11 @@ Du kannst es auch visuell im Gutenberg-Blockeditor einfügen, indem du **„MHM 
 
 ### Parameter
 
-Die folgenden Parameter stehen im Shortcode zur Verfügung:
+Folgende Parameter stehen im Shortcode zur Verfügung:
 
 | Parameter | Standard | Beschreibung |
 | :--- | :--- | :--- |
-| `vehicle_id` | `(empty)` | Steuert das **Funktions**-Filterverhalten des Moduls. |
+| `vehicle_id` | `(empty)` | Steuert das Filterverhalten des Moduls für **Merkmale**. |
 | `show_gallery` | `1` | Sichtbarkeitsschalter. `1` (an) oder `0` (aus). |
 | `show_features` | `1` | Steuert das **allgemeine** Anzeigeverhalten des Moduls. |
 | `show_pricing` | `1` | Steuert das **allgemeine** Anzeigeverhalten des Moduls. |
@@ -62,11 +62,14 @@ Die folgenden Parameter stehen im Shortcode zur Verfügung:
 
 ## Gut zu wissen
 
-- **Belegte Daten:** Wird die Seite mit Daten geöffnet, die bereits gebucht sind (zum Beispiel aus einer Suche), zeigt die Buchungskarte den Tagespreis statt eines Gesamtbetrags oder einer Anzahlung an und schlägt unter „Alternative Fahrzeuge“ bis zu zwei ähnliche Fahrzeuge vor, die an diesen Daten frei sind. Jedes hat eine Schaltfläche **Dieses Fahrzeug auswählen**, die die Seite des jeweiligen Fahrzeugs mit denselben Daten öffnet. Wenn der Kunde die Daten ändert, werden Verfügbarkeit und Preis sofort aktualisiert.
+- **Galerie:** Die Fotos liegen in einem Raster aus zwei Reihen. Bei fünf oder mehr Fotos ist das erste groß und vier kleine liegen daneben; sind es mehr als fünf, zeigt das letzte Quadrat „Alle Fotos (N)“. Bei einem bis vier Fotos behält das Raster dieselben zwei Reihen bei (ein Foto füllt die Breite; vier ergeben ein großes Foto, zwei Quadrate daneben und ein breites Foto darunter), sodass die Buchungsbox nicht nach unten verschoben wird. Ein Klick öffnet die Vollbildansicht. Auf dem Smartphone scrollen die Fotos seitlich, mit einem Zähler wie „1 / 4“.
+- **Browsertitel:** Der Browser-Tab, ein Suchergebnis und ein geteilter Link zeigen den Namen des Fahrzeugs gefolgt vom Namen der Website. Wenn die Adresse kein Fahrzeug nennt, behält die Seite ihren eigenen Titel, und ein SEO-Plugin, das den Titel selbst festlegt, behält die Kontrolle darüber.
+- **Belegte Daten:** Wird die Seite mit bereits gebuchten Daten geöffnet (zum Beispiel aus einer Suche), zeigt die Buchungskarte den Tagespreis statt eines Gesamtbetrags oder einer Anzahlung und schlägt unter „Alternative Fahrzeuge“ bis zu zwei ähnliche Fahrzeuge vor, die an diesen Daten frei sind. Jedes hat einen Button **Dieses Fahrzeug auswählen**, der die Seite dieses Fahrzeugs mit denselben Daten öffnet. Wenn der Kunde die Daten ändert, werden Verfügbarkeit und Preis sofort aktualisiert.
 - **Vergangene oder ungültige Daten:** Eine bereits verstrichene Abholzeit oder eine Rückgabe vor der Abholung wird nicht berechnet; die Karte zeigt den Grund an („Die Abholzeit ist bereits verstrichen. Bitte wähle ein späteres Datum oder eine spätere Uhrzeit.“ / „Das Rückgabedatum muss nach dem Abholdatum liegen.“).
-- **Telefon:** Die Verfügbarkeitslegende (Ausgewählt, Teilweise verfügbar, Gebucht, Geschlossen) wird in eine zweite Zeile umbrochen, statt überzulaufen.
+- **Smartphone:** Die Verfügbarkeitslegende (Ausgewählt, Teilweise verfügbar, Gebucht, Geschlossen) wird in eine zweite Zeile umbrochen, statt überzulaufen.
 - **Zahlenformat:** Kilometerstand und Hubraum richten sich nach der Sprache der Seite („18,500 km“ und „1.6 L“ auf Englisch, „18.500 km“ und „1,6 L“ auf Türkisch).
-- **Mehrere Sprachen:** Auf einer Polylang- oder WPML-Website erscheint die Verfügbarkeitsmeldung in der jeweiligen Sprache des Besuchers.
+- **Frage zu diesem Fahrzeug stellen (Pro):** Unter der Buchungsbox steht eine Zeile, die angibt, wer antwortet: der Anbieter (Name, Bewertung und „Antwortet in der Regel innerhalb von 2 Stunden“, sobald der Anbieter mindestens dreimal geantwortet hat) oder „Hast du eine Frage? Die Website-Verwaltung antwortet.“ Der Button **Frage zu diesem Fahrzeug stellen** öffnet das Frageformular unter Mein Konto > Nachrichten; ein nicht angemeldeter Besucher meldet sich zuerst an und kehrt dann zum Formular zurück. Die Zeile wird bei deinem eigenen Inserat sowie bei einem Anbieter, dem nicht geschrieben werden kann, nicht angezeigt. Siehe [Nachrichtensystem](../messages.md).
+- **Mehrere Sprachen:** Auf einer Website mit Polylang oder WPML erscheint die Verfügbarkeitsmeldung in der jeweiligen Sprache des Besuchers.
 
 ## Hinweise für Entwickler
 
@@ -74,11 +77,12 @@ Die folgenden Parameter stehen im Shortcode zur Verfügung:
 - **Anpassung:** CSS-Variablen (`--mhm-color-primary` usw.) werden aus der globalen Datei `css-variables.css` übernommen.
 
 ## Zusammenfassung des Abschnitts
-- Die Seite „Fahrzeugdetails“ wurde an die Standard-Dokumentationsstruktur mit einheitlichen Referenzüberschriften angepasst.
+- Die Seite „Fahrzeugdetails“ wurde an die Standardstruktur der Dokumentation mit einheitlichen Referenzüberschriften angepasst.
 
 ## Änderungsprotokoll
 | Datum | Version | Hinweis |
 |---|---|---|
+| 01.12.2026 | 6.5.0 / Pro 6.7.0 | Galerie mit einem bis vier Fotos, Fahrzeugname im Browsertitel, „Frage zu diesem Fahrzeug stellen“ unter der Buchungsbox. |
 | 18.11.2026 | 6.4.0 | Vorschläge bei belegten Daten, Datumsmeldungen, Zahlenformat und mehrsprachige Verfügbarkeitsmeldung. |
 | 23.04.2026 | 4.27.2 | Englische Übersetzung hinzugefügt. |
 | 19.03.2026 | 4.21.0-docs | Seite alphabetisch sortiert und Bildplatzhalter hinzugefügt. |

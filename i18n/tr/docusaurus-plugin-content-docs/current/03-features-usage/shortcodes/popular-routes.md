@@ -47,21 +47,21 @@ Blok ve widget, kısa koda `do_shortcode()` üzerinden delege eder. Kısa kod ne
 
 ## Yönetici akışı — rotaları sabitleme
 
-Modül mevcut **Transfer Güzergâhları** tablosundan okur — ayrı bir "popüler rotalar" veri kaynağı yoktur. Hangi rotaların popüler olduğuna bir checkbox işaretleyerek karar verirsiniz.
+Modül transfer güzergâhlarınızdan okur — ayrı bir "popüler rotalar" veri kaynağı yoktur. Hangi güzergâhların popüler olduğuna bir kutuyu işaretleyerek karar verirsiniz.
 
 ### 1. Rotalarınızı tanımlayın
 
-**MHM Rentiva → Transfer Güzergâhları**'na gidin ve rotaları normal yolla oluşturun veya düzenleyin: kalkış ve varış lokasyonlarını seçin, mesafe ve süreyi girin, fiyatlandırma yöntemini seçin (sabit fiyat veya km başı) ve fiyatı girin.
+**MHM Rentiva → Konumlar**'a gidin ve **Güzergâhlar** sekmesini açın. Güzergâhları her zamanki gibi oluşturun veya düzenleyin: kalkış ve varışı seçin, mesafe ve süreyi girin, fiyatlandırma yöntemini seçin (sabit fiyat veya km başı) ve fiyatı girin. Bkz. [Transfer Güzergâhları](../transfer-routes.md).
 
 ### 2. Ana sayfada görünmesini istediğiniz rotaları sabitleyin
 
-Her rota düzenleme formunun altında bir checkbox vardır:
+Güzergâh formunda bir onay kutusu vardır:
 
-> **🌟 Vitrine Koy (popüler rotalar bloğuna sabitle)**
+> **Vitrin**
 >
-> Vitrindeki rotalar, ana sayfadaki `[rentiva_popular_routes]` kısa kodunda, Gutenberg bloğunda ve Elementor widget'ında önce sabitlenir.
+> Popüler güzergâhlar bölümünde ilk sırada gösterilir.
 
-Kutuyu işaretleyin ve kaydedin. Rota artık güzergâh listesinde "🌟 Vitrin" rozeti ile görünür ve kısa kod/blok/widget'ı render eden her yüzeyde Popüler Rotalar bölümünün başına sabitlenir.
+Kutuyu işaretleyin ve kaydedin. Güzergâh artık listede "Vitrinde" etiketi taşır ve kısa kod/blok/widget'ı gösteren her yüzeyde Popüler Rotalar bölümünün başına sabitlenir. Kartta ziyaretçiler "Öne çıkan" etiketini görür.
 
 Transient cache (1 saatlik TTL) her kayıt ve silme işleminde otomatik olarak temizlenir; değişiklikler bir sonraki sayfa isteğinde canlıya geçer.
 
@@ -127,7 +127,7 @@ Blok `ServerSideRender` kullanır, bu yüzden editör önizlemesi canlı fronten
 | `currency_symbol` | `₺` | string | Fiyat ön eki (tek karakter veya kısa kod). |
 | `filter_origin_city` | boş | string | Yalnızca kalkış lokasyonu bu şehirde olan rotaları göster (büyük/küçük harf duyarsız). |
 | `filter_origin_type` | boş | enum | Yalnızca kalkış tipi bu olan rotaları göster — kayıtlı bir konum türü: `airport` / `hotel` / `port` / `station` / `city_center` / `hospital` ya da eklediğiniz özel bir tür. Pro 6.3.0'dan beri düzenleyiciler bu türleri listeliyor; hiçbir konuma uymayan eski sabit `train` ve `marina` seçenekleri kaldırıldı. |
-| `featured_only` | `false` | bool | Yalnızca "🌟 Vitrin" checkbox'ı işaretli rotaları render et. |
+| `featured_only` | `false` | bool | Yalnızca **Vitrin** işaretli güzergâhları göster. |
 | `theme` | `light` | enum | `light` / `dark` (açık tema üretim-test edilmiş varsayılandır). |
 
 ### Sıralama düzeni detayları
@@ -139,7 +139,7 @@ Blok `ServerSideRender` kullanır, bu yüzden editör önizlemesi canlı fronten
 
 ### Kalkış tipi ikonları
 
-Kart sağ üst köşesi, kalkış lokasyonunun tipine göre bir ikon gösterir:
+Kartın üstünde, şehrin yanında, kalkış konumunun türüne göre bir ikon görünür:
 
 | Tip | Varsayılan ikon |
 | :--- | :--- |
@@ -152,6 +152,16 @@ Kart sağ üst köşesi, kalkış lokasyonunun tipine göre bir ikon gösterir:
 
 Eşleştirmeyi `mhmrentiva_popular_routes_type_icon` filtresi ile override edin (aşağıdaki Geliştirici uzantı noktalarına bakın).
 
+## Kartın gösterdikleri
+
+Her kart tek bir bağlantıdır. Yukarıdan aşağıya şunları gösterir:
+
+- kalkış yerinin türü ikonu ve şehri (büyük harflerle); vitrindeki güzergâhlarda **Öne çıkan** etiketi;
+- "nereden — nereye" güzergâhı;
+- yaklaşık süre ve mesafe (açıksa);
+- **Başlangıç fiyatı** ve fiyat (fiyat açıksa);
+- **Araçları gör →**.
+
 ## Kart tıklama davranışı — deep-link ön-doldurma
 
 Her kart bir `<a>` elementi ile sarılmıştır. Ona tıklamak transfer arama sayfasına (filtreler ile çözümlenmiş, aşağıya bakın) seçilen `origin_id` ve `destination_id`'yi query parametresi olarak ekleyerek götürür:
@@ -160,18 +170,22 @@ Her kart bir `<a>` elementi ile sarılmıştır. Ona tıklamak transfer arama sa
 .../transfer/?origin_id=73&destination_id=76
 ```
 
-Transfer arama kısa kodu bu query parametrelerini okur ve `<select>` elementlerinde eşleşen seçenekleri otomatik seçer. Ziyaretçi şunu görür:
+Transfer arama kısa kodu bu query parametrelerini okur ve listelerde eşleşen seçenekleri otomatik seçer. Ziyaretçi şunu görür:
 
-> **TESLİM ALMA KONUMU:** İstanbul Havalimanı (IST)
-> **BIRAKMA KONUMU:** Taksim Ofis
-> **TARİH:** _(boş — ziyaretçi girer)_
-> **SAAT:** 10:00
+> **Başlangıç:** İstanbul Havalimanı (IST)
+> **Varış noktası:** Taksim Ofis
+> **Tarih:** _(boş — ziyaretçi girer)_
+> **Saat:** 10:00
 
 …ve sadece tarih ekleyip göndermesi gerekir. "Ana sayfa kartına tıkla"dan "sonuçları gör"e yol dört etkileşim yerine iki etkileşime iner.
 
 Ön-doldurma **geriye uyumludur**: query parametresi olmadan yüklenen bir transfer arama sayfası, v4.34.1'den önceki gibi davranır. Değişiklik tamamen ekleyicidir.
 
 ## Geliştirici uzantı noktaları
+
+### Kart işaretlemesi
+
+Kartlar `.rvs-transfer-routes`, `.rvs-transfer-routes__grid` ve `.rvs-transfer-route` sınıflarını kullanır (`.rvs-transfer-route__line`, `__meta` ve `__go` ile). Eski `mhm-popular-route-card*` ve `mhm-popular-route-duration|distance` sınıfları kalktı: bu sınıfları hedefleyen özel CSS ya da tema güncellenmelidir.
 
 ### `mhmrentiva_popular_routes_view_all_url`
 

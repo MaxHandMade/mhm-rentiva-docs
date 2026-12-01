@@ -76,6 +76,16 @@ For each selected route, the vendor can enter their own price within the `min_pr
 #### Vehicle Document (Registration) Upload
 The vendor can upload the vehicle registration document via the form. The document is reviewed by the admin for verification.
 
+### 🖥️ In the vendor panel (6.7.0)
+
+**+ New listing** in the vendor panel opens this form inside the panel ([Vendor Management](/docs/vendor/vendor-management#vendor-panel)). Sections: **Vehicle Details**, **Short Description**, **Price & Technical Details**, **Service Type**, **Vehicle Features and Equipment** and **Documents and photos**.
+
+- **City:** comes from the vendor's **My profile** and is read-only (a link leads to the profile). The server also limits the city, location and route to it.
+- **Pickup Location:** asked when the vendor has rental locations to choose from; transfer-only vehicles do not get it. Colour and mileage are optional. **Engine Size (L)** is not asked for an electric vehicle.
+- **Photos:** pile up as the vendor adds them; the first is the main image, each can be removed, and a counter shows how many are in (between the minimum and maximum set under **Settings > Vendor Marketplace**; 4 and 8 by default).
+- **Documents:** the **Vehicle Registration Document** and **Vehicle Insurance** are seen only by the site administrator.
+- **After sending:** with a listing fee the vendor goes to the payment page and the listing goes to review once it is paid; otherwise it goes to review at once. Once approved it stays live for the listing period. **Go to my listings** returns to the panel.
+
 ## Developer Notes
 
 - **HTML Structure:** All containers start with the `.mhm-rentiva-vehicle-submit-wrapper` class.
@@ -89,6 +99,7 @@ The vendor can upload the vehicle registration document via the form. The docume
 ## Changelog
 | Date | Version | Note |
 |---|---|---|
+| 01.12.2026 | Pro 6.7.0 | The form inside the vendor panel documented. |
 | 23.04.2026 | 4.27.2 | English translation added. |
 | 27.03.2026 | 4.23.0 | City-filtered transfer location/route selection, per-route pricing, capacity fields, and registration upload documented. |
 | 19.03.2026 | 4.21.0-docs | Page alphabetized and image placeholder added. |

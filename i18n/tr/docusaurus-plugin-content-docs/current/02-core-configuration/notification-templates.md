@@ -33,6 +33,12 @@ Müşterinin kiralama süreciyle ilgili temel mesajlar. Her birinin kendi **Etki
 - **Manuel iptal e-postası:** Personel bir rezervasyonu iptal ettiğinde gider.
 - **Teslim alma hatırlatma e-postası:** Teslim almadan kısa süre önce gider; teslim alma ve dönüşü listeler.
 - **Müşteri karşılama e-postası:** Müşterinin ilk rezervasyonundan sonra gider.
+- **Kalan ödeme e-postaları:** çevrimiçi kalan ödeme için dört müşteri e-postası (bkz. [Kalan Ödeme](./payments.md#remaining-payment)). Her birinin yalnızca **Etkin** anahtarı vardır; metinleri burada düzenlenmez.
+  - **Kalan ödeme hatırlatması (müşteri):** ödeme son tarihinden 24 saat önce gider.
+  - **İptal: kalan ödeme alınmadı (müşteri):** ödenmeyen kalan tutar rezervasyonu iptal ettiğinde gider.
+  - **Rezervasyon değişti: kalan ödeme (müşteri):** ekibinizin yaptığı bir değişiklik ödeme son tarihini kaydırdığında gider; rezervasyon otomatik iptal edilmez.
+  - **İptalden sonra gelen ödeme (müşteri):** rezervasyon iptal edildikten sonra bir ödeme geldiğinde gider.
+  Ödeme bağlantısının kendisi, bir rezervasyonda **Ödeme bağlantısı gönder**'e bastığınızda **Kalan ödeme bağlantısı (müşteri)** ile gönderilir.
 
 Bu alanlarda gördüğünüz konu ve içerik, gönderilenin kendisidir. Ayarlar ekranını eski bir varsayılan konuyla kaydettiyseniz yeni varsayılan konu görünür ve kullanılır; kendi yazdığınız konu korunur.
 
@@ -47,7 +53,10 @@ Bu alanlarda gördüğünüz konu ve içerik, gönderilenin kendisidir. Ayarlar 
 > Bu sekmeler **MHM Rentiva Pro** etkin olduğunda görünür.
 
 - **Mesaj Bildirimleri:** Personele yeni mesaj uyarısı, müşteriye yanıt e-postası ve otomatik teyit.
-- **Bayi Bildirimleri:** Bayi pazaryeri için e-postalar.
+- **Bayi Bildirimleri:** Bayi pazaryeri için e-postalar. **Rezervasyon Bildirimleri** bölümü (**Yeni rezervasyon (bayi)** ve **Rezervasyon durumu değişti (bayi)**) şu yer tutucuları kabul eder: `{{customer.name}}`, `{{vehicle.title}}`, `{{booking.display_id}}`, `{{booking.pickup_date}}`, `{{booking.return_date}}`, `{{booking.total_price}}`, `{{booking.service_type_label}}` (hizmet türü, **Araç Kiralama** ya da **Transfer**), `{{booking.payment_status_label}}` ve `{{status_change.new_status_label}}`. Kendi yazdığınız gövdede transfer güzergâh tablosu yoktur; varsayılan şablon transferlerde bir tablo gösterir.
+- Bayinin kendi yaptığı durum değişikliği kendisine e-postayla bildirilmez. Sistemin yaptığı değişiklik (süresi dolan rezervasyonun iptali, tamamlanma) bayiye her zaman ulaşır.
+- **Bayi Hesabı** şablonları (**Konu** ve **İçerik (HTML)** ile düzenlenir; **Etkin** anahtarları yoktur): **Bayi Onaylandı**, **Bayi Reddedildi**, **Bayi Askıya Alındı**, **Site Uyarısı** (site bayiyi uyardığında yalnızca bayiye gider), **Bayilik İptal Edildi** (site bayilik durumunu iptal edip hesabı engellediğinde bir kez gider), **Banka Bilgisi Site Tarafından Kaydedildi** (bayiliği iptal edilmiş bir bayiye, site banka bilgilerini her kaydettiğinde gider), **Başvuru Alındı** ve **Yeni Başvuru (Yönetici)**.
+- **Transfer e-postaları (Pro).** Transfer akışı gönderir. **Etkin** anahtarları yoktur ve metinleri bu sayfada düzenlenmez: **Uçuş rötarı çakışması (bayi)** ve **Uçuş rötarı çakışması (yönetici)** (bildirilen uçuş rötarı aracın sonraki rezervasyonuna taşar), **Araç değişikliği (müşteri)** (müşteriye yedek aracı sorar), **Araç değişikliği (bayi ve yönetici)** (müşterinin yanıtı ya da ekibin onayı) ve **Müşteriyi arayın (bayi ve yönetici)** (teslime iki saatten az kaldı ve müşteri onaylamadı).
 
 ### 4. E-posta ön izleme
 Aşağıya bakın.
@@ -59,6 +68,12 @@ Aşağıya bakın.
 Şablonların canlı halini kontrol etmek için **E-posta ön izleme** sekmesini kullanın:
 - **Canlı Önizleme:** E-postanın müşterinin gelen kutusunda nasıl görüneceğini gösterir.
 - **Test Gönderimi:** Belirli bir şablonu seçip istediğiniz bir adrese "Test e-postası" göndererek gönderimi doğrulayabilirsiniz.
+
+---
+
+## 🎨 Şablonlarda Kutular ve Düğmeler
+
+Şablon içeriği kutular (`div`), düğme görünümlü bağlantılar (`cta-button` sınıfı) ve küçük yazı kullanabilir. Bunlar e-postada sınıflarını ve biçimlerini korur; böylece düğme ya da bilgi kutusu düz bağlantı yerine tasarlandığı gibi görünür. Betikler, olay işleyicileri ve betik adresleri yine kaldırılır. Geliştiriciler izin verilen HTML'i `mhmrentiva_email_layout_allowed_html` süzgeciyle genişletebilir (bkz. [Kancalar ve Süzgeçler](../04-developer/core/hooks-and-filters.md)).
 
 ---
 
@@ -96,5 +111,6 @@ Bir rezervasyonun düzenleme ekranındaki **Müşteriye e-posta gönder** kutusu
 ### Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
+| 01.12.2026 | 6.5.0 | Dört kalan ödeme e-postası, şablonlarda kutular ve düğmeler ve bayi yer tutucu listesi eklendi. |
 | 18.11.2026 | 6.4.0 | Şablon türleri, tarih-saat etiketleri, `{salutation_name}`, yeni rezervasyon konusu "Rezervasyon alındı", elle yapılan iadelerde iade e-postaları ve "Müşteriye e-posta gönder" kutusu belgelendi. |
 | 19.03.2026 | 4.21.2 | Bildirim Şablonları dökümanı 4 farklı sekme ve önizleme aracı detaylarıyla oluşturuldu. |

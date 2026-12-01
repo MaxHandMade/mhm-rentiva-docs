@@ -62,10 +62,13 @@ Aşağıdaki parametreler kısa kod içerisinde kullanılabilir:
 
 ## Bilmekte fayda var
 
+- **Galeri:** fotoğraflar iki satırlık bir ızgarada durur. Beş ya da daha çok fotoğrafta ilki büyüktür, yanında dört küçük fotoğraf yer alır; beşten fazla fotoğraf varsa son kare "Tüm fotoğraflar (N)" yazar. Bir ila dört fotoğrafta ızgara aynı iki satırı korur (tek fotoğraf genişliği doldurur; dört fotoğrafta büyük bir fotoğraf, yanında iki kare ve altında geniş bir fotoğraf olur); böylece rezervasyon kutusu aşağı itilmez. Tıklayınca tam ekran görüntüleyici açılır. Telefonda fotoğraflar "1 / 4" gibi bir sayaçla yana kayar.
+- **Tarayıcı başlığı:** tarayıcı sekmesi, arama sonucu ve paylaşılan bağlantı aracın adını, ardından site adını gösterir. Adres bir araç belirtmiyorsa sayfa kendi başlığını korur; başlığı kendisi belirleyen bir SEO eklentisi bu başlığı yönetmeye devam eder.
 - **Dolu tarihler:** sayfa, zaten rezerve edilmiş tarihlerle açılırsa (örneğin bir aramadan) rezervasyon kartı toplam ya da kapora yerine günlük fiyatı gösterir ve "Alternatif araçlar" başlığı altında o tarihlerde boş, en fazla iki benzer araç önerir. Her birinde, aynı tarihlerle o aracın sayfasını açan **Bu aracı seç** düğmesi vardır. Müşteri tarihleri değiştirince müsaitlik ve fiyat hemen yenilenir.
 - **Geçmiş ya da geçersiz tarihler:** geçmişte kalmış teslim alma saati ya da teslimden önceki dönüş fiyatlanmaz; kart nedenini söyler ("Teslim alma zamanı geçti. Lütfen daha ileri bir tarih veya saat seçin." / "Dönüş tarihi teslim alma tarihinden sonra olmalıdır.").
 - **Telefon:** müsaitlik açıklaması (Seçili, Kısmen müsait, Rezerve, Kapalı) taşmaz, ikinci satıra geçer.
 - **Sayı biçimi:** kilometre ve motor hacmi sayfanın diline göre yazılır (İngilizce "18,500 km" ve "1.6 L", Türkçe "18.500 km" ve "1,6 L").
+- **Bu araç hakkında soru sor (Pro):** rezervasyon kutusunun altında bir satır kimin yanıtladığını söyler: bayi (ad, puan ve bayi en az üç kez yanıt verdikten sonra "Genelde 2 saat içinde yanıtlar") ya da "Sorunuz mu var? Site yönetimi yanıtlar." **Bu araç hakkında soru sor** düğmesi soru formunu Hesabım > Mesajlar'da açar; giriş yapmamış ziyaretçi önce giriş yapar ve forma döner. Satır, kendi ilanınızda ve yazılamayan bir bayide görünmez. Bkz. [Mesajlaşma Sistemi](../messages.md).
 - **Çok dilli siteler:** Polylang ya da WPML kullanan sitede müsaitlik mesajı her ziyaretçiye kendi dilinde gösterilir.
 
 ## Geliştirici Notları
@@ -79,5 +82,6 @@ Aşağıdaki parametreler kısa kod içerisinde kullanılabilir:
 ## Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 |---|---|---|
+| 01.12.2026 | 6.5.0 / Pro 6.7.0 | Bir ila dört fotoğraflı galeri, tarayıcı başlığında aracın adı, rezervasyon kutusunun altında "Bu araç hakkında soru sor". |
 | 18.11.2026 | 6.4.0 | Dolu tarih önerileri, tarih mesajları, sayı biçimi ve çok dilli müsaitlik mesajı. |
 | 19.03.2026 | 4.21.0-docs | Sayfa alfabetik olarak sıralandı ve görsel yer tutucusu eklendi. |

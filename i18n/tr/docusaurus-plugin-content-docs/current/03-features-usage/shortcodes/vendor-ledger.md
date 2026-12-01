@@ -12,7 +12,7 @@ Tam ayrım için: [Sürümler — Lite ve Pro farkı](/docs/). Pro'yu edinmek i�
 :::
 
 :::info Amaç
-Bu sayfa `[rentiva_vendor_ledger]` kısa kodunu belgeler — bayi panelinde (`/panel/`) mevcut bayinin hesabındaki tüm işlemleri (rezervasyon komisyon kredisi, iadeler, ödemeler) listeleyen bayi-tarafı finansal defter. Halka açık yerleştirme için değil.
+Bu sayfa `[rentiva_vendor_ledger]` kısa kodunu belgeler — bayi panelinde mevcut bayinin hesabındaki tüm işlemleri (rezervasyon komisyon kredisi, iadeler, ödemeler) listeleyen bayi-tarafı finansal defter. Halka açık yerleştirme için değil.
 :::
 
 # 📊 Bayi Defteri (finansal işlemler)
@@ -39,13 +39,13 @@ Kısa kod iki kontrol çalıştırır:
 1. `is_user_logged_in()` — anonim ziyaretçiler boş string alır.
 2. Mevcut kullanıcı `rentiva_vendor` rolüne sahip olmalı — bayi olmayan kullanıcılar "Erişim Reddedildi. Yalnızca bayiler finansal defteri görüntüleyebilir." bildirimini görür.
 
-Pro kilidi **sayfadan miras alınır** — tipik yerleştirme `/panel/`'dir, ki o zaten `vendor_marketplace` Pro özelliğini gerektirir.
+Pro kilidi **sayfadan miras alınır** — tipik yerleştirme bayilere ayrılmış bir sayfadır, ki o zaten `vendor_marketplace` Pro özelliğini gerektirir.
 
 ## Render edilen işlem türleri
 
 | Tür | Kaynak | Yön |
 | :--- | :--- | :--- |
-| Rezervasyon komisyonu | Rezervasyonun WooCommerce siparişi ödendiğinde ya da tamamlandığında, kiralanan aracın sahibine yazılır | Kredi (+) |
+| Rezervasyon komisyonu | Rezervasyonun ödenen her siparişi için (kapora, kalan tutar, fiyat değişikliği) sipariş İşleniyor olunca (kapıda ödeme: Tamamlandı) kiralanan aracın sahibine yazılır. Siparişi artık ödenmiş olmayan kredi **Beklemede** kalır ve siz serbest bırakana dek hiçbir yerde sayılmaz | Kredi (+) |
 | İade | Sipariş iade edildiğinde, ters çevirdiği krediye karşı yazılır | Borç (−) |
 | Ödeme | Yönetici ödeme dispatch'i `Ledger::debit()` ile yazar | Borç (−) |
 | Manuel düzeltme | Yönetici-tarafı manuel defter girdileri (nadir) | İkisi de |
@@ -82,15 +82,9 @@ Sunucu-tarafı. Varsayılan sayfa boyutu **15 girdi**'dir; `?paged=N` ilerletir.
 
 ## Bayi panelinde nereye oturuyor
 
-`/panel/` adresindeki bayi panelinin üç bölümü vardır; bu kısa kod finansal üçüncüye sahiptir:
+Bayi paneli para ekranını artık bu kısa koddan kurmaz: **Hakediş ve Ödemeler** sekmesinde bakiye kartları, ödeme talebi formu, makbuzlu ödeme geçmişi ve hesap hareketleri vardır; [Bayi Yönetimi](/docs/vendor/vendor-management#vendor-panel) sayfasında anlatılır. `[rentiva_vendor_ledger]`, özel bir bayi sayfası için sade bir işlem listesi olarak kullanılabilir.
 
-| Panel bölümü | Kısa kod |
-| :--- | :--- |
-| İlanlar | `[rentiva_vehicle_submit]` (ekle/düzenle) + yerel bayi araç listesi |
-| Rezervasyon Talepleri | `[rentiva_vendor_bookings]` ([referans](./vendor-bookings)) |
-| Defter & Ödemeler | `[rentiva_vendor_ledger]` ← **bu sayfa** |
-
-İşlem geçmişi için müşteri-tarafı eşdeğeri `[rentiva_payment_history]` ([referans](./payment-history)) — o bayinin kazançlarını değil müşterinin ödemelerini yüzeye çıkarır.
+Müşteri-tarafı işlem geçmişi eşdeğeri `[rentiva_payment_history]` ([referans](./payment-history)); bayinin kazancını değil müşterinin ödemelerini gösterir.
 
 ## İlgili mimari
 
@@ -108,4 +102,5 @@ Sunucu-tarafı. Varsayılan sayfa boyutu **15 girdi**'dir; `?paged=N` ilerletir.
 ## Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 |---|---|---|
+| 01.12.2026 | Pro 6.7.0 | Komisyon ödenen her siparişte İşleniyor aşamasında yazılır; askıdaki krediler; kısa kod artık bayi panelinin parçası değil. |
 | 18.11.2026 | Pro 6.5.0 | Kredinin kiralanan aracın sahibine yazılması, iadelerin özgün krediyi izlemesi ve kaynaklar düzeltildi. |

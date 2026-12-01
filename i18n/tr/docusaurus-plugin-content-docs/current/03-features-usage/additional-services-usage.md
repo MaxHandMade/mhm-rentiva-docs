@@ -23,7 +23,7 @@ Bir ürün veya hizmet eklerken aşağıdaki parametreler belirlenir:
     - **Günlük Fiyat:** Kiralanan her gün için (Örn: 50 TL / Gün).
     - **Sabit Fiyat:** Rezervasyon başına bir kez (Örn: Sigorta Paketi 500 TL).
 - **Zorunlu Hizmet:** İşaretlendiğinde müşteri bu hizmeti çıkarmadan rezervasyon yapamaz (Örn: Standart Sigorta).
-- **Maksimum Adet:** Bir araç için en fazla kaç adet seçilebilir? (Örn: Maks 2 Bebek Koltuğu).
+- **En çok adet:** Bir araç için en fazla kaç adet seçilebilir? (Örn: Maks 2 Bebek Koltuğu). Transfer ek hizmetleri için de geçerlidir: transfer seçicisi müşterinin bu sayıya kadar seçmesine izin verir.
 
 ---
 
@@ -64,9 +64,11 @@ Yan paneldeki radio metabox üç seçenek sunar:
 | **Sadece transfer** | Yalnızca transfer rezervasyon akışında (modal seçicide) görünür |
 | **Her ikisi de** | Her iki akışta da görünür |
 
+(Pro) Ek hizmet düzenleme ekranında **Bağlamlar** kutusunun altında ayrıca **Çocuk koltuğu: çocuklu transferde önceden işaretli gelir** seçeneği bulunur. Açıkken ek hizmet, çocuklu bir transferde önceden işaretli gelir ve müşteri işareti kaldırabilir. **Müşteriye not**, onunla birlikte gösterilen metindir; boş bırakırsanız çocuk koltuklarıyla ilgili varsayılan not gösterilir.
+
 - **Varsayılan:** `Sadece kiralama` (mevcut ek hizmetler yükseltmede otomatik bu bağlama alınır)
 - **Müşteri nerede görür:**
-    - Kiralama: rezervasyon formundaki mevcut checkbox'lar (değişmedi)
+    - Kiralama: rezervasyon formundaki mevcut onay kutuları. Telefonda adet seçili bir ek hizmet (örneğin bebek koltuğu) adını tek satırda tutar; satır darsa adet seçici ikinci satıra iner.
     - Transfer: arama sonucu kartında "Sepete ekle" butonunun üstünde "+ N ek hizmet mevcut" küçük etiketi; butona tıklanınca modal seçici açılır
 
 ### Fiyatlandırma Tipi (`_mhmrentiva_addon_pricing_type` post meta)
@@ -129,6 +131,7 @@ Lite'ta **ek hizmet sayısında sınır yoktur**. İstediğiniz kadar yayımlaya
 ### Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
+| 01.12.2026 | 6.5.0 | Adet seçili ek hizmetin telefon düzeni. |
 | 09.11.2026 | 6.3.1 | Düzeltme: "Lite en çok 4 yayımlanmış ek hizmetle sınırlı" notu kaldırıldı. Lite'ta ek hizmet sınırı yok. |
 | 29.04.2026 | 4.36.0 | `mhmrentiva_addon_context` taxonomy (kiralama / transfer / her ikisi) ve `_mhmrentiva_addon_pricing_type` (rezervasyon başına / günlük / yolcu başına) eklendi. Canlı toplamlı transfer modal seçici. Idempotent veri-şeritli migration. |
 | 19.03.2026 | 4.21.2 | Ek Hizmetler (Addons) kullanım rehberi oluşturuldu. |

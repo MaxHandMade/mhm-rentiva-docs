@@ -62,10 +62,13 @@ The following parameters are available inside the shortcode:
 
 ## Good to know
 
+- **Gallery:** the photos sit in a grid of two rows. With five or more photos the first is large and four small ones sit beside it; when there are more than five, the last square reads "All photos (N)". With one to four photos the grid keeps the same two rows (one photo fills the width; four give a large photo, two squares beside it and a wide photo below), so the booking box is not pushed down. A click opens the full-screen viewer. On a phone the photos scroll sideways with a counter such as "1 / 4".
+- **Browser title:** the browser tab, a search result and a shared link show the vehicle's name followed by the site name. When the address names no vehicle, the page keeps its own title, and an SEO plugin that sets the title itself keeps control of it.
 - **Taken dates:** if the page is opened with dates that are already booked (for example from a search), the booking card shows the daily price instead of a total or deposit, and under "Alternative Vehicles" it suggests up to two similar vehicles that are free on those dates. Each has a **Select This Vehicle** button that opens that vehicle's page with the same dates. When the customer changes the dates, availability and price refresh at once.
 - **Past or invalid dates:** a pickup time that has passed or a return before pickup is not priced; the card shows the reason ("The pickup time has already passed. Please choose a later date or time." / "Return date must be after pickup date.").
 - **Phone:** the availability legend (Selected, Partly available, Booked, Closed) wraps to a second line instead of overflowing.
 - **Number format:** mileage and engine size follow the page language ("18,500 km" and "1.6 L" in English, "18.500 km" and "1,6 L" in Turkish).
+- **Ask about this vehicle (Pro):** under the booking box a line says who answers: the vendor (name, rating and "Usually answers within 2 hours" once the vendor has answered at least three times) or "Have a question? Site management answers." The **Ask about this vehicle** button opens the question form in My Account > Messages; a visitor who is not signed in signs in first and comes back to the form. The line is not shown on your own listing or for a vendor who cannot be written to. See [Messaging System](../messages.md).
 - **Several languages:** on a Polylang or WPML site the availability message appears in each visitor's own language.
 
 ## Developer Notes
@@ -79,6 +82,7 @@ The following parameters are available inside the shortcode:
 ## Changelog
 | Date | Version | Note |
 |---|---|---|
+| 01.12.2026 | 6.5.0 / Pro 6.7.0 | Gallery with one to four photos, vehicle name in the browser title, "Ask about this vehicle" under the booking box. |
 | 18.11.2026 | 6.4.0 | Taken-date suggestions, date messages, number format and multilingual availability message. |
 | 23.04.2026 | 4.27.2 | English translation added. |
 | 19.03.2026 | 4.21.0-docs | Page alphabetized and image placeholder added. |

@@ -40,6 +40,8 @@ The customer table lets you measure the value (LTV - Lifetime Value) each user b
 
 The columns are **Customer** (name and email), **Phone**, **Bookings**, **Total Spent** and **Status** (VIP, New or Active). Use the **All / Active / New / VIP** filter above the table to narrow the list.
 
+On a phone the page fits the screen and the table scrolls sideways inside its own box, so every column can be reached.
+
 - **Bookings:** Total number of rental/transfer transactions completed by the customer.
 - **Total Spent:** Total revenue generated from all of the customer's transactions (with currency symbol).
 
@@ -47,7 +49,7 @@ The columns are **Customer** (name and email), **Phone**, **Bookings**, **Total 
 
 ## ➕ Adding a New Customer
 
-The manual customer registration screen is streamlined for operational speed. Click **"Add Customer"** to enter the following data:
+The manual customer registration screen is streamlined for operational speed. Click **"Add Customer"** to open the **Add New Customer** screen (an **All customers** link at the top takes you back to the list) and enter the following data:
 
 - **Customer Name:** (Required)
 - **Email:** (Required) — the unique identifier in the system.
@@ -66,6 +68,8 @@ Click any row in the customer table to open a **slide-in detail panel** without 
 - **First / Last Booking** dates
 - Quick links: **Edit Customer**, **View Bookings**
 
+The full customer screens (**Customer Details**, **Edit Customer** and **Add New Customer**) start with a back link: **All customers** on the details and add screens, **Back to customer details** on the edit screen.
+
 Press **Escape** or click outside the panel to close it.
 
 ---
@@ -76,7 +80,8 @@ Press **Escape** or click outside the panel to close it.
 - **Sortable columns:** **Customer**, **Bookings** and **Total Spent**. Use the button in the column header: the first click sorts largest first (descending), a second click on the same column reverses it. The sorted column is announced to screen readers.
 - **Select all:** The select-all checkbox shows a dashed (mixed) mark when only some rows are selected, and selected rows are tinted light blue. Changing the sort clears the selection.
 - **Bulk delete:** Select rows via checkbox, click "Delete Selected". A browser confirm guard prevents accidental deletion.
-- **CSV Export:** Downloads all customers (paged) or only selected IDs. Action is processed server-side via admin-post.php.
+- **CSV Export:** Downloads all customers (paged) or only selected IDs. Action is processed server-side via admin-post.php. **Bookings** and **Total Spent** are written as numbers, so a spreadsheet can add them up. Any text a spreadsheet could run as a formula (it starts with =, +, - or @, also after invisible characters, full-width signs, or after a ;, ,, tab, | or line break inside the cell) gets a ' in front, so it opens as plain text. A quote can therefore appear inside a cell, for example in a phone-number list.
+
 
 ---
 
@@ -109,6 +114,7 @@ All endpoints require `manage_options` capability.
 ### Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
+| 01.12.2026 | 6.5.0 | Customer CSV escapes formulas after separators and line breaks, with invisible leading characters and full-width signs; Bookings and Total Spent stay numbers. The details, edit and add screens have a back link. On a phone the Customers table scrolls inside its box. |
 | 18.11.2026 | 6.4.0 | Customers table sorting from the column header with screen-reader announcement, mixed select-all mark and tinted selected rows documented; cards, columns and filter corrected to the current screen. |
 | 09.11.2026 | 6.3.1 | Correction: the "Lite limit notice" box was removed. Lite has no customer cap and shows no limit notice. |
 | 11.05.2026 | 4.39.0 | Full React SPA migration. Live search, sortable columns, slide panel, bulk delete, CSV export. Legacy PHP list table + jQuery removed. |

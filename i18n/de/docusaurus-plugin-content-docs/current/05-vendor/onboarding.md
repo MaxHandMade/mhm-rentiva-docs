@@ -9,8 +9,8 @@ sidebar_position: 2
 
 :::info Pro-Funktion
 Diese Seite dokumentiert eine Funktion des Add-ons **MHM Rentiva Pro**. Sie ist nicht Teil der kostenlosen
-Lite-Edition auf WordPress.org und setzt voraus, dass Pro zusätzlich zu Lite installiert ist und eine gültige Lizenz vorliegt.
-Die vollständige Aufteilung findest du unter [Editionen – Lite vs. Pro](/docs/), Pro erhältst du unter [wpalemi.com/rentiva](https://wpalemi.com/rentiva/).
+Lite-Edition auf WordPress.org und erfordert, dass Pro zusätzlich zu Lite installiert ist und eine gültige Lizenz vorliegt.
+Siehe [Editionen – Lite vs. Pro](/docs/) für die vollständige Aufteilung oder hol dir Pro unter [wpalemi.com/rentiva](https://wpalemi.com/rentiva/).
 :::
 
 :::info Zweck
@@ -19,7 +19,7 @@ Diese Seite erklärt technisch den Onboarding-Prozess für Anbieter – vom Bewe
 
 # 🚀 Onboarding-Prozess für Anbieter
 
-Das Onboarding-Modul von Rentiva verwendet einen **zweistufigen Freigabemechanismus**, um eine kontrollierte Marktplatz-Struktur zu gewährleisten.
+Das Onboarding-Modul von Rentiva nutzt einen **zweistufigen Freigabemechanismus**, um eine kontrollierte Marktplatz-Struktur zu gewährleisten.
 
 ---
 
@@ -30,7 +30,7 @@ Anbieterbewerbungen werden über ein Formular eingereicht, das vom Shortcode `[r
 ### Technische Umsetzung
 - **Klasse:** `MHMRentiva\Admin\Frontend\Shortcodes\Vendor\VendorApply`
 - **AJAX-Handler:** Läuft über die Methode `handle_ajax()` bei der Action `mhmrentiva_vendor_apply`.
-- **Sicherheit:** Der CSRF-Schutz wird für jede Bewerbung über `wp_create_nonce('mhmrentiva_vendor_apply_nonce')` bereitgestellt.
+- **Sicherheit:** Der CSRF-Schutz wird für jede Bewerbung mit `wp_create_nonce('mhmrentiva_vendor_apply_nonce')` umgesetzt.
 
 ### Pflichtfelder
 | Feld | Meta-Schlüssel | Typ | Verschlüsselt |
@@ -38,7 +38,7 @@ Anbieterbewerbungen werden über ein Formular eingereicht, das vom Shortcode `[r
 | Vollständiger Name | `_vendor_full_name` | Text | Nein |
 | Telefon | `_vendor_phone` | Text | Nein |
 | Stadt / Region | `_vendor_city` | SelectWoo | Nein |
-| **IBAN** | `_vendor_iban` | Text | **Ja (AES-256)** |
+| **IBAN** | `_vendor_iban` | Text | **Ja (verschlüsselt)** |
 | **Kontoinhaber** | `_vendor_account_holder` | Text | Nein |
 | Ausweisdokument | `_vendor_doc_id` | Datei | Nein |
 | Führerschein | `_vendor_doc_license` | Datei | Nein |
@@ -47,12 +47,12 @@ Anbieterbewerbungen werden über ein Formular eingereicht, das vom Shortcode `[r
 ### Optionale Felder
 | Feld | Meta-Schlüssel | Typ | Hinweis |
 |---|---|---|---|
-| Finanzamt | `_vendor_tax_office` | Text | Hinzugefügt in v4.23.1 |
+| Finanzamt | `_vendor_tax_office` | Text | In v4.23.1 hinzugefügt |
 
 :::info Formularänderungen in v4.23.1
 - **Servicegebiete:** Der Checkbox-Bereich wurde entfernt und durch einen Informationshinweis ersetzt.
-- **Fahrzeugversicherung:** Aus dem Bewerbungsformular entfernt und in das Formular zum Einreichen von Fahrzeugen (`[rentiva_vehicle_submit]`) verschoben.
-- **Stadtauswahl:** Von einem Texteingabefeld (`<datalist>`) auf eine `<select>` + WooCommerce-SelectWoo-Komponente (`CityHelper::render_select()`) umgestellt.
+- **Fahrzeugversicherung:** Aus dem Bewerbungsformular entfernt und in das Formular zum Einreichen von Fahrzeugen verschoben (`[rentiva_vehicle_submit]`).
+- **Stadtauswahl:** Von einem Texteingabefeld (`<datalist>`) auf ein `<select>` + WooCommerce-SelectWoo-Komponente (`CityHelper::render_select()`) umgestellt.
 - **Kontoinhaber:** Neues Pflichtfeld – Angaben zum Inhaber des Bankkontos.
 - **Finanzamt:** Neues optionales Feld.
 :::
@@ -62,17 +62,17 @@ Anbieterbewerbungen werden über ein Formular eingereicht, das vom Shortcode `[r
 Du kannst verlangen, dass Bewerber eine **Anbietervereinbarung** lesen und akzeptieren, bevor sie die Bewerbung absenden können.
 
 - Aktiviere **Anbietervertrag erforderlich** unter **Einstellungen → Anbieter-Marktplatz → Anbietervereinbarung**. Das darunterliegende Feld **Vertragstext** enthält den Text, der Bewerbern angezeigt wird.
-- Ist die Option aktiviert, zeigt das Bewerbungsformular die Vereinbarung und eine **Pflicht-Checkbox zur Zustimmung** an – das Formular kann erst abgesendet werden, wenn sie angehakt ist. Dieselbe Anforderung wird auch **serverseitig** durchgesetzt, sodass die Sperre nicht durch Manipulation des Formulars umgangen werden kann.
+- Wenn die Option aktiviert ist, zeigt das Bewerbungsformular die Vereinbarung und eine **verpflichtende Einwilligungs-Checkbox** an – das Formular kann erst abgesendet werden, wenn sie angehakt ist. Dieselbe Anforderung wird auch **serverseitig** durchgesetzt, sodass die Sperre nicht durch Manipulation des Formulars umgangen werden kann.
 - Die Zustimmung wird als Nachweis (mit **Zeitstempel**) bei der Bewerbung gespeichert und in den Bewerbungsdetails angezeigt. So hast du einen Beleg darüber, wer wann zugestimmt hat.
-- **Leerer Text:** Wenn du die Vereinbarung aktivierst und den Text leer lässt, sehen Bewerber eine integrierte Vorlage mit acht Abschnitten: deine Fahrzeuge und Inserate, Buchungen, Provision und Auszahlungen, Stornierungen, Schäden, Versicherung und Haftung, personenbezogene Daten, Sperrung und Beendigung der Vereinbarung sowie Änderungen. Die Vorlage ist ein Ausgangspunkt und keine Rechtsberatung: Prüfe sie und passe sie an dein Unternehmen und das geltende lokale Recht an.
+- **Leerer Text:** Wenn du die Vereinbarung aktivierst und den Text leer lässt, sehen Bewerber eine integrierte Vorlage mit acht Abschnitten: deine Fahrzeuge und Inserate, Buchungen, Provision und Auszahlungen, Stornierungen, Schäden, Versicherung und Haftung, personenbezogene Daten, Sperrung und Beendigung der Vereinbarung sowie Änderungen. Die Vorlage ist ein Ausgangspunkt und keine Rechtsberatung: Prüfe sie und passe sie an dein Unternehmen und das geltende Recht vor Ort an.
 - **Formatierung:** Der Text unterstützt einfache Formatierungen: `# Heading`, `**bold**`, `- list item` und `---` für eine Linie. Anderes HTML wird nicht ausgegeben.
 
 ---
 
 ## 🛡️ 2. Berechtigungsprüfungen (`Eligibility`)
 
-Bevor ein Benutzer sich bewerben kann, werden über `VendorApplicationManager::can_apply()` folgende Regeln geprüft:
-1. Der Benutzer darf die Rolle `rentiva_vendor` nicht bereits besitzen.
+Bevor sich ein Benutzer bewerben kann, werden über `VendorApplicationManager::can_apply()` folgende Regeln geprüft:
+1. Der Benutzer darf die Rolle `rentiva_vendor` noch nicht besitzen.
 2. Es darf keine bestehende ausstehende Bewerbung geben.
 3. Die Prüfung `Mode::canUseVendorMarketplace()` muss bestätigen, dass die Lizenz diese Funktion unterstützt.
 
@@ -80,34 +80,26 @@ Bevor ein Benutzer sich bewerben kann, werden über `VendorApplicationManager::c
 
 ## 🔒 3. Datenspeicherung & Sicherheit
 
-Bewerbungen werden als Einträge des CPT `mhmrentiva_vendor_app` gespeichert.
+Bewerbungen werden als `mhmrentiva_vendor_app`-CPT-Einträge gespeichert.
 
-### Verschlüsselungsprotokoll für die IBAN
-IBAN-Daten werden niemals im Klartext in die Datenbank geschrieben:
-```php
-// VendorApplicationManager::encrypt_iban()
-$key = substr(hash('sha256', AUTH_KEY . SECURE_AUTH_SALT), 0, 32);
-$iv  = openssl_random_pseudo_bytes(16);
-$cipher = openssl_encrypt($raw_iban, 'AES-256-CBC', $key, OPENSSL_RAW_DATA, $iv);
-return base64_encode($iv . $cipher);
-```
-**Hinweis:** Wenn sich `AUTH_KEY` oder `SECURE_AUTH_SALT` ändern, können zuvor verschlüsselte IBANs nicht mehr entschlüsselt werden.
+### Verschlüsselung von IBAN und Dokumenten
+IBANs und Ausweisdokumente werden niemals im Klartext in die Datenbank geschrieben; sie werden verschlüsselt und an ihren Datensatz gebunden, und Dokumente werden in einem privaten Speicher abgelegt. Du kannst sie mit einem eigenen Schlüssel schützen. Siehe [Sicherheit & Datenschutz](/docs/vendor/security-privacy).
 
 ---
 
 ## ⚙️ 4. Freigabe durch den Admin & Rollenzuweisung
 
 ### Freigabeablauf (`Approve`)
-Wenn im Adminbereich auf „Freigeben“ geklickt wird, führt `VendorOnboardingController::approve()` nacheinander Folgendes aus:
+Wenn im Admin-Bereich auf „Freigeben“ geklickt wird, führt `VendorOnboardingController::approve()` nacheinander Folgendes aus:
 1. **Rollen-Upgrade:** Dem Benutzer wird die Rolle `rentiva_vendor` zugewiesen.
-2. **Meta-Synchronisierung:** Die Daten aus dem Bewerbungsbeitrag (`_vendor_*`) werden in die Benutzer-Meta-Tabellen (`_mhmrentiva_vendor_*`) kopiert. Ab v4.23.1 werden auch die Felder `_vendor_account_holder` und `_vendor_tax_office` synchronisiert.
+2. **Meta-Synchronisierung:** Die Daten aus dem Bewerbungs-Post (`_vendor_*`) werden in die User-Meta-Tabellen (`_mhmrentiva_vendor_*`) kopiert. Ab v4.23.1 werden auch die Felder `_vendor_account_holder` und `_vendor_tax_office` synchronisiert.
 3. **Protokollierung:** Das Freigabedatum und die ID des freigebenden Admins werden gespeichert.
 4. **Benachrichtigung:** Der Hook `mhmrentiva_vendor_approved` wird ausgelöst.
 
 ### Ablehnungsablauf (`Reject`)
 Wenn der Admin eine Bewerbung ablehnt:
 1. Der Status der Bewerbung wird auf `trash` gesetzt.
-2. Der Ablehnungsgrund wird in `_vendor_rejection_note` geschrieben.
+2. Der Ablehnungsgrund wird in `_vendor_rejection_note` gespeichert.
 3. Der Hook `mhmrentiva_vendor_rejected` wird ausgelöst.
 
 ---
@@ -115,60 +107,67 @@ Wenn der Admin eine Bewerbung ablehnt:
 ## 📧 5. E-Mail-Benachrichtigungen
 
 Alle Statusänderungen im Lebenszyklus eines Anbieters werden von der Klasse `VendorNotifications` verarbeitet:
-- **Bewerbung eingegangen:** Der Bewerber wird benachrichtigt, dass die Bewerbung geprüft wird.
-- **Freigegeben:** Eine Willkommensnachricht und die Zugangsdaten zum Dashboard werden gesendet.
-- **Abgelehnt:** Eine Info-E-Mail mit dem Ablehnungsgrund wird gesendet.
+- **Bewerbung eingegangen:** Der Bewerber wird informiert, dass seine Bewerbung geprüft wird.
+- **Freigegeben:** Eine Willkommensnachricht und Zugangsdaten zum Dashboard werden versendet.
+- **Abgelehnt:** Eine informative E-Mail mit dem Ablehnungsgrund wird versendet.
 
 ---
 
 ## 🚗 6. Einreichen von Fahrzeugen (v4.23.0)
 
-Nach der Freigabe kann ein Anbieter über das Formular `[rentiva_vehicle_submit]` Fahrzeuge hinzufügen. In v4.23.0 hinzugefügte Funktionen:
+Nachdem ein Anbieter freigegeben wurde, kann er über das Formular `[rentiva_vehicle_submit]` Fahrzeuge hinzufügen. In v4.23.0 hinzugefügte Funktionen:
 
-### Nach Stadt gefilterte Auswahl von Orten/Routen
-Transfer-Orte und -Routen werden anhand des Meta-Werts `_vendor_city` des Anbieters gefiltert. Für die Abfrage nach Stadt wird `LocationProvider::get_by_city()` verwendet.
+### Nach Stadt gefilterte Auswahl von Standorten/Routen
+Transfer-Standorte und -Routen werden anhand des Meta-Werts `_vendor_city` des Anbieters gefiltert. Für die Abfrage nach Stadt wird `LocationProvider::get_by_city()` verwendet.
 
 ### Preise pro Route
-Anbieter können für jede Route ihren eigenen Preis festlegen. Der vom Admin definierte Bereich `min_price` / `max_price` wird dabei durchgesetzt. Meta-Schlüssel: `_mhmrentiva_transfer_route_prices` (JSON).
+Anbieter können für jede Route einen eigenen Preis festlegen. Der vom Admin definierte Bereich `min_price` / `max_price` wird erzwungen. Meta-Schlüssel: `_mhmrentiva_transfer_route_prices` (JSON).
 
 ### Kapazitätsfelder
 - **Passagierkapazität:** Maximale Anzahl an Passagieren.
 - **Gepäcklimits:** Kapazitäten für großes und kleines Gepäck.
 
-### Hochladen des Fahrzeugscheins
+### Upload des Fahrzeugscheins
 Anbieter können den Fahrzeugschein über das Formular hochladen. Dieses Dokument wird vom Admin zur Verifizierung geprüft.
 
-### Hochladen des Versicherungsnachweises (v4.23.1)
-Zusätzlich zum Fahrzeugschein kann ein Versicherungsnachweis hochgeladen werden. Meta-Schlüssel: `_mhmrentiva_vehicle_insurance_doc`. Dieses Feld wurde vom Bewerbungsformular in das Formular zum Einreichen von Fahrzeugen verschoben – so ist pro Fahrzeug ein eigener Versicherungsnachweis möglich.
+### Upload des Versicherungsnachweises (v4.23.1)
+Zusätzlich zum Fahrzeugschein kann ein Versicherungsnachweis hochgeladen werden. Meta-Schlüssel: `_mhmrentiva_vehicle_insurance_doc`. Dieses Feld wurde aus dem Bewerbungsformular in das Formular zum Einreichen von Fahrzeugen verschoben – so ist ein eigener Versicherungsnachweis pro Fahrzeug möglich.
 
 ### Sperre für kostenpflichtige Inserate (v4.24.1)
 
-Wenn der Admin das System für kostenpflichtige Inserate aktiviert hat, wird das Fahrzeug beim Absenden des Formulars als **Entwurf** gespeichert und der Anbieter zur WooCommerce-Zahlungsseite weitergeleitet. Nach Abschluss der Zahlung wechselt das Fahrzeug automatisch in den Status „Ausstehende Überprüfung“. Details findest du unter [System für kostenpflichtige Inserate](/docs/vendor/vendor-management#-paid-listing-system-v4241).
+Wenn das System für kostenpflichtige Inserate vom Admin aktiviert ist, wird das Fahrzeug beim Absenden des Formulars als **Entwurf** gespeichert und der Anbieter auf die WooCommerce-Zahlungsseite weitergeleitet. Sobald die Zahlung abgeschlossen ist, wechselt das Fahrzeug automatisch in den Status „Ausstehende Überprüfung“. Details findest du unter [System für kostenpflichtige Inserate](/docs/vendor/vendor-management#-paid-listing-system-v4241).
 
 ### Bearbeitung & erneute Prüfung
-Ändert ein Anbieter ein kritisches Feld (Marke, Modell, Kennzeichen usw.), wird das Fahrzeug automatisch erneut zur Prüfung eingereiht (`VendorVehicleReviewManager`). Kleinere Änderungen (Preis, Beschreibung) werden sofort veröffentlicht.
+Wenn ein Anbieter ein kritisches Feld ändert (Marke, Modell, Kennzeichen usw.), wird das Fahrzeug automatisch erneut zur Prüfung eingereiht (`VendorVehicleReviewManager`). Kleinere Änderungen (Preis, Beschreibung) werden sofort veröffentlicht.
 
 ### Anbieter-Badge
 Fahrzeuge von Anbietern werden auf den Fahrzeugkarten mit einem Anbieter-Badge gekennzeichnet.
 
 ---
 
+### Was der Bewerber sieht (6.7.0)
+Das Formular (**Persönliche Informationen**, **Finanzinformationen**, **Über dich**, **Erforderliche Dokumente** und, falls aktiviert, **Anbietervereinbarung**) befindet sich auch im Tab **Anbieter werden** unter „Mein Konto“. **Steuernummer** (10 oder 11 Ziffern) und **Finanzamt** sind optional; die **Kurzbiografie** wird im öffentlichen Profil angezeigt. Die IBAN wird beim Absenden des Formulars geprüft. Nach dem Absenden sieht der Bewerber *Deine Bewerbung wird geprüft.* und erhält das Ergebnis per E-Mail. Ein gesperrter Anbieter sieht *Dein Anbieterkonto ist gesperrt.* Ein freigegebener Anbieter sieht *Du bist auf dieser Website bereits Anbieter.* mit einem Button **Zum Anbieterbereich**. Ein Konto, dessen Anbieterstatus du aufgehoben und gesperrt hast, sieht *Mit diesem Konto ist keine Bewerbung als Anbieter möglich.* mit **Fahrzeuge durchsuchen** und **Der Website-Verwaltung schreiben**.
+
+### Das Inseratsformular im Anbieterbereich (6.7.0)
+**+ Neues Inserat** im Anbieterbereich öffnet das Fahrzeugformular innerhalb des Bereichs. Die Stadt ist die aus **Mein Profil** und kann nicht geändert werden; der Abholort wird bei reinen Transfer-Fahrzeugen nicht abgefragt; Farbe und Kilometerstand sind optional; der Hubraum wird bei Elektrofahrzeugen nicht abgefragt. Fotos sammeln sich an, während der Anbieter sie hinzufügt (das erste ist das Hauptfoto, jedes kann entfernt werden, ein Zähler zeigt, wie viele vom Minimum und Maximum genutzt sind). Fahrzeugschein und Versicherungsnachweis siehst nur du. Bei einer Inseratsgebühr wird der Anbieter nach dem Absenden zur Zahlungsseite weitergeleitet; andernfalls geht das Inserat in die Prüfung und bleibt nach der Freigabe für die Inseratsdauer online.
+
 ## Zusammenfassung des Abschnitts
 - Der Onboarding-Prozess basiert vollständig auf AJAX und erfordert kein Neuladen der Seite.
-- Sensible Finanzdaten (IBAN) werden auf Hardware-/Serverebene verschlüsselt.
-- Die Rollen- und Meta-Synchronisierung läuft als atomare Operation.
-- Das Bewerbungsformular unterstützt das Hochladen von 3 Dokumenten (Ausweis, Führerschein, Adressnachweis). Der Versicherungsnachweis wurde in v4.23.1 in das Formular zum Einreichen von Fahrzeugen verschoben.
-- Das Formular zum Einreichen von Fahrzeugen umfasst eine nach Stadt gefilterte Auswahl von Orten/Routen, Preise pro Route und das Hochladen des Versicherungsnachweises.
-- Die Stadtauswahl verwendet in allen Formularen die SelectWoo-Komponente (v4.23.1).
-- Ist die Funktion für kostenpflichtige Inserate aktiviert, leitet das Absenden des Fahrzeugformulars zur WC-Zahlungsseite weiter (v4.24.1).
+- Sensible Finanzdaten (IBAN) und Ausweisdokumente werden verschlüsselt gespeichert.
+- Rollen- und Meta-Synchronisierung laufen als atomare Operation.
+- Das Bewerbungsformular unterstützt 3 Dokument-Uploads (Ausweis, Führerschein, Adressnachweis). Der Versicherungsnachweis wurde in v4.23.1 in das Formular zum Einreichen von Fahrzeugen verschoben.
+- Das Formular zum Einreichen von Fahrzeugen umfasst eine nach Stadt gefilterte Auswahl von Standorten/Routen, Preise pro Route und den Upload des Versicherungsnachweises.
+- Die Stadtauswahl nutzt in allen Formularen die SelectWoo-Komponente (v4.23.1).
+- Wenn die Funktion für kostenpflichtige Inserate aktiviert ist, leitet das Absenden des Fahrzeugformulars auf die WC-Zahlungsseite weiter (v4.24.1).
 
 ## Änderungsprotokoll
 | Datum | Version | Hinweis |
 |---|---|---|
-| 18.11.2026 | Pro 6.5.0 | Integrierte Vereinbarungsvorlage bei leerem Text und einfache Formatierung dokumentiert. |
-| 29.06.2026 | 4.61.0 | Sperre durch Anbietervereinbarung dokumentiert: Pflicht-Checkbox zur Zustimmung im Bewerbungsformular, serverseitige Durchsetzung und Zustimmungsnachweis mit Zeitstempel bei der Bewerbung. |
+| 01.12.2026 | Pro 6.7.0 | Bewerbungsstatus, das Inseratsformular im Anbieterbereich und die Verschlüsselung von IBANs und Dokumenten aktualisiert. |
+| 18.11.2026 | Pro 6.5.0 | Integrierte Vertragsvorlage bei leerem Text und die einfache Formatierung dokumentiert. |
+| 29.06.2026 | 4.61.0 | Sperre durch Anbietervereinbarung dokumentiert: verpflichtende Einwilligungs-Checkbox im Bewerbungsformular, serverseitige Durchsetzung und Zustimmungsnachweis mit Zeitstempel bei der Bewerbung. |
 | 23.04.2026 | 4.27.2 | Englische Übersetzung hinzugefügt. |
 | 01.04.2026 | 4.24.1 | Sperre für kostenpflichtige Inserate: Ablauf Fahrzeug einreichen → Entwurf → WC-Zahlung → ausstehende Überprüfung hinzugefügt. |
 | 28.03.2026 | 4.23.1 | Bewerbungsformular: Servicegebiete und Fahrzeugversicherung entfernt. Kontoinhaber (Pflichtfeld) und Finanzamt (optional) hinzugefügt. Stadtauswahl auf SelectWoo umgestellt. Versicherungsnachweis in das Formular zum Einreichen von Fahrzeugen verschoben. Meta-Synchronisierung aktualisiert. |
-| 27.03.2026 | 4.23.0 | Dokument-Uploads (4 Arten), Einreichen von Fahrzeugen, nach Stadt gefilterte Routenauswahl, Routenpreise, Kapazitätsfelder und Mechanismus zur erneuten Prüfung hinzugefügt. |
+| 27.03.2026 | 4.23.0 | Dokument-Uploads (4 Arten), Prozess zum Einreichen von Fahrzeugen, nach Stadt gefilterte Routenauswahl, Routenpreise, Kapazitätsfelder und Mechanismus zur erneuten Prüfung hinzugefügt. |
 | 19.03.2026 | 4.21.2 | Seite mit Details zur HMAC-Verschlüsselung und Meta-Synchronisierung aktualisiert. |

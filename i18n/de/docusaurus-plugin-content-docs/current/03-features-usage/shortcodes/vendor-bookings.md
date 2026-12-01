@@ -1,6 +1,6 @@
 ---
 title: "Buchungsliste für Anbieter"
-description: "Nutzungsanleitung und technische Referenz für den Shortcode des anbieterseitigen Buchungseingangs – listet jede Reservierung auf, die für Fahrzeuge des aktuellen Anbieters getätigt wurde."
+description: "Nutzungsanleitung und technische Referenz für den Shortcode des Buchungseingangs auf Anbieterseite – listet jede Reservierung für die Fahrzeuge des aktuellen Anbieters auf."
 sidebar_position: 28
 ---
 ![Version](https://img.shields.io/github/v/release/MaxHandMade/mhm-rentiva?style=flat-square&label=version&color=blue) ![Pro](https://img.shields.io/badge/license-Pro-purple?style=flat-square) ![Updated](https://img.shields.io/github/release-date/MaxHandMade/mhm-rentiva?style=flat-square&label=last%20updated&color=orange)
@@ -12,7 +12,7 @@ Siehe [Editionen – Lite vs. Pro](/docs/) für die vollständige Aufteilung ode
 :::
 
 :::info Zweck
-Diese Seite dokumentiert den Shortcode `[rentiva_vendor_bookings]` – den anbieterseitigen Eingang, der jede Reservierung auflistet, die Kunden für Fahrzeuge des aktuellen Anbieters getätigt haben. Wird im Anbieter-Panel (`/panel/`) verwendet; nicht für die öffentliche Platzierung gedacht.
+Diese Seite dokumentiert den Shortcode `[rentiva_vendor_bookings]` – den Eingang auf Anbieterseite, der jede Reservierung auflistet, die Kunden für die Fahrzeuge des aktuellen Anbieters vorgenommen haben. Nicht für die öffentliche Platzierung gedacht; das Anbieter-Panel hat einen eigenen Buchungs-Tab.
 :::
 
 # 📥 Anbieter-Buchungen (Eingang im Anbieter-Panel)
@@ -21,26 +21,26 @@ Diese Seite dokumentiert den Shortcode `[rentiva_vendor_bookings]` – den anbie
 - Was dieser Shortcode ist
 - Authentifizierung & Rollenprüfung
 - Verwendung im Frontend
-- Attributreferenz
+- Attribut-Referenz
 - Leere Zustände
 - Einordnung im Anbieter-Panel
 
 ## Was dieser Shortcode ist
 
-`[rentiva_vendor_bookings]` ist ein **Panel-Widget nur für Anbieter**. Der aktuell angemeldete Benutzer muss die Rolle `rentiva_vendor` besitzen; andernfalls gibt der Shortcode einen leeren String zurück. Die Ausgabe ist eine Liste von `mhmrentiva_booking`-Beiträgen, deren zugrunde liegendes Fahrzeug mit `post_author` dem aktuellen Benutzer zugeordnet ist – mit anderen Worten: jede Reservierung, die ein Kunde für ein Auto dieses Anbieters getätigt hat.
+`[rentiva_vendor_bookings]` ist ein **Panel-Widget nur für Anbieter**. Der aktuell angemeldete Benutzer muss die Rolle `rentiva_vendor` haben; andernfalls gibt der Shortcode einen leeren String zurück. Die Ausgabe ist eine Liste von `mhmrentiva_booking`-Beiträgen, deren `post_author` des zugrunde liegenden Fahrzeugs mit dem aktuellen Benutzer übereinstimmt – mit anderen Worten: jede Reservierung, die ein Kunde für ein Auto dieses Anbieters vorgenommen hat.
 
-Dies ist **nicht** die kundenseitige Liste „Meine Buchungen“ (dafür ist `[rentiva_my_bookings]` da). „Meine Buchungen“ für Kunden liest Buchungen, die der **aktuelle Benutzer getätigt hat**; Anbieter-Buchungen liest Buchungen, für die der **aktuelle Benutzer den Fahrzeugbestand besitzt**. Die beiden sind bewusst getrennte Shortcodes, da anbieterseitige Abfragen auch die Identität des Kunden anzeigen müssen, während kundenseitige Abfragen das Fahrzeug und den Anbieter anzeigen.
+Dies ist **nicht** die kundenseitige Liste „Meine Buchungen“ (dafür ist `[rentiva_my_bookings]` da). „Meine Buchungen“ für Kunden liest Buchungen, die der **aktuelle Benutzer vorgenommen hat**; die Anbieter-Buchungen lesen Buchungen, für deren Bestand der **aktuelle Benutzer Eigentümer ist**. Die beiden sind absichtlich getrennte Shortcodes, weil Abfragen auf Anbieterseite zusätzlich die Identität des Kunden anzeigen müssen, während Abfragen auf Kundenseite das Fahrzeug und den Anbieter anzeigen.
 
-Wird intern von der Anbieter-Panel-Seite unter `/panel/` verwendet (das Dashboard wechselt zwischen Inseraten, Buchungsanfragen sowie Kontobuch & Auszahlungen). Wer ein eigenes Anbieter-Panel-Layout erstellt, kann diesen Shortcode bei Bedarf in eine Pro-geschützte Seite einfügen.
+Das Anbieter-Panel verwendet ihn nicht mehr (siehe unten). Wer eine eigene Anbieterseite erstellt, kann diesen Shortcode bei Bedarf in eine Pro-geschützte Seite einfügen.
 
 ## Authentifizierung & Rollenprüfung
 
 Zwei Ebenen schützen die Ausgabe:
 
 1. **Anmeldung erforderlich.** `requires_auth = true` in der Registry – nicht angemeldete Besucher sehen über den Filter `mhmrentiva_shortcode_auth_error` einen Hinweis „Auth error“ (Standard: „Bitte melde dich an, um diesen Inhalt anzuzeigen.“).
-2. **Rolle erforderlich.** Der Handler bricht mit `error => 'not_vendor'` ab, wenn dem aktuellen Benutzer die Rolle `rentiva_vendor` fehlt. Das Template rendert in diesem Fall nichts.
+2. **Rolle erforderlich.** Der Handler bricht mit `error => 'not_vendor'` ab, wenn dem aktuellen Benutzer die Rolle `rentiva_vendor` fehlt. Das Template gibt in diesem Fall nichts aus.
 
-Die Pro-Prüfung wird **von der Seite geerbt** – die typische Platzierung ist `/panel/`, die bereits die Pro-Funktion `vendor_marketplace` voraussetzt. Lite-Anbieter haben von vornherein keinen Zugriff auf die Panel-Seite.
+Die Pro-Prüfung wird **von der Seite übernommen** – typischerweise wird der Shortcode auf einer Seite für Anbieter platziert, die die Pro-Funktion `vendor_marketplace` erfordert. Lite-Anbieter haben ohnehin keinen Zugriff auf die Panel-Seite.
 
 ## Verwendung im Frontend
 
@@ -58,41 +58,35 @@ Der Abfrageablauf:
 
 1. Alle `mhmrentiva_vehicle`-IDs abrufen, die dem aktuellen Anbieter gehören (`post_author = $user_id`, `post_status` in `[publish, pending]`).
 2. Eine `mhmrentiva_booking`-Abfrage ausführen, die über das Meta-Feld `_mhmrentiva_vehicle_id` mit diesen Fahrzeug-IDs verknüpft wird.
-3. Die resultierende Liste mit Kundenidentität, Fahrzeug, Daten und Status rendern.
+3. Die resultierende Liste mit Kundenidentität, Fahrzeug, Daten und Status ausgeben.
 
 Die Paginierung erfolgt serverseitig und liest `?paged=N` aus der Anfrage.
 
-## Attributreferenz
+## Attribut-Referenz
 
 | Attribut | Standard | Typ | Zweck |
 | :--- | :--- | :--- | :--- |
-| `limit` | `10` | int | Anzahl der pro Seite angezeigten Buchungen. |
+| `limit` | `10` | int | Anzahl der Buchungen, die pro Seite ausgegeben werden. |
 
 ## Leere Zustände
 
 | Zustand | Ausgabe |
 | :--- | :--- |
-| Anbieter ohne eigene Fahrzeuge | Leere Liste mit Hinweis „noch kein Fahrzeugbestand“ |
-| Anbieter mit Fahrzeugen, aber ohne Buchungen | Leere Liste mit Hinweis „noch keine Buchungen“ |
-| Benutzer, der kein Anbieter ist | Leerer String (stillschweigend) |
+| Anbieter ohne eigene Fahrzeuge | Leere Liste mit dem Hinweis „noch kein Bestand“ |
+| Anbieter mit Fahrzeugen, aber ohne Buchungen | Leere Liste mit dem Hinweis „noch keine Buchungen“ |
+| Benutzer ohne Anbieterrolle | Leerer String (ohne Meldung) |
 | Abgemeldeter Benutzer | Hinweis „Auth error“ (gefiltert über `mhmrentiva_shortcode_auth_error`) |
 
 ## Einordnung im Anbieter-Panel
 
-Das Anbieter-Panel unter `/panel/` besteht aus drei Bereichen (`/hesabim/` des Kunden und `/panel/` des Anbieters sind bewusst getrennte Routen):
+Das Anbieter-Panel erstellt seinen Tab **Buchungen** nicht mehr aus diesem Shortcode: Das Panel hat einen eigenen Buchungs-Tab (Alle, Bevorstehend, Vergangen, Storniert sowie eine Seite **Details** pro Buchung), beschrieben unter [Anbieterverwaltung](/docs/vendor/vendor-management#vendor-panel). `[rentiva_vendor_bookings]` bleibt als einfache Liste für eine eigene Seite für angemeldete Anbieter verfügbar.
 
-| Panel-Bereich | Shortcode |
-| :--- | :--- |
-| Inserate | `[rentiva_vehicle_submit]` (hinzufügen/bearbeiten) + native Fahrzeugliste des Anbieters |
-| Buchungsanfragen | `[rentiva_vendor_bookings]` ← **diese Seite** |
-| Kontobuch & Auszahlungen | `[rentiva_vendor_ledger]` ([Referenz](./vendor-ledger)) |
-
-Das kundenseitige Gegenstück ist `[rentiva_my_bookings]` ([Referenz](./my-bookings)) – jenes arbeitet mit dem Meta-Feld `_mhmrentiva_customer_user_id`, dieses mit dem Autor des Fahrzeugs.
+Das kundenseitige Gegenstück ist `[rentiva_my_bookings]` ([Referenz](./my-bookings)) – dieser arbeitet mit dem Meta-Feld `_mhmrentiva_customer_user_id`, dieser hier mit dem Autor des Fahrzeugs.
 
 ## Siehe auch
 
 - [Shortcode für das Anbieter-Kontobuch](./vendor-ledger) – Liste der Finanztransaktionen des Anbieters
-- [Anbieter-Bewerbungsformular](./vendor-apply) – Onboarding
+- [Bewerbungsformular für Anbieter](./vendor-apply) – Onboarding
 - [Öffentliches Anbieterprofil](./vendor-profile) – die öffentliche Vertrauensseite
 - [Shortcode „Meine Buchungen“ für Kunden](./my-bookings) – das kundenseitige Gegenstück (anderer Abfrageablauf)
 - [Anbieter-Onboarding](/docs/vendor/onboarding) – Leitfaden für den Betrieb

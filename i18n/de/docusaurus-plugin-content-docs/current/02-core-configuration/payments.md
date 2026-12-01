@@ -8,7 +8,7 @@ slug: /core-configuration/payments
 
 ![Version](https://img.shields.io/github/v/release/MaxHandMade/mhm-rentiva?style=flat-square&label=version&color=blue) ![Docs](https://img.shields.io/badge/docs-premium_standard-0f766e?style=flat-square) ![Updated](https://img.shields.io/github/release-date/MaxHandMade/mhm-rentiva?style=flat-square&label=last%20updated&color=orange)
 
-MHM Rentiva baut seine Finanzabläufe auf **WooCommerce** auf, der weltweit beliebtesten E-Commerce-Plattform. Dadurch kannst du Hunderte von Zahlungs-Gateways (Stripe, PayPal, iyzico usw.) ohne zusätzliche Entwicklung nutzen.
+MHM Rentiva baut seine Finanzprozesse auf **WooCommerce** auf, der weltweit beliebtesten E-Commerce-Plattform. Dadurch kannst du Hunderte von Zahlungs-Gateways (Stripe, PayPal, iyzico usw.) ohne zusätzliche Entwicklung nutzen.
 
 ---
 
@@ -18,19 +18,19 @@ Das System verwaltet Zahlungen über zwei Hauptkanäle:
 
 ### 1. Zahlungen im Frontend (Kunde)
 Alle Miettransaktionen, die Kunden auf deiner Website durchführen, laufen über den **WooCommerce**-Warenkorb.
-- **Ablauf:** Der Kunde wählt ein Fahrzeug > legt die Daten fest > klickt auf „Jetzt mieten“ > das Produkt wird in den Warenkorb gelegt > die Kartendaten werden auf der Zahlungsseite eingegeben.
+- **Ablauf:** Der Kunde wählt ein Fahrzeug > legt die Daten fest > klickt auf „Jetzt mieten“ > das Produkt wird in den Warenkorb gelegt > auf der Zahlungsseite werden die Kartendaten eingegeben.
 - **Wichtiger Hinweis:** Wenn der Kunde die Zahlung abschließt, erhält die WooCommerce-Bestellung den Status „In Bearbeitung“ oder „Abgeschlossen“; entsprechend wird die Rentiva-Buchung automatisch auf „Bestätigt“ gesetzt.
 - **Gäste:** Ein nicht angemeldeter Besucher kann ohne Konto buchen. Das Buchungsformular fragt nichts zusätzlich ab; Name, E-Mail-Adresse und Telefonnummer aus den Rechnungsdaten der Zahlungsseite werden in der Buchung gespeichert.
 
-### 2. Darstellung von Warenkorb und Zahlungsseite
+### 2. Aussehen von Warenkorb und Zahlungsseite
 
-Die Warenkorb- und die Zahlungsseite zeigen oberhalb des WooCommerce-Formulars die Buchungsschritte und eine Zusammenfassung der Miete (Fahrzeug, Daten, Preisaufschlüsselung). Die Beträge sind danach beschriftet, was der Kunde bezahlt:
+Warenkorb und Zahlungsseite zeigen oberhalb des WooCommerce-Formulars die Buchungsschritte und eine Zusammenfassung der Miete (Fahrzeug, Daten, Preisaufschlüsselung). Die Beträge sind danach beschriftet, was der Kunde bezahlt:
 
-| Wo | Beschriftung | Bedeutung |
+| Ort | Beschriftung | Bedeutung |
 | :--- | :--- | :--- |
 | Warenkorb und Zahlungsseite | **Jetzt fällig** | Der Betrag, der jetzt berechnet wird (die Anzahlung oder der volle Preis). |
-| Buchungsübersicht | **Fällig bei Abholung** | Der Restbetrag, der bei der Übergabe des Fahrzeugs bezahlt wird. |
-| Danke-Seite | **Anzahlung bezahlt** / **Zu zahlende Anzahlung** | Die Anzahlungszeile richtet sich nach dem Stand der Zahlung: Zahlung eingegangen oder Banküberweisung noch ausstehend. |
+| Buchungszusammenfassung | **Fällig bei Abholung** | Der Restbetrag, der bei der Übergabe des Fahrzeugs bezahlt wird. Wird der Restbetrag online bezahlt, steht in dieser Zeile stattdessen zum Beispiel **Online bis 24. Dezember 2026 10:00**. |
+| Danke-Seite | **Anzahlung bezahlt** / **Zu zahlende Anzahlung** | Die Anzahlungszeile richtet sich nach dem Stand des Geldes: Zahlung eingegangen oder Banküberweisung noch zu senden. |
 
 ### 3. Klassische Warenkorb-Seite
 
@@ -39,44 +39,118 @@ Wenn sich eine Miete im Warenkorb befindet, zeigt Rentiva die **klassischen** Wa
 - **Einstellung:** MHM Rentiva > Einstellungen > Tab „Zahlung“ > **Klassische Warenkorb-Seite** (standardmäßig aktiviert). Deaktiviere sie nur, wenn du den Warenkorb-Block selbst angepasst hast.
 - Der klassische Warenkorb bleibt bestehen, bis dieser Warenkorb geleert wird.
 - Wenn deine Warenkorb- oder Kasse-Seite einen Block verwendet, sieht ein Administrator auf den Rentiva-Bildschirmen und auf der Plugins-Seite einen Hinweis, der dies erklärt. Klicke auf **Verstanden, nicht mehr anzeigen**, um ihn auszublenden; die Auswahl wird pro Administrator gespeichert.
-- Ist die Einstellung deaktiviert, kann der Kasse-Block für eine Miete zwar weiterhin alle Zahlungsmethoden auflisten, eine für Mieten nicht zugelassene Methode (siehe unten) wird bei der Auswahl jedoch abgelehnt.
+- Ist die Einstellung deaktiviert, kann der Kasse-Block für eine Miete weiterhin alle Zahlungsmethoden auflisten, aber eine Methode, die für Mieten nicht zulässig ist (siehe unten), wird bei der Auswahl abgelehnt.
 
 ### 4. Nachnahme wird für Mieten nicht angeboten
 
-Die WooCommerce-Methode **Nachnahme** wird für eine Miete nie angeboten: Eine an der Haustür bezahlte Anzahlung ist keine Anzahlung, und der Rest wird ohnehin bei der Abholung bezahlt. Dies gilt für jeden Warenkorb, der eine Buchung enthält, auch für einen gemischten Warenkorb (eine Bestellung hat eine Zahlungsmethode). Die Nachnahme-Einstellung deines Shops wird nicht geändert, sodass reine Shop-Bestellungen sie weiterhin nutzen.
+Die WooCommerce-Methode **Nachnahme** wird für eine Miete nie angeboten: Eine an der Haustür bezahlte Anzahlung ist keine Anzahlung, und der Rest wird ohnehin bei der Abholung bezahlt. Dies gilt für jeden Warenkorb, der eine Buchung enthält, auch für einen gemischten Warenkorb (eine Bestellung hat eine Zahlungsmethode). Die Nachnahme-Einstellung deines Shops wird nicht geändert, sodass reine Shop-Bestellungen sie behalten.
 
-- Ist Nachnahme die einzige aktivierte Methode, sieht der Kunde: „Nachnahme wird für Mieten nicht angeboten, und es ist noch keine andere Zahlungsmethode eingerichtet. Bitte kontaktiere uns, um deine Buchung abzuschließen.“ Aktiviere eine weitere Methode (Karte, Banküberweisung) unter WooCommerce > Einstellungen > Zahlungen.
-- Wird die Methode dennoch gewählt (zum Beispiel im Kasse-Block bei deaktivierter Einstellung für den klassischen Warenkorb), wird sie mit „Nachnahme ist für eine Buchung nicht verfügbar. Bitte wähle eine andere Zahlungsmethode.“ abgelehnt, und es wird keine Buchung angelegt.
+- Ist Nachnahme die einzige aktivierte Methode, sieht der Kunde: „Nachnahme wird für Mieten nicht angeboten, und es ist noch keine andere Zahlungsmethode eingerichtet. Bitte kontaktiere uns, um deine Buchung abzuschließen.“ Aktiviere eine andere Methode (Karte, Banküberweisung) unter WooCommerce > Einstellungen > Zahlungen.
+- Wird die Methode trotzdem ausgewählt (zum Beispiel im Kasse-Block bei deaktivierter Einstellung für den klassischen Warenkorb), wird sie mit „Nachnahme ist für eine Buchung nicht verfügbar. Bitte wähle eine andere Zahlungsmethode.“ abgelehnt, und es wird keine Buchung erstellt.
 
 ### 5. Kontoangebot für Gäste
 
-Solange sich eine Miete im Warenkorb befindet, sieht ein Gast auf der Zahlungsseite das WooCommerce-Kästchen „Ein Konto erstellen?“, auch wenn die Shop-Einstellung für die Kontoerstellung an der Kasse deaktiviert ist. Diese Shop-Einstellung selbst wird nicht geändert, und andere Warenkörbe folgen ihr. Ein Gast, der ein Konto erstellt, sieht die Buchung unter **Mein Konto**; ein Gast, der das nicht tut, hat keine Seite „Mein Konto“, sodass er die Buchung auf der Danke-Seite und in den E-Mails sieht.
+Solange sich eine Miete im Warenkorb befindet, sieht ein Gast auf der Zahlungsseite das WooCommerce-Feld „Ein Kundenkonto erstellen?“, auch wenn die Einstellung deines Shops für die Kontoerstellung an der Kasse deaktiviert ist. Diese Shop-Einstellung selbst wird nicht geändert, und andere Warenkörbe richten sich danach. Ein Gast, der ein Konto erstellt, sieht die Buchung unter **Mein Konto**; ein Gast, der das nicht tut, hat keine Seite „Mein Konto“, daher sieht er die Buchung auf der Danke-Seite und in den E-Mails.
 
 ### 6. Erneute Auswahl desselben Fahrzeugs
 
-Wird dasselbe Fahrzeug erneut mit sich überschneidenden Daten in den Warenkorb gelegt (zum Beispiel, wenn der Kunde im Browser auf „Zurück“ drückt und erneut auf „Jetzt mieten“ klickt), **ersetzt** die neue Auswahl die frühere Zeile, statt daneben hinzugefügt zu werden. Der Kunde sieht: „Dein Warenkorb enthielt bereits ‚Fahrzeug‘ für sich überschneidende Daten. Er enthält jetzt deine neueste Auswahl (Datum - Datum).“ Der Betrag wird nicht verdoppelt. Ein anderes Fahrzeug oder direkt aufeinanderfolgende Daten (eine Miete wird zurückgegeben, wenn die nächste abgeholt wird) bleiben getrennte Zeilen.
+Wird dasselbe Fahrzeug mit sich überschneidenden Daten erneut in den Warenkorb gelegt (zum Beispiel, wenn der Kunde im Browser auf „Zurück“ drückt und erneut auf „Jetzt mieten“ klickt), **ersetzt** die neue Auswahl die frühere Zeile, statt daneben hinzugefügt zu werden. Der Kunde sieht: „Dein Warenkorb enthielt bereits „Fahrzeug“ für sich überschneidende Daten. Er enthält jetzt deine neueste Auswahl (Datum - Datum).“ Der Betrag wird nicht verdoppelt. Ein anderes Fahrzeug oder direkt aufeinanderfolgende Daten (eine Miete wird zurückgegeben, wenn die nächste abgeholt wird) bleiben getrennte Zeilen.
 
-Sollte ein Warenkorb dennoch dasselbe Fahrzeug zweimal für sich überschneidende Daten enthalten, macht die Zahlungsseite keinen anderen Kunden dafür verantwortlich, sondern meldet: „Dein Warenkorb enthält ‚Fahrzeug‘ mehr als einmal für sich überschneidende Daten. Entferne die zusätzliche Zeile, um fortzufahren.“
+Enthält ein Warenkorb dennoch dasselbe Fahrzeug zweimal für sich überschneidende Daten, beschuldigt die Zahlungsseite keinen anderen Kunden; sie zeigt: „Dein Warenkorb enthält „Fahrzeug“ mehr als einmal für sich überschneidende Daten. Entferne die zusätzliche Zeile, um fortzufahren.“
 
-Wenn zwei Kunden gleichzeitig dieselben Daten buchen wollen, sieht derjenige, der zu spät kommt, eine einzige Meldung, dass das Fahrzeug für diese Daten nicht mehr verfügbar ist. Auf der Warenkorbseite wird die Zeile entfernt und dieser Grund angezeigt.
+Wenn zwei Kunden gleichzeitig um dieselben Daten konkurrieren, sieht derjenige, der verliert, eine einzige Meldung, dass das Fahrzeug für diese Daten nicht mehr verfügbar ist. Auf der Warenkorb-Seite wird die Zeile entfernt und dieser Grund angezeigt.
 
 ### 7. Zahlungen im Backend (Admin) & Offline-Zahlungen
-Wird für Buchungen verwendet, die manuell im Admin-Bereich angelegt werden.
+Wird für Buchungen verwendet, die manuell im Admin-Bereich erstellt werden.
 - **Barzahlung:** Wenn du bei der Fahrzeugübergabe bar kassierst, kannst du dies in den Buchungsdetails als „Offline-Zahlung“ markieren.
-- **Banküberweisung:** Arbeitet integriert mit der Methode „BACS“ (Banküberweisung) in WooCommerce. Nach einer Bestellung per Überweisung zeigt die Danke-Seite eine Karte **Deine Überweisung** mit der Bestellnummer als Verwendungszweck, dem zu überweisenden Betrag (der Bestellsumme, wie WooCommerce sie berechnet, einschließlich Steuern, Gutscheinen und Gebühren) und dem bei Abholung fälligen Betrag. Ein angemeldeter Kunde lädt den Überweisungsbeleg bei der Buchung unter „Mein Konto“ hoch (**Beleg hochladen**); ein Gast wird gebeten, den Beleg zusammen mit der Bestellnummer an die E-Mail-Adresse des Shops zu senden. Die Buchung wird bestätigt, sobald du die Zahlung freigibst.
-- **Unbezahlte Bestellungen:** Eine Bestellung, hinter der keine Buchung steht (zum Beispiel bei einer abgebrochenen Zahlungsseite), kann nicht bezahlt werden, sodass ohne Buchung kein Geld eingehen kann.
+- **Banküberweisung:** Funktioniert integriert mit der Methode „BACS“ (Banküberweisung) in WooCommerce. Nach einer Bestellung per Überweisung zeigt die Danke-Seite eine Karte **Deine Überweisung** mit der Bestellnummer als Verwendungszweck, dem zu überweisenden Betrag (die Bestellsumme, wie WooCommerce sie berechnet, einschließlich Steuern, Gutscheinen und Gebühren) und dem bei der Abholung fälligen Betrag. Ein angemeldeter Kunde lädt den Überweisungsbeleg über die Buchung unter „Mein Konto“ hoch (**Beleg hochladen**); ein Gast wird gebeten, den Beleg mit der Bestellnummer an die E-Mail-Adresse des Shops zu senden. Die Buchung wird bestätigt, sobald du die Zahlung freigibst.
+- **Unbezahlte Bestellungen:** Eine Bestellung ohne zugehörige Buchung (zum Beispiel von einer abgebrochenen Zahlungsseite) kann nicht bezahlt werden, sodass kein Geld ohne Buchung eingehen kann.
 
 ---
 
 ## 💰 Anzahlungssystem
 
-MHM Rentiva bietet eine fortgeschrittene Logik für Anzahlungen (Vorauszahlungen).
-- **Einrichtung:** Lege die Anzahlung pro Fahrzeug fest oder websiteweit unter MHM Rentiva > Einstellungen > Tab „Zahlung“: **Zahlungsart für Mieten** (*Vollständige Zahlung erforderlich* oder *Anzahlung (Prozent)*) und **Anzahlungssatz (%)**. Ein Fahrzeug mit eigenem Anzahlungssatz verwendet stattdessen diesen Satz. Die websiteweite Standard-Anzahlung beträgt 10 %.
-- **Funktionsweise:** Betragen die gesamten Mietkosten des Fahrzeugs 1000 und ist die Anzahlung auf 20 % festgelegt, werden nur 200 in den WooCommerce-Warenkorb übernommen. Die restlichen 800 erscheinen als **Fällig bei Abholung**.
+MHM Rentiva bietet eine fortschrittliche Logik für Anzahlungen (Vorauszahlungen).
+- **Einrichtung:** Lege die Anzahlung pro Fahrzeug fest oder websiteweit unter MHM Rentiva > Einstellungen > Tab „Zahlung“: **Zahlungsart für Mieten** (*Vollständige Zahlung erforderlich* oder *Anzahlung (Prozent)*) und **Anzahlungssatz (%)**. Ein Fahrzeug mit eigenem Anzahlungssatz verwendet stattdessen diesen Satz. Die standardmäßige websiteweite Anzahlung beträgt 10 %.
+- **Funktionsweise:** Betragen die gesamten Mietkosten für das Fahrzeug 1000 und ist die Anzahlung auf 20 % festgelegt, werden nur 200 in den WooCommerce-Warenkorb übernommen. Die restlichen 800 erscheinen als **Fällig bei Abholung** oder als **Online bis 24. Dezember 2026 10:00**, wenn der Restbetrag online bezahlt wird (siehe unten).
+- **Die beiden Teile ergeben immer die Summe.** Der Restbetrag ist die Gesamtsumme abzüglich der Anzahlung, sodass eine Buchung mit Anzahlung nie einen Cent mehr kostet als ihre Gesamtsumme.
 
 :::tip Hinweis für Entwickler
 Für die Berechnung der Anzahlung wird die Klasse `DepositCalculator::calculate_deposit()` verwendet. Diese Klasse berücksichtigt auch Zusatzleistungen und Steuern.
 :::
+
+---
+
+## ⏰ Restzahlung: bei der Abholung oder online {#remaining-payment}
+
+Bei einer Buchung mit Anzahlung legt **Restzahlung** fest, wie der Rest eingezogen wird. Du stellst dies unter **MHM Rentiva > Einstellungen > Buchungsverwaltung** im Abschnitt **Einstellungen zur Zeitverwaltung** ein.
+
+| Option | Was passiert |
+| :--- | :--- |
+| **Bei der Abholung** (Standard) | Der Kunde bezahlt den Restbetrag bei der Übergabe des Fahrzeugs. So hat Rentiva schon immer funktioniert. |
+| **Online, bis zum Ende des Zeitraums für die kostenlose Stornierung** | Der Kunde bezahlt den Restbetrag über deine Website per Zahlungslink, bevor die kostenlose Stornierung endet. Wird er bis dahin nicht bezahlt, wird die Buchung storniert und die Anzahlung nicht erstattet. |
+
+Der Zeitraum für die kostenlose Stornierung ist die **Stornierungsfrist (Stunden)** im selben Abschnitt. Die Zahlungsfrist endet entsprechend viele Stunden vor der Abholung.
+
+Wenn du die Einstellung als **Online** speicherst, listet ein Hinweis auf, was sich dadurch ändert: Du kannst einen Restbetrag für deine eigenen Fahrzeuge nicht mehr als bar bezahlt markieren (er wird per Zahlungslink bezahlt), manuelle Buchungen für diese Fahrzeuge werden vollständig mit einem Zahlungslink statt mit einer Offline-Zahlung erstellt, und die Anzahlungsoption wird nicht angeboten, wenn die Abholung weniger als die Stornierungsfrist plus 24 Stunden entfernt ist.
+
+:::info Bestehende Buchungen ändern sich nicht
+Eine Buchung speichert bei ihrer Erstellung ihre Bedingungen für die Restzahlung: die Richtlinie, die Stunden für die kostenlose Stornierung und die Frist. Eine spätere Änderung der Einstellung wirkt sich nicht auf bereits bestehende Buchungen aus. Buchungen, die vor 6.5.0 erstellt wurden, werden wie bisher bei der Abholung bezahlt. Beim Update läuft kein Datenbankschritt.
+:::
+
+### Was der Kunde sieht
+
+- **Fahrzeugseite:** In der Anzahlungszeile steht „Bei der Buchung bezahlt; der Rest online, bevor der Zeitraum für die kostenlose Stornierung endet.“
+- **Warenkorb und Zahlungsseite:** In der Zeile, in der bisher **Fällig bei Abholung** stand, steht zum Beispiel **Online bis 24. Dezember 2026 10:00**, darunter der Satz: „Wird der Rest nicht bis 24. Dezember 2026 10:00 bezahlt, wird die Buchung storniert und die Anzahlung nicht erstattet.“ Die Buchungszusammenfassung, die Karte für die Banküberweisung und die Bestätigungs-E-Mail verwenden denselben Wortlaut.
+- **Mein Konto:** Die Buchung zeigt, bis wann zu zahlen ist, und einen Button **Restbetrag bezahlen**. Er öffnet eine WooCommerce-Bestellung über den offenen Betrag, die mit jeder auf deiner Website aktiven Zahlungsmethode bezahlt werden kann.
+- **E-Mail:** 24 Stunden vor Ablauf der Frist wird eine Erinnerung mit dem Betrag und dem Zahlungslink verschickt.
+
+Eine Anzahlung wird nur angeboten, wenn Zeit bleibt, den Rest zu bezahlen: Liegt die Abholung näher als die Stunden für die kostenlose Stornierung plus 24 Stunden, bezahlt der Kunde den vollen Betrag.
+
+### Was du als Administrator tun kannst
+
+Im Bearbeitungsbildschirm der Buchung, in der Box **Zahlungsverwaltung**:
+
+- **Zahlungslink senden** schickt dem Kunden jederzeit per E-Mail den Link für den Restbetrag.
+- **Ohne Erstattung stornieren** erscheint, sobald die Frist des Kunden abgelaufen und der Restbetrag noch unbezahlt ist. Gib den Grund ein (er ist erforderlich und wird in den Buchungsverlauf übernommen) und bestätige. Der Kunde erhält keine Erstattung und bekommt dieselbe E-Mail wie bei der automatischen Stornierung.
+- **Zahlung als erhalten markieren**, **Restbetrag verarbeiten** und das Hochladen eines Belegs durch den Kunden werden bei diesen Buchungen nicht angeboten, da jede Zahlung über eine WooCommerce-Bestellung läuft. Auch die Freigabe eines Banküberweisungsbelegs wird nicht angeboten.
+
+Rentiva zeigt außerdem in seiner Buchungsliste und im Dashboard Hinweise für die Fälle, die deine Aufmerksamkeit erfordern: eine unbezahlte Forderung nach der Übergabe des Fahrzeugs, eine unbezahlt abgelaufene Reservierung, eine Zahlung, die nach der Stornierung eingegangen ist, eine Banküberweisung, die nach Ablauf der Frist noch aussteht, und eine manuell erfasste Buchung, die niemand bezahlt hat. Jeder Hinweis verlinkt auf die betreffenden Buchungen.
+
+### Was bei Ablauf der Frist passiert
+
+- Eine Buchung, bei der der Restbetrag noch offen ist, wird **ohne Erstattung storniert**, und zwar nur vor der Abholung. Was der Kunde bezahlt hat, wird einbehalten, und der Kunde erhält die Stornierungs-E-Mail.
+- **Eine Banküberweisung in Wartestellung verschiebt die Stornierung.** Eine Bestellung, die in WooCommerce als **In Wartestellung** wartet (eine Überweisung, die du noch nicht bestätigt hast), wird nicht automatisch storniert: Bestätige die Überweisung oder verwende **Ohne Erstattung stornieren**. Eine Bestellung, die nur **Ausstehend** ist, verschiebt sie nicht.
+- Eine Buchung wird **nicht vom System storniert**, wenn sie ohne Wunsch des Kunden geändert wurde (du hast die Abholung verschoben, sie neu bepreist oder nach einer Stornierung wieder geöffnet). Der Kunde wird per E-Mail benachrichtigt und hat mindestens 24 Stunden Zeit, zu bezahlen oder kostenlos zu stornieren. Danach liegt die Entscheidung bei dir.
+- Eine Buchung, deren Zahlungen sich nicht auseinanderhalten lassen (eine Bestellung, die auch andere Artikel enthält, Zahlungen in mehr als einer Währung oder Datensätze, die nicht übereinstimmen), wird für dich zurückgehalten, statt storniert zu werden, und es erfolgt keine automatische Erstattung. Kläre sie in WooCommerce.
+- **Eine Zahlung, die nach der Stornierung eingeht, wird nicht verrechnet** und öffnet die Buchung nicht wieder. Du siehst bei der Buchung eine Warnung mit **Diese Zahlung erstatten** und **Buchung wieder öffnen**, und der Kunde erhält eine E-Mail, dass die Zahlung geprüft wird.
+
+### Separat bezahlt
+
+Eine Buchung, deren Restbetrag online bezahlt wird, wird separat bezahlt:
+
+- Sie kann nicht in einen Warenkorb gelegt werden, der andere Artikel enthält, und es kann nichts anderes daneben hinzugefügt werden. Der Kunde sieht: „Diese Buchung wird separat bezahlt. Schließe zuerst die anderen Artikel in deinem Warenkorb ab oder entferne sie und füge diese Buchung dann erneut hinzu.“
+- **Gutscheine können damit vorerst nicht verwendet werden:** „Gutscheine können nicht für eine Buchung verwendet werden, deren Rest online bis zu einer Frist bezahlt wird.“
+
+### E-Mails
+
+Zu diesem Ablauf gehören vier Kunden-E-Mails. Jede hat unter **MHM Rentiva > Einstellungen > Benachrichtigungs-Templates** einen eigenen Schalter **Aktiviert** (ihr Text wird dort nicht bearbeitet): **Erinnerung an die Restzahlung (Kunde)**, **Storniert: Restzahlung nicht eingegangen (Kunde)**, **Buchung geändert: Restzahlung (Kunde)** und **Zahlung nach Stornierung eingegangen (Kunde)**. Die E-Mail mit dem Zahlungslink, **Link zur Restzahlung (Kunde)**, wird gesendet, wenn du auf **Zahlungslink senden** klickst. Siehe [Benachrichtigungs-Templates](./notification-templates.md).
+
+:::info Rentiva Pro
+Mit Rentiva Pro 6.7.0 zieht das Fahrzeug eines Anbieters den Restbetrag immer online ein, unabhängig von dieser Einstellung. Auf den Seiten zu Anbietern erfährst du, was Anbieter und ihre Kunden sehen.
+:::
+
+---
+
+## 🔁 Wissenswerte Details zur Zahlung
+
+- **Eine abgelehnte Karte storniert die Buchung nicht.** Die Buchung wartet auf die Zahlung, und der Kunde kann über den WooCommerce-Link **Bezahlen** erneut bezahlen. Sie wird nur dann automatisch storniert, wenn innerhalb der **Zahlungsfrist (Minuten)** keine Zahlung eingeht (siehe [Buchungseinstellungen](./booking-settings.md)).
+- **Ein für eine Anzahlung zu spät gebuchter Transfer** (Pro): Wird der Restbetrag des Fahrzeugs online bezahlt, wird ein Transfer, dessen Beginn näher liegt als die Stunden für die kostenlose Stornierung plus 24 Stunden, wie eine Miete vollständig bezahlt. Das gilt auch für das Fahrzeug eines Anbieters, das den Restbetrag immer online einzieht.
+- **Das Verschieben einer Buchung auf ein anderes Fahrzeug**, während die Zahlung ihrer Anzahlung noch läuft (zum Beispiel eine Banküberweisung in Wartestellung), behält die Zahlungsbedingungen der Buchung bei, und der Restbetrag geht nicht verloren. Ein Wechsel zwischen deinen eigenen Fahrzeugen und Fahrzeugen von Anbietern wartet, bis die Zahlung abgeschlossen oder ihre Bestellung storniert ist.
+- **Eine Bestellung für die Restzahlung gleicht den Saldo nur mit neuem Geld aus.** Eine Zahlung über den aktuellen Link der Buchung über den vollen fälligen Betrag schließt den Saldo. Ein veralteter Link oder eine Bestellung, die nach einer früheren Zahlung erneut bezahlt wird, lässt den Saldo unverändert und versieht die Buchung mit einer Warnung, bis du auf **Ich habe es geprüft** klickst.
+- **Shops, die Preise ohne Steuern eingeben:** Wird eine Buchung nach Bezahlung ihrer Anzahlung neu bepreist, berücksichtigt der Restbetrag die Steuer der Anzahlung, und Erstattungen werden ohne ihre Steuer gezählt, wenn Rentiva berechnet, wie viel Geld einbehalten wurde.
+- **Ein Transfer im Warenkorb** zeigt seine Route und die Abholzeit, aber kein Rückgabedatum.
+- **Die Danke-Seite einer stornierten oder erstatteten Miete** gibt nicht mehr an, dass die Buchung eingegangen ist, und zeigt keine Bankdaten zur Bezahlung mehr an.
 
 ---
 
@@ -88,7 +162,7 @@ Alle WooCommerce-kompatiblen Plugins funktionieren mit Rentiva. Die am häufigst
 
 ---
 
-![Tab „Einstellungen > Zahlungseinstellungen“](/img/docs/screens/settings-payment.webp)
+![Einstellungen > Tab „Zahlungseinstellungen“](/img/docs/screens/settings-payment.webp)
 
 *MHM Rentiva > Einstellungen > Tab „Zahlung“ — Bildschirm für Anzahlung und weitere Einstellungen*
 
@@ -100,12 +174,14 @@ Alle WooCommerce-kompatiblen Plugins funktionieren mit Rentiva. Die am häufigst
 - **WooCommerce ist erforderlich** für Zahlungen im Frontend.
 - Mieten verwenden die klassischen Warenkorb- und Zahlungsseiten; **Nachnahme** wird für Mieten nicht angeboten.
 - Mit der Funktion **Anzahlung** kannst du Vorauszahlungen einziehen.
-- Für manuell angelegte Buchungen steht die Unterstützung von **Offline**-Zahlungen zur Verfügung.
+- Für manuell erstellte Buchungen steht die Unterstützung für **Offline**-Zahlungen zur Verfügung.
+- Mit der Einstellung **Restzahlung** kannst du den Rest einer Anzahlung online einziehen, bevor die kostenlose Stornierung endet.
 
 ### Änderungsprotokoll
 | Datum | Version | Hinweis |
 | :--- | :--- | :--- |
-| 18.11.2026 | 6.4.0 | Einstellung „Klassische Warenkorb-Seite“, Beschriftungen der Zahlungsseite, Nachnahme-Regel, Kontoangebot für Gäste und Banküberweisungskarte hinzugefügt. |
+| 01.12.2026 | 6.5.0 | Einstellung für die Restzahlung (bei der Abholung oder online), Ablauf bei Fristende, Regel zur separaten Bezahlung, abgelehnte Karte, Fahrzeugwechsel und Hinweise zur Steuer hinzugefügt. |
+| 18.11.2026 | 6.4.0 | Einstellung für die klassische Warenkorb-Seite, Beschriftungen der Zahlungsseite, Regel zur Nachnahme, Kontoangebot für Gäste und Karte für die Banküberweisung hinzugefügt. |
 | 23.04.2026 | 4.27.2 | Englische Übersetzung hinzugefügt. |
-| 18.03.2026 | 4.21.2 | Inhalt auf hybrides Modell aktualisiert. |
+| 18.03.2026 | 4.21.2 | Inhalt auf das Hybridmodell aktualisiert. |
 | 26.02.2026 | 4.21.0 | Erste Version erstellt. |

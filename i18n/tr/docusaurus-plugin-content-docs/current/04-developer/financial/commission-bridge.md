@@ -26,8 +26,18 @@ Bu sayfa, `CommissionBridge` bileşeninin WooCommerce siparişleri ile Rentiva f
 Köprü, WooCommerce üzerindeki şu kritik olayları izleyerek çalışır:
 
 - **`woocommerce_payment_complete`**: Ödeme başarıyla tamamlandığında tetiklenir.
+- **`woocommerce_order_status_processing`**: Sipariş İşleniyor durumuna geçtiğinde tetiklenir. Komisyon para elde olur olmaz burada yazılır.
 - **`woocommerce_order_status_completed`**: Sipariş manuel veya otomatik olarak tamamlandığında tetiklenir.
+- **`woocommerce_order_status_changed`**: Ödenmiş bir sipariş ödenmiş olmaktan çıkınca krediyi askıya almak için kullanılır.
 - **`woocommerce_order_refunded`**: İade işlemlerinde ters kayıt (Reverse Entry) oluşturmak için kullanılır.
+
+### Komisyon ne zaman yazılır
+
+Bayi aracındaki bir rezervasyonun **ödenen her siparişi** için (kapora, kalan tutar, fiyat değişikliği) sipariş İşleniyor, Tamamlandı ya da İade Edildi durumundayken, her biri kendi UUID'siyle bir kredi yazılır. `mhmrentiva_pro_unpaid_processing_methods` süzgecindeki ödeme yöntemlerinde (varsayılan `array( 'cod' )`, kapıda ödeme) sipariş para alınmadan İşleniyor olur; bu yüzden komisyonları yalnızca sipariş **Tamamlandı** olunca yazılır.
+
+### Askıdaki krediler
+
+Ödenmiş bir sipariş tam iade olmadan `cancelled`, `on-hold`, `pending` ya da `failed` durumuna geçerse ters kayıt yazılmaz. Kredinin defter durumu `held` olur; hiçbir bakiye, bekleyen tutar, kazanç toplamı ya da ödeme bunu saymaz ve tahsilat işi atlar. Bir yönetici bildirimi (**Komisyonu serbest bırak**, **Siparişi iade et**, **Siparişi aç**) karar verir; WooCommerce'teki tam iade, yazdığı iade satırları krediyi dengelediğinde askıyı kaldırır. Çevrimiçi ödenen bir rezervasyonu başka ürünlerle birlikte taşıyan sipariş ilişkilendirilemez: kredi yazılmaz ve bildirim **Komisyonsuz kapat** seçeneğini sunar.
 
 ---
 
@@ -84,4 +94,5 @@ Bir finansal kayıt deftere işlendiği anda, `MetricCacheManager` tetiklenerek 
 ## Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 |---|---|---|
+| 01.12.2026 | Pro 6.7.0 | Komisyon ödenen her siparişte İşleniyor aşamasında yazılır; askıdaki krediler. |
 | 19.03.2026 | 4.21.2 | Sayfa, Refund mantığı ve Idempotency detaylarıyla güncellendi. |

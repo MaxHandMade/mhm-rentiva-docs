@@ -12,7 +12,7 @@ See [Editions — Lite vs Pro](/docs/) for the full split, or get Pro at [wpalem
 :::
 
 :::info Purpose
-This page documents the `[rentiva_vendor_ledger]` shortcode — the vendor-side financial ledger that lists every transaction (booking commission credits, refunds, payouts) on the current vendor's account. Used in the vendor panel (`/panel/`); not for public placement.
+This page documents the `[rentiva_vendor_ledger]` shortcode — the vendor-side financial ledger that lists every transaction (booking commission credits, refunds, payouts) on the current vendor's account. Not for public placement; the vendor panel has its own **Earnings & payouts** tab.
 :::
 
 # 📊 Vendor Ledger (financial transactions)
@@ -39,13 +39,13 @@ The shortcode runs two checks:
 1. `is_user_logged_in()` — anonymous visitors get an empty string.
 2. The current user must have the `rentiva_vendor` role — non-vendor users see an "Access Denied. Only vendors can view the financial ledger." notice.
 
-Pro gate is **inherited from the page** — typical placement is `/panel/`, which already requires the `vendor_marketplace` Pro feature.
+Pro gate is **inherited from the page** — a typical placement is a page for vendors, which requires the `vendor_marketplace` Pro feature.
 
 ## Transaction kinds rendered
 
 | Kind | Source | Direction |
 | :--- | :--- | :--- |
-| Booking commission | Written when the booking's WooCommerce order is paid or completed, to the owner of the rented vehicle | Credit (+) |
+| Booking commission | Written for each paid order of the booking (deposit, remainder, price change) when the order is Processing (cash on delivery: Completed), to the owner of the rented vehicle. A credit whose order stops being paid is **On hold** and counts nowhere until you release it | Credit (+) |
 | Refund | Written when the order is refunded, against the credit it reverses | Debit (−) |
 | Payout | Admin payout dispatch writes via `Ledger::debit()` | Debit (−) |
 | Manual adjustment | Admin-side manual ledger entries (rare) | Either |
@@ -82,13 +82,7 @@ Server-side. Default page size is **15 entries** per page; `?paged=N` advances. 
 
 ## Where this fits in the vendor panel
 
-The vendor panel at `/panel/` has three sections; this shortcode owns the financial third:
-
-| Panel section | Shortcode |
-| :--- | :--- |
-| Listings | `[rentiva_vehicle_submit]` (add/edit) + native vendor vehicle list |
-| Booking Requests | `[rentiva_vendor_bookings]` ([reference](./vendor-bookings)) |
-| Ledger & Payouts | `[rentiva_vendor_ledger]` ← **this page** |
+The vendor panel no longer builds its money screen from this shortcode: its **Earnings & payouts** tab has balance cards, a payout request form, payout history with receipts and the account movements, described in [Vendor Management](/docs/vendor/vendor-management#vendor-panel). `[rentiva_vendor_ledger]` stays available as a plain transaction list for a custom vendor page.
 
 The customer-side equivalent for transaction history is `[rentiva_payment_history]` ([reference](./payment-history)), which surfaces the customer's payments rather than the vendor's earnings.
 
@@ -108,4 +102,5 @@ The customer-side equivalent for transaction history is `[rentiva_payment_histor
 ## Changelog
 | Date | Version | Note |
 |---|---|---|
+| 01.12.2026 | Pro 6.7.0 | Commission written per paid order at Processing; held credits; the shortcode is no longer part of the vendor panel. |
 | 18.11.2026 | Pro 6.5.0 | Credit goes to the owner of the rented vehicle; refunds follow the original credit; sources corrected. |

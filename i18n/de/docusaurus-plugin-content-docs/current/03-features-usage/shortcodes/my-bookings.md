@@ -1,12 +1,12 @@
 ---
 title: "Kontobuchungen"
-description: "Nutzungsanleitung und technische Referenz für das Modul „Kontobuchungen“."
+description: "Nutzungsleitfaden und technische Referenz für das Modul „Account Bookings“."
 sidebar_position: 2
 ---
 ![Version](https://img.shields.io/github/v/release/MaxHandMade/mhm-rentiva?style=flat-square&label=version&color=blue) ![Docs](https://img.shields.io/badge/docs-premium_standard-0f766e?style=flat-square) ![Updated](https://img.shields.io/github/release-date/MaxHandMade/mhm-rentiva?style=flat-square&label=last%20updated&color=orange)
 
 :::info Zweck
-Diese Seite beschreibt das Modul „Kontobuchungen“ als Standardreferenz und deckt sowohl technische als auch betriebliche Aspekte ab.
+Diese Seite beschreibt das Modul „Account Bookings“ als Standardreferenz und deckt sowohl technische als auch betriebliche Aspekte ab.
 :::
 
 # 🚗 Kontobuchungen
@@ -16,15 +16,15 @@ Diese Seite beschreibt das Modul „Kontobuchungen“ als Standardreferenz und d
 - Funktionen
 - Hinweise für Entwickler
 
-Das Modul „Kontobuchungen“ dient dazu, **Konto**-Buchungsprozesse auf der Rentiva-Plattform zu verwalten und Besuchern anzuzeigen.
+Das Modul „Account Bookings“ dient dazu, **Konto**-Buchungsprozesse auf der Rentiva-Plattform zu verwalten und Besuchern anzuzeigen.
 
 ## Verwendung
 
 :::tip BILD FOLGT IN KÜRZE
-Hier wird ein Screenshot ergänzt, der die Frontend-Darstellung (für Besucher sichtbar) dieses Moduls zeigt.
+Hier wird ein Screenshot ergänzt, der die Frontend-Ansicht (für Besucher) dieses Moduls zeigt.
 :::
 
-Um dieses Modul in eine beliebige Seite oder einen Beitrag einzufügen, verwende den folgenden Shortcode:
+Um dieses Modul zu einer beliebigen Seite oder einem Beitrag hinzuzufügen, verwende den folgenden Shortcode:
 
 ```shortcode
 [rentiva_my_bookings limit="10"]
@@ -34,7 +34,7 @@ Du kannst es auch visuell im Gutenberg-Blockeditor einfügen, indem du **„MHM 
 
 ### Parameter
 
-Die folgenden Parameter stehen im Shortcode zur Verfügung:
+Folgende Parameter stehen im Shortcode zur Verfügung:
 
 | Parameter | Standard | Beschreibung |
 | :--- | :--- | :--- |
@@ -43,6 +43,18 @@ Die folgenden Parameter stehen im Shortcode zur Verfügung:
 | `order` | `DESC` | Steuert die **allgemeine** Sortierrichtung des Moduls. |
 | `hide_nav` | `false` | Sichtbarkeitsschalter. `1` (an) oder `0` (aus). |
 
+
+## Die Seite „Mein Konto“ {#my-account-page}
+
+Die Bildschirme für Buchungen, Favoriten, Zahlungen und Nachrichten befinden sich auf der WooCommerce-Seite **Mein Konto**. Das Menü ist eine **einzelne Reihe von Tabs über dem Inhalt**. Tabs, die nicht in die Seitenbreite passen, landen in einem Menü **Mehr**, und auf dem Smartphone lässt sich die Reihe seitlich scrollen. Ein Tab zeigt eine Anzahl an, wenn es etwas zu zählen gibt, zum Beispiel „Meine Buchungen (2)“ für bevorstehende Buchungen.
+
+### Buchungsdetails
+
+Öffne eine Buchung, um Fahrzeug, Daten, Beträge und Zeitverlauf zu sehen.
+
+- **Abholung** und **Rückgabe** zeigen Datum und Uhrzeit, jeweils mit dem Standort darunter.
+- Bei einer **Transfer**-Buchung lautet die zweite Zeile **Ankunft**: Die Abholzeile zeigt den Abfahrtsort und die Ankunftszeile das Ziel, und der Zeitverlauf verwendet dieselben beiden Orte. Die druckbare Zusammenfassung zeigt **Strecke** (Start → Ziel). Bei einer Miete wird weiterhin der Standort des Fahrzeugs angezeigt.
+- Wenn für die Buchung ein Restbetrag offen ist, öffnet ein Button **Restbetrag bezahlen** eine Zahlung dafür. Wird der Restbetrag online bezahlt, zeigt die Buchung außerdem, bis wann zu zahlen ist und was passiert, wenn nicht gezahlt wird (siehe [Restzahlung](../../02-core-configuration/payments.md#remaining-payment)). Für eine solche Buchung wird kein Hochladen eines Belegs angeboten.
 
 ## Funktionen
 
@@ -61,11 +73,12 @@ Die folgenden Parameter stehen im Shortcode zur Verfügung:
 - **Anpassung:** CSS-Variablen (`--mhm-color-primary` usw.) werden aus der globalen Datei `css-variables.css` übernommen.
 
 ## Zusammenfassung des Abschnitts
-- Die Seite „Kontobuchungen“ wurde an die Standardstruktur der Dokumentation mit einheitlichen Referenzüberschriften angepasst.
+- Die Seite „Account Bookings“ wurde an die Standardstruktur der Dokumentation mit einheitlichen Referenzüberschriften angepasst.
 
 ## Änderungsprotokoll
 | Datum | Version | Hinweis |
 |---|---|---|
+| 01.12.2026 | 6.5.0 | Menü „Mein Konto“ als Tab-Reihe mit einem Menü „Mehr“; Start und Ziel des Transfers in den Buchungsdetails; Zeilen zur Restzahlung. |
 | 11.10.2026 | 6.2.0 | `orderby` entfernt: 6.2.0 liest es nicht mehr aus. |
 | 23.04.2026 | 4.27.2 | Englische Übersetzung hinzugefügt. |
-| 19.03.2026 | 4.21.0-docs | Seite alphabetisch einsortiert und Bildplatzhalter hinzugefügt. |
+| 19.03.2026 | 4.21.0-docs | Seite alphabetisch sortiert und Bildplatzhalter hinzugefügt. |

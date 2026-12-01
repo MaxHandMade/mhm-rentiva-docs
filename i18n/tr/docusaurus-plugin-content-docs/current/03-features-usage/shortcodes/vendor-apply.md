@@ -62,6 +62,12 @@ Aşağıdaki parametreler kısa kod içerisinde kullanılabilir:
 
 **Bayi sözleşmesini zorunlu kıl** açıkken (**Ayarlar → Bayi Pazar Yeri → Bayi Sözleşmesi**) form, sözleşme metnini ve zorunlu bir onay kutusunu gösterir; kutu işaretlenmeden başvuru gönderilemez. Metin boşsa onun yerine hazır bir şablon gösterilir. Şablon bir başlangıç noktasıdır, hukuki görüş değildir: gözden geçirip işletmenize ve yerel mevzuata göre düzenleyin. Metin `# Başlık`, `**kalın**`, `- madde` ve `---` kabul eder. Bkz. [Bayi başvurusu ve onboarding](/docs/vendor/onboarding).
 
+### 📝 Form bölümleri ve durumlar
+
+Formun bölümleri: **Kişisel Bilgiler** (ad ve e-posta hesaptan gelir; telefon ve şehir sorulur), **Finansal Bilgiler** (**Hesap Sahibi Adı**, **IBAN**, isteğe bağlı **Vergi Dairesi** ve **Vergi Numarası**), **Hakkınızda** (**Kısa Biyografi**), **Gerekli Belgeler** ve sözleşme açıksa **Bayi Sözleşmesi**. IBAN form gönderilirken denetlenir. Aynı form Hesabım'daki **Bayi Ol** sekmesinde de açılır.
+
+Ziyaretçi form yerine şunlardan birini görebilir: giriş istemi (giriş yapmamış); gönderdikten sonra *Başvurunuz inceleniyor.*; **Bayi paneline git** ile birlikte *Bu sitede zaten bayisiniz.*; *Bayi hesabınız askıya alındı.*; yeni başvuruların kapalı olduğunu söyleyen bir not; bayiliğini iptal edip engellediğiniz hesap için **Araçlara göz at** ve **Site yönetimine yaz** ile birlikte *Bu hesap bayi olmak için başvuramaz.* Bkz. [Bayi başvurusu](/docs/vendor/onboarding).
+
 ## Geliştirici Notları
 
 - **HTML Yapısı:** Tüm kapsayıcılar `.mhm-rentiva-vendor-apply-wrapper` sınıfı ile başlar.
@@ -73,5 +79,6 @@ Aşağıdaki parametreler kısa kod içerisinde kullanılabilir:
 ## Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 |---|---|---|
+| 01.12.2026 | Pro 6.7.0 | Form bölümleri ve ziyaretçinin gördüğü durumlar belgelendi. |
 | 18.11.2026 | Pro 6.5.0 | Formda gösterilen bayi sözleşmesi ve metin boşken hazır şablon belgelendi. |
 | 19.03.2026 | 4.21.0-docs | Sayfa alfabetik olarak sıralandı ve görsel yer tutucusu eklendi. |

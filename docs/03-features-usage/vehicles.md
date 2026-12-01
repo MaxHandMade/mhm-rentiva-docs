@@ -16,7 +16,7 @@ Vehicles are the fundamental building blocks of the MHM Rentiva system. **MHM Re
 
 The vehicle list provides a general overview of your fleet. Four cards sit above it: **Total Vehicles** (with how many are reserved this month), **Active Today** (vehicles currently with customers), **This Month Occupancy** and **Bookings Value This Month** (compared with last month). The **List / Cards / Calendar** switch changes how the fleet is shown.
 
-- **List Columns:** Vehicle (photo, title, then plate, category and the author's name underneath), Location (only when the Locations feature is active), Features (seats, transmission and fuel), Price/Day, This Week (a 7-day availability strip), Available, Lifecycle and Featured.
+- **List Columns:** Vehicle (photo, title, then plate, category and the author's name underneath), Location (only when the Locations feature is active), Features (seats, transmission and fuel), Price/Day, This Week (a 7-day availability strip), Available, Lifecycle and Featured. In **This Week**, empty days and booked days are drawn the same size. On wide screens (1700 px and up) the **Available** column narrows to its content, which leaves room for **Lifecycle**.
 - **Quick Edit:** Use the **"Quick Edit"** row action to update plate, price, availability and the other quick fields without reloading the page.
 - **Filtering:** Filter vehicles by category, availability status, location (when active) or lifecycle state (Active, Paused, Expired, Withdrawn, or Archive).
 - **Bookings Value:** The "Bookings Value This Month" card adds up the price of this month's confirmed, in-progress and completed bookings. It is the booked amount, not money collected, and cancelled or refunded bookings are not counted.
@@ -93,7 +93,7 @@ Added in v4.23.1. This section, which appears immediately after the registration
 
 ## Blocked Dates
 
-Use the **Blocked Dates** box to close a vehicle on specific dates. Click days on the calendar to close them; closed days are shown in red and a badge shows **"N days blocked"**. Each closed day is listed under **Blocked Days** with an optional note (**"Add note... (optional)"**), and **Clear All** reopens every day of this vehicle. The changes are saved with **Update**.
+Use the **Blocked Dates** box to close a vehicle on specific dates. Click days on the calendar to close them (on a desktop the calendar shows this month and the next side by side; on a narrow screen it shows one month); closed days are shown in red and a badge shows **"N days blocked"**. Each closed day is listed under **Blocked Days** with an optional note (**"Add note... (optional)"**), and **Clear All** reopens every day of this vehicle. The changes are saved with **Update**.
 
 - **Apply to All Vehicles:** replaces the closed days of every other published vehicle with this vehicle's closed days.
 - **Remove from All Vehicles:** removes only this vehicle's closed days from every other published vehicle; their other closed days stay.
@@ -138,6 +138,7 @@ As of v4.22.0, `AssetManager::enqueue_admin_assets()` runs only on Rentiva admin
 ### Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
+| 01.12.2026 | 6.5.0 | Blocked Dates calendar shows two months on a desktop; vehicle list column notes. |
 | 18.11.2026 | 6.4.0 | Vehicle list cards and columns, the new vehicle edit screen layout, Blocked Dates box, and trash warning with Restore vehicle documented. |
 | 29.06.2026 | 4.61.0 | "Added by" (vendor/operator) vehicle-list column and quick day block from the Monthly Reservation Calendar documented. |
 | 23.04.2026 | 4.27.2 | Documentation synchronized with the current plugin release. |

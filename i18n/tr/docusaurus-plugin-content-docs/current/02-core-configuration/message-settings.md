@@ -14,7 +14,7 @@ Lite sürümünün parçası değildir; Lite'ın yanına kurulu Pro ve geçerli 
 Tam ayrım için: [Sürümler — Lite ve Pro farkı](/docs/). Pro'yu edinmek için: [wpalemi.com/rentiva](https://wpalemi.com/rentiva/).
 :::
 
-Mesaj Ayarları sekmesi, müşteriler ve personel arasındaki dahili sohbet sistemini, bildirim tercihlerini ve iş akışı kategorilerini yapılandırdığınız bölümdür. **MHM Rentiva > Ayarlar > Mesaj Ayarları** altından ulaşılır.
+Mesaj Ayarları sekmesi, müşteriler ve personel arasındaki dahili sohbet sistemini, bildirim tercihlerini ve iş akışı kategorilerini yapılandırdığınız bölümdür. **Rentiva > Ayarlar > Mesaj Ayarları** altından ulaşılır. **Rentiva > Mesajlar** ekranındaki **Mesaj ayarları** bağlantısı da aynı ayarlara kaydeden bir sayfa açar; sekmeleri **E-posta**, **Kategoriler**, **Durumlar** ve **Müşteri soruları**'dır.
 
 :::important Pro Özelliği
 Mesajlaşma sistemi Premium paket kapsamında sunulmaktadır. Ayarların aktif olması için lisansınızın bu özelliği desteklemesi gerekir.
@@ -55,8 +55,21 @@ Mesajların yaşam döngüsünü takip etmek için kullanılır:
 - *Üç durum sabittir; her birinin görünen adını değiştirebilirsiniz. Aciliyet durumla değil, mesaj önceliğiyle (Normal, Önemli, Acil) belirlenir.*
 
 :::note İletişim formu mesajları
-Sitenin iletişim formundan gelen mesajlar ayrı bir listede (**MHM Rentiva > İletişim iletileri**) ve kendi spam korumasıyla durur; bkz. [Contact form](../03-features-usage/shortcodes/contact.md).
+Sitenin iletişim formundan gelen mesajlar ayrı bir listede (**Rentiva > İletişim iletileri**) ve kendi spam korumasıyla durur; bkz. [Contact form](../03-features-usage/shortcodes/contact.md).
 :::
+
+---
+
+## Müşteri soruları {#customer-questions}
+
+Bu ayar, bir bayinin aracı ya da profiliyle ilgili müşteri sorusunu kimin alacağını belirler. **Rentiva > Mesajlar > Mesaj ayarları** sayfasındaki **Müşteri soruları** sekmesindedir.
+
+- **Aracın bayisine** (varsayılan): soru o bayiye gider; bütün konuşmaları görür ve içlerine yazabilirsiniz. Sitenin kendi araçlarıyla ilgili sorular ve genel sorular yine size gelir.
+- **Site yönetimine:** bütün sorular size gelir. Bir bayiyle açılmış konuşmalar sürer.
+
+Bayi pazar yeri kapalıysa bütün sorular site yönetimine gider ve sekme bunu söyler. Mesajlaşmayı daha önce kullanan bir site güncellenince bir bildirim, soruların artık bayiye gittiğini bir kez bildirir. Bu sekmeyi kaydetmek ya da **Kapat**'ı seçmek bildirimi kaldırır. Mesajlar ekranında listenin üstündeki **Değiştir** bağlantısı bu sekmeyi açar.
+
+Sonrasında olanlar için bkz. [Mesajlaşma Sistemi](../03-features-usage/messages.md#who-gets-a-customers-question).
 
 ---
 
@@ -73,5 +86,6 @@ Sitenin iletişim formundan gelen mesajlar ayrı bir listede (**MHM Rentiva > İ
 ### Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
+| 01.12.2026 | Pro 6.7.0 | Yeni **Müşteri soruları** ayarı: bir bayinin aracıyla ilgili sorular varsayılan olarak bayiye gider. |
 | 18.11.2026 | 6.5.0 | Alan adları, kategoriler ve sabit iş akışı durumları ekrana göre düzeltildi; İletişim iletileri ve spam korumasına yönlendirme eklendi. |
 | 19.03.2026 | 4.21.2 | Mesaj Ayarları dökümanı 4 alt sekme ve kategori yönetimi detaylarıyla oluşturuldu. |

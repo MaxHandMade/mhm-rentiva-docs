@@ -23,7 +23,7 @@ When adding a product or service, the following parameters are configured:
     - **Daily Price:** Charged for each day of the rental (e.g. $50 / Day).
     - **Fixed Price:** Charged once per booking (e.g. Insurance Package $500).
 - **Required Service:** When checked, the customer cannot complete a booking without this service (e.g. Standard Insurance).
-- **Maximum Quantity:** How many units can be selected for a single vehicle (e.g. Max 2 Baby Seats).
+- **Maximum quantity:** How many units can be selected for a single vehicle (e.g. Max 2 Baby Seats). It applies to transfer add-ons as well: the transfer picker lets the customer choose up to this many.
 
 ---
 
@@ -64,9 +64,11 @@ A radio metabox in the side panel with three options:
 | **Transfer only** | Shown only on transfer booking flow (modal picker) |
 | **Both** | Shown in both flows |
 
+(Pro) Under the **Contexts** box the add-on edit screen also has a **Child seat: on a transfer with children, comes pre-ticked** option. When it is on, the add-on comes pre-ticked on a transfer with children and the customer can untick it. **Note for the customer** is the text shown with it; leave it empty to show the default note about child seats.
+
 - **Default:** `Rental only` (existing add-ons auto-migrated to this on upgrade)
 - **Where the customer sees it:**
-    - Rental: existing checkboxes on the booking form (unchanged)
+    - Rental: existing checkboxes on the booking form. On a phone, an add-on with a quantity (a child seat, for example) keeps its name on one line, and the quantity selector moves to a second line when the row is narrow.
     - Transfer: a "+ N add-ons available" hint above the "Add to cart" button on each search-result card; clicking the button opens a modal picker
 
 ### Pricing Type (`_mhmrentiva_addon_pricing_type` post meta)
@@ -129,6 +131,7 @@ Lite has **no limit on the number of add-ons**. Publish as many as you need; Pro
 ### Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
+| 01.12.2026 | 6.5.0 | Phone layout of an add-on with a quantity. |
 | 09.11.2026 | 6.3.1 | Correction: the "Lite caps at 4 published add-ons" note was removed. Lite has no add-on cap. |
 | 29.04.2026 | 4.36.0 | Added `mhmrentiva_addon_context` taxonomy (rental / transfer / both) and `_mhmrentiva_addon_pricing_type` (per_booking / per_day / per_passenger). Transfer modal picker with live total. Idempotent data-lane migration. |
 | 19.03.2026 | 4.21.2 | Add-ons usage guide created. |

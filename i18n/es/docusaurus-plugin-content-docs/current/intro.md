@@ -19,25 +19,25 @@ Te damos la bienvenida al centro de documentación oficial de **MHM Rentiva**, e
 
 ## Ediciones: Lite frente a Pro
 
-**MHM Rentiva (Lite)** es la edición gratuita publicada en WordPress.org. Cubre todo el núcleo del alquiler (gestión de la flota, disponibilidad, reservas, clientes, pago con WooCommerce, notificaciones por correo electrónico, las páginas de la cuenta del cliente y todos los shortcodes, bloques y widgets de Elementor) **sin límites de vehículos, reservas ni anuncios, sin funciones temporales y sin pantallas bloqueadas**.
+**MHM Rentiva (Lite)** es la edición gratuita publicada en WordPress.org. Cubre todo el núcleo del alquiler (gestión de la flota, disponibilidad, reservas, clientes, pago con WooCommerce, notificaciones por correo electrónico, las páginas de la cuenta del cliente y todos los shortcodes, bloques y widgets de Elementor) **sin límites de vehículos, reservas ni anuncios, sin funciones temporales y sin pantallas bloqueadas**. Se distribuye totalmente traducido a seis idiomas (turco, alemán, español, francés, italiano y portugués de Brasil): la interfaz, los avisos y los correos electrónicos.
 
-**MHM Rentiva Pro** es un *complemento de pago independiente* que se instala junto a Lite. No sustituye a Lite; añade sobre ella la capa de marketplace, transferencias y cumplimiento normativo:
+**MHM Rentiva Pro** es un *complemento de pago independiente* que se instala junto a Lite. No sustituye a Lite; añade sobre él la capa de marketplace, transferencias y cumplimiento normativo:
 
-| Función exclusiva de Pro | Qué incluye |
+| Función exclusiva de Pro | Qué abarca |
 | --- | --- |
-| **Marketplace multivendedor** | Alta y aprobación de vendedores, panel del vendedor, anuncios de vendedores |
-| **Pagos a proveedores, comisión y libro contable** | Acumulación de comisiones, compensación, aprobación de pagos al proveedor, libro contable |
+| **Marketplace multivendedor** | Alta y aprobación de vendedores, panel del vendedor, anuncios del vendedor |
+| **Pagos a proveedores, comisión y libro de cuentas** | Acumulación de comisiones, compensación, aprobación de pagos al proveedor, libro de cuentas |
 | **Informes y disputas de vendedores** | Informes del vendedor al administrador y el flujo de apelación |
 | **Transferencias VIP + rutas basadas en ubicaciones** | Búsqueda/resultados de transferencias, gestión de rutas, rutas populares |
-| **Mensajería con clientes** | Conversaciones entre administrador ↔ cliente |
+| **Mensajería con clientes** | Conversaciones administrador ↔ cliente |
 | **Informes avanzados** | Informes ampliados más allá del escritorio de Lite |
-| **Pantalla de exportación dedicada** | La página de administración de exportación independiente |
+| **Pantalla de exportación dedicada** | La página de administración independiente de exportación |
 | **Herramientas de RGPD / conservación de datos** | Exportación/borrado de datos, consentimiento, cron de conservación |
 
 :::info Cómo distinguir cuál es cuál
 Cada página de la documentación que describe una función de Pro lleva una insignia **![Pro](https://img.shields.io/badge/license-Pro-purple?style=flat-square)** en la parte superior. Las páginas sin ella documentan funciones de Lite que funcionan en la edición gratuita.
 
-Las funciones de Pro dependen de una **licencia válida**, no simplemente están ocultas: con Pro instalado pero sin licencia, esas pantallas permanecen desactivadas. Pro está disponible en [wpalemi.com/rentiva](https://wpalemi.com/rentiva/).
+Las funciones de Pro dependen de una **licencia válida**, no simplemente se ocultan: con Pro instalado pero sin licencia, esas pantallas permanecen desactivadas. Pro está disponible en [wpalemi.com/rentiva](https://wpalemi.com/rentiva/).
 :::
 
 ---
@@ -46,15 +46,15 @@ Las funciones de Pro dependen de una **licencia válida**, no simplemente están
   <div className="col col--6 margin-bottom--lg">
     <div className="card padding--lg cardContainer shadow--md" style={{ height: '100%', borderTop: '4px solid #0f766e' }}>
       <h3 className="cardTitle">🚀 Primeros pasos</h3>
-      <p className="cardDescription">Pon el sistema en marcha en minutos. Una hoja de ruta paso a paso para los requisitos, la activación y la configuración inicial.</p>
-      <Link className="button button--secondary button--block" to="/docs/getting-started/reading-order">Empieza ahora</Link>
+      <p className="cardDescription">Pon el sistema en marcha en minutos. Una hoja de ruta paso a paso con los requisitos, la activación y la configuración inicial.</p>
+      <Link className="button button--secondary button--block" to="/docs/getting-started/reading-order">Empezar ahora</Link>
     </div>
   </div>
   <div className="col col--6 margin-bottom--lg">
     <div className="card padding--lg cardContainer shadow--md" style={{ height: '100%', borderTop: '4px solid #3578e5' }}>
-      <h3 className="cardTitle">⚙️ Configuración principal</h3>
-      <p className="cardDescription">Ajustes generales, pasarelas de pago de WooCommerce, configuración de impuestos y sistemas de notificación por correo electrónico.</p>
-      <Link className="button button--secondary button--block" to="/docs/core-configuration/settings">Configura los ajustes</Link>
+      <h3 className="cardTitle">⚙️ Configuración básica</h3>
+      <p className="cardDescription">Ajustes generales, pasarelas de pago de WooCommerce, configuración de impuestos y sistemas de notificaciones por correo electrónico.</p>
+      <Link className="button button--secondary button--block" to="/docs/core-configuration/settings">Configurar los ajustes</Link>
     </div>
   </div>
 </div>
@@ -63,8 +63,8 @@ Las funciones de Pro dependen de una **licencia válida**, no simplemente están
   <div className="col col--6 margin-bottom--lg">
     <div className="card padding--lg cardContainer shadow--md" style={{ height: '100%', borderTop: '4px solid #e5ad24' }}>
       <h3 className="cardTitle">🚗 Funciones y uso</h3>
-      <p className="cardDescription">Aprovecha al máximo la gestión de vehículos, el seguimiento de reservas, el portal del cliente y los módulos de informes.</p>
-      <Link className="button button--secondary button--block" to="/docs/features-usage/reading-order">Guía del usuario</Link>
+      <p className="cardDescription">Saca el máximo partido a la gestión de vehículos, el seguimiento de reservas, el portal del cliente y los módulos de informes.</p>
+      <Link className="button button--secondary button--block" to="/docs/features-usage/reading-order">Guía de usuario</Link>
     </div>
   </div>
   <div className="col col--6 margin-bottom--lg">
@@ -92,11 +92,11 @@ Las funciones de Pro dependen de una **licencia válida**, no simplemente están
 ---
 
 ## 🏗️ Recursos técnicos
-Documentación técnica en profundidad para desarrolladores:
+Documentación técnica detallada para desarrolladores:
 
 - 🧱 [Arquitectura de módulos](./developer/core/technical-architecture)
 - 💰 [Gobernanza financiera](./developer/financial/governance-controls)
-- 🧾 [Modelo de datos del libro contable](./developer/financial/financial-ledger-model)
+- 🧾 [Modelo de datos del libro de cuentas](./developer/financial/financial-ledger-model)
 - 🧪 [Auditoría de controladores](./developer/testing/test-suite)
 - 🧠 [Arquitectura de la API REST](./api/overview)
 - 🌐 [Referencia de la API REST v1](./api/v1/rest-api-v1)
@@ -105,8 +105,8 @@ Documentación técnica en profundidad para desarrolladores:
 
 ## 🤝 Ecosistema de vendedores
 - 🚀 [Alta de vendedores](./vendor/onboarding)
-- 💳 [Sistema de pagos al proveedor y libro contable](./vendor/payouts-ledger)
-- 📊 [Analíticas y rendimiento](./vendor/analytics)
+- 💳 [Sistema de pagos al proveedor y libro de cuentas](./vendor/payouts-ledger)
+- 📊 [Analítica y rendimiento](./vendor/analytics)
 - 🛡️ [Seguridad y privacidad](./vendor/security-privacy)
 
 ---
@@ -121,7 +121,7 @@ Documentación técnica en profundidad para desarrolladores:
 ### Registro de cambios
 | Fecha | Versión | Nota |
 | :--- | :--- | :--- |
-| 23.04.2026 | 4.27.2 | Corrección urgente de la contaminación de pruebas en Ajustes + eliminación del aviso duplicado de complementos. |
-| 23.04.2026 | 4.27.1 | Corrección urgente de la fuga de idioma en i18n. |
+| 23.04.2026 | 4.27.2 | Corrección urgente de la contaminación de datos en las pruebas de ajustes + eliminación del aviso duplicado de complementos. |
+| 23.04.2026 | 4.27.1 | Corrección urgente de la filtración del idioma (i18n). |
 | 23.04.2026 | 4.27.0 | Preparación para el envío a WordPress.org. |
-| 21.03.2026 | 4.21.5 | Todos los ID de rutas y asignaciones de categorías verificados al 100 %. |
+| 21.03.2026 | 4.21.5 | Todos los ID de rutas y las asignaciones de categorías verificados al 100 %. |

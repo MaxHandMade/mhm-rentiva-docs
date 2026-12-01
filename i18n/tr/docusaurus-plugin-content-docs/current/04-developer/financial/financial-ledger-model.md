@@ -38,7 +38,7 @@ CREATE TABLE wp_mhmrentiva_ledger (
     type VARCHAR(30) NOT NULL,          -- İşlem Türü
     amount DECIMAL(12,2) NOT NULL,      -- Net Etki Tutarı
     gross_amount DECIMAL(12,2) NULL,    -- WC Sipariş Toplamı
-    status VARCHAR(30) NOT NULL,        -- 'cleared', 'pending', 'void'
+    status VARCHAR(30) NOT NULL,        -- 'pending', 'cleared', 'reserved', 'revoked', 'held'
     policy_id BIGINT UNSIGNED NULL,     -- İlişkili Policy ID
     policy_version_hash CHAR(64) NULL,  -- Denetim için Policy Hash
     created_at DATETIME NOT NULL,
@@ -78,11 +78,11 @@ Tüm işlemler `created_at` kolonu üzerinden UTC olarak damgalanır. `policy_id
 
 ## 📊 Bakiye Hesaplama Mantığı
 
-Satıcının güncel bakiyesi her zaman tüm "cleared" satırların toplanmasıyla bulunur:
+Bayinin kullanılabilir bakiyesi "cleared" ve "reserved" satırların toplanmasıyla bulunur. `pending` kredi henüz ödenebilir değildir (yazılmasından 7 gün sonra bir iş onaylar); `held` kredi (siparişi tam iade olmadan ödenmiş olmaktan çıktı) bir yönetici serbest bırakana dek hiçbir bakiye, bekleyen tutar, kazanç toplamı ya da ödeme tarafından sayılmaz:
 
 ```sql
 SELECT SUM(amount) FROM wp_mhmrentiva_ledger 
-WHERE vendor_id = %d AND status = 'cleared';
+WHERE vendor_id = %d AND status IN ('cleared', 'reserved');
 ```
 
 ## Bölüm Sonu Özeti
@@ -93,4 +93,5 @@ WHERE vendor_id = %d AND status = 'cleared';
 ## Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 |---|---|---|
+| 01.12.2026 | Pro 6.7.0 | Durum değerleri (`held` dahil) ve bakiye kuralı düzeltildi. |
 | 19.03.2026 | 4.21.2 | Sayfa, LedgerMigration şeması ve bakiye etkisi matrisi ile güncellendi. |

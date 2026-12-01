@@ -26,60 +26,44 @@ Bayi Rapor sistemi bayilere platform yöneticisine sorun iletmeleri ve otomatik 
 
 ## Bayi raporu nedir?
 
-Bayi raporu, bir bayiden platform yöneticisine giden yapılandırılmış bir mesajdır. Müşteriye yönelik **değildir** ve herkese açık inceleme **değildir**. Sistem beş farklı bağlamı destekler:
+Bayi raporu, bayiden size, yöneticiye giden yapılandırılmış bir mesajdır. Müşteriye dönük bir mesaj **değildir** ve herkese açık bir yorum **değildir**. Sistem beş bağlamı destekler:
 
-| Bağlam | Kullanım | Tetikleme yeri |
+| Bağlam | Ne için | Bayi nereden başlatır (bayi paneli) |
 | :--- | :--- | :--- |
-| `booking` | Müşteri sorunları (no-show, hasar, anlaşmazlık) | Her bayi rezervasyon kartında "Sorun Bildir" butonu |
-| `mhmrentiva_vehicle` | Durdurulmuş/çekilmiş araca itiraz | Listings sayfasında "İtiraz Et" butonu (sadece paused/withdrawn durumlarda) |
-| `vehicle_action` | Çekme/durdurma sırasında sebep yakalama — ceza askıya alınır | Bayi Çek veya Durdur tıkladığında modal otomatik açılır |
-| `penalty` | Halihazırda uygulanmış ceza ledger satırına itiraz | Puan geçmişi tablosunun her satırında "İtiraz" butonu |
-| `general` | "Yöneticiye Yaz" — direkt admin hattı | Her bayi panel sayfasının altbilgisinde link |
+| `booking` | Müşteri sorunları (gelmeme, hasar, anlaşmazlık) ya da bayinin karşılayamadığı rezervasyon | Rezervasyon satırındaki ve rezervasyonun **Ayrıntılar** sayfasındaki **Sorun bildir** |
+| `mhmrentiva_vehicle` | Panelden düzenlenemeyen ilan değişikliği (kategori, fiyat, fotoğraf) ya da duraklatılmış ilanla ilgili sorun | İlan satırındaki **Sorun bildir** ve **Güven puanı** geçmişindeki duraklatma satırı |
+| `vehicle_action` | Geri çekerken ya da duraklatırken verilen gerekçe: cezayı askıya alır | Bayi **Geri çek** ya da **Duraklat**'a tıklayınca açılan pencere |
+| `penalty` | Kesilmiş bir cezaya itiraz | **Güven puanı** geçmişindeki **Cezaya itiraz et** |
+| `general` | Size serbest mesaj | **Güven puanı** ve **Profilim** sayfalarındaki **Yöneticiye yaz** |
 
-Beşi de aynı veri yapısını paylaşır (`wp_mhmrentiva_vendor_reports`'ta tek satır) ve aynı admin UI'ı kullanır. Çözümleme yan etkileri bağlama göre değişir.
+Beşi de aynı veri yapısını (`wp_mhmrentiva_vendor_reports` içinde tek satır) ve aynı yönetici ekranını kullanır. Bayi yalnızca kendi ilanını, kendi aracındaki bir rezervasyonu ya da kendisine yazılmış bir cezayı raporlayabilir.
 
 ---
 
 ## Bayi akışı — rapor gönderme
 
-### Rezervasyon kartından
+### Bir rezervasyondan
+1. Bayi, bayi panelinde **Rezervasyonlar** sekmesini açar.
+2. Her satırda **Sorun bildir** vardır (rezervasyonun **Ayrıntılar** sayfasında da).
+3. Başlık ve açıklama (en az 20 karakter) içeren bir pencere açılır.
+4. Gönderince rapor `open` olarak kaydedilir ve size e-posta gider.
 
-1. Bayi **Hesabım → Rezervasyonlar**'ı açar
-2. Her rezervasyon kartında "Detayları Göster"in yanında "Sorun Bildir" butonu var
-3. Tıklayın → modal başlık ve açıklama alanları ile açılır
-4. Gönder → rapor `context_type=booking`, `context_id=<booking_id>`, `status=open` ile kaydedilir
-5. Platform yöneticisine e-posta gider
+### Bir ilanı geri çekme ya da duraklatma
+Varsayılan olarak ilanı geri çekmek güven puanına mal olur ve deftere bir ceza yazar: bayinin aylık ortalama gelirinin son 12 aydaki geri çekme sayısıyla artan bir payı (varsayılan %10, %25 ve %50; **Ayarlar > Bayi Pazar Yeri > Geri Çekilme Cezası Ayarları** altında). Bayi nedenini açıklayabilir:
 
-### Araç çekme (Not 2 augment)
+1. **İlanlarım** sayfasında bayi **Geri çek**'e (ya da **Duraklat**'a) tıklar.
+2. Pencere bedeli gösterir: şimdiye kadarki geri çekmeler, para cezası, güven puanının önceki ve sonraki değeri ve yeniden listelemeden önceki bekleme süresi.
+3. Sebep isteğe bağlıdır. **Boş:** bayi cezayı kabul eder. **En az 20 karakter:** itiraz sayılır, `vehicle_action` raporu olarak kaydedilir ve ceza kararınıza kadar askıda kalır.
+4. İlan her iki durumda da hemen geri çekilir (ya da duraklatılır).
+5. İtiraz açıkken ya da incelemedeyken ceza askıdadır. Reddederseniz ceza kesilir; kabul ederseniz ceza geri alınır ve geri çekme sayılmaz.
 
-Çekme akışı en kritik bağlam. Varsayılan olarak araç çekmek bayinin güvenilirlik puanından 10 puan düşürüyor ve finansal ledger'a debit kaydı yazıyor (büyüklük bayinin çekme geçmişine bağlı — birincisi ücretsiz, sonra aylık ortalama gelirin %10 / %25'i).
+İtiraz açıkken yeniden geri çeken bayi yeni sebebi aynı rapora ekler; tutarlar toplanır ve kararınız hepsini kapsar. Karar bir kez verilir: kapanmış rapor yeniden açılamaz. Bayinin geri çekemediği ilanda itiraz açılmaz. **Duraklat** güven puanına mal olur ama para cezası getirmez; itiraz edilecek bir ceza yoktur.
 
-v4.35.0 ile bayi çekerken sebebini yakalayabilir:
+### Kesilmiş bir cezaya itiraz
+**Güven puanı > Puan ve ceza geçmişi** içinde kesilmiş cezanın yanında **Cezaya itiraz et** vardır. Bayi gerekçeyi yazar ve rapor `penalty` olarak kaydedilir. Satır sonra itirazın durumunu gösterir (**Açık**, **İncelemede**, **Çözüldü**, **Reddedildi**). Kabul edilen itiraz cezayı geri verir ve geçmişte *İtiraz kabul edildi* görünür.
 
-1. Bayi **Hesabım → İlanlar**'ı açar
-2. Aktif bir araçta "Çek" tıklar
-3. **Sebep yakalama modalı açılır** (önceki tarayıcı `confirm()` dialog'unun yerine)
-4. Bayi sebebini girer — minimum 20 karakter zorunlu
-5. Gönder → sırayla iki şey olur:
-   - `vehicle_action` raporu `status=open` ile oluşturulur
-   - Çekme AJAX'ı çağrılır
-6. `VehicleLifecycleManager::withdraw()` içinde yeni `mhmrentiva_before_apply_penalty` filtresi çalışır. `PenaltySuspensionHook` callback'i açık raporu görür ve `false` döndürür. **Puan düşüşü ve ledger debiti atlanır.**
-7. Araç hâlâ `withdrawn`'a geçer (post status, lifecycle meta, cooldown tarihi hepsi set), ama finansal ceza admin incelemesine kadar askıda kalır.
-
-Aynı akış pause aksiyonları için de geçerli.
-
-### Geçmiş cezaya itiraz
-
-1. Bayi **Hesabım → Güvenilirlik & Cezalar → Puan Geçmişi**'ni açar
-2. Bir araca bağlı negatif delta gösteren her satırda "İtiraz" butonu var
-3. Tıklayın → modal açılır, başlık `Appeal: <event> on <vehicle>` olarak önceden doldurulur
-4. Gönder → rapor `context_type=penalty`, `context_id=<ledger_uuid>` ile kaydedilir
-
-Not: ceza itirazları şu an uygulanmış ledger satırını geri almıyor — bunun için v4.36.0+'da gelen compensating-entry helper gerek. Çözümleme rapor durumunu günceller, bayiye e-posta gönderir ve itirazın kabul edildiğini kayıt için işaretler.
-
-### Yöneticiye yaz
-
-Her bayi panel sayfasının altbilgisinde "Yöneticiye Yaz" linki var. Bu modalı `context_type=general` (context_id yok) ile açar ve bayiye admin'e serbest formlu mesaj göndermesine izin verir. Diğer dört bağlama uymayan özellik önerileri, hesap soruları veya başka şeyler için kullanın.
+### Yöneticiye yazma
+**Yöneticiye yaz** (**Güven puanı** ve **Profilim** sayfalarında) `general` bağlamıyla bir pencere açar: öneriler, hesap soruları ya da diğer dört bağlama uymayan her şey için serbest mesaj. Site ile yazışmak için bayi **Mesajlar > Site yönetimine yaz**'ı da kullanabilir.
 
 ---
 
@@ -87,7 +71,7 @@ Her bayi panel sayfasının altbilgisinde "Yöneticiye Yaz" linki var. Bu modal�
 
 ### Liste sayfası
 
-**Yönetim → MHM Rentiva → Bayi Raporları** durum (varsayılan: `open`) ve bağlam ile filtrelenmiş sayfalı liste açar. Sütunlar:
+**Rentiva > Bayi Raporları** durum (varsayılan: `open`) ve bağlam ile filtrelenmiş sayfalı liste açar. Sütunlar:
 
 - Rapor ID
 - Bayi adı + ID
@@ -116,8 +100,8 @@ Bir rapora tıklamak detay görünümünü açar:
 | :--- | :--- | :--- |
 | `booking` | Durum güncelleme + bayiye e-posta | Aynı |
 | `mhmrentiva_vehicle` | Aynı | Aynı |
-| `vehicle_action` | **No-op** — ceza zaten çekme zamanında askıya alınmıştı, bayi puanını korur | **`apply_deferred_penalty()` çalışır** — `ReliabilityScoreCalculator::update()` yeniden hesaplar (geri çekilme state'te olduğu için puan düşer) ve `PenaltyRecorder::record_penalty()` ertelenmiş ledger debitini yazar |
-| `penalty` | (v4.36.0+ — ledger compensating entry helper) | No-op (ceza zaten uygulanmış; reddetme sadece itirazı kapatır) |
+| `vehicle_action` | Geri çekme sayılmaz ve askıdaki ceza geri alınır | Askıdaki ceza kesilir: puan düşer ve ledger borcu yazılır |
+| `penalty` | Ceza geri alınır (telafi eden bir ledger kaydı) ve geçmişte *İtiraz kabul edildi* görünür | Ceza kalır; itiraz kapanır |
 | `general` | Durum güncelleme + e-posta | Aynı |
 
 İki çözümleme de bayiye e-posta gönderir (`vendor_report_resolved` template'i) yönetici notu ve yeni durumla birlikte.
@@ -227,6 +211,7 @@ Tüm uç noktalar `manage_options` yetkisi gerektirir.
 
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
+| 01.12.2026 | Pro 6.7.0 | Bayi tarafı yeniden kurulan bayi paneline göre yeniden yazıldı: her raporun nereden başladığı, geri çekme ve duraklatma penceresi, itirazlar, kabul ve ret kararları. |
 | 06.05.2026 | 4.40.0 | Tam React SPA geçişi. VendorReportsPage, FilterBar, ReportTable, DetailView, ActionForm, StatusBadge. `window.mhmRentivaVendorReports.flash` üzerinden flash flag deseni. |
 | 23.04.2026 | 4.27.2 | Dokümantasyon mevcut eklenti sürümüyle senkronize edildi. |
 | 05.04.2026 | 4.35.0 | İlk sürüm — bayi rapor sistemi tanıtıldı. 5 bağlam (booking, vehicle, vehicle_action, penalty, general), ceza askıya alma filtresi, özel DB tablosu. |

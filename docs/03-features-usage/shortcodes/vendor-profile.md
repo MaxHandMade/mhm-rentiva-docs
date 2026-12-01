@@ -142,9 +142,9 @@ All 12 attributes accept the canonical snake_case form (used by the shortcode) a
 | `vehicle_sort` | `rating-newest` | enum | Sort order for the vehicle grid. Currently a single mode (rating DESC, then `post_date` DESC). |
 | `show_reviews` | `yes` | bool | Render the recent reviews section. |
 | `max_reviews` | `10` | int (1-50) | Maximum review entries rendered. Each review links back to the source vehicle. |
-| `show_location` | `no` | bool | Render the dedicated Location section. **Default flipped to `no` in v4.37.2** — the hero already shows the city. The dedicated section is reserved for the v4.40.0+ Transfer Map enrichment; until then it duplicates the hero meta. |
+| `show_location` | `yes` | bool | Render the dedicated Location section (the city). |
 | `empty_vehicles_message` | empty | string | Override the "This vendor is not currently listing any vehicles." copy. |
-| `empty_reviews_message` | empty | string | Override the "No reviews yet — be the first to leave one." copy. |
+| `empty_reviews_message` | empty | string | Override the "No reviews yet." copy. |
 | `class` | empty | string | Extra CSS class(es) on the wrapper. Multiple tokens accepted; each is sanitized individually. |
 
 ### Privacy contract
@@ -173,6 +173,14 @@ JSON encoding uses `JSON_HEX_TAG | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASH
 The page title (`{vendor name} — {site name}`) and meta description (vendor bio, trimmed to 155 chars at a word boundary) are emitted **only when no SEO plugin is active**. The probe set covers Yoast SEO, Rank Math, AIOSEO, SEOPress, The SEO Framework, and SmartCrawl; if any of these are active, our title/description emission is inert (Google forbids duplicate metadata, and these plugins have richer settings UIs).
 
 The Schema.org JSON-LD output also yields to the SEO plugin's canonical-tag filter via `wpseo_canonical` (Yoast) and `rank_math/frontend/canonical` (Rank Math) at priority `PHP_INT_MAX - 10`, so the canonical URL stays consistent.
+
+## What the profile shows (6.7.0)
+
+- **Hero:** photo, name, tag (**Verified vendor** / **New vendor**), rating, city, *Member since (year)*, **View vehicles** and, with messages licensed, **Ask a question**. The question goes to the vendor and stays on this site (or goes to the site team, with the vendor's name added, when customer questions are set to the site under **Settings > Messages**). Read more in [Messages](../messages.md).
+- **Vehicles (N):** every active vehicle of the vendor, including ones nobody has rated yet. The first `max_vehicles` are shown; **Show more vehicles (N)** adds 24 each time.
+- **Recent Reviews:** the reviewer's name is shortened to the first name and an initial, as on the vehicle page.
+- **Location:** the city (the section is on by default).
+- Phone, IBAN and tax details are never shown. The vendor changes the photo, public address, city and About text in **My profile** in the vendor panel; see [Vendor Management](/docs/vendor/vendor-management#vendor-panel).
 
 ## Developer extension points
 
@@ -248,7 +256,7 @@ Upgrade prompts live on `/pricing` and the existing `[mhmrentiva_pricing_table]`
 | :--- | :--- |
 | Vendor not found / suspended / missing slug | WordPress 404 (status header 404, theme's 404 template) |
 | 0 active vehicles | "This vendor is not currently listing any vehicles." (overridable via `empty_vehicles_message`) |
-| 0 reviews | "No reviews yet — be the first to leave one." (overridable via `empty_reviews_message`) |
+| 0 reviews | "No reviews yet." (overridable via `empty_reviews_message`) |
 | 0 vehicles + 0 reviews (new vendor) | Both empty states render. Hero still shows. The "Yeni Bayi" tag adds context. |
 
 ## See also

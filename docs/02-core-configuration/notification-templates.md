@@ -33,6 +33,12 @@ Core messages related to the customer's rental process. Each one has its own **E
 - **Manual Cancellation Email:** Sent when staff cancel a booking.
 - **Pickup Reminder Email:** Sent shortly before pickup; lists the pickup and the return.
 - **Customer Welcome Email:** Sent after the customer's first booking.
+- **Remaining payment e-mails:** four customer e-mails for the online remaining payment (see [Remaining Payment](./payments.md#remaining-payment)). Each has only an **Enabled** switch; their text is not edited here.
+  - **Remaining Payment Reminder (Customer):** sent 24 hours before the payment is due.
+  - **Cancelled: Remaining Payment Not Received (Customer):** sent when an unpaid remaining amount cancels the booking.
+  - **Booking Changed: Remaining Payment (Customer):** sent when a change by your team moves the payment deadline; the booking is not cancelled automatically.
+  - **Payment Received After Cancellation (Customer):** sent when a payment arrives after the booking was cancelled.
+  The payment link itself is sent by **Remaining Payment Link (Customer)** when you press **Send Payment Link** on a booking.
 
 The subject and content you see in these fields are exactly what is sent. If you saved the settings screen with an earlier default subject, the new default is shown and used; a subject you wrote yourself is kept.
 
@@ -47,7 +53,10 @@ When a refund is paid back by hand (bank transfer, cash), the customer receives 
 > These tabs appear when **MHM Rentiva Pro** is active.
 
 - **Message Notifications:** New message alert to staff, the reply email to the customer and the automatic acknowledgment.
-- **Vendor Notifications:** Emails for the vendor marketplace.
+- **Vendor Notifications:** Emails for the vendor marketplace. Its **Booking Notifications** part (**New Reservation (Vendor)** and **Reservation Status Changed (Vendor)**) accepts these placeholders: `{{customer.name}}`, `{{vehicle.title}}`, `{{booking.display_id}}`, `{{booking.pickup_date}}`, `{{booking.return_date}}`, `{{booking.total_price}}`, `{{booking.service_type_label}}` (the service type, **Car Rental** or **Transfer**), `{{booking.payment_status_label}}` and `{{status_change.new_status_label}}`. A body you write yourself has no transfer route table; the default template shows one for transfers.
+- A status change the vendor made themselves is not e-mailed back to them. A change the system makes (the cancellation of an expired booking, a completion) always reaches the vendor.
+- **Vendor Account** templates (edit them with **Subject** and **Content (HTML)**; they have no **Enabled** switch): **Vendor Approved**, **Vendor Rejected**, **Vendor Suspended**, **Site Warning** (sent to the vendor only, when the site warns them), **Vendor Status Cancelled** (sent once when the site cancels the vendor status and bars the account), **Bank Details Saved by the Site** (sent to a vendor whose status was cancelled each time the site saves their bank details), **Application Received** and **New Application (Admin)**.
+- **Transfer e-mails (Pro).** These are sent by the transfer flow. They have no **Enabled** switch and their text is not edited on this page: **Flight Delay Overlap (Vendor)** and **Flight Delay Overlap (Admin)** (a reported flight delay runs into the vehicle's next booking), **Vehicle Change (Customer)** (asks the customer about the replacement vehicle), **Vehicle Change (Vendor and Admin)** (the customer's answer, or the team's confirmation) and **Call the Customer (Vendor and Admin)** (less than two hours to hand-over and the customer has not agreed).
 
 ### 4. Email Preview
 See below.
@@ -59,6 +68,12 @@ See below.
 Use the **Email Preview** tab to check the live state of templates:
 - **Live Preview:** Shows how the email will appear in the customer's inbox.
 - **Send Test:** Select a specific template and send a "Test Email" to any address to verify delivery.
+
+---
+
+## 🎨 Boxes and Buttons in Templates
+
+Template content may use boxes (`div`), button-style links (the `cta-button` class) and small print. They keep their class and style in the e-mail, so a button or an information box shows as designed instead of as a plain link. Scripts, event handlers and script addresses are still removed. Developers can widen the allowed HTML with the `mhmrentiva_email_layout_allowed_html` filter (see [Hooks and Filters](../04-developer/core/hooks-and-filters.md)).
 
 ---
 
@@ -96,6 +111,7 @@ On a booking's edit screen, the **Send Email to Customer** box lets you pick a t
 ### Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
+| 01.12.2026 | 6.5.0 | Four remaining payment e-mails, boxes and buttons in templates, and the vendor placeholder list added. |
 | 18.11.2026 | 6.4.0 | Template types, date-and-time tags, `{salutation_name}`, new-booking subject "Booking Received", refund emails for hand refunds, and the "Send Email to Customer" box documented. |
 | 23.04.2026 | 4.27.2 | English translation added. |
 | 19.03.2026 | 4.21.2 | Notification Templates documentation created with 4 tabs and preview tool details. |

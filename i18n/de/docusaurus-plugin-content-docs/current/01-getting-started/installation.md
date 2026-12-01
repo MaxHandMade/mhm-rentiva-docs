@@ -10,10 +10,10 @@ slug: /getting-started/installation
 
 MHM Rentiva ist ein professionelles Plugin, das deine WordPress-Website in eine leistungsstarke Plattform für die Fahrzeugvermietung verwandelt. Diese Anleitung führt dich durch die Installation des Plugins von Grund auf und durch die ersten Konfigurationsschritte.
 
-:::tip Video-Tutorial
+:::tip Tutorial-Video
 Klicke auf das Videofeld unten, um dir eine Schritt-für-Schritt-Anleitung zur Installation anzusehen.
 <div className="video-placeholder" style={{ border: '2px dashed #0f766e', padding: '40px', textAlign: 'center', borderRadius: '8px', background: '#f0fdfa', marginBottom: '20px' }}>
-  <p><strong>🎥 Video-Tutorial in Kürze verfügbar</strong></p>
+  <p><strong>🎥 Tutorial-Video folgt in Kürze</strong></p>
   <small>Es wird hier verfügbar sein, sobald es auf unserem offiziellen YouTube-Kanal veröffentlicht wurde.</small>
 </div>
 :::
@@ -29,43 +29,43 @@ Für einen stabilen Betrieb müssen dein Server und deine WordPress-Installation
 | **WordPress** | 7.0+ | Die neueste stabile Version wird empfohlen. |
 | **PHP** | 8.1+ | Erforderlich für Sicherheit und Leistung. |
 | **WooCommerce** | Aktiv, aktuelle Version | **Erforderlich** für alle Zahlungsabläufe im Frontend. Ohne WooCommerce lässt sich das Plugin nicht aktivieren. |
-| **Rentiva Pro** (optional) | MHM Rentiva 6.4.0+ | Pro 6.5.0 benötigt MHM Rentiva 6.4.0 oder neuer; mit einer älteren Version von MHM Rentiva deaktiviert sich Pro selbst und zeigt einen Hinweis im Adminbereich an. |
+| **Rentiva Pro** (optional) | MHM Rentiva 6.5.0+ | Pro 6.7.0 benötigt MHM Rentiva 6.5.0 oder neuer; mit einer älteren MHM-Rentiva-Version deaktiviert sich Pro selbst und zeigt einen Admin-Hinweis an. |
 | **SSL-Zertifikat** | HTTPS | Erforderlich, damit Zahlungs-Gateways (Stripe, iyzico usw.) funktionieren. |
 | **Permalink-Struktur** | Beitragsname | `%postname%` wird für SEO und Routing empfohlen. |
 
 ---
 
-## 2. Installation Schritt für Schritt
+## 2. Schritt-für-Schritt-Installation
 
-MHM Rentiva ist im [WordPress.org-Plugin-Verzeichnis](https://wordpress.org/plugins/mhm-rentiva/) veröffentlicht, daher ist der übliche Weg der, den WordPress selbst anbietet. Die beiden anderen Methoden dienen dazu, einen **bestimmten Build** statt der aktuellen Version zu installieren.
+MHM Rentiva ist im [Plugin-Verzeichnis von WordPress.org](https://wordpress.org/plugins/mhm-rentiva/) veröffentlicht, daher ist der übliche Weg der, den WordPress selbst anbietet. Die beiden anderen Methoden dienen dazu, einen **bestimmten Build** statt der aktuellen Version zu installieren.
 
 ### Methode A: Aus dem WordPress.org-Verzeichnis (empfohlen)
 1. Gehe in deinem WordPress-Dashboard zu **Plugins > Neu hinzufügen**.
 2. Suche nach **MHM Rentiva**.
-3. Klicke auf **Jetzt installieren** und nach Abschluss des Vorgangs auf **Aktivieren**.
+3. Klicke auf **Jetzt installieren** und, sobald der Vorgang abgeschlossen ist, auf **Aktivieren**.
 
-Von nun an hält WordPress das Plugin auf dem neuesten Stand, so wie jedes andere Plugin aus dem Verzeichnis – du musst nichts mehr manuell herunterladen.
+Ab jetzt hält WordPress das Plugin auf dem neuesten Stand, genauso wie jedes andere Plugin aus dem Verzeichnis – du musst nichts mehr manuell herunterladen.
 
 ---
 
-![Plugins > Neu hinzufügen – Suchergebnisse mit MHM Rentiva](/img/docs/screens/plugin-search.webp)
+![Suchergebnisse unter Plugins > Neu hinzufügen mit MHM Rentiva](/img/docs/screens/plugin-search.webp)
 
-*Screenshot der Suchergebnisse unter Plugins > Neu hinzufügen mit MHM Rentiva in der Liste*
+*Screenshot der Suchergebnisse unter Plugins > Neu hinzufügen, in denen MHM Rentiva aufgeführt ist*
 
 ---
 
 ### Methode B: Hochladen einer ZIP-Datei
-Nutze diese Methode, wenn du einen bestimmten Build benötigst – zum Beispiel eine Version von der [GitHub-Releases-Seite](https://github.com/MaxHandMade/mhm-rentiva/releases) – statt der aktuell im Verzeichnis verfügbaren Version.
+Nutze diese Methode, wenn du einen bestimmten Build brauchst – zum Beispiel eine Version von der [GitHub-Releases-Seite](https://github.com/MaxHandMade/mhm-rentiva/releases) – und nicht die Version, die aktuell im Verzeichnis liegt.
 
 1. Gehe zu **Plugins > Neu hinzufügen** und klicke auf die Schaltfläche **Plugin hochladen**.
 2. Wähle die ZIP-Datei aus und klicke auf **Jetzt installieren**.
-3. Klicke nach Abschluss des Vorgangs auf **Plugin aktivieren**.
+3. Sobald der Vorgang abgeschlossen ist, klicke auf **Plugin aktivieren**.
 
 ---
 
-![Plugins-Bildschirm nach der Aktivierung von MHM Rentiva](/img/docs/screens/plugin-activated.webp)
+![Plugins-Seite nach der Aktivierung von MHM Rentiva](/img/docs/screens/plugin-activated.webp)
 
-*Der Bildschirm mit der Schaltfläche „Plugin aktivieren“ nach einem erfolgreichen Upload*
+*Die Seite mit der Schaltfläche „Plugin aktivieren“ nach einem erfolgreichen Upload*
 
 ---
 
@@ -79,9 +79,9 @@ Nutze diese Methode, wenn du einen bestimmten Build benötigst – zum Beispiel 
 
 ## 3. Automatische Aktionen nach der Installation
 
-Bei der Aktivierung des Plugins werden die folgenden Aktionen automatisch im Hintergrund ausgeführt:
+Bei der Aktivierung des Plugins laufen im Hintergrund automatisch die folgenden Aktionen ab:
 
-1. **Datenbanktabellen:** Funktionstabellen wie `payment_log`, `sessions` und `transfer_routes` werden erstellt.
+1. **Datenbanktabellen:** Funktionstabellen wie `payment_log`, `sessions` und `transfer_routes` werden angelegt.
 2. **CPT-Registrierung:** Die benutzerdefinierten Inhaltstypen `mhmrentiva_vehicle`, `mhmrentiva_booking` und `mhmrentiva_addon` sowie die zugehörigen Taxonomien werden registriert.
 3. **Kundenrolle:** Eine benutzerdefinierte Benutzerrolle namens `mhmrentiva_customer` wird hinzugefügt.
 4. **Rewrite-Regeln:** Die Permalinks für Fahrzeugseiten werden automatisch aktualisiert.
@@ -91,30 +91,36 @@ Bei der Aktivierung des Plugins werden die folgenden Aktionen automatisch im Hin
 ## 4. Einrichtungsassistent
 
 Wenn du das Plugin zum ersten Mal aktivierst, leitet dich das System automatisch zum **Einrichtungsassistenten** weiter. Dieser Assistent:
-- Prüft deinen Server (PHP, WordPress, WooCommerce, HTTPS, WP-Cron, E-Mail-Versand).
-- Erstellt automatisch die erforderlichen Seiten (Buchungsformular, Suche, Suchergebnisse, Fahrzeugdetails, Fahrzeugliste, Kontaktformular).
+- Prüft deinen Server (PHP, WordPress, WooCommerce, HTTPS, WP-Cron, E-Mail-Zustellung).
+- Erstellt automatisch die benötigten Seiten (Buchungsformular, Suche, Suchergebnisse, Fahrzeugdetails, Fahrzeugliste, Kontaktformular).
 - Legt die Absenderdaten für E-Mails sowie die grundlegenden Standardwerte für Anzeige und Miettage fest.
 
 :::info Manueller Aufruf
 Falls sich der Assistent nicht automatisch öffnet, kannst du ihn im WordPress-Adminmenü manuell über **MHM Rentiva > Einrichtungsassistent** starten.
 :::
 
+**Sprachen:** Rentiva wird vollständig übersetzt auf Türkisch, Deutsch, Spanisch, Französisch, Italienisch und brasilianischem Portugiesisch ausgeliefert (Oberfläche, Hinweise und E-Mails). Es richtet sich nach der **Sprache der Website**, die in WordPress unter **Einstellungen > Allgemein** eingestellt ist; jede andere Sprache kann übersetzt werden.
+
 ---
 
 ## Technische Details (für Entwickler)
 
-Bei der Aktivierung verwendet das Plugin `register_activation_hook`, um die Funktion `mhmrentiva_single_site_activation()` auszuführen. Diese Funktion hält das Datenbankschema über die Klasse `DatabaseMigrator` auf dem neuesten Stand.
+Bei der Aktivierung verwendet das Plugin `register_activation_hook`, um die Funktion `mhmrentiva_single_site_activation()` auszulösen. Diese Funktion hält das Datenbankschema über die Klasse `DatabaseMigrator` auf dem neuesten Stand.
 
-Wenn `WP_DEBUG` während der Entwicklung aktiviert ist, erscheinen Installationsfehler in den PHP-Logs oder in den Fehlerhinweisen oben auf dem Bildschirm.
+Wenn `WP_DEBUG` während der Entwicklung aktiviert ist, erscheinen Installationsfehler in den PHP-Logs oder in den Fehlerhinweisen oben auf der Seite.
 
 ---
 
 ## Aktualisierung
 
-WordPress aktualisiert MHM Rentiva wie jedes andere Plugin aus dem Verzeichnis. Wenn du auch **Rentiva Pro** verwendest, aktualisiere zuerst MHM Rentiva (Lite) und danach Pro.
+WordPress aktualisiert MHM Rentiva wie jedes Plugin aus dem Verzeichnis. Wenn du zusätzlich **Rentiva Pro** nutzt, aktualisiere zuerst MHM Rentiva (Lite) und danach Pro.
 
 :::info Geändert in 6.4.0
-MHM Rentiva erfordert jetzt WordPress 7.0 oder neuer (bisher 6.7). **Leere nach dem Update deinen Seiten-Cache** (bei deinem Hoster, LiteSpeed Cache, WP Rocket usw.): Eine von 6.3.x zwischengespeicherte Seite enthält weiterhin das alte Markup von Buchungsformular und Kalender, und die neuen Skripte laufen darauf nicht. Der eigene kurzlebige Cache von Rentiva aktualisiert sich von selbst.
+MHM Rentiva erfordert jetzt WordPress 7.0 oder neuer (bisher 6.7). **Leere nach dem Update deinen Seiten-Cache** (bei deinem Hoster, LiteSpeed Cache, WP Rocket usw.): Eine von 6.3.x zwischengespeicherte Seite behält das alte Markup von Buchungsformular und Kalender, und die neuen Skripte laufen darauf nicht. Rentivas eigener kurzlebiger Cache aktualisiert sich von selbst.
+:::
+
+:::info Aktualisierung auf 6.5.0
+Bei diesem Update wird kein Datenbankschritt ausgeführt. **Leere danach deinen Seiten-Cache**, damit von 6.4.x zwischengespeicherte Seiten das neue Markup der Buchungskarte und von Mein Konto übernehmen. Wenn du Rentiva Pro nutzt, aktualisiere Pro nach Lite 6.5.0 auf 6.7.0: Pro 6.7.0 erfordert Rentiva 6.5.0 oder neuer und schaltet neben einer älteren Lite-Version seine Funktionen ab und zeigt den Hinweis „MHM Rentiva Pro requires MHM Rentiva 6.5.0 or newer. Version X is active, so Pro features are switched off until MHM Rentiva is updated.“ an. Pro 6.6.0 funktioniert mit Lite 6.5.0 weiter, bis du es aktualisierst.
 :::
 
 ---
@@ -122,13 +128,14 @@ MHM Rentiva erfordert jetzt WordPress 7.0 oder neuer (bisher 6.7). **Leere nach 
 ### Zusammenfassung des Abschnitts
 - **WordPress 7.0+**, **PHP 8.1+** und **WooCommerce** sind erforderlich.
 - Der **Einrichtungsassistent** muss nach der Installation abgeschlossen werden.
-- Datenbanktabellen werden bei der Aktivierung automatisch erstellt.
+- Die Datenbanktabellen werden bei der Aktivierung automatisch angelegt.
 
 ### Änderungsprotokoll
 | Datum | Version | Hinweis |
 | :--- | :--- | :--- |
-| 18.11.2026 | 6.4.0 | Mindestversion von WordPress auf 7.0 angehoben; Pro-Anforderung und Hinweise zur Aktualisierung (Seiten-Cache) hinzugefügt; Beschreibung des Assistenten aktualisiert. |
-| 23.08.2026 | 6.0.7 | Die Installation beginnt jetzt im WordPress.org-Verzeichnis; Bezeichner nach der Aktivierung an die Umbenennungen in 6.0.0 angepasst. |
+| 18.11.2026 | 6.4.0 | Mindestversion von WordPress auf 7.0 angehoben; Pro-Anforderung und Update-Hinweise (Seiten-Cache) ergänzt; Beschreibung des Assistenten aktualisiert. |
+| 01.12.2026 | 6.5.0 | Update-Hinweise für 6.5.0 und die Anforderung von Pro 6.7.0; mitgelieferte Sprachen. |
+| 23.08.2026 | 6.0.7 | Die Installation beginnt jetzt im WordPress.org-Verzeichnis; Bezeichner nach der Aktivierung für die Umbenennungen in 6.0.0 aktualisiert. |
 | 23.04.2026 | 4.27.2 | Dokumentation mit der aktuellen Plugin-Version synchronisiert. |
-| 18.03.2026 | 4.21.2 | Design überarbeitet und Inhalte erweitert. |
+| 18.03.2026 | 4.21.2 | Überarbeitetes Design und erweiterte Inhalte. |
 | 26.02.2026 | 4.21.0 | Erste Version erstellt. |

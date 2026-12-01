@@ -42,6 +42,10 @@ The topics below are organized around the scenarios most frequently seen in supp
 - **Reason:** The currency defined for the vehicle does not match the currency accepted by the payment method.
 - **Fix:** Check `CurrencyHelper` settings and WooCommerce payment method restrictions.
 
+### The deposit option is missing, a coupon is refused, or a booking was cancelled for an unpaid remaining amount?
+- **Reason:** **Remaining payment** is set to **Online** under **Settings > Booking Management**. The deposit is offered only when there is time to pay the rest, a booking paid online is paid on its own without coupons, and an unpaid remaining amount cancels the booking at the deadline.
+- **Fix:** See [Remaining Payment: Common Questions](./payment-troubleshooting.md#remaining-payment-faq).
+
 ---
 
 ## 👤 3. Vendor Issues
@@ -83,6 +87,7 @@ If the issue persists, follow these steps:
 ## Changelog
 | Date | Version | Note |
 |---|---|---|
+| 01.12.2026 | 6.5.0 | Remaining payment question added. |
 | 18.11.2026 | 6.4.0 | Multilingual (Polylang/WPML) note added. |
 | 23.04.2026 | 4.27.2 | English translation added. |
 | 19.03.2026 | 4.21.2 | Detailed troubleshooting items for bookings, payments, and vendors added. |

@@ -22,7 +22,7 @@ Bu sayfa, Transfer search form modülü konusunu teknik ve operasyonel açıdan 
 - Özellikler
 - Geliştirici Notları
 
-Transfer search form modülü, Rentiva platformundaki **transfer** süreçlerini yönetmek ve kullanıcılara sunmak için tasarlanmıştır.
+Transfer arama formu, ziyaretçilerin **transfer** aradığı arama çubuğudur. Transferin nereden nereye, ne zaman ve kaç kişi ile kaç bagajla yapılacağını seçerler; [sonuç sayfası](./transfer-results.md) bunu yapabilecek araçları gösterir.
 
 ## Kullanım
 
@@ -44,8 +44,18 @@ Aşağıdaki parametreler kısa kod içerisinde kullanılabilir:
 
 | Parametre | Varsayılan | Açıklama |
 | :--- | :--- | :--- |
-| - | - | Bu kısa kod parametre almaz. |
+| `button_text` | boş | Arama düğmesinin metni. Boşsa "Transfer ara" yazar. |
+| `show_pickup` | `1` | `0`, **Başlangıç** alanını gizler. |
+| `show_dropoff` | `1` | `0`, **Varış noktası** alanını gizler. |
 
+## Çubuğun içeriği
+
+- **Başlangıç** ve **Varış noktası:** Transfere açık konumların listeleri. Aralarındaki düğme ikisini yer değiştirir. İkisi için aynı yeri seçmek reddedilir; aralarında güzergâh olmayan çift de reddedilir.
+- **Tarih** ve **Saat.**
+- **Yolcu ve bagaj:** Kısa bir özet gösteren tek düğme, örneğin "2 yolcu · 1 bagaj". **Yetişkin** (12 yaş ve üzeri, en az 1), **Çocuk** (11 yaşa kadar), **Büyük Çanta** ve **Küçük Çanta** sayaçlarını açar; **Tamam** ile kapanır.
+- **Transfer ara:** Sonuç sayfasını açar.
+
+[Popüler güzergâhlar](./popular-routes.md) bölümündeki bir bağlantı, çubuğu **Başlangıç** ve **Varış noktası** seçili olarak açar (`origin_id` ve `destination_id` sorgu parametreleri).
 
 ## Özellikler
 
@@ -60,13 +70,14 @@ Aşağıdaki parametreler kısa kod içerisinde kullanılabilir:
 
 ## Geliştirici Notları
 
-- **HTML Yapısı:** Tüm kapsayıcılar `.mhm-rentiva-transfer-search-wrapper` sınıfı ile başlar.
+- **HTML Yapısı:** Çubuk, `.rvs-transfer-search` sınıfına sahip bir öğeyle sarılır.
 - **Özelleştirme:** CSS değişkenleri (`--mhm-color-primary` vb.) global `css-variables.css` dosyasından miras alınır.
 
 ## Bölüm Sonu Özeti
-- Transfer search form sayfası, tekil referans başlıklarıyla standart dokümantasyon yapısına alınmıştır.
+- Arama çubuğu bir güzergâh, bir tarih, bir saat ve birleşik tek bir yolcu ve bagaj denetimi alır.
 
 ## Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 |---|---|---|
+| 01.12.2026 | Pro 6.7.0 | Arama çubuğu yeniden çizildi: değiştirme düğmesi ve tek yolcu ve bagaj denetimi; parametreler listelendi. |
 | 19.03.2026 | 4.21.0-docs | Sayfa alfabetik olarak sıralandı ve görsel yer tutucusu eklendi. |

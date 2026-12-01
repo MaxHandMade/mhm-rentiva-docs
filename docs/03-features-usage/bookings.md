@@ -33,6 +33,8 @@ Next to the chips, the dropdowns **All payments** and **All payment methods**, p
 
 On a **Pending** booking the row has an **Approve** link that confirms it without opening the booking.
 
+(Pro) When your license includes export, administrators also see an **Export** button in the list toolbar. It opens the Export screen. Editors, and sites without the export feature, do not see it.
+
 ### Calendar view
 
 The **List** / **Calendar** switch above the table shows the same bookings as a fleet calendar: one row per vehicle, one column per day of the selected month. Use the month arrows to move between months; the status chips and filters apply to the calendar too.
@@ -103,6 +105,14 @@ The boxes can be dragged and the layout is remembered per user; the order above 
 
 If the booking's vehicle was moved to the Trash or is no longer published, the vehicle list still shows it as selected with "— In Trash" next to its name, and a note below says customers can no longer open its page and that you can restore it from the Vehicles list or pick another vehicle. Choosing another vehicle hides the note.
 
+### Changing the vehicle
+
+You can move a booking to another vehicle with **Update**. What happens depends on the money:
+
+- **Nothing paid yet:** the booking is treated as made on the new vehicle, and takes that vehicle's remaining-payment terms. On a vehicle whose remaining amount is paid online, it becomes a full-payment booking paid by payment link.
+- **A payment collected, or in progress** (for example a bank transfer on hold, a checkout not yet finished or a card payment that can be retried): the booking keeps the terms it was paid under, and the remaining amount is not lost. You can move it to another vehicle of the same kind: your own vehicles with each other, or vendor vehicles with each other.
+- **Between your own vehicles and vendor vehicles**, a booking with money collected or on its way is not moved. The vehicle stays as it was, the rest of the form is saved and a notice says to wait for the payment or cancel its order, or, for a paid booking, to cancel it and create a new one.
+
 ### Dates and closed days
 
 The return date and time must be after the pickup. If they are not, the browser stops the save, and if a bad range still reaches the server it is not saved and the dates stay unchanged. If the vehicle has closed days in the period, the booking is saved and a notice names them.
@@ -122,7 +132,9 @@ When the price does change:
 - **A new total below what was collected is not saved.** The vehicle, dates and add-ons stay as stored (notes and other fields are saved) and a message tells you to cancel the booking, refund the payment and create a new booking.
 - **The total cannot be changed** while a remaining-payment link exists for the booking, when a refunded booking would get a higher total, when the booking was paid in more than one currency or a currency other than the shop's, or when it was paid in an order that also holds other bookings or products. The message says which case applies; to change the price in these cases, cancel the booking and create a new one.
 
-For a deposit booking that has not been paid at all (no payment collected, no WooCommerce order), a percentage deposit follows the new total at the rate the booking was made with: a 10% deposit stays 10% of the new total, and the remaining amount is written accordingly. Today's deposit rate in the settings is not applied to an existing booking. A fixed-amount deposit, a booking linked to an order, or a booking with a payment keeps its deposit as it is; only the remaining amount follows the new total.
+For a deposit booking that has not been paid at all (no payment collected, no WooCommerce order), a percentage deposit follows the new total at the rate the booking was made with: a 10% deposit stays 10% of the new total, and the remaining amount is written accordingly. Today's deposit rate in the settings is not applied to an existing booking.
+
+**Stores that enter prices without tax.** When such a booking is re-priced after its deposit was paid, the remaining amount takes the deposit's tax into account, and the edit screen accepts every valid new total. When Rentiva works out how much money it kept after a refund, it counts the refund without its tax. A fixed-amount deposit, a booking linked to an order, or a booking with a payment keeps its deposit as it is; only the remaining amount follows the new total.
 
 ---
 
@@ -136,6 +148,9 @@ A deposit booking whose deposit is paid but which still owes a balance shows **P
 - **Mark Payment Received:** for a booking that is Pending or Confirmed and not yet paid (for example a bank transfer you have checked). It marks the payment received and confirms the booking.
 - **Process Remaining Amount:** for a deposit booking whose deposit is paid and a balance remains. It records the balance as collected; the booking becomes Confirmed, or Completed if the rental has already ended.
 - **Send Payment Link:** emails the customer a payment link for the remaining amount. It is not offered when the deposit was paid outside WooCommerce; use **Process Remaining Amount** there.
+- **Cancel without refund:** only on a booking whose remaining amount is paid online (see [Remaining Payment](../02-core-configuration/payments.md#remaining-payment)), once the customer's time to pay has run out. You must enter a reason for the booking history. What the customer paid is kept and the customer receives the cancellation e-mail.
+
+On a booking whose remaining amount is paid online, **Mark Payment Received** and **Process Remaining Amount** are not shown, and the customer cannot upload a receipt: every payment goes through a WooCommerce order. If money is still owed after the vehicle was handed over, the box shows an **Unpaid debt** line; send the customer a payment link.
 
 ### Customer pays the remaining amount
 
@@ -143,6 +158,7 @@ For a deposit booking, the customer can click **Pay Remaining Amount** in **My A
 
 - Only the booking's current payment link takes a payment. An older link says the amount is no longer current and the customer should ask for a new one. A card that was declined can be retried on the same link.
 - If the remaining-payment order fails or is cancelled, the booking is not cancelled. If a paid remaining order is cancelled later, the money stays on that order; refunding or restoring it is up to you.
+- A payment through the current link closes the balance only when it covers the full amount due. An order that is paid earlier and then moves back to paid (for example from On hold or Cancelled) never wipes a debt added later; a warning says that its payment was taken before the status change. A link created by 6.3 or earlier follows the same rule; on a store with tax, such an old link may give this warning.
 - If a payment arrives for an amount that is no longer current, the remaining amount is not zeroed. A warning stays on the booking's edit screen with the order number, the amount collected and the remaining amount, until you click **I have checked it**; correct the balance by hand.
 
 :::info Changed in 6.4.0
@@ -216,6 +232,7 @@ Booking lists and widgets show the WooCommerce order number when the WooCommerce
 ### Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
+| 01.12.2026 | 6.5.0 | Online remaining payment on the edit screen (Cancel without refund, hidden buttons), changing the vehicle while a payment is in progress, tax-exclusive re-pricing, remaining-payment order rule, and the Export button (Pro). |
 | 18.11.2026 | 6.4.0 | Booking list cards, filters and fleet calendar; new booking and edit screen layout; Payment Management box with history; re-pricing rules; cancellation and refund from the edit screen; hand transfer confirmation; offline manual bookings no longer auto-cancelled. |
 | 23.04.2026 | 4.27.2 | Documentation synchronized with the current plugin release. |
 | 27.03.2026 | 4.23.0 | Calendar popup time info, Display ID, and status hooks documented. |

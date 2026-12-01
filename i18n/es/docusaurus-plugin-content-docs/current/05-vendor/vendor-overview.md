@@ -13,7 +13,7 @@ import Link from '@docusaurus/Link';
 :::info Función Pro
 Esta página documenta una funcionalidad del complemento **MHM Rentiva Pro**. No forma parte de la edición gratuita
 Lite de WordPress.org y requiere tener Pro instalado junto con Lite, además de una licencia válida.
-Consulta [Ediciones — Lite frente a Pro](/docs/) para ver la división completa, o consigue Pro en [wpalemi.com/rentiva](https://wpalemi.com/rentiva/).
+Consulta [Ediciones: Lite frente a Pro](/docs/) para ver la división completa, o consigue Pro en [wpalemi.com/rentiva](https://wpalemi.com/rentiva/).
 :::
 
 # 🤝 Economía y gestión de vendedores
@@ -30,14 +30,14 @@ Usa las tarjetas de abajo para encontrar información detallada sobre la incorpo
   <div className="col col--6 margin-bottom--lg">
     <div className="card padding--lg cardContainer shadow--md" style={{ height: '100%', borderTop: '4px solid #0f766e' }}>
       <h3 className="cardTitle">🚀 Incorporación de vendedores</h3>
-      <p className="cardDescription">Registro de nuevos vendedores, aprobación de perfiles y una guía para subir vehículos al sistema.</p>
+      <p className="cardDescription">Registro de nuevos vendedores, aprobación del perfil y guía para subir vehículos al sistema.</p>
       <Link className="button button--secondary button--block" to="/docs/vendor/onboarding">Guía de incorporación</Link>
     </div>
   </div>
   <div className="col col--6 margin-bottom--lg">
     <div className="card padding--lg cardContainer shadow--md" style={{ height: '100%', borderTop: '4px solid #3578e5' }}>
-      <h3 className="cardTitle">💳 Pagos al proveedor y libro mayor</h3>
-      <p className="cardDescription">Registros del libro mayor financiero, solicitudes de pago al proveedor y gestión de los periodos de pago.</p>
+      <h3 className="cardTitle">💳 Pagos al proveedor y libro contable</h3>
+      <p className="cardDescription">Registros del libro contable, solicitudes de pago al proveedor y gestión de los periodos de pago.</p>
       <Link className="button button--secondary button--block" to="/docs/vendor/payouts-ledger">Detalles financieros</Link>
     </div>
   </div>
@@ -47,7 +47,7 @@ Usa las tarjetas de abajo para encontrar información detallada sobre la incorpo
   <div className="col col--6 margin-bottom--lg">
     <div className="card padding--lg cardContainer shadow--md" style={{ height: '100%', borderTop: '4px solid #e5ad24' }}>
       <h3 className="cardTitle">📊 Analítica y rendimiento</h3>
-      <p className="cardDescription">Estadísticas de ingresos por vendedor, tasas de ocupación de los vehículos y datos de rendimiento.</p>
+      <p className="cardDescription">Estadísticas de ingresos por vendedor, tasas de ocupación de vehículos y datos de rendimiento.</p>
       <Link className="button button--secondary button--block" to="/docs/vendor/analytics">Estadísticas de vendedores</Link>
     </div>
   </div>
@@ -66,7 +66,7 @@ Usa las tarjetas de abajo para encontrar información detallada sobre la incorpo
   <div className="col col--6 margin-bottom--lg">
     <div className="card padding--lg cardContainer shadow--md" style={{ height: '100%', borderTop: '4px solid #7c3aed' }}>
       <h3 className="cardTitle">💰 Sistema de anuncios de pago</h3>
-      <p className="cardDescription">Tarifa de publicación basada en WooCommerce: pasarela de pago para nuevos vehículos, renovaciones y republicaciones.</p>
+      <p className="cardDescription">Tarifa de publicación basada en WooCommerce: pago obligatorio para vehículos nuevos, renovaciones y republicaciones.</p>
       <Link className="button button--secondary button--block" to="/docs/vendor/vendor-management#-paid-listing-system-v4241">Detalles de la tarifa de publicación</Link>
     </div>
   </div>
@@ -81,20 +81,24 @@ Usa las tarjetas de abajo para encontrar información detallada sobre la incorpo
 
 ## 🔝 Referencias rápidas
 - 💰 [¿Cómo crear una solicitud de pago al proveedor?](/docs/vendor/payout-requests)
-- 🏢 [Guía de uso del panel del vendedor](/docs/vendor/vendor-management)
+- 🏢 [El panel del vendedor: lo que ven los vendedores](/docs/vendor/vendor-management#vendor-panel)
+- 🛠️ [Pantalla de Gestión de vendedores: avisos, suspensiones y bloqueos](/docs/vendor/vendor-management#vendor-management-screen)
+- 💵 [La comisión y el importe resultante](/docs/vendor/vendor-management#commission-and-the-remainder)
 - 💳 [Sistema de anuncios de pago](/docs/vendor/vendor-management#-paid-listing-system-v4241)
 
 ---
 
 ### Resumen de la sección
 - Esta sección define el puente comercial y técnico entre el administrador y el vendedor.
-- Todas las transacciones financieras se auditan criptográficamente mediante el modelo **MHM Ledger**.
+- Todas las transacciones financieras se registran en el **MHM Ledger**, que solo admite añadir entradas.
+- Los vendedores trabajan en el panel del vendedor; tú gestionas las solicitudes, los avisos, los pagos al proveedor y los bloqueos desde **Rentiva > Gestión de vendedores** y **Rentiva > Solicitudes de pago**.
 
 ## Registro de cambios
 | Fecha | Versión | Nota |
 |---|---|---|
-| 23.04.2026 | 4.27.2 | Se ha añadido la traducción al inglés. |
-| 01.04.2026 | 4.24.1 | Se han añadido las tarjetas Sistema de anuncios de pago y Ciclo de vida del vehículo. Referencias rápidas actualizadas. |
-| 28.03.2026 | 4.23.1 | Insignia de versión actualizada; referencias al rediseño del formulario de vendedor y a la migración a SelectWoo de la v4.23.1. |
-| 26.03.2026 | 4.23.0 | Insignia de versión actualizada; referencias a la arquitectura de ubicaciones de transferencia de la v4.23.0. |
-| 19.03.2026 | 4.21.2 | Se ha creado la página de resumen con diseño de tarjetas premium para la categoría de vendedores. |
+| 01.12.2026 | Pro 6.7.0 | Las referencias rápidas ahora llevan al panel del vendedor reconstruido y a la pantalla de Gestión de vendedores. |
+| 23.04.2026 | 4.27.2 | Se añade la traducción al inglés. |
+| 01.04.2026 | 4.24.1 | Se añaden las tarjetas de Sistema de anuncios de pago y Ciclo de vida del vehículo. Se actualizan las referencias rápidas. |
+| 28.03.2026 | 4.23.1 | Se actualiza la insignia de versión; referencias al rediseño del formulario de vendedor y a la migración a SelectWoo de la v4.23.1. |
+| 26.03.2026 | 4.23.0 | Se actualiza la insignia de versión; referencias a la arquitectura de ubicaciones de transferencia de la v4.23.0. |
+| 19.03.2026 | 4.21.2 | Se crea la página de resumen con diseño de tarjetas premium para la categoría de vendedores. |
