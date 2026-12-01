@@ -33,7 +33,7 @@ Las reservas canceladas y reembolsadas ya no se cuentan en **Total de reservas**
 
 ## 📈 Gráficos y listas
 
-- **Valor de nuevas reservas (últimos 7 días):** un gráfico de barras con el importe reservado por día durante los últimos siete días, con el total bajo **Esta semana**. Los días se cuentan por la fecha de creación de la reserva, no por la fecha del alquiler.
+- **Valor de nuevas reservas (últimos 7 días):** un gráfico de barras con el importe reservado por día durante los últimos siete días, con el total bajo **Esta semana**. Los días se cuentan por la fecha de creación de la reserva, no por la fecha del alquiler. Los números del eje del gráfico siguen el idioma del administrador.
 - **Reservas recientes:** las últimas reservas, de la más reciente a la más antigua según su creación, con las columnas Vehículo, Cliente, Fecha, Importe y Estado, y paginación **← Anterior / Siguiente →**.
 - **Próximas operaciones:** alquileres (vehículo, matrícula, fechas de recogida → devolución, cliente y estado) y transferencias (Pro) que empiezan en los próximos 7 días («No hay operaciones previstas para los próximos 7 días.» cuando no hay ninguna).
 - **Estados de las reservas:** el número de reservas en cada estado, incluidas las canceladas y reembolsadas.
@@ -63,6 +63,7 @@ Todos los cuadros del escritorio funcionan en Lite. Ningún cuadro está reserva
 ### Registro de cambios
 | Fecha | Versión | Nota |
 | :--- | :--- | :--- |
+| 02.12.2026 | 6.5.1 | El eje numérico del gráfico sigue el idioma del administrador. |
 | 01.12.2026 | 6.5.0 | Avisos bajo el título, avisos de pago restante, diseño para móvil. |
 | 18.11.2026 | 6.4.0 | Escritorio reescrito para la pantalla actual: tarjeta Valor de las reservas, las reservas canceladas ya no se cuentan, Pago pendiente incluye saldos de anticipos y reservas sin conexión impagadas, primero las reservas creadas más recientemente, eliminado el selector «Últimos 30 días». |
 | 09.11.2026 | 6.3.1 | Corrección: el gráfico de ingresos y Próximas operaciones no son exclusivos de Pro; todos los widgets del escritorio funcionan en Lite. Se indican los accesos rápidos de Pro. |

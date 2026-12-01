@@ -43,6 +43,8 @@ The following parameters are available inside the shortcode:
 | `order` | `DESC` | Controls the module's **general** sorting direction. |
 | `hide_nav` | `false` | Visibility toggle. `1` (on) or `0` (off). |
 
+The **Hide navigation** and **Show vehicle image** options are no longer offered in the editors. They had no effect there, and existing pages are unchanged.
+
 
 ## The My Account Page {#my-account-page}
 
@@ -78,6 +80,7 @@ Open a booking to see its vehicle, dates, amounts and timeline.
 ## Changelog
 | Date | Version | Note |
 |---|---|---|
+| 02.12.2026 | 6.5.1 | Hide navigation and Show vehicle image removed from the editors (no effect). |
 | 01.12.2026 | 6.5.0 | My Account menu as a row of tabs with a More menu; transfer origin and destination in the booking detail; remaining payment lines. |
 | 11.10.2026 | 6.2.0 | `orderby` removed: 6.2.0 no longer reads it. |
 | 23.04.2026 | 4.27.2 | English translation added. |

@@ -73,6 +73,8 @@ Jede Einnahmenzeile der Abrechnung zeigt die vollständige Aufteilung, sodass de
 
 Eine Zeile **„Abgezogene Provision gesamt“** für den Zeitraum summiert die Provision über alle Einnahmen der Abrechnung. Straf- und Erstattungszeilen zeigen „—“ bei Brutto/Provision (für sie fällt keine Provision an). Abrechnungen, die **vor v4.61.0** ausgestellt wurden, wurden nicht mit diesen Details erfasst und zeigen nur den Nettobetrag.
 
+**Erstattungen im Zeitraum.** Erstattungen an Kunden stehen in einer eigenen Zeile, **Erstattungen im Zeitraum**, und zählen nicht als Strafen. Frühere Abrechnungen zeigen jede Erstattung nur einmal. Die Summen bleiben unverändert.
+
 ### Branding der Abrechnung
 
 Die Abrechnung trägt die Identität deines Unternehmens. Unter **Einstellungen → Anbieter-Marktplatz → Auszahlungsabrechnung** kannst du Folgendes festlegen:
@@ -99,6 +101,7 @@ Alle Einnahmenprotokolle werden atomar in der Tabelle `mhmrentiva_ledger` gespei
 ### Änderungsprotokoll
 | Datum | Version | Hinweis |
 | :--- | :--- | :--- |
+| 02.12.2026 | Pro 6.7.1 | Erstattungen an Kunden stehen in der Abrechnung in einer eigenen Zeile Erstattungen im Zeitraum. |
 | 01.12.2026 | Pro 6.7.0 | Bildschirm „Auszahlungsanfragen“ dokumentiert: Du sendest die Zahlung, genehmigst mit der Bankreferenz oder lehnst mit einem Grund ab, Sammelgenehmigung, CSV, Abschlussanfragen, eine offene Anfrage pro Anbieter. |
 | 29.06.2026 | 4.61.0 | Auszahlungsabrechnungen (nummeriert, druckbar), Aufschlüsselung der Provision und Branding der Abrechnung dokumentiert. |
 | 23.04.2026 | 4.27.2 | Englische Übersetzung hinzugefügt. |

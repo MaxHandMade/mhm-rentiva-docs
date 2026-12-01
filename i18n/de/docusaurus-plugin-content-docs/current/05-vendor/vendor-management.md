@@ -53,7 +53,7 @@ Anbieter haben keinen Zugriff auf die Fahrzeuge oder Buchungen anderer Anbieter:
 
 Die Daten der Bewerber werden als `mhmrentiva_vendor_app`-Datensätze gespeichert: `Pending` → `Approved` / `Rejected`. Das Formular, die Dokumente und die Vereinbarung sind unter [Anbieter-Onboarding](/docs/vendor/onboarding) beschrieben.
 
-Tab **Ausstehende Bewerbungen**: Öffne eine Bewerbung, um sie zu lesen, die Dokumente anzusehen (jedes Öffnen wird protokolliert) und sie freizugeben oder abzulehnen. Bei der Freigabe erhält der Benutzer die Rolle `rentiva_vendor`, die Bewerbungsdaten werden in das Benutzerprofil übernommen und eine Willkommens-E-Mail wird versendet.
+Tab **Ausstehende Bewerbungen**: Öffne eine Bewerbung, um sie zu lesen, die Dokumente anzusehen (jedes Öffnen wird protokolliert) und sie freizugeben oder abzulehnen. Bei der Freigabe erhält der Benutzer die Rolle `rentiva_vendor`, die Bewerbungsdaten werden in das Benutzerprofil übernommen und eine Willkommens-E-Mail wird versendet. Mit der Freigabe erhält der Anbieter außerdem seine öffentliche Profiladresse, sodass die Karte im Verzeichnis auf seine Seite verlinkt. Ein Anbieter, den du freigegeben oder wieder aktiviert hast, behält die Anbieterrolle, wenn ein Administrator sein Benutzerprofil speichert.
 
 ---
 
@@ -125,7 +125,7 @@ Bei einer Buchung, deren Restbetrag bei der Abholung bezahlt wird, zeigt die Sei
 - **Guthabenkarten:** **Verfügbares Guthaben**, **Ausstehend (in Abrechnung)** und **Insgesamt ausgezahlt**. Ein negatives Guthaben wird auf der Karte erklärt: Erstattungen oder Strafen haben die abgerechneten Einnahmen überstiegen, und die nächsten Einnahmen schließen die Lücke, bevor eine Auszahlung angefordert werden kann. Beträge in einer anderen Währung werden separat aufgeführt und sind nicht Teil von Auszahlungsanfragen.
 - **Auszahlung anfordern:** Der Anbieter gibt einen Betrag ein. Das Formular zeigt den Mindestbetrag für Auszahlungen, die maskierte IBAN, an die die Zahlung geht, und einen Link **IBAN ändern**. Gibt es keine nutzbare IBAN oder liegt das Guthaben unter dem Mindestbetrag, wird das Formular durch den Grund ersetzt. Solange eine Anfrage offen ist, ersetzt die Karte **Ausstehende Auszahlungsanfrage** das Formular: Ein Anbieter kann immer nur eine offene Anfrage haben.
 - **Deine Auszahlungsanfragen:** Anfrage, letzte Änderung, Betrag, Status und **Beleg**, mit deinem Ablehnungsgrund, wenn eine Anfrage abgelehnt wurde. Ein Beleg ist keine Rechnung.
-- **Kontobewegungen:** 20 pro Seite, mit Datum, Beschreibung (Bestellung, Fahrzeug, Art), **Brutto**, **Provision**, **Netto** und Status. Eine Gutschrift, deren Bestellung nicht mehr bezahlt ist, wird als **In Wartestellung** angezeigt (siehe [Provision und der Restbetrag](#commission-and-the-remainder)).
+- **Kontobewegungen:** 20 pro Seite, mit Datum, Beschreibung (Bestellung, Fahrzeug, Art), **Brutto**, **Provision**, **Netto** und Status. Eine Gutschrift, deren Bestellung nicht mehr bezahlt ist, wird als **In Wartestellung** angezeigt (siehe [Provision und der Restbetrag](#commission-and-the-remainder)). Die Spalte **Status** wird in der Sprache der Website angezeigt.
 
 #### Vertrauenswert
 Der Wert reicht von 0 bis 100 und wird täglich neu berechnet. Die Seite zeigt das **Abzeichen „Verifizierter Anbieter“** (mit jeder Bedingung als *erfüllt* oder *noch nicht erfüllt* markiert), eine Tabelle, die den Wert Zeile für Zeile erklärt, die angerechneten **Website-Verwarnungen**, die Regeln für Pausieren, Zurückziehen und Stornieren sowie den **Verlauf von Wert und Strafen**. Im Verlauf hat eine berechnete Strafe einen Button **Einspruch gegen die Strafe**; ein offener Einspruch zeigt seinen Stand. **Dem Administrator schreiben** öffnet eine freie Nachricht an dich.
@@ -157,7 +157,7 @@ Die Seite des Anbieters zeigt:
 - **Provision:** den geltenden Satz und seine Quelle sowie das Feld **Anbietersatz** (siehe [Provisionssätze](/docs/vendor/commission-rates)).
 - **Status:** den Zustand, **Anbieter sperren** / **Anbieter reaktivieren** und **Anbieter verwarnen**.
 - **Kontakt** und **Einsatzstadt** (du kannst die Stadt ändern), **Zahlungs- und Steuerdaten** (die IBAN ist maskiert; **Anzeigen** blendet sie ein und das Ansehen wird protokolliert; **IBAN zurücksetzen** entfernt sie, sodass der Anbieter eine neue eingibt).
-- **Bewerbung:** Daten, wer freigegeben hat, die Annahme der Vereinbarung und die **Dokumente** (jedes Öffnen wird protokolliert).
+- **Bewerbung:** Daten, wer freigegeben hat, die Annahme der Vereinbarung und die **Dokumente** (jedes Öffnen wird protokolliert). **Vereinbarung akzeptiert** zeigt die Zeit in der Zeitzone der Website.
 - **Verwarnungen**, **Zuverlässigkeits- und Strafenverlauf**, **Auszahlungsverlauf** und die Liste **Fahrzeuge**.
 
 ### Sperren und reaktivieren
@@ -335,6 +335,7 @@ Ein Anbieter sieht in „Mein Konto“ einen Tab **Anbieterbereich**; er öffnet
 ## Änderungsprotokoll
 | Datum | Version | Hinweis |
 | :--- | :--- | :--- |
+| 02.12.2026 | Pro 6.7.1 | Die Freigabe vergibt die Profiladresse; die Anbieterrolle bleibt beim Speichern des Profils erhalten; Spalte Status und Zeit der Vereinbarung lokalisiert. |
 | 01.12.2026 | Pro 6.7.0 | Neu aufgebauter Anbieterbereich (Übersicht, Inserate, Buchungen, Einnahmen und Auszahlungen, Vertrauenswert, Nachrichten, Profil), Website-Verwarnungen, „Kündigen und ausschließen“ und der Tab „Ausgeschlossen“, Regeln für Sperren/Reaktivieren, Restbetrag bei Anbieterfahrzeugen immer online, zurückgehaltene Provision. |
 | 07.05.2026 | 4.43.0 | Aktion zum Aufheben der Sperrung. |
 | 06.05.2026 | 4.40.0 | Anbieterverwaltung als React-Single-Page-Bildschirm. |

@@ -92,6 +92,12 @@ Eine Buchung speichert die Richtlinie, unter der sie erstellt wurde, sodass eine
 
 Wenn die Sperre nicht rechtzeitig erlangt werden kann, wird die Buchung als belegt gemeldet.
 
+### Fahrzeugkarten
+
+| Filter | Wert und Argumente | Wann er läuft |
+| :--- | :--- | :--- |
+| `mhmrentiva_vehicle_card_dealer_line` | `string $html`, `int $vehicle_id`. Standardmäßig leer. | Beim Zeichnen einer Mietfahrzeugkarte, in beiden Kartenvorlagen. Das Markup wird unter dem Titel des Fahrzeugs ausgegeben, nachdem es durch `wp_kses_post()` gelaufen ist. |
+
 ---
 
 ## 📐 Wichtige Änderungen
@@ -110,4 +116,5 @@ Wenn die Sperre nicht rechtzeitig erlangt werden kann, wird die Buchung als bele
 ### Änderungsprotokoll
 | Datum | Version | Hinweis |
 | :--- | :--- | :--- |
+| 02.12.2026 | 6.5.1 | Neuer Filter `mhmrentiva_vehicle_card_dealer_line`. |
 | 01.12.2026 | 6.5.0 | Seite erstellt mit den Hooks für Buchungsbox, Buchungsdetails, „Mein Konto“, Antwortlink, E-Mail-Layout, Restzahlung und Buchungssperre. |

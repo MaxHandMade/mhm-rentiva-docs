@@ -28,7 +28,7 @@ Bu sayfa `[rentiva_vendor_ledger]` kısa kodunu belgeler — bayi panelinde mevc
 
 ## Bu kısa kod nedir
 
-`[rentiva_vendor_ledger]` bayinin finansal işlem geçmişini render eder — rezervasyon başına kazanılan krediler, ters çevrilen iadeler ve dağıtılan ödemeler — merkezi `Ledger` servisi tarafından desteklenir. Her satır işlem türünü, ilgili rezervasyonu (varsa), tutarı (WooCommerce currency ayarlarıyla biçimlendirilmiş) ve zaman damgasını gösterir.
+`[rentiva_vendor_ledger]` bayinin finansal işlem geçmişini render eder — rezervasyon başına kazanılan krediler, ters çevrilen iadeler ve dağıtılan ödemeler — merkezi `Ledger` servisi tarafından desteklenir. Her satır işlem türünü, ilgili rezervasyonu (varsa), tutarı (WooCommerce currency ayarlarıyla biçimlendirilmiş) ve zaman damgasını gösterir. **Durum** sütunu sitenin dilinde gösterilir.
 
 Bu, bayinin dashboard'undaki kazanç rakamının arkasındaki **şeffaf kayıt**tır. Bir müşteri bayinin bir aracını rezerve edip ödediğinde otomatik olarak bir kredi girdisi buraya iner; kredi her zaman aracın sahibi olan bayiye yazılır. Yönetici bir ödeme işlediğinde karşılık gelen bir borç buraya iner. Bir rezervasyon iade edildiğinde, kredisini ters çevirdiği bayi için ters bir girdi yazılır; defter asla dengeden çıkmaz. Hiç ödenmemiş bir siparişin iadesi, sipariş ödenene kadar bir şey yazmaz (ödenince kredi ve iade birlikte yazılır); sitenin kendi araçları satır yazmaz.
 
@@ -102,5 +102,6 @@ Müşteri-tarafı işlem geçmişi eşdeğeri `[rentiva_payment_history]` ([refe
 ## Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 |---|---|---|
+| 02.12.2026 | Pro 6.7.1 | Durum sütunu çevrildi. |
 | 01.12.2026 | Pro 6.7.0 | Komisyon ödenen her siparişte İşleniyor aşamasında yazılır; askıdaki krediler; kısa kod artık bayi panelinin parçası değil. |
 | 18.11.2026 | Pro 6.5.0 | Kredinin kiralanan aracın sahibine yazılması, iadelerin özgün krediyi izlemesi ve kaynaklar düzeltildi. |

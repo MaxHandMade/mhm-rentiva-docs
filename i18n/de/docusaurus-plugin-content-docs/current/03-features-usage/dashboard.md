@@ -33,7 +33,7 @@ Stornierte und erstattete Buchungen werden nicht mehr in **Buchungen gesamt**, d
 
 ## 📈 Diagramme und Listen
 
-- **Wert neuer Buchungen (letzte 7 Tage):** ein Balkendiagramm des gebuchten Betrags pro Tag für die letzten sieben Tage, mit der Summe unter **Diese Woche**. Die Tage werden nach dem Erstellungsdatum der Buchung gezählt, nicht nach dem Mietdatum.
+- **Wert neuer Buchungen (letzte 7 Tage):** ein Balkendiagramm des gebuchten Betrags pro Tag für die letzten sieben Tage, mit der Summe unter **Diese Woche**. Die Tage werden nach dem Erstellungsdatum der Buchung gezählt, nicht nach dem Mietdatum. Die Zahlen an der Achse des Diagramms folgen der Sprache des Admin-Bereichs.
 - **Neueste Buchungen:** die letzten Buchungen, die zuletzt erstellten zuerst, mit den Spalten Fahrzeug, Kunde, Datum, Betrag und Status sowie Seitenblättern über **← Zurück / Weiter →**.
 - **Anstehende Vorgänge:** Mieten (Fahrzeug, Kennzeichen, Abholung → Rückgabe-Datum, Kunde und Status) und Transfers (Pro), die in den nächsten 7 Tagen beginnen („Keine anstehenden Vorgänge in den nächsten 7 Tagen.“, wenn es keine gibt).
 - **Buchungsstatus:** die Anzahl der Buchungen in jedem Status, einschließlich stornierter und erstatteter.
@@ -63,6 +63,7 @@ Jeder Dashboard-Kasten funktioniert in Lite. Kein Kasten ist Pro vorbehalten.
 ### Änderungsprotokoll
 | Datum | Version | Hinweis |
 | :--- | :--- | :--- |
+| 02.12.2026 | 6.5.1 | Die Zahlenachse des Diagramms folgt der Admin-Sprache. |
 | 01.12.2026 | 6.5.0 | Hinweise unter dem Titel, Hinweise zur Restzahlung, Smartphone-Layout. |
 | 18.11.2026 | 6.4.0 | Dashboard für den aktuellen Bildschirm neu geschrieben: Karte „Buchungswert“, stornierte Buchungen werden nicht mehr gezählt, „Zahlung ausstehend“ umfasst Restbeträge nach Anzahlung und unbezahlte Offline-Buchungen, zuletzt erstellte Buchungen zuerst, Auswahl „Letzte 30 Tage“ entfernt. |
 | 09.11.2026 | 6.3.1 | Korrektur: Das Umsatzdiagramm und die anstehenden Vorgänge sind nicht nur in Pro verfügbar; jedes Dashboard-Widget funktioniert in Lite. Die Schnellaktions-Verknüpfungen von Pro werden erwähnt. |

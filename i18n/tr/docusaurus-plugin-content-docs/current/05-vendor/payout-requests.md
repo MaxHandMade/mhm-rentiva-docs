@@ -73,6 +73,8 @@ Makbuzdaki her hakediş satırı tam dökümü gösterir; böylece bayi, netinin
 
 Döneme ait bir **"Toplam komisyon kesintisi"** satırı, makbuzdaki tüm hakedişlerin komisyonunu toplar. Ceza ve iade satırları Brüt/Komisyon için "—" gösterir (komisyon taşımazlar). **v4.61.0'dan önce** oluşturulmuş makbuzlar bu ayrıntıyla kaydedilmemişti ve yalnızca net tutarı gösterir.
 
+**Dönem iadeleri.** Müşteri iadeleri ayrı bir satırda, **Dönem iadeleri** olarak gösterilir ve ceza sayılmaz. Daha önce düzenlenmiş makbuzlarda her iade bir kez görünür. Toplamlar değişmez.
+
 ### Makbuz markalama
 
 Makbuz firma kimliğinizi taşır. **Ayarlar → Bayi Pazar Yeri → Hakediş Makbuzu** altında şunları ayarlayabilirsiniz:
@@ -99,6 +101,7 @@ Tüm kazanç logları `mhmrentiva_ledger` tablosunda atomik olarak saklanır. Bi
 ### Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
+| 02.12.2026 | Pro 6.7.1 | Müşteri iadeleri makbuzda ayrı bir Dönem iadeleri satırıdır. |
 | 01.12.2026 | Pro 6.7.0 | Bayi Ödeme Talepleri ekranı anlatıldı: ödemeyi siz gönderirsiniz, dekont no ile onaylar ya da gerekçeyle reddedersiniz; toplu onay, CSV, kapanış talepleri, bayi başına tek açık talep. |
 | 29.06.2026 | 4.61.0 | Hakediş makbuzları (numaralı, yazdırılabilir), komisyon dökümü ve makbuz markalama dokümante edildi. |
 | 18.03.2026 | 4.21.2 | Yeni döküman oluşturuldu. |

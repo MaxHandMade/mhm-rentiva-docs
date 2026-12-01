@@ -42,7 +42,7 @@ Renkler artık sitenizi otomatik izler. Önceki sürümlerde ön yüz her zaman 
 :::
 
 ### Geliştiriciler için
-Üç filtre bir temanın ya da özel eklentinin işe karışmasını sağlar. `mhmrentiva_accent_color` hex rengi ve kaynak kimliğini alır, nihai rengi döndürür (Özel kipte bile son söz onundur; o zaman kaynak satırında "geliştirici filtresi" yazar). `mhmrentiva_accent_sources` otomatik kaynakların sıralı listesini değiştirir, `mhmrentiva_theme_adapters` başka bir tema için destek ekler.
+Üç filtre bir temanın ya da özel eklentinin işe karışmasını sağlar. `mhmrentiva_accent_color` hex rengi ve kaynak kimliğini alır, nihai rengi döndürür (Özel kipte bile son söz onundur; o zaman kaynak satırında "geliştirici filtresi" yazar). `mhmrentiva_accent_sources` otomatik kaynakların sıralı listesini değiştirir, `mhmrentiva_theme_adapters` başka bir tema için destek ekler. Sepetinde kiralama ve başka ürünler bulunan bir ödeme sayfasında `--rvs-*` vurgu belirteçleri `#payment` üzerinde tanımlanır; tema bunları `#payment` üzerinde ya da altında okur.
 
 ---
 
@@ -97,6 +97,7 @@ Eğer bu alanları boş bırakırsanız, sistem ilgili kısa kodun bulunduğu sa
 ### Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
+| 02.12.2026 | 6.5.1 | Karışık sepette vurgu belirteçleri #payment üzerinde. |
 | 18.11.2026 | 6.4.0 | Renkler bölümü eklendi (otomatik site rengi, özel renk, uyarılar, filtreler). |
 | 27.03.2026 | 4.22.1 | Kullanilmayan görsel kontrol ayarlari (`show_images`, `show_features`, `show_availability`) kaldırıldı notu eklendi. |
 | 19.03.2026 | 4.21.2 | Ön Yüz ve Ekran dökümanı tüm etiket grupları ve URL yapılandırmasıyla oluşturuldu. |

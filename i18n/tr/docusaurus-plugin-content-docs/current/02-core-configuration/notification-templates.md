@@ -31,6 +31,7 @@ Müşterinin kiralama süreciyle ilgili temel mesajlar. Her birinin kendi **Etki
 - **Yönetici bildirim e-postası:** Yeni rezervasyon geldiğinde size giden uyarı (alıcı adresini siz seçersiniz).
 - **Otomatik iptal e-postası:** Ödeme süresi dolduğunda gider.
 - **Manuel iptal e-postası:** Personel bir rezervasyonu iptal ettiğinde gider.
+- **Size giden iptal e-postası:** yöneticiye giden iptal e-postası kopyasının, müşterinin metni yerine sizin için yazılmış kendi metni vardır.
 - **Teslim alma hatırlatma e-postası:** Teslim almadan kısa süre önce gider; teslim alma ve dönüşü listeler.
 - **Müşteri karşılama e-postası:** Müşterinin ilk rezervasyonundan sonra gider.
 - **Kalan ödeme e-postaları:** çevrimiçi kalan ödeme için dört müşteri e-postası (bkz. [Kalan Ödeme](./payments.md#remaining-payment)). Her birinin yalnızca **Etkin** anahtarı vardır; metinleri burada düzenlenmez.
@@ -111,6 +112,7 @@ Bir rezervasyonun düzenleme ekranındaki **Müşteriye e-posta gönder** kutusu
 ### Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
+| 02.12.2026 | 6.5.1 | Yöneticiye giden iptal e-postası kopyasının kendi metni var. |
 | 01.12.2026 | 6.5.0 | Dört kalan ödeme e-postası, şablonlarda kutular ve düğmeler ve bayi yer tutucu listesi eklendi. |
 | 18.11.2026 | 6.4.0 | Şablon türleri, tarih-saat etiketleri, `{salutation_name}`, yeni rezervasyon konusu "Rezervasyon alındı", elle yapılan iadelerde iade e-postaları ve "Müşteriye e-posta gönder" kutusu belgelendi. |
 | 19.03.2026 | 4.21.2 | Bildirim Şablonları dökümanı 4 farklı sekme ve önizleme aracı detaylarıyla oluşturuldu. |

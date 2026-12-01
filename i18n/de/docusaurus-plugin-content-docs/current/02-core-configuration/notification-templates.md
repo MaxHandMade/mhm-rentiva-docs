@@ -31,6 +31,7 @@ Grundlegende Nachrichten rund um den Mietvorgang des Kunden. Jede hat (sofern zu
 - **Admin-Benachrichtigung:** Die Meldung an dich, wenn eine neue Buchung eingeht (die Empfängeradresse legst du selbst fest).
 - **E-Mail bei automatischer Stornierung:** Wird gesendet, wenn die Zahlungsfrist abläuft.
 - **E-Mail bei manueller Stornierung:** Wird gesendet, wenn Mitarbeiter eine Buchung stornieren.
+- **Stornierungs-E-Mail an dich:** Die Kopie der Stornierungs-E-Mail, die an den Administrator geht, hat einen eigenen Text, der für dich geschrieben ist statt in der Ansprache an den Kunden.
 - **Erinnerung an die Abholung:** Wird kurz vor der Abholung gesendet; führt Abholung und Rückgabe auf.
 - **Willkommens-E-Mail für Kunden:** Wird nach der ersten Buchung des Kunden gesendet.
 - **E-Mails zur Restzahlung:** vier Kunden-E-Mails für die Online-Restzahlung (siehe [Restzahlung](./payments.md#remaining-payment)). Jede hat nur einen Schalter **Aktiviert**; ihr Text wird hier nicht bearbeitet.
@@ -111,6 +112,7 @@ Auf der Bearbeitungsseite einer Buchung kannst du in der Box **E-Mail an Kunden 
 ### Änderungsprotokoll
 | Datum | Version | Hinweis |
 | :--- | :--- | :--- |
+| 02.12.2026 | 6.5.1 | Die Administrator-Kopie der Stornierungs-E-Mail hat einen eigenen Text. |
 | 01.12.2026 | 6.5.0 | Vier E-Mails zur Restzahlung, Boxen und Buttons in Templates sowie die Platzhalterliste für Anbieter hinzugefügt. |
 | 18.11.2026 | 6.4.0 | Template-Typen, Datum-und-Uhrzeit-Tags, `{salutation_name}`, Betreff „Buchung eingegangen“ für neue Buchungen, Erstattungs-E-Mails für manuell ausgezahlte Erstattungen und die Box „E-Mail an Kunden senden“ dokumentiert. |
 | 23.04.2026 | 4.27.2 | Englische Übersetzung hinzugefügt. |

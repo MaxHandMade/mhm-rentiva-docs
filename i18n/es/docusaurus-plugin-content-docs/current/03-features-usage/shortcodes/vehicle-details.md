@@ -65,6 +65,7 @@ Dentro del shortcode están disponibles los siguientes parámetros:
 - **Galería:** las fotos se colocan en una cuadrícula de dos filas. Con cinco o más fotos, la primera es grande y a su lado aparecen cuatro pequeñas; si hay más de cinco, el último recuadro muestra "Todas las fotos (N)". Con entre una y cuatro fotos, la cuadrícula mantiene las mismas dos filas (una sola foto ocupa todo el ancho; con cuatro hay una foto grande, dos recuadros a su lado y una foto ancha debajo), de modo que el cuadro de reserva no se desplaza hacia abajo. Al hacer clic se abre el visor a pantalla completa. En el móvil, las fotos se desplazan lateralmente con un contador como "1 / 4".
 - **Título del navegador:** la pestaña del navegador, los resultados de búsqueda y los enlaces compartidos muestran el nombre del vehículo seguido del nombre del sitio. Cuando la dirección no indica ningún vehículo, la página conserva su propio título, y si un plugin de SEO establece el título por su cuenta, sigue teniendo el control.
 - **Fechas ocupadas:** si la página se abre con fechas que ya están reservadas (por ejemplo, desde una búsqueda), la tarjeta de reserva muestra el precio diario en lugar del total o del anticipo, y en "Vehículos alternativos" sugiere hasta dos vehículos similares que estén libres en esas fechas. Cada uno tiene un botón **Seleccionar este vehículo** que abre la página de ese vehículo con las mismas fechas. Cuando el cliente cambia las fechas, la disponibilidad y el precio se actualizan al instante.
+- **Días de alquiler:** la tarjeta de reserva sigue los **Días de alquiler predeterminados** de los ajustes de reserva (nunca por debajo del alquiler mínimo), igual que la barra de búsqueda.
 - **Fechas pasadas o no válidas:** no se calcula el precio para una hora de recogida que ya ha pasado ni para una devolución anterior a la recogida; la tarjeta muestra el motivo ("La hora de recogida ya ha pasado. Elige una fecha u hora posterior." / "La fecha de devolución debe ser posterior a la fecha de recogida.").
 - **Móvil:** la leyenda de disponibilidad (Seleccionado, Parcialmente disponible, Reservado, Cerrado) pasa a una segunda línea en lugar de desbordarse.
 - **Formato de números:** el kilometraje y la cilindrada siguen el idioma de la página ("18,500 km" y "1.6 L" en inglés, "18.500 km" y "1,6 L" en turco).
@@ -82,6 +83,7 @@ Dentro del shortcode están disponibles los siguientes parámetros:
 ## Registro de cambios
 | Fecha | Versión | Nota |
 |---|---|---|
+| 02.12.2026 | 6.5.1 | La tarjeta de reserva sigue los Días de alquiler predeterminados. |
 | 01.12.2026 | 6.5.0 / Pro 6.7.0 | Galería con entre una y cuatro fotos, nombre del vehículo en el título del navegador, "Preguntar por este vehículo" debajo del cuadro de reserva. |
 | 18.11.2026 | 6.4.0 | Sugerencias para fechas ocupadas, mensajes de fechas, formato de números y mensaje de disponibilidad multilingüe. |
 | 23.04.2026 | 4.27.2 | Se añadió la traducción al inglés. |

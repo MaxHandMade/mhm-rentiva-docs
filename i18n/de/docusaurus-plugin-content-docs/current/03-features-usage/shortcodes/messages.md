@@ -49,6 +49,8 @@ Die folgenden Parameter stehen im Shortcode zur Verfügung:
 | `show_thread_preview` | `0` | `1` zeigt die ersten Wörter der letzten Nachricht unter jedem Betreff an. |
 | `class` | `(empty)` | Fügt dem Modul deine eigene CSS-Klasse hinzu. |
 
+Die Option **Navigation ausblenden** wird in den Editoren nicht mehr angeboten. Sie hatte dort keine Wirkung; bestehende Seiten bleiben unverändert.
+
 ## Was der Kunde sieht
 
 - **Die Liste und die Unterhaltung** stehen nebeneinander; auf einem Smartphone sieht der Kunde jeweils nur eines davon. Jede Zeile zeigt, mit wem die Unterhaltung geführt wird, den Betreff, wie lange die letzte Aktivität zurückliegt, und eine Markierung (zum Beispiel **Neue Antwort**, **Wartet auf Antwort**, **Beantwortet** oder **Geschlossen**). Die Filter **Alle**, **Anbieter** und **Website-Verwaltung** grenzen die Liste ein.
@@ -82,6 +84,7 @@ Die folgenden Parameter stehen im Shortcode zur Verfügung:
 ## Änderungsprotokoll
 | Datum | Version | Hinweis |
 |---|---|---|
+| 02.12.2026 | Pro 6.7.1 | Navigation ausblenden wurde aus den Editoren entfernt (ohne Wirkung). |
 | 01.12.2026 | Pro 6.7.0 | Bildschirm neu aufgebaut: Liste und Unterhaltung nebeneinander, Formulare für neue Nachrichten und Fragen an Anbieter, Meldung, Limits. Parameter `hide_nav` und `show_thread_preview` dokumentiert. |
 | 23.04.2026 | 4.27.2 | Englische Übersetzung hinzugefügt. |
 | 19.03.2026 | 4.21.0-docs | Seite alphabetisch eingeordnet und Bildplatzhalter hinzugefügt. |

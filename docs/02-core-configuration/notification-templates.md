@@ -31,6 +31,7 @@ Core messages related to the customer's rental process. Each one has its own **E
 - **Admin Notification Email:** The alert sent to you when a new booking arrives (you choose the recipient address).
 - **Auto Cancel Email:** Sent when the payment period expires.
 - **Manual Cancellation Email:** Sent when staff cancel a booking.
+- **Cancellation e-mail to you:** the copy of a cancellation e-mail that goes to the administrator has its own text, written for you instead of the customer's wording.
 - **Pickup Reminder Email:** Sent shortly before pickup; lists the pickup and the return.
 - **Customer Welcome Email:** Sent after the customer's first booking.
 - **Remaining payment e-mails:** four customer e-mails for the online remaining payment (see [Remaining Payment](./payments.md#remaining-payment)). Each has only an **Enabled** switch; their text is not edited here.
@@ -111,6 +112,7 @@ On a booking's edit screen, the **Send Email to Customer** box lets you pick a t
 ### Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
+| 02.12.2026 | 6.5.1 | The administrator's copy of the cancellation e-mail has its own text. |
 | 01.12.2026 | 6.5.0 | Four remaining payment e-mails, boxes and buttons in templates, and the vendor placeholder list added. |
 | 18.11.2026 | 6.4.0 | Template types, date-and-time tags, `{salutation_name}`, new-booking subject "Booking Received", refund emails for hand refunds, and the "Send Email to Customer" box documented. |
 | 23.04.2026 | 4.27.2 | English translation added. |

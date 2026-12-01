@@ -41,6 +41,8 @@ Im Shortcode stehen die folgenden Parameter zur Verfügung:
 | `limit` | `20` | Maximale Anzahl der angezeigten Einträge. |
 | `hide_nav` | `false` | Sichtbarkeitsschalter. `1` (an) oder `0` (aus). |
 
+Die Option **Navigation ausblenden** wird in den Editoren nicht mehr angeboten. Sie hatte dort keine Wirkung; bestehende Seiten bleiben unverändert.
+
 
 ## Funktionen
 
@@ -64,5 +66,6 @@ Im Shortcode stehen die folgenden Parameter zur Verfügung:
 ## Änderungsprotokoll
 | Datum | Version | Hinweis |
 |---|---|---|
+| 02.12.2026 | 6.5.1 | Navigation ausblenden wurde aus den Editoren entfernt (ohne Wirkung). |
 | 23.04.2026 | 4.27.2 | Englische Übersetzung hinzugefügt. |
 | 19.03.2026 | 4.21.0-docs | Seite alphabetisch einsortiert und Bildplatzhalter hinzugefügt. |

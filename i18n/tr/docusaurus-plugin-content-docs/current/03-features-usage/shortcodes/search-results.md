@@ -77,6 +77,9 @@ v4.22.1 itibariyla lokasyon filtresi **radio buton** yerine **checkbox** kullani
 ## Araç kartları ve tarih sorunları
 
 - **Toplamda zorunlu hizmetler:** sayfa tarihlerle açıldığında (örneğin bir aramadan), her kart dönem toplamını gösterir. Bazı ek hizmetleri zorunlu işaretlediyseniz toplamın altındaki satır onları adıyla söyler; örneğin "Zorunlu hizmet dahil: Tam sigorta ₺25" (birden çok hizmet virgülle sıralanır ve tek bir toplam tutar yazılır; günlük ücretli hizmet gün sayısıyla çarpılır). Tarihsiz kartta günlük fiyat görünür, bu satır görünmez.
+- **Tarihlerle günlük fiyat:** tarihler seçildiğinde karttaki günlük fiyat, toplamla aynı hesaptan gelir; sezon ve hafta sonu fiyatları ikisinde de görünür.
+- **Bayi satırı (Pro):** bir bayiye ait kiralık aracın kartında, başlığın altında **Bayi** etiketi, bayinin adı (bayi profiline bağlantı) ve varsa puanı görünür. Geliştiriciler `mhmrentiva_vehicle_card_dealer_line` süzgeciyle oraya kendi satırlarını yazdırabilir ([Kancalar ve Süzgeçler](../../04-developer/core/hooks-and-filters.md) sayfasına bakın).
+- **Blok düzenleyici önizlemesi:** arama sonuçlarının blok düzenleyicideki önizlemesi artık karşılaştırma çubuğunu göstermez.
 - **Fiyat ve düğme düzeni:** düzeni kartın kendi genişliği belirler. Dar kartta (örneğin ana sayfadaki öne çıkan araçlar ya da üç sütunlu araçlar sayfası) fiyat, **Rezervasyon yap** düğmesinin üstünde durur; geniş kartta (örneğin tarihli arama sonuçları) yan yana durur. Aynı satırdaki kartlar her zaman aynı görünür.
 - **Sayı biçimi:** kilometre ve motor hacmi sayfanın diline göre yazılır: İngilizce "18,500 km" ve "1.6 L", Türkçe "18.500 km" ve "1,6 L".
 
@@ -96,6 +99,7 @@ v4.22.1 itibariyla lokasyon filtresi **radio buton** yerine **checkbox** kullani
 ## Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 |---|---|---|
+| 02.12.2026 | 6.5.1 | Tarihlerle günlük fiyat toplamla aynı hesabı kullanır; Bayi satırı (Pro). |
 | 18.11.2026 | 6.4.0 | Zorunlu hizmet satırı, kart düzeni, tarih sorunu bildirimi ve çok dilli filtre adları. |
 | 11.10.2026 | 6.2.0 | `default_sort` değerleri belgelendi; 6.2.0'ın artık okumadığı `order` / `orderby` yerine kullanılır. |
 | 27.03.2026 | 4.22.1 | Lokasyon filtresi radio -> checkbox (çoklu seçim). Musaitlik sorgusu bos tarih koruması. Geliştirici notlarına QueryHelper bilgileri eklendi. |

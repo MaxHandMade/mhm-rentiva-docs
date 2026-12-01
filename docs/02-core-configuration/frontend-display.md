@@ -42,7 +42,7 @@ Colors now follow your site automatically. In earlier versions the front end alw
 :::
 
 ### For developers
-Three filters let a theme or custom plugin take part. `mhmrentiva_accent_color` receives the hex color and the source id and returns the final color (it has the last word, even in Custom mode, and then the source line reads "developer filter"). `mhmrentiva_accent_sources` changes the ordered list of automatic sources, and `mhmrentiva_theme_adapters` adds support for another theme.
+Three filters let a theme or custom plugin take part. `mhmrentiva_accent_color` receives the hex color and the source id and returns the final color (it has the last word, even in Custom mode, and then the source line reads "developer filter"). `mhmrentiva_accent_sources` changes the ordered list of automatic sources, and `mhmrentiva_theme_adapters` adds support for another theme. On a payment page whose cart holds a rental and other products, the `--rvs-*` accent tokens are declared on `#payment`; a theme reads them on `#payment` or below.
 
 ---
 
@@ -97,6 +97,7 @@ If you leave these fields empty, the system will automatically scan the database
 ### Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
+| 02.12.2026 | 6.5.1 | Accent tokens on #payment for a mixed cart. |
 | 18.11.2026 | 6.4.0 | Colors section added (automatic site color, custom color, notices, filters). |
 | 23.04.2026 | 4.27.2 | English translation added. |
 | 27.03.2026 | 4.22.1 | Added note about removal of unused display control settings (`show_images`, `show_features`, `show_availability`). |

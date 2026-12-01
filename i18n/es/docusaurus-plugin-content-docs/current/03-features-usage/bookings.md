@@ -29,7 +29,7 @@ Junto a los chips, los desplegables **Todos los pagos** y **Todos los métodos d
 - **Pagado** no devuelve las reservas con anticipo que aún deben un saldo; esas están en **Pagado parcialmente**.
 - El filtro de pago se combina con el chip de estado y también funciona en la vista de la papelera.
 
-**Columnas de la lista:** Cliente, ID de reserva, Vehículo, Fechas, Total, Importe del anticipo, Importe restante, Pago, Estado y Tipo de reserva. Una pequeña **M** junto al tipo indica una reserva introducida a mano. En la columna Pago, la insignia indica No pagado o Pendiente (amarillo), Pagado (verde), Pagado parcialmente (azul) o Reembolsado / Fallido / Cancelado (rojo).
+**Columnas de la lista:** Cliente, ID de reserva, Vehículo, Fechas, Total, Importe del anticipo, Importe restante, Pago, Estado y Tipo de reserva. Una pequeña **M** junto al tipo indica una reserva introducida a mano. En la columna Pago, la insignia indica No pagado o Pendiente (amarillo), Pagado (verde), Pagado parcialmente (azul) o Reembolsado / Fallido / Cancelado (rojo). Las columnas **ID de reserva**, **Tipo de reserva** e **Importe del anticipo** están ocultas de forma predeterminada; puedes mostrarlas en **Opciones de pantalla**, en la parte superior de la página. El **Importe restante** de una reserva cancelada o reembolsada se muestra tachado.
 
 En una reserva **Pendiente**, la fila tiene un enlace **Aprobar** que la confirma sin abrir la reserva.
 
@@ -37,7 +37,7 @@ En una reserva **Pendiente**, la fila tiene un enlace **Aprobar** que la confirm
 
 ### Vista de calendario
 
-El conmutador **Lista** / **Calendario** situado sobre la tabla muestra las mismas reservas como un calendario de la flota: una fila por vehículo y una columna por día del mes seleccionado. Usa las flechas de mes para moverte entre meses; los chips de estado y los filtros también se aplican al calendario.
+El conmutador **Lista** / **Calendario** situado sobre la tabla muestra las mismas reservas como un calendario de la flota: una fila por vehículo y una columna por día del mes seleccionado. Usa las flechas de mes para moverte entre meses; los chips de estado y los filtros también se aplican al calendario. Los vehículos se ordenan por su próxima recogida (reservas pendientes o confirmadas, traslados incluidos), la más cercana primero, en todas las páginas; a continuación van los vehículos sin nada próximo, por nombre.
 
 **Colores de las celdas (leyenda):**
 - <span style={{color: '#f0c33c'}}>●</span> **Pendiente**
@@ -232,6 +232,7 @@ Las listas y los widgets de reservas muestran el número de pedido de WooCommerc
 ### Registro de cambios
 | Fecha | Versión | Nota |
 | :--- | :--- | :--- |
+| 02.12.2026 | 6.5.1 | El calendario ordena por la próxima recogida; las columnas ID, Tipo y Anticipo están ocultas de forma predeterminada; importe restante tachado. |
 | 01.12.2026 | 6.5.0 | Pago restante en línea en la pantalla de edición (Cancelar sin reembolso, botones ocultos), cambio de vehículo con un pago en curso, recálculo de precios sin impuestos, regla del pedido de pago restante y botón Exportar (Pro). |
 | 18.11.2026 | 6.4.0 | Tarjetas, filtros y calendario de la flota en la lista de reservas; estructura de las pantallas de nueva reserva y de edición; caja Gestión de pagos con historial; reglas de recálculo de precios; cancelación y reembolso desde la pantalla de edición; confirmación de transferencia manual; las reservas manuales fuera de línea ya no se cancelan automáticamente. |
 | 23.04.2026 | 4.27.2 | Documentación sincronizada con la versión actual del plugin. |

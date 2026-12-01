@@ -28,7 +28,7 @@ Diese Seite dokumentiert den Shortcode `[rentiva_vendor_ledger]` – das anbiete
 
 ## Was dieser Shortcode ist
 
-`[rentiva_vendor_ledger]` stellt den Finanztransaktionsverlauf des Anbieters dar – pro Buchung verdiente Gutschriften, stornierte Erstattungen und geleistete Auszahlungen – und basiert auf dem zentralen Service `Ledger`. Jede Zeile zeigt Transaktionstyp, zugehörige Buchung (falls zutreffend), Betrag (formatiert über die Währungseinstellungen von WooCommerce) und Zeitstempel.
+`[rentiva_vendor_ledger]` stellt den Finanztransaktionsverlauf des Anbieters dar – pro Buchung verdiente Gutschriften, stornierte Erstattungen und geleistete Auszahlungen – und basiert auf dem zentralen Service `Ledger`. Jede Zeile zeigt Transaktionstyp, zugehörige Buchung (falls zutreffend), Betrag (formatiert über die Währungseinstellungen von WooCommerce) und Zeitstempel. Die Spalte **Status** wird in der Sprache der Website angezeigt.
 
 Dies ist die **transparente Aufzeichnung** hinter der Einnahmenzahl des Anbieters im Dashboard. Wenn ein Kunde eines der Fahrzeuge des Anbieters bucht und bezahlt, landet hier automatisch ein Gutschrifteintrag; die Gutschrift geht immer an den Anbieter, dem das Fahrzeug gehört. Wenn der Admin eine Auszahlung verarbeitet, landet hier eine entsprechende Belastung. Wenn eine Buchung erstattet wird, wird ein Gegeneintrag für den Anbieter geschrieben, dessen Gutschrift damit storniert wird, sodass das Finanzbuch nie aus dem Gleichgewicht gerät. Eine Erstattung für eine Bestellung, die nie bezahlt wurde, schreibt nichts, bis die Bestellung bezahlt ist (dann werden Gutschrift und Erstattung gemeinsam geschrieben), und die eigenen Fahrzeuge der Website schreiben keine Zeilen.
 
@@ -102,5 +102,6 @@ Das kundenseitige Gegenstück für den Transaktionsverlauf ist `[rentiva_payment
 ## Änderungsprotokoll
 | Datum | Version | Hinweis |
 |---|---|---|
+| 02.12.2026 | Pro 6.7.1 | Die Spalte Status ist übersetzt. |
 | 01.12.2026 | Pro 6.7.0 | Provision wird pro bezahlter Bestellung bei „In Bearbeitung“ geschrieben; zurückgehaltene Gutschriften; der Shortcode ist nicht mehr Teil des Anbieter-Panels. |
 | 18.11.2026 | Pro 6.5.0 | Gutschrift geht an den Eigentümer des gemieteten Fahrzeugs; Erstattungen folgen der ursprünglichen Gutschrift; Quellen korrigiert. |

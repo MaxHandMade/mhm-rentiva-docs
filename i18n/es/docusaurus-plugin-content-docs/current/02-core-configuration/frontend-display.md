@@ -42,7 +42,7 @@ Ahora los colores siguen automáticamente a tu sitio. En versiones anteriores, l
 :::
 
 ### Para desarrolladores
-Tres filtros permiten que un tema o un plugin personalizado intervengan. `mhmrentiva_accent_color` recibe el color hexadecimal y el id de la fuente y devuelve el color final (tiene la última palabra, incluso en el modo Personalizado, y entonces la línea de origen indica "filtro de desarrollador"). `mhmrentiva_accent_sources` cambia la lista ordenada de fuentes automáticas y `mhmrentiva_theme_adapters` añade compatibilidad con otro tema.
+Tres filtros permiten que un tema o un plugin personalizado intervengan. `mhmrentiva_accent_color` recibe el color hexadecimal y el id de la fuente y devuelve el color final (tiene la última palabra, incluso en el modo Personalizado, y entonces la línea de origen indica "filtro de desarrollador"). `mhmrentiva_accent_sources` cambia la lista ordenada de fuentes automáticas y `mhmrentiva_theme_adapters` añade compatibilidad con otro tema. En una página de pago cuyo carrito tiene un alquiler y otros productos, los tokens de acento `--rvs-*` se declaran en `#payment`; un tema los lee en `#payment` o por debajo.
 
 ---
 
@@ -97,6 +97,7 @@ Si dejas estos campos vacíos, el sistema analizará automáticamente la base de
 ### Registro de cambios
 | Fecha | Versión | Nota |
 | :--- | :--- | :--- |
+| 02.12.2026 | 6.5.1 | Tokens de acento en #payment para un carrito mixto. |
 | 18.11.2026 | 6.4.0 | Se añade la sección Colores (color automático del sitio, color personalizado, avisos, filtros). |
 | 23.04.2026 | 4.27.2 | Se añade la traducción al inglés. |
 | 27.03.2026 | 4.22.1 | Se añade una nota sobre la eliminación de los ajustes de control de visualización no utilizados (`show_images`, `show_features`, `show_availability`). |

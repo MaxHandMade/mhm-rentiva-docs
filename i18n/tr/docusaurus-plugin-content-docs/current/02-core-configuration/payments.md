@@ -32,6 +32,8 @@ Sepet ve ödeme sayfaları, WooCommerce formunun üstünde rezervasyon adımlar�
 | Rezervasyon özeti | **Teslimde ödenecek** | Araç teslim edilirken ödenen kalan tutar. Kalan tutar çevrimiçi ödeniyorsa bu satırda bunun yerine örneğin **24 Aralık 2026 10:00 tarihine kadar çevrimiçi ödenir** yazar. |
 | Teşekkür sayfası | **Kapora ödendi** / **Gönderilecek kapora** | Kapora satırı paranın durumunu izler: ödeme alındı ya da havale henüz gönderilecek. |
 
+Sepette bir kiralamayla birlikte başka ürünler varsa, ödeme sayfasındaki ödeme seçenekleri kapora kartının vurgu rengini kullanır. Tema geliştiricileri için: bu durumda `--rvs-*` vurgu belirteçleri `#payment` üzerinde tanımlanır; tema bunları `#payment` üzerinde ya da altındaki bir öğede okur.
+
 ### 3. Klasik Sepet Sayfası
 
 Sepette bir kiralama varken, sayfalarınız Sepet veya Ödeme bloğu kullansa bile Rentiva WooCommerce'in **klasik** sepet ve ödeme sayfalarını gösterir; böylece rezervasyon adımları, kapora ve kalan tutar görünür. Yalnızca mağaza ürünü olan sepet Sepet bloğunu korur, rezervasyonsuz bir sipariş yine Ödeme bloğunu kullanır.
@@ -180,6 +182,7 @@ WooCommerce ile uyumlu tüm eklentiler Rentiva ile çalışır. En sık kullanı
 ### Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
+| 02.12.2026 | 6.5.1 | Karışık sepette ödeme seçenekleri kapora kartının vurgu rengini kullanır. |
 | 01.12.2026 | 6.5.0 | Kalan ödeme ayarı (Teslimde ya da Çevrimiçi), son tarihte olanlar, tek başına ödeme kuralı, reddedilen kart, araç taşıma ve vergi notları eklendi. |
 | 18.11.2026 | 6.4.0 | Klasik sepet sayfası ayarı, ödeme sayfası etiketleri, kapıda ödeme kuralı, misafire hesap önerisi ve havale kartı eklendi. |
 | 18.03.2026 | 4.21.2 | İçerik hibrit modele göre güncellendi. |

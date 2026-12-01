@@ -73,6 +73,8 @@ Cada línea de ganancia del extracto muestra el desglose completo, para que el v
 
 Una fila **"Comisión total deducida"** del periodo suma la comisión de todas las ganancias del extracto. Las líneas de penalización y reembolso muestran "—" en Bruto/Comisión (no llevan comisión). Los extractos emitidos **antes de la v4.61.0** no se registraron con este detalle y solo muestran el importe neto.
 
+**Reembolsos del periodo.** Los reembolsos a clientes aparecen en una línea aparte, **Reembolsos del periodo**, y no cuentan como penalizaciones. Un extracto anterior muestra cada reembolso una sola vez. Los totales no cambian.
+
 ### Imagen de marca del extracto
 
 El extracto lleva la identidad de tu empresa. En **Ajustes → Mercado de vendedores → Extracto de pago** puedes configurar:
@@ -99,6 +101,7 @@ Todos los registros de ganancias se almacenan de forma atómica en la tabla `mhm
 ### Registro de cambios
 | Fecha | Versión | Nota |
 | :--- | :--- | :--- |
+| 02.12.2026 | Pro 6.7.1 | Los reembolsos a clientes son una línea aparte, Reembolsos del periodo, en el extracto. |
 | 01.12.2026 | Pro 6.7.0 | Documentada la pantalla Solicitudes de pago: tú envías el pago, apruebas con la referencia bancaria o rechazas con un motivo, aprobación masiva, CSV, solicitudes de cierre, una solicitud abierta por vendedor. |
 | 29.06.2026 | 4.61.0 | Documentados los extractos de pago (numerados, imprimibles), el desglose de la comisión y la imagen de marca del extracto. |
 | 23.04.2026 | 4.27.2 | Añadida la traducción al inglés. |

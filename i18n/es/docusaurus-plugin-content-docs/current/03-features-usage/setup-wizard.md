@@ -40,6 +40,8 @@ Rentiva utiliza páginas personalizadas de WordPress para la búsqueda, los deta
 5. **Lista de vehículos** (`[rentiva_vehicles_list]`) -> `/rentiva/vehicles/`
 6. **Formulario de contacto** (`[rentiva_contact]`) -> `/rentiva/contact/`
 
+Las direcciones que recomienda el asistente son las reales, también con enlaces permanentes **simples**, y las páginas que crea usan el diseño de página ancha.
+
 :::info Páginas opcionales
 Las páginas **Cuadrícula de vehículos** (`[rentiva_vehicles_grid]`) y **Comparación de vehículos** (`[rentiva_vehicle_comparison]`) son opcionales y el asistente no las exige. Puedes crearlas manualmente según las necesites.
 :::
@@ -94,6 +96,7 @@ Muestra cada paso con su estado. Si tu estructura de enlaces permanentes es «Si
 ### Registro de cambios
 | Fecha | Versión | Nota |
 | :--- | :--- | :--- |
+| 02.12.2026 | 6.5.1 | Las direcciones recomendadas son las reales; las páginas creadas usan el diseño ancho. |
 | 18.11.2026 | 6.4.0 | El asistente refleja los cinco pasos reales (el paso de la licencia no forma parte del asistente); se añade el color de acento; se actualizan los pasos de correo electrónico y visualización; los mínimos se leen del plugin. |
 | 23.04.2026 | 4.27.2 | Documentación sincronizada con la versión actual del plugin. |
 | 27.03.2026 | 4.22.1 | Lista de páginas necesarias actualizada: se añade `rentiva_vehicle_details` y se eliminan `rentiva_vehicles_grid` y `rentiva_vehicle_comparison` (ahora opcionales). De 7 a 6 páginas. |

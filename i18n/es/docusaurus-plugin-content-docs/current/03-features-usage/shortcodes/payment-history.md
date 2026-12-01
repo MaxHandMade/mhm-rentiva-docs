@@ -41,6 +41,8 @@ Los siguientes parámetros están disponibles dentro del shortcode:
 | `limit` | `20` | Número máximo de elementos que se mostrarán. |
 | `hide_nav` | `false` | Interruptor de visibilidad. `1` (activado) o `0` (desactivado). |
 
+La opción **Ocultar navegación** ya no se ofrece en los editores. No tenía efecto allí, y las páginas existentes no cambian.
+
 
 ## Características
 
@@ -64,5 +66,6 @@ Los siguientes parámetros están disponibles dentro del shortcode:
 ## Registro de cambios
 | Fecha | Versión | Nota |
 |---|---|---|
+| 02.12.2026 | 6.5.1 | Ocultar navegación se quita de los editores (no tenía efecto). |
 | 23.04.2026 | 4.27.2 | Se ha añadido la traducción al inglés. |
 | 19.03.2026 | 4.21.0-docs | Página ordenada alfabéticamente y marcador de posición de imagen añadido. |

@@ -40,6 +40,8 @@ Rentiva; arama, araç ayrıntıları, rezervasyon ve iletişim için özel WordP
 5. **Araç listesi** (`[rentiva_vehicles_list]`) -> `/rentiva/vehicles/`
 6. **İletişim formu** (`[rentiva_contact]`) -> `/rentiva/contact/`
 
+Sihirbazın önerdiği adresler gerçek adreslerdir (kalıcı bağlantılar **Düz** olsa da böyledir) ve oluşturduğu sayfalar geniş sayfa düzenini kullanır.
+
 :::info İsteğe Bağlı Sayfalar
 **Araç Izgarası** (`[rentiva_vehicles_grid]`) ve **Araç Karşılaştırma** (`[rentiva_vehicle_comparison]`) sayfaları isteğe bağlıdır ve sihirbaz tarafından zorunlu tutulmaz. Bunları gerektiğinde elle oluşturabilirsiniz.
 :::
@@ -94,6 +96,7 @@ Her adımı durumuyla listeler. Kalıcı bağlantı yapınız "Düz" ise, ön y�
 ### Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
+| 02.12.2026 | 6.5.1 | Önerilen sayfa adresleri gerçek adreslerdir; oluşturulan sayfalar geniş düzeni kullanır. |
 | 18.11.2026 | 6.4.0 | Sihirbaz gerçek beş adımını yansıtır (lisans adımı sihirbazın parçası değildir); ana renk eklendi; e-posta ve görünüm adımları güncellendi; en düşük sürümler eklentiden okunur. |
 | 27.03.2026 | 4.22.1 | Zorunlu sayfa listesi güncellendi: `rentiva_vehicle_details` eklendi, `rentiva_vehicles_grid` ve `rentiva_vehicle_comparison` kaldırıldı (opsiyonel). 7 -> 6 sayfa. |
 | 19.03.2026 | 4.21.2 | Kullanım kılavuzu oluşturuldu. |

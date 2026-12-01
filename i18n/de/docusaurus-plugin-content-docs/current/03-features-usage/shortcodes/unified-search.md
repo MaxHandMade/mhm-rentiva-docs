@@ -58,6 +58,7 @@ Folgende Parameter stehen im Shortcode zur Verfügung:
 Welche Felder im Suchformular Pflichtfelder sind, hängt vom Tab ab:
 
 - **Tab „Vermietung“:** Die Pflichtfelder hängen von der globalen Einstellung `mhmrentiva_fields_required` ab. Der Standardwert ist `0` (nicht erforderlich).
+- **Miettage:** Die Suchleiste startet mit den **Standard-Miettagen** aus den Buchungseinstellungen (nie unter der Mindestmietdauer) statt mit festen 3 Tagen. Die Buchungskarte auf der Fahrzeugseite folgt ihnen.
 - **Tab „Transfer“:** Die Transfer-Felder (`origin_id`, `destination_id`, `date`, `luggage_count`, `luggage_large`) sind immer erforderlich (fest codiert `required`). Da der Transfer ein streckenbasierter Service ist, dürfen diese Felder nicht leer bleiben.
 
 :::tip Verwaltung der Einstellungen
@@ -90,6 +91,7 @@ Wählt ein Besucher ein Rückgabedatum vor der Abholung oder eine bereits vergan
 ## Änderungsprotokoll
 | Datum | Version | Hinweis |
 |---|---|---|
+| 02.12.2026 | 6.5.1 | Die Suchleiste startet mit den Standard-Miettagen. |
 | 18.11.2026 | 6.4.0 | Hinweis zu nicht buchbaren Terminen hinzugefügt. |
 | 11.10.2026 | 6.2.0 | `filter_categories` und `layout` entfernt: 6.2.0 liest sie nicht mehr aus. Verwende `search_layout="vertical"` statt `layout`. |
 | 23.04.2026 | 4.27.2 | Englische Übersetzung hinzugefügt. |

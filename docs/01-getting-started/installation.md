@@ -29,7 +29,7 @@ For stable operation, your server and WordPress installation must meet the follo
 | **WordPress** | 7.0+ | The latest stable release is recommended. |
 | **PHP** | 8.1+ | Required for security and performance. |
 | **WooCommerce** | Active, current release | **Required** for all frontend payment flows. The plugin will not activate without it. |
-| **Rentiva Pro** (optional) | MHM Rentiva 6.5.0+ | Pro 6.7.0 needs MHM Rentiva 6.5.0 or newer; with an older MHM Rentiva, Pro switches itself off and shows an admin notice. |
+| **Rentiva Pro** (optional) | MHM Rentiva 6.5.1+ | Pro 6.7.1 needs MHM Rentiva 6.5.1 or newer; with an older MHM Rentiva, Pro switches itself off and shows an admin notice. |
 | **SSL Certificate** | HTTPS | Required for payment gateways (Stripe, iyzico, etc.) to work. |
 | **Permalink Structure** | Post Name | `%postname%` is recommended for SEO and routing. |
 
@@ -119,6 +119,10 @@ WordPress updates MHM Rentiva like any directory plugin. If you also use **Renti
 MHM Rentiva now requires WordPress 7.0 or newer (it was 6.7). After updating, **clear your page cache** (your host, LiteSpeed Cache, WP Rocket and so on): a page cached by 6.3.x keeps the old booking form and calendar markup, and the new scripts will not run on it. Rentiva's own short-lived cache refreshes by itself.
 :::
 
+:::info Updating to 6.5.1
+No database step runs on this update. If you use Rentiva Pro, update Rentiva to 6.5.1 first, then Pro to 6.7.1: Pro 6.7.1 requires Rentiva 6.5.1 or newer, and beside an older Rentiva it switches its features off and shows an admin notice.
+:::
+
 :::info Updating to 6.5.0
 No database step runs on this update. **Clear your page cache** afterwards, so pages cached by 6.4.x pick up the new booking card and My Account markup. If you use Rentiva Pro, update Pro to 6.7.0 after Lite 6.5.0: Pro 6.7.0 requires Rentiva 6.5.0 or newer, and beside an older Lite it switches its features off and shows the notice "MHM Rentiva Pro requires MHM Rentiva 6.5.0 or newer. Version X is active, so Pro features are switched off until MHM Rentiva is updated." Pro 6.6.0 keeps working with Lite 6.5.0 until you update it.
 :::
@@ -133,6 +137,7 @@ No database step runs on this update. **Clear your page cache** afterwards, so p
 ### Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
+| 02.12.2026 | 6.5.1 | Update note for 6.5.1; Pro 6.7.1 needs Rentiva 6.5.1 or newer. |
 | 18.11.2026 | 6.4.0 | Minimum WordPress raised to 7.0; Pro requirement and update notes (page cache) added; wizard description updated. |
 | 01.12.2026 | 6.5.0 | Updating notes for 6.5.0 and the Pro 6.7.0 requirement; bundled languages. |
 | 23.08.2026 | 6.0.7 | Installation now starts at the WordPress.org directory; post-activation identifiers updated for the 6.0.0 renames. |

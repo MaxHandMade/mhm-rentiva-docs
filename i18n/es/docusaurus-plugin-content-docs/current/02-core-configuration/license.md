@@ -22,6 +22,12 @@ Para trabajar en una copia local o de pruebas, activa allí tu licencia como lo 
 
 ---
 
+## 🔁 La comprobación del sitio durante la activación
+
+Al activar una clave, el servidor de licencias consulta de vuelta a tu sitio para confirmar que la solicitud procede realmente de él. El sitio responde únicamente con su hash del sitio. La constante `MHM_RENTIVA_LICENSE_PING_SECRET` ya no se lee, así que puedes quitarla de `wp-config.php`; dejarla allí no hace nada.
+
+---
+
 ## 🟢 Estado y activación de la licencia
 
 **Rentiva > Licencia** es una única pantalla que siempre muestra el estado de tu licencia, desde la primera activación hasta una clave caducada. Nunca muestra la clave completa: la clave aparece enmascarada y no vuelve a mostrarse completa después de activarla.
@@ -86,6 +92,7 @@ Cuando la licencia no puede verificarse durante más de siete días, Pro se paus
 ### Registro de cambios
 | Fecha | Versión | Nota |
 | :--- | :--- | :--- |
+| 02.12.2026 | Pro 6.7.1 | La comprobación del sitio al activar responde solo con el hash del sitio; la constante PING_SECRET ya no se lee. |
 | 01.12.2026 | Pro 6.7.0 | Rediseño de la pantalla de la licencia: clave enmascarada, una tarjeta por estado en un orden fijo, un mensaje claro tras el periodo de gracia sin conexión y un diseño que se adapta al móvil. |
 | 19.11.2026 | Pro 6.5.1 | Documentada la pausa tras siete días sin una licencia verificada y la recuperación sin volver a activar. |
 | 18.11.2026 | 6.4.0 / Pro 6.5.0 | Documentados el recordatorio de renovación, el margen de siete días durante problemas con el servidor de licencias y la división de Privacidad / RGPD entre Lite y Pro. |

@@ -14,7 +14,7 @@ Im Tab „Buchungsverwaltung“ konfigurierst du die zeitlichen Regeln des Mietp
 
 ## 📋 Grundlegende Buchungseinstellungen
 
-- **Standard-Miettage:** Die standardmäßige Mietdauer, die im Buchungsformular im Frontend vorausgewählt ist, bevor ein Datum gewählt wird (z. B. 1 Tag).
+- **Standard-Miettage:** Die standardmäßige Mietdauer, die im Buchungsformular im Frontend vorausgewählt ist, bevor ein Datum gewählt wird (z. B. 1 Tag). Auch die Suchleiste startet mit diesem Wert (nie unter der Mindestmietdauer); früher stand sie fest auf 3 Tagen. Die Buchungskarte auf der Fahrzeugseite folgt ihm.
 
 ---
 
@@ -82,6 +82,7 @@ Die Funktionen „Automatische Stornierung“ und „Erinnerungs-E-Mails“ setz
 ### Änderungsprotokoll
 | Datum | Version | Hinweis |
 | :--- | :--- | :--- |
+| 02.12.2026 | 6.5.1 | Die Standard-Miettage gelten jetzt auch für die Suchleiste und die Buchungskarte der Fahrzeugseite. |
 | 01.12.2026 | 6.5.0 | Einstellung „Restzahlung“ hinzugefügt. |
 | 18.11.2026 | 6.4.0 | Abschnitt „Mietvertrag“ hinzugefügt. |
 | 23.04.2026 | 4.27.2 | Englische Übersetzung hinzugefügt. |

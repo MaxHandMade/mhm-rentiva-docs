@@ -68,7 +68,7 @@ When **Remaining payment** is set to **Online, by the end of the free cancellati
 ## Good to know
 
 ### Rental agreement
-If you turn on **Require rental agreement** (see [Booking settings](../../02-core-configuration/booking-settings.md)), the form shows a **Rental agreement** section below the additional services: a scrollable text box and an **I have read and accept the rental agreement.** checkbox. A customer who does not tick it sees "To complete your booking, accept the rental agreement." and the booking is refused, in the browser and again on the server. The date and time of acceptance and the version of the text are saved with the booking.
+If you turn on **Require rental agreement** (see [Booking settings](../../02-core-configuration/booking-settings.md)), the form shows a **Rental agreement** section below the additional services: a scrollable text box and an **I have read and accept the rental agreement.** checkbox. A customer who does not tick it sees "To complete your booking, accept the rental agreement." and the booking is refused, in the browser and again on the server. The date and time of acceptance and the version of the text are saved with the booking. The message appears once, under the box, and the keyboard focus moves to it.
 
 If you edit the text while a customer already has the page open (or a cached copy of it), their submission is refused with "The rental agreement has changed. Reload the page and review it before booking." and they review the new text. The agreement is not shown for transfer bookings.
 
@@ -94,6 +94,7 @@ Clear your page cache once after updating. See [Performance & Cache](../../06-fa
 ## Changelog
 | Date | Version | Note |
 |---|---|---|
+| 02.12.2026 | 6.5.1 | The agreement message is shown once under the box and takes the focus. |
 | 18.11.2026 | 6.4.0 | Rental agreement, date checks and similar-vehicle suggestions documented. |
 | 01.12.2026 | 6.5.0 | Deposit option wording and rules with online remaining payment. |
 | 11.10.2026 | 6.2.0 | `min_days`, `max_days`, `show_payment_options` and `default_payment` removed: 6.2.0 no longer reads them; the global settings still apply. |

@@ -32,6 +32,8 @@ Warenkorb und Zahlungsseite zeigen oberhalb des WooCommerce-Formulars die Buchun
 | Buchungszusammenfassung | **Fällig bei Abholung** | Der Restbetrag, der bei der Übergabe des Fahrzeugs bezahlt wird. Wird der Restbetrag online bezahlt, steht in dieser Zeile stattdessen zum Beispiel **Online bis 24. Dezember 2026 10:00**. |
 | Danke-Seite | **Anzahlung bezahlt** / **Zu zahlende Anzahlung** | Die Anzahlungszeile richtet sich nach dem Stand des Geldes: Zahlung eingegangen oder Banküberweisung noch zu senden. |
 
+Enthält der Warenkorb eine Miete zusammen mit anderen Produkten, verwenden die Zahlungsoptionen auf der Zahlungsseite die Akzentfarbe der Anzahlungskarte. Für Theme-Entwickler: In diesem Fall sind die Akzent-Tokens `--rvs-*` auf `#payment` deklariert; ein Theme liest sie auf `#payment` oder auf einem darunterliegenden Element.
+
 ### 3. Klassische Warenkorb-Seite
 
 Wenn sich eine Miete im Warenkorb befindet, zeigt Rentiva die **klassischen** Warenkorb- und Zahlungsseiten von WooCommerce an, auch wenn deine Seiten den Warenkorb- oder Kasse-Block verwenden, damit die Buchungsschritte, die Anzahlung und der Restbetrag angezeigt werden. Ein Warenkorb, der nur Shop-Produkte enthält, behält den Warenkorb-Block, und eine Bestellung ohne Buchung verwendet weiterhin den Kasse-Block.
@@ -180,6 +182,7 @@ Alle WooCommerce-kompatiblen Plugins funktionieren mit Rentiva. Die am häufigst
 ### Änderungsprotokoll
 | Datum | Version | Hinweis |
 | :--- | :--- | :--- |
+| 02.12.2026 | 6.5.1 | Bei einem gemischten Warenkorb nutzen die Zahlungsoptionen die Akzentfarbe der Anzahlungskarte. |
 | 01.12.2026 | 6.5.0 | Einstellung für die Restzahlung (bei der Abholung oder online), Ablauf bei Fristende, Regel zur separaten Bezahlung, abgelehnte Karte, Fahrzeugwechsel und Hinweise zur Steuer hinzugefügt. |
 | 18.11.2026 | 6.4.0 | Einstellung für die klassische Warenkorb-Seite, Beschriftungen der Zahlungsseite, Regel zur Nachnahme, Kontoangebot für Gäste und Karte für die Banküberweisung hinzugefügt. |
 | 23.04.2026 | 4.27.2 | Englische Übersetzung hinzugefügt. |

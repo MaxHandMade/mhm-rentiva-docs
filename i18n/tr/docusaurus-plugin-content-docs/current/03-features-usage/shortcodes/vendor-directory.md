@@ -121,7 +121,7 @@ Varsayılanın rating-DESC olmasının sebebi en güçlü bayileri öne çıkarm
 
 ## Dizin ne gösterir
 
-Her kart bayinin fotoğrafını, adını, şehrini ve araç sayısını, **Doğrulanmış bayi** ya da **Yeni bayi** etiketini, yorum sayısıyla puanı ve **Profili görüntüle →** bağlantısını gösterir. Izgaranın altındaki bir not rozeti açıklar: *"Doğrulanmış bayi" rozeti en az N gündür bayi olan, en az N güven puanı ve en az N tamamlanmış kiralaması bulunan firmalara verilir; henüz ulaşamayanlar "Yeni bayi" olarak gösterilir* (varsayılanlar 180 gün, 80 ve 10; **Ayarlar > Bayi Pazar Yeri** altından değiştirilir). Bağlantı verilebilmesi için bayinin genel bir profil adresi olmalıdır; olmayan bayi düz kart olarak gösterilir.
+Her kart bayinin fotoğrafını, adını, şehrini ve araç sayısını, **Doğrulanmış bayi** ya da **Yeni bayi** etiketini, yorum sayısıyla puanı ve **Profili görüntüle →** bağlantısını gösterir. Izgaranın altındaki bir not rozeti açıklar: *"Doğrulanmış bayi" rozeti en az N gündür bayi olan, en az N güven puanı ve en az N tamamlanmış kiralaması bulunan firmalara verilir; henüz ulaşamayanlar "Yeni bayi" olarak gösterilir* (varsayılanlar 180 gün, 80 ve 10; **Ayarlar > Bayi Pazar Yeri** altından değiştirilir). Bağlantı verilebilmesi için bayinin genel bir profil adresi olmalıdır; olmayan bayi düz kart olarak gösterilir. Bayi bu adresi, başvurusunu onayladığınızda alır.
 
 ## Pagination
 

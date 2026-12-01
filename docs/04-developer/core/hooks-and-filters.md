@@ -92,6 +92,12 @@ A booking records the policy it was created under, so a later change of the sett
 
 If the lock cannot be had in time, the booking is reported as busy.
 
+### Vehicle cards
+
+| Filter | Value and arguments | When it runs |
+| :--- | :--- | :--- |
+| `mhmrentiva_vehicle_card_dealer_line` | `string $html`, `int $vehicle_id`. Empty by default. | While a rental vehicle card is drawn, in both card templates. The markup is printed under the vehicle's title after it has passed through `wp_kses_post()`. |
+
 ---
 
 ## 📐 Changes to Know About
@@ -110,4 +116,5 @@ If the lock cannot be had in time, the booking is reported as busy.
 ### Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
+| 02.12.2026 | 6.5.1 | New filter `mhmrentiva_vehicle_card_dealer_line`. |
 | 01.12.2026 | 6.5.0 | Page created with the booking box, booking detail, My Account, answer link, e-mail layout, remaining payment and booking lock hooks. |

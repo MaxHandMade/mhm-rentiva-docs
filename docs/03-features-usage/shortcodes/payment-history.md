@@ -41,6 +41,8 @@ The following parameters are available inside the shortcode:
 | `limit` | `20` | Maximum number of items to display. |
 | `hide_nav` | `false` | Visibility toggle. `1` (on) or `0` (off). |
 
+The **Hide navigation** option is no longer offered in the editors. It had no effect there, and existing pages are unchanged.
+
 
 ## Features
 
@@ -64,5 +66,6 @@ The following parameters are available inside the shortcode:
 ## Changelog
 | Date | Version | Note |
 |---|---|---|
+| 02.12.2026 | 6.5.1 | Hide navigation removed from the editors (no effect). |
 | 23.04.2026 | 4.27.2 | English translation added. |
 | 19.03.2026 | 4.21.0-docs | Page alphabetized and image placeholder added. |

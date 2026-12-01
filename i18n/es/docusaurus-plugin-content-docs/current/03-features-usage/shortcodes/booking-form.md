@@ -68,7 +68,7 @@ Cuando **Pago restante** está configurado como **En línea, antes de que termin
 ## Conviene saber
 
 ### Contrato de alquiler
-Si activas **Exigir acuerdo de alquiler** (consulta [Ajustes de reserva](../../02-core-configuration/booking-settings.md)), el formulario muestra una sección **Contrato de alquiler** debajo de los servicios adicionales: un cuadro de texto desplazable y una casilla **He leído y acepto el contrato de alquiler.**. Si un cliente no la marca, ve el mensaje "Para completar tu reserva, acepta el contrato de alquiler." y la reserva se rechaza, tanto en el navegador como de nuevo en el servidor. La fecha y la hora de aceptación y la versión del texto se guardan con la reserva.
+Si activas **Exigir acuerdo de alquiler** (consulta [Ajustes de reserva](../../02-core-configuration/booking-settings.md)), el formulario muestra una sección **Contrato de alquiler** debajo de los servicios adicionales: un cuadro de texto desplazable y una casilla **He leído y acepto el contrato de alquiler.**. Si un cliente no la marca, ve el mensaje "Para completar tu reserva, acepta el contrato de alquiler." y la reserva se rechaza, tanto en el navegador como de nuevo en el servidor. La fecha y la hora de aceptación y la versión del texto se guardan con la reserva. El mensaje aparece una sola vez, debajo del cuadro, y el foco del teclado pasa a él.
 
 Si editas el texto mientras un cliente ya tiene la página abierta (o una copia de ella en caché), su envío se rechaza con el mensaje "El contrato de alquiler ha cambiado. Recarga la página y revísalo antes de reservar." y el cliente revisa el nuevo texto. El contrato no se muestra en las reservas de transferencia.
 
@@ -94,6 +94,7 @@ Vacía la caché de página una vez después de actualizar. Consulta [Rendimient
 ## Registro de cambios
 | Fecha | Versión | Nota |
 |---|---|---|
+| 02.12.2026 | 6.5.1 | El mensaje del contrato aparece una vez bajo el cuadro y recibe el foco. |
 | 18.11.2026 | 6.4.0 | Se documentan el contrato de alquiler, las comprobaciones de fechas y las sugerencias de vehículos similares. |
 | 01.12.2026 | 6.5.0 | Texto y reglas de la opción de anticipo con pago restante en línea. |
 | 11.10.2026 | 6.2.0 | Se eliminan `min_days`, `max_days`, `show_payment_options` y `default_payment`: la 6.2.0 ya no los lee; los ajustes globales siguen aplicándose. |

@@ -29,7 +29,7 @@ Next to the chips, the dropdowns **All payments** and **All payment methods**, p
 - **Paid** does not return deposit bookings that still owe a balance; those are under **Partially paid**.
 - The payment filter narrows together with the status chip and also works in the Trash view.
 
-**List columns:** Customer, Booking ID, Vehicle, Dates, Total, Deposit Amount, Remaining Amount, Payment, Status and Booking Type. A small **M** next to the type marks a booking entered by hand. In the Payment column the badge reads Unpaid or Pending (yellow), Paid (green), Partially paid (blue), or Refunded / Failed / Cancelled (red).
+**List columns:** Customer, Booking ID, Vehicle, Dates, Total, Deposit Amount, Remaining Amount, Payment, Status and Booking Type. A small **M** next to the type marks a booking entered by hand. In the Payment column the badge reads Unpaid or Pending (yellow), Paid (green), Partially paid (blue), or Refunded / Failed / Cancelled (red). The **Booking ID**, **Booking Type** and **Deposit Amount** columns are hidden by default; show them under **Screen Options** at the top of the page. The **Remaining Amount** of a cancelled or refunded booking is shown struck through.
 
 On a **Pending** booking the row has an **Approve** link that confirms it without opening the booking.
 
@@ -37,7 +37,7 @@ On a **Pending** booking the row has an **Approve** link that confirms it withou
 
 ### Calendar view
 
-The **List** / **Calendar** switch above the table shows the same bookings as a fleet calendar: one row per vehicle, one column per day of the selected month. Use the month arrows to move between months; the status chips and filters apply to the calendar too.
+The **List** / **Calendar** switch above the table shows the same bookings as a fleet calendar: one row per vehicle, one column per day of the selected month. Use the month arrows to move between months; the status chips and filters apply to the calendar too. Vehicles are listed by their nearest upcoming pickup (pending or confirmed bookings, transfers included), soonest first, across all pages; vehicles with nothing coming up follow, by name.
 
 **Cell colors (legend):**
 - <span style={{color: '#f0c33c'}}>●</span> **Pending**
@@ -232,6 +232,7 @@ Booking lists and widgets show the WooCommerce order number when the WooCommerce
 ### Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
+| 02.12.2026 | 6.5.1 | Calendar view order by nearest pickup; ID, Type and Deposit columns hidden by default; struck-through remaining amount. |
 | 01.12.2026 | 6.5.0 | Online remaining payment on the edit screen (Cancel without refund, hidden buttons), changing the vehicle while a payment is in progress, tax-exclusive re-pricing, remaining-payment order rule, and the Export button (Pro). |
 | 18.11.2026 | 6.4.0 | Booking list cards, filters and fleet calendar; new booking and edit screen layout; Payment Management box with history; re-pricing rules; cancellation and refund from the edit screen; hand transfer confirmation; offline manual bookings no longer auto-cancelled. |
 | 23.04.2026 | 4.27.2 | Documentation synchronized with the current plugin release. |

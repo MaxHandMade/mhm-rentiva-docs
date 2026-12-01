@@ -19,6 +19,7 @@ La lista de vehículos ofrece una visión general de tu flota. Encima de ella ha
 - **Columnas de la lista:** Vehículo (foto, título y, debajo, matrícula, categoría y nombre del autor), Ubicación (solo cuando la función Ubicaciones está activa), Características (plazas, transmisión y combustible), Precio/día, Esta semana (una franja de disponibilidad de 7 días), Disponible, Ciclo de vida y Destacado. En **Esta semana**, los días libres y los días reservados se dibujan del mismo tamaño. En pantallas anchas (1700 px o más), la columna **Disponible** se ajusta a su contenido, lo que deja espacio para **Ciclo de vida**.
 - **Edición rápida:** usa la acción de fila **«Edición rápida»** para actualizar la matrícula, el precio, la disponibilidad y los demás campos rápidos sin recargar la página.
 - **Filtrado:** filtra los vehículos por categoría, estado de disponibilidad, ubicación (cuando está activa) o estado del ciclo de vida (Activo, En pausa, Caducado, Retirado o Archivado).
+- **Vista de calendario:** los vehículos se ordenan por su próxima recogida (reservas pendientes o confirmadas, traslados incluidos), la más cercana primero, en todas las páginas; después van los vehículos sin nada próximo, por nombre.
 - **Valor de las reservas:** la tarjeta «Valor de las reservas este mes» suma el precio de las reservas confirmadas, en curso y completadas de este mes. Es el importe reservado, no el dinero cobrado, y no se cuentan las reservas canceladas ni reembolsadas.
 
 ![Lista de vehículos con tarjetas de resumen y etiquetas de categoría](/img/docs/screens/vehicles-list.webp)
@@ -138,6 +139,7 @@ Desde la v4.22.0, `AssetManager::enqueue_admin_assets()` solo se ejecuta en las 
 ### Registro de cambios
 | Fecha | Versión | Nota |
 | :--- | :--- | :--- |
+| 02.12.2026 | 6.5.1 | La vista de calendario ordena los vehículos por su próxima recogida. |
 | 01.12.2026 | 6.5.0 | El calendario de Fechas bloqueadas muestra dos meses en un ordenador; notas sobre las columnas de la lista de vehículos. |
 | 18.11.2026 | 6.4.0 | Documentadas las tarjetas y columnas de la lista de vehículos, el nuevo diseño de la pantalla de edición del vehículo, la caja Fechas bloqueadas y el aviso de papelera con Restaurar vehículo. |
 | 29.06.2026 | 4.61.0 | Documentados la columna «Añadido por» (vendedor/operador) de la lista de vehículos y el bloqueo rápido de días desde el calendario mensual de reservas. |

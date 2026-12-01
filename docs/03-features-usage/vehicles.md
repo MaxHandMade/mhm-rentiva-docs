@@ -19,6 +19,7 @@ The vehicle list provides a general overview of your fleet. Four cards sit above
 - **List Columns:** Vehicle (photo, title, then plate, category and the author's name underneath), Location (only when the Locations feature is active), Features (seats, transmission and fuel), Price/Day, This Week (a 7-day availability strip), Available, Lifecycle and Featured. In **This Week**, empty days and booked days are drawn the same size. On wide screens (1700 px and up) the **Available** column narrows to its content, which leaves room for **Lifecycle**.
 - **Quick Edit:** Use the **"Quick Edit"** row action to update plate, price, availability and the other quick fields without reloading the page.
 - **Filtering:** Filter vehicles by category, availability status, location (when active) or lifecycle state (Active, Paused, Expired, Withdrawn, or Archive).
+- **Calendar view:** vehicles are listed by their nearest upcoming pickup (pending or confirmed bookings, transfers included), soonest first, across all pages; vehicles with nothing coming up follow, by name.
 - **Bookings Value:** The "Bookings Value This Month" card adds up the price of this month's confirmed, in-progress and completed bookings. It is the booked amount, not money collected, and cancelled or refunded bookings are not counted.
 
 ![Vehicles list with summary cards and category chips](/img/docs/screens/vehicles-list.webp)
@@ -138,6 +139,7 @@ As of v4.22.0, `AssetManager::enqueue_admin_assets()` runs only on Rentiva admin
 ### Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
+| 02.12.2026 | 6.5.1 | Calendar view lists vehicles by their nearest upcoming pickup. |
 | 01.12.2026 | 6.5.0 | Blocked Dates calendar shows two months on a desktop; vehicle list column notes. |
 | 18.11.2026 | 6.4.0 | Vehicle list cards and columns, the new vehicle edit screen layout, Blocked Dates box, and trash warning with Restore vehicle documented. |
 | 29.06.2026 | 4.61.0 | "Added by" (vendor/operator) vehicle-list column and quick day block from the Monthly Reservation Calendar documented. |

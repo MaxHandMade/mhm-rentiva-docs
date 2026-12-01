@@ -43,6 +43,8 @@ Los siguientes parámetros están disponibles dentro del shortcode:
 | `order` | `DESC` | Controla la dirección de ordenación **general** del módulo. |
 | `hide_nav` | `false` | Interruptor de visibilidad. `1` (activado) o `0` (desactivado). |
 
+Las opciones **Ocultar navegación** y **Mostrar imagen del vehículo** ya no se ofrecen en los editores. No tenían efecto allí, y las páginas existentes no cambian.
+
 
 ## La página Mi cuenta {#my-account-page}
 
@@ -78,6 +80,7 @@ Abre una reserva para ver su vehículo, fechas, importes y cronología.
 ## Registro de cambios
 | Fecha | Versión | Nota |
 |---|---|---|
+| 02.12.2026 | 6.5.1 | Ocultar navegación y Mostrar imagen del vehículo se quitan de los editores (no tenían efecto). |
 | 01.12.2026 | 6.5.0 | Menú de Mi cuenta como fila de pestañas con un menú Más; origen y destino de la transferencia en el detalle de la reserva; líneas del pago restante. |
 | 11.10.2026 | 6.2.0 | `orderby` eliminado: la versión 6.2.0 ya no lo lee. |
 | 23.04.2026 | 4.27.2 | Se ha añadido la traducción al inglés. |

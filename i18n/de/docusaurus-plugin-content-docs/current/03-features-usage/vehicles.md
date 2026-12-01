@@ -19,6 +19,7 @@ Die Fahrzeugliste bietet dir einen allgemeinen Überblick über deine Flotte. Da
 - **Listenspalten:** Fahrzeug (Foto, Titel, darunter Kennzeichen, Kategorie und der Name des Autors), Standort (nur wenn die Standort-Funktion aktiv ist), Merkmale (Sitze, Getriebe und Kraftstoff), Preis/Tag, Diese Woche (eine 7-Tage-Verfügbarkeitsleiste), Verfügbar, Lebenszyklus und Hervorgehoben. In **Diese Woche** werden leere und gebuchte Tage gleich groß dargestellt. Auf breiten Bildschirmen (ab 1700 px) wird die Spalte **Verfügbar** auf ihren Inhalt verschmälert, wodurch Platz für **Lebenszyklus** entsteht.
 - **QuickEdit:** Mit der Zeilenaktion **„QuickEdit“** aktualisierst du Kennzeichen, Preis, Verfügbarkeit und die anderen Schnellfelder, ohne die Seite neu zu laden.
 - **Filtern:** Filtere Fahrzeuge nach Kategorie, Verfügbarkeitsstatus, Standort (falls aktiv) oder Lebenszyklus-Status (Aktiv, Pausiert, Abgelaufen, Zurückgezogen oder Archiv).
+- **Kalenderansicht:** Die Fahrzeuge sind nach ihrer nächsten bevorstehenden Abholung sortiert (ausstehende oder bestätigte Buchungen, Transfers eingeschlossen), die früheste zuerst, über alle Seiten hinweg; Fahrzeuge ohne anstehende Buchung folgen nach Namen.
 - **Buchungswert:** Die Karte „Buchungswert diesen Monat“ addiert die Preise der bestätigten, laufenden und abgeschlossenen Buchungen dieses Monats. Es handelt sich um den gebuchten Betrag, nicht um eingenommenes Geld; stornierte oder erstattete Buchungen werden nicht mitgezählt.
 
 ![Fahrzeugliste mit Übersichtskarten und Kategorie-Chips](/img/docs/screens/vehicles-list.webp)
@@ -138,6 +139,7 @@ Seit v4.22.0 läuft `AssetManager::enqueue_admin_assets()` nur noch auf Rentiva-
 ### Änderungsprotokoll
 | Datum | Version | Hinweis |
 | :--- | :--- | :--- |
+| 02.12.2026 | 6.5.1 | Die Kalenderansicht sortiert die Fahrzeuge nach ihrer nächsten bevorstehenden Abholung. |
 | 01.12.2026 | 6.5.0 | Kalender für blockierte Termine zeigt auf einem Desktop zwei Monate; Hinweise zu den Spalten der Fahrzeugliste. |
 | 18.11.2026 | 6.4.0 | Karten und Spalten der Fahrzeugliste, neues Layout der Fahrzeug-Bearbeitungsseite, Box „Blockierte Termine“ und Papierkorb-Warnung mit „Fahrzeug wiederherstellen“ dokumentiert. |
 | 29.06.2026 | 4.61.0 | Spalte „Hinzugefügt von“ (Anbieter/Betreiber) in der Fahrzeugliste und schnelles Blockieren von Tagen über den monatlichen Reservierungskalender dokumentiert. |

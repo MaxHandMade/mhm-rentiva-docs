@@ -92,6 +92,12 @@ Una reserva registra la política con la que se creó, de modo que un cambio pos
 
 Si no se puede obtener el bloqueo a tiempo, la reserva se notifica como ocupada.
 
+### Tarjetas de vehículo
+
+| Filtro | Valor y argumentos | Cuándo se ejecuta |
+| :--- | :--- | :--- |
+| `mhmrentiva_vehicle_card_dealer_line` | `string $html`, `int $vehicle_id`. Vacío de forma predeterminada. | Mientras se dibuja una tarjeta de vehículo de alquiler, en las dos plantillas de tarjeta. El marcado se imprime bajo el título del vehículo después de pasar por `wp_kses_post()`. |
+
 ---
 
 ## 📐 Cambios que debes conocer
@@ -110,4 +116,5 @@ Si no se puede obtener el bloqueo a tiempo, la reserva se notifica como ocupada.
 ### Registro de cambios
 | Fecha | Versión | Nota |
 | :--- | :--- | :--- |
+| 02.12.2026 | 6.5.1 | Nuevo filtro `mhmrentiva_vehicle_card_dealer_line`. |
 | 01.12.2026 | 6.5.0 | Página creada con los hooks del cuadro de reserva, el detalle de la reserva, Mi cuenta, el enlace de respuesta, el diseño de los correos electrónicos, el pago restante y el bloqueo de reserva. |

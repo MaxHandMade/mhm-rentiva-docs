@@ -14,7 +14,7 @@ The Booking Management tab is where you configure the timing rules of the rental
 
 ## 📋 Basic Booking Settings
 
-- **Default Rental Days:** The default rental duration pre-selected on the frontend booking form before a date is chosen (e.g., 1 Day).
+- **Default Rental Days:** The default rental duration pre-selected on the frontend booking form before a date is chosen (e.g., 1 Day). The search bar opens on this value too (never below the minimum rental); it used to open on a fixed 3 days. The booking card of the vehicle page follows.
 
 ---
 
@@ -82,6 +82,7 @@ The "Auto-Cancel" and "Reminder Emails" features require the WordPress Cron syst
 ### Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
+| 02.12.2026 | 6.5.1 | Default Rental Days also sets the search bar and the vehicle page's booking card. |
 | 01.12.2026 | 6.5.0 | Remaining payment setting added. |
 | 18.11.2026 | 6.4.0 | Rental agreement section added. |
 | 23.04.2026 | 4.27.2 | English translation added. |

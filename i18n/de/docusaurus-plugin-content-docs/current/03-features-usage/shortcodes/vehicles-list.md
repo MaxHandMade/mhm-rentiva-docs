@@ -79,6 +79,8 @@ Die folgenden Parameter stehen im Shortcode zur Verfügung:
 ## Details der Fahrzeugkarte
 
 - **Pflichtleistungen im Gesamtpreis:** Wenn die Seite mit Datumsangaben geöffnet wird (zum Beispiel aus einer Suche), zeigt jede Karte den Gesamtpreis für den Zeitraum. Wenn du einige Zusatzleistungen als Pflicht markiert hast, nennt eine Zeile unter dem Gesamtpreis diese, zum Beispiel „Pflichtleistung enthalten: Vollkasko 25“ (mehrere Leistungen werden durch Kommas getrennt mit einem gemeinsamen Betrag aufgeführt; eine Leistung pro Tag wird mit der Anzahl der Tage multipliziert). Eine Karte ohne Datumsangaben zeigt den Tagespreis und keine solche Zeile.
+- **Tagespreis mit Daten:** Sind Daten gewählt, stammt der Tagespreis auf der Karte aus derselben Berechnung wie der Gesamtpreis; Saison- und Wochenendpreise erscheinen so in beiden.
+- **Anbieterzeile (Pro):** Unter dem Titel eines Mietfahrzeugs, das einem Anbieter gehört, zeigt die Karte das Etikett **Händler**, den Namen des Anbieters (ein Link zu seinem Profil) und die Bewertung, sofern vorhanden. Entwickler können dort mit dem Filter `mhmrentiva_vehicle_card_dealer_line` eine eigene Zeile ausgeben (siehe [Hooks und Filter](../../04-developer/core/hooks-and-filters.md)).
 - **Anordnung von Preis und Button:** Die Breite der Karte selbst bestimmt das Layout. In einer schmalen Karte (zum Beispiel bei hervorgehobenen Fahrzeugen auf der Startseite oder einer dreispaltigen Fahrzeugseite) steht der Preis über dem Button **Buchung vornehmen**; in einer breiten Karte (zum Beispiel bei Suchergebnissen mit Datumsangaben) stehen beide nebeneinander. Karten in derselben Reihe sehen immer gleich aus.
 - **Zahlenformat:** Kilometerstand und Hubraum richten sich nach der Sprache der Seite: Englisch „18,500 km“ und „1.6 L“, Türkisch „18.500 km“ und „1,6 L“.
 
@@ -93,6 +95,7 @@ Die folgenden Parameter stehen im Shortcode zur Verfügung:
 ## Änderungsprotokoll
 | Datum | Version | Hinweis |
 |---|---|---|
+| 02.12.2026 | 6.5.1 | Der Tagespreis mit Daten nutzt dieselbe Berechnung wie der Gesamtpreis; Anbieterzeile (Pro). |
 | 18.11.2026 | 6.4.0 | Details der Fahrzeugkarte: Zeile für Pflichtleistungen, Anordnung von Preis/Button, Zahlenformat. |
 | 11.10.2026 | 6.2.0 | `show_badges`, `show_availability` und `price_format` entfernt: 6.2.0 liest sie nicht mehr aus. |
 | 23.04.2026 | 4.27.2 | Englische Übersetzung hinzugefügt. |

@@ -58,6 +58,7 @@ The following parameters are available inside the shortcode:
 Field requirement behavior in the search form differs by tab:
 
 - **Rental tab:** Field requirements are conditional, based on the `mhmrentiva_fields_required` global setting. Default value is `0` (not required).
+- **Rental days:** the search bar opens on **Default Rental Days** from the booking settings (never below the minimum rental) instead of a fixed 3 days. The booking card of the vehicle page follows.
 - **Transfer tab:** Transfer fields (`origin_id`, `destination_id`, `date`, `luggage_count`, `luggage_large`) are always required (hardcoded `required`). Because transfer is a route-based service, these fields cannot be left empty.
 
 :::tip Settings Management
@@ -90,6 +91,7 @@ If a visitor picks a return date before the pickup, or a pickup time that has al
 ## Changelog
 | Date | Version | Note |
 |---|---|---|
+| 02.12.2026 | 6.5.1 | The search bar opens on Default Rental Days. |
 | 18.11.2026 | 6.4.0 | Note on unbookable dates added. |
 | 11.10.2026 | 6.2.0 | `filter_categories` and `layout` removed: 6.2.0 no longer reads them. Use `search_layout="vertical"` instead of `layout`. |
 | 23.04.2026 | 4.27.2 | English translation added. |

@@ -40,6 +40,8 @@ Rentiva uses custom WordPress pages for search, vehicle details, booking and con
 5. **Vehicles List** (`[rentiva_vehicles_list]`) -> `/rentiva/vehicles/`
 6. **Contact Form** (`[rentiva_contact]`) -> `/rentiva/contact/`
 
+The addresses the wizard recommends are the real ones, also under **Plain** permalinks, and the pages it creates use the wide page layout.
+
 :::info Optional Pages
 The **Vehicles Grid** (`[rentiva_vehicles_grid]`) and **Vehicle Comparison** (`[rentiva_vehicle_comparison]`) pages are optional and are not required by the wizard. You can create these manually as needed.
 :::
@@ -94,6 +96,7 @@ Lists every step with its status. If your permalink structure is "Plain" a warni
 ### Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
+| 02.12.2026 | 6.5.1 | Recommended page addresses are the real ones; created pages use the wide layout. |
 | 18.11.2026 | 6.4.0 | Wizard reflects the real five steps (the licence step is not part of the wizard); accent color added; email and display steps updated; minimums read from the plugin. |
 | 23.04.2026 | 4.27.2 | Documentation synchronized with the current plugin release. |
 | 27.03.2026 | 4.22.1 | Required page list updated: `rentiva_vehicle_details` added, `rentiva_vehicles_grid` and `rentiva_vehicle_comparison` removed (now optional). 7 -> 6 pages. |

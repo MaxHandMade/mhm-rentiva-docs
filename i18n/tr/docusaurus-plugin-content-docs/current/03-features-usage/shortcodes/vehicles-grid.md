@@ -77,6 +77,8 @@ Aşağıdaki parametreler kısa kod içerisinde kullanılabilir:
 ## Araç kartı ayrıntıları
 
 - **Toplamda zorunlu hizmetler:** sayfa tarihlerle açıldığında (örneğin bir aramadan), her kart dönem toplamını gösterir. Bazı ek hizmetleri zorunlu işaretlediyseniz toplamın altındaki satır onları adıyla söyler; örneğin "Zorunlu hizmet dahil: Tam sigorta ₺25" (birden çok hizmet virgülle sıralanır ve tek bir toplam tutar yazılır; günlük ücretli hizmet gün sayısıyla çarpılır). Tarihsiz kartta günlük fiyat görünür, bu satır görünmez.
+- **Tarihlerle günlük fiyat:** tarihler seçildiğinde karttaki günlük fiyat, toplamla aynı hesaptan gelir; sezon ve hafta sonu fiyatları ikisinde de görünür.
+- **Bayi satırı (Pro):** bir bayiye ait kiralık aracın kartında, başlığın altında **Bayi** etiketi, bayinin adı (bayi profiline bağlantı) ve varsa puanı görünür. Geliştiriciler `mhmrentiva_vehicle_card_dealer_line` süzgeciyle oraya kendi satırlarını yazdırabilir ([Kancalar ve Süzgeçler](../../04-developer/core/hooks-and-filters.md) sayfasına bakın).
 - **Fiyat ve düğme düzeni:** düzeni kartın kendi genişliği belirler. Dar kartta (örneğin ana sayfadaki öne çıkan araçlar ya da üç sütunlu araçlar sayfası) fiyat, **Rezervasyon yap** düğmesinin üstünde durur; geniş kartta (örneğin tarihli arama sonuçları) yan yana durur. Aynı satırdaki kartlar her zaman aynı görünür.
 - **Sayı biçimi:** kilometre ve motor hacmi sayfanın diline göre yazılır: İngilizce "18,500 km" ve "1.6 L", Türkçe "18.500 km" ve "1,6 L".
 
@@ -91,6 +93,7 @@ Aşağıdaki parametreler kısa kod içerisinde kullanılabilir:
 ## Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 |---|---|---|
+| 02.12.2026 | 6.5.1 | Tarihlerle günlük fiyat toplamla aynı hesabı kullanır; Bayi satırı (Pro). |
 | 18.11.2026 | 6.4.0 | Araç kartı ayrıntıları: zorunlu hizmet satırı, fiyat/düğme düzeni, sayı biçimi. |
 | 11.10.2026 | 6.2.0 | `show_badges`, `show_description` ve `show_availability` kaldırıldı: 6.2.0 bunları artık okumuyor. |
 | 19.03.2026 | 4.21.0-docs | Sayfa alfabetik olarak sıralandı ve görsel yer tutucusu eklendi. |

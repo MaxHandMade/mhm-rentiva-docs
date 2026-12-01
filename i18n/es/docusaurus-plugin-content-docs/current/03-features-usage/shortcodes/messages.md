@@ -49,6 +49,8 @@ Los siguientes parámetros están disponibles dentro del shortcode:
 | `show_thread_preview` | `0` | `1` muestra las primeras palabras del último mensaje debajo de cada asunto. |
 | `class` | `(empty)` | Añade tu propia clase CSS al módulo. |
 
+La opción **Ocultar navegación** ya no se ofrece en los editores. No tenía efecto allí, y las páginas existentes no cambian.
+
 ## Lo que ve el cliente
 
 - **La lista y la conversación** se muestran una junto a otra; en un móvil el cliente ve una cada vez. Cada fila muestra con quién es la conversación, el asunto, cuánto tiempo hace que tuvo actividad y una etiqueta (por ejemplo **Respuesta nueva**, **Esperando respuesta**, **Respondido** o **Cerrado**). Los filtros **Todos**, **Vendedores** y **Administración del sitio** acotan la lista.
@@ -82,6 +84,7 @@ Los siguientes parámetros están disponibles dentro del shortcode:
 ## Registro de cambios
 | Fecha | Versión | Nota |
 |---|---|---|
+| 02.12.2026 | Pro 6.7.1 | Ocultar navegación se quita de los editores (no tenía efecto). |
 | 01.12.2026 | Pro 6.7.0 | Pantalla reconstruida: lista y conversación una junto a otra, formularios de mensaje nuevo y de pregunta al vendedor, denuncia, límites. Documentados los parámetros `hide_nav` y `show_thread_preview`. |
 | 23.04.2026 | 4.27.2 | Añadida la traducción al inglés. |
 | 19.03.2026 | 4.21.0-docs | Página ordenada alfabéticamente y marcador de posición de imagen añadido. |

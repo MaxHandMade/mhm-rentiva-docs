@@ -73,6 +73,8 @@ Each earning line on the statement shows the full split, so the vendor sees exac
 
 A period **"Total commission deducted"** row sums the commission across all earnings in the statement. Penalty and refund lines show "—" for Gross/Commission (they carry no commission). Statements issued **before v4.61.0** were not captured with this detail and show the net only.
 
+**Period refunds.** Customer refunds are a separate line, **Period refunds**, and are not counted as penalties. An earlier statement shows each refund once. The totals are unchanged.
+
 ### Statement branding
 
 The statement carries your company identity. Under **Settings → Vendor Marketplace → Payout Statement** you can set:
@@ -99,6 +101,7 @@ All earnings logs are stored atomically in the `mhmrentiva_ledger` table. A refu
 ### Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
+| 02.12.2026 | Pro 6.7.1 | Customer refunds are a separate Period refunds line on the payout statement. |
 | 01.12.2026 | Pro 6.7.0 | Payout Requests screen documented: you send the payment, approve with the bank reference or reject with a reason, bulk approval, CSV, closing requests, one open request per vendor. |
 | 29.06.2026 | 4.61.0 | Payout statements (numbered, printable), commission breakdown, and statement branding documented. |
 | 23.04.2026 | 4.27.2 | English translation added. |

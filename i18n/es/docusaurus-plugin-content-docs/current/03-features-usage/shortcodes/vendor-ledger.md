@@ -28,7 +28,7 @@ Esta página documenta el shortcode `[rentiva_vendor_ledger]`, el libro de cuent
 
 ## Qué es este shortcode
 
-`[rentiva_vendor_ledger]` muestra el historial de transacciones financieras del vendedor (abonos obtenidos por cada reserva, reembolsos revertidos y pagos al proveedor desembolsados), respaldado por el servicio central `Ledger`. Cada fila muestra el tipo de transacción, la reserva relacionada (cuando corresponde), el importe (con el formato de la configuración de moneda de WooCommerce) y la fecha y hora.
+`[rentiva_vendor_ledger]` muestra el historial de transacciones financieras del vendedor (abonos obtenidos por cada reserva, reembolsos revertidos y pagos al proveedor desembolsados), respaldado por el servicio central `Ledger`. Cada fila muestra el tipo de transacción, la reserva relacionada (cuando corresponde), el importe (con el formato de la configuración de moneda de WooCommerce) y la fecha y hora. La columna **Estado** se muestra en el idioma del sitio.
 
 Este es el **registro transparente** que hay detrás de la cifra de ganancias del vendedor en el escritorio. Cuando un cliente reserva y paga uno de los vehículos del vendedor, se registra aquí automáticamente un abono; el abono siempre va al vendedor propietario del vehículo. Cuando el administrador procesa un pago al proveedor, se registra aquí el cargo correspondiente. Cuando se reembolsa una reserva, se escribe un asiento inverso contra el vendedor cuyo abono se revierte, de modo que el libro de cuentas nunca queda descuadrado. El reembolso de un pedido que nunca se pagó no escribe nada hasta que el pedido se paga (entonces se escriben juntos el abono y el reembolso), y los vehículos propios del sitio no escriben ninguna fila.
 
@@ -102,5 +102,6 @@ El equivalente del lado del cliente para el historial de transacciones es `[rent
 ## Registro de cambios
 | Fecha | Versión | Nota |
 |---|---|---|
+| 02.12.2026 | Pro 6.7.1 | La columna Estado está traducida. |
 | 01.12.2026 | Pro 6.7.0 | Comisión escrita por cada pedido pagado al pasar a Procesando; abonos retenidos; el shortcode ya no forma parte del panel del vendedor. |
 | 18.11.2026 | Pro 6.5.0 | El abono va al propietario del vehículo alquilado; los reembolsos siguen al abono original; orígenes corregidos. |

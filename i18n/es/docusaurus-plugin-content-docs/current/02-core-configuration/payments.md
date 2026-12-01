@@ -32,6 +32,8 @@ Las páginas de carrito y de pago muestran los pasos de la reserva y un resumen 
 | Resumen de la reserva | **A pagar en la recogida** | El importe restante que se paga cuando se entrega el vehículo. Cuando el importe restante se paga en línea, esta fila muestra en su lugar, por ejemplo, **En línea antes del 24 de diciembre de 2026 a las 10:00**. |
 | Página de agradecimiento | **Anticipo pagado** / **Anticipo a enviar** | La fila del anticipo refleja el estado del dinero: pago recibido o transferencia bancaria aún pendiente de enviar. |
 
+Cuando el carrito tiene un alquiler junto con otros productos, las opciones de pago de la página de pago usan el color de acento de la tarjeta del anticipo. Para desarrolladores de temas: en ese caso los tokens de acento `--rvs-*` se declaran en `#payment`, así que un tema los lee en `#payment` o en un elemento situado debajo.
+
 ### 3. Página de carrito clásica
 
 Cuando el carrito contiene un alquiler, Rentiva muestra las páginas de carrito y de pago **clásicas** de WooCommerce aunque tus páginas usen el bloque Carrito o Finalizar compra, para que se muestren los pasos de la reserva, el anticipo y el importe restante. Un carrito que solo contiene productos de la tienda mantiene el bloque Carrito, y un pedido sin reserva sigue usando el bloque Finalizar compra.
@@ -180,6 +182,7 @@ Todos los plugins compatibles con WooCommerce funcionan con Rentiva. Los más ut
 ### Registro de cambios
 | Fecha | Versión | Nota |
 | :--- | :--- | :--- |
+| 02.12.2026 | 6.5.1 | En un carrito mixto, las opciones de pago usan el color de acento de la tarjeta del anticipo. |
 | 01.12.2026 | 6.5.0 | Se han añadido el ajuste de pago restante (En la recogida o En línea), qué ocurre al vencer el plazo, la regla de pago por separado y notas sobre tarjetas rechazadas, cambio de vehículo e impuestos. |
 | 18.11.2026 | 6.4.0 | Se han añadido el ajuste de página de carrito clásica, las etiquetas de la página de pago, la regla del contra reembolso, la oferta de cuenta para invitados y la tarjeta de transferencia bancaria. |
 | 23.04.2026 | 4.27.2 | Se ha añadido la traducción al inglés. |
