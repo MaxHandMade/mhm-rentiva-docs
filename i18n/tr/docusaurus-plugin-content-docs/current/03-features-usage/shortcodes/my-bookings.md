@@ -43,6 +43,8 @@ Aşağıdaki parametreler kısa kod içerisinde kullanılabilir:
 | `order` | `DESC` | Modülün **general** davranışını kontrol eder. |
 | `hide_nav` | `false` | Görünürlük kontrolü. `1` (Açık) veya `0` (Kapalı). |
 
+**Gezinmeyi gizle** ve **Aracın görselini göster** seçenekleri artık düzenleyicilerde sunulmuyor. WooCommerce etkinken (Rentiva onu gerektirir) hiçbir zaman etkileri olmadı; bu yüzden hâlâ taşıyan sayfalar aynı görünür.
+
 
 ## Hesabım Sayfası {#my-account-page}
 
@@ -78,6 +80,7 @@ Bir rezervasyonu açtığınızda aracını, tarihlerini, tutarlarını ve zaman
 ## Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 |---|---|---|
+| 02.12.2026 | 6.5.1 | Gezinmeyi gizle ve Aracın görselini göster seçenekleri düzenleyicilerden kaldırıldı (etkisi yoktu). |
 | 01.12.2026 | 6.5.0 | Hesabım menüsü Daha fazla menülü sekme satırı oldu; rezervasyon ayrıntısında transfer kalkış ve varış noktaları; kalan ödeme satırları. |
 | 11.10.2026 | 6.2.0 | `orderby` kaldırıldı: 6.2.0 bunu artık okumuyor. |
 | 19.03.2026 | 4.21.0-docs | Sayfa alfabetik olarak sıralandı ve görsel yer tutucusu eklendi. |

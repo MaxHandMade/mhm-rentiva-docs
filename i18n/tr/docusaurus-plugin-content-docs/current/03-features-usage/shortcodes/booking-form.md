@@ -68,7 +68,7 @@ Aşağıdaki parametreler kısa kod içerisinde kullanılabilir:
 ## Bilmekte fayda var
 
 ### Kiralama sözleşmesi
-**Kiralama sözleşmesi zorunlu olsun** ayarını açarsanız (bkz. [Rezervasyon ayarları](../../02-core-configuration/booking-settings.md)) form, ek hizmetlerin altında **Kiralama sözleşmesi** bölümünü gösterir: kaydırılabilir bir metin kutusu ve **Kiralama sözleşmesini okudum ve kabul ediyorum.** işaret kutusu. İşareti koymayan müşteri "Rezervasyonunuzu tamamlamak için kiralama sözleşmesini kabul edin." mesajını görür ve rezervasyon reddedilir; bu denetim hem tarayıcıda hem sunucuda yapılır. Kabul tarihi ve saati ile metnin sürümü rezervasyonla birlikte kaydedilir.
+**Kiralama sözleşmesi zorunlu olsun** ayarını açarsanız (bkz. [Rezervasyon ayarları](../../02-core-configuration/booking-settings.md)) form, ek hizmetlerin altında **Kiralama sözleşmesi** bölümünü gösterir: kaydırılabilir bir metin kutusu ve **Kiralama sözleşmesini okudum ve kabul ediyorum.** işaret kutusu. İşareti koymayan müşteri "Rezervasyonunuzu tamamlamak için kiralama sözleşmesini kabul edin." mesajını görür ve rezervasyon reddedilir; bu denetim hem tarayıcıda hem sunucuda yapılır. Kabul tarihi ve saati ile metnin sürümü rezervasyonla birlikte kaydedilir. İleti kutunun altında bir kez görünür ve odak ona geçer.
 
 Müşterinin sayfası açıkken (ya da sayfanın önbellekteki bir kopyası varken) metni değiştirirseniz, gönderimi "Kiralama sözleşmesi değişti. Rezervasyon yapmadan önce sayfayı yenileyip sözleşmeyi inceleyin." mesajıyla reddedilir; müşteri yeni metni gözden geçirir. Sözleşme transfer rezervasyonlarında gösterilmez.
 
@@ -94,6 +94,7 @@ Güncellemeden sonra sayfa önbelleğinizi bir kez temizleyin. Bkz. [Performans 
 ## Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 |---|---|---|
+| 02.12.2026 | 6.5.1 | Sözleşme iletisi kutunun altında bir kez görünür ve odağı alır. |
 | 18.11.2026 | 6.4.0 | Kiralama sözleşmesi, tarih denetimleri ve benzer araç önerileri eklendi. |
 | 01.12.2026 | 6.5.0 | Çevrimiçi kalan ödemede kapora seçeneği ifadesi ve kuralları. |
 | 11.10.2026 | 6.2.0 | `min_days`, `max_days`, `show_payment_options` ve `default_payment` kaldırıldı: 6.2.0 bunları artık okumuyor; genel ayarlar uygulanmaya devam ediyor. |

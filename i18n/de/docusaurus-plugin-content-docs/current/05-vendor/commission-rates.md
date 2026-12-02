@@ -37,6 +37,8 @@ Jede bezahlte Buchung eines Fahrzeugs eines Anbieters erzeugt eine Provisionsgut
 
 :::tip Wie „leer“ funktioniert
 Wenn du das Feld für die Fahrzeug- oder Anbieter-Überschreibung leer lässt, bedeutet das **nicht** „0 % Provision“ – es bedeutet „hier keine Überschreibung, prüfe die nächste Ebene darunter“. Ein ausdrückliches `0` ist eine echte, bewusste Überschreibung (0 % Provision für dieses Fahrzeug bzw. diesen Anbieter).
+
+Die Warnung „Anbieterprovisionen werden nicht erfasst: Es ist kein Provisionssatz für die Plattform festgelegt.“ wird auf einer Website ohne Anbieter ausgeblendet.
 :::
 
 ---
@@ -109,6 +111,7 @@ Hätten weder das Fahrzeug noch der Anbieter eine Überschreibung und beträgt d
 ## Änderungsprotokoll
 | Datum | Version | Hinweis |
 | :--- | :--- | :--- |
+| 02.12.2026 | Pro 6.7.1 | Die Warnung zu nicht erfassten Anbieterprovisionen wird ohne Anbieter ausgeblendet. |
 | 01.12.2026 | Pro 6.7.0 | Die Provision wird pro bezahlter Bestellung verbucht, wenn die Bestellung den Status „In Bearbeitung“ hat (bei Nachnahme: „Abgeschlossen“). Das Feld für den Anbietersatz befindet sich auf der Karte „Provision“ des Anbieters; kein Bildschirm legt einen Satz pro Fahrzeug fest. |
 | 18.11.2026 | Pro 6.5.0 | Die Gutschrift geht an den Anbieter, dem das gebuchte Fahrzeug gehört; die eigenen Fahrzeuge der Website erzeugen keine Provision. |
 | 07.07.2026 | Unveröffentlicht | Erste Version – dokumentiert die Admin-Bildschirme für Fahrzeug-Überschreibung, Anbieter-Überschreibung und Mengenrabattstufen. |

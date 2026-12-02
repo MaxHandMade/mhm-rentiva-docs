@@ -41,6 +41,8 @@ Aşağıdaki parametreler kısa kod içerisinde kullanılabilir:
 | `limit` | `20` | Görüntülenecek maksimum öğe sayısı. |
 | `hide_nav` | `false` | Görünürlük kontrolü. `1` (Açık) veya `0` (Kapalı). |
 
+**Gezinmeyi gizle** seçeneği artık düzenleyicilerde sunulmuyor. WooCommerce etkinken (Rentiva onu gerektirir) hiçbir zaman etkisi olmadı; bu yüzden hâlâ taşıyan sayfalar aynı görünür.
+
 
 ## Özellikler
 
@@ -64,4 +66,5 @@ Aşağıdaki parametreler kısa kod içerisinde kullanılabilir:
 ## Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 |---|---|---|
+| 02.12.2026 | 6.5.1 | Gezinmeyi gizle seçeneği düzenleyicilerden kaldırıldı (etkisi yoktu). |
 | 19.03.2026 | 4.21.0-docs | Sayfa alfabetik olarak sıralandı ve görsel yer tutucusu eklendi. |

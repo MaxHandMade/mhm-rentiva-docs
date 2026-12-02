@@ -68,7 +68,7 @@ Wenn **Restzahlung** auf **Online, bis zum Ende des Zeitraums für die kostenlos
 ## Gut zu wissen
 
 ### Mietvertrag
-Wenn du **Mietvertrag erforderlich** aktivierst (siehe [Buchungseinstellungen](../../02-core-configuration/booking-settings.md)), zeigt das Formular unterhalb der Zusatzleistungen einen Abschnitt **Mietvertrag** an: ein scrollbares Textfeld und eine Checkbox **Ich habe den Mietvertrag gelesen und akzeptiere ihn.** Ein Kunde, der sie nicht anhakt, sieht „Akzeptiere den Mietvertrag, um deine Buchung abzuschließen.“, und die Buchung wird abgelehnt – im Browser und erneut auf dem Server. Datum und Uhrzeit der Zustimmung sowie die Version des Textes werden mit der Buchung gespeichert.
+Wenn du **Mietvertrag erforderlich** aktivierst (siehe [Buchungseinstellungen](../../02-core-configuration/booking-settings.md)), zeigt das Formular unterhalb der Zusatzleistungen einen Abschnitt **Mietvertrag** an: ein scrollbares Textfeld und eine Checkbox **Ich habe den Mietvertrag gelesen und akzeptiere ihn.** Ein Kunde, der sie nicht anhakt, sieht „Akzeptiere den Mietvertrag, um deine Buchung abzuschließen.“, und die Buchung wird abgelehnt – im Browser und erneut auf dem Server. Datum und Uhrzeit der Zustimmung sowie die Version des Textes werden mit der Buchung gespeichert. Die Meldung erscheint nur einmal unter dem Feld, und der Tastaturfokus springt dorthin.
 
 Wenn du den Text bearbeitest, während ein Kunde die Seite bereits geöffnet hat (oder eine zwischengespeicherte Kopie davon), wird seine Übermittlung mit „Der Mietvertrag wurde geändert. Lade die Seite neu und prüfe ihn vor der Buchung.“ abgelehnt, und er prüft den neuen Text. Bei Transfer-Buchungen wird der Vertrag nicht angezeigt.
 
@@ -94,6 +94,7 @@ Leere nach dem Update einmal deinen Seitencache. Siehe [Leistung & Cache](../../
 ## Änderungsprotokoll
 | Datum | Version | Hinweis |
 |---|---|---|
+| 02.12.2026 | 6.5.1 | Die Meldung zur Vereinbarung erscheint einmal unter dem Feld und erhält den Fokus. |
 | 18.11.2026 | 6.4.0 | Mietvertrag, Datumsprüfungen und Vorschläge für ähnliche Fahrzeuge dokumentiert. |
 | 01.12.2026 | 6.5.0 | Formulierung und Regeln der Anzahlungsoption bei Online-Restzahlung. |
 | 11.10.2026 | 6.2.0 | `min_days`, `max_days`, `show_payment_options` und `default_payment` entfernt: 6.2.0 liest sie nicht mehr aus; die globalen Einstellungen gelten weiterhin. |

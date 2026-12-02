@@ -29,7 +29,7 @@ Kartların altındaki durum çipleri listeyi süzer: **Tümü**, **Bekleyen**, *
 - **Ödenen** filtresi, bakiyesi kalan kapora rezervasyonlarını getirmez; onlar **Kısmen ödendi** altındadır.
 - Ödeme filtresi durum çipiyle birlikte daralır ve Çöp kutusu görünümünde de çalışır.
 
-**Liste sütunları:** Müşteri, Rezervasyon kimliği, Araç, Tarihler, Toplam, Kapora tutarı, Kalan tutar, Ödeme, Durum ve Rezervasyon türü. Türün yanındaki küçük **M**, elle girilmiş rezervasyonu belirtir. Ödeme sütunundaki rozet: Ödenmemiş ya da Bekleyen (sarı), Ödenen (yeşil), Kısmen ödendi (mavi), İade edilen / Başarısız / İptal edildi (kırmızı).
+**Liste sütunları:** Müşteri, Rezervasyon kimliği, Araç, Tarihler, Toplam, Kapora tutarı, Kalan tutar, Ödeme, Durum ve Rezervasyon türü. Türün yanındaki küçük **M**, elle girilmiş rezervasyonu belirtir. Ödeme sütunundaki rozet: Ödenmemiş ya da Bekleyen (sarı), Ödenen (yeşil), Kısmen ödendi (mavi), İade edilen / Başarısız / İptal edildi (kırmızı). **Rezervasyon kimliği**, **Rezervasyon türü** ve **Kapora tutarı** sütunları varsayılan olarak gizlidir; sayfanın üstündeki **Ekran Seçenekleri**'nden açabilirsiniz. İptal edilen ya da iade edilen bir rezervasyonun **Kalan tutar**ı üstü çizili gösterilir.
 
 **Bekleyen** bir rezervasyonun satırında, rezervasyonu açmadan onaylayan bir **Onayla** bağlantısı bulunur.
 
@@ -37,7 +37,7 @@ Kartların altındaki durum çipleri listeyi süzer: **Tümü**, **Bekleyen**, *
 
 ### Takvim görünümü
 
-Tablonun üstündeki **Liste** / **Takvim** anahtarı aynı rezervasyonları filo takvimi olarak gösterir: her araç bir satır, seçili ayın her günü bir sütundur. Aylar arasında ay okları ile gezinirsiniz; durum çipleri ve filtreler takvime de uygulanır.
+Tablonun üstündeki **Liste** / **Takvim** anahtarı aynı rezervasyonları filo takvimi olarak gösterir: her araç bir satır, seçili ayın her günü bir sütundur. Aylar arasında ay okları ile gezinirsiniz; durum çipleri ve filtreler takvime de uygulanır. Araçlar, en yakın yaklaşan teslim alma tarihine göre (bekleyen veya onaylı rezervasyonlar, transferler dahil) en erken olan başta olacak şekilde tüm sayfalarda bu sırayla listelenir; yaklaşan işi olmayan araçlar ad sırasıyla arkadan gelir.
 
 **Hücre renkleri (açıklama):**
 - <span style={{color: '#f0c33c'}}>●</span> **Bekleyen**
@@ -232,6 +232,7 @@ Rezervasyon listeleri ve widget'lar, WooCommerce entegrasyonu etkinse WooCommerc
 ### Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
+| 02.12.2026 | 6.5.1 | Takvim görünümü en yakın teslim alma tarihine göre sıralanır; kimlik, tür ve kapora sütunları varsayılan olarak gizli; üstü çizili kalan tutar. |
 | 01.12.2026 | 6.5.0 | Düzenleme ekranında çevrimiçi kalan ödeme (İadesiz iptal et, gizlenen düğmeler), ödeme sürerken aracı değiştirme, vergisiz fiyatlı yeniden fiyatlandırma, kalan ödeme siparişi kuralı ve Dışa aktar düğmesi (Pro). |
 | 18.11.2026 | 6.4.0 | Rezervasyon listesi kartları, filtreler ve filo takvimi; yeni rezervasyon ve düzenleme ekranı düzeni; geçmişli Ödeme yönetimi kutusu; yeniden fiyatlama kuralları; düzenleme ekranından iptal ve iade; elden transfer onayı; elle girilen çevrim dışı rezervasyonlar artık otomatik iptal edilmiyor. |
 | 23.04.2026 | 4.27.2 | Dokümantasyon güncel eklenti sürümüyle senkronize edildi. |

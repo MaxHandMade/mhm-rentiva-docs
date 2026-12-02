@@ -53,7 +53,7 @@ Bayiler birbirinin araçlarına ve rezervasyonlarına ulaşamaz:
 
 Başvuru verileri `mhmrentiva_vendor_app` kayıtları olarak saklanır: `Beklemede` → `Onaylandı` / `Reddedildi`. Form, belgeler ve sözleşme [Bayi Başvurusu](/docs/vendor/onboarding) sayfasında anlatılır.
 
-**Bekleyen Başvurular** sekmesi: bir başvuruyu açıp okuyabilir, belgelere bakabilir (her açılış kaydedilir) ve onaylayabilir ya da reddedebilirsiniz. Onayda kullanıcıya `rentiva_vendor` rolü verilir, başvuru verileri kullanıcının profiline kopyalanır ve hoş geldin e-postası gider.
+**Bekleyen Başvurular** sekmesi: bir başvuruyu açıp okuyabilir, belgelere bakabilir (her açılış kaydedilir) ve onaylayabilir ya da reddedebilirsiniz. Onayda kullanıcıya `rentiva_vendor` rolü verilir, başvuru verileri kullanıcının profiline kopyalanır ve hoş geldin e-postası gider. Onay ayrıca bayiye herkese açık profil adresini verir; böylece dizin kartı bayinin sayfasına bağlanır. Onayladığınız ya da yeniden etkinleştirdiğiniz bir bayi, bir yönetici kullanıcı profilini kaydettiğinde bayi rolünü korur.
 
 ---
 
@@ -125,7 +125,7 @@ Kalan tutarı teslimde ödenecek rezervasyonda sayfa bunun yerine **Teslimde öd
 - **Bakiye kartları:** **Kullanılabilir bakiye**, **Beklemede (tahsilat sürecinde)** ve **Toplam ödenen**. Eksi bakiyenin nedeni kartta yazar: iadeler ya da cezalar tahsil edilmiş kazancı aştı; ödeme talep edilmeden önce sonraki kazançlar farkı kapatır. Başka para biriminde tutulan tutarlar ayrı listelenir ve ödeme taleplerine dahil değildir.
 - **Ödeme talep et:** bayi bir tutar girer. Form en az ödeme tutarını, ödemenin gideceği maskeli IBAN'ı ve **IBAN'ı değiştir** bağlantısını gösterir. Kullanılabilir IBAN yoksa ya da bakiye asgari tutarın altındaysa form yerine nedeni yazılır. Açık bir talep varken form yerine **Bekleyen ödeme talebi** kartı görünür: bir bayinin aynı anda tek açık talebi olabilir.
 - **Ödeme talepleri:** talep, son değişiklik, tutar, durum ve **Makbuz**; talep reddedildiyse ret gerekçeniz. Makbuz fatura değildir.
-- **Hesap hareketleri:** sayfada 20 hareket; tarih, açıklama (sipariş, araç, tür), **Brüt**, **Komisyon**, **Net** ve durum. Siparişi artık ödenmiş olmayan bir kredi **Beklemede** görünür ([Komisyon ve kalan tutar](#commission-and-the-remainder)).
+- **Hesap hareketleri:** sayfada 20 hareket; tarih, açıklama (sipariş, araç, tür), **Brüt**, **Komisyon**, **Net** ve durum. Siparişi artık ödenmiş olmayan bir kredi **Beklemede** görünür ([Komisyon ve kalan tutar](#commission-and-the-remainder)). **Durum** sütunu sitenin dilinde gösterilir.
 
 #### Güven puanı
 Puan 0 ile 100 arasındadır ve her gün yeniden hesaplanır. Sayfa **Doğrulanmış bayi rozeti**ni (her koşul *tamam* ya da *henüz değil* işaretiyle), puanı satır satır açıklayan bir tabloyu, puana sayılan **Site uyarıları**nı, duraklatma, geri çekme ve iptal kurallarını ve **Puan ve ceza geçmişi**ni gösterir. Geçmişte kesilmiş bir cezanın yanında **Cezaya itiraz et** düğmesi vardır; açık itirazın durumu görünür. **Yöneticiye yaz** size serbest bir mesaj açar.
@@ -157,7 +157,7 @@ Bayinin sayfasında şunlar vardır:
 - **Komisyon:** geçerli oran ve kaynağı, bir de **Bayiye özel oran** alanı ([Komisyon Oranları](/docs/vendor/commission-rates)).
 - **Durum:** bayinin durumu, **Bayiyi askıya al** / **Bayiyi yeniden etkinleştir** ve **Bayiyi uyar**.
 - **İletişim** ve **Hizmet şehri** (şehri değiştirebilirsiniz), **Ödeme ve vergi bilgileri** (IBAN maskelidir; **Göster** açar ve açılış kaydedilir; **IBAN'ı sıfırla** IBAN'ı kaldırır, bayi yenisini girer).
-- **Başvuru:** tarihler, kimin onayladığı, sözleşme kabulü ve **Belgeler** (her açılış kaydedilir).
+- **Başvuru:** tarihler, kimin onayladığı, sözleşme kabulü ve **Belgeler** (her açılış kaydedilir). **Sözleşme kabul edildi** zamanı sitenin saat diliminde gösterilir.
 - **Uyarılar**, **Güvenilirlik ve ceza geçmişi**, **Ödeme Geçmişi** ve **Araçlar** listesi.
 
 ### Askıya alma ve yeniden etkinleştirme
@@ -335,6 +335,7 @@ Bayi, Hesabım'da bayi paneli sayfasını açan bir **Bayi Paneli** sekmesi gör
 ## Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
+| 02.12.2026 | Pro 6.7.1 | Onay profil adresini verir; bayi rolü profil kaydında korunur; Durum sütunu ve sözleşme zamanı yerelleştirildi. |
 | 01.12.2026 | Pro 6.7.0 | Yeniden kurulan bayi paneli (genel bakış, ilanlar, rezervasyonlar, hakediş ve ödemeler, güven puanı, mesajlar, profil), site uyarıları, İptal et ve engelle ile Engellenenler sekmesi, askıya alma ve yeniden etkinleştirme kuralları, bayi araçlarında her zaman çevrimiçi kalan tutar, askıdaki komisyon. |
 | 07.05.2026 | 4.43.0 | Askıdan alma eylemi. |
 | 06.05.2026 | 4.40.0 | Tek sayfalık React Bayi Yönetimi ekranı. |

@@ -33,7 +33,7 @@ Yönetici uyarıları, her Rentiva ekranında olduğu gibi sayfa başlığının
 
 ## 📈 Grafik ve Listeler
 
-- **Yeni rezervasyon tutarı (son 7 gün):** son yedi günün günlük rezerve edilen tutarını gösteren çubuk grafik; toplamı **Bu hafta:** satırında. Günler kiralama tarihine göre değil, rezervasyonun oluşturulduğu tarihe göre sayılır.
+- **Yeni rezervasyon tutarı (son 7 gün):** son yedi günün günlük rezerve edilen tutarını gösteren çubuk grafik; toplamı **Bu hafta:** satırında. Günler kiralama tarihine göre değil, rezervasyonun oluşturulduğu tarihe göre sayılır. Grafiğin eksenindeki sayılar yönetim paneli dilini izler.
 - **Son rezervasyonlar:** en yeni oluşturulan önce olmak üzere son rezervasyonlar; Araç, Müşteri, Tarih, Tutar ve Durum sütunları ile **← Önceki / Sonraki →** sayfalama.
 - **Yaklaşan işlemler:** önümüzdeki 7 gün içinde başlayacak kiralamalar (araç, plaka, alış → dönüş tarihleri, müşteri ve durum) ve transferler (Pro). Yoksa "Önümüzdeki 7 gün içinde yaklaşan işlem yok." yazar.
 - **Rezervasyon durumları:** her durumdaki rezervasyon sayısı; iptal edilen ve iade edilenler dahil.
@@ -63,6 +63,7 @@ Panodaki her kutu Lite'ta çalışır. Hiçbir kutu Pro'ya ayrılmamıştır.
 ### Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
+| 02.12.2026 | 6.5.1 | Grafiğin sayı ekseni yönetim paneli dilini izler. |
 | 01.12.2026 | 6.5.0 | Başlığın altındaki uyarılar, kalan ödeme uyarıları, telefon düzeni. |
 | 18.11.2026 | 6.4.0 | Başlangıç ekranı güncel hâline göre yeniden yazıldı: Rezervasyon tutarı kartı, iptallerin sayılmaması, kapora bakiyelerini ve ödenmemiş çevrim dışı kayıtları sayan Bekleyen ödeme, en yeni oluşturulan önce sıralama, "Son 30 gün" seçicisinin kalkması. |
 | 09.11.2026 | 6.3.1 | Düzeltme: Gelir Grafiği ve Yaklaşan İşlemler yalnız Pro değildir; tüm pano parçaları Lite'ta çalışır. Pro'nun hızlı kısayolları eklendi. |

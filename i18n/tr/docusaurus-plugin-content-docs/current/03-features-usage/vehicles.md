@@ -19,6 +19,7 @@ Araç listesi, filonuzun genel dökümünü sunar. Listenin üstünde dört kart
 - **Liste Sütunları:** Araç (fotoğraf, başlık; altında plaka, kategori ve ekleyenin adı), Konum (yalnız Konumlar özelliği etkinse), Özellikler (koltuk, vites ve yakıt), Fiyat/gün, Bu hafta (7 günlük müsaitlik şeridi), Müsait, Yaşam döngüsü ve Öne çıkarılmış. **Bu hafta** şeridinde boş günler ile dolu günler aynı boyda çizilir. Geniş ekranlarda (1700 px ve üzeri) **Müsait** sütunu içeriğine göre daralır ve **Yaşam döngüsü** için yer açar.
 - **Hızlı Düzenleme:** Satırdaki **"Hızlı Düzenle"** ile sayfayı yenilemeden plaka, fiyat, müsaitlik ve diğer hızlı alanları güncelleyebilirsiniz.
 - **Filtreleme:** Araçları kategoriye, müsaitlik durumuna, konuma (etkinse) veya yaşam döngüsü durumuna (Aktif, Duraklatılmış, Süresi dolmuş, Geri çekilmiş ya da Arşiv) göre süzebilirsiniz.
+- **Takvim görünümü:** araçlar, en yakın yaklaşan teslim alma tarihine göre (bekleyen veya onaylı rezervasyonlar, transferler dahil) en erken olan başta olacak şekilde tüm sayfalarda sıralanır; yaklaşan işi olmayan araçlar ad sırasıyla arkadan gelir.
 - **Rezervasyon tutarı:** "Bu ay rezervasyon tutarı" kartı, bu ayın onaylı, devam eden ve tamamlanan rezervasyonlarının fiyatını toplar. Bu, rezerve edilen tutardır; tahsilat değildir. İptal edilen ya da iade edilen rezervasyonlar sayılmaz.
 
 ![Özet kartları ve kategori çipleriyle araç listesi](/img/docs/screens/vehicles-list.webp)
@@ -136,6 +137,7 @@ v4.22.0 itibarıyla `AssetManager::enqueue_admin_assets()` yalnızca Rentiva yö
 ### Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
+| 02.12.2026 | 6.5.1 | Takvim görünümü araçları en yakın yaklaşan teslim alma tarihine göre sıralar. |
 | 01.12.2026 | 6.5.0 | Kapalı tarihler takvimi masaüstünde iki ay gösterir; araç listesi sütun notları. |
 | 18.11.2026 | 6.4.0 | Araç listesi kartları ve sütunları, yeni araç düzenleme ekranı, Kapalı tarihler kutusu ile çöp uyarısı ve Aracı geri yükle belgelendi. |
 | 29.06.2026 | 4.61.0 | "Ekleyen" (bayi/operatör) araç-listesi sütunu ve Aylık Rezervasyon Takvimi'nden hızlı gün kapatma belgelendi. |

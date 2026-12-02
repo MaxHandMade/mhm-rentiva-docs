@@ -33,12 +33,14 @@ Die Mindestversionen für PHP und WordPress werden direkt aus dem Plugin ausgele
 
 Rentiva verwendet eigene WordPress-Seiten für Suche, Fahrzeugdetails, Buchung und Kontakt (Shortcode-Seiten). Du kannst diese Seiten mit der Schaltfläche **Fehlende Seiten erstellen** anlegen oder über **Shortcode-Seiten öffnen** bestehende Seiten verknüpfen. Folgende Seiten werden vom Assistenten eingerichtet (mit ihren empfohlenen URLs):
 
-1. **Buchungsformular** (`[rentiva_booking_form]`) -> `/rentiva/booking-form/`
-2. **Einheitliche Suche** (`[rentiva_unified_search]`) -> `/rentiva/search/`
-3. **Suchergebnisse** (`[rentiva_search_results]`) -> `/rentiva/search-results/`
-4. **Fahrzeugdetails** (`[rentiva_vehicle_details]`) -> `/rentiva/vehicle/`
-5. **Fahrzeugliste** (`[rentiva_vehicles_list]`) -> `/rentiva/vehicles/`
-6. **Kontaktformular** (`[rentiva_contact]`) -> `/rentiva/contact/`
+1. **Buchungsformular** (`[rentiva_booking_form]`) -> `/buchungsformular/`
+2. **Einheitliche Suche** (`[rentiva_unified_search]`) -> `/einheitliche-suche/`
+3. **Suchergebnisse** (`[rentiva_search_results]`) -> `/suchergebnisse/`
+4. **Fahrzeugdetails** (`[rentiva_vehicle_details]`) -> `/fahrzeugdetails/`
+5. **Fahrzeugliste** (`[rentiva_vehicles_list]`) -> `/fahrzeugliste/`
+6. **Kontaktformular** (`[rentiva_contact]`) -> `/kontaktformular/`
+
+Die Seitentabelle zeigt die tatsächliche Adresse einer vorhandenen Seite; bei einer fehlenden Seite zeigt sie die Adresse, die **Fehlende Seiten erstellen** anlegen wird, nämlich den Seitennamen in der Sprache der Website (ist die Adresse vergeben, wird eine Zahl angehängt). Auf einer Website mit einfachen Permalinks zeigt die Tabelle stattdessen `?page_id=`-Links. Die Seiten, die er anlegt, verwenden das breite Seitenlayout.
 
 :::info Optionale Seiten
 Die Seiten **Fahrzeugraster** (`[rentiva_vehicles_grid]`) und **Fahrzeugvergleich** (`[rentiva_vehicle_comparison]`) sind optional und werden vom Assistenten nicht vorausgesetzt. Du kannst sie bei Bedarf manuell erstellen.
@@ -94,6 +96,7 @@ Listet jeden Schritt mit seinem Status auf. Wenn deine Permalink-Struktur auf �
 ### Änderungsprotokoll
 | Datum | Version | Hinweis |
 | :--- | :--- | :--- |
+| 02.12.2026 | 6.5.1 | Die empfohlenen Seitenadressen sind die tatsächlichen; angelegte Seiten verwenden das breite Layout. |
 | 18.11.2026 | 6.4.0 | Assistent bildet die tatsächlichen fünf Schritte ab (der Lizenzschritt ist nicht Teil des Assistenten); Akzentfarbe hinzugefügt; E-Mail- und Darstellungsschritte aktualisiert; Mindestversionen werden aus dem Plugin ausgelesen. |
 | 23.04.2026 | 4.27.2 | Dokumentation mit der aktuellen Plugin-Version synchronisiert. |
 | 27.03.2026 | 4.22.1 | Liste der erforderlichen Seiten aktualisiert: `rentiva_vehicle_details` hinzugefügt, `rentiva_vehicles_grid` und `rentiva_vehicle_comparison` entfernt (jetzt optional). 7 -> 6 Seiten. |

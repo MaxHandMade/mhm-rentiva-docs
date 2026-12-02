@@ -49,6 +49,8 @@ The following parameters are available inside the shortcode:
 | `show_thread_preview` | `0` | `1` shows the first words of the last message under each subject. |
 | `class` | `(empty)` | Adds your own CSS class to the module. |
 
+The **Hide navigation** option is no longer offered in the editors. With WooCommerce active (Rentiva requires it) it never had an effect, so pages that still carry it render the same.
+
 ## What the customer sees
 
 - **The list and the conversation** sit side by side; on a phone the customer sees one at a time. Each row shows who the conversation is with, the subject, how long ago it moved and a tag (for example **New reply**, **Waiting for a reply**, **Answered** or **Closed**). The filters **All**, **Vendors** and **Site management** narrow the list.
@@ -82,6 +84,7 @@ The following parameters are available inside the shortcode:
 ## Changelog
 | Date | Version | Note |
 |---|---|---|
+| 02.12.2026 | Pro 6.7.1 | Hide navigation removed from the editors (no effect). |
 | 01.12.2026 | Pro 6.7.0 | Screen rebuilt: list and conversation side by side, new message and vendor question forms, report, limits. Parameters `hide_nav` and `show_thread_preview` documented. |
 | 23.04.2026 | 4.27.2 | English translation added. |
 | 19.03.2026 | 4.21.0-docs | Page alphabetized and image placeholder added. |

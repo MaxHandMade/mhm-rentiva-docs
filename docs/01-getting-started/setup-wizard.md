@@ -30,6 +30,7 @@ The first step verifies that your server is ready to run MHM Rentiva.
 ### 2. Required Pages
 The plugin requires dedicated pages for features such as vehicle search, listing, details and booking.
 - With a **single click** (**Create Missing Pages**), you can automatically create all required pages together with their shortcodes. A total of **6 required pages** are checked: Booking Form, Unified Search, Search Results, Vehicle Details, Vehicles List and Contact Form.
+- The page table shows the real address of a page that already exists; for a missing page it shows the address **Create Missing Pages** will create, which is the page name in the site language (a number is added if the address is taken). On a site with Plain permalinks the table shows `?page_id=` links instead. The pages it creates use the wide page layout.
 - If these pages already exist, the wizard detects them and marks them as "Present".
 - **Note:** The Vehicles Grid (`rentiva_vehicles_grid`) and Vehicle Comparison (`rentiva_vehicle_comparison`) pages are optional and are not enforced by the wizard.
 
@@ -89,6 +90,7 @@ $is_completed = get_option('mhmrentiva_setup_completed'); // '1' means completed
 ### Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
+| 02.12.2026 | 6.5.1 | Recommended page addresses are the real ones; created pages use the wide layout. |
 | 18.11.2026 | 6.4.0 | New look with numbered steps; accent color added to the Frontend & Display step; vehicle card switches removed; steps listed as in the plugin (no licence step). |
 | 23.04.2026 | 4.27.2 | English translation added. |
 | 27.03.2026 | 4.22.1 | Required page list updated: `rentiva_vehicle_details` added, `rentiva_vehicles_grid` and `rentiva_vehicle_comparison` removed (now optional). 7 → 6 pages. |

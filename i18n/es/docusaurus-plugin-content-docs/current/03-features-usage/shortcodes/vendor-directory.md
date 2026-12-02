@@ -121,7 +121,7 @@ El orden por valoración descendente es el predeterminado porque muestra primero
 
 ## Qué muestra el directorio
 
-Cada tarjeta muestra la foto del vendedor, su nombre, la ciudad y el número de vehículos, la etiqueta **Vendedor verificado** o **Nuevo vendedor**, la valoración con su número de reseñas y **Ver perfil →**. Bajo la cuadrícula, una nota explica la insignia: *la insignia "Vendedor verificado" se concede a las empresas que llevan al menos N días como vendedor, tienen una puntuación de confianza de al menos N y al menos N alquileres completados; las demás se muestran como "Nuevo vendedor"* (valores predeterminados: 180 días, 80 y 10; configúralos en **Ajustes > Mercado de vendedores**). Un vendedor necesita una dirección de perfil pública para que su tarjeta enlace a ella; uno sin ella se muestra como una tarjeta simple.
+Cada tarjeta muestra la foto del vendedor, su nombre, la ciudad y el número de vehículos, la etiqueta **Vendedor verificado** o **Nuevo vendedor**, la valoración con su número de reseñas y **Ver perfil →**. Bajo la cuadrícula, una nota explica la insignia: *la insignia "Vendedor verificado" se concede a las empresas que llevan al menos N días como vendedor, tienen una puntuación de confianza de al menos N y al menos N alquileres completados; las demás se muestran como "Nuevo vendedor"* (valores predeterminados: 180 días, 80 y 10; configúralos en **Ajustes > Mercado de vendedores**). Un vendedor necesita una dirección de perfil pública para que su tarjeta enlace a ella; uno sin ella se muestra como una tarjeta simple. El vendedor recibe esa dirección cuando apruebas su solicitud.
 
 ## Paginación
 

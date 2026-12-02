@@ -14,7 +14,7 @@ Rezervasyon Yönetimi sekmesi, kiralama sürecinin zamanlama kurallarını, otom
 
 ## 📋 Temel Rezervasyon Ayarları
 
-- **Varsayılan Kiralama Günleri:** Rezervasyon formunda (frontend) tarih seçilmeden önce varsayılan olarak seçili gelecek kiralama süresidir (Örn: 1 Gün).
+- **Varsayılan Kiralama Günleri:** Rezervasyon formunda (frontend) tarih seçilmeden önce varsayılan olarak seçili gelecek kiralama süresidir (Örn: 1 Gün). Arama çubuğu da bu değerle açılır (en az kiralama süresinin altına inmez); eskiden sabit 3 günle açılırdı. Araç sayfasındaki rezervasyon kartı da bunu izler.
 
 ---
 
@@ -82,6 +82,7 @@ Açıkken olanlar:
 ### Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
+| 02.12.2026 | 6.5.1 | Varsayılan kiralama günleri artık arama çubuğunu ve araç sayfasındaki rezervasyon kartını da belirler. |
 | 01.12.2026 | 6.5.0 | Kalan ödeme ayarı eklendi. |
 | 18.11.2026 | 6.4.0 | Kiralama sözleşmesi bölümü eklendi. |
 | 19.03.2026 | 4.21.2 | Rezervasyon Yönetimi dökümanı panel ekran görüntüsü ve kod analizine göre güncellendi. |

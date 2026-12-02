@@ -30,6 +30,7 @@ Im ersten Schritt wird geprüft, ob dein Server bereit ist, MHM Rentiva auszufü
 ### 2. Erforderliche Seiten
 Das Plugin benötigt eigene Seiten für Funktionen wie Fahrzeugsuche, Auflistung, Details und Buchung.
 - Mit **einem einzigen Klick** (**Fehlende Seiten erstellen**) kannst du alle erforderlichen Seiten samt ihren Shortcodes automatisch erstellen. Insgesamt werden **6 erforderliche Seiten** geprüft: Buchungsformular, einheitliche Suche, Suchergebnisse, Fahrzeugdetails, Fahrzeugliste und Kontaktformular.
+- Die Seitentabelle zeigt die tatsächliche Adresse einer vorhandenen Seite; bei einer fehlenden Seite zeigt sie die Adresse, die **Fehlende Seiten erstellen** anlegen wird, nämlich den Seitennamen in der Sprache der Website (ist die Adresse vergeben, wird eine Zahl angehängt). Auf einer Website mit einfachen Permalinks zeigt die Tabelle stattdessen `?page_id=`-Links. Die Seiten, die er anlegt, verwenden das breite Seitenlayout.
 - Wenn diese Seiten bereits existieren, erkennt der Assistent sie und markiert sie als „Vorhanden“.
 - **Notiz:** Die Seiten Fahrzeugraster (`rentiva_vehicles_grid`) und Fahrzeugvergleich (`rentiva_vehicle_comparison`) sind optional und werden vom Assistenten nicht vorausgesetzt.
 
@@ -89,6 +90,7 @@ $is_completed = get_option('mhmrentiva_setup_completed'); // '1' means completed
 ### Änderungsprotokoll
 | Datum | Version | Hinweis |
 | :--- | :--- | :--- |
+| 02.12.2026 | 6.5.1 | Die empfohlenen Seitenadressen sind die tatsächlichen; angelegte Seiten verwenden das breite Layout. |
 | 18.11.2026 | 6.4.0 | Neues Erscheinungsbild mit nummerierten Schritten; Akzentfarbe zum Schritt „Frontend & Darstellung“ hinzugefügt; Schalter für Fahrzeugkarten entfernt; Schritte wie im Plugin aufgeführt (kein Lizenzschritt). |
 | 23.04.2026 | 4.27.2 | Englische Übersetzung hinzugefügt. |
 | 27.03.2026 | 4.22.1 | Liste der erforderlichen Seiten aktualisiert: `rentiva_vehicle_details` hinzugefügt, `rentiva_vehicles_grid` und `rentiva_vehicle_comparison` entfernt (jetzt optional). 7 → 6 Seiten. |

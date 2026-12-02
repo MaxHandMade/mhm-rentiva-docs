@@ -33,7 +33,7 @@ Cancelled and refunded bookings are no longer counted in **Total Bookings**, thi
 
 ## 📈 Charts and Lists
 
-- **New Bookings Value (Last 7 Days):** a bar chart of the booked amount per day for the last seven days, with the total under **This week**. Days are counted by the date the booking was created, not the rental date.
+- **New Bookings Value (Last 7 Days):** a bar chart of the booked amount per day for the last seven days, with the total under **This week**. Days are counted by the date the booking was created, not the rental date. The numbers on the chart's axis follow the admin language.
 - **Recent Bookings:** the latest bookings, newest created first, with Vehicle, Customer, Date, Amount and Status columns, and **← Prev / Next →** paging.
 - **Upcoming Operations:** rentals (vehicle, plate, pickup → return dates, customer and status) and transfers (Pro) that start in the next 7 days ("No upcoming operations in the next 7 days." when there are none).
 - **Booking Statuses:** the number of bookings in each status, cancelled and refunded ones included.
@@ -63,6 +63,7 @@ Every dashboard box works in Lite. No box is held back for Pro.
 ### Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
+| 02.12.2026 | 6.5.1 | Chart number axis follows the admin language. |
 | 01.12.2026 | 6.5.0 | Notices under the title, remaining payment notices, phone layout. |
 | 18.11.2026 | 6.4.0 | Dashboard rewritten for the current screen: Bookings Value card, cancelled bookings no longer counted, Pending payment includes deposit balances and unpaid offline bookings, newest created bookings first, "Last 30 days" selector removed. |
 | 09.11.2026 | 6.3.1 | Correction: the Revenue Chart and Upcoming Operations are not Pro-only; every dashboard widget works in Lite. Pro's quick-action shortcuts are noted. |

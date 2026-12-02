@@ -53,7 +53,7 @@ Vendors cannot reach each other's vehicles or bookings:
 
 Applicant data is stored as `mhmrentiva_vendor_app` records: `Pending` → `Approved` / `Rejected`. The form, the documents and the agreement are described in [Vendor Onboarding](/docs/vendor/onboarding).
 
-**Pending Applications** tab: open an application to read it, view the documents (every opening is recorded) and approve or reject it. On approval the user gets the `rentiva_vendor` role, the application data is copied to the user's profile and a welcome e-mail is sent.
+**Pending Applications** tab: open an application to read it, view the documents (every opening is recorded) and approve or reject it. On approval the user gets the `rentiva_vendor` role, the application data is copied to the user's profile and a welcome e-mail is sent. Approval also gives the vendor their public profile address, so the directory card links to their page. A vendor you approved or reactivated keeps the vendor role when an administrator saves their user profile.
 
 ---
 
@@ -125,7 +125,7 @@ On a booking whose remainder is paid at pick-up, the page shows **Due at pickup*
 - **Balance cards:** **Available balance**, **Pending (clearing)** and **Total paid out**. A negative balance is explained on the card: refunds or penalties exceeded the cleared earnings, and the next earnings close the gap before a payout can be requested. Amounts held in another currency are listed separately and are not part of payout requests.
 - **Request a payout:** the vendor enters an amount. The form shows the minimum payout amount, the masked IBAN the payment goes to and a **Change the IBAN** link. When there is no usable IBAN, or the balance is below the minimum, the form is replaced by the reason. While a request is open the card **Pending payout request** replaces the form: a vendor can have one open request at a time.
 - **Your payout requests:** request, last change, amount, status and **Receipt**, with your rejection reason when a request was rejected. A receipt is not an invoice.
-- **Account movements:** 20 to a page, with date, description (order, vehicle, kind), **Gross**, **Commission**, **Net** and status. A credit whose order is no longer paid shows as **On hold** (see [Commission and the remainder](#commission-and-the-remainder)).
+- **Account movements:** 20 to a page, with date, description (order, vehicle, kind), **Gross**, **Commission**, **Net** and status. A credit whose order is no longer paid shows as **On hold** (see [Commission and the remainder](#commission-and-the-remainder)). The **Status** column is shown in the site's language.
 
 #### Trust score
 The score runs from 0 to 100 and is recalculated every day. The page shows the **Verified vendor badge** (with each condition marked *met* or *not met yet*), a table that explains the score line by line, the **Site warnings** counted against it, the rules for pausing, withdrawing and cancelling, and the **Score and penalty history**. In the history a charged penalty has an **Appeal the penalty** button; an open appeal shows its state. **Write to the administrator** opens a free message to you.
@@ -157,7 +157,7 @@ The vendor's page shows:
 - **Commission:** the rate in effect and its source, and the **Vendor rate** field (see [Commission Rates](/docs/vendor/commission-rates)).
 - **Status:** the state, **Suspend vendor** / **Reactivate vendor** and **Warn vendor**.
 - **Contact** and **Service city** (you can change the city), **Payment and tax details** (the IBAN is masked; **Show** reveals it and the viewing is recorded; **Reset the IBAN** removes it so the vendor enters a new one).
-- **Application:** dates, who approved, the agreement acceptance and the **Documents** (every opening is recorded).
+- **Application:** dates, who approved, the agreement acceptance and the **Documents** (every opening is recorded). **Agreement accepted** shows the time in the site's time zone.
 - **Warnings**, **Reliability and penalty history**, **Payout History** and the **Vehicles** list.
 
 ### Suspend and reactivate
@@ -335,6 +335,7 @@ A vendor sees a **Vendor Panel** tab in My Account; it opens the vendor panel pa
 ## Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
+| 02.12.2026 | Pro 6.7.1 | Approval gives the profile address; the vendor role survives a profile save; Status column and agreement time localised. |
 | 01.12.2026 | Pro 6.7.0 | Rebuilt vendor panel (overview, listings, bookings, earnings and payouts, trust score, messages, profile), site warnings, Cancel and bar and the Banned tab, suspend/reactivate rules, remainder always online on vendor vehicles, held commission. |
 | 07.05.2026 | 4.43.0 | Unsuspend action. |
 | 06.05.2026 | 4.40.0 | React single-page Vendor Management screen. |

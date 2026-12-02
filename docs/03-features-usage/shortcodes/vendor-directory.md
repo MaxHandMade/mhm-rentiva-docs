@@ -121,7 +121,7 @@ Rating-DESC is the default because it surfaces the strongest vendors first. Vend
 
 ## What the directory shows
 
-Each card shows the vendor's photo, name, city and number of vehicles, the **Verified vendor** or **New vendor** tag, the rating with its review count, and **View profile →**. Under the grid a note explains the badge: *the "Verified vendor" badge is given to companies that have been a vendor for at least N days, have a trust score of at least N and at least N completed rentals; the others are shown as "New vendor"* (defaults 180 days, 80 and 10; set them under **Settings > Vendor Marketplace**). A vendor needs a public profile address to be linked; one without it is shown as a plain card.
+Each card shows the vendor's photo, name, city and number of vehicles, the **Verified vendor** or **New vendor** tag, the rating with its review count, and **View profile →**. Under the grid a note explains the badge: *the "Verified vendor" badge is given to companies that have been a vendor for at least N days, have a trust score of at least N and at least N completed rentals; the others are shown as "New vendor"* (defaults 180 days, 80 and 10; set them under **Settings > Vendor Marketplace**). A vendor needs a public profile address to be linked; one without it is shown as a plain card. A vendor gets that address when you approve their application.
 
 ## Pagination
 

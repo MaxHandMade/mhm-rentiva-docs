@@ -29,7 +29,7 @@ Neben den Chips grenzen die Dropdowns **Alle Zahlungen** und **Alle Zahlungsmeth
 - **Bezahlt** liefert keine Anzahlungsbuchungen, bei denen noch ein Restbetrag offen ist; diese findest du unter **Teilweise bezahlt**.
 - Der Zahlungsfilter wirkt zusammen mit dem Status-Chip und funktioniert auch in der Papierkorb-Ansicht.
 
-**Listenspalten:** Kunde, Buchungs-ID, Fahrzeug, Zeitraum, Gesamt, Anzahlungsbetrag, Restbetrag, Zahlung, Status und Buchungstyp. Ein kleines **M** neben dem Typ kennzeichnet eine manuell eingegebene Buchung. In der Spalte Zahlung lautet das Badge Unbezahlt oder Ausstehend (gelb), Bezahlt (grün), Teilweise bezahlt (blau) oder Erstattet / Fehlgeschlagen / Storniert (rot).
+**Listenspalten:** Kunde, Buchungs-ID, Fahrzeug, Zeitraum, Gesamt, Anzahlungsbetrag, Restbetrag, Zahlung, Status und Buchungstyp. Ein kleines **M** neben dem Typ kennzeichnet eine manuell eingegebene Buchung. In der Spalte Zahlung lautet das Badge Unbezahlt oder Ausstehend (gelb), Bezahlt (grün), Teilweise bezahlt (blau) oder Erstattet / Fehlgeschlagen / Storniert (rot). Die Spalten **Buchungs-ID**, **Buchungstyp** und **Anzahlungsbetrag** sind standardmäßig ausgeblendet; du kannst sie oben auf der Seite unter **Ansicht anpassen** einblenden. Der **Restbetrag** einer stornierten oder erstatteten Buchung wird durchgestrichen angezeigt.
 
 Bei einer **ausstehenden** Buchung hat die Zeile einen Link **Freigeben**, der sie bestätigt, ohne die Buchung zu öffnen.
 
@@ -37,7 +37,7 @@ Bei einer **ausstehenden** Buchung hat die Zeile einen Link **Freigeben**, der s
 
 ### Kalenderansicht
 
-Der Umschalter **Liste** / **Kalender** über der Tabelle zeigt dieselben Buchungen als Flottenkalender: eine Zeile pro Fahrzeug, eine Spalte pro Tag des ausgewählten Monats. Mit den Monatspfeilen wechselst du zwischen den Monaten; die Status-Chips und Filter gelten auch für den Kalender.
+Der Umschalter **Liste** / **Kalender** über der Tabelle zeigt dieselben Buchungen als Flottenkalender: eine Zeile pro Fahrzeug, eine Spalte pro Tag des ausgewählten Monats. Mit den Monatspfeilen wechselst du zwischen den Monaten; die Status-Chips und Filter gelten auch für den Kalender. Die Fahrzeuge sind nach ihrer nächsten bevorstehenden Abholung sortiert (ausstehende oder bestätigte Buchungen, Transfers eingeschlossen), die früheste zuerst, über alle Seiten hinweg; Fahrzeuge ohne anstehende Buchung folgen nach Namen.
 
 **Zellenfarben (Legende):**
 - <span style={{color: '#f0c33c'}}>●</span> **Ausstehend**
@@ -232,6 +232,7 @@ Buchungslisten und Widgets zeigen die WooCommerce-Bestellnummer, wenn die WooCom
 ### Änderungsprotokoll
 | Datum | Version | Hinweis |
 | :--- | :--- | :--- |
+| 02.12.2026 | 6.5.1 | Der Kalender sortiert nach der nächsten Abholung; die Spalten ID, Typ und Anzahlung sind standardmäßig ausgeblendet; durchgestrichener Restbetrag. |
 | 01.12.2026 | 6.5.0 | Online-Restzahlung in der Bearbeitungsansicht (Ohne Erstattung stornieren, ausgeblendete Buttons), Fahrzeugwechsel während einer laufenden Zahlung, Neuberechnung bei Preisen ohne Steuer, Regel für Restzahlungsbestellungen und der Button Export (Pro). |
 | 18.11.2026 | 6.4.0 | Karten, Filter und Flottenkalender der Buchungsliste; Aufbau der Ansichten Neue Buchung und Bearbeiten; Box Zahlungsverwaltung mit Verlauf; Regeln für die Neuberechnung; Stornierung und Erstattung aus der Bearbeitungsansicht; Bestätigung der manuellen Auszahlung; manuelle Offline-Buchungen werden nicht mehr automatisch storniert. |
 | 23.04.2026 | 4.27.2 | Dokumentation mit der aktuellen Plugin-Version synchronisiert. |

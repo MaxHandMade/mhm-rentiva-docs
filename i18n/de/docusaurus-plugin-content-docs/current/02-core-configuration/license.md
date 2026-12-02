@@ -22,6 +22,12 @@ Um an einer lokalen oder Staging-Kopie zu arbeiten, aktivierst du deine Lizenz d
 
 ---
 
+## 🔁 Die Websiteprüfung bei der Aktivierung
+
+Wenn du einen Schlüssel aktivierst, fragt der Lizenzserver bei deiner Website nach, ob die Anfrage wirklich von ihr stammt. Die Website antwortet nur mit ihrem Site-Hash. Die Konstante `MHM_RENTIVA_LICENSE_PING_SECRET` wird nicht mehr gelesen; du kannst sie aus der `wp-config.php` entfernen, sie dort zu lassen bewirkt nichts.
+
+---
+
 ## 🟢 Lizenzstatus & Aktivierung
 
 **Rentiva > Lizenz** ist ein einziger Bildschirm, der immer den Zustand deiner Lizenz anzeigt – von der ersten Aktivierung bis zu einem abgelaufenen Schlüssel. Der vollständige Schlüssel wird nie ausgegeben: Er wird maskiert angezeigt und nach der Aktivierung nicht mehr vollständig dargestellt.
@@ -86,6 +92,7 @@ Wenn die Lizenz länger als sieben Tage nicht verifiziert werden kann, pausiert 
 ### Änderungsprotokoll
 | Datum | Version | Hinweis |
 | :--- | :--- | :--- |
+| 02.12.2026 | Pro 6.7.1 | Die Websiteprüfung bei der Aktivierung antwortet nur mit dem Site-Hash; die Konstante PING_SECRET wird nicht mehr gelesen. |
 | 01.12.2026 | Pro 6.7.0 | Lizenzbildschirm neu gestaltet: maskierter Schlüssel, eine Karte pro Zustand in fester Reihenfolge, eine klare Meldung nach dem Offline-Kulanzzeitraum und ein Layout, das auf ein Smartphone passt. |
 | 19.11.2026 | Pro 6.5.1 | Pause nach sieben Tagen ohne verifizierte Lizenz und Wiederherstellung ohne erneute Aktivierung dokumentiert. |
 | 18.11.2026 | 6.4.0 / Pro 6.5.0 | Verlängerungserinnerung, Sieben-Tage-Frist bei Problemen mit dem Lizenzserver und die Aufteilung von Datenschutz / DSGVO zwischen Lite und Pro dokumentiert. |

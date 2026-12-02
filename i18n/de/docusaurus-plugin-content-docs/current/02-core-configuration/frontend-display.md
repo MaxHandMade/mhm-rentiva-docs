@@ -42,7 +42,7 @@ Farben richten sich jetzt automatisch nach deiner Website. In früheren Versione
 :::
 
 ### Für Entwickler
-Über drei Filter kann ein Theme oder ein eigenes Plugin mitwirken. `mhmrentiva_accent_color` erhält die Hex-Farbe und die Quell-ID und gibt die endgültige Farbe zurück (er hat das letzte Wort, selbst im Modus „Eigene Farbe“, und die Quellzeile lautet dann „Entwickler-Filter“). `mhmrentiva_accent_sources` ändert die geordnete Liste der automatischen Quellen, und `mhmrentiva_theme_adapters` fügt Unterstützung für ein weiteres Theme hinzu.
+Über drei Filter kann ein Theme oder ein eigenes Plugin mitwirken. `mhmrentiva_accent_color` erhält die Hex-Farbe und die Quell-ID und gibt die endgültige Farbe zurück (er hat das letzte Wort, selbst im Modus „Eigene Farbe“, und die Quellzeile lautet dann „Entwickler-Filter“). `mhmrentiva_accent_sources` ändert die geordnete Liste der automatischen Quellen, und `mhmrentiva_theme_adapters` fügt Unterstützung für ein weiteres Theme hinzu. Auf einer Zahlungsseite, deren Warenkorb eine Miete und andere Produkte enthält, sind die Akzent-Tokens `--rvs-*` auf `#payment` deklariert; ein Theme liest sie auf `#payment` oder darunter.
 
 ---
 
@@ -97,6 +97,7 @@ Wenn du diese Felder leer lässt, durchsucht das System automatisch die Datenban
 ### Änderungsprotokoll
 | Datum | Version | Hinweis |
 | :--- | :--- | :--- |
+| 02.12.2026 | 6.5.1 | Akzent-Tokens auf #payment bei gemischtem Warenkorb. |
 | 18.11.2026 | 6.4.0 | Abschnitt „Farben“ hinzugefügt (automatische Website-Farbe, eigene Farbe, Hinweise, Filter). |
 | 23.04.2026 | 4.27.2 | Englische Übersetzung hinzugefügt. |
 | 27.03.2026 | 4.22.1 | Hinweis zur Entfernung ungenutzter Anzeigeeinstellungen (`show_images`, `show_features`, `show_availability`) hinzugefügt. |

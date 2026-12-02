@@ -49,6 +49,8 @@ Aşağıdaki parametreler kısa kod içerisinde kullanılabilir:
 | `show_thread_preview` | `0` | `1`, her konunun altında son mesajın ilk sözcüklerini gösterir. |
 | `class` | `(boş)` | Modüle kendi CSS sınıfınızı ekler. |
 
+**Gezinmeyi gizle** seçeneği artık düzenleyicilerde sunulmuyor. WooCommerce etkinken (Rentiva onu gerektirir) hiçbir zaman etkisi olmadı; bu yüzden hâlâ taşıyan sayfalar aynı görünür.
+
 ## Müşterinin gördükleri
 
 - **Liste ve yazışma** yan yana durur; telefonda müşteri birini görür. Her satır yazışmanın kiminle olduğunu, konuyu, en son ne zaman hareket ettiğini ve bir etiketi (örneğin **Yeni yanıt**, **Yanıt bekliyor**, **Cevaplandı** ya da **Kapalı**) gösterir. **Tümü**, **Bayiler** ve **Site yönetimi** süzgeçleri listeyi daraltır.
@@ -82,5 +84,6 @@ Aşağıdaki parametreler kısa kod içerisinde kullanılabilir:
 ## Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 |---|---|---|
+| 02.12.2026 | Pro 6.7.1 | Gezinmeyi gizle seçeneği düzenleyicilerden kaldırıldı (etkisi yoktu). |
 | 01.12.2026 | Pro 6.7.0 | Ekran yeniden yapıldı: liste ve yazışma yan yana, yeni mesaj ve bayiye soru formları, bildirim, sınırlar. `hide_nav` ve `show_thread_preview` parametreleri belgelendi. |
 | 19.03.2026 | 4.21.0-docs | Sayfa alfabetik olarak sıralandı ve görsel yer tutucusu eklendi. |

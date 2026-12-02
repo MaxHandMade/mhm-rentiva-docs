@@ -92,6 +92,12 @@ Rezervasyon, oluşturulduğu politikayı kaydeder; bu yüzden ayarın (ya da bu 
 
 Kilit zamanında alınamazsa rezervasyon meşgul olarak bildirilir.
 
+### Araç kartları
+
+| Süzgeç | Değer ve bağımsız değişkenler | Ne zaman çalışır |
+| :--- | :--- | :--- |
+| `mhmrentiva_vehicle_card_dealer_line` | `string $html`, `int $vehicle_id`. Varsayılan olarak boştur. | Kiralık bir araç kartı çizilirken, iki kart şablonunda da. İşaretleme, `wp_kses_post()` süzgecinden geçtikten sonra aracın başlığının altına yazdırılır. |
+
 ---
 
 ## 📐 Bilinmesi Gereken Değişiklikler
@@ -110,4 +116,5 @@ Kilit zamanında alınamazsa rezervasyon meşgul olarak bildirilir.
 ### Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
+| 02.12.2026 | 6.5.1 | Yeni süzgeç `mhmrentiva_vehicle_card_dealer_line`. |
 | 01.12.2026 | 6.5.0 | Sayfa; rezervasyon kutusu, rezervasyon ayrıntısı, Hesabım, yanıt bağlantısı, e-posta düzeni, kalan ödeme ve rezervasyon kilidi kancalarıyla oluşturuldu. |

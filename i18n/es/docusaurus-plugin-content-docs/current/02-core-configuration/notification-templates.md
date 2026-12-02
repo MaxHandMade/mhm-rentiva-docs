@@ -31,6 +31,7 @@ Mensajes principales relacionados con el proceso de alquiler del cliente. Cada u
 - **Correo de aviso al administrador:** la alerta que recibes cuando llega una nueva reserva (tú eliges la dirección del destinatario).
 - **Correo de cancelación automática:** se envía cuando vence el plazo de pago.
 - **Correo de cancelación manual:** se envía cuando el personal cancela una reserva.
+- **Correo de cancelación para ti:** la copia del correo de cancelación que recibe el administrador tiene su propio texto, redactado para ti y no con las palabras dirigidas al cliente.
 - **Correo de recordatorio de recogida:** se envía poco antes de la recogida; indica la recogida y la devolución.
 - **Correo de bienvenida al cliente:** se envía después de la primera reserva del cliente.
 - **Correos del pago restante:** cuatro correos al cliente para el pago en línea del importe restante (consulta [Pago restante](./payments.md#remaining-payment)). Cada uno solo tiene un interruptor **Activado**; su texto no se edita aquí.
@@ -111,6 +112,7 @@ En la pantalla de edición de una reserva, la caja **Enviar correo electrónico 
 ### Registro de cambios
 | Fecha | Versión | Nota |
 | :--- | :--- | :--- |
+| 02.12.2026 | 6.5.1 | La copia del correo de cancelación para el administrador tiene su propio texto. |
 | 01.12.2026 | 6.5.0 | Se añaden los cuatro correos del pago restante, las cajas y botones en las plantillas y la lista de marcadores para vendedores. |
 | 18.11.2026 | 6.4.0 | Se documentan los tipos de plantilla, las etiquetas de fecha y hora, `{salutation_name}`, el asunto «Reserva recibida» de las nuevas reservas, los correos de reembolso para reembolsos a mano y la caja «Enviar correo electrónico al cliente». |
 | 23.04.2026 | 4.27.2 | Se añade la traducción al inglés. |

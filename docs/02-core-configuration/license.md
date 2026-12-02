@@ -22,6 +22,12 @@ To work on a local or staging copy, activate your license there as you would on 
 
 ---
 
+## 🔁 The Site Check During Activation
+
+When you activate a key, the license server checks back with your site to confirm that the request really came from it. The site answers with its site hash only. The `MHM_RENTIVA_LICENSE_PING_SECRET` constant is no longer read, so you can remove it from `wp-config.php`; leaving it there does nothing.
+
+---
+
 ## 🟢 License Status & Activation
 
 **Rentiva > License** is one screen that always shows the state of your license, from the first activation to an expired key. It never prints the full key: the key is shown masked and is not displayed in full again after you activate it.
@@ -86,6 +92,7 @@ When the license cannot be verified for more than seven days, Pro pauses instead
 ### Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
+| 02.12.2026 | Pro 6.7.1 | The activation site check answers with the site hash only; PING_SECRET constant no longer read. |
 | 01.12.2026 | Pro 6.7.0 | The License screen redesigned: masked key, one card per state in a fixed order, a clear message after the offline grace period, and a layout that fits a phone. |
 | 19.11.2026 | Pro 6.5.1 | Pause after seven days without a verified license, and recovery without activating again, documented. |
 | 18.11.2026 | 6.4.0 / Pro 6.5.0 | Renewal reminder, seven-day allowance during license server problems and the Privacy / GDPR split between Lite and Pro documented. |

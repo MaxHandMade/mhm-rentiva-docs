@@ -53,7 +53,7 @@ Los vendedores no pueden acceder a los vehículos ni a las reservas de otros ven
 
 Los datos de los solicitantes se guardan como registros `mhmrentiva_vendor_app`: `Pending` → `Approved` / `Rejected`. El formulario, los documentos y el acuerdo se describen en [Alta de vendedores](/docs/vendor/onboarding).
 
-Pestaña **Solicitudes pendientes**: abre una solicitud para leerla, ver los documentos (cada apertura queda registrada) y aprobarla o rechazarla. Al aprobarla, el usuario recibe el rol `rentiva_vendor`, los datos de la solicitud se copian a su perfil y se envía un correo electrónico de bienvenida.
+Pestaña **Solicitudes pendientes**: abre una solicitud para leerla, ver los documentos (cada apertura queda registrada) y aprobarla o rechazarla. Al aprobarla, el usuario recibe el rol `rentiva_vendor`, los datos de la solicitud se copian a su perfil y se envía un correo electrónico de bienvenida. La aprobación también da al vendedor su dirección de perfil público, de modo que la tarjeta del directorio enlaza con su página. Un vendedor que has aprobado o reactivado conserva el rol de vendedor cuando un administrador guarda su perfil de usuario.
 
 ---
 
@@ -125,7 +125,7 @@ En una reserva cuyo resto se paga en la recogida, la página muestra **A pagar e
 - **Tarjetas de saldo:** **Saldo disponible**, **Pendiente (en compensación)** y **Total abonado**. Un saldo negativo se explica en la tarjeta: los reembolsos o las penalizaciones han superado las ganancias compensadas, y las próximas ganancias cubren la diferencia antes de que se pueda solicitar un pago. Los importes en otra moneda se muestran por separado y no forman parte de las solicitudes de pago.
 - **Solicitar un pago:** el vendedor introduce un importe. El formulario muestra el importe mínimo de pago, el IBAN enmascarado al que se envía el pago y un enlace **Cambiar el IBAN**. Cuando no hay un IBAN utilizable o el saldo está por debajo del mínimo, el formulario se sustituye por el motivo. Mientras haya una solicitud abierta, la tarjeta **Solicitud de pago pendiente** sustituye al formulario: un vendedor solo puede tener una solicitud abierta a la vez.
 - **Tus solicitudes de pago:** solicitud, último cambio, importe, estado y **Recibo**, con tu motivo de rechazo cuando se ha rechazado una solicitud. Un recibo no es una factura.
-- **Movimientos de la cuenta:** 20 por página, con fecha, descripción (pedido, vehículo, tipo), **Bruto**, **Comisión**, **Neto** y estado. Un abono cuyo pedido ya no está pagado aparece como **En espera** (consulta [La comisión y el resto](#commission-and-the-remainder)).
+- **Movimientos de la cuenta:** 20 por página, con fecha, descripción (pedido, vehículo, tipo), **Bruto**, **Comisión**, **Neto** y estado. Un abono cuyo pedido ya no está pagado aparece como **En espera** (consulta [La comisión y el resto](#commission-and-the-remainder)). La columna **Estado** se muestra en el idioma del sitio.
 
 #### Puntuación de confianza
 La puntuación va de 0 a 100 y se recalcula cada día. La página muestra la **Insignia de vendedor verificado** (con cada condición marcada como *cumplida* o *aún no cumplida*), una tabla que explica la puntuación línea por línea, los **Avisos del sitio** que se descuentan de ella, las normas para pausar, retirar y cancelar, y el **Historial de puntuación y penalizaciones**. En el historial, una penalización cobrada tiene un botón **Recurrir la penalización**; un recurso abierto muestra su estado. **Escribir al administrador** abre un mensaje libre dirigido a ti.
@@ -157,7 +157,7 @@ La página del vendedor muestra:
 - **Comisión:** la tasa vigente y su origen, y el campo **Tasa del vendedor** (consulta [Tasas de comisión](/docs/vendor/commission-rates)).
 - **Estado:** el estado, **Suspender vendedor** / **Reactivar vendedor** y **Avisar al vendedor**.
 - **Contacto** y **Ciudad de servicio** (puedes cambiar la ciudad), **Datos de pago y fiscales** (el IBAN aparece enmascarado; **Mostrar** lo revela y la consulta queda registrada; **Restablecer el IBAN** lo elimina para que el vendedor introduzca uno nuevo).
-- **Solicitud:** fechas, quién la aprobó, la aceptación del acuerdo y los **Documentos** (cada apertura queda registrada).
+- **Solicitud:** fechas, quién la aprobó, la aceptación del acuerdo y los **Documentos** (cada apertura queda registrada). **Acuerdo aceptado** muestra la hora en la zona horaria del sitio.
 - **Avisos**, **Historial de fiabilidad y penalizaciones**, **Historial de pagos al vendedor** y la lista de **Vehículos**.
 
 ### Suspender y reactivar
@@ -335,6 +335,7 @@ Un vendedor ve una pestaña **Panel del vendedor** en Mi cuenta; abre la página
 ## Registro de cambios
 | Fecha | Versión | Nota |
 | :--- | :--- | :--- |
+| 02.12.2026 | Pro 6.7.1 | La aprobación da la dirección de perfil; el rol de vendedor sobrevive al guardar el perfil; columna Estado y hora del acuerdo localizadas. |
 | 01.12.2026 | Pro 6.7.0 | Panel del vendedor rediseñado (resumen, anuncios, reservas, ganancias y pagos, puntuación de confianza, mensajes, perfil), avisos del sitio, Cancelar y bloquear y la pestaña Bloqueados, normas de suspensión y reactivación, resto siempre en línea en los vehículos de vendedores, comisión retenida. |
 | 07.05.2026 | 4.43.0 | Acción para levantar la suspensión. |
 | 06.05.2026 | 4.40.0 | Pantalla Gestión de vendedores de una sola página en React. |

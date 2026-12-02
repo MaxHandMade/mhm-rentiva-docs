@@ -58,6 +58,7 @@ Aşağıdaki parametreler kısa kod içerisinde kullanılabilir:
 Arama formundaki alanların zorunluluk davranışı sekmeye göre farklılık gösterir:
 
 - **Kiralama (Rental) sekmesi:** Alan zorunluluğu `mhmrentiva_fields_required` genel ayarina bağlı olarak koşullu çalışır. Varsayılan değer `0` (zorunlu değil).
+- **Kiralama günü:** arama çubuğu, sabit 3 gün yerine rezervasyon ayarlarındaki **Varsayılan kiralama günleri** ile açılır (en az kiralama süresinin altına inmez). Araç sayfasındaki rezervasyon kartı da bunu izler.
 - **Transfer sekmesi:** Transfer alanları (`origin_id`, `destination_id`, `date`, `luggage_count`, `luggage_large`) her zaman zorunludur (hardcoded `required`). Transfer rota-bazli bir servis olduğu için bu alanlar bos birakilamaz.
 
 :::tip Ayar Yönetimi
@@ -90,6 +91,7 @@ Ziyaretçi teslimden önce bir dönüş tarihi ya da geçmişte kalmış bir tes
 ## Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 |---|---|---|
+| 02.12.2026 | 6.5.1 | Arama çubuğu Varsayılan kiralama günleri ile açılır. |
 | 18.11.2026 | 6.4.0 | Rezerve edilemeyen tarihler notu eklendi. |
 | 11.10.2026 | 6.2.0 | `filter_categories` ve `layout` kaldırıldı: 6.2.0 bunları artık okumuyor. `layout` yerine `search_layout="vertical"` kullanın. |
 | 27.03.2026 | 4.22.1 | `location_required` parametresi eklendi. Alan zorunluluğu (fields_required) davranışı belgelendi: rental koşullu, transfer daima zorunlu. |

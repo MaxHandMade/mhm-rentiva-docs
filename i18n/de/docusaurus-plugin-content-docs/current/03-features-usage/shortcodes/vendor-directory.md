@@ -121,7 +121,7 @@ Absteigend nach Bewertung ist der Standard, weil so die stärksten Anbieter zuer
 
 ## Was das Verzeichnis anzeigt
 
-Jede Karte zeigt das Foto des Anbieters, Name, Stadt und Anzahl der Fahrzeuge, das Kennzeichen **Verifizierter Anbieter** oder **Neuer Anbieter**, die Bewertung mit der Anzahl der Rezensionen sowie **Profil ansehen →**. Unter dem Raster erklärt ein Hinweis das Abzeichen: *Das Abzeichen „Verifizierter Anbieter“ erhalten Unternehmen, die seit mindestens N Tagen Anbieter sind, einen Vertrauenswert von mindestens N und mindestens N abgeschlossene Mieten haben; die übrigen werden als „Neuer Anbieter“ angezeigt* (Standardwerte 180 Tage, 80 und 10; festlegen kannst du sie unter **Einstellungen > Anbieter-Marktplatz**). Ein Anbieter benötigt eine öffentliche Profiladresse, um verlinkt zu werden; ein Anbieter ohne diese wird als einfache Karte angezeigt.
+Jede Karte zeigt das Foto des Anbieters, Name, Stadt und Anzahl der Fahrzeuge, das Kennzeichen **Verifizierter Anbieter** oder **Neuer Anbieter**, die Bewertung mit der Anzahl der Rezensionen sowie **Profil ansehen →**. Unter dem Raster erklärt ein Hinweis das Abzeichen: *Das Abzeichen „Verifizierter Anbieter“ erhalten Unternehmen, die seit mindestens N Tagen Anbieter sind, einen Vertrauenswert von mindestens N und mindestens N abgeschlossene Mieten haben; die übrigen werden als „Neuer Anbieter“ angezeigt* (Standardwerte 180 Tage, 80 und 10; festlegen kannst du sie unter **Einstellungen > Anbieter-Marktplatz**). Ein Anbieter benötigt eine öffentliche Profiladresse, um verlinkt zu werden; ein Anbieter ohne diese wird als einfache Karte angezeigt. Der Anbieter erhält diese Adresse, wenn du seine Bewerbung freigibst.
 
 ## Seitennummerierung
 

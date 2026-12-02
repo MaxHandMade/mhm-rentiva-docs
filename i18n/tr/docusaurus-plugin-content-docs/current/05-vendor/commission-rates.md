@@ -37,6 +37,8 @@ Bir bayinin aracına yapılan ödenmiş her rezervasyon, rezervasyonu kimin açt
 
 :::tip "Boş" ne anlama gelir?
 Araç veya Bayi Geçersiz Kılma alanını boş bırakmak "**%0 komisyon**" anlamına GELMEZ — "burada geçersiz kılma yok, bir alt katmana bak" anlamına gelir. Gerçek bir `0` değeri ise bilinçli bir geçersiz kılmadır (o araç/bayi için %0 komisyon).
+
+"Bayi komisyonları kaydedilmiyor: platform komisyon oranı tanımlı değil." uyarısı, bayisi olmayan sitede gizlenir.
 :::
 
 ---
@@ -109,6 +111,7 @@ Ne araçta ne de bayide geçersiz kılma olmasaydı ve bayinin 30 günlük onayl
 ## Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
+| 02.12.2026 | Pro 6.7.1 | Kaydedilmeyen bayi komisyonları uyarısı bayisi olmayan sitede gizlenir. |
 | 01.12.2026 | Pro 6.7.0 | Komisyon, ödenen her sipariş için sipariş İşleniyor olunca yazılır (kapıda ödeme: Tamamlandı). Bayiye özel oran alanı bayinin Komisyon kartındadır; araç başına oran belirleyen ekran yoktur. |
 | 18.11.2026 | Pro 6.5.0 | Kredi, rezerve edilen aracın sahibi olan bayiye yazılır; sitenin kendi araçları komisyon yazmaz. |
 | 07.07.2026 | Yayınlanmadı | İlk sürüm — Araç Geçersiz Kılma, Bayi Geçersiz Kılma ve Hacim İndirimi Kademesi admin ekranlarını belgeler. |

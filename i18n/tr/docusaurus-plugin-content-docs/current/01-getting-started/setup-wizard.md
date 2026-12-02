@@ -30,6 +30,7 @@ Kurulum Sihirbazı 5 adımdan oluşur:
 ### 2. Gerekli sayfalar
 Eklenti; araç arama, listeleme, ayrıntı ve rezervasyon gibi özellikler için özel sayfalara ihtiyaç duyar.
 - **Tek tıkla** (**Eksik sayfaları oluştur**) gerekli tüm sayfaları kısa kodlarıyla birlikte otomatik oluşturabilirsiniz. Toplam **6 gerekli sayfa** denetlenir: Rezervasyon formu, Araç arama, Arama sonuçları, Araç ayrıntıları, Araç listesi ve İletişim formu.
+- Sayfa tablosu, var olan bir sayfanın gerçek adresini gösterir; eksik bir sayfa için **Eksik sayfaları oluştur** düğmesinin oluşturacağı adresi, yani sayfa adını site dilinde gösterir (adres doluysa sonuna bir sayı eklenir). Kalıcı bağlantıları Düz olan sitede tablo bunun yerine `?page_id=` bağlantılarını gösterir. Oluşturduğu sayfalar geniş sayfa düzenini kullanır.
 - Bu sayfalar zaten varsa sihirbaz bunları algılar ve "Mevcut" olarak işaretler.
 - **Not:** Araç Izgarası (`rentiva_vehicles_grid`) ve Araç Karşılaştırma (`rentiva_vehicle_comparison`) sayfaları isteğe bağlıdır ve sihirbaz tarafından zorunlu tutulmaz.
 
@@ -89,6 +90,7 @@ $is_completed = get_option('mhmrentiva_setup_completed'); // '1' ise tamamlanmı
 ### Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
+| 02.12.2026 | 6.5.1 | Önerilen sayfa adresleri gerçek adreslerdir; oluşturulan sayfalar geniş düzeni kullanır. |
 | 18.11.2026 | 6.4.0 | Numaralı adımlarla yeni görünüm; Ön yüz ve görünüm adımına ana renk eklendi; araç kartı kutuları kaldırıldı; adımlar eklentideki haliyle listelendi (lisans adımı yok). |
 | 27.03.2026 | 4.22.1 | Zorunlu sayfa listesi güncellendi: `rentiva_vehicle_details` eklendi, `rentiva_vehicles_grid` ve `rentiva_vehicle_comparison` kaldırıldı (opsiyonel). 7 -> 6 sayfa. |
 | 18.03.2026 | 4.21.2 | İçerik hibrit modele (kullanıcı + teknik) göre güncellendi. |

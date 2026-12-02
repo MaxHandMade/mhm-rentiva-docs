@@ -22,6 +22,12 @@ Yerel ya da staging kopyada çalışmak için lisansınızı orada da normal şe
 
 ---
 
+## 🔁 Etkinleştirme Sırasında Site Denetimi
+
+Bir anahtarı etkinleştirdiğinizde lisans sunucusu, isteğin gerçekten sitenizden geldiğini doğrulamak için siteye geri döner. Site yalnızca site karmasıyla yanıt verir. `MHM_RENTIVA_LICENSE_PING_SECRET` sabiti artık okunmaz; bu yüzden onu `wp-config.php` dosyasından kaldırabilirsiniz, orada kalması bir şey değiştirmez.
+
+---
+
 ## 🟢 Lisans Durumu ve Etkinleştirme
 
 **MHM Rentiva > Lisans**, ilk etkinleştirmeden süresi dolmuş bir anahtara kadar lisansınızın durumunu her zaman gösteren tek bir ekrandır. Tam anahtarı hiçbir yerde yazdırmaz: anahtar maskeli gösterilir ve etkinleştirdikten sonra bir daha tam olarak görünmez.
@@ -86,6 +92,7 @@ Lisans yedi günden uzun süre doğrulanamazsa Pro sitenin etkinleştirmesini si
 ### Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
+| 02.12.2026 | Pro 6.7.1 | Etkinleştirme sırasındaki site denetimi yalnızca site karmasıyla yanıt verir; PING_SECRET sabiti artık okunmaz. |
 | 01.12.2026 | Pro 6.7.0 | Lisans ekranı yeniden tasarlandı: maskeli anahtar, sabit sırada her durum için bir kart, çevrim dışı ek süreden sonra açık bir ileti ve telefona sığan düzen. |
 | 19.11.2026 | Pro 6.5.1 | Lisans yedi günden uzun doğrulanamadığında duraklama ve yeniden etkinleştirmeden geri gelme belgelendi. |
 | 18.11.2026 | 6.4.0 / Pro 6.5.0 | Yenileme hatırlatması, lisans sunucusu sorunlarında yedi günlük ek süre ve Gizlilik / KVKK'nın Lite ile Pro arasındaki ayrımı belgelendi. |

@@ -28,7 +28,7 @@ This page documents the `[rentiva_vendor_ledger]` shortcode — the vendor-side 
 
 ## What this shortcode is
 
-`[rentiva_vendor_ledger]` renders the vendor's financial transaction history — credits earned per booking, refunds reversed, and payouts disbursed — backed by the central `Ledger` service. Each row shows transaction type, related booking (when applicable), amount (formatted via WooCommerce currency settings), and timestamp.
+`[rentiva_vendor_ledger]` renders the vendor's financial transaction history — credits earned per booking, refunds reversed, and payouts disbursed — backed by the central `Ledger` service. Each row shows transaction type, related booking (when applicable), amount (formatted via WooCommerce currency settings), and timestamp. The **Status** column is shown in the site's language.
 
 This is the **transparent record** behind the vendor's earnings number on the dashboard. When a customer books and pays for one of the vendor's vehicles, a credit entry lands here automatically; the credit always goes to the vendor who owns the vehicle. When admin processes a payout, a corresponding debit lands here. When a booking is refunded, a reverse entry is written against the vendor whose credit it reverses, so the ledger never goes out of balance. A refund of an order that was never paid writes nothing until the order is paid (then the credit and the refund are written together), and the site's own vehicles write no rows.
 
@@ -102,5 +102,6 @@ The customer-side equivalent for transaction history is `[rentiva_payment_histor
 ## Changelog
 | Date | Version | Note |
 |---|---|---|
+| 02.12.2026 | Pro 6.7.1 | The Status column is translated. |
 | 01.12.2026 | Pro 6.7.0 | Commission written per paid order at Processing; held credits; the shortcode is no longer part of the vendor panel. |
 | 18.11.2026 | Pro 6.5.0 | Credit goes to the owner of the rented vehicle; refunds follow the original credit; sources corrected. |

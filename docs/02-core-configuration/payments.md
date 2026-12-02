@@ -32,6 +32,8 @@ The cart and payment pages show the booking steps and a summary of the rental (v
 | Booking summary | **Due at pickup** | The remaining amount paid when the vehicle is handed over. When the remaining amount is paid online, this row reads, for example, **Online by 24 December 2026 10:00** instead. |
 | Thank-you page | **Deposit paid** / **Deposit to send** | The deposit row follows how the money stands: payment received, or bank transfer still to be sent. |
 
+When the cart holds a rental together with other products, the payment options on the payment page use the accent colour of the deposit card. Theme developers: in that case the `--rvs-*` accent tokens are declared on `#payment`, so a theme reads them on `#payment` or on an element below it.
+
 ### 3. Classic Cart Page
 
 When the cart holds a rental, Rentiva shows WooCommerce's **classic** cart and payment pages even if your pages use the Cart or Checkout block, so that the booking steps, the deposit and the remaining amount are shown. A cart with only shop products keeps the Cart block, and an order without a booking still uses the Checkout block.
@@ -180,6 +182,7 @@ All WooCommerce-compatible plugins work with Rentiva. The most commonly used:
 ### Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
+| 02.12.2026 | 6.5.1 | Payment options of a mixed cart use the deposit card's accent colour. |
 | 01.12.2026 | 6.5.0 | Remaining payment setting (At pickup or Online), what happens at the deadline, paid-alone rule, declined card, vehicle move and tax notes added. |
 | 18.11.2026 | 6.4.0 | Classic cart page setting, payment page labels, cash on delivery rule, guest account offer and bank transfer card added. |
 | 23.04.2026 | 4.27.2 | English translation added. |

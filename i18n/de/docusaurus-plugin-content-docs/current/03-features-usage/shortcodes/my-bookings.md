@@ -43,6 +43,8 @@ Folgende Parameter stehen im Shortcode zur Verfügung:
 | `order` | `DESC` | Steuert die **allgemeine** Sortierrichtung des Moduls. |
 | `hide_nav` | `false` | Sichtbarkeitsschalter. `1` (an) oder `0` (aus). |
 
+Die Optionen **Navigation ausblenden** und **Fahrzeugbild anzeigen** werden in den Editoren nicht mehr angeboten. Bei aktivem WooCommerce (Rentiva setzt es voraus) hatten sie nie eine Wirkung, daher sehen Seiten, die sie noch enthalten, unverändert aus.
+
 
 ## Die Seite „Mein Konto“ {#my-account-page}
 
@@ -78,6 +80,7 @@ Die Bildschirme für Buchungen, Favoriten, Zahlungen und Nachrichten befinden si
 ## Änderungsprotokoll
 | Datum | Version | Hinweis |
 |---|---|---|
+| 02.12.2026 | 6.5.1 | Navigation ausblenden und Fahrzeugbild anzeigen wurden aus den Editoren entfernt (ohne Wirkung). |
 | 01.12.2026 | 6.5.0 | Menü „Mein Konto“ als Tab-Reihe mit einem Menü „Mehr“; Start und Ziel des Transfers in den Buchungsdetails; Zeilen zur Restzahlung. |
 | 11.10.2026 | 6.2.0 | `orderby` entfernt: 6.2.0 liest es nicht mehr aus. |
 | 23.04.2026 | 4.27.2 | Englische Übersetzung hinzugefügt. |

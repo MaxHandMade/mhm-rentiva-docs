@@ -77,6 +77,9 @@ As of v4.22.1, the location filter uses **checkboxes** instead of radio buttons.
 ## Vehicle cards and date problems
 
 - **Required services in the total:** when the page is opened with dates (for example from a search), each card shows the total for the period. If you marked some additional services as required, a line under the total names them, for example "Required service included: Full insurance 25" (several services are listed with commas and one combined amount; a per-day service is multiplied by the number of days). A card without dates shows the daily price and no such line.
+- **Daily price with dates:** when dates are chosen, the daily price on a card comes from the same calculation as the total, so season and weekend rates show in both.
+- **Dealer line (Pro):** under the title of a rental vehicle that belongs to a vendor, the card shows a **Dealer** tag, the vendor's name (a link to the vendor's profile) and the rating when there is one. Developers can print their own line there with the `mhmrentiva_vehicle_card_dealer_line` filter (see [Hooks and Filters](../../04-developer/core/hooks-and-filters.md)).
+- **Block editor preview:** the preview of search results in the block editor no longer shows the comparison bar.
 - **Price and button layout:** the card's own width decides the layout. In a narrow card (for example featured vehicles on the home page, or a three-column vehicles page) the price sits above the **Make Booking** button; in a wide card (for example dated search results) they sit side by side. Cards in the same row always look the same.
 - **Number format:** mileage and engine size follow the page language: English "18,500 km" and "1.6 L", Turkish "18.500 km" and "1,6 L".
 
@@ -96,6 +99,7 @@ As of v4.22.1, the location filter uses **checkboxes** instead of radio buttons.
 ## Changelog
 | Date | Version | Note |
 |---|---|---|
+| 02.12.2026 | 6.5.1 | Daily price with dates uses the same calculation as the total; Dealer line (Pro). |
 | 18.11.2026 | 6.4.0 | Required service line, card layout, date problem notice and multilingual filter names. |
 | 11.10.2026 | 6.2.0 | `default_sort` values documented; it replaces `order` / `orderby`, which 6.2.0 no longer reads. |
 | 23.04.2026 | 4.27.2 | English translation added. |

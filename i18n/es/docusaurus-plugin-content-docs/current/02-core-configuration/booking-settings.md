@@ -14,7 +14,7 @@ La pestaña Gestión de reservas es donde configuras las reglas de tiempo del pr
 
 ## 📋 Ajustes básicos de reserva
 
-- **Días de alquiler predeterminados:** La duración de alquiler predeterminada que aparece preseleccionada en el formulario de reserva de la web antes de elegir una fecha (p. ej., 1 día).
+- **Días de alquiler predeterminados:** La duración de alquiler predeterminada que aparece preseleccionada en el formulario de reserva de la web antes de elegir una fecha (p. ej., 1 día). La barra de búsqueda también se abre con este valor (nunca por debajo del alquiler mínimo); antes se abría siempre con 3 días fijos. La tarjeta de reserva de la página del vehículo lo sigue.
 
 ---
 
@@ -82,6 +82,7 @@ Las funciones de «Cancelación automática» y «Correos de recordatorio» requ
 ### Registro de cambios
 | Fecha | Versión | Nota |
 | :--- | :--- | :--- |
+| 02.12.2026 | 6.5.1 | Los días de alquiler predeterminados también rigen la barra de búsqueda y la tarjeta de reserva del vehículo. |
 | 01.12.2026 | 6.5.0 | Se ha añadido el ajuste de pago restante. |
 | 18.11.2026 | 6.4.0 | Se ha añadido la sección de contrato de alquiler. |
 | 23.04.2026 | 4.27.2 | Se ha añadido la traducción al inglés. |

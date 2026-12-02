@@ -58,6 +58,7 @@ Los siguientes parámetros están disponibles dentro del shortcode:
 El comportamiento de los campos obligatorios en el formulario de búsqueda varía según la pestaña:
 
 - **Pestaña de alquiler:** la obligatoriedad de los campos es condicional y depende del ajuste global `mhmrentiva_fields_required`. El valor predeterminado es `0` (no obligatorio).
+- **Días de alquiler:** la barra de búsqueda se abre con los **Días de alquiler predeterminados** de los ajustes de reserva (nunca por debajo del alquiler mínimo), en lugar de 3 días fijos. La tarjeta de reserva de la página del vehículo lo sigue.
 - **Pestaña de transferencia:** los campos de transferencia (`origin_id`, `destination_id`, `date`, `luggage_count`, `luggage_large`) son siempre obligatorios (`required` fijado en el código). Como la transferencia es un servicio basado en rutas, estos campos no pueden dejarse vacíos.
 
 :::tip Gestión de ajustes
@@ -90,6 +91,7 @@ Si un visitante elige una fecha de devolución anterior a la de recogida, o una 
 ## Registro de cambios
 | Fecha | Versión | Nota |
 |---|---|---|
+| 02.12.2026 | 6.5.1 | La barra de búsqueda se abre con los Días de alquiler predeterminados. |
 | 18.11.2026 | 6.4.0 | Añadida una nota sobre las fechas que no se pueden reservar. |
 | 11.10.2026 | 6.2.0 | Eliminados `filter_categories` y `layout`: la versión 6.2.0 ya no los lee. Usa `search_layout="vertical"` en lugar de `layout`. |
 | 23.04.2026 | 4.27.2 | Añadida la traducción al inglés. |
