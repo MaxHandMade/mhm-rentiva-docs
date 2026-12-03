@@ -2,11 +2,101 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://MaxHandMade.github.io/mhm-rentiva-docs/tr/blog</id>
     <title>MHM Rentiva Documentation Blog</title>
-    <updated>2026-12-02T12:30:00.000Z</updated>
+    <updated>2026-12-03T12:30:00.000Z</updated>
     <generator>https://github.com/jpmonette/feed</generator>
     <link rel="alternate" href="https://MaxHandMade.github.io/mhm-rentiva-docs/tr/blog"/>
     <subtitle>MHM Rentiva Documentation Blog</subtitle>
     <icon>https://MaxHandMade.github.io/mhm-rentiva-docs/tr/img/favicon.png</icon>
+    <entry>
+        <title type="html"><![CDATA[Rentiva Pro 6.7.2 — Lisans düşmüşken de kaydedilen bayi komisyonları, bayisinde kalan ödenmiş rezervasyonlar, e-posta ve rapor düzeltmeleri]]></title>
+        <id>https://MaxHandMade.github.io/mhm-rentiva-docs/tr/blog/rentiva-pro-v6.7.2-release</id>
+        <link href="https://MaxHandMade.github.io/mhm-rentiva-docs/tr/blog/rentiva-pro-v6.7.2-release"/>
+        <updated>2026-12-03T12:30:00.000Z</updated>
+        <summary type="html"><![CDATA[6.7.2 bayinin hesabını eksiksiz tutar. Lisansın süresi dolmuşken ya da lisans yenilenirken de komisyonlar kaydedilir, ödenmiş bir rezervasyon bayisinde kalır ve İşleniyor'a geri alınan kapıda ödeme siparişinin komisyonu bekletilir. Pro'nun kayıtlı e-postaları etiket değerlerini düz metin olarak basar, müşteri raporu da her müşteriyi sayar. Önce Rentiva'yı (Lite) 6.5.2'ye, sonra Pro'yu güncelleyin: daha eski bir Lite'ın yanında Pro 6.7.2 bir bildirimle kendini kapatır. Pro bu güncellemede veritabanı adımı çalıştırmaz. Lisanslı sitelerde Eklentiler ekranında Rentiva Pro'nun altında "6.7.2 mevcut" satırı görünür; ZIP'i wpalemi.com hesabınızdan indirip yükleyin.]]></summary>
+        <content type="html"><![CDATA[<p>6.7.2 bayinin hesabını eksiksiz tutar. Lisansın süresi dolmuşken ya da lisans yenilenirken de komisyonlar kaydedilir, ödenmiş bir rezervasyon bayisinde kalır ve İşleniyor'a geri alınan kapıda ödeme siparişinin komisyonu bekletilir. Pro'nun kayıtlı e-postaları etiket değerlerini düz metin olarak basar, müşteri raporu da her müşteriyi sayar. <strong>Önce Rentiva'yı (Lite) 6.5.2'ye, sonra Pro'yu güncelleyin:</strong> daha eski bir Lite'ın yanında Pro 6.7.2 bir bildirimle kendini kapatır. Pro bu güncellemede veritabanı adımı çalıştırmaz. Lisanslı sitelerde Eklentiler ekranında Rentiva Pro'nun altında "6.7.2 mevcut" satırı görünür; ZIP'i wpalemi.com hesabınızdan indirip yükleyin.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="bayi-komisyonları">Bayi komisyonları<a href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-pro-v6.7.2-release#bayi-komisyonlar%C4%B1" class="hash-link" aria-label="Bayi komisyonları doğrudan bağlantı" title="Bayi komisyonları doğrudan bağlantı" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Lisans düşmüşken de kaydedilir.</strong> Pro etkin olduğu sürece krediler, iadeler ve bekletmeler, lisansın süresi dolmuş ya da yenilenmekte olsa da yazılır; böylece lisansı yenilediğinizde bayinin kazancı eksiksizdir. Ödemeler (ödeme talepleri, ekstreler, bakiyenin serbest kalması, bayi paneli) yine lisans ister. Pro devre dışıyken ödenen siparişler kaydedilmez.</li>
+<li class=""><strong>Kalan tutar çevrimiçi kalır:</strong> lisans düşmüşken bayinin aracı kalan tutarı lisanslıyken olduğu gibi çevrimiçi alır.</li>
+<li class=""><strong>Ödenmiş rezervasyon bayisinde kalır.</strong> Para işlenmiş bir rezervasyon aynı bayinin diğer araçlarına taşınabilir, başka bir bayinin aracına taşınamaz: "Ödemesi alınmış bir rezervasyon başka bir bayinin aracına taşınamaz. İptal edip yeni bir rezervasyon oluşturun." Rentiva 6.5.2 gerektirir.</li>
+<li class=""><strong>İşleniyor'a geri alınan kapıda ödeme.</strong> Tamamlandı'dan İşleniyor'a geri alınan siparişin bayi komisyonu bekletilir; sipariş notu komisyonu yalnızca ödeme alındıktan sonra serbest bırakmanızı söyler. Sipariş yeniden tamamlanınca komisyon serbest kalır.</li>
+<li class=""><strong>Bayi paneli:</strong> bekleyen komisyon ödemeden 7 gün sonra serbest kalır; panel önceden kiralama bitince serbest kalacağını söylüyordu.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="güvenlik">Güvenlik<a href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-pro-v6.7.2-release#g%C3%BCvenlik" class="hash-link" aria-label="Güvenlik doğrudan bağlantı" title="Güvenlik doğrudan bağlantı" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Pro'nun kayıtlı e-posta gövdeleri</strong> (bayi, mesaj, ödeme ve araç e-postaları) müşteri adı ya da mesaj gibi etiket değerlerini düz metin olarak basar. Rentiva 6.5.2 gerektirir.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="bayiler-raporlar-ve-lisans-sayfası">Bayiler, raporlar ve Lisans sayfası<a href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-pro-v6.7.2-release#bayiler-raporlar-ve-lisans-sayfas%C4%B1" class="hash-link" aria-label="Bayiler, raporlar ve Lisans sayfası doğrudan bağlantı" title="Bayiler, raporlar ve Lisans sayfası doğrudan bağlantı" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Bayi avatarları:</strong> baş harf avatarı <code>uploads/mhm-rentiva-avatars/</code> altında gerçek bir dosyadır. Oturum açmış bayinin başlıktaki avatarı artık kırık görünmez, bayi vitrininin yapısal verisi de görsel olarak <code>data:</code> adresi taşımaz.</li>
+<li class=""><strong>Müşteri raporu:</strong> 100'den fazla müşterisi olan sitede toplamlar, gruplar ve yeni / yeniden kiralayan sayıları dönemin tüm müşterilerini kapsar. Liste ilk 50 müşteriyi gösterir.</li>
+<li class=""><strong>Lisans sayfası:</strong> <strong>Bu sitede devre dışı bırak</strong> açılınca taşıma kartının metni artık sıkışmaz; onay metnin altında açılır.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="geliştiriciler-için">Geliştiriciler için<a href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-pro-v6.7.2-release#geli%C5%9Ftiriciler-i%C3%A7in" class="hash-link" aria-label="Geliştiriciler için doğrudan bağlantı" title="Geliştiriciler için doğrudan bağlantı" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Süzgeç</strong> <code>mhmrentiva_pro_unpaid_processing_methods( array $methods, WC_Order $order )</code>: <strong>İşleniyor</strong> durumunun paranın henüz alınmadığı anlamına geldiği ödeme yöntemleri (varsayılan <code>cod</code>). Yukarıdaki kapıda ödeme kurallarını izlerler.</li>
+<li class=""><strong>Kaldırıldı:</strong> <code>[rentiva_vendor_bookings]</code> kısa kodunun kullanılmayan <code>hide_nav</code> özniteliği. Onu kullanan sayfalar eskisi gibi görünür.</li>
+</ul>
+<hr>
+<p><strong>Nereden alınır.</strong> Rentiva Pro <a href="https://wpalemi.com/" target="_blank" rel="noopener noreferrer" class="">wpalemi.com</a> hesabınızda. Bir önceki güncelleme <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-pro-v6.7.1-release">Pro 6.7.1 sürüm notlarında</a>.</p>]]></content>
+        <author>
+            <name>MaxHandMade</name>
+            <uri>https://github.com/MaxHandMade</uri>
+        </author>
+        <category label="release" term="release"/>
+        <category label="rentiva" term="rentiva"/>
+        <category label="pro" term="pro"/>
+        <category label="vendor" term="vendor"/>
+        <category label="security" term="security"/>
+        <category label="reports" term="reports"/>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Rentiva 6.5.2 — Düz metin olarak basılan e-posta etiketleri, havale için son ödeme saati ve illere göre gruplanan teslim alma yerleri]]></title>
+        <id>https://MaxHandMade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.5.2-release</id>
+        <link href="https://MaxHandMade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.5.2-release"/>
+        <updated>2026-12-03T12:00:00.000Z</updated>
+        <summary type="html"><![CDATA[6.5.2, bir güvenlik düzeltmesi içeren küçük bir güncelleme. Etiketlerin e-posta gövdesine koyduğu değerler artık düz metin olarak basılıyor; müşteri adına yazılmış bir bağlantı e-postaya bağlantı olarak ulaşmıyor. Havale ile ödeyen müşteri havaleyi en geç ne zaman göndermesi gerektiğini görüyor, arama sonuçlarındaki teslim alma yeri filtresi de konumları illere göre grupluyor. Ayarlanacak bir şey yok, güncellemede veritabanı adımı çalışmaz. Rentiva Pro kullanıyor musunuz? Aynı gün önce Rentiva'yı 6.5.2'ye, sonra Pro'yu 6.7.2'ye güncelleyin.]]></summary>
+        <content type="html"><![CDATA[<p>6.5.2, bir güvenlik düzeltmesi içeren küçük bir güncelleme. Etiketlerin e-posta gövdesine koyduğu değerler artık düz metin olarak basılıyor; müşteri adına yazılmış bir bağlantı e-postaya bağlantı olarak ulaşmıyor. Havale ile ödeyen müşteri havaleyi en geç ne zaman göndermesi gerektiğini görüyor, arama sonuçlarındaki teslim alma yeri filtresi de konumları illere göre grupluyor. Ayarlanacak bir şey yok, güncellemede <strong>veritabanı adımı çalışmaz</strong>. <strong>Rentiva Pro kullanıyor musunuz?</strong> Aynı gün önce Rentiva'yı 6.5.2'ye, sonra Pro'yu 6.7.2'ye güncelleyin.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="güvenlik">Güvenlik<a href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.5.2-release#g%C3%BCvenlik" class="hash-link" aria-label="Güvenlik doğrudan bağlantı" title="Güvenlik doğrudan bağlantı" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>E-posta etiketlerinin değerleri düz metin olarak basılır.</strong> <code>{customer_name}</code> ya da <code>{vehicle_title}</code> gibi bir etiketin e-posta gövdesine koyduğu değer HTML olarak değil metin olarak basılır. Adı <code>url</code> ile biten etiketler (örneğin <code>{my_account_url}</code>) bağlantı adresi olarak süzülür. Konu satırı değişmedi.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="havale">Havale<a href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.5.2-release#havale" class="hash-link" aria-label="Havale doğrudan bağlantı" title="Havale doğrudan bağlantı" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Son ödeme saati.</strong> <strong>Otomatik İptal'i Etkinleştir</strong> açıkken havale ile ödeyen müşteri teşekkür sayfasında saatle birlikte <strong>Son gönderim</strong> satırını ve "Ödeme bu saate kadar onaylanmazsa rezervasyon otomatik olarak iptal edilir." cümlesini görür. Rezervasyon e-postası da aynı bilgiyle, tarih ve saatle biter; gövdesini değiştirmiş olsanız bile.</li>
+<li class=""><strong>Dekont yüklemesi</strong> JPG, PNG ya da PDF kabul eder; en fazla 5 MB (sunucunun yükleme sınırı daha düşükse o). Daha büyük dosyada açık bir mesaj görünür.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="arama-sonuçları">Arama sonuçları<a href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.5.2-release#arama-sonu%C3%A7lar%C4%B1" class="hash-link" aria-label="Arama sonuçları doğrudan bağlantı" title="Arama sonuçları doğrudan bağlantı" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Teslim alma yerleri illere göre gruplanır.</strong> Konumlarınız birden çok ildeyse filtre illeri sayılarıyla listeler, örneğin "Ankara (2)", ve bastığınız ili açar. Seçili konumun ili kendiliğinden açık gelir, ili girilmemiş konumlar en sonda <strong>Diğer</strong> altında yer alır. Tek ili olan sitede liste düz kalır.</li>
+<li class=""><strong>Uzun adlar</strong> onay kutusunu küçültmeden satır kırar, numaralı konumlar doğal sırada görünür (Şube 2, Şube 10'dan önce) ve uzun il adları satır kırar.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="rezervasyonlar-ve-hesabım">Rezervasyonlar ve Hesabım<a href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.5.2-release#rezervasyonlar-ve-hesab%C4%B1m" class="hash-link" aria-label="Rezervasyonlar ve Hesabım doğrudan bağlantı" title="Rezervasyonlar ve Hesabım doğrudan bağlantı" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Kapora alınmadan "Kalan tutarı öde" yok.</strong> Kalan tutar teslimde ödeniyorsa ve kapora henüz alınmadıysa müşteri "Kaporanız henüz alınmadı. Ödeme için sizinle iletişime geçeceğiz." yazısını görür. Kapora kutusundan ödeme bağlantısı göndermeye devam edebilirsiniz.</li>
+<li class=""><strong>Çevrim dışı ödeme</strong>, Ödeme geçmişinde ve rezervasyon e-postalarında ham yöntem anahtarı yerine yöntem olarak gösterilir.</li>
+<li class="">Arama çubuğunun <strong>Varsayılan kiralama günleri</strong> en az ve en çok kiralama günü arasında kalır.</li>
+<li class=""><strong>İadesiz iptal et</strong> sunucuda da bir neden ister.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="geliştiriciler-için">Geliştiriciler için<a href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.5.2-release#geli%C5%9Ftiriciler-i%C3%A7in" class="hash-link" aria-label="Geliştiriciler için doğrudan bağlantı" title="Geliştiriciler için doğrudan bağlantı" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Yeni süzgeç</strong> <code>mhmrentiva_booking_vehicle_move_refusal( string $refusal, int $booking_id, int $from_vehicle, int $to_vehicle )</code>: para işlenmiş bir rezervasyonun başka bir araca taşınmasını reddetmek için bir mesaj döndürün. Rentiva Pro 6.7.2 bunu ödenmiş rezervasyonu bayisinde tutmak için kullanır.</li>
+<li class=""><strong>Yeni süzgeç</strong> <code>mhmrentiva_receipt_max_bytes( int $bytes )</code>: dekont boyut sınırı; varsayılanı 5 MB, hiçbir zaman WordPress'in kendi yükleme sınırını aşmaz.</li>
+</ul>
+<p>Bkz. <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/docs/developer/core/hooks-and-filters">Kancalar ve Süzgeçler</a>.</p>
+<hr>
+<p><strong>Nereden alınır.</strong> Rentiva <a href="https://wordpress.org/plugins/mhm-rentiva/" target="_blank" rel="noopener noreferrer" class="">WordPress.org</a>'da ve GitHub'da <a href="https://github.com/MaxHandMade/mhm-rentiva/releases/tag/v6.5.2" target="_blank" rel="noopener noreferrer" class=""><code>v6.5.2</code></a> olarak yayında. WordPress onu sıradan bir güncelleme olarak sunar. Bir önceki güncelleme <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.5.1-release">6.5.1 sürüm notlarında</a>; değişikliklerin tamamı eklentinin değişiklik günlüğünde.</p>]]></content>
+        <author>
+            <name>MaxHandMade</name>
+            <uri>https://github.com/MaxHandMade</uri>
+        </author>
+        <category label="release" term="release"/>
+        <category label="rentiva" term="rentiva"/>
+        <category label="security" term="security"/>
+        <category label="payments" term="payments"/>
+        <category label="search" term="search"/>
+        <category label="emails" term="emails"/>
+    </entry>
     <entry>
         <title type="html"><![CDATA[Rentiva Pro 6.7.1 — Onaylanan bayilere profil adresi, araç kartlarında bayi ve iadeleri ayrı satırda gösteren ödeme makbuzları]]></title>
         <id>https://MaxHandMade.github.io/mhm-rentiva-docs/tr/blog/rentiva-pro-v6.7.1-release</id>
@@ -994,101 +1084,5 @@
         <category label="rentiva" term="rentiva"/>
         <category label="vehicles" term="vehicles"/>
         <category label="security" term="security"/>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Rentiva 6.1.0 — Ödemesi alınmış bir rezervasyonun iptali artık parayı geri veriyor]]></title>
-        <id>https://MaxHandMade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.1.0-release</id>
-        <link href="https://MaxHandMade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.1.0-release"/>
-        <updated>2026-08-24T20:30:00.000Z</updated>
-        <summary type="html"><![CDATA[Bir müşteri ödeme yapıp sonra iptal ettiğinde, Rentiva rezervasyonu "iade bekliyor" diye işaretliyor ve orada duruyordu. Para hareket etmiyordu. Birinin bunu fark edip elle iade etmesi gerekiyordu. 6.1.0'dan itibaren iptal, iadeyi ödeme ağ geçidinize kadar kendisi yürütüyor.]]></summary>
-        <content type="html"><![CDATA[<p>Bir müşteri ödeme yapıp sonra iptal ettiğinde, Rentiva rezervasyonu "iade bekliyor" diye işaretliyor ve orada duruyordu. Para hareket etmiyordu. Birinin bunu fark edip elle iade etmesi gerekiyordu. 6.1.0'dan itibaren iptal, iadeyi ödeme ağ geçidinize kadar kendisi yürütüyor.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="i̇ade-artık-gerçekten-gerçekleşiyor">İade artık gerçekten gerçekleşiyor<a href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.1.0-release#i%CC%87ade-art%C4%B1k-ger%C3%A7ekten-ger%C3%A7ekle%C5%9Fiyor" class="hash-link" aria-label="İade artık gerçekten gerçekleşiyor doğrudan bağlantı" title="İade artık gerçekten gerçekleşiyor doğrudan bağlantı" translate="no">​</a></h2>
-<p>Bu, bir rezervasyonun iptal edilebildiği her iki yol için de geçerli: müşterinin kendi rezervasyonunu iptal etmesi ve sizin depozito ekranından iptal etmeniz. İkisi de artık iadeyi sonuna kadar yürütüyor.</p>
-<p>Ağ geçidi parayı geri verebiliyorsa, otomatik olarak veriyor. Veremiyorsa — çevrimdışı bir ödeme, iadeyi desteklemeyen bir ağ geçidi — rezervasyon <strong>elden aktarım bekliyor</strong> olarak kaydediliyor ve müşteriye, gelmeyecek bir otomatik iade vaat edilmek yerine parayı bir kişinin aktaracağı söyleniyor. Hangisinin olduğu rezervasyona yazılıyor ve müşteriye giden e-postada belirtiliyor.</p>
-<p>İptal süresi dolmadan iptal eden bir müşteri, artık iade edilebilir bakiyenin tamamını, aradan sizin bir adımınız geçmeden otomatik olarak geri alıyor. Rentiva bir iptal ücreti tanımlamıyor; dolayısıyla uygulayabileceği tek politika tam iade.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="i̇adeleri-güvenilmez-kılan-bir-dizi-şey">İadeleri güvenilmez kılan bir dizi şey<a href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.1.0-release#i%CC%87adeleri-g%C3%BCvenilmez-k%C4%B1lan-bir-dizi-%C5%9Fey" class="hash-link" aria-label="İadeleri güvenilmez kılan bir dizi şey doğrudan bağlantı" title="İadeleri güvenilmez kılan bir dizi şey doğrudan bağlantı" translate="no">​</a></h2>
-<p>Yukarıdaki yol düzeltilirken bağlantılı birçok kusur ortaya çıktı. 6.1.0'da hepsi kapandı:</p>
-<ul>
-<li class=""><strong>Ödemesi yapılmış bir siparişin iadesi başarısız oluyordu.</strong> İade ekranı, gerçekten ödenmiş her siparişi reddediyordu. WooCommerce'in siparişi hâlâ düzenlenebilir sayıp saymadığını soruyordu — ki bu yalnız sipariş beklemede, askıda veya taslakken doğrudur — oysa sorması gereken, ağ geçidinin parayı geri gönderip gönderemeyeceğiydi.</li>
-<li class=""><strong>Depozitolu bir rezervasyonun ikinci siparişi iadelere görünmüyordu.</strong> Bir rezervasyon iki parça hâlinde ödendiğinde kalan-ödeme siparişi hiç bulunamıyordu, yani yalnız depozito geri dönüyordu.</li>
-<li class=""><strong>Bir iade iki kez sayılıyordu.</strong> Tek bir iade, birbirinden ayrı iki kaydet-ve-bildir adımından geçiyordu; rezervasyonun iade toplamı ikiye katlanıyor ve müşteriye iki e-posta gidiyordu.</li>
-<li class=""><strong>İade bildirimi müşteriye her zaman ulaşmıyordu.</strong> İletişim formunun doldurduğu, rezervasyonların doldurmadığı bir e-posta alanını okuyordu. O alan boş olduğunda bildirimi sessizce atlıyordu. Artık eklentinin geri kalanının baktığı yere bakıyor: rezervasyonun kendi müşteri e-postası, sonra WooCommerce fatura adresi, sonra bağlı hesap.</li>
-<li class=""><strong>Hiçbir ağ geçidinin gerçekleştirmediği bir iade "tamamlandı" diye kaydediliyordu.</strong> Artık elden aktarım bekliyor olarak kaydediliyor, çünkü biri parayı hareket ettirene kadar para hareket etmemiştir.</li>
-<li class=""><strong>Bir kısmı kartla, bir kısmı nakit alınmış ödemenin iadesi, tutarın tamamını elden aktarmanızı söylüyordu.</strong> İki tutar artık ayrı ayrı adlandırılıyor: ağ geçidinin zaten iade ettiği ve hâlâ aktarılması gereken.</li>
-<li class=""><strong>İki parçalı bir rezervasyonda bir siparişi iptal etmek diğerini bozuyordu.</strong> Ödenmemiş kalan-ödeme siparişini iptal etmek, depozito siparişi ödenmiş olmasına rağmen rezervasyonun tamamını iptal ediyor veya geriye düşürüyordu — üstelik hiçbir yerde iade olmadan. Ödenmiş sipariş artık rahat bırakılıyor, ölü siparişin bağlantısı temizleniyor ki kalan borç için yeni bir ödeme linki kesebilesiniz, ve size bildirim gidiyor.</li>
-<li class=""><strong>Elle oluşturulan rezervasyonların hiç ödeme yöntemi yoktu</strong>; bu da onları rezervasyon listesinde ve filtresinde etiketsiz bırakıyor, iade yolunda reddettiriyor ve ödeme yöntemi raporlarında boş bir kovaya topluyordu. Artık çevrimdışı ödeme olarak kaydediliyorlar.</li>
-<li class=""><strong>Rezervasyon ekranındaki iade kutusu, bakiyesi olan çevrimdışı rezervasyonlar için iade formunu gösteriyor</strong> — ilk kez. Kutu hep oradaydı; formun yerine <em>"Bu rezervasyon için iade edilebilir ödeme bulunamadı"</em> yazıyordu, çünkü form hiçbir şeyin yazmadığı bir tutarı bekliyordu.</li>
-</ul>
-<p>Aynı rezervasyon üzerinde aynı anda başlatılan iki iade — bir iptal ve sizin yönetim ekranından başlattığınız bir iade — artık aynı anda koşamıyor.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="para-çevrimi-artık-mağazanızın-ondalığını-izliyor">Para çevrimi artık mağazanızın ondalığını izliyor<a href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.1.0-release#para-%C3%A7evrimi-art%C4%B1k-ma%C4%9Fazan%C4%B1z%C4%B1n-ondal%C4%B1%C4%9F%C4%B1n%C4%B1-izliyor" class="hash-link" aria-label="Para çevrimi artık mağazanızın ondalığını izliyor doğrudan bağlantı" title="Para çevrimi artık mağazanızın ondalığını izliyor doğrudan bağlantı" translate="no">​</a></h2>
-<p>Rentiva, para biriminizle onun en küçük birimi arasında çevrim yapıyor. Eskiden bu birimin her zaman yüzde bir olduğunu varsayıyordu. Artık mağazanızın kendi ayarını okuyor: <strong>WooCommerce → Ayarlar → Genel → Para Birimi Seçenekleri → Ondalık Basamak Sayısı</strong>.</p>
-<p><strong>Mağazanız varsayılan iki ondalık kullanıyorsa sizin için hiçbir şey değişmiyor.</strong></p>
-<p>Mağazanız farklı bir ondalık sayısına ayarlıysa, güncellemeden önce şunu okuyun: Rentiva'nın bu sürümden <em>önce</em> kaydettiği iade ve ödeme tutarları dönüştürülmüyor, doğrudan yeni ölçekle yeniden okunuyor. Mevcut kayıtlar için bir göç adımı yok ve planlanmıyor. Bu, alt birimi olmayan para birimlerini ilgilendiriyor — örneğin sıfır ondalıklı Japon yeni.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="woocommerce-dışında-alınan-depozitolar">WooCommerce dışında alınan depozitolar<a href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.1.0-release#woocommerce-d%C4%B1%C5%9F%C4%B1nda-al%C4%B1nan-depozitolar" class="hash-link" aria-label="WooCommerce dışında alınan depozitolar doğrudan bağlantı" title="WooCommerce dışında alınan depozitolar doğrudan bağlantı" translate="no">​</a></h2>
-<p>Bir rezervasyonun depozitosu WooCommerce dışında alınmışsa, Rentiva artık kalan bakiye için WooCommerce ödeme linki teklif etmiyor.</p>
-<p>Hiç WooCommerce siparişi olmamış, elle oluşturulmuş bir rezervasyon için o link zaten her zaman hata veriyordu. WooCommerce ödeme sayfasından başlayıp depozitosu sonradan çevrimdışı alındı diye işaretlenmiş bir rezervasyon içinse link <strong>çalışıyordu</strong> — ve asıl kusur buydu: tamamlanması bir WooCommerce siparişi oluşturuyor, bu da daha önce alınmış çevrimdışı depozitoyu rezervasyonun kayıtlı ödenen tutarından sessizce siliyordu.</p>
-<p>Depozito ekranı artık para kaybettirecek bir düğme sunmak yerine durumu açıklıyor. WooCommerce'e hiç uğramadan bakiyeyi tahsil edilmiş olarak kaydeden <strong>İşlem Kalan Miktar</strong> bundan etkilenmiyor ve çalışmaya devam ediyor.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="ekranlar">Ekranlar<a href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.1.0-release#ekranlar" class="hash-link" aria-label="Ekranlar doğrudan bağlantı" title="Ekranlar doğrudan bağlantı" translate="no">​</a></h2>
-<p>Araçlar listesi yeniden inşa edildi; liste, kart ve takvim görünümleri var. Her aracın ayını tek bakışta gösteren yeni bir aylık filo doluluk takvimi eklendi. Ek Hizmetler ekranı da yeni.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="güncelleme">Güncelleme<a href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.1.0-release#g%C3%BCncelleme" class="hash-link" aria-label="Güncelleme doğrudan bağlantı" title="Güncelleme doğrudan bağlantı" translate="no">​</a></h2>
-<p>Rentiva WordPress.org eklenti dizininde, dolayısıyla güncelleme WordPress'in kendi programına göre Eklentiler ekranınızda beliriyor — genellikle yarım gün içinde. Hemen kontrol etmek için <strong>Panel → Güncellemeler</strong>'i de kullanabilirsiniz.</p>
-<p>WordPress 7.1'e kadar test edildi. WordPress 6.7 ve PHP 8.1 gerektirir.</p>]]></content>
-        <author>
-            <name>MaxHandMade</name>
-            <uri>https://github.com/MaxHandMade</uri>
-        </author>
-        <category label="release" term="release"/>
-        <category label="rentiva" term="rentiva"/>
-        <category label="refunds" term="refunds"/>
-        <category label="woocommerce" term="woocommerce"/>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Rentiva 6.0.7 — MHM Rentiva artık WordPress.org eklenti dizininde]]></title>
-        <id>https://MaxHandMade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.0.7-release</id>
-        <link href="https://MaxHandMade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.0.7-release"/>
-        <updated>2026-08-23T14:00:00.000Z</updated>
-        <summary type="html"><![CDATA[MHM Rentiva artık WordPress.org eklenti dizininde yayınlandı. Eklentiyi diğer her eklenti gibi kuruyorsunuz — aratıp kur diyorsunuz — ve WordPress bundan sonrasını kendisi güncelliyor.]]></summary>
-        <content type="html"><![CDATA[<p>MHM Rentiva artık WordPress.org eklenti dizininde yayınlandı. Eklentiyi diğer her eklenti gibi kuruyorsunuz — aratıp kur diyorsunuz — ve WordPress bundan sonrasını kendisi güncelliyor.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="kurulum-değişti-üstelik-basitleşti">Kurulum değişti, üstelik basitleşti<a href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.0.7-release#kurulum-de%C4%9Fi%C5%9Fti-%C3%BCstelik-basitle%C5%9Fti" class="hash-link" aria-label="Kurulum değişti, üstelik basitleşti doğrudan bağlantı" title="Kurulum değişti, üstelik basitleşti doğrudan bağlantı" translate="no">​</a></h2>
-<p>Bugüne kadar eklenti size bir ZIP dosyası olarak ulaşıyordu; her güncellemede onu alıp yeniden yüklemeniz gerekiyordu. Artık yol bu değil:</p>
-<ol>
-<li class="">WordPress yönetim panelinizde <strong>Eklentiler &gt; Yeni Ekle</strong> sayfasına gidin.</li>
-<li class=""><strong>MHM Rentiva</strong> araması yapın.</li>
-<li class=""><strong>Şimdi Kur</strong>, ardından <strong>Etkinleştir</strong> deyin.</li>
-</ol>
-<p>Dizin sayfası: <a href="https://wordpress.org/plugins/mhm-rentiva/" target="_blank" rel="noopener noreferrer" class="">wordpress.org/plugins/mhm-rentiva</a>. Bundan sonra güncellemeler de diğer bütün dizin eklentilerinde olduğu gibi gelir — WordPress kendi takvimiyle denetler ve yeni sürümü Eklentiler ekranınızda önerir. Elle indirilecek bir şey kalmaz.</p>
-<p>ZIP yükleme yöntemi çalışmaya devam ediyor ve güncel sürüm yerine <strong>belirli bir yapıyı</strong> kurmanın yolu olarak duruyor — örneğin <a href="https://github.com/MaxHandMade/mhm-rentiva/releases" target="_blank" rel="noopener noreferrer" class="">GitHub releases sayfasındaki</a> bir sürüm. <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/docs/getting-started/installation">Kurulum rehberi</a> artık üç yolu da anlatıyor.</p>
-<p>WooCommerce hâlâ zorunlu ve eklenti etkinleşirken denetleniyor.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="607de-ne-var">6.0.7'de ne var<a href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.0.7-release#607de-ne-var" class="hash-link" aria-label="6.0.7'de ne var doğrudan bağlantı" title="6.0.7'de ne var doğrudan bağlantı" translate="no">​</a></h2>
-<p>WordPress.org'un eklenteye yaptığı inceleme tek bir bulgu çıkardı; 6.0.7 onun düzeltmesi.</p>
-<p>Müşteri performans yardımcısındaki toplu müşteri güncelleme yöntemi, WordPress kullanıcı hesaplarına genel <code>edit_users</code> yetkisinin arkasından yazıyordu — çağıranın <strong>o belirli</strong> hesabı düzenleyip düzenleyemeyeceğini de, hesabın bu eklentinin yönettiği bir hesap olup olmadığını da sormadan. Yöntemin ne bu sürümde ne daha eskisinde hiçbir çağıranı vardı ve ona ulaşılabilecek bir ekran ya da adres de yoktu.</p>
-<p>Onarılmak yerine kaldırıldı: kullanıcı hesaplarına yazan, ulaşılamayan kod hiç sevk edilmemeli. Mevcut bir müşteriyi gerçekten düzenleyen iki yer — müşteri düzenleme ekranı ve silme rotası — bu hesap-bazlı soruyu yazmanın yanında zaten soruyordu, sormaya da devam ediyor. Müşteri eklemek farklı bir durum: hesabı o oluşturuyor, yani sorunun konusu olacak mevcut bir hesap yok; ve orası WordPress'in kullanıcı oluşturmak için istediği yetkiyle korunuyor.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="5xten-mi-geliyorsunuz-güncellemeden-önce-bunu-okuyun">5.x'ten mi geliyorsunuz? Güncellemeden önce bunu okuyun<a href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.0.7-release#5xten-mi-geliyorsunuz-g%C3%BCncellemeden-%C3%B6nce-bunu-okuyun" class="hash-link" aria-label="5.x'ten mi geliyorsunuz? Güncellemeden önce bunu okuyun doğrudan bağlantı" title="5.x'ten mi geliyorsunuz? Güncellemeden önce bunu okuyun doğrudan bağlantı" translate="no">​</a></h2>
-<p>Burada yazılan son sürüm 5.2.4'tü. Onunla bugün arasında <strong>6.0.0</strong> duruyor: kırıcı değişiklikler taşıyan bir ana sürüm — ve kırılmalar sessiz cinsten. Bu eklentiye bağlanan özel kodunuz varsa, güncellemeden sonra çalışmayı bırakır: hata mesajı yok, günlükte iz yok, özelleştirme sadece sessizce olmamaya başlar.</p>
-<p><strong>113 hook yeniden adlandırıldı.</strong> Kendi kodunuzu çevirmek için şu iki adımı <strong>verilen sırayla</strong> uygulayın, çünkü sıra önemli:</p>
-<ol>
-<li class="">
-<p>Eski eğik çizgili adlarda her <code>/</code> yerine <code>_</code> koyun: <code>mhm_rentiva/testimonials/limit</code> → <code>mhm_rentiva_testimonials_limit</code>.</p>
-</li>
-<li class="">
-<p>Sonra <code>mhm_rentiva_</code> önekini <code>mhmrentiva_</code> ile değiştirin: ad <code>mhmrentiva_testimonials_limit</code> hâline gelir.</p>
-</li>
-<li class="">
-<p>adımı önce yaparsanız var olmayan adlar üretirsiniz. İki hook düz <code>mhm_</code> öneki kullanıyordu ve aynı mantıkla değişti: <code>mhm_message_created</code> ve <code>mhm_message_status_changed</code> → <code>mhmrentiva_message_created</code> ve <code>mhmrentiva_message_status_changed</code>.</p>
-</li>
-</ol>
-<p><strong>Yazı tipleri ve taksonomiler de yeniden adlandırıldı</strong>, bu da onlardan türeyen WordPress çekirdek hook'larını değiştiriyor — en kolay gözden kaçan kısım burası, çünkü bunlar bizim hook adlarımız değil. <code>save_post_vehicle</code> artık <code>save_post_mhmrentiva_vehicle</code>; aynısı <code>add_meta_boxes_*</code> ile <code>manage_*_posts_columns</code> / <code>manage_*_posts_custom_column</code> çiftleri için de geçerli. Değişenler:</p>
-<table><thead><tr><th style="text-align:left">Eski</th><th style="text-align:left">Yeni</th></tr></thead><tbody><tr><td style="text-align:left"><code>vehicle</code></td><td style="text-align:left"><code>mhmrentiva_vehicle</code></td></tr><tr><td style="text-align:left"><code>vehicle_booking</code></td><td style="text-align:left"><code>mhmrentiva_booking</code></td></tr><tr><td style="text-align:left"><code>vehicle_addon</code></td><td style="text-align:left"><code>mhmrentiva_addon</code></td></tr><tr><td style="text-align:left"><code>mhm_app_log</code></td><td style="text-align:left"><code>mhmrentiva_app_log</code></td></tr><tr><td style="text-align:left"><code>mhm_email_log</code></td><td style="text-align:left"><code>mhmrentiva_email_log</code></td></tr><tr><td style="text-align:left"><code>mhm_contact_message</code></td><td style="text-align:left"><code>mhmrentiva_contact</code></td></tr><tr><td style="text-align:left"><code>vehicle_category</code></td><td style="text-align:left"><code>mhmrentiva_vehicle_category</code></td></tr><tr><td style="text-align:left"><code>addon_category</code></td><td style="text-align:left"><code>mhmrentiva_addon_category</code></td></tr></tbody></table>
-<p>Aynı yeniden adlandırma elle yazdığınız sorguları da etkiliyor. <code>'post_type' =&gt; 'vehicle'</code> içeren bir <code>WP_Query</code>, bunu denetleyen bir <code>pre_get_posts</code> işleyicisi, bir <code>get_posts</code> çağrısı, kendi yazdığınız bir kısa kod — hepsi artık <strong>sessizce</strong> hiçbir şeyle eşleşmez, çünkü o adla var olmayan bir yazı tipi istiyorlar.</p>
-<p><strong>Güncellemeden önce özel kodunuzda arayacaklarınız:</strong> <code>mhm_rentiva</code>, <code>mhm_message_</code>, <code>save_post_vehicle</code>, ve tırnak içindeki <code>'vehicle'</code>, <code>'vehicle_booking'</code>, <code>'vehicle_addon'</code>, <code>'vehicle_category'</code> değerleri.</p>
-<p>Kayıtlı verileriniz, güncellemeden sonra yönetim panelini ilk açtığınızda bir kez otomatik çalışan bir taşıma ile yeni adlara aktarılır. Hiçbir şey silinmez, hiçbir şeyi yeniden girmeniz gerekmez. Ücretli eklentiyi de kullanıyorsanız ikisini aynı anda güncelleyin: bu sürüm, verinizi yarım taşınmış hâlde bırakmaktansa eski bir eklentinin altında taşıma yapmayı reddeder.</p>]]></content>
-        <author>
-            <name>MaxHandMade</name>
-            <uri>https://github.com/MaxHandMade</uri>
-        </author>
-        <category label="release" term="release"/>
-        <category label="rentiva" term="rentiva"/>
-        <category label="security" term="security"/>
-        <category label="wordpress-org" term="wordpress-org"/>
     </entry>
 </feed>

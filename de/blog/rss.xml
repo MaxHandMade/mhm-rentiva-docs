@@ -4,10 +4,92 @@
         <title>MHM Rentiva Documentation Blog</title>
         <link>https://MaxHandMade.github.io/mhm-rentiva-docs/de/blog</link>
         <description>MHM Rentiva Documentation Blog</description>
-        <lastBuildDate>Wed, 02 Dec 2026 12:30:00 GMT</lastBuildDate>
+        <lastBuildDate>Thu, 03 Dec 2026 12:30:00 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>de</language>
+        <item>
+            <title><![CDATA[Rentiva Pro 6.7.2 — Anbieterprovisionen auch bei abgelaufener Lizenz verbucht, bezahlte Buchungen bleiben bei ihrem Anbieter, Korrekturen an E-Mails und Berichten]]></title>
+            <link>https://MaxHandMade.github.io/mhm-rentiva-docs/de/blog/rentiva-pro-v6.7.2-release</link>
+            <guid>https://MaxHandMade.github.io/mhm-rentiva-docs/de/blog/rentiva-pro-v6.7.2-release</guid>
+            <pubDate>Thu, 03 Dec 2026 12:30:00 GMT</pubDate>
+            <description><![CDATA[6.7.2 hält das Konto eines Anbieters vollständig. Provisionen werden verbucht, während die Lizenz abgelaufen ist oder verlängert wird, eine bezahlte Buchung bleibt bei ihrem Anbieter, und eine auf In Bearbeitung zurückgesetzte Nachnahme-Bestellung hält ihre Provision zurück. Die gespeicherten E-Mails von Pro geben Tag-Werte als Text aus, und der Kundenbericht zählt alle Kunden. Aktualisiere zuerst Rentiva (Lite) auf 6.5.2, dann Pro: Neben einer älteren Lite schaltet sich Pro 6.7.2 mit einem Hinweis ab. Pro führt bei diesem Update keinen Datenbankschritt aus. Lizenzierte Websites sehen unter Rentiva Pro auf dem Plugins-Bildschirm die Zeile „6.7.2 ist verfügbar“; lade das ZIP aus deinem Konto bei wpalemi.com herunter und lade es hoch.]]></description>
+            <content:encoded><![CDATA[<p>6.7.2 hält das Konto eines Anbieters vollständig. Provisionen werden verbucht, während die Lizenz abgelaufen ist oder verlängert wird, eine bezahlte Buchung bleibt bei ihrem Anbieter, und eine auf In Bearbeitung zurückgesetzte Nachnahme-Bestellung hält ihre Provision zurück. Die gespeicherten E-Mails von Pro geben Tag-Werte als Text aus, und der Kundenbericht zählt alle Kunden. <strong>Aktualisiere zuerst Rentiva (Lite) auf 6.5.2, dann Pro:</strong> Neben einer älteren Lite schaltet sich Pro 6.7.2 mit einem Hinweis ab. Pro führt bei diesem Update keinen Datenbankschritt aus. Lizenzierte Websites sehen unter Rentiva Pro auf dem Plugins-Bildschirm die Zeile „6.7.2 ist verfügbar“; lade das ZIP aus deinem Konto bei wpalemi.com herunter und lade es hoch.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="anbieterprovisionen">Anbieterprovisionen<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-pro-v6.7.2-release#anbieterprovisionen" class="hash-link" aria-label="Direkter Link zur Anbieterprovisionen" title="Direkter Link zur Anbieterprovisionen" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Auch bei abgelaufener Lizenz verbucht.</strong> Solange Pro aktiv ist, werden Gutschriften, Erstattungen und Zurückhaltungen auch dann geschrieben, wenn die Lizenz abgelaufen ist oder verlängert wird; so sind die Einnahmen des Anbieters bei der Verlängerung vollständig. Auszahlungen (Auszahlungsanträge, Abrechnungen, Freigabe des Guthabens, das Anbieter-Panel) benötigen weiterhin die Lizenz. Bestellungen, die bezahlt werden, während Pro deaktiviert ist, werden nicht erfasst.</li>
+<li class=""><strong>Der Restbetrag bleibt online</strong> beim Fahrzeug eines Anbieters, auch während die Lizenz abgelaufen ist, wie mit Lizenz.</li>
+<li class=""><strong>Eine bezahlte Buchung bleibt bei ihrem Anbieter.</strong> Eine Buchung mit gebundenem Geld lässt sich auf die übrigen Fahrzeuge desselben Anbieters verschieben, nicht auf das Fahrzeug eines anderen Anbieters: „Eine bezahlte Buchung kann nicht auf das Fahrzeug eines anderen Anbieters verschoben werden. Storniere sie und lege eine neue Buchung an.“ Erfordert Rentiva 6.5.2.</li>
+<li class=""><strong>Nachnahme zurück auf In Bearbeitung.</strong> Eine Bestellung, die von Abgeschlossen auf In Bearbeitung zurückgesetzt wird, hält die Anbieterprovision zurück, mit einer Bestellnotiz, sie erst nach Zahlungseingang freizugeben. Wird die Bestellung erneut abgeschlossen, wird sie freigegeben.</li>
+<li class=""><strong>Anbieter-Panel:</strong> Eine ausstehende Provision wird 7 Tage nach der Zahlung freigegeben; das Panel sagte bisher, sie werde am Ende der Miete freigegeben.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="sicherheit">Sicherheit<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-pro-v6.7.2-release#sicherheit" class="hash-link" aria-label="Direkter Link zur Sicherheit" title="Direkter Link zur Sicherheit" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Die gespeicherten E-Mail-Texte von Pro</strong> (Anbieter-, Nachrichten-, Auszahlungs- und Fahrzeug-E-Mails) geben Tag-Werte wie den Namen eines Kunden oder eine Nachricht als Text aus. Erfordert Rentiva 6.5.2.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="anbieter-berichte-und-die-lizenzseite">Anbieter, Berichte und die Lizenzseite<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-pro-v6.7.2-release#anbieter-berichte-und-die-lizenzseite" class="hash-link" aria-label="Direkter Link zur Anbieter, Berichte und die Lizenzseite" title="Direkter Link zur Anbieter, Berichte und die Lizenzseite" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Anbieter-Avatare:</strong> Der Initialen-Avatar ist eine echte Datei unter <code>uploads/mhm-rentiva-avatars/</code>. Der Header-Avatar eines angemeldeten Anbieters wird nicht mehr als defektes Bild angezeigt, und die strukturierten Daten des Anbieter-Schaufensters tragen keine <code>data:</code>-Adresse mehr als Bild.</li>
+<li class=""><strong>Kundenbericht:</strong> Auf einer Website mit mehr als 100 Kunden umfassen Summen, Gruppen und die Zahlen zu neuen / wiederkehrenden Kunden alle Kunden des Zeitraums. Die Liste zeigt die ersten 50.</li>
+<li class=""><strong>Lizenzseite:</strong> Beim Öffnen von <strong>Auf dieser Website deaktivieren</strong> wird der Text der Übertragungskarte nicht mehr zusammengedrückt; die Bestätigung öffnet sich darunter.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="für-entwickler">Für Entwickler<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-pro-v6.7.2-release#f%C3%BCr-entwickler" class="hash-link" aria-label="Direkter Link zur Für Entwickler" title="Direkter Link zur Für Entwickler" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Filter</strong> <code>mhmrentiva_pro_unpaid_processing_methods( array $methods, WC_Order $order )</code>: Zahlungsarten, bei denen <strong>In Bearbeitung</strong> bedeutet, dass das Geld noch nicht eingegangen ist (Standard <code>cod</code>). Sie folgen den oben beschriebenen Nachnahme-Regeln.</li>
+<li class=""><strong>Entfernt:</strong> das ungenutzte Attribut <code>hide_nav</code> von <code>[rentiva_vendor_bookings]</code>. Seiten, die es setzen, werden wie bisher dargestellt.</li>
+</ul>
+<hr>
+<p><strong>Wo du es bekommst.</strong> Rentiva Pro gibt es in deinem Konto bei <a href="https://wpalemi.com/" target="_blank" rel="noopener noreferrer" class="">wpalemi.com</a>. Das vorherige Update steht in den <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-pro-v6.7.1-release">Versionshinweisen zu Pro 6.7.1</a>.</p>]]></content:encoded>
+            <category>release</category>
+            <category>rentiva</category>
+            <category>pro</category>
+            <category>vendor</category>
+            <category>security</category>
+            <category>reports</category>
+        </item>
+        <item>
+            <title><![CDATA[Rentiva 6.5.2 — E-Mail-Tag-Werte als Text, eine Zahlungsfrist für Banküberweisungen und Abholorte nach Stadt gruppiert]]></title>
+            <link>https://MaxHandMade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.5.2-release</link>
+            <guid>https://MaxHandMade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.5.2-release</guid>
+            <pubDate>Thu, 03 Dec 2026 12:00:00 GMT</pubDate>
+            <description><![CDATA[6.5.2 ist ein kleines Update mit einer Sicherheitskorrektur. Werte, die Tags in einen E-Mail-Text einsetzen, werden jetzt als Text ausgegeben; ein Link, der in den Namen eines Kunden eingetippt wurde, kommt in der E-Mail nicht mehr als Link an. Kunden, die per Banküberweisung zahlen, sehen, bis wann sie die Überweisung senden müssen, und der Abholort-Filter in den Suchergebnissen gruppiert die Standorte nach Stadt. Nichts zu konfigurieren, und beim Update läuft kein Datenbankschritt. Du nutzt Rentiva Pro? Aktualisiere am selben Tag zuerst Rentiva auf 6.5.2 und dann Pro auf 6.7.2.]]></description>
+            <content:encoded><![CDATA[<p>6.5.2 ist ein kleines Update mit einer Sicherheitskorrektur. Werte, die Tags in einen E-Mail-Text einsetzen, werden jetzt als Text ausgegeben; ein Link, der in den Namen eines Kunden eingetippt wurde, kommt in der E-Mail nicht mehr als Link an. Kunden, die per Banküberweisung zahlen, sehen, bis wann sie die Überweisung senden müssen, und der Abholort-Filter in den Suchergebnissen gruppiert die Standorte nach Stadt. Nichts zu konfigurieren, und <strong>beim Update läuft kein Datenbankschritt</strong>. <strong>Du nutzt Rentiva Pro?</strong> Aktualisiere am selben Tag zuerst Rentiva auf 6.5.2 und dann Pro auf 6.7.2.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="sicherheit">Sicherheit<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.5.2-release#sicherheit" class="hash-link" aria-label="Direkter Link zur Sicherheit" title="Direkter Link zur Sicherheit" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>E-Mail-Tag-Werte werden als Text ausgegeben.</strong> Was ein Tag wie <code>{customer_name}</code> oder <code>{vehicle_title}</code> in einen E-Mail-Text einsetzt, wird als Text und nicht als HTML ausgegeben. Tags, deren Name auf <code>url</code> endet (zum Beispiel <code>{my_account_url}</code>), werden als Linkadressen bereinigt. Die Betreffzeile bleibt unverändert.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="banküberweisung">Banküberweisung<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.5.2-release#bank%C3%BCberweisung" class="hash-link" aria-label="Direkter Link zur Banküberweisung" title="Direkter Link zur Banküberweisung" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Eine Zahlungsfrist.</strong> Solange <strong>Automatische Stornierung aktivieren</strong> eingeschaltet ist, sieht ein Kunde mit Banküberweisung auf der Danke-Seite <strong>Senden bis</strong> mit der Uhrzeit und den Satz „Wird die Zahlung bis dahin nicht bestätigt, wird die Buchung automatisch storniert.“ Die Buchungs-E-Mail endet mit demselben Hinweis, mit Datum und Uhrzeit, auch wenn du ihren Text bearbeitet hast.</li>
+<li class=""><strong>Beleg-Uploads</strong> nehmen ein JPG, PNG oder PDF bis 5 MB an (oder das Upload-Limit des Servers, falls es niedriger ist), mit einer klaren Meldung bei einer größeren Datei.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="suchergebnisse">Suchergebnisse<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.5.2-release#suchergebnisse" class="hash-link" aria-label="Direkter Link zur Suchergebnisse" title="Direkter Link zur Suchergebnisse" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Abholorte nach Stadt gruppiert.</strong> Liegen deine Standorte in mehr als einer Stadt, listet der Filter die Städte mit einer Anzahl, zum Beispiel „Ankara (2)“, und öffnet eine Stadt, wenn du sie anklickst. Die Stadt eines ausgewählten Standorts öffnet sich von selbst, und Standorte ohne Stadt stehen am Ende unter <strong>Sonstiges</strong>. Eine Website mit nur einer Stadt behält die flache Liste.</li>
+<li class=""><strong>Lange Namen</strong> brechen um, ohne das Kontrollkästchen zu verkleinern, nummerierte Standorte stehen in natürlicher Reihenfolge (Filiale 2 vor Filiale 10), und lange Stadtnamen brechen um.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="buchungen-und-mein-konto">Buchungen und Mein Konto<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.5.2-release#buchungen-und-mein-konto" class="hash-link" aria-label="Direkter Link zur Buchungen und Mein Konto" title="Direkter Link zur Buchungen und Mein Konto" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Kein „Restbetrag bezahlen“, bevor die Anzahlung eingegangen ist.</strong> Wird der Restbetrag bei der Abholung bezahlt und ist die Anzahlung noch nicht eingegangen, liest der Kunde „Deine Anzahlung ist noch nicht eingegangen. Wir melden uns wegen der Zahlung bei dir.“ Einen Zahlungslink kannst du weiterhin über die Anzahlungsbox senden.</li>
+<li class=""><strong>Offline-Zahlung</strong> wird im Zahlungsverlauf und in Buchungs-E-Mails als Zahlungsart angezeigt statt des internen Methodenschlüssels.</li>
+<li class="">Die <strong>Standard-Miettage</strong> der Suchleiste bleiben zwischen der minimalen und der maximalen Anzahl an Miettagen.</li>
+<li class=""><strong>Ohne Erstattung stornieren</strong> verlangt auch auf dem Server einen Grund.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="für-entwickler">Für Entwickler<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.5.2-release#f%C3%BCr-entwickler" class="hash-link" aria-label="Direkter Link zur Für Entwickler" title="Direkter Link zur Für Entwickler" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Neuer Filter</strong> <code>mhmrentiva_booking_vehicle_move_refusal( string $refusal, int $booking_id, int $from_vehicle, int $to_vehicle )</code>: Gib eine Meldung zurück, um das Verschieben einer Buchung mit gebundenem Geld auf ein anderes Fahrzeug abzulehnen. Rentiva Pro 6.7.2 nutzt ihn, um eine bezahlte Buchung bei ihrem Anbieter zu halten.</li>
+<li class=""><strong>Neuer Filter</strong> <code>mhmrentiva_receipt_max_bytes( int $bytes )</code>: das Größenlimit für Belege, standardmäßig 5 MB, nie über dem eigenen Upload-Limit von WordPress.</li>
+</ul>
+<p>Siehe <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/de/docs/developer/core/hooks-and-filters">Hooks und Filter</a>.</p>
+<hr>
+<p><strong>Wo du es bekommst.</strong> Rentiva gibt es auf <a href="https://wordpress.org/plugins/mhm-rentiva/" target="_blank" rel="noopener noreferrer" class="">WordPress.org</a> und auf GitHub als <a href="https://github.com/MaxHandMade/mhm-rentiva/releases/tag/v6.5.2" target="_blank" rel="noopener noreferrer" class=""><code>v6.5.2</code></a>. WordPress bietet es als gewöhnliches Update an. Das vorherige Update steht in den <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.5.1-release">Versionshinweisen zu 6.5.1</a>; die vollständige Liste der Änderungen steht im Änderungsprotokoll des Plugins.</p>]]></content:encoded>
+            <category>release</category>
+            <category>rentiva</category>
+            <category>security</category>
+            <category>payments</category>
+            <category>search</category>
+            <category>emails</category>
+        </item>
         <item>
             <title><![CDATA[Rentiva Pro 6.7.1 — Eine Profiladresse für freigegebene Anbieter, der Anbieter auf den Fahrzeugkarten und Auszahlungsabrechnungen mit Erstattungen in einer eigenen Zeile]]></title>
             <link>https://MaxHandMade.github.io/mhm-rentiva-docs/de/blog/rentiva-pro-v6.7.1-release</link>
@@ -923,88 +1005,6 @@
             <category>rentiva</category>
             <category>vehicles</category>
             <category>security</category>
-        </item>
-        <item>
-            <title><![CDATA[Rentiva 6.1.0 — Die Stornierung einer bezahlten Buchung erstattet jetzt das Geld]]></title>
-            <link>https://MaxHandMade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.1.0-release</link>
-            <guid>https://MaxHandMade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.1.0-release</guid>
-            <pubDate>Mon, 24 Aug 2026 20:30:00 GMT</pubDate>
-            <description><![CDATA[Wenn ein Kunde bezahlt und dann storniert hatte, markierte Rentiva die Buchung als „wartet auf Erstattung“ und hörte dort auf. Es floss kein Geld. Jemand musste es bemerken und die Erstattung von Hand vornehmen. Ab 6.1.0 führt die Stornierung die Erstattung selbst bis zu deinem Zahlungs-Gateway durch.]]></description>
-            <content:encoded><![CDATA[<p>Wenn ein Kunde bezahlt und dann storniert hatte, markierte Rentiva die Buchung als „wartet auf Erstattung“ und hörte dort auf. Es floss kein Geld. Jemand musste es bemerken und die Erstattung von Hand vornehmen. Ab 6.1.0 führt die Stornierung die Erstattung selbst bis zu deinem Zahlungs-Gateway durch.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="die-erstattung-findet-jetzt-tatsächlich-statt">Die Erstattung findet jetzt tatsächlich statt<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.1.0-release#die-erstattung-findet-jetzt-tats%C3%A4chlich-statt" class="hash-link" aria-label="Direkter Link zur Die Erstattung findet jetzt tatsächlich statt" title="Direkter Link zur Die Erstattung findet jetzt tatsächlich statt" translate="no">​</a></h2>
-<p>Das gilt für beide Wege, auf denen eine Buchung storniert wird: wenn der Kunde seine eigene Buchung storniert und wenn du sie über die Anzahlungsseite stornierst. Beide führen die Erstattung jetzt bis zum Ende durch.</p>
-<p>Wo das Gateway das Geld zurückgeben kann, tut es das automatisch. Wo es das nicht kann – bei einer Offline-Zahlung oder einem Gateway, das keine Erstattungen unterstützt –, wird die Buchung als <strong>manuelle Auszahlung ausstehend</strong> erfasst, und der Kunde erfährt, dass eine Person ihm das Geld manuell auszahlt, statt dass ihm eine automatische Rückzahlung versprochen wird, die nicht kommt. Welcher der beiden Fälle eingetreten ist, wird an der Buchung vermerkt und in der E-Mail genannt, die der Kunde erhält.</p>
-<p>Ein Kunde, der vor Ablauf der Stornierungsfrist storniert, erhält jetzt automatisch den gesamten erstattungsfähigen Betrag zurück, ohne dass du zwischendurch etwas tun musst. Rentiva legt keine Stornierungsgebühr fest, daher ist eine vollständige Erstattung die einzige Regel, die es anwenden kann.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="mehrere-ursachen-für-unzuverlässige-erstattungen">Mehrere Ursachen für unzuverlässige Erstattungen<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.1.0-release#mehrere-ursachen-f%C3%BCr-unzuverl%C3%A4ssige-erstattungen" class="hash-link" aria-label="Direkter Link zur Mehrere Ursachen für unzuverlässige Erstattungen" title="Direkter Link zur Mehrere Ursachen für unzuverlässige Erstattungen" translate="no">​</a></h2>
-<p>Beim Beheben des oben beschriebenen Ablaufs kamen eine Reihe verwandter Fehler zum Vorschein. Alle sind in 6.1.0 behoben:</p>
-<ul>
-<li class=""><strong>Die Erstattung einer bezahlten Bestellung schlug fehl.</strong> Die Erstattungsseite lehnte jede Bestellung ab, die tatsächlich bezahlt worden war. Sie prüfte, ob WooCommerce die Bestellung noch als bearbeitbar betrachtete – was nur zutrifft, solange eine Bestellung ausstehend, in Wartestellung oder ein Entwurf ist –, statt zu prüfen, ob das Gateway das Geld zurücksenden kann.</li>
-<li class=""><strong>Die zweite Bestellung einer Buchung mit Anzahlung war für Erstattungen unsichtbar.</strong> Wenn eine Buchung in zwei Teilen bezahlt wurde, wurde die Bestellung für die Restzahlung gar nicht gefunden, sodass nur die Anzahlung zurückkam.</li>
-<li class=""><strong>Eine Erstattung wurde doppelt gezählt.</strong> Eine einzelne Erstattung durchlief zwei getrennte Schritte zum Erfassen und Benachrichtigen, sodass der erstattete Gesamtbetrag der Buchung verdoppelt wurde und der Kunde zwei E-Mails dazu erhielt.</li>
-<li class=""><strong>Die Erstattungsbenachrichtigung erreichte den Kunden nicht immer.</strong> Sie las ein E-Mail-Feld aus, das vom Kontaktformular befüllt wird, von Buchungen aber nicht. War dieses Feld leer, wurde die Benachrichtigung stillschweigend übersprungen. Jetzt sucht sie dort, wo auch der Rest des Plugins sucht: in der Kunden-E-Mail der Buchung selbst, dann in der WooCommerce-Rechnungsadresse, dann im verknüpften Konto.</li>
-<li class=""><strong>Eine Erstattung, die kein Gateway ausgeführt hatte, wurde als abgeschlossen erfasst.</strong> Sie wird jetzt als „manuelle Auszahlung ausstehend“ erfasst, denn das Geld ist erst geflossen, wenn jemand es auszahlt.</li>
-<li class=""><strong>Bei einer Erstattung teils per Karte, teils in bar wurdest du aufgefordert, den gesamten Betrag manuell auszuzahlen.</strong> Die beiden Beträge werden jetzt getrennt genannt: was das Gateway bereits zurückgegeben hat und was noch manuell ausgezahlt werden muss.</li>
-<li class=""><strong>Die Stornierung einer Bestellung bei einer zweiteiligen Buchung beeinträchtigte die andere.</strong> Die Stornierung der unbezahlten Bestellung für die Restzahlung stornierte oder herabstufte bisher die gesamte Buchung, obwohl die Anzahlungsbestellung bezahlt worden war – ohne irgendeine Erstattung. Die bezahlte Bestellung bleibt jetzt unangetastet, die Verknüpfung zur stornierten Bestellung wird entfernt, damit du einen neuen Zahlungslink für den noch offenen Betrag erstellen kannst, und du wirst benachrichtigt.</li>
-<li class=""><strong>Manuell erstellte Buchungen hatten überhaupt keine Zahlungsart</strong>, wodurch sie in der Buchungsliste und deren Filter ohne Bezeichnung blieben, vom Erstattungsablauf abgelehnt wurden und in Berichten nach Zahlungsart in einer leeren Gruppe landeten. Sie werden jetzt als Offline-Zahlungen erfasst.</li>
-<li class=""><strong>Die Erstattungsbox auf der Buchungsseite zeigt ihr Formular für Offline-Buchungen mit offenem Betrag an</strong> – zum ersten Mal. Die Box war immer vorhanden; statt des Formulars gab sie „Keine erstattungsfähige Zahlung für diese Buchung gefunden“ aus, weil das Formular einen Wert benötigte, den nie etwas geschrieben hat.</li>
-</ul>
-<p>Zwei Erstattungen, die im selben Moment für dieselbe Buchung gestartet werden – eine Stornierung und eine, die du im Admin-Bereich gestartet hast –, können nicht mehr gleichzeitig laufen.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="die-betragsumrechnung-richtet-sich-jetzt-nach-den-dezimalstellen-deines-shops">Die Betragsumrechnung richtet sich jetzt nach den Dezimalstellen deines Shops<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.1.0-release#die-betragsumrechnung-richtet-sich-jetzt-nach-den-dezimalstellen-deines-shops" class="hash-link" aria-label="Direkter Link zur Die Betragsumrechnung richtet sich jetzt nach den Dezimalstellen deines Shops" title="Direkter Link zur Die Betragsumrechnung richtet sich jetzt nach den Dezimalstellen deines Shops" translate="no">​</a></h2>
-<p>Rentiva rechnet zwischen deiner Währung und ihrer kleinsten Einheit um. Bisher ging es davon aus, dass diese Einheit immer ein Hundertstel ist. Jetzt liest es die Einstellung deines Shops aus: <strong>WooCommerce → Einstellungen → Allgemein → Währungsoptionen → Anzahl der Dezimalstellen</strong>.</p>
-<p><strong>Wenn dein Shop die Standardeinstellung von zwei Dezimalstellen verwendet, ändert sich für dich nichts.</strong></p>
-<p>Wenn dein Shop auf eine andere Anzahl von Dezimalstellen eingestellt ist, lies dies vor dem Update: Erstattungs- und Zahlungsbeträge, die Rentiva <em>vor</em> dieser Version erfasst hat, werden im neuen Maßstab neu gelesen statt umgerechnet. Für bestehende Datensätze gibt es keinen Migrationsschritt, und es ist auch keiner geplant. Betroffen sind Währungen ohne Untereinheiten – zum Beispiel der japanische Yen mit null Dezimalstellen.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="anzahlungen-außerhalb-von-woocommerce">Anzahlungen außerhalb von WooCommerce<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.1.0-release#anzahlungen-au%C3%9Ferhalb-von-woocommerce" class="hash-link" aria-label="Direkter Link zur Anzahlungen außerhalb von WooCommerce" title="Direkter Link zur Anzahlungen außerhalb von WooCommerce" translate="no">​</a></h2>
-<p>Wenn die Anzahlung einer Buchung außerhalb von WooCommerce entgegengenommen wurde, bietet Rentiva für den Restbetrag keinen WooCommerce-Zahlungslink mehr an.</p>
-<p>Bei einer manuell erstellten Buchung, die nie eine WooCommerce-Bestellung hatte, schlug dieser Link ohnehin immer fehl. Bei einer Buchung, die über den WooCommerce-Checkout begann und deren Anzahlung später als offline erhalten markiert wurde, funktionierte der Link – und genau das war der Fehler: Beim Abschließen wurde eine WooCommerce-Bestellung erstellt, die die zuvor offline erhaltene Anzahlung stillschweigend aus dem erfassten bezahlten Betrag der Buchung löschte.</p>
-<p>Die Anzahlungsseite erklärt jetzt die Situation, statt einen Button anzubieten, durch den Geld verloren ginge. <strong>Restbetrag verarbeiten</strong>, womit der Restbetrag ohne WooCommerce als beglichen erfasst wird, ist nicht betroffen und funktioniert weiterhin.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="seiten">Seiten<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.1.0-release#seiten" class="hash-link" aria-label="Direkter Link zur Seiten" title="Direkter Link zur Seiten" translate="no">​</a></h2>
-<p>Die Fahrzeugliste wurde neu aufgebaut und bietet Listen-, Karten- und Kalenderansicht. Es gibt einen neuen monatlichen Belegungskalender für die Flotte, der den Monat jedes Fahrzeugs auf einen Blick zeigt. Die Seite für Zusatzleistungen ist neu.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="aktualisierung">Aktualisierung<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.1.0-release#aktualisierung" class="hash-link" aria-label="Direkter Link zur Aktualisierung" title="Direkter Link zur Aktualisierung" translate="no">​</a></h2>
-<p>Rentiva ist im Plugin-Verzeichnis von WordPress.org verfügbar, daher erscheint das Update auf deiner Plugins-Seite nach dem Zeitplan von WordPress selbst – in der Regel innerhalb eines halben Tages. Du kannst auch sofort unter <strong>Dashboard → Aktualisierungen</strong> danach suchen.</p>
-<p>Getestet bis WordPress 7.1. Erfordert WordPress 6.7 und PHP 8.1.</p>]]></content:encoded>
-            <category>release</category>
-            <category>rentiva</category>
-            <category>refunds</category>
-            <category>woocommerce</category>
-        </item>
-        <item>
-            <title><![CDATA[Rentiva 6.0.7 — MHM Rentiva ist jetzt im Plugin-Verzeichnis von WordPress.org]]></title>
-            <link>https://MaxHandMade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.0.7-release</link>
-            <guid>https://MaxHandMade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.0.7-release</guid>
-            <pubDate>Sun, 23 Aug 2026 14:00:00 GMT</pubDate>
-            <description><![CDATA[MHM Rentiva ist jetzt im Plugin-Verzeichnis von WordPress.org veröffentlicht. Du installierst es so wie alles andere – danach suchen, auf Installieren klicken – und WordPress hält es von da an aktuell.]]></description>
-            <content:encoded><![CDATA[<p>MHM Rentiva ist jetzt im Plugin-Verzeichnis von WordPress.org veröffentlicht. Du installierst es so wie alles andere – danach suchen, auf Installieren klicken – und WordPress hält es von da an aktuell.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="die-installation-hat-sich-geändert-und-sie-ist-einfacher">Die Installation hat sich geändert, und sie ist einfacher<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.0.7-release#die-installation-hat-sich-ge%C3%A4ndert-und-sie-ist-einfacher" class="hash-link" aria-label="Direkter Link zur Die Installation hat sich geändert, und sie ist einfacher" title="Direkter Link zur Die Installation hat sich geändert, und sie ist einfacher" translate="no">​</a></h2>
-<p>Bis heute hast du das Plugin als ZIP-Datei erhalten, die du bei jedem Update empfangen, hochladen und erneut hochladen musstest. Das ist nicht mehr der Weg:</p>
-<ol>
-<li class="">Gehe in deinem WordPress-Adminbereich zu <strong>Plugins &gt; Neu hinzufügen</strong>.</li>
-<li class="">Suche nach <strong>MHM Rentiva</strong>.</li>
-<li class="">Klicke auf <strong>Jetzt installieren</strong> und dann auf <strong>Aktivieren</strong>.</li>
-</ol>
-<p>Der Eintrag befindet sich unter <a href="https://wordpress.org/plugins/mhm-rentiva/" target="_blank" rel="noopener noreferrer" class="">wordpress.org/plugins/mhm-rentiva</a>. Ab jetzt kommen Updates auf demselben Weg wie die Updates aller anderen Plugins aus dem Verzeichnis – WordPress prüft nach seinem eigenen Zeitplan und bietet dir die neue Version auf deiner Plugins-Seite an. Nichts muss von Hand heruntergeladen werden.</p>
-<p>Das Hochladen einer ZIP-Datei funktioniert weiterhin und bleibt der Weg, um einen <strong>bestimmten</strong> Build statt des aktuellen Release zu installieren – zum Beispiel eine Version von der <a href="https://github.com/MaxHandMade/mhm-rentiva/releases" target="_blank" rel="noopener noreferrer" class="">GitHub-Releases-Seite</a>. Die <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/de/docs/getting-started/installation">Installationsanleitung</a> beschreibt jetzt alle drei Wege.</p>
-<p>WooCommerce ist weiterhin erforderlich und wird bei der Aktivierung des Plugins geprüft.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="was-ist-in-607-enthalten">Was ist in 6.0.7 enthalten<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.0.7-release#was-ist-in-607-enthalten" class="hash-link" aria-label="Direkter Link zur Was ist in 6.0.7 enthalten" title="Direkter Link zur Was ist in 6.0.7 enthalten" translate="no">​</a></h2>
-<p>Die Prüfung des Plugins durch WordPress.org hat ein Problem gefunden, und 6.0.7 ist die Behebung dafür.</p>
-<p>Eine Methode zur Stapelaktualisierung von Kunden im Hilfsmodul für die Kundenleistung schrieb WordPress-Benutzerkonten allein hinter der pauschalen Berechtigung <code>edit_users</code> – ohne zu prüfen, ob der Aufrufer <em>genau dieses</em> Konto bearbeiten darf oder ob es sich um ein Konto handelt, das dieses Plugin verwaltet. Sie wurde nirgends aufgerufen, weder in diesem Release noch in einem früheren, und es gab keine Seite und keine Adresse, über die sie erreichbar gewesen wäre.</p>
-<p>Sie wurde entfernt statt repariert, denn unerreichbarer Code, der Benutzerkonten schreibt, sollte überhaupt nicht ausgeliefert werden. Die beiden Stellen, die tatsächlich einen bestehenden Kunden bearbeiten – die Seite zum Bearbeiten von Kunden und die Lösch-Route –, haben diese Frage pro Konto bereits direkt beim Schreiben gestellt und tun das weiterhin. Das Hinzufügen eines Kunden ist ein anderer Fall: Dabei wird das Konto erst erstellt, es gibt also kein bestehendes Konto, auf das sich eine solche Frage beziehen könnte, und es ist an die Berechtigung gebunden, die WordPress selbst zum Erstellen eines Benutzers verlangt.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="du-kommst-von-5x-lies-das-vor-dem-update">Du kommst von 5.x? Lies das vor dem Update<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.0.7-release#du-kommst-von-5x-lies-das-vor-dem-update" class="hash-link" aria-label="Direkter Link zur Du kommst von 5.x? Lies das vor dem Update" title="Direkter Link zur Du kommst von 5.x? Lies das vor dem Update" translate="no">​</a></h2>
-<p>Das letzte Release, über das hier geschrieben wurde, war 5.2.4. Zwischen ihm und heute liegt <strong>6.0.0</strong>, ein Major-Release mit Breaking Changes – und zwar der stillen Art. Wenn du eigenen Code hast, der sich in dieses Plugin einhängt, wird er nach dem Update einfach nicht mehr ausgeführt: keine Fehlermeldung, nichts im Log, die Anpassung findet einfach still und leise nicht mehr statt.</p>
-<p><strong>113 Hooks wurden umbenannt.</strong> Um deinen eigenen Code umzustellen, wende diese zwei Schritte in der angegebenen Reihenfolge an, denn die Reihenfolge ist entscheidend:</p>
-<ol>
-<li class="">Ersetze in den älteren Namen im Schrägstrich-Stil jedes <code>/</code> durch <code>_</code>: <code>mhm_rentiva/testimonials/limit</code> wird zu <code>mhm_rentiva_testimonials_limit</code>.</li>
-<li class="">Ersetze dann das Präfix <code>mhm_rentiva_</code> durch <code>mhmrentiva_</code>: Dieser Name lautet am Ende <code>mhmrentiva_testimonials_limit</code>.</li>
-</ol>
-<p>Wenn du Schritt 2 zuerst ausführst, entstehen Namen, die nicht existieren. Zwei Hooks verwendeten ein reines <code>mhm_</code>-Präfix und folgen demselben Prinzip: <code>mhm_message_created</code> und <code>mhm_message_status_changed</code> werden zu <code>mhmrentiva_message_created</code> und <code>mhmrentiva_message_status_changed</code>.</p>
-<p><strong>Auch die Beitragstypen und Taxonomien wurden umbenannt</strong>, wodurch sich die daraus gebildeten WordPress-Core-Hooks ändern – das ist der Teil, der am leichtesten übersehen wird, weil es nicht unsere Hook-Namen sind. <code>save_post_vehicle</code> heißt jetzt <code>save_post_mhmrentiva_vehicle</code>, und dasselbe gilt für <code>add_meta_boxes_*</code> und für die Paare <code>manage_*_posts_columns</code> / <code>manage_*_posts_custom_column</code>. Die Umbenennungen sind:</p>
-<table><thead><tr><th style="text-align:left">Alt</th><th style="text-align:left">Neu</th></tr></thead><tbody><tr><td style="text-align:left"><code>vehicle</code></td><td style="text-align:left"><code>mhmrentiva_vehicle</code></td></tr><tr><td style="text-align:left"><code>vehicle_booking</code></td><td style="text-align:left"><code>mhmrentiva_booking</code></td></tr><tr><td style="text-align:left"><code>vehicle_addon</code></td><td style="text-align:left"><code>mhmrentiva_addon</code></td></tr><tr><td style="text-align:left"><code>mhm_app_log</code></td><td style="text-align:left"><code>mhmrentiva_app_log</code></td></tr><tr><td style="text-align:left"><code>mhm_email_log</code></td><td style="text-align:left"><code>mhmrentiva_email_log</code></td></tr><tr><td style="text-align:left"><code>mhm_contact_message</code></td><td style="text-align:left"><code>mhmrentiva_contact</code></td></tr><tr><td style="text-align:left"><code>vehicle_category</code></td><td style="text-align:left"><code>mhmrentiva_vehicle_category</code></td></tr><tr><td style="text-align:left"><code>addon_category</code></td><td style="text-align:left"><code>mhmrentiva_addon_category</code></td></tr></tbody></table>
-<p>Dieselbe Umbenennung betrifft jede Abfrage, die du von Hand geschrieben hast. Eine <code>WP_Query</code> mit <code>'post_type' =&gt; 'vehicle'</code>, ein <code>pre_get_posts</code>-Handler, der darauf prüft, ein <code>get_posts</code>-Aufruf, ein eigener Shortcode – all das findet jetzt stillschweigend nichts mehr, weil nach einem Beitragstyp gefragt wird, der unter diesem Namen nicht mehr existiert.</p>
-<p><strong>Wonach du deinen eigenen Code vor dem Update durchsuchen solltest:</strong> <code>mhm_rentiva</code>, <code>mhm_message_</code>, <code>save_post_vehicle</code> sowie die in Anführungszeichen stehenden Literale <code>'vehicle'</code>, <code>'vehicle_booking'</code>, <code>'vehicle_addon'</code> und <code>'vehicle_category'</code>.</p>
-<p>Deine gespeicherten Daten werden durch eine Migration auf die neuen Namen übertragen, die einmalig und automatisch ausgeführt wird, wenn du nach dem Update zum ersten Mal den Adminbereich lädst. Nichts wird gelöscht und nichts muss erneut eingegeben werden. Wenn du auch das kostenpflichtige Add-on verwendest, aktualisiere beide gleichzeitig: Diese Version verweigert die Migration unter einem älteren Add-on, statt deine Daten nur halb übertragen zurückzulassen.</p>]]></content:encoded>
-            <category>release</category>
-            <category>rentiva</category>
-            <category>security</category>
-            <category>wordpress-org</category>
         </item>
     </channel>
 </rss>

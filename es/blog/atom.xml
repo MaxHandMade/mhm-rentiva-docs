@@ -2,11 +2,101 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://MaxHandMade.github.io/mhm-rentiva-docs/es/blog</id>
     <title>MHM Rentiva Documentation Blog</title>
-    <updated>2026-12-02T12:30:00.000Z</updated>
+    <updated>2026-12-03T12:30:00.000Z</updated>
     <generator>https://github.com/jpmonette/feed</generator>
     <link rel="alternate" href="https://MaxHandMade.github.io/mhm-rentiva-docs/es/blog"/>
     <subtitle>MHM Rentiva Documentation Blog</subtitle>
     <icon>https://MaxHandMade.github.io/mhm-rentiva-docs/es/img/favicon.png</icon>
+    <entry>
+        <title type="html"><![CDATA[Rentiva Pro 6.7.2 — Comisiones de vendedores registradas con la licencia caducada, reservas pagadas que se quedan con su vendedor y correcciones de correos e informes]]></title>
+        <id>https://MaxHandMade.github.io/mhm-rentiva-docs/es/blog/rentiva-pro-v6.7.2-release</id>
+        <link href="https://MaxHandMade.github.io/mhm-rentiva-docs/es/blog/rentiva-pro-v6.7.2-release"/>
+        <updated>2026-12-03T12:30:00.000Z</updated>
+        <summary type="html"><![CDATA[La 6.7.2 mantiene completa la cuenta de un vendedor. Las comisiones se registran mientras la licencia está caducada o se está renovando, una reserva pagada se queda con su vendedor y un pedido contra reembolso devuelto a Procesando retiene su comisión. Los correos guardados de Pro imprimen los valores de las etiquetas como texto, y el informe de clientes cuenta a todos los clientes. Actualiza primero Rentiva (Lite) a la 6.5.2 y después Pro: junto a una Lite anterior, Pro 6.7.2 se desactiva con un aviso. Pro no ejecuta ningún paso de base de datos en esta actualización. Los sitios con licencia ven una línea «6.7.2 está disponible» bajo Rentiva Pro en la pantalla de Plugins; descarga el ZIP desde tu cuenta de wpalemi.com y súbelo.]]></summary>
+        <content type="html"><![CDATA[<p>La 6.7.2 mantiene completa la cuenta de un vendedor. Las comisiones se registran mientras la licencia está caducada o se está renovando, una reserva pagada se queda con su vendedor y un pedido contra reembolso devuelto a Procesando retiene su comisión. Los correos guardados de Pro imprimen los valores de las etiquetas como texto, y el informe de clientes cuenta a todos los clientes. <strong>Actualiza primero Rentiva (Lite) a la 6.5.2 y después Pro:</strong> junto a una Lite anterior, Pro 6.7.2 se desactiva con un aviso. Pro no ejecuta ningún paso de base de datos en esta actualización. Los sitios con licencia ven una línea «6.7.2 está disponible» bajo Rentiva Pro en la pantalla de Plugins; descarga el ZIP desde tu cuenta de wpalemi.com y súbelo.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="comisiones-de-vendedores">Comisiones de vendedores<a href="https://maxhandmade.github.io/mhm-rentiva-docs/es/blog/rentiva-pro-v6.7.2-release#comisiones-de-vendedores" class="hash-link" aria-label="Enlace directo al Comisiones de vendedores" title="Enlace directo al Comisiones de vendedores" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Registradas con la licencia caducada.</strong> Mientras Pro está activo, los abonos, reembolsos y retenciones se registran aunque la licencia haya caducado o se esté renovando, así que las ganancias del vendedor están completas cuando renuevas. Los pagos (solicitudes de pago, extractos, liberación del saldo, el panel del vendedor) siguen necesitando la licencia. Los pedidos pagados mientras Pro está desactivado no se registran.</li>
+<li class=""><strong>El resto sigue en línea</strong> en el vehículo de un vendedor mientras la licencia está caducada, igual que con licencia.</li>
+<li class=""><strong>Una reserva pagada se queda con su vendedor.</strong> Una reserva con dinero comprometido puede moverse a los demás vehículos del mismo vendedor, no al vehículo de otro vendedor: «Una reserva pagada no se puede mover al vehículo de otro vendedor. Cancélala y crea una reserva nueva.». Requiere Rentiva 6.5.2.</li>
+<li class=""><strong>Contra reembolso devuelto a Procesando.</strong> Un pedido que pasa de Completado a Procesando retiene la comisión del vendedor, con una nota del pedido para liberarla solo cuando se reciba el pago. Al completar de nuevo el pedido se libera.</li>
+<li class=""><strong>Panel del vendedor:</strong> una comisión pendiente se libera 7 días después del pago; el panel decía que se liberaba al terminar el alquiler.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="seguridad">Seguridad<a href="https://maxhandmade.github.io/mhm-rentiva-docs/es/blog/rentiva-pro-v6.7.2-release#seguridad" class="hash-link" aria-label="Enlace directo al Seguridad" title="Enlace directo al Seguridad" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Los cuerpos de correo guardados de Pro</strong> (correos de vendedores, mensajes, pagos y vehículos) imprimen como texto los valores de las etiquetas, como el nombre de un cliente o un mensaje. Requiere Rentiva 6.5.2.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="vendedores-informes-y-la-página-de-licencia">Vendedores, informes y la página de licencia<a href="https://maxhandmade.github.io/mhm-rentiva-docs/es/blog/rentiva-pro-v6.7.2-release#vendedores-informes-y-la-p%C3%A1gina-de-licencia" class="hash-link" aria-label="Enlace directo al Vendedores, informes y la página de licencia" title="Enlace directo al Vendedores, informes y la página de licencia" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Avatares de vendedores:</strong> el avatar de iniciales es un archivo real en <code>uploads/mhm-rentiva-avatars/</code>. El avatar de la cabecera de un vendedor con sesión iniciada ya no aparece como imagen rota, y los datos estructurados de la tienda del vendedor ya no llevan una dirección <code>data:</code> como imagen.</li>
+<li class=""><strong>Informe de clientes:</strong> en un sitio con más de 100 clientes, los totales, los grupos y los recuentos de nuevos / repiten abarcan a todos los clientes del periodo. La lista muestra los 50 primeros.</li>
+<li class=""><strong>Página de licencia:</strong> al abrir <strong>Desactivar en este sitio</strong> el texto de la tarjeta de traslado ya no se estrecha; la confirmación se abre debajo.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="para-desarrolladores">Para desarrolladores<a href="https://maxhandmade.github.io/mhm-rentiva-docs/es/blog/rentiva-pro-v6.7.2-release#para-desarrolladores" class="hash-link" aria-label="Enlace directo al Para desarrolladores" title="Enlace directo al Para desarrolladores" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Filtro</strong> <code>mhmrentiva_pro_unpaid_processing_methods( array $methods, WC_Order $order )</code>: métodos de pago con los que <strong>Procesando</strong> significa que el dinero aún no se ha cobrado (por defecto <code>cod</code>). Siguen las reglas de contra reembolso descritas arriba.</li>
+<li class=""><strong>Eliminado:</strong> el atributo <code>hide_nav</code> sin uso de <code>[rentiva_vendor_bookings]</code>. Las páginas que lo usan se muestran como antes.</li>
+</ul>
+<hr>
+<p><strong>Dónde conseguirlo.</strong> Rentiva Pro está disponible en tu cuenta de <a href="https://wpalemi.com/" target="_blank" rel="noopener noreferrer" class="">wpalemi.com</a>. La actualización anterior está en las <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/es/blog/rentiva-pro-v6.7.1-release">notas de la versión Pro 6.7.1</a>.</p>]]></content>
+        <author>
+            <name>MaxHandMade</name>
+            <uri>https://github.com/MaxHandMade</uri>
+        </author>
+        <category label="release" term="release"/>
+        <category label="rentiva" term="rentiva"/>
+        <category label="pro" term="pro"/>
+        <category label="vendor" term="vendor"/>
+        <category label="security" term="security"/>
+        <category label="reports" term="reports"/>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Rentiva 6.5.2 — Valores de las etiquetas de correo impresos como texto, una hora límite para las transferencias y ubicaciones de recogida agrupadas por ciudad]]></title>
+        <id>https://MaxHandMade.github.io/mhm-rentiva-docs/es/blog/rentiva-v6.5.2-release</id>
+        <link href="https://MaxHandMade.github.io/mhm-rentiva-docs/es/blog/rentiva-v6.5.2-release"/>
+        <updated>2026-12-03T12:00:00.000Z</updated>
+        <summary type="html"><![CDATA[La 6.5.2 es una actualización pequeña con una corrección de seguridad. Los valores que las etiquetas ponen en el cuerpo de un correo se imprimen ahora como texto, así que un enlace escrito en el nombre de un cliente ya no llega al correo como enlace. Los clientes que pagan por transferencia ven la hora límite para enviarla, y el filtro de ubicación de recogida en los resultados de búsqueda agrupa las ubicaciones por ciudad. No hay nada que configurar y la actualización no ejecuta ningún paso de base de datos. ¿Usas Rentiva Pro? Actualiza el mismo día primero Rentiva a la 6.5.2 y después Pro a la 6.7.2.]]></summary>
+        <content type="html"><![CDATA[<p>La 6.5.2 es una actualización pequeña con una corrección de seguridad. Los valores que las etiquetas ponen en el cuerpo de un correo se imprimen ahora como texto, así que un enlace escrito en el nombre de un cliente ya no llega al correo como enlace. Los clientes que pagan por transferencia ven la hora límite para enviarla, y el filtro de ubicación de recogida en los resultados de búsqueda agrupa las ubicaciones por ciudad. No hay nada que configurar y <strong>la actualización no ejecuta ningún paso de base de datos</strong>. <strong>¿Usas Rentiva Pro?</strong> Actualiza el mismo día primero Rentiva a la 6.5.2 y después Pro a la 6.7.2.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="seguridad">Seguridad<a href="https://maxhandmade.github.io/mhm-rentiva-docs/es/blog/rentiva-v6.5.2-release#seguridad" class="hash-link" aria-label="Enlace directo al Seguridad" title="Enlace directo al Seguridad" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Los valores de las etiquetas de correo se imprimen como texto.</strong> Lo que una etiqueta como <code>{customer_name}</code> o <code>{vehicle_title}</code> pone en el cuerpo de un correo se imprime como texto, no como HTML. Las etiquetas cuyo nombre termina en <code>url</code> (por ejemplo, <code>{my_account_url}</code>) se limpian como direcciones de enlace. La línea de asunto no cambia.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="transferencia-bancaria">Transferencia bancaria<a href="https://maxhandmade.github.io/mhm-rentiva-docs/es/blog/rentiva-v6.5.2-release#transferencia-bancaria" class="hash-link" aria-label="Enlace directo al Transferencia bancaria" title="Enlace directo al Transferencia bancaria" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Una hora límite de pago.</strong> Mientras <strong>Activar cancelación automática</strong> está activa, el cliente que paga por transferencia ve <strong>Enviar antes de</strong> con la hora en la página de agradecimiento, y la frase «Si el pago no se aprueba antes de esa hora, la reserva se cancela automáticamente.». El correo de la reserva termina con el mismo aviso, con fecha y hora, también cuando has editado su cuerpo.</li>
+<li class=""><strong>La subida del comprobante</strong> acepta un JPG, PNG o PDF de hasta 5 MB (o el límite de subida del servidor, si es menor), con un mensaje claro para un archivo mayor.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="resultados-de-búsqueda">Resultados de búsqueda<a href="https://maxhandmade.github.io/mhm-rentiva-docs/es/blog/rentiva-v6.5.2-release#resultados-de-b%C3%BAsqueda" class="hash-link" aria-label="Enlace directo al Resultados de búsqueda" title="Enlace directo al Resultados de búsqueda" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Ubicaciones de recogida agrupadas por ciudad.</strong> Cuando tus ubicaciones están en más de una ciudad, el filtro muestra las ciudades con un recuento, por ejemplo «Ankara (2)», y abre una ciudad al pulsarla. La ciudad de una ubicación seleccionada se abre sola, y las ubicaciones sin ciudad van al final, en <strong>Otros</strong>. Un sitio con una sola ciudad mantiene la lista plana.</li>
+<li class=""><strong>Los nombres largos</strong> se ajustan sin encoger la casilla, las ubicaciones numeradas siguen el orden natural (Sucursal 2 antes que Sucursal 10) y los nombres de ciudad largos se ajustan.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="reservas-y-mi-cuenta">Reservas y Mi cuenta<a href="https://maxhandmade.github.io/mhm-rentiva-docs/es/blog/rentiva-v6.5.2-release#reservas-y-mi-cuenta" class="hash-link" aria-label="Enlace directo al Reservas y Mi cuenta" title="Enlace directo al Reservas y Mi cuenta" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Sin «Pagar el importe restante» antes de cobrar el anticipo.</strong> Cuando el importe restante se paga en la recogida y aún no se ha cobrado el anticipo, el cliente lee «Aún no hemos recibido tu anticipo. Nos pondremos en contacto contigo para el pago.». Puedes seguir enviando un enlace de pago desde la caja del anticipo.</li>
+<li class=""><strong>Pago fuera de línea</strong> aparece como método en el historial de pagos y en los correos de la reserva, en lugar de la clave interna del método.</li>
+<li class="">Los <strong>días de alquiler predeterminados</strong> de la barra de búsqueda se mantienen entre los días mínimos y máximos de alquiler.</li>
+<li class=""><strong>Cancelar sin reembolso</strong> también exige un motivo en el servidor.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="para-desarrolladores">Para desarrolladores<a href="https://maxhandmade.github.io/mhm-rentiva-docs/es/blog/rentiva-v6.5.2-release#para-desarrolladores" class="hash-link" aria-label="Enlace directo al Para desarrolladores" title="Enlace directo al Para desarrolladores" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Nuevo filtro</strong> <code>mhmrentiva_booking_vehicle_move_refusal( string $refusal, int $booking_id, int $from_vehicle, int $to_vehicle )</code>: devuelve un mensaje para rechazar el traslado a otro vehículo de una reserva con dinero comprometido. Rentiva Pro 6.7.2 lo usa para mantener una reserva pagada con su vendedor.</li>
+<li class=""><strong>Nuevo filtro</strong> <code>mhmrentiva_receipt_max_bytes( int $bytes )</code>: el límite de tamaño del comprobante, 5 MB por defecto, nunca por encima del límite de subida propio de WordPress.</li>
+</ul>
+<p>Consulta <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/es/docs/developer/core/hooks-and-filters">Hooks y filtros</a>.</p>
+<hr>
+<p><strong>Dónde conseguirlo.</strong> Rentiva está en <a href="https://wordpress.org/plugins/mhm-rentiva/" target="_blank" rel="noopener noreferrer" class="">WordPress.org</a> y en GitHub como <a href="https://github.com/MaxHandMade/mhm-rentiva/releases/tag/v6.5.2" target="_blank" rel="noopener noreferrer" class=""><code>v6.5.2</code></a>. WordPress la ofrece como una actualización normal. La actualización anterior está en las <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/es/blog/rentiva-v6.5.1-release">notas de la versión 6.5.1</a>; la lista completa de cambios está en el registro de cambios del plugin.</p>]]></content>
+        <author>
+            <name>MaxHandMade</name>
+            <uri>https://github.com/MaxHandMade</uri>
+        </author>
+        <category label="release" term="release"/>
+        <category label="rentiva" term="rentiva"/>
+        <category label="security" term="security"/>
+        <category label="payments" term="payments"/>
+        <category label="search" term="search"/>
+        <category label="emails" term="emails"/>
+    </entry>
     <entry>
         <title type="html"><![CDATA[Rentiva Pro 6.7.1 — Una dirección de perfil para los vendedores aprobados, el vendedor en las tarjetas de vehículo y extractos de pago que muestran los reembolsos en su propia línea]]></title>
         <id>https://MaxHandMade.github.io/mhm-rentiva-docs/es/blog/rentiva-pro-v6.7.1-release</id>
@@ -994,95 +1084,5 @@
         <category label="rentiva" term="rentiva"/>
         <category label="vehicles" term="vehicles"/>
         <category label="security" term="security"/>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Rentiva 6.1.0: cancelar una reserva pagada ahora devuelve el dinero]]></title>
-        <id>https://MaxHandMade.github.io/mhm-rentiva-docs/es/blog/rentiva-v6.1.0-release</id>
-        <link href="https://MaxHandMade.github.io/mhm-rentiva-docs/es/blog/rentiva-v6.1.0-release"/>
-        <updated>2026-08-24T20:30:00.000Z</updated>
-        <summary type="html"><![CDATA[Si un cliente pagaba y luego cancelaba, Rentiva marcaba la reserva como pendiente de reembolso y se quedaba ahí. No se movía dinero. Alguien tenía que darse cuenta y reembolsarlo a mano. A partir de la 6.1.0, la cancelación lleva el reembolso hasta tu pasarela de pago.]]></summary>
-        <content type="html"><![CDATA[<p>Si un cliente pagaba y luego cancelaba, Rentiva marcaba la reserva como pendiente de reembolso y se quedaba ahí. No se movía dinero. Alguien tenía que darse cuenta y reembolsarlo a mano. A partir de la 6.1.0, la cancelación lleva el reembolso hasta tu pasarela de pago.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="ahora-el-reembolso-se-realiza-de-verdad">Ahora el reembolso se realiza de verdad<a href="https://maxhandmade.github.io/mhm-rentiva-docs/es/blog/rentiva-v6.1.0-release#ahora-el-reembolso-se-realiza-de-verdad" class="hash-link" aria-label="Enlace directo al Ahora el reembolso se realiza de verdad" title="Enlace directo al Ahora el reembolso se realiza de verdad" translate="no">​</a></h2>
-<p>Esto se aplica a las dos formas en que se cancela una reserva: cuando el cliente cancela su propia reserva y cuando tú la cancelas desde la pantalla de anticipos. En ambos casos, el reembolso se completa hasta el final.</p>
-<p>Cuando la pasarela puede devolver el dinero, lo hace automáticamente. Cuando no puede (un pago offline o una pasarela que no admite reembolsos), la reserva se registra como <strong>pendiente de transferencia manual</strong>, y al cliente se le indica que una persona le hará la transferencia, en lugar de prometerle una devolución automática que no va a llegar. Cuál de las dos cosas ha ocurrido queda anotado en la reserva y se indica en el correo electrónico que recibe el cliente.</p>
-<p>Un cliente que cancela antes de la fecha límite de cancelación recibe ahora automáticamente todo el saldo reembolsable, sin que tengas que intervenir. Rentiva no define ninguna penalización por cancelación, así que el reembolso completo es la única política que puede aplicar.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="varios-problemas-que-hacían-poco-fiables-los-reembolsos">Varios problemas que hacían poco fiables los reembolsos<a href="https://maxhandmade.github.io/mhm-rentiva-docs/es/blog/rentiva-v6.1.0-release#varios-problemas-que-hac%C3%ADan-poco-fiables-los-reembolsos" class="hash-link" aria-label="Enlace directo al Varios problemas que hacían poco fiables los reembolsos" title="Enlace directo al Varios problemas que hacían poco fiables los reembolsos" translate="no">​</a></h2>
-<p>Al corregir el proceso anterior, salieron a la luz varios fallos relacionados. Todos están corregidos en la 6.1.0:</p>
-<ul>
-<li class=""><strong>Fallaba el reembolso de un pedido pagado.</strong> La pantalla de reembolso rechazaba cualquier pedido que se hubiera pagado de verdad. Comprobaba si WooCommerce seguía considerando el pedido editable (algo que solo ocurre mientras un pedido está pendiente, en espera o en borrador) en lugar de comprobar si la pasarela podía devolver el dinero.</li>
-<li class=""><strong>El segundo pedido de una reserva con anticipo era invisible para los reembolsos.</strong> Cuando una reserva se pagaba en dos partes, el pedido del pago restante no se encontraba en absoluto, así que solo se devolvía el anticipo.</li>
-<li class=""><strong>Un mismo reembolso se contaba dos veces.</strong> Un único reembolso pasaba por dos pasos distintos de registro y notificación, de modo que el total reembolsado de la reserva se duplicaba y el cliente recibía dos correos electrónicos por él.</li>
-<li class=""><strong>El aviso de reembolso no siempre llegaba al cliente.</strong> Leía un campo de correo electrónico que rellena el formulario de contacto, pero no las reservas. Cuando ese campo estaba vacío, omitía el aviso sin decir nada. Ahora busca donde busca el resto del plugin: primero el correo electrónico del cliente de la propia reserva, después la dirección de facturación de WooCommerce y, por último, la cuenta vinculada.</li>
-<li class=""><strong>Un reembolso que no había realizado ninguna pasarela se registraba como completado.</strong> Ahora se registra como pendiente de transferencia manual, porque el dinero no se ha movido hasta que alguien lo mueva.</li>
-<li class=""><strong>Un reembolso en parte con tarjeta y en parte en efectivo te pedía transferir a mano el importe completo.</strong> Ahora los dos importes se indican por separado: lo que la pasarela ya ha devuelto y lo que aún falta por transferir.</li>
-<li class=""><strong>Cancelar un pedido de una reserva en dos partes afectaba al otro.</strong> Cancelar el pedido del pago restante sin pagar cancelaba o rebajaba el estado de toda la reserva aunque el pedido del anticipo estuviera pagado, y sin ningún reembolso. Ahora el pedido pagado no se toca, se elimina el enlace del pedido anulado para que puedas emitir un nuevo enlace de pago por lo que aún se debe, y recibes una notificación.</li>
-<li class=""><strong>Las reservas creadas manualmente no tenían ningún método de pago</strong>, por lo que aparecían sin etiqueta en la lista de reservas y en su filtro, el proceso de reembolso las rechazaba y se agrupaban en una categoría vacía en los informes por método de pago. Ahora se registran como pagos offline.</li>
-<li class=""><strong>El cuadro de reembolso de la pantalla de la reserva muestra su formulario para las reservas offline con saldo</strong>, por primera vez. El cuadro siempre había estado ahí; en lugar del formulario mostraba «No se ha encontrado ningún pago reembolsable para esta reserva», porque el formulario necesitaba una cifra que nada llegaba a escribir.</li>
-</ul>
-<p>Dos reembolsos iniciados en el mismo momento sobre la misma reserva (una cancelación y otro que hayas iniciado desde la pantalla de administración) ya no pueden ejecutarse a la vez.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="la-conversión-de-importes-sigue-ahora-los-decimales-de-tu-tienda">La conversión de importes sigue ahora los decimales de tu tienda<a href="https://maxhandmade.github.io/mhm-rentiva-docs/es/blog/rentiva-v6.1.0-release#la-conversi%C3%B3n-de-importes-sigue-ahora-los-decimales-de-tu-tienda" class="hash-link" aria-label="Enlace directo al La conversión de importes sigue ahora los decimales de tu tienda" title="Enlace directo al La conversión de importes sigue ahora los decimales de tu tienda" translate="no">​</a></h2>
-<p>Rentiva convierte entre tu moneda y su unidad más pequeña. Antes daba por hecho que esa unidad era siempre una centésima. Ahora lee el ajuste de tu propia tienda: <strong>WooCommerce → Ajustes → General → Opciones de moneda → Número de decimales</strong>.</p>
-<p><strong>Si tu tienda usa el valor predeterminado de dos decimales, no cambia nada para ti.</strong></p>
-<p>Si tu tienda está configurada con otro número de decimales, lee esto antes de actualizar: los importes de reembolsos y pagos que Rentiva registró <em>antes</em> de esta versión se vuelven a leer con la nueva escala, en lugar de convertirse. No hay ningún paso de migración para los registros existentes, ni está previsto. Las monedas sin subunidades (el yen japonés, por ejemplo, con cero decimales) son el caso al que afecta.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="anticipos-cobrados-fuera-de-woocommerce">Anticipos cobrados fuera de WooCommerce<a href="https://maxhandmade.github.io/mhm-rentiva-docs/es/blog/rentiva-v6.1.0-release#anticipos-cobrados-fuera-de-woocommerce" class="hash-link" aria-label="Enlace directo al Anticipos cobrados fuera de WooCommerce" title="Enlace directo al Anticipos cobrados fuera de WooCommerce" translate="no">​</a></h2>
-<p>Si el anticipo de una reserva se cobró fuera de WooCommerce, Rentiva ya no ofrece un enlace de pago de WooCommerce para el saldo restante.</p>
-<p>En una reserva creada manualmente que nunca tuvo un pedido de WooCommerce, ese enlace fallaba siempre de todos modos. En una reserva que empezó en el proceso de pago de WooCommerce y cuyo anticipo se marcó después como recibido offline, el enlace sí funcionaba, y ahí estaba el fallo: al completarlo se creaba un pedido de WooCommerce que borraba sin avisar el anticipo offline anterior del importe pagado registrado en la reserva.</p>
-<p>Ahora la pantalla de anticipos explica la situación en lugar de ofrecer un botón que haría perder dinero. <strong>Procesar importe restante</strong>, que registra el saldo como liquidado sin pasar por WooCommerce, no se ve afectado y sigue funcionando.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="pantallas">Pantallas<a href="https://maxhandmade.github.io/mhm-rentiva-docs/es/blog/rentiva-v6.1.0-release#pantallas" class="hash-link" aria-label="Enlace directo al Pantallas" title="Enlace directo al Pantallas" translate="no">​</a></h2>
-<p>Se ha rehecho la lista de vehículos, con vistas de lista, de tarjetas y de calendario. Hay un nuevo calendario mensual de ocupación de la flota que muestra el mes de cada vehículo de un vistazo. La pantalla de Servicios adicionales es nueva.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="actualización">Actualización<a href="https://maxhandmade.github.io/mhm-rentiva-docs/es/blog/rentiva-v6.1.0-release#actualizaci%C3%B3n" class="hash-link" aria-label="Enlace directo al Actualización" title="Enlace directo al Actualización" translate="no">​</a></h2>
-<p>Rentiva está en el directorio de plugins de WordPress.org, así que la actualización aparece en tu pantalla de Plugins según el calendario del propio WordPress, normalmente en menos de medio día. También puedes buscarla al momento desde <strong>Escritorio → Actualizaciones</strong>.</p>
-<p>Probado hasta WordPress 7.1. Requiere WordPress 6.7 y PHP 8.1.</p>]]></content>
-        <author>
-            <name>MaxHandMade</name>
-            <uri>https://github.com/MaxHandMade</uri>
-        </author>
-        <category label="release" term="release"/>
-        <category label="rentiva" term="rentiva"/>
-        <category label="refunds" term="refunds"/>
-        <category label="woocommerce" term="woocommerce"/>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[Rentiva 6.0.7: MHM Rentiva ya está en el directorio de plugins de WordPress.org]]></title>
-        <id>https://MaxHandMade.github.io/mhm-rentiva-docs/es/blog/rentiva-v6.0.7-release</id>
-        <link href="https://MaxHandMade.github.io/mhm-rentiva-docs/es/blog/rentiva-v6.0.7-release"/>
-        <updated>2026-08-23T14:00:00.000Z</updated>
-        <summary type="html"><![CDATA[MHM Rentiva ya está publicado en el directorio de plugins de WordPress.org. Lo instalas como instalarías cualquier otra cosa (lo buscas, haces clic en instalar) y, a partir de ahí, WordPress lo mantiene actualizado.]]></summary>
-        <content type="html"><![CDATA[<p>MHM Rentiva ya está publicado en el directorio de plugins de WordPress.org. Lo instalas como instalarías cualquier otra cosa (lo buscas, haces clic en instalar) y, a partir de ahí, WordPress lo mantiene actualizado.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="la-instalación-ha-cambiado-y-ahora-es-más-sencilla">La instalación ha cambiado y ahora es más sencilla<a href="https://maxhandmade.github.io/mhm-rentiva-docs/es/blog/rentiva-v6.0.7-release#la-instalaci%C3%B3n-ha-cambiado-y-ahora-es-m%C3%A1s-sencilla" class="hash-link" aria-label="Enlace directo al La instalación ha cambiado y ahora es más sencilla" title="Enlace directo al La instalación ha cambiado y ahora es más sencilla" translate="no">​</a></h2>
-<p>Hasta hoy, el plugin te llegaba como un archivo ZIP que tenías que recibir, subir y volver a subir en cada actualización. Ese ya no es el camino:</p>
-<ol>
-<li class="">En la administración de WordPress, ve a <strong>Plugins &gt; Añadir nuevo</strong>.</li>
-<li class="">Busca <strong>MHM Rentiva</strong>.</li>
-<li class="">Haz clic en <strong>Instalar ahora</strong> y luego en <strong>Activar</strong>.</li>
-</ol>
-<p>La ficha está en <a href="https://wordpress.org/plugins/mhm-rentiva/" target="_blank" rel="noopener noreferrer" class="">wordpress.org/plugins/mhm-rentiva</a>. A partir de ahora, las actualizaciones llegan igual que las de cualquier otro plugin del directorio: WordPress comprueba según su propio calendario y te ofrece la nueva versión en tu pantalla de plugins. No tienes que descargar nada a mano.</p>
-<p>Subir un ZIP sigue funcionando y sigue siendo la forma de instalar una compilación <strong>específica</strong> en lugar de la versión actual; por ejemplo, una versión de la <a href="https://github.com/MaxHandMade/mhm-rentiva/releases" target="_blank" rel="noopener noreferrer" class="">página de versiones de GitHub</a>. La <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/es/docs/getting-started/installation">guía de instalación</a> describe ahora las tres vías.</p>
-<p>WooCommerce sigue siendo obligatorio y se comprueba al activar el plugin.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="qué-incluye-la-607">Qué incluye la 6.0.7<a href="https://maxhandmade.github.io/mhm-rentiva-docs/es/blog/rentiva-v6.0.7-release#qu%C3%A9-incluye-la-607" class="hash-link" aria-label="Enlace directo al Qué incluye la 6.0.7" title="Enlace directo al Qué incluye la 6.0.7" translate="no">​</a></h2>
-<p>La revisión del plugin por parte de WordPress.org encontró un problema, y la 6.0.7 es su corrección.</p>
-<p>Un método de actualización de clientes por lotes en el asistente de rendimiento de clientes escribía en cuentas de usuario de WordPress amparándose en la capacidad genérica <code>edit_users</code>, sin preguntar si quien lo llamaba podía editar <em>esa cuenta en concreto</em>, ni si la cuenta era una de las que gestiona este plugin. No se llamaba desde ningún sitio, ni en esta versión ni en ninguna anterior, y no había ninguna pantalla ni dirección a través de la cual se pudiera acceder a él.</p>
-<p>Se ha eliminado en lugar de repararlo, porque el código inaccesible que escribe en cuentas de usuario no debería publicarse en absoluto. Los dos lugares que sí editan un cliente existente (la pantalla de edición de clientes y la ruta de eliminación) ya hacían esa comprobación por cuenta junto a la escritura, y la siguen haciendo. Añadir un cliente es un caso distinto: crea la cuenta, así que no hay ninguna cuenta existente sobre la que hacer esa pregunta, y está protegido por el permiso que el propio WordPress exige para crear un usuario.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="vienes-de-la-5x-lee-esto-antes-de-actualizar">¿Vienes de la 5.x? Lee esto antes de actualizar<a href="https://maxhandmade.github.io/mhm-rentiva-docs/es/blog/rentiva-v6.0.7-release#vienes-de-la-5x-lee-esto-antes-de-actualizar" class="hash-link" aria-label="Enlace directo al ¿Vienes de la 5.x? Lee esto antes de actualizar" title="Enlace directo al ¿Vienes de la 5.x? Lee esto antes de actualizar" translate="no">​</a></h2>
-<p>La última versión de la que se escribió aquí fue la 5.2.4. Entre ella y hoy está la <strong>6.0.0</strong>, una versión mayor con cambios incompatibles, y son de los silenciosos. Si tienes código personalizado que se engancha a este plugin, simplemente dejará de ejecutarse tras la actualización: sin mensaje de error, sin nada en el registro; la personalización simplemente deja de producirse sin avisar.</p>
-<p><strong>Se han renombrado 113 hooks.</strong> Para convertir tu propio código, aplica estos dos pasos en el orden indicado, porque el orden importa:</p>
-<ol>
-<li class="">En los nombres antiguos con barras, sustituye cada <code>/</code> por <code>_</code>: <code>mhm_rentiva/testimonials/limit</code> pasa a ser <code>mhm_rentiva_testimonials_limit</code>.</li>
-<li class="">Después, sustituye el prefijo <code>mhm_rentiva_</code> por <code>mhmrentiva_</code>: ese nombre queda finalmente como <code>mhmrentiva_testimonials_limit</code>.</li>
-</ol>
-<p>Si haces primero el paso 2, obtendrás nombres que no existen. Dos hooks usaban un prefijo <code>mhm_</code> sin más y siguen la misma idea: <code>mhm_message_created</code> y <code>mhm_message_status_changed</code> pasan a ser <code>mhmrentiva_message_created</code> y <code>mhmrentiva_message_status_changed</code>.</p>
-<p><strong>También se han renombrado los tipos de contenido y las taxonomías</strong>, lo que cambia los hooks del núcleo de WordPress que se construyen a partir de ellos; esta es la parte que más fácilmente se pasa por alto, porque no son nombres de hooks nuestros. <code>save_post_vehicle</code> ahora es <code>save_post_mhmrentiva_vehicle</code>, y lo mismo se aplica a <code>add_meta_boxes_*</code> y a los pares <code>manage_*_posts_columns</code> / <code>manage_*_posts_custom_column</code>. Los cambios de nombre son:</p>
-<table><thead><tr><th style="text-align:left">Antiguo</th><th style="text-align:left">Nuevo</th></tr></thead><tbody><tr><td style="text-align:left"><code>vehicle</code></td><td style="text-align:left"><code>mhmrentiva_vehicle</code></td></tr><tr><td style="text-align:left"><code>vehicle_booking</code></td><td style="text-align:left"><code>mhmrentiva_booking</code></td></tr><tr><td style="text-align:left"><code>vehicle_addon</code></td><td style="text-align:left"><code>mhmrentiva_addon</code></td></tr><tr><td style="text-align:left"><code>mhm_app_log</code></td><td style="text-align:left"><code>mhmrentiva_app_log</code></td></tr><tr><td style="text-align:left"><code>mhm_email_log</code></td><td style="text-align:left"><code>mhmrentiva_email_log</code></td></tr><tr><td style="text-align:left"><code>mhm_contact_message</code></td><td style="text-align:left"><code>mhmrentiva_contact</code></td></tr><tr><td style="text-align:left"><code>vehicle_category</code></td><td style="text-align:left"><code>mhmrentiva_vehicle_category</code></td></tr><tr><td style="text-align:left"><code>addon_category</code></td><td style="text-align:left"><code>mhmrentiva_addon_category</code></td></tr></tbody></table>
-<p>El mismo cambio de nombre afecta a cualquier consulta que hayas escrito a mano. Un <code>WP_Query</code> con <code>'post_type' =&gt; 'vehicle'</code>, un manejador de <code>pre_get_posts</code> que lo compruebe, una llamada a <code>get_posts</code>, un shortcode propio: ahora ninguno de ellos encuentra nada, sin avisar, porque piden un tipo de contenido que ya no existe con ese nombre.</p>
-<p><strong>Qué buscar en tu código personalizado antes de actualizar:</strong> <code>mhm_rentiva</code>, <code>mhm_message_</code>, <code>save_post_vehicle</code> y los literales entre comillas <code>'vehicle'</code>, <code>'vehicle_booking'</code>, <code>'vehicle_addon'</code> y <code>'vehicle_category'</code>.</p>
-<p>Tus datos guardados se trasladan a los nuevos nombres mediante una migración que se ejecuta una sola vez, automáticamente, la primera vez que cargas la administración tras actualizar. No se elimina nada y no hay que volver a introducir nada. Si también usas el complemento de pago, actualiza ambos a la vez: esta versión se niega a migrar si debajo hay un complemento antiguo, en lugar de dejar tus datos migrados a medias.</p>]]></content>
-        <author>
-            <name>MaxHandMade</name>
-            <uri>https://github.com/MaxHandMade</uri>
-        </author>
-        <category label="release" term="release"/>
-        <category label="rentiva" term="rentiva"/>
-        <category label="security" term="security"/>
-        <category label="wordpress-org" term="wordpress-org"/>
     </entry>
 </feed>
