@@ -27,7 +27,7 @@ WordPress's default `mail()` function often causes emails to land in the "Spam" 
 
 ## 📝 Template Variables (Placeholders)
 
-Use the following dynamic tags to personalize templates. The system replaces these tags with real data when sending the email:
+Use the following dynamic tags to personalize templates. The system replaces these tags with real data when sending the email. In the e-mail body the values are printed as text (a link or markup typed into a name stays plain text); tags ending in `url` are cleaned as link addresses:
 
 | Tag | Description |
 | :--- | :--- |
@@ -89,6 +89,7 @@ Mailer::send($to, $subject, $template_id, $data);
 ### Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
+| 03.12.2026 | 6.5.2 | Tag values printed as text in the e-mail body. |
 | 18.11.2026 | 6.4.0 | Placeholder list now matches the plugin (`{salutation_name}`, time and date-time tags added; `{vehicle_name}` and `{site_title}` removed: they are not supported); date and time follow the site's format; setting names corrected. |
 | 23.04.2026 | 4.27.2 | English translation added. |
 | 18.03.2026 | 4.21.2 | Content updated to hybrid model; SMTP notes added. |

@@ -73,6 +73,8 @@ v4.22.1 itibariyla lokasyon filtresi **radio buton** yerine **checkbox** kullani
 
 - Tekli seçim: Bir lokasyon secildiginde sadece o lokasyondaki araclar listelenir.
 - Çoklu seçim: Birden fazla lokasyon isaretlendiginde, secilen lokasyonlarin herhangi birinde bulunan araclar gosterilir.
+- **İllere göre gruplu:** konumlar birden çok ildeyse filtre yalnızca il başlıklarını sayılarıyla listeler, örneğin "Ankara (2)"; başlığa basınca o ilin konumları açılır. Sayfa açılırken seçili konumun ili açık gelir; ili girilmemiş konumlar en sonda **Diğer** altında yer alır. Tek ili olan sitede liste düz kalır.
+- **Uzun adlar:** uzun bir konum adı onay kutusunu küçültmeden satır kırar, bir ilin numaralı konumları doğal sırada görünür (Şube 2, Şube 10'dan önce) ve uzun bir il adı satır kırarken sayısı ve oku görünür kalır.
 
 ## Araç kartları ve tarih sorunları
 
@@ -99,6 +101,7 @@ v4.22.1 itibariyla lokasyon filtresi **radio buton** yerine **checkbox** kullani
 ## Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 |---|---|---|
+| 03.12.2026 | 6.5.2 | Konum filtresi illere göre gruplanır; uzun adlar satır kırar. |
 | 02.12.2026 | 6.5.1 | Tarihlerle günlük fiyat toplamla aynı hesabı kullanır; Bayi satırı (Pro). |
 | 18.11.2026 | 6.4.0 | Zorunlu hizmet satırı, kart düzeni, tarih sorunu bildirimi ve çok dilli filtre adları. |
 | 11.10.2026 | 6.2.0 | `default_sort` değerleri belgelendi; 6.2.0'ın artık okumadığı `order` / `orderby` yerine kullanılır. |

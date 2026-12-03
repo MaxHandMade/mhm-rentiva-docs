@@ -40,11 +40,11 @@ The screen shows one of these states:
 4. **Offline grace period:** the license server cannot be reached, but the last check was less than seven days ago. Pro features stay on for the days that remain, and nothing changes if the connection comes back in time.
 5. **License server not reached for 7 days:** after the grace period, the card says the server has not been reached for 7 days, so the Pro features are paused while rentals keep working. Check the site's connection and press **Check now**. The activation is kept; the features return at the next successful check.
 6. **Could not verify:** the key is saved but cannot be verified on this site. Pro features and updates are off for now. The card lists the steps: press **Check now**; if you changed the site address or copied the site, deactivate the license on this site and activate it again; if it keeps happening, **Contact support**.
-7. **License expired** or **License not active:** the end date has passed (or the key was refused). **Renew license** and a **New license key** field are offered. Rentals keep working; only the Pro features, updates and support stop.
+7. **License expired** or **License not active:** the end date has passed (or the key was refused). **Renew license** and a **New license key** field are offered. Rentals keep working; only the Pro features, updates and support stop. Vendor commissions are still recorded while Pro is active, so a vendor's earnings are complete when you renew; payouts wait for the licence (see [Vendor Management](/docs/vendor/vendor-management#commission-and-the-remainder)).
 
 When two states could apply, the screen picks the first that fits in this order: offline grace, offline past the grace period, could not verify, expired, not active, ending soon, active. **Check now** asks the license server again at once.
 
-**Move the license to another site:** a license works on one site. **Deactivate on this site** (after you confirm with **Yes, deactivate**) releases it, so you can activate the key on another site. Otherwise the new site can answer that the license has too many activations.
+**Move the license to another site:** a license works on one site. **Deactivate on this site** (after you confirm with **Yes, deactivate**) releases it, so you can activate the key on another site. Otherwise the new site can answer that the license has too many activations. The confirmation opens below the card's text.
 
 ---
 ## 💎 What Lite includes and what Pro adds
@@ -92,6 +92,7 @@ When the license cannot be verified for more than seven days, Pro pauses instead
 ### Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
+| 03.12.2026 | Pro 6.7.2 | Vendor commissions recorded while the licence is lapsed; deactivation confirmation below the move card's text. |
 | 02.12.2026 | Pro 6.7.1 | The activation site check answers with the site hash only; PING_SECRET constant no longer read. |
 | 01.12.2026 | Pro 6.7.0 | The License screen redesigned: masked key, one card per state in a fixed order, a clear message after the offline grace period, and a layout that fits a phone. |
 | 19.11.2026 | Pro 6.5.1 | Pause after seven days without a verified license, and recovery without activating again, documented. |

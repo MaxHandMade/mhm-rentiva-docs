@@ -122,7 +122,7 @@ When the remainder of the booking is paid online (always the case on a vendor's 
 On a booking whose remainder is paid at pick-up, the page shows **Due at pickup** instead.
 
 #### Earnings & payouts
-- **Balance cards:** **Available balance**, **Pending (clearing)** and **Total paid out**. A negative balance is explained on the card: refunds or penalties exceeded the cleared earnings, and the next earnings close the gap before a payout can be requested. Amounts held in another currency are listed separately and are not part of payout requests.
+- **Balance cards:** **Available balance**, **Pending (clearing)** and **Total paid out**. A pending commission is released 7 days after the payment ("Released 7 days after payment."), not when the rental ends. A negative balance is explained on the card: refunds or penalties exceeded the cleared earnings, and the next earnings close the gap before a payout can be requested. Amounts held in another currency are listed separately and are not part of payout requests.
 - **Request a payout:** the vendor enters an amount. The form shows the minimum payout amount, the masked IBAN the payment goes to and a **Change the IBAN** link. When there is no usable IBAN, or the balance is below the minimum, the form is replaced by the reason. While a request is open the card **Pending payout request** replaces the form: a vendor can have one open request at a time.
 - **Your payout requests:** request, last change, amount, status and **Receipt**, with your rejection reason when a request was rejected. A receipt is not an invoice.
 - **Account movements:** 20 to a page, with date, description (order, vehicle, kind), **Gross**, **Commission**, **Net** and status. A credit whose order is no longer paid shows as **On hold** (see [Commission and the remainder](#commission-and-the-remainder)). The **Status** column is shown in the site's language.
@@ -312,9 +312,10 @@ The listing fee and commission are **independent of each other:**
 These rules apply to vehicles that belong to a vendor. The site's own vehicles follow Lite's **Remaining payment** setting and write no commission.
 
 - **The remainder is always paid online.** On a vendor's vehicle the customer pays the rest of a deposit booking through a payment link before free cancellation ends. Lite's **Settings > Booking > Remaining payment** applies to the site's own vehicles only. A vendor's transfer that is booked too late to take a deposit is paid in full. An unpaid remainder at the deadline cancels the booking without a refund, as Lite describes.
-- **Commission is written for every paid order of a booking:** the deposit, the remainder and any price change, each as its own credit, at the moment the order is **Processing**. Cash on delivery is written when the order is **Completed**.
+- **Commission is written for every paid order of a booking:** the deposit, the remainder and any price change, each as its own credit, at the moment the order is **Processing**. Cash on delivery is written when the order is **Completed**; if you take such an order back from Completed to **Processing**, its commission is held (the payment counts as not taken yet) and an order note says to release it only once the payment is received. Completing the order again releases it.
 - **If an order stops being paid** (cancelled, on hold, pending or failed) without a full refund, its commission is **held**: it leaves the vendor's balance, the pending figures and payouts, and shows as **On hold** in the vendor's account movements. An administrator notice names the order and offers **Release the commission**, **Refund the order** (in WooCommerce) or **Open the order**. A full refund releases the hold by itself. A booking paid online together with other items in one order cannot be credited; the notice then offers **Close without commission**.
-- **A booking with money committed cannot be moved between the site's vehicles and a vendor's vehicles.** On the same side the booking keeps its terms.
+- **A booking with money committed cannot be moved between the site's vehicles and a vendor's vehicles, or to another vendor's vehicle.** It can move to the same vendor's other vehicles, and keeps its terms.
+- **Commission is recorded while the licence is lapsed.** As long as Pro is active, credits, refunds and holds are written even when the licence has lapsed or is being renewed, so a vendor's earnings are complete when the licence comes back. Payouts (payout requests, statements, balance clearing, the vendor panel) still need the licence. A vendor's vehicle keeps collecting the remainder online. Orders paid while Pro is deactivated are not recorded.
 
 See [Payouts & Ledger](/docs/vendor/payouts-ledger) and [Commission Rates](/docs/vendor/commission-rates) for the figures.
 
@@ -335,6 +336,7 @@ A vendor sees a **Vendor Panel** tab in My Account; it opens the vendor panel pa
 ## Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
+| 03.12.2026 | Pro 6.7.2 | Commission recorded while the licence is lapsed; cash on delivery taken back to Processing is held; a paid booking stays with its vendor; pending commission released 7 days after payment. |
 | 02.12.2026 | Pro 6.7.1 | Approval gives the profile address; the vendor role survives a profile save; Status column and agreement time localised. |
 | 01.12.2026 | Pro 6.7.0 | Rebuilt vendor panel (overview, listings, bookings, earnings and payouts, trust score, messages, profile), site warnings, Cancel and bar and the Banned tab, suspend/reactivate rules, remainder always online on vendor vehicles, held commission. |
 | 07.05.2026 | 4.43.0 | Unsuspend action. |

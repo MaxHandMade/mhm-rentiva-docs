@@ -69,7 +69,7 @@ Los cambios de slug generan una **redirección 301** permanente desde la URL ant
 Ve a **Usuarios → Editar usuario** para el vendedor. Aparecen tres campos nuevos en «Ajustes de vendedor de MHM Rentiva»:
 
 - **Sucursal/ubicación por defecto**: operativo, no está relacionado con el perfil público.
-- **Avatar del vendedor**: subida personalizada a través de la biblioteca de medios de WP. Si está vacío, el perfil público recurre a Gravatar (según el correo electrónico) y, en último lugar, a un avatar SVG determinista con iniciales derivado del nombre visible (así cada vendedor obtiene una imagen de identidad distinta, independiente del tema y sin el «hombre misterioso»).
+- **Avatar del vendedor**: subida personalizada a través de la biblioteca de medios de WP. Si está vacío, el perfil público recurre a Gravatar (según el correo electrónico) y, en último lugar, a un avatar SVG determinista con iniciales derivado del nombre visible (así cada vendedor obtiene una imagen de identidad distinta, independiente del tema y sin el «hombre misterioso»). El avatar de iniciales se guarda como archivo en `uploads/mhm-rentiva-avatars/`; si no se puede escribir en uploads, se usa el avatar predeterminado de WordPress.
 - **Slug de la URL del perfil público**: establécelo manualmente o déjalo en blanco para que se genere automáticamente a partir del nombre visible. Al cambiarlo se crea automáticamente una redirección 301 desde la URL antigua.
 
 El guardado pasa por `VendorSlugManager::change_slug()` (desde la [v4.38.1](/blog/rentiva-v4.38.1-release)), de modo que los sufijos de colisión (`-2`, `-3`, ...) se aplican automáticamente cuando dos vendedores envían el mismo slug sin procesar.
@@ -167,6 +167,7 @@ El módulo emite un bloque `<script type="application/ld+json">` con un schema `
 - `url` (URL canónica del perfil)
 - `address.addressLocality` (ciudad del vendedor, si está establecida)
 - `aggregateRating` (media ponderada a nivel de vendedor + número de reseñas, cuando existe al menos 1 reseña)
+- `image` (el avatar del vendedor, si existe, como dirección de archivo; nunca una dirección `data:`)
 
 La codificación JSON usa `JSON_HEX_TAG | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES`: los caracteres turcos se conservan (`Ö` literal) y las inyecciones hostiles de `</script>` se codifican en hexadecimal.
 

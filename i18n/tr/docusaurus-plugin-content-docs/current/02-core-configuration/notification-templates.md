@@ -90,6 +90,10 @@ Aşağıya bakın.
 - `{contact_name}` / `{salutation_name}`: Müşteri adı; ikincisi selamlama içindir ve ad yoksa "değerli müşterimiz" yazar.
 - `{site_name}`: Sitenizin adı.
 
+**Değerler düz metin olarak basılır.** Bir etiketin e-posta gövdesine koyduğu değer (müşteri adı, araç başlığı, mesaj) HTML olarak değil metin olarak basılır; bir ada yazılmış bağlantı ya da biçimlendirme e-postada bağlantıya dönüşmez. Adı `url` ile biten etiketler (örneğin `{my_account_url}`) bağlantı adresi olarak süzülür. Konu satırı değişmedi. Rentiva Pro'nun kayıtlı e-posta gövdeleri (bayi, mesaj, ödeme ve araç e-postaları) Pro 6.7.2'den itibaren aynı şekilde çalışır.
+
+**Havale son tarihi.** Otomatik iptal açıkken, havale ile verilen siparişte müşterinin rezervasyon e-postası havalenin en geç gönderileceği saatle biter. Bilgi gövdenin sonuna eklenir; düzenlenmiş bir gövde de onu korur (bkz. [Ödemeler](./payments.md)).
+
 ---
 
 ## ✉️ Rezervasyondan müşteriye e-posta gönderme
@@ -112,6 +116,7 @@ Bir rezervasyonun düzenleme ekranındaki **Müşteriye e-posta gönder** kutusu
 ### Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
+| 03.12.2026 | 6.5.2 / Pro 6.7.2 | Etiket değerleri düz metin olarak basılır; rezervasyon e-postasının sonunda havale son tarihi. |
 | 02.12.2026 | 6.5.1 | Yöneticiye giden iptal e-postası kopyasının kendi metni var. |
 | 01.12.2026 | 6.5.0 | Dört kalan ödeme e-postası, şablonlarda kutular ve düğmeler ve bayi yer tutucu listesi eklendi. |
 | 18.11.2026 | 6.4.0 | Şablon türleri, tarih-saat etiketleri, `{salutation_name}`, yeni rezervasyon konusu "Rezervasyon alındı", elle yapılan iadelerde iade e-postaları ve "Müşteriye e-posta gönder" kutusu belgelendi. |

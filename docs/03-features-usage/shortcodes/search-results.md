@@ -73,6 +73,8 @@ As of v4.22.1, the location filter uses **checkboxes** instead of radio buttons.
 
 - Single selection: selecting one location lists only vehicles at that location.
 - Multi-selection: selecting multiple locations shows vehicles available at any of the selected locations.
+- **Grouped by city:** when the locations are in more than one city, the filter lists only the city headings with a count, for example "Ankara (2)"; pressing a heading opens that city's locations. The city of a selected location is open when the page loads, and locations without a city come last under **Other**. On a site with one city the list stays flat.
+- **Long names:** a long location name wraps without squeezing its checkbox, the numbered locations of a city read in natural order (Branch 2 before Branch 10), and a long city name wraps with its count and arrow still visible.
 
 ## Vehicle cards and date problems
 
@@ -99,6 +101,7 @@ As of v4.22.1, the location filter uses **checkboxes** instead of radio buttons.
 ## Changelog
 | Date | Version | Note |
 |---|---|---|
+| 03.12.2026 | 6.5.2 | Location filter grouped by city; long names wrap. |
 | 02.12.2026 | 6.5.1 | Daily price with dates uses the same calculation as the total; Dealer line (Pro). |
 | 18.11.2026 | 6.4.0 | Required service line, card layout, date problem notice and multilingual filter names. |
 | 11.10.2026 | 6.2.0 | `default_sort` values documented; it replaces `order` / `orderby`, which 6.2.0 no longer reads. |

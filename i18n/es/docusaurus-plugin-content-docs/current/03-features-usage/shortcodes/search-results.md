@@ -73,6 +73,8 @@ A partir de la versión 4.22.1, el filtro de ubicación usa **casillas de verifi
 
 - Selección única: al seleccionar una ubicación, solo se muestran los vehículos de esa ubicación.
 - Selección múltiple: al seleccionar varias ubicaciones, se muestran los vehículos disponibles en cualquiera de las ubicaciones seleccionadas.
+- **Agrupadas por ciudad:** cuando las ubicaciones están en más de una ciudad, el filtro solo muestra los encabezados de ciudad con un recuento, por ejemplo «Ankara (2)»; al pulsar un encabezado se abren las ubicaciones de esa ciudad. La ciudad de una ubicación seleccionada aparece abierta al cargar la página, y las ubicaciones sin ciudad van al final, en **Otros**. En un sitio con una sola ciudad la lista sigue siendo plana.
+- **Nombres largos:** un nombre de ubicación largo se ajusta sin encoger su casilla, las ubicaciones numeradas de una ciudad siguen el orden natural (Sucursal 2 antes que Sucursal 10) y un nombre de ciudad largo se ajusta manteniendo visibles su recuento y su flecha.
 
 ## Tarjetas de vehículos y problemas con las fechas
 
@@ -99,6 +101,7 @@ A partir de la versión 4.22.1, el filtro de ubicación usa **casillas de verifi
 ## Registro de cambios
 | Fecha | Versión | Nota |
 |---|---|---|
+| 03.12.2026 | 6.5.2 | Filtro de ubicación agrupado por ciudad; los nombres largos se ajustan. |
 | 02.12.2026 | 6.5.1 | El precio por día con fechas usa el mismo cálculo que el total; línea del vendedor (Pro). |
 | 18.11.2026 | 6.4.0 | Línea de servicios obligatorios, disposición de las tarjetas, aviso de problemas con las fechas y nombres de filtros multilingües. |
 | 11.10.2026 | 6.2.0 | Se documentan los valores de `default_sort`; sustituye a `order` / `orderby`, que la versión 6.2.0 ya no lee. |

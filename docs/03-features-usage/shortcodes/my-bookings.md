@@ -57,6 +57,8 @@ Open a booking to see its vehicle, dates, amounts and timeline.
 - **Pickup** and **Return** show the date and time, with the location under each.
 - For a **transfer** booking the second row reads **Arrival**: the pickup row shows the departure point and the arrival row shows the destination, and the timeline uses the same two places. The printable summary shows **Route** (origin → destination). A rental keeps showing the vehicle's location.
 - When the booking has a remaining amount, a **Pay Remaining Amount** button opens a payment for it. If the remaining amount is paid online, the booking also shows when to pay by and what happens if it is not paid (see [Remaining Payment](../../02-core-configuration/payments.md#remaining-payment)). A receipt upload is not offered for such a booking.
+- When the remaining amount is paid at pickup and the deposit has not been taken yet, **Pay Remaining Amount** is not shown. The booking reads "Your deposit has not been received yet. We will contact you about the payment."
+- A bank transfer receipt can be a JPG, PNG or PDF of up to 5 MB (or the server's upload limit, if that is lower).
 
 ## Features
 
@@ -80,6 +82,7 @@ Open a booking to see its vehicle, dates, amounts and timeline.
 ## Changelog
 | Date | Version | Note |
 |---|---|---|
+| 03.12.2026 | 6.5.2 | No Pay Remaining Amount before the deposit is taken; receipt size limit. |
 | 02.12.2026 | 6.5.1 | Hide navigation and Show vehicle image removed from the editors (no effect). |
 | 01.12.2026 | 6.5.0 | My Account menu as a row of tabs with a More menu; transfer origin and destination in the booking detail; remaining payment lines. |
 | 11.10.2026 | 6.2.0 | `orderby` removed: 6.2.0 no longer reads it. |

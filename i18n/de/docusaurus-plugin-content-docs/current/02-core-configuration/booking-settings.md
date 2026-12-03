@@ -14,7 +14,7 @@ Im Tab „Buchungsverwaltung“ konfigurierst du die zeitlichen Regeln des Mietp
 
 ## 📋 Grundlegende Buchungseinstellungen
 
-- **Standard-Miettage:** Die standardmäßige Mietdauer, die im Buchungsformular im Frontend vorausgewählt ist, bevor ein Datum gewählt wird (z. B. 1 Tag). Auch die Suchleiste startet mit diesem Wert (nie unter der Mindestmietdauer); früher stand sie fest auf 3 Tagen. Die Buchungskarte auf der Fahrzeugseite folgt ihm.
+- **Standard-Miettage:** Die standardmäßige Mietdauer, die im Buchungsformular im Frontend vorausgewählt ist, bevor ein Datum gewählt wird (z. B. 1 Tag). Auch die Suchleiste startet mit diesem Wert (nie unter der Mindestmietdauer); früher stand sie fest auf 3 Tagen. Die Buchungskarte auf der Fahrzeugseite folgt ihm. Der Wert bleibt zwischen der minimalen und der maximalen Anzahl an Miettagen.
 
 ---
 
@@ -24,7 +24,7 @@ Hier werden der Lebenszyklus und die betrieblichen Vorlaufzeiten von Buchungen v
 
 - **Stornierungsfrist (Stunden):** Legt fest, bis wie viele Stunden vor Beginn der Buchung der Kunde das Recht zur Stornierung behält (z. B. 24 Stunden).
 - **Zahlungsfrist (Minuten):** Die Zeit, die nach dem Anlegen einer Buchung für den Abschluss der Zahlung zur Verfügung steht. Mit `0` deaktivierst du die Zeitbegrenzung.
-- **Automatische Stornierung aktivieren:** Setzt Buchungen, deren Zahlungsfrist abgelaufen ist, automatisch auf den Status „Storniert“.
+- **Automatische Stornierung aktivieren:** Setzt Buchungen, deren Zahlungsfrist abgelaufen ist, automatisch auf den Status „Storniert“. Solange sie aktiv ist, sieht ein Kunde, der per Banküberweisung zahlt, auf der Danke-Seite und am Ende der Buchungs-E-Mail, bis wann er die Überweisung senden muss (Buchungszeitpunkt plus **Zahlungsfrist (Minuten)**). Siehe [Zahlungen](./payments.md).
 - **Restzahlung:** Wie der Restbetrag einer Buchung mit Anzahlung eingezogen wird. **Bei der Abholung** (Standard) funktioniert wie bisher. **Online, bis zum Ende des Zeitraums für die kostenlose Stornierung** lässt den Kunden den Restbetrag über einen Zahlungslink bezahlen, bevor die kostenlose Stornierung endet; eine Buchung, die zu dieser Frist noch nicht bezahlt ist, wird storniert und die Anzahlung wird nicht erstattet. Wenn du die Einstellung als „Online“ speicherst, wird ein Hinweis angezeigt, der erklärt, was sich ändert. Bereits bestehende Buchungen behalten die Bedingungen, unter denen sie abgeschlossen wurden. Siehe [Restzahlung](./payments.md#remaining-payment).
 - **Pufferzeit (Minuten):** Ein Zeitraum für „Vorbereitung und Reinigung“, der zwischen zwei Buchungen eingefügt wird. Während dieser Zeit wird das Fahrzeug im Kalender als belegt angezeigt.
 
@@ -82,6 +82,7 @@ Die Funktionen „Automatische Stornierung“ und „Erinnerungs-E-Mails“ setz
 ### Änderungsprotokoll
 | Datum | Version | Hinweis |
 | :--- | :--- | :--- |
+| 03.12.2026 | 6.5.2 | Die Standard-Miettage bleiben zwischen Minimum und Maximum; bei aktiver automatischer Stornierung sieht der Überweisungskunde die Zahlungsfrist. |
 | 02.12.2026 | 6.5.1 | Die Standard-Miettage gelten jetzt auch für die Suchleiste und die Buchungskarte der Fahrzeugseite. |
 | 01.12.2026 | 6.5.0 | Einstellung „Restzahlung“ hinzugefügt. |
 | 18.11.2026 | 6.4.0 | Abschnitt „Mietvertrag“ hinzugefügt. |

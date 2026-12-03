@@ -90,6 +90,10 @@ Add the following codes within `{}` brackets in template content to have data po
 - `{contact_name}` / `{salutation_name}`: Customer name; the second is meant for greetings and prints "valued customer" when there is no name.
 - `{site_name}`: Your site's name.
 
+**Values are printed as text.** What a tag puts into the e-mail body (a customer's name, a vehicle title, a message) is printed as text, not as HTML, so a link or markup typed into a name does not become a link in the e-mail. Tags whose name ends in `url` (for example `{my_account_url}`) are cleaned as a link address. The subject line is unchanged. Rentiva Pro's saved e-mail bodies (vendor, message, payout and vehicle e-mails) work the same from Pro 6.7.2.
+
+**Bank transfer deadline.** While auto-cancel is on, the customer's booking e-mail for a bank-transfer order ends with the time to send the transfer by. It is added after the body, so an edited body keeps it (see [Payments](./payments.md)).
+
 ---
 
 ## ✉️ Sending an email to a customer from a booking
@@ -112,6 +116,7 @@ On a booking's edit screen, the **Send Email to Customer** box lets you pick a t
 ### Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
+| 03.12.2026 | 6.5.2 / Pro 6.7.2 | Tag values printed as text; bank transfer deadline at the end of the booking e-mail. |
 | 02.12.2026 | 6.5.1 | The administrator's copy of the cancellation e-mail has its own text. |
 | 01.12.2026 | 6.5.0 | Four remaining payment e-mails, boxes and buttons in templates, and the vendor placeholder list added. |
 | 18.11.2026 | 6.4.0 | Template types, date-and-time tags, `{salutation_name}`, new-booking subject "Booking Received", refund emails for hand refunds, and the "Send Email to Customer" box documented. |

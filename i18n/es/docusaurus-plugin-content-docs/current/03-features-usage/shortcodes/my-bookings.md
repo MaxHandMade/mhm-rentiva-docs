@@ -57,6 +57,8 @@ Abre una reserva para ver su vehículo, fechas, importes y cronología.
 - **Recogida** y **Devolución** muestran la fecha y la hora, con la ubicación debajo de cada una.
 - En una reserva de **transferencia**, la segunda fila indica **Llegada**: la fila de recogida muestra el punto de salida y la fila de llegada muestra el destino, y la cronología usa esos mismos dos lugares. El resumen imprimible muestra **Ruta** (origen → destino). Un alquiler sigue mostrando la ubicación del vehículo.
 - Cuando la reserva tiene un importe restante, un botón **Pagar el importe restante** abre un pago para dicho importe. Si el importe restante se paga en línea, la reserva también muestra la fecha límite de pago y lo que ocurre si no se paga (consulta [Pago restante](../../02-core-configuration/payments.md#remaining-payment)). En este tipo de reservas no se ofrece la subida de comprobantes.
+- Cuando el importe restante se paga en la recogida y aún no se ha cobrado el anticipo, **Pagar el importe restante** no se muestra. La reserva indica «Aún no hemos recibido tu anticipo. Nos pondremos en contacto contigo para el pago.»
+- Un comprobante de transferencia puede ser un JPG, PNG o PDF de hasta 5 MB (o el límite de subida del servidor, si es menor).
 
 ## Características
 
@@ -80,6 +82,7 @@ Abre una reserva para ver su vehículo, fechas, importes y cronología.
 ## Registro de cambios
 | Fecha | Versión | Nota |
 |---|---|---|
+| 03.12.2026 | 6.5.2 | Sin Pagar el importe restante antes de cobrar el anticipo; límite de tamaño del comprobante. |
 | 02.12.2026 | 6.5.1 | Ocultar navegación y Mostrar imagen del vehículo se quitan de los editores (no tenían efecto). |
 | 01.12.2026 | 6.5.0 | Menú de Mi cuenta como fila de pestañas con un menú Más; origen y destino de la transferencia en el detalle de la reserva; líneas del pago restante. |
 | 11.10.2026 | 6.2.0 | `orderby` eliminado: la versión 6.2.0 ya no lo lee. |

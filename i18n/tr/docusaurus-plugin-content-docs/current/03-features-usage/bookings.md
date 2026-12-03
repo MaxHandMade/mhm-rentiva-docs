@@ -110,7 +110,7 @@ Rezervasyonun aracı çöpe atılmışsa ya da yayında değilse araç listesi o
 **Güncelle** ile bir rezervasyonu başka bir araca taşıyabilirsiniz. Ne olacağı paraya bağlıdır:
 
 - **Henüz ödeme yoksa:** rezervasyon yeni araçta yapılmış sayılır ve o aracın kalan ödeme koşullarını alır. Kalan tutarı çevrimiçi ödenen bir araçta rezervasyon, ödeme bağlantısıyla ödenen tam ödemeli bir rezervasyona dönüşür.
-- **Tahsil edilmiş ya da yolda bir ödeme varsa** (örneğin beklemedeki bir havale, bitmemiş bir ödeme ya da yeniden denenebilir bir kart ödemesi): rezervasyon, ödendiği koşulları korur ve kalan tutar kaybolmaz. Aynı türden bir araca taşıyabilirsiniz: kendi araçlarınızı kendi aranızda ya da bayi araçlarını kendi aralarında.
+- **Tahsil edilmiş ya da yolda bir ödeme varsa** (örneğin beklemedeki bir havale, bitmemiş bir ödeme ya da yeniden denenebilir bir kart ödemesi): rezervasyon, ödendiği koşulları korur ve kalan tutar kaybolmaz. Aynı türden bir araca taşıyabilirsiniz: kendi araçlarınızı kendi aranızda ya da bayi araçlarını kendi aralarında. Rentiva Pro 6.7.2 ile bir bayinin rezervasyonu yalnızca aynı bayinin araçlarına taşınabilir; başka bir bayinin aracına taşıma "Ödemesi alınmış bir rezervasyon başka bir bayinin aracına taşınamaz. İptal edip yeni bir rezervasyon oluşturun." uyarısıyla reddedilir (ödeme sürüyorsa ödemenin tamamlanmasını beklemenizi ya da siparişi iptal etmenizi söyleyen bir uyarıyla).
 - **Kendi araçlarınızla bayi araçları arasında**, parası tahsil edilmiş ya da yolda olan rezervasyon taşınmaz. Araç olduğu gibi kalır, formun geri kalanı kaydedilir ve bir uyarı ödemeyi beklemenizi ya da siparişini iptal etmenizi, ödenmiş bir rezervasyonda ise onu iptal edip yeni bir rezervasyon oluşturmanızı söyler.
 
 ### Tarihler ve kapalı günler
@@ -148,13 +148,13 @@ Kaporası ödenmiş ama bakiyesi kalan bir kapora rezervasyonu hem kutuda hem li
 - **Ödeme alındı olarak işaretle:** Bekleyen ya da Onaylandı durumundaki, henüz ödenmemiş rezervasyon için (örneğin kontrol ettiğiniz bir havale). Ödemeyi alındı olarak işaretler ve rezervasyonu onaylar.
 - **Kalan tutarı işle:** kaporası ödenmiş ve bakiyesi kalmış kapora rezervasyonu için. Bakiyeyi tahsil edilmiş olarak kaydeder; rezervasyon Onaylandı olur, kiralama bitmişse Tamamlandı olur.
 - **Ödeme bağlantısı gönder:** müşteriye kalan tutar için ödeme bağlantısını e-postayla gönderir. Kapora WooCommerce dışında ödendiyse sunulmaz; orada **Kalan tutarı işle** kullanılır.
-- **İadesiz iptal et:** yalnızca kalan tutarı çevrimiçi ödenen bir rezervasyonda (bkz. [Kalan Ödeme](../02-core-configuration/payments.md#remaining-payment)) ve müşterinin ödeme süresi dolduktan sonra görünür. Rezervasyon geçmişi için bir neden yazmanız gerekir. Müşterinin ödediği tutar kalır ve müşteriye iptal e-postası gider.
+- **İadesiz iptal et:** yalnızca kalan tutarı çevrimiçi ödenen bir rezervasyonda (bkz. [Kalan Ödeme](../02-core-configuration/payments.md#remaining-payment)) ve müşterinin ödeme süresi dolduktan sonra görünür. Rezervasyon geçmişi için bir neden yazmanız gerekir. Müşterinin ödediği tutar kalır ve müşteriye iptal e-postası gider. Nedeni boş bir istek sunucuda da reddedilir ("Önce rezervasyon geçmişi için nedeni yazın.").
 
 Kalan tutarı çevrimiçi ödenen bir rezervasyonda **Ödeme alındı olarak işaretle** ve **Kalan tutarı işle** gösterilmez ve müşteri dekont yükleyemez: her ödeme bir WooCommerce siparişinden geçer. Araç teslim edildikten sonra hâlâ borç varsa kutuda bir **Ödenmemiş borç** satırı görünür; müşteriye bir ödeme bağlantısı gönderin.
 
 ### Müşteri kalan tutarı öder
 
-Kapora rezervasyonunda müşteri, **Hesabım** içinde rezervasyon ayrıntısındaki **Kalan tutarı öde** düğmesine basabilir. Ödenmemiş tutar için küçük bir WooCommerce siparişi oluşturulur ve müşteri bunu sitenizdeki etkin herhangi bir ödeme yöntemiyle öder. Kapora web sitesi dışında ödendiyse sayfa, bakiyeyi tahsil etmek için sizin müşteriyle iletişime geçeceğinizi söyler.
+Kapora rezervasyonunda müşteri, **Hesabım** içinde rezervasyon ayrıntısındaki **Kalan tutarı öde** düğmesine basabilir. Ödenmemiş tutar için küçük bir WooCommerce siparişi oluşturulur ve müşteri bunu sitenizdeki etkin herhangi bir ödeme yöntemiyle öder. Kapora web sitesi dışında ödendiyse sayfa, bakiyeyi tahsil etmek için sizin müşteriyle iletişime geçeceğinizi söyler. Kalan tutar teslimde ödeniyorsa ve kapora henüz alınmadıysa (ödeme kaydı ve ödenmiş WooCommerce siparişi yoksa) düğme görünmez ve müşteri "Kaporanız henüz alınmadı. Ödeme için sizinle iletişime geçeceğiz." yazısını görür; kapora kutusundan ödeme bağlantısı göndermeye devam edebilirsiniz.
 
 - Yalnızca rezervasyonun güncel ödeme bağlantısı ödeme alır. Eski bağlantı, tutarın artık geçerli olmadığını söyler ve müşteri yeni bağlantı ister. Reddedilen kart aynı bağlantıyla yeniden denenebilir.
 - Kalan ödeme siparişi başarısız olursa ya da iptal edilirse rezervasyon iptal edilmez. Ödenmiş bir kalan sipariş sonradan iptal edilirse para o siparişte durur; iade ya da geri yükleme size kalır.
@@ -232,6 +232,7 @@ Rezervasyon listeleri ve widget'lar, WooCommerce entegrasyonu etkinse WooCommerc
 ### Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
+| 03.12.2026 | 6.5.2 / Pro 6.7.2 | İadesiz iptal sunucuda da neden ister; kapora alınmadan Kalan tutarı öde yok; ödenmiş rezervasyon bayisinde kalır (Pro). |
 | 02.12.2026 | 6.5.1 | Takvim görünümü en yakın teslim alma tarihine göre sıralanır; kimlik, tür ve kapora sütunları varsayılan olarak gizli; üstü çizili kalan tutar. |
 | 01.12.2026 | 6.5.0 | Düzenleme ekranında çevrimiçi kalan ödeme (İadesiz iptal et, gizlenen düğmeler), ödeme sürerken aracı değiştirme, vergisiz fiyatlı yeniden fiyatlandırma, kalan ödeme siparişi kuralı ve Dışa aktar düğmesi (Pro). |
 | 18.11.2026 | 6.4.0 | Rezervasyon listesi kartları, filtreler ve filo takvimi; yeni rezervasyon ve düzenleme ekranı düzeni; geçmişli Ödeme yönetimi kutusu; yeniden fiyatlama kuralları; düzenleme ekranından iptal ve iade; elden transfer onayı; elle girilen çevrim dışı rezervasyonlar artık otomatik iptal edilmiyor. |

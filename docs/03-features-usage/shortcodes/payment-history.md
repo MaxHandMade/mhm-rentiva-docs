@@ -43,6 +43,8 @@ The following parameters are available inside the shortcode:
 
 The **Hide navigation** option is no longer offered in the editors. With WooCommerce active (Rentiva requires it) it never had an effect, so pages that still carry it render the same.
 
+A payment made outside WooCommerce shows **Offline Payment** as its method; the booking e-mails use the same label.
+
 
 ## Features
 
@@ -66,6 +68,7 @@ The **Hide navigation** option is no longer offered in the editors. With WooComm
 ## Changelog
 | Date | Version | Note |
 |---|---|---|
+| 03.12.2026 | 6.5.2 | Offline Payment instead of the raw method key. |
 | 02.12.2026 | 6.5.1 | Hide navigation removed from the editors (no effect). |
 | 23.04.2026 | 4.27.2 | English translation added. |
 | 19.03.2026 | 4.21.0-docs | Page alphabetized and image placeholder added. |

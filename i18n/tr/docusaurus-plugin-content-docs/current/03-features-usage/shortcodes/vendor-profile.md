@@ -69,7 +69,7 @@ Slug değişiklikleri eski URL'den yenisine kalıcı **301 yönlendirmesi** üre
 **Kullanıcılar → Kullanıcıyı düzenle** sayfasına git. "MHM Rentiva Vendor Settings" altında üç yeni alan görünür:
 
 - **Default Branch/Location** — operasyonel, public profille ilgili değil.
-- **Vendor Avatar** — WP medya kütüphanesi üzerinden özel yükleme. Boş bırakılırsa public profil sırayla Gravatar'a (eşleşen e-posta) ve son olarak display_name'den deterministic üretilen SVG initials avatarına düşer (her bayi farklı, tema-bağımsız, "mystery man" görseli olmadan kimlik sanatı alır).
+- **Vendor Avatar** — WP medya kütüphanesi üzerinden özel yükleme. Boş bırakılırsa public profil sırayla Gravatar'a (eşleşen e-posta) ve son olarak display_name'den deterministic üretilen SVG initials avatarına düşer (her bayi farklı, tema-bağımsız, "mystery man" görseli olmadan kimlik sanatı alır). Baş harf avatarı `uploads/mhm-rentiva-avatars/` altında dosya olarak saklanır; uploads yazılamıyorsa WordPress'in varsayılan avatarı kullanılır.
 - **Public Profile URL Slug** — manuel doldur veya boş bırakırsan display_name'den otomatik üretilir. Değiştirildiğinde otomatik 301 yönlendirme oluşur.
 
 Save yolu [v4.38.1](/blog/rentiva-v4.38.1-release)'den itibaren `VendorSlugManager::change_slug()` üzerinden geçer; iki bayiye aynı raw slug verildiğinde otomatik çakışma suffix'i (`-2`, `-3`, ...) uygulanır.
@@ -167,6 +167,7 @@ Modül her aktif bayi profil sayfasının `<head>`'ine `LocalBusiness` schema's�
 - `url` (kanonik profil URL'si)
 - `address.addressLocality` (bayi şehri, ayarlıysa)
 - `aggregateRating` (bayi-seviyesi ağırlıklı ortalama + yorum sayısı, ≥1 yorum varsa)
+- `image` (bayinin avatarı, varsa, dosya adresi olarak; hiçbir zaman `data:` adresi değil)
 
 JSON encoding `JSON_HEX_TAG | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES` kullanır — Türkçe karakterler korunur (`Ö` literal), `</script>` enjeksiyonları hex-encoded.
 

@@ -27,7 +27,7 @@ WordPress'in varsayılan `mail()` fonksiyonu genellikle e-postaların "Spam" kla
 
 ## 📝 Şablon Değişkenleri (Placeholders)
 
-Şablonları kişiselleştirmek için aşağıdaki dinamik etiketleri kullanabilirsiniz. Sistem, e-postayı gönderirken bu etiketleri gerçek verilerle değiştirir:
+Şablonları kişiselleştirmek için aşağıdaki dinamik etiketleri kullanabilirsiniz. Sistem, e-postayı gönderirken bu etiketleri gerçek verilerle değiştirir: E-posta gövdesinde değerler düz metin olarak basılır (bir ada yazılmış bağlantı ya da biçimlendirme düz metin kalır); `url` ile biten etiketler bağlantı adresi olarak süzülür.
 
 | Etiket | Açıklama |
 | :--- | :--- |
@@ -89,6 +89,7 @@ Mailer::send($to, $subject, $template_id, $data);
 ### Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
+| 03.12.2026 | 6.5.2 | Etiket değerleri e-posta gövdesinde düz metin olarak basılır. |
 | 18.11.2026 | 6.4.0 | Yer tutucu listesi eklentiyle uyumlu hale getirildi (`{salutation_name}`, saat ve tarih-saat etiketleri eklendi; `{vehicle_name}` ve `{site_title}` desteklenmediği için kaldırıldı); tarih ve saat sitenin biçimini izler; ayar adları düzeltildi. |
 | 18.03.2026 | 4.21.2 | İçerik hibrit modele göre güncellendi ve SMTP notları eklendi. |
 | 26.02.2026 | 4.21.0 | İlk sürüm oluşturuldu. |

@@ -40,11 +40,11 @@ Der Bildschirm zeigt einen dieser Zustände:
 4. **Offline-Kulanzzeitraum:** Der Lizenzserver ist nicht erreichbar, aber die letzte Prüfung liegt weniger als sieben Tage zurück. Pro-Funktionen bleiben für die verbleibenden Tage aktiv, und es ändert sich nichts, wenn die Verbindung rechtzeitig zurückkommt.
 5. **Lizenzserver seit 7 Tagen nicht erreicht:** Nach dem Kulanzzeitraum zeigt die Karte an, dass der Server seit 7 Tagen nicht erreicht wurde. Die Pro-Funktionen werden daher pausiert, während die Vermietung weiter funktioniert. Prüfe die Verbindung der Website und klicke auf **Jetzt prüfen**. Die Aktivierung bleibt erhalten; die Funktionen kehren bei der nächsten erfolgreichen Prüfung zurück.
 6. **Konnte nicht verifiziert werden:** Der Schlüssel ist gespeichert, kann auf dieser Website aber nicht verifiziert werden. Pro-Funktionen und Updates sind vorerst deaktiviert. Die Karte listet die Schritte auf: Klicke auf **Jetzt prüfen**; wenn du die Adresse der Website geändert oder die Website kopiert hast, deaktiviere die Lizenz auf dieser Website und aktiviere sie erneut; wenn das Problem weiterhin auftritt, wähle **Support kontaktieren**.
-7. **Lizenz abgelaufen** oder **Lizenz nicht aktiv:** Das Enddatum ist überschritten (oder der Schlüssel wurde abgelehnt). Angeboten werden **Lizenz verlängern** und ein Feld **Neuer Lizenzschlüssel**. Die Vermietung funktioniert weiter; nur die Pro-Funktionen, Updates und der Support enden.
+7. **Lizenz abgelaufen** oder **Lizenz nicht aktiv:** Das Enddatum ist überschritten (oder der Schlüssel wurde abgelehnt). Angeboten werden **Lizenz verlängern** und ein Feld **Neuer Lizenzschlüssel**. Die Vermietung funktioniert weiter; nur die Pro-Funktionen, Updates und der Support enden. Solange Pro aktiv ist, werden Anbieterprovisionen weiter verbucht, sodass die Einnahmen des Anbieters bei der Verlängerung vollständig sind; Auszahlungen warten auf die Lizenz (siehe [Anbieterverwaltung](/docs/vendor/vendor-management#commission-and-the-remainder)).
 
 Wenn zwei Zustände zutreffen könnten, wählt der Bildschirm den ersten passenden in dieser Reihenfolge: Offline-Kulanz, offline nach dem Kulanzzeitraum, konnte nicht verifiziert werden, abgelaufen, nicht aktiv, endet bald, aktiv. **Jetzt prüfen** fragt sofort erneut beim Lizenzserver an.
 
-**Lizenz auf eine andere Website übertragen:** Eine Lizenz funktioniert auf einer Website. **Auf dieser Website deaktivieren** (nachdem du mit **Ja, deaktivieren** bestätigt hast) gibt sie frei, sodass du den Schlüssel auf einer anderen Website aktivieren kannst. Andernfalls kann die neue Website melden, dass die Lizenz zu viele Aktivierungen hat.
+**Lizenz auf eine andere Website übertragen:** Eine Lizenz funktioniert auf einer Website. **Auf dieser Website deaktivieren** (nachdem du mit **Ja, deaktivieren** bestätigt hast) gibt sie frei, sodass du den Schlüssel auf einer anderen Website aktivieren kannst. Andernfalls kann die neue Website melden, dass die Lizenz zu viele Aktivierungen hat. Die Bestätigung öffnet sich unter dem Text der Karte.
 
 ---
 ## 💎 Was Lite enthält und was Pro hinzufügt
@@ -92,6 +92,7 @@ Wenn die Lizenz länger als sieben Tage nicht verifiziert werden kann, pausiert 
 ### Änderungsprotokoll
 | Datum | Version | Hinweis |
 | :--- | :--- | :--- |
+| 03.12.2026 | Pro 6.7.2 | Anbieterprovisionen werden auch bei abgelaufener Lizenz verbucht; die Bestätigung zum Deaktivieren erscheint unter dem Text der Übertragungskarte. |
 | 02.12.2026 | Pro 6.7.1 | Die Websiteprüfung bei der Aktivierung antwortet nur mit dem Site-Hash; die Konstante PING_SECRET wird nicht mehr gelesen. |
 | 01.12.2026 | Pro 6.7.0 | Lizenzbildschirm neu gestaltet: maskierter Schlüssel, eine Karte pro Zustand in fester Reihenfolge, eine klare Meldung nach dem Offline-Kulanzzeitraum und ein Layout, das auf ein Smartphone passt. |
 | 19.11.2026 | Pro 6.5.1 | Pause nach sieben Tagen ohne verifizierte Lizenz und Wiederherstellung ohne erneute Aktivierung dokumentiert. |

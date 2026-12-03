@@ -66,6 +66,8 @@ Sepet yine de aynı aracı çakışan tarihlerle iki kez tutuyorsa ödeme sayfas
 Yönetim panelinden manuel oluşturulan rezervasyonlar için kullanılır.
 - **Elden Tahsilat:** Aracı teslim ederken nakit ödeme alıyorsanız, rezervasyon detayından "Offline Payment" olarak işaretleyebilirsiniz.
 - **Banka Havalesi:** WooCommerce üzerindeki "BACS" (Banka Havalesi) yöntemiyle entegre çalışır. Havale siparişinden sonra teşekkür sayfasında, sipariş numarasını referans olarak, gönderilecek tutarı (WooCommerce'in tahsil ettiği sipariş toplamı; vergi, kupon ve ücretler dahil) ve teslimde ödenecek tutarı gösteren **Havaleniz** kartı çıkar. Giriş yapmış müşteri dekontu Hesabım'daki rezervasyondan yükler (**Dekont yükle**); misafirden dekontu sipariş numarasıyla birlikte mağazanın e-posta adresine göndermesi istenir. Ödemeyi onayladığınızda rezervasyon kesinleşir.
+  - **Son ödeme saati:** **Otomatik İptal'i Etkinleştir** açıkken kartta ayrıca saatle birlikte **Son gönderim** satırı (rezervasyon anı + **Ödeme Son Tarihi (Dakika)**) ve "Ödeme bu saate kadar onaylanmazsa rezervasyon otomatik olarak iptal edilir." cümlesi görünür. Müşterinin rezervasyon e-postası da aynı bilgiyle, tarih ve saatle biter ("Havale için son gönderim: …"); e-posta gövdesini değiştirmiş olsanız da ve e-postayı rezervasyon ekranından yeniden gönderdiğinizde de eklenir. Kalan tutarın havalesinde, otomatik iptal kapalıyken ve otomatik iptal edilmeyen bir rezervasyonda (örneğin elle çevrim dışı girdiğiniz ya da iade incelemesi bekleyen bir rezervasyon) görünmez.
+  - **Dekont dosyası:** JPG, PNG ya da PDF, en fazla 5 MB (sunucunun yükleme sınırı daha düşükse o). Daha büyük dosya "Dekont çok büyük. En fazla 5 MB yükleyebilirsiniz." mesajıyla reddedilir.
 - **Ödenmemiş siparişler:** Arkasında rezervasyon olmayan bir sipariş (örneğin yarıda kesilen bir ödeme sayfası) ödenemez; böylece rezervasyonsuz para gelmez.
 
 ---
@@ -182,6 +184,7 @@ WooCommerce ile uyumlu tüm eklentiler Rentiva ile çalışır. En sık kullanı
 ### Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
+| 03.12.2026 | 6.5.2 | Havale kartında ve rezervasyon e-postasında son ödeme saati; dekont boyut sınırı. |
 | 02.12.2026 | 6.5.1 | Karışık sepette ödeme seçenekleri kapora kartının vurgu rengini kullanır. |
 | 01.12.2026 | 6.5.0 | Kalan ödeme ayarı (Teslimde ya da Çevrimiçi), son tarihte olanlar, tek başına ödeme kuralı, reddedilen kart, araç taşıma ve vergi notları eklendi. |
 | 18.11.2026 | 6.4.0 | Klasik sepet sayfası ayarı, ödeme sayfası etiketleri, kapıda ödeme kuralı, misafire hesap önerisi ve havale kartı eklendi. |

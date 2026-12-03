@@ -76,8 +76,8 @@ Eklentinin şimdi hesapladığı biçimiyle kısa tanımlar.
 | **Yeni müşteriler** | **İlk** gelir rezervasyonu dönemin içine düşen müşteriler. (6.6.0 geri dönen müşterileri de sayıyordu.) Bir müşteri hem yeni hem yeniden kiralayan olabilir. |
 | **Harcamaya göre gruplar** | **Yüksek harcayan**: dönemde 5.000 ve üzeri harcayan; **Düzenli**: 1.000'den 5.000'e kadar harcayan. Tutarlar para biriminizdedir ve şimdilik sabittir. |
 
-:::note Müşteriler sekmesi sınırı
-Müşteriler sekmesi, dönemde en çok harcayan 100 müşteriden hesaplanır.
+:::note Müşteriler sekmesi
+Toplamlar, gruplar ve yeni / yeniden kiralayan sayıları dönemin tüm müşterilerini kapsar (Pro 6.7.2'den önce yalnızca en çok harcayan 100 müşteri). Liste ilk 50 müşteriyi gösterir.
 :::
 
 :::info Kaldırıldı
@@ -107,6 +107,7 @@ Ekran bir React sayfasıdır. Verisi `GET /wp-json/mhm-rentiva/v1/reports` yolun
 ### Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
+| 03.12.2026 | Pro 6.7.2 | Müşteriler sekmesindeki rakamlar dönemin tüm müşterilerini kapsar. |
 | 01.12.2026 | Pro 6.7.0 | Raporlar yeniden yapıldı: tek dönem denetimi, önceki dönemle karşılaştırma, tablo görünümlü grafikler. Her rakamın tanımı belgelendi; günlük ortalama, ortalama doluluk, son gün, araç geliri toplamı ve yeni müşteriler düzeltildi. |
 | 09.11.2026 | 6.3.1 | Düzeltme: Lite / Pro notu doğru hâline getirildi: Raporlar ekranı bir Pro modülüdür; panodaki gelir grafiği ve yaklaşan operasyonlar Lite'tadır. |
 | 12.05.2026 | 4.49.0 | Tarih filtresi dikey yığılma mobil düzeltmesi (782px breakpoint). |

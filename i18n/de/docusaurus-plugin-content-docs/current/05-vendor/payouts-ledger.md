@@ -46,6 +46,7 @@ Das Hauptbuch ist die einzige maßgebliche Quelle für alle Finanzdaten im Syste
 - **Eine Erstattung kehrt die zugehörige Gutschrift um.** Eine Erstattung wird von dem Anbieter abgezogen, dessen Gutschrift sie umkehrt, und zwar zum Provisionssatz dieser Gutschrift – auch wenn das Fahrzeug später den Eigentümer gewechselt hat.
 - **Keine Gutschrift, keine Belastung.** Eine Erstattung für eine Bestellung, die nie bezahlt wurde (zum Beispiel eine Banküberweisung, die erstattet wurde, während sie noch in Bearbeitung war), schreibt nichts, und der Anbieter wird nicht belastet. Wird die Bestellung später bezahlt, werden Gutschrift und Erstattung gemeinsam zum Provisionssatz der Gutschrift geschrieben; eine per Banküberweisung bezahlte Bestellung, die vor der Zahlung vollständig erstattet wird, hinterlässt nichts auf dem Konto des Anbieters.
 - **Das Abzeichen im Anbieterprofil** wird aktualisiert, wenn eine Miete abgeschlossen ist.
+- **Lizenz abgelaufen:** Solange Pro aktiv ist, wird das Hauptbuch weiter geschrieben, auch wenn die Lizenz abgelaufen ist oder verlängert wird. Auszahlungen warten auf die Lizenz.
 
 ### Status der Gutschrift
 
@@ -53,7 +54,7 @@ Das Hauptbuch ist die einzige maßgebliche Quelle für alle Finanzdaten im Syste
 |---|---|
 | `pending` | Gerade geschrieben. Wird im Anbieter-Panel als **Ausstehend (in Abrechnung)** angezeigt; noch nicht auszahlbar. |
 | `cleared` | Ein stündlicher Job gibt eine Gutschrift 7 Tage nach ihrer Erstellung frei. Nur freigegebene Gutschriften zählen zum **Verfügbares Guthaben**. |
-| `held` | Die Bestellung gilt nicht mehr als bezahlt, ohne vollständig erstattet worden zu sein. Sie wird in keinem Guthaben, keinem ausstehenden Betrag, keiner Einnahmensumme und keiner Auszahlung berücksichtigt; das Anbieter-Panel zeigt **In Wartestellung**. Du gibst sie frei oder erstattest die Bestellung in WooCommerce (eine vollständige Erstattung gibt sie automatisch frei). |
+| `held` | Die Bestellung gilt nicht mehr als bezahlt, ohne vollständig erstattet worden zu sein. Sie wird in keinem Guthaben, keinem ausstehenden Betrag, keiner Einnahmensumme und keiner Auszahlung berücksichtigt; das Anbieter-Panel zeigt **In Wartestellung**. Du gibst sie frei oder erstattest die Bestellung in WooCommerce (eine vollständige Erstattung gibt sie automatisch frei). Eine Nachnahme-Bestellung, die von Abgeschlossen auf In Bearbeitung zurückgesetzt wird, gilt als nicht bezahlt. |
 
 Siehe [Anbieterverwaltung](/docs/vendor/vendor-management#commission-and-the-remainder), um zu erfahren, wann eine Gutschrift geschrieben wird und wie die Benachrichtigung funktioniert.
 
@@ -123,6 +124,7 @@ $balance = Ledger::get_balance($vendor_id);
 ## Änderungsprotokoll
 | Datum | Version | Hinweis |
 |---|---|---|
+| 03.12.2026 | Pro 6.7.2 | Das Hauptbuch wird auch bei abgelaufener Lizenz geschrieben; eine auf In Bearbeitung zurückgesetzte Nachnahme-Bestellung wird zurückgehalten. |
 | 01.12.2026 | Pro 6.7.0 | Gutschrift pro bezahlter Bestellung bei „In Bearbeitung“ geschrieben; Status `held` dokumentiert. |
 | 18.11.2026 | Pro 6.5.0 | Dokumentiert: Provision wird dem Eigentümer des Fahrzeugs gutgeschrieben, Erstattungen werden gegen die ursprüngliche Gutschrift gebucht, keine Zeile für die eigene Flotte der Website. |
 | 23.04.2026 | 4.27.2 | Englische Übersetzung hinzugefügt. |

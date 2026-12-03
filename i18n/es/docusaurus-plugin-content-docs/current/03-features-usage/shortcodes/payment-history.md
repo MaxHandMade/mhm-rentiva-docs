@@ -43,6 +43,8 @@ Los siguientes parámetros están disponibles dentro del shortcode:
 
 La opción **Ocultar navegación** ya no se ofrece en los editores. Con WooCommerce activo (Rentiva lo requiere) nunca tuvo efecto, así que las páginas que aún la conservan se muestran igual.
 
+Un pago hecho fuera de WooCommerce muestra **Pago fuera de línea** como método; los correos de la reserva usan la misma etiqueta.
+
 
 ## Características
 
@@ -66,6 +68,7 @@ La opción **Ocultar navegación** ya no se ofrece en los editores. Con WooComme
 ## Registro de cambios
 | Fecha | Versión | Nota |
 |---|---|---|
+| 03.12.2026 | 6.5.2 | Pago fuera de línea en lugar de la clave interna del método. |
 | 02.12.2026 | 6.5.1 | Ocultar navegación se quita de los editores (no tenía efecto). |
 | 23.04.2026 | 4.27.2 | Se ha añadido la traducción al inglés. |
 | 19.03.2026 | 4.21.0-docs | Página ordenada alfabéticamente y marcador de posición de imagen añadido. |

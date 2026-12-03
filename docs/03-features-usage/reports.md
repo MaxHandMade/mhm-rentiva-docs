@@ -76,8 +76,8 @@ Short definitions, as the plugin calculates them now.
 | **New customers** | Customers whose **first** revenue booking ever falls in the period. (6.6.0 also counted returning customers.) One customer can be both new and rented again. |
 | **Groups by spend** | **High spenders** spent 5,000 or more in the period; **Regular** spent from 1,000 up to 5,000. The amounts are in your currency and are fixed for now. |
 
-:::note Customers tab limit
-The Customers tab is built from the 100 customers who spent the most in the period.
+:::note Customers tab
+The totals, groups and new / rented-again counts cover every customer of the period (before Pro 6.7.2 only the 100 who spent the most). The list shows the first 50.
 :::
 
 :::info Removed
@@ -107,6 +107,7 @@ The screen is a React page. Its data comes from `GET /wp-json/mhm-rentiva/v1/rep
 ### Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
+| 03.12.2026 | Pro 6.7.2 | Customers tab figures cover every customer of the period. |
 | 01.12.2026 | Pro 6.7.0 | Reports rebuilt: one period control, comparison with the previous period, charts with a table form. The definition of each figure documented; the daily average, average occupancy, last day, vehicle revenue total and new customers corrected. |
 | 09.11.2026 | 6.3.1 | Correction: the Lite / Pro note now says what is true: the Reports screen is a Pro module; the dashboard's revenue chart and upcoming operations are in Lite. |
 | 12.05.2026 | 4.49.0 | Date filter vertical stack mobile fix (782px breakpoint). |

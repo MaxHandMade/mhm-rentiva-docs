@@ -122,7 +122,7 @@ Rezervasyonun kalan tutarı çevrimiçi ödeniyorsa (bayi aracında her zaman b�
 Kalan tutarı teslimde ödenecek rezervasyonda sayfa bunun yerine **Teslimde ödenecek** gösterir.
 
 #### Hakediş ve Ödemeler
-- **Bakiye kartları:** **Kullanılabilir bakiye**, **Beklemede (tahsilat sürecinde)** ve **Toplam ödenen**. Eksi bakiyenin nedeni kartta yazar: iadeler ya da cezalar tahsil edilmiş kazancı aştı; ödeme talep edilmeden önce sonraki kazançlar farkı kapatır. Başka para biriminde tutulan tutarlar ayrı listelenir ve ödeme taleplerine dahil değildir.
+- **Bakiye kartları:** **Kullanılabilir bakiye**, **Beklemede (tahsilat sürecinde)** ve **Toplam ödenen**. Eksi bakiyenin nedeni kartta yazar: iadeler ya da cezalar tahsil edilmiş kazancı aştı; ödeme talep edilmeden önce sonraki kazançlar farkı kapatır. Başka para biriminde tutulan tutarlar ayrı listelenir ve ödeme taleplerine dahil değildir. Bekleyen komisyon kiralama bitince değil, ödemeden 7 gün sonra serbest kalır ("Ödemeden 7 gün sonra serbest kalır.").
 - **Ödeme talep et:** bayi bir tutar girer. Form en az ödeme tutarını, ödemenin gideceği maskeli IBAN'ı ve **IBAN'ı değiştir** bağlantısını gösterir. Kullanılabilir IBAN yoksa ya da bakiye asgari tutarın altındaysa form yerine nedeni yazılır. Açık bir talep varken form yerine **Bekleyen ödeme talebi** kartı görünür: bir bayinin aynı anda tek açık talebi olabilir.
 - **Ödeme talepleri:** talep, son değişiklik, tutar, durum ve **Makbuz**; talep reddedildiyse ret gerekçeniz. Makbuz fatura değildir.
 - **Hesap hareketleri:** sayfada 20 hareket; tarih, açıklama (sipariş, araç, tür), **Brüt**, **Komisyon**, **Net** ve durum. Siparişi artık ödenmiş olmayan bir kredi **Beklemede** görünür ([Komisyon ve kalan tutar](#commission-and-the-remainder)). **Durum** sütunu sitenin dilinde gösterilir.
@@ -312,9 +312,11 @@ Panelde ödenmemiş ilan **Ödeme bekleniyor** olarak ve **Ödemeyi tamamla** d�
 Bu kurallar bir bayiye ait araçlar için geçerlidir. Sitenin kendi araçları Lite'ın **Kalan ödeme** ayarına uyar ve komisyon yazmaz.
 
 - **Kalan tutar her zaman çevrimiçi ödenir.** Bayinin aracında müşteri, kapora ödenen rezervasyonun kalanını ücretsiz iptal süresi bitmeden bir ödeme bağlantısıyla öder. Lite'ın **Ayarlar > Rezervasyon > Kalan ödeme** ayarı yalnızca sitenin kendi araçlarına uygulanır. Kapora almak için çok geç yapılan bayi transferi tam ödenir. Süre dolduğunda kalanı ödenmemiş rezervasyon, Lite'ta anlatıldığı gibi iade yapılmadan iptal edilir.
-- **Komisyon rezervasyonun ödenen her siparişi için yazılır:** kapora, kalan tutar ve fiyat değişikliği; her biri ayrı bir kredi olarak, sipariş **İşleniyor** durumuna geçtiği anda. Kapıda ödeme sipariş **Tamamlandı** olunca yazılır.
+- **Komisyon rezervasyonun ödenen her siparişi için yazılır:** kapora, kalan tutar ve fiyat değişikliği; her biri ayrı bir kredi olarak, sipariş **İşleniyor** durumuna geçtiği anda. Kapıda ödeme sipariş **Tamamlandı** olunca yazılır. Böyle bir siparişi Tamamlandı'dan **İşleniyor**'a geri alırsanız komisyonu bekletilir (ödeme henüz alınmamış sayılır) ve sipariş notu komisyonu yalnızca ödeme alındıktan sonra serbest bırakmanızı söyler. Sipariş yeniden tamamlanınca komisyon kendiliğinden serbest kalır.
 - **Bir sipariş ödenmiş olmaktan çıkarsa** (iptal, beklemede, bekleyen ya da başarısız) ve tam iade yoksa komisyonu **askıda tutulur**: bayinin bakiyesinden, bekleyen tutarlardan ve ödemelerden çıkar, bayinin hesap hareketlerinde **Beklemede** görünür. Yönetici bildirimi siparişi anar ve **Komisyonu serbest bırak**, **Siparişi iade et** (WooCommerce'te) ya da **Siparişi aç** seçeneklerini sunar. Tam iade, askıyı kendiliğinden kaldırır. Çevrimiçi ödenen bir rezervasyonun başka ürünlerle aynı siparişte olması kredi yazmayı engeller; bildirim bu durumda **Komisyonsuz kapat** seçeneğini sunar.
 - **Parası ödenmiş ya da ödemesi sürmekte olan rezervasyon, sitenin araçları ile bayi araçları arasında taşınamaz.** Aynı tarafta kalırsa rezervasyon koşullarını korur.
+  Rentiva Pro 6.7.2'den itibaren aynı kural başka bir bayinin aracı için de geçerlidir: rezervasyon yalnızca aynı bayinin diğer araçlarına taşınabilir.
+- **Lisans düşmüşken de komisyon kaydedilir.** Pro etkin olduğu sürece krediler, iadeler ve bekletmeler, lisansın süresi dolmuş ya da yenilenmekte olsa da yazılır; böylece lisans geri geldiğinde bayinin kazancı eksiksizdir. Ödemeler (ödeme talepleri, ekstreler, bakiyenin serbest kalması, bayi paneli) yine lisans ister. Bayinin aracı kalan tutarı çevrimiçi almaya devam eder. Pro devre dışıyken ödenen siparişler kaydedilmez.
 
 Rakamlar için bkz. [Hakediş ve Ödemeler](/docs/vendor/payouts-ledger) ve [Komisyon Oranları](/docs/vendor/commission-rates).
 
@@ -335,6 +337,7 @@ Bayi, Hesabım'da bayi paneli sayfasını açan bir **Bayi Paneli** sekmesi gör
 ## Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
+| 03.12.2026 | Pro 6.7.2 | Lisans düşmüşken de komisyon kaydedilir; İşleniyor'a geri alınan kapıda ödeme siparişi bekletilir; ödenmiş rezervasyon bayisinde kalır; bekleyen komisyon ödemeden 7 gün sonra serbest kalır. |
 | 02.12.2026 | Pro 6.7.1 | Onay profil adresini verir; bayi rolü profil kaydında korunur; Durum sütunu ve sözleşme zamanı yerelleştirildi. |
 | 01.12.2026 | Pro 6.7.0 | Yeniden kurulan bayi paneli (genel bakış, ilanlar, rezervasyonlar, hakediş ve ödemeler, güven puanı, mesajlar, profil), site uyarıları, İptal et ve engelle ile Engellenenler sekmesi, askıya alma ve yeniden etkinleştirme kuralları, bayi araçlarında her zaman çevrimiçi kalan tutar, askıdaki komisyon. |
 | 07.05.2026 | 4.43.0 | Askıdan alma eylemi. |

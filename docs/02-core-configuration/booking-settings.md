@@ -14,7 +14,7 @@ The Booking Management tab is where you configure the timing rules of the rental
 
 ## 📋 Basic Booking Settings
 
-- **Default Rental Days:** The default rental duration pre-selected on the frontend booking form before a date is chosen (e.g., 1 Day). The search bar opens on this value too (never below the minimum rental); it used to open on a fixed 3 days. The booking card of the vehicle page follows.
+- **Default Rental Days:** The default rental duration pre-selected on the frontend booking form before a date is chosen (e.g., 1 Day). The search bar opens on this value too (never below the minimum rental); it used to open on a fixed 3 days. The booking card of the vehicle page follows. The value stays within the minimum and maximum rental days.
 
 ---
 
@@ -24,7 +24,7 @@ The lifecycle and operational lead times of bookings are managed here.
 
 - **Cancellation Deadline (Hours):** Defines how many hours before the booking start time the customer retains the right to cancel (e.g., 24 Hours).
 - **Payment Deadline (Minutes):** The time allowed to complete payment after a booking is created. Entering `0` disables the time limit.
-- **Enable Auto-Cancel:** Automatically moves bookings whose payment period has expired to "Cancelled" status.
+- **Enable Auto-Cancel:** Automatically moves bookings whose payment period has expired to "Cancelled" status. While it is on, a bank-transfer customer sees the time to send the transfer by (booking time plus **Payment Deadline (Minutes)**) on the thank-you page and at the end of the booking e-mail. See [Payments](./payments.md).
 - **Remaining payment:** How the rest of a deposit booking is collected. **At pickup** (default) works as before. **Online, by the end of the free cancellation period** makes the customer pay the rest through a payment link before free cancellation ends; a booking still unpaid at that deadline is cancelled and the deposit is not refunded. Saving the setting as Online shows a notice that explains what changes. Bookings that already exist keep the terms they were made under. See [Remaining Payment](./payments.md#remaining-payment).
 - **Buffer Time (Minutes):** A "preparation and cleaning" gap inserted between two bookings. During this period the vehicle appears as busy in the calendar.
 
@@ -82,6 +82,7 @@ The "Auto-Cancel" and "Reminder Emails" features require the WordPress Cron syst
 ### Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
+| 03.12.2026 | 6.5.2 | Default Rental Days stays within the minimum and maximum; bank-transfer customers see the time to pay by while auto-cancel is on. |
 | 02.12.2026 | 6.5.1 | Default Rental Days also sets the search bar and the vehicle page's booking card. |
 | 01.12.2026 | 6.5.0 | Remaining payment setting added. |
 | 18.11.2026 | 6.4.0 | Rental agreement section added. |

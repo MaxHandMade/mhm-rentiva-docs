@@ -29,7 +29,7 @@ Eklentinin stabil çalışması için sunucunuzun ve WordPress kurulumunuzun aş
 | **WordPress** | 7.0+ | En güncel kararlı sürüm önerilir. |
 | **PHP** | 8.1+ | Güvenlik ve performans için zorunludur. |
 | **WooCommerce** | Aktif, güncel sürüm | Tüm frontend ödeme akışları için **zorunludur**. O olmadan eklenti etkinleşmez. |
-| **Rentiva Pro** (isteğe bağlı) | MHM Rentiva 6.5.1+ | Pro 6.7.1, MHM Rentiva 6.5.1 veya üstünü gerektirir; daha eski MHM Rentiva ile Pro kendini kapatır ve yönetici bildirimi gösterir. |
+| **Rentiva Pro** (isteğe bağlı) | MHM Rentiva 6.5.2+ | Pro 6.7.2, MHM Rentiva 6.5.2 veya üstünü gerektirir; daha eski MHM Rentiva ile Pro kendini kapatır ve yönetici bildirimi gösterir. |
 | **SSL Sertifikası** | HTTPS | Ödeme ağ geçitlerinin (Stripe, iyzico vb.) çalışması için gereklidir. |
 | **Permalink Yapısı** | Yazı İsmi | `%postname%` yapısı SEO ve rotalar için önerilir. |
 
@@ -119,6 +119,10 @@ WordPress, MHM Rentiva'yı dizindeki diğer eklentiler gibi günceller. **Rentiv
 MHM Rentiva artık WordPress 7.0 veya üstünü gerektirir (önceden 6.7). Güncellemeden sonra **sayfa önbelleğinizi temizleyin** (barındırma firmanız, LiteSpeed Cache, WP Rocket vb.): 6.3.x'in önbelleğe aldığı bir sayfa eski rezervasyon formu ve takvim işaretlemesini tutar, yeni betikler onun üzerinde çalışmaz. Rentiva'nın kendi kısa süreli önbelleği kendiliğinden yenilenir.
 :::
 
+:::info 6.5.2'ye güncelleme
+Bu güncellemede veritabanı adımı çalışmaz. Rentiva Pro kullanıyorsanız önce Rentiva'yı 6.5.2'ye, sonra Pro'yu 6.7.2'ye güncelleyin: Pro 6.7.2, Rentiva 6.5.2 veya daha yenisini gerektirir; daha eski bir Rentiva'nın yanında özelliklerini kapatır ve yönetici bildirimi gösterir. İkisini aynı gün güncelleyin: Pro'nun kendi e-postaları yer tutucu değerlerini yalnızca Pro 6.7.2'den itibaren düz metin olarak basar.
+:::
+
 :::info 6.5.1'e güncelleme
 Bu güncellemede veritabanı adımı çalışmaz. Rentiva Pro kullanıyorsanız önce Rentiva'yı 6.5.1'e, ardından Pro'yu 6.7.1'e güncelleyin: Pro 6.7.1, Rentiva 6.5.1 veya daha yenisini gerektirir; eski bir Rentiva ile birlikte özelliklerini kapatır ve yönetim panelinde bir uyarı gösterir.
 :::
@@ -137,6 +141,7 @@ Bu güncellemede veritabanı adımı çalışmaz. Sonrasında **sayfa önbelleğ
 ### Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
+| 03.12.2026 | 6.5.2 | 6.5.2 güncelleme notu; Pro 6.7.2, Rentiva 6.5.2 veya daha yenisini gerektirir. |
 | 02.12.2026 | 6.5.1 | 6.5.1 güncelleme notu; Pro 6.7.1, Rentiva 6.5.1 veya daha yenisini gerektirir. |
 | 01.12.2026 | 6.5.0 | 6.5.0 güncelleme notları ve Pro 6.7.0 gereksinimi; paketli diller. |
 | 18.11.2026 | 6.4.0 | En düşük WordPress sürümü 7.0 oldu; Pro gereksinimi ve güncelleme notları (sayfa önbelleği) eklendi; sihirbaz açıklaması güncellendi. |
