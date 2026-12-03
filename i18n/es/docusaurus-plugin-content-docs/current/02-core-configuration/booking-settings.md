@@ -14,7 +14,7 @@ La pestaña Gestión de reservas es donde configuras las reglas de tiempo del pr
 
 ## 📋 Ajustes básicos de reserva
 
-- **Días de alquiler predeterminados:** La duración de alquiler predeterminada que aparece preseleccionada en el formulario de reserva de la web antes de elegir una fecha (p. ej., 1 día). La barra de búsqueda también se abre con este valor (nunca por debajo del alquiler mínimo); antes se abría siempre con 3 días fijos. La tarjeta de reserva de la página del vehículo lo sigue.
+- **Días de alquiler predeterminados:** La duración de alquiler predeterminada que aparece preseleccionada en el formulario de reserva de la web antes de elegir una fecha (p. ej., 1 día). La barra de búsqueda también se abre con este valor (nunca por debajo del alquiler mínimo); antes se abría siempre con 3 días fijos. La tarjeta de reserva de la página del vehículo lo sigue. El valor se mantiene entre los días mínimos y máximos de alquiler.
 
 ---
 
@@ -24,7 +24,7 @@ Aquí se gestionan el ciclo de vida y los plazos operativos de las reservas.
 
 - **Plazo de cancelación (horas):** Define con cuántas horas de antelación respecto al inicio de la reserva conserva el cliente el derecho a cancelar (p. ej., 24 horas).
 - **Plazo de pago (minutos):** El tiempo permitido para completar el pago después de crear una reserva. Si introduces `0`, se desactiva el límite de tiempo.
-- **Activar cancelación automática:** Pasa automáticamente al estado «Cancelado» las reservas cuyo periodo de pago ha vencido.
+- **Activar cancelación automática:** Pasa automáticamente al estado «Cancelado» las reservas cuyo periodo de pago ha vencido. Mientras está activa, el cliente que paga por transferencia bancaria ve la hora límite para enviarla (la hora de la reserva más el **Plazo de pago (minutos)**) en la página de agradecimiento y al final del correo de la reserva. Consulta [Pagos](./payments.md).
 - **Pago restante:** Cómo se cobra el resto de una reserva con anticipo. **En la recogida** (predeterminado) funciona como hasta ahora. **En línea, antes de que termine el periodo de cancelación gratuita** hace que el cliente pague el resto mediante un enlace de pago antes de que finalice la cancelación gratuita; una reserva que siga sin pagar en ese plazo se cancela y el anticipo no se reembolsa. Al guardar el ajuste como En línea se muestra un aviso que explica qué cambia. Las reservas ya existentes mantienen las condiciones con las que se hicieron. Consulta [Pago restante](./payments.md#remaining-payment).
 - **Tiempo de margen (minutos):** Un intervalo de «preparación y limpieza» que se inserta entre dos reservas. Durante este periodo, el vehículo aparece como ocupado en el calendario.
 
@@ -82,6 +82,7 @@ Las funciones de «Cancelación automática» y «Correos de recordatorio» requ
 ### Registro de cambios
 | Fecha | Versión | Nota |
 | :--- | :--- | :--- |
+| 03.12.2026 | 6.5.2 | Los días de alquiler predeterminados se mantienen entre el mínimo y el máximo; con la cancelación automática activa, el cliente de transferencia ve la hora límite de pago. |
 | 02.12.2026 | 6.5.1 | Los días de alquiler predeterminados también rigen la barra de búsqueda y la tarjeta de reserva del vehículo. |
 | 01.12.2026 | 6.5.0 | Se ha añadido el ajuste de pago restante. |
 | 18.11.2026 | 6.4.0 | Se ha añadido la sección de contrato de alquiler. |

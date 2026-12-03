@@ -69,7 +69,7 @@ Slug changes generate a permanent **301 redirect** from the old URL — the prev
 Go to **Users → Edit user** for the vendor. Three new fields appear under "MHM Rentiva Vendor Settings":
 
 - **Default Branch/Location** — operational, unrelated to the public profile.
-- **Vendor Avatar** — custom upload via the WP media library. When empty, the public profile falls back to Gravatar (matching e-mail) and finally to a deterministic SVG initials avatar derived from the display name (so every vendor gets distinct, theme-agnostic, mystery-man-free identity art).
+- **Vendor Avatar** — custom upload via the WP media library. When empty, the public profile falls back to Gravatar (matching e-mail) and finally to a deterministic SVG initials avatar derived from the display name (stored as a file under `uploads/mhm-rentiva-avatars/`; if uploads cannot be written, WordPress's default avatar is used) (so every vendor gets distinct, theme-agnostic, mystery-man-free identity art).
 - **Public Profile URL Slug** — manually set or leave blank for auto-generation from display name. Changing it creates a 301 redirect from the old URL automatically.
 
 The save path is routed through `VendorSlugManager::change_slug()` (since [v4.38.1](/blog/rentiva-v4.38.1-release)) so collision suffixes (`-2`, `-3`, ...) are applied automatically when two vendors submit the same raw slug.
@@ -167,6 +167,7 @@ The module emits a `<script type="application/ld+json">` block with a `LocalBusi
 - `url` (canonical profile URL)
 - `address.addressLocality` (vendor city, when set)
 - `aggregateRating` (vendor-level weighted average + review count, when ≥1 review exists)
+- `image` (the vendor's avatar, when set, as a file address; never a `data:` address)
 
 JSON encoding uses `JSON_HEX_TAG | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES` — Türkçe characters preserved (`Ö` literal), hostile `</script>` injections hex-encoded.
 

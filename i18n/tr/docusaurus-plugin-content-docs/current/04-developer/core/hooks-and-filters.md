@@ -55,6 +55,7 @@ do_action( 'mhmrentiva_booking_detail_rows', int $booking_id );
 | `mhmrentiva_account_menu_counts` | `array<string,int> $counts`, `int $user_id`. Menü kısa adı => sayı. 0 sayısı hiçbir şey göstermez. | Hesabım menüsü ön yüzde çizilirken. Lite yaklaşan rezervasyonları ve favorileri kendisi sayar; bunu, uzantınızın eklediği bir öğeye sayı eklemek için kullanın, örneğin "Mesajlar (3)". |
 | `mhmrentiva_account_rvs_screens` | `array<int,string> $screens`. Uç nokta kısa adları ve kısa kod etiketleri. | Rentiva bir Hesabım ekranının hangi stil dosyalarına ihtiyaç duyduğuna karar verirken. Uzantınızın Rentiva'nın yenilenmiş hesap katmanıyla çizdiği ekranları adlandırın; böylece eski stiller yerine yeni stilleri alırlar. |
 | `mhmrentiva_booking_detail_notice_allowed_html` | `array $allowed`, `wp_kses()` biçiminde. | `mhmrentiva_booking_detail_notice` çıktısı temizlenirken. Bildiriminizin ihtiyaç duyduğu etiketleri ve öznitelikleri döndürün. |
+| `mhmrentiva_receipt_max_bytes` | `int $bytes`, varsayılan `5242880` (5 MB). | Müşteri bir havale dekontu yüklerken. Sınır hiçbir zaman WordPress'in kendi yükleme sınırını aşmaz. |
 | `mhmrentiva_booking_shown_end` | `?int $end_ts`, `int $booking_id`. Unix zaman damgası. | Müşteriye bir dönüş tarihi yazdırılırken: Hesabım, yazdırılabilir özet ve rezervasyon e-postaları. Takvim ve uygunluk rezervasyonun kendi bitişini korur. |
 
 `mhmrentiva_booking_shown_end` bitişi değiştirebilir, gizleyemez: pozitif bir tam sayıdan başka her değer rezervasyonun kendi bitişini korur. Rezervasyon ayrıntısı ve e-postalar rezervasyonun `_mhmrentiva_end_ts` değerini geçirir; zaman çizelgesi, bırakma verisinden okuduğu dönüş tarihini ve saatini geçirir. Bitişi kaydırırsanız `$end_ts`'in bir kaydırması yerine kendi anınızı döndürün; böylece her ekran aynı anı yazdırır.
@@ -81,8 +82,15 @@ E-posta şablonları kutulardan (`div`), düğme görünümlü bağlantılardan 
 | :--- | :--- | :--- |
 | `mhmrentiva_vehicle_remaining_policy` | `string $policy` (`'pickup'` ya da `'online'`), `int $vehicle_id`. | Rentiva yeni bir rezervasyon için bir aracın kalan ödeme politikasına ihtiyaç duyduğunda. Varsayılan, **Kalan ödeme** ayarıdır. |
 | `mhmrentiva_vehicle_owner_side` | `string $side` (`'site'` ya da `'vendor'`, varsayılan `'site'`), `int $vehicle_id`. | Rentiva bir aracı kimin kiraya verdiğini bilmek istediğinde. Ödenmiş bir rezervasyon kendi tarafında kalır; bu yüzden diğer taraftaki bir araca taşınamaz. |
+| `mhmrentiva_booking_vehicle_move_refusal` | `string $refusal` (varsayılan `''`), `int $booking_id`, `int $from_vehicle`, `int $to_vehicle`. | Yönetici, para işlenmiş (tahsil edilmiş ya da siparişi yolda) bir rezervasyonu aynı taraftaki başka bir araca taşırken. Taşımayı reddetmek için bir mesaj döndürün: araç kalır, Güncelle'nin geri kalanı kaydedilir ve mesaj gösterilir. Rentiva Pro bunu ödenmiş rezervasyonu bayisinde tutmak için kullanır. |
 
 Rezervasyon, oluşturulduğu politikayı kaydeder; bu yüzden ayarın (ya da bu süzgeçlerin) sonradan değişmesi var olan bir rezervasyonu yeniden yorumlamaz. Rentiva Pro iki süzgeci de kullanır: bir bayinin aracı kalan tutarı çevrimiçi tahsil eder ve bayi tarafında yer alır.
+
+### Bayi komisyonu (Rentiva Pro)
+
+| Süzgeç | Değer ve argümanlar | Ne zaman çalışır |
+| :--- | :--- | :--- |
+| `mhmrentiva_pro_unpaid_processing_methods` | `string[] $methods` (varsayılan `['cod']`), `WC_Order $order`. | Pro, **İşleniyor** durumundaki bir siparişin ödenmiş olup olmadığına karar verirken. Bu ödeme yöntemlerinde İşleniyor, paranın henüz alınmadığı anlamına gelir: komisyon **Tamamlandı** durumunda yazılır ve Tamamlandı'dan İşleniyor'a geri alınan siparişin komisyonu bekletilir. |
 
 ### Rezervasyon kilidi
 
@@ -116,5 +124,6 @@ Kilit zamanında alınamazsa rezervasyon meşgul olarak bildirilir.
 ### Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
+| 03.12.2026 | 6.5.2 / Pro 6.7.2 | Yeni süzgeçler `mhmrentiva_booking_vehicle_move_refusal`, `mhmrentiva_receipt_max_bytes` ve `mhmrentiva_pro_unpaid_processing_methods`. |
 | 02.12.2026 | 6.5.1 | Yeni süzgeç `mhmrentiva_vehicle_card_dealer_line`. |
 | 01.12.2026 | 6.5.0 | Sayfa; rezervasyon kutusu, rezervasyon ayrıntısı, Hesabım, yanıt bağlantısı, e-posta düzeni, kalan ödeme ve rezervasyon kilidi kancalarıyla oluşturuldu. |

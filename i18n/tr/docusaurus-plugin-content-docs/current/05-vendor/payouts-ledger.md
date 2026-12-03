@@ -46,6 +46,7 @@ Ledger, sistemdeki tek finansal gerçeklik kaynağıdır (`Single Source of Trut
 - **İade, izlediği krediyi ters çevirir.** İade, kredisini ters çevirdiği bayiden, o kredinin komisyon oranıyla düşülür; araç sonradan el değiştirmiş olsa bile.
 - **Kredi yoksa borç da yok.** Hiç ödenmemiş bir siparişe yapılan iade (örneğin işleniyorken iade edilen havale) bir şey yazmaz; bayiye borç kaydedilmez. Sipariş sonradan ödenirse kredi ve iade birlikte, kredinin komisyon oranıyla yazılır; havale siparişi ödenmeden tam iade edilirse bayinin hesabına hiçbir şey yazılmaz.
 - **Bayi profil rozeti,** kiralama tamamlandığında güncellenir.
+- **Lisans düşmüşken:** Pro etkin olduğu sürece defter, lisansın süresi dolmuş ya da yenilenmekte olsa da yazılmaya devam eder. Ödemeler lisansı bekler.
 
 ### Kredi durumu
 
@@ -53,7 +54,7 @@ Ledger, sistemdeki tek finansal gerçeklik kaynağıdır (`Single Source of Trut
 |---|---|
 | `pending` | Yeni yazıldı. Bayi panelinde **Beklemede (tahsilat sürecinde)** görünür; henüz ödenebilir değildir. |
 | `cleared` | Saatlik bir iş, krediyi yazılmasından 7 gün sonra onaylar. **Kullanılabilir bakiye**ye yalnızca onaylanmış krediler sayılır. |
-| `held` | Sipariş tam iade olmadan ödenmiş olmaktan çıktı. Hiçbir bakiye, bekleyen tutar, kazanç toplamı ya da ödeme bunu saymaz; bayi panelinde **Beklemede** görünür. Siz serbest bırakırsınız ya da siparişi WooCommerce'te iade edersiniz (tam iade askıyı kendiliğinden kaldırır). |
+| `held` | Sipariş tam iade olmadan ödenmiş olmaktan çıktı. Hiçbir bakiye, bekleyen tutar, kazanç toplamı ya da ödeme bunu saymaz; bayi panelinde **Beklemede** görünür. Siz serbest bırakırsınız ya da siparişi WooCommerce'te iade edersiniz (tam iade askıyı kendiliğinden kaldırır). Tamamlandı'dan İşleniyor'a geri alınan kapıda ödeme siparişi ödenmemiş sayılır. |
 
 Kredinin ne zaman yazıldığı ve bildirimin nasıl çalıştığı için bkz. [Bayi Yönetimi](/docs/vendor/vendor-management#commission-and-the-remainder).
 
@@ -123,6 +124,7 @@ $balance = Ledger::get_balance($vendor_id);
 ## Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 |---|---|---|
+| 03.12.2026 | Pro 6.7.2 | Lisans düşmüşken de defter yazılır; İşleniyor'a geri alınan kapıda ödeme siparişi bekletilir. |
 | 01.12.2026 | Pro 6.7.0 | Kredi, ödenen her siparişte İşleniyor aşamasında yazılır; `held` durumu belgelendi. |
 | 18.11.2026 | Pro 6.5.0 | Komisyonun aracın sahibine yazılması, iadelerin özgün krediye karşı işlenmesi ve sitenin kendi filosu için satır yazılmaması belgelendi. |
 | 19.03.2026 | 4.21.2 | Model B Engine, Atomic Transactions ve SaaS izolasyonu detayları eklendi. |

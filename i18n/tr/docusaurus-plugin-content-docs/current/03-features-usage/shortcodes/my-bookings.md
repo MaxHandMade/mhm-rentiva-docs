@@ -57,6 +57,8 @@ Bir rezervasyonu açtığınızda aracını, tarihlerini, tutarlarını ve zaman
 - **Teslim alma** ve **Dönüş**, tarih ve saati gösterir; konum her birinin altındadır.
 - **Transfer** rezervasyonunda ikinci satırın adı **Varış**'tır: teslim alma satırı kalkış noktasını, varış satırı varış noktasını gösterir; zaman çizelgesi de aynı iki yeri kullanır. Yazdırılabilir özet **Güzergâh** (kalkış → varış) gösterir. Kiralamada aracın konumu görünmeye devam eder.
 - Rezervasyonda kalan tutar varsa **Kalan tutarı öde** düğmesi bunun için bir ödeme açar. Kalan tutar çevrimiçi ödeniyorsa rezervasyon ayrıca son ödeme zamanını ve ödenmezse ne olacağını gösterir (bkz. [Kalan Ödeme](../../02-core-configuration/payments.md#remaining-payment)). Böyle bir rezervasyonda dekont yükleme sunulmaz.
+- Kalan tutar teslimde ödeniyorsa ve kapora henüz alınmadıysa **Kalan tutarı öde** düğmesi görünmez; rezervasyonda "Kaporanız henüz alınmadı. Ödeme için sizinle iletişime geçeceğiz." yazar.
+- Havale dekontu JPG, PNG ya da PDF olabilir; en fazla 5 MB (sunucunun yükleme sınırı daha düşükse o).
 
 ## Özellikler
 
@@ -80,6 +82,7 @@ Bir rezervasyonu açtığınızda aracını, tarihlerini, tutarlarını ve zaman
 ## Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 |---|---|---|
+| 03.12.2026 | 6.5.2 | Kapora alınmadan Kalan tutarı öde düğmesi yok; dekont boyut sınırı. |
 | 02.12.2026 | 6.5.1 | Gezinmeyi gizle ve Aracın görselini göster seçenekleri düzenleyicilerden kaldırıldı (etkisi yoktu). |
 | 01.12.2026 | 6.5.0 | Hesabım menüsü Daha fazla menülü sekme satırı oldu; rezervasyon ayrıntısında transfer kalkış ve varış noktaları; kalan ödeme satırları. |
 | 11.10.2026 | 6.2.0 | `orderby` kaldırıldı: 6.2.0 bunu artık okumuyor. |

@@ -43,6 +43,8 @@ Aşağıdaki parametreler kısa kod içerisinde kullanılabilir:
 
 **Gezinmeyi gizle** seçeneği artık düzenleyicilerde sunulmuyor. WooCommerce etkinken (Rentiva onu gerektirir) hiçbir zaman etkisi olmadı; bu yüzden hâlâ taşıyan sayfalar aynı görünür.
 
+WooCommerce dışında yapılan bir ödemenin yöntemi **Çevrim dışı ödeme** olarak görünür; rezervasyon e-postaları da aynı etiketi kullanır.
+
 
 ## Özellikler
 
@@ -66,5 +68,6 @@ Aşağıdaki parametreler kısa kod içerisinde kullanılabilir:
 ## Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 |---|---|---|
+| 03.12.2026 | 6.5.2 | Ham yöntem anahtarı yerine Çevrim dışı ödeme. |
 | 02.12.2026 | 6.5.1 | Gezinmeyi gizle seçeneği düzenleyicilerden kaldırıldı (etkisi yoktu). |
 | 19.03.2026 | 4.21.0-docs | Sayfa alfabetik olarak sıralandı ve görsel yer tutucusu eklendi. |

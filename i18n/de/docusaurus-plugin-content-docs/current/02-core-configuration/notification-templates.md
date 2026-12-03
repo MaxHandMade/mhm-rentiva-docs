@@ -90,6 +90,10 @@ Füge die folgenden Codes in `{}`-Klammern in den Template-Inhalt ein, damit die
 - `{contact_name}` / `{salutation_name}`: Kundenname; der zweite ist für Anreden gedacht und gibt „geschätzter Kunde“ aus, wenn kein Name vorhanden ist.
 - `{site_name}`: Der Name deiner Website.
 
+**Werte werden als Text ausgegeben.** Was ein Tag in den E-Mail-Text einsetzt (der Name eines Kunden, ein Fahrzeugtitel, eine Nachricht), wird als Text und nicht als HTML ausgegeben; ein Link oder Markup, das in einen Namen eingetippt wurde, wird in der E-Mail nicht zum Link. Tags, deren Name auf `url` endet (zum Beispiel `{my_account_url}`), werden als Linkadresse bereinigt. Die Betreffzeile bleibt unverändert. Die gespeicherten E-Mail-Texte von Rentiva Pro (Anbieter-, Nachrichten-, Auszahlungs- und Fahrzeug-E-Mails) verhalten sich ab Pro 6.7.2 genauso.
+
+**Frist für die Überweisung.** Solange die automatische Stornierung aktiv ist, endet die Buchungs-E-Mail an den Kunden bei einer Bestellung per Banküberweisung mit der Uhrzeit, bis zu der die Überweisung gesendet werden muss. Sie wird nach dem Text angehängt, ein bearbeiteter Text behält sie also (siehe [Zahlungen](./payments.md)).
+
 ---
 
 ## ✉️ Eine E-Mail aus einer Buchung an einen Kunden senden
@@ -112,6 +116,7 @@ Auf der Bearbeitungsseite einer Buchung kannst du in der Box **E-Mail an Kunden 
 ### Änderungsprotokoll
 | Datum | Version | Hinweis |
 | :--- | :--- | :--- |
+| 03.12.2026 | 6.5.2 / Pro 6.7.2 | Tag-Werte werden als Text ausgegeben; Überweisungsfrist am Ende der Buchungs-E-Mail. |
 | 02.12.2026 | 6.5.1 | Die Administrator-Kopie der Stornierungs-E-Mail hat einen eigenen Text. |
 | 01.12.2026 | 6.5.0 | Vier E-Mails zur Restzahlung, Boxen und Buttons in Templates sowie die Platzhalterliste für Anbieter hinzugefügt. |
 | 18.11.2026 | 6.4.0 | Template-Typen, Datum-und-Uhrzeit-Tags, `{salutation_name}`, Betreff „Buchung eingegangen“ für neue Buchungen, Erstattungs-E-Mails für manuell ausgezahlte Erstattungen und die Box „E-Mail an Kunden senden“ dokumentiert. |

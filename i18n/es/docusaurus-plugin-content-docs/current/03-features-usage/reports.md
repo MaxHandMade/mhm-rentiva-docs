@@ -76,8 +76,8 @@ Definiciones breves, tal como las calcula ahora el plugin.
 | **Clientes nuevos** | Los clientes cuya **primera** reserva con ingresos de la historia cae en el periodo. (La 6.6.0 también contaba a los clientes recurrentes). Un mismo cliente puede ser nuevo y haber alquilado de nuevo. |
 | **Grupos por gasto** | **Gasto alto**: gastaron 5.000 o más en el periodo; **Habitual**: gastaron desde 1.000 hasta 5.000. Los importes están en tu moneda y, por ahora, son fijos. |
 
-:::note Límite de la pestaña Clientes
-La pestaña Clientes se construye a partir de los 100 clientes que más gastaron en el periodo.
+:::note Pestaña Clientes
+Los totales, los grupos y los recuentos de nuevos / repiten abarcan a todos los clientes del periodo (antes de Pro 6.7.2, solo los 100 que más gastaron). La lista muestra los 50 primeros.
 :::
 
 :::info Eliminado
@@ -107,6 +107,7 @@ La pantalla es una página de React. Sus datos proceden de `GET /wp-json/mhm-ren
 ### Registro de cambios
 | Fecha | Versión | Nota |
 | :--- | :--- | :--- |
+| 03.12.2026 | Pro 6.7.2 | Las cifras de la pestaña Clientes abarcan a todos los clientes del periodo. |
 | 01.12.2026 | Pro 6.7.0 | Informes reconstruido: un único control de periodo, comparación con el periodo anterior, gráficos con versión en tabla. Documentada la definición de cada cifra; corregidos el promedio diario, la ocupación media, el último día, el total de ingresos por vehículo y los clientes nuevos. |
 | 09.11.2026 | 6.3.1 | Corrección: la nota Lite / Pro ahora dice lo correcto: la pantalla Informes es un módulo Pro; el gráfico de ingresos y las próximas operaciones del escritorio están en Lite. |
 | 12.05.2026 | 4.49.0 | Corrección para móvil del apilado vertical del filtro de fechas (punto de corte de 782px). |

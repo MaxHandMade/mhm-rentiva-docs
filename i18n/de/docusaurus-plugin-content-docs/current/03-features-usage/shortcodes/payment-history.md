@@ -43,6 +43,8 @@ Im Shortcode stehen die folgenden Parameter zur Verfügung:
 
 Die Option **Navigation ausblenden** wird in den Editoren nicht mehr angeboten. Bei aktivem WooCommerce (Rentiva setzt es voraus) hatte sie nie eine Wirkung, daher sehen Seiten, die sie noch enthalten, unverändert aus.
 
+Eine Zahlung außerhalb von WooCommerce zeigt **Offline-Zahlung** als Zahlungsart; die Buchungs-E-Mails verwenden dieselbe Bezeichnung.
+
 
 ## Funktionen
 
@@ -66,6 +68,7 @@ Die Option **Navigation ausblenden** wird in den Editoren nicht mehr angeboten. 
 ## Änderungsprotokoll
 | Datum | Version | Hinweis |
 |---|---|---|
+| 03.12.2026 | 6.5.2 | Offline-Zahlung statt des internen Methodenschlüssels. |
 | 02.12.2026 | 6.5.1 | Navigation ausblenden wurde aus den Editoren entfernt (ohne Wirkung). |
 | 23.04.2026 | 4.27.2 | Englische Übersetzung hinzugefügt. |
 | 19.03.2026 | 4.21.0-docs | Seite alphabetisch einsortiert und Bildplatzhalter hinzugefügt. |

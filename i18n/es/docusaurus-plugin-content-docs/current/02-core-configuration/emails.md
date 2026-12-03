@@ -27,7 +27,7 @@ La función `mail()` predeterminada de WordPress suele hacer que los correos aca
 
 ## 📝 Variables de plantilla (marcadores de posición)
 
-Usa las siguientes etiquetas dinámicas para personalizar las plantillas. El sistema sustituye estas etiquetas por datos reales al enviar el correo:
+Usa las siguientes etiquetas dinámicas para personalizar las plantillas. El sistema sustituye estas etiquetas por datos reales al enviar el correo: En el cuerpo del correo los valores se imprimen como texto (un enlace o una marca escritos en un nombre quedan como texto); las etiquetas que terminan en `url` se limpian como direcciones de enlace.
 
 | Etiqueta | Descripción |
 | :--- | :--- |
@@ -89,6 +89,7 @@ Mailer::send($to, $subject, $template_id, $data);
 ### Registro de cambios
 | Fecha | Versión | Nota |
 | :--- | :--- | :--- |
+| 03.12.2026 | 6.5.2 | Los valores de las etiquetas se imprimen como texto en el cuerpo del correo. |
 | 18.11.2026 | 6.4.0 | La lista de marcadores de posición ahora coincide con el plugin (añadidas `{salutation_name}` y las etiquetas de hora y de fecha y hora; eliminadas `{vehicle_name}` y `{site_title}`, ya que no son compatibles); la fecha y la hora siguen el formato del sitio; nombres de los ajustes corregidos. |
 | 23.04.2026 | 4.27.2 | Añadida la traducción al inglés. |
 | 18.03.2026 | 4.21.2 | Contenido actualizado al modelo híbrido; añadidas notas sobre SMTP. |

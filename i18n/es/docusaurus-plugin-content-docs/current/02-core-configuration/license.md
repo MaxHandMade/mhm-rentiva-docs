@@ -40,11 +40,11 @@ La pantalla muestra uno de estos estados:
 4. **Periodo de gracia sin conexión:** no se puede contactar con el servidor de licencias, pero la última comprobación se hizo hace menos de siete días. Las funciones Pro siguen activas durante los días restantes y no cambia nada si la conexión se recupera a tiempo.
 5. **Servidor de licencias sin respuesta durante 7 días:** tras el periodo de gracia, la tarjeta indica que no se ha podido contactar con el servidor durante 7 días, por lo que las funciones Pro se pausan mientras los alquileres siguen funcionando. Revisa la conexión del sitio y pulsa **Comprobar ahora**. La activación se conserva; las funciones vuelven con la siguiente comprobación correcta.
 6. **No se ha podido verificar:** la clave está guardada, pero no se puede verificar en este sitio. Las funciones Pro y las actualizaciones están desactivadas por ahora. La tarjeta indica los pasos: pulsa **Comprobar ahora**; si has cambiado la dirección del sitio o has copiado el sitio, desactiva la licencia en este sitio y vuelve a activarla; si sigue ocurriendo, pulsa **Contactar con soporte**.
-7. **Licencia caducada** o **Licencia no activa:** la fecha de finalización ha pasado (o la clave ha sido rechazada). Se ofrecen **Renovar licencia** y un campo **Nueva clave de licencia**. Los alquileres siguen funcionando; solo se detienen las funciones Pro, las actualizaciones y el soporte.
+7. **Licencia caducada** o **Licencia no activa:** la fecha de finalización ha pasado (o la clave ha sido rechazada). Se ofrecen **Renovar licencia** y un campo **Nueva clave de licencia**. Los alquileres siguen funcionando; solo se detienen las funciones Pro, las actualizaciones y el soporte. Mientras Pro está activo, las comisiones de los vendedores se siguen registrando, así que las ganancias del vendedor están completas cuando renuevas; los pagos esperan a la licencia (consulta [Gestión de vendedores](/docs/vendor/vendor-management#commission-and-the-remainder)).
 
 Cuando podrían aplicarse dos estados, la pantalla elige el primero que encaje en este orden: gracia sin conexión, sin conexión tras el periodo de gracia, no se ha podido verificar, caducada, no activa, a punto de caducar, activa. **Comprobar ahora** vuelve a consultar al servidor de licencias al instante.
 
-**Mover la licencia a otro sitio:** una licencia funciona en un solo sitio. **Desactivar en este sitio** (tras confirmar con **Sí, desactivar**) la libera, para que puedas activar la clave en otro sitio. De lo contrario, el nuevo sitio puede responder que la licencia tiene demasiadas activaciones.
+**Mover la licencia a otro sitio:** una licencia funciona en un solo sitio. **Desactivar en este sitio** (tras confirmar con **Sí, desactivar**) la libera, para que puedas activar la clave en otro sitio. De lo contrario, el nuevo sitio puede responder que la licencia tiene demasiadas activaciones. La confirmación se abre debajo del texto de la tarjeta.
 
 ---
 ## 💎 Qué incluye Lite y qué añade Pro
@@ -92,6 +92,7 @@ Cuando la licencia no puede verificarse durante más de siete días, Pro se paus
 ### Registro de cambios
 | Fecha | Versión | Nota |
 | :--- | :--- | :--- |
+| 03.12.2026 | Pro 6.7.2 | Las comisiones de vendedores se registran con la licencia caducada; la confirmación de desactivación aparece bajo el texto de la tarjeta de traslado. |
 | 02.12.2026 | Pro 6.7.1 | La comprobación del sitio al activar responde solo con el hash del sitio; la constante PING_SECRET ya no se lee. |
 | 01.12.2026 | Pro 6.7.0 | Rediseño de la pantalla de la licencia: clave enmascarada, una tarjeta por estado en un orden fijo, un mensaje claro tras el periodo de gracia sin conexión y un diseño que se adapta al móvil. |
 | 19.11.2026 | Pro 6.5.1 | Documentada la pausa tras siete días sin una licencia verificada y la recuperación sin volver a activar. |

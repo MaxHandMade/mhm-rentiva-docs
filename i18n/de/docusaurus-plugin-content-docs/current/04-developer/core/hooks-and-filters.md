@@ -55,6 +55,7 @@ do_action( 'mhmrentiva_booking_detail_rows', int $booking_id );
 | `mhmrentiva_account_menu_counts` | `array<string,int> $counts`, `int $user_id`. Menü-Slug => Anzahl. Bei einer Anzahl von 0 wird nichts angezeigt. | Während das Menü „Mein Konto“ im Frontend gezeichnet wird. Lite zählt anstehende Buchungen und Favoriten selbst; verwende diesen Filter, um einem Eintrag, den deine Erweiterung registriert, eine Anzahl hinzuzufügen, zum Beispiel „Nachrichten (3)“. |
 | `mhmrentiva_account_rvs_screens` | `array<int,string> $screens`. Endpunkt-Slugs und Shortcode-Tags. | Wenn Rentiva entscheidet, welche Stylesheets ein Bildschirm in „Mein Konto“ benötigt. Nenne die Bildschirme, die deine Erweiterung mit der neu gestalteten Kontoebene von Rentiva zeichnet, damit sie die neuen statt der alten Styles erhalten. |
 | `mhmrentiva_booking_detail_notice_allowed_html` | `array $allowed`, im Format `wp_kses()`. | Wenn die Ausgabe von `mhmrentiva_booking_detail_notice` bereinigt wird. Gib die Tags und Attribute zurück, die dein Hinweis benötigt. |
+| `mhmrentiva_receipt_max_bytes` | `int $bytes`, Standard `5242880` (5 MB). | Wenn ein Kunde einen Überweisungsbeleg hochlädt. Das Limit liegt nie über dem eigenen Upload-Limit von WordPress. |
 | `mhmrentiva_booking_shown_end` | `?int $end_ts`, `int $booking_id`. Ein Unix-Zeitstempel. | Wenn dem Kunden ein Rückgabedatum angezeigt wird: in „Mein Konto“, in der druckbaren Zusammenfassung und in den Buchungs-E-Mails. Kalender und Verfügbarkeit behalten das eigene Ende der Buchung bei. |
 
 `mhmrentiva_booking_shown_end` darf das Ende ersetzen, aber nicht ausblenden: Alles außer einer positiven Ganzzahl behält das eigene Ende der Buchung bei. Die Buchungsdetails und die E-Mails übergeben das `_mhmrentiva_end_ts` der Buchung; die Zeitleiste übergibt das Rückgabedatum und die Uhrzeit, die sie aus den Rückgabedaten liest. Wenn du das Ende verschiebst, gib deinen eigenen Zeitpunkt zurück und keinen Versatz von `$end_ts`, damit jeder Bildschirm denselben Moment anzeigt.
@@ -81,8 +82,15 @@ E-Mail-Vorlagen bestehen aus Boxen (`div`), Links im Button-Stil und Kleingedruc
 | :--- | :--- | :--- |
 | `mhmrentiva_vehicle_remaining_policy` | `string $policy` (`'pickup'` oder `'online'`), `int $vehicle_id`. | Wenn Rentiva die Restzahlungsrichtlinie eines Fahrzeugs für eine neue Buchung benötigt. Der Standard ist die Einstellung **Restzahlung**. |
 | `mhmrentiva_vehicle_owner_side` | `string $side` (`'site'` oder `'vendor'`, Standard `'site'`), `int $vehicle_id`. | Wenn Rentiva wissen muss, wer ein Fahrzeug vermietet. Eine bezahlte Buchung bleibt auf ihrer Seite und kann daher nicht auf ein Fahrzeug der anderen Seite verschoben werden. |
+| `mhmrentiva_booking_vehicle_move_refusal` | `string $refusal` (Standard `''`), `int $booking_id`, `int $from_vehicle`, `int $to_vehicle`. | Wenn ein Administrator eine Buchung mit gebundenem Geld (eingegangen oder mit laufender Bestellung) auf ein anderes Fahrzeug derselben Seite verschiebt. Gib eine Meldung zurück, um das Verschieben abzulehnen: Das Fahrzeug bleibt, der Rest von Aktualisieren wird gespeichert und die Meldung angezeigt. Rentiva Pro nutzt ihn, um eine bezahlte Buchung bei ihrem Anbieter zu halten. |
 
 Eine Buchung speichert die Richtlinie, unter der sie erstellt wurde, sodass eine spätere Änderung der Einstellung (oder dieser Filter) eine bestehende Buchung nie neu interpretiert. Rentiva Pro verwendet beide Filter: Das Fahrzeug eines Anbieters zieht den Restbetrag online ein und gehört zur Anbieterseite.
+
+### Anbieterprovision (Rentiva Pro)
+
+| Filter | Wert und Argumente | Wann er läuft |
+| :--- | :--- | :--- |
+| `mhmrentiva_pro_unpaid_processing_methods` | `string[] $methods` (Standard `['cod']`), `WC_Order $order`. | Wenn Pro entscheidet, ob eine Bestellung in **In Bearbeitung** bezahlt ist. Bei diesen Zahlungsarten bedeutet In Bearbeitung, dass das Geld noch nicht eingegangen ist: Die Provision wird bei **Abgeschlossen** verbucht, und eine Bestellung, die von Abgeschlossen auf In Bearbeitung zurückgesetzt wird, hält ihre Provision zurück. |
 
 ### Buchungssperre
 
@@ -116,5 +124,6 @@ Wenn die Sperre nicht rechtzeitig erlangt werden kann, wird die Buchung als bele
 ### Änderungsprotokoll
 | Datum | Version | Hinweis |
 | :--- | :--- | :--- |
+| 03.12.2026 | 6.5.2 / Pro 6.7.2 | Neue Filter `mhmrentiva_booking_vehicle_move_refusal`, `mhmrentiva_receipt_max_bytes` und `mhmrentiva_pro_unpaid_processing_methods`. |
 | 02.12.2026 | 6.5.1 | Neuer Filter `mhmrentiva_vehicle_card_dealer_line`. |
 | 01.12.2026 | 6.5.0 | Seite erstellt mit den Hooks für Buchungsbox, Buchungsdetails, „Mein Konto“, Antwortlink, E-Mail-Layout, Restzahlung und Buchungssperre. |

@@ -46,6 +46,7 @@ El libro mayor es la única fuente de verdad para todos los datos financieros de
 - **Un reembolso revierte el abono al que corresponde.** El reembolso se descuenta al vendedor cuyo abono revierte, con el porcentaje de comisión de ese abono, aunque el vehículo haya cambiado de propietario después.
 - **Sin abono no hay cargo.** Un reembolso de un pedido que nunca se pagó (por ejemplo, una transferencia bancaria reembolsada mientras aún se estaba procesando) no registra nada y no se carga nada al vendedor. Si el pedido se paga más tarde, el abono y el reembolso se registran juntos, con el porcentaje de comisión del abono; un pedido por transferencia bancaria reembolsado íntegramente antes de pagarse no deja nada en la cuenta del vendedor.
 - **La insignia del perfil del vendedor** se actualiza cuando se completa un alquiler.
+- **Licencia caducada:** mientras Pro está activo, el libro se sigue escribiendo aunque la licencia haya caducado o se esté renovando. Los pagos esperan a la licencia.
 
 ### Estado del abono
 
@@ -53,7 +54,7 @@ El libro mayor es la única fuente de verdad para todos los datos financieros de
 |---|---|
 | `pending` | Recién registrado. Se muestra como **Pendiente (en compensación)** en el panel del vendedor; todavía no es pagable. |
 | `cleared` | Una tarea que se ejecuta cada hora compensa un abono 7 días después de registrarse. Solo los abonos compensados cuentan en el **Saldo disponible**. |
-| `held` | El pedido dejó de estar pagado sin un reembolso completo. No lo cuenta ningún saldo, cifra pendiente, total de ganancias ni pago al proveedor; el panel del vendedor muestra **En espera**. Puedes liberarlo tú, o reembolsar el pedido en WooCommerce (un reembolso completo lo libera por sí solo). |
+| `held` | El pedido dejó de estar pagado sin un reembolso completo. No lo cuenta ningún saldo, cifra pendiente, total de ganancias ni pago al proveedor; el panel del vendedor muestra **En espera**. Puedes liberarlo tú, o reembolsar el pedido en WooCommerce (un reembolso completo lo libera por sí solo). Un pedido contra reembolso devuelto de Completado a Procesando cuenta como no pagado. |
 
 Consulta [Gestión de vendedores](/docs/vendor/vendor-management#commission-and-the-remainder) para saber cuándo se registra un abono y cómo funciona el aviso.
 
@@ -123,6 +124,7 @@ $balance = Ledger::get_balance($vendor_id);
 ## Registro de cambios
 | Fecha | Versión | Nota |
 |---|---|---|
+| 03.12.2026 | Pro 6.7.2 | El libro se sigue escribiendo con la licencia caducada; un pedido contra reembolso devuelto a Procesando se retiene. |
 | 01.12.2026 | Pro 6.7.0 | Abono registrado por cada pedido pagado al pasar a Procesando; documentado el estado `held`. |
 | 18.11.2026 | Pro 6.5.0 | Documentado: comisión abonada al propietario del vehículo, reembolsos contra el abono original y ninguna fila para la flota propia del sitio. |
 | 23.04.2026 | 4.27.2 | Añadida la traducción al inglés. |

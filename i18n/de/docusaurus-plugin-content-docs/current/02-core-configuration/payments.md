@@ -66,6 +66,8 @@ Wenn zwei Kunden gleichzeitig um dieselben Daten konkurrieren, sieht derjenige, 
 Wird für Buchungen verwendet, die manuell im Admin-Bereich erstellt werden.
 - **Barzahlung:** Wenn du bei der Fahrzeugübergabe bar kassierst, kannst du dies in den Buchungsdetails als „Offline-Zahlung“ markieren.
 - **Banküberweisung:** Funktioniert integriert mit der Methode „BACS“ (Banküberweisung) in WooCommerce. Nach einer Bestellung per Überweisung zeigt die Danke-Seite eine Karte **Deine Überweisung** mit der Bestellnummer als Verwendungszweck, dem zu überweisenden Betrag (die Bestellsumme, wie WooCommerce sie berechnet, einschließlich Steuern, Gutscheinen und Gebühren) und dem bei der Abholung fälligen Betrag. Ein angemeldeter Kunde lädt den Überweisungsbeleg über die Buchung unter „Mein Konto“ hoch (**Beleg hochladen**); ein Gast wird gebeten, den Beleg mit der Bestellnummer an die E-Mail-Adresse des Shops zu senden. Die Buchung wird bestätigt, sobald du die Zahlung freigibst.
+  - **Zahlungsfrist:** Solange **Automatische Stornierung aktivieren** eingeschaltet ist, zeigt die Karte zusätzlich **Senden bis** mit der Uhrzeit (Buchungszeitpunkt plus **Zahlungsfrist (Minuten)**) und den Satz „Wird die Zahlung bis dahin nicht bestätigt, wird die Buchung automatisch storniert.“ Die Buchungs-E-Mail an den Kunden endet mit demselben Hinweis, mit Datum und Uhrzeit („Überweisung senden bis: …“); er wird auch angehängt, wenn du den E-Mail-Text bearbeitet hast, und wenn du die E-Mail im Buchungsbildschirm erneut sendest. Er erscheint nicht bei einer Überweisung des Restbetrags, bei ausgeschalteter automatischer Stornierung und bei einer Buchung, die nicht automatisch storniert wird (zum Beispiel eine von Hand als offline erfasste oder eine, die auf eine Erstattungsprüfung wartet).
+  - **Belegdatei:** JPG, PNG oder PDF, bis 5 MB (oder das Upload-Limit des Servers, falls es niedriger ist). Eine größere Datei wird mit „Der Beleg ist zu groß. Die maximale Größe beträgt 5 MB.“ abgelehnt.
 - **Unbezahlte Bestellungen:** Eine Bestellung ohne zugehörige Buchung (zum Beispiel von einer abgebrochenen Zahlungsseite) kann nicht bezahlt werden, sodass kein Geld ohne Buchung eingehen kann.
 
 ---
@@ -182,6 +184,7 @@ Alle WooCommerce-kompatiblen Plugins funktionieren mit Rentiva. Die am häufigst
 ### Änderungsprotokoll
 | Datum | Version | Hinweis |
 | :--- | :--- | :--- |
+| 03.12.2026 | 6.5.2 | Zahlungsfrist auf der Überweisungskarte und in der Buchungs-E-Mail; Größenlimit für Belege. |
 | 02.12.2026 | 6.5.1 | Bei einem gemischten Warenkorb nutzen die Zahlungsoptionen die Akzentfarbe der Anzahlungskarte. |
 | 01.12.2026 | 6.5.0 | Einstellung für die Restzahlung (bei der Abholung oder online), Ablauf bei Fristende, Regel zur separaten Bezahlung, abgelehnte Karte, Fahrzeugwechsel und Hinweise zur Steuer hinzugefügt. |
 | 18.11.2026 | 6.4.0 | Einstellung für die klassische Warenkorb-Seite, Beschriftungen der Zahlungsseite, Regel zur Nachnahme, Kontoangebot für Gäste und Karte für die Banküberweisung hinzugefügt. |

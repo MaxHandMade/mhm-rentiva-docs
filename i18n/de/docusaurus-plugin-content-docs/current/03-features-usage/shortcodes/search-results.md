@@ -73,6 +73,8 @@ Seit v4.22.1 verwendet der Standortfilter **Checkboxen** statt Radiobuttons. Dad
 
 - Einfachauswahl: Wird ein Standort ausgewählt, werden nur Fahrzeuge an diesem Standort aufgelistet.
 - Mehrfachauswahl: Werden mehrere Standorte ausgewählt, werden Fahrzeuge angezeigt, die an einem der ausgewählten Standorte verfügbar sind.
+- **Nach Stadt gruppiert:** Liegen die Standorte in mehr als einer Stadt, zeigt der Filter nur die Stadtüberschriften mit einer Anzahl, zum Beispiel „Ankara (2)“; ein Klick auf eine Überschrift öffnet die Standorte dieser Stadt. Die Stadt eines ausgewählten Standorts ist beim Laden der Seite geöffnet, und Standorte ohne Stadt stehen am Ende unter **Sonstiges**. Bei einer Website mit nur einer Stadt bleibt die Liste flach.
+- **Lange Namen:** Ein langer Standortname bricht um, ohne sein Kontrollkästchen zu verkleinern, die nummerierten Standorte einer Stadt stehen in natürlicher Reihenfolge (Filiale 2 vor Filiale 10), und ein langer Stadtname bricht um, wobei Anzahl und Pfeil sichtbar bleiben.
 
 ## Fahrzeugkarten und Datumsprobleme
 
@@ -99,6 +101,7 @@ Seit v4.22.1 verwendet der Standortfilter **Checkboxen** statt Radiobuttons. Dad
 ## Änderungsprotokoll
 | Datum | Version | Hinweis |
 |---|---|---|
+| 03.12.2026 | 6.5.2 | Standortfilter nach Stadt gruppiert; lange Namen brechen um. |
 | 02.12.2026 | 6.5.1 | Der Tagespreis mit Daten nutzt dieselbe Berechnung wie der Gesamtpreis; Anbieterzeile (Pro). |
 | 18.11.2026 | 6.4.0 | Zeile für Pflichtleistungen, Kartenlayout, Hinweis bei Datumsproblemen und mehrsprachige Filternamen. |
 | 11.10.2026 | 6.2.0 | Werte für `default_sort` dokumentiert; ersetzt `order` / `orderby`, die ab 6.2.0 nicht mehr ausgelesen werden. |

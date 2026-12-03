@@ -110,7 +110,7 @@ If the booking's vehicle was moved to the Trash or is no longer published, the v
 You can move a booking to another vehicle with **Update**. What happens depends on the money:
 
 - **Nothing paid yet:** the booking is treated as made on the new vehicle, and takes that vehicle's remaining-payment terms. On a vehicle whose remaining amount is paid online, it becomes a full-payment booking paid by payment link.
-- **A payment collected, or in progress** (for example a bank transfer on hold, a checkout not yet finished or a card payment that can be retried): the booking keeps the terms it was paid under, and the remaining amount is not lost. You can move it to another vehicle of the same kind: your own vehicles with each other, or vendor vehicles with each other.
+- **A payment collected, or in progress** (for example a bank transfer on hold, a checkout not yet finished or a card payment that can be retried): the booking keeps the terms it was paid under, and the remaining amount is not lost. You can move it to another vehicle of the same kind: your own vehicles with each other, or vendor vehicles with each other. With Rentiva Pro 6.7.2 a vendor's booking moves only to the same vendor's vehicles; a move to another vendor's vehicle is refused with "A paid booking cannot be moved to another vendor's vehicle. Cancel it and create a new booking." (or, while a payment is in progress, a notice to wait for the payment or cancel its order).
 - **Between your own vehicles and vendor vehicles**, a booking with money collected or on its way is not moved. The vehicle stays as it was, the rest of the form is saved and a notice says to wait for the payment or cancel its order, or, for a paid booking, to cancel it and create a new one.
 
 ### Dates and closed days
@@ -148,13 +148,13 @@ A deposit booking whose deposit is paid but which still owes a balance shows **P
 - **Mark Payment Received:** for a booking that is Pending or Confirmed and not yet paid (for example a bank transfer you have checked). It marks the payment received and confirms the booking.
 - **Process Remaining Amount:** for a deposit booking whose deposit is paid and a balance remains. It records the balance as collected; the booking becomes Confirmed, or Completed if the rental has already ended.
 - **Send Payment Link:** emails the customer a payment link for the remaining amount. It is not offered when the deposit was paid outside WooCommerce; use **Process Remaining Amount** there.
-- **Cancel without refund:** only on a booking whose remaining amount is paid online (see [Remaining Payment](../02-core-configuration/payments.md#remaining-payment)), once the customer's time to pay has run out. You must enter a reason for the booking history. What the customer paid is kept and the customer receives the cancellation e-mail.
+- **Cancel without refund:** only on a booking whose remaining amount is paid online (see [Remaining Payment](../02-core-configuration/payments.md#remaining-payment)), once the customer's time to pay has run out. You must enter a reason for the booking history; a request without one is refused ("Enter the reason for the booking history first."). What the customer paid is kept and the customer receives the cancellation e-mail.
 
 On a booking whose remaining amount is paid online, **Mark Payment Received** and **Process Remaining Amount** are not shown, and the customer cannot upload a receipt: every payment goes through a WooCommerce order. If money is still owed after the vehicle was handed over, the box shows an **Unpaid debt** line; send the customer a payment link.
 
 ### Customer pays the remaining amount
 
-For a deposit booking, the customer can click **Pay Remaining Amount** in **My Account**, on the booking detail. A small WooCommerce order is created for the outstanding amount and the customer pays it with any payment method active on your site. If the deposit was paid outside the website, the page says you will contact the customer to collect the balance instead.
+For a deposit booking, the customer can click **Pay Remaining Amount** in **My Account**, on the booking detail. A small WooCommerce order is created for the outstanding amount and the customer pays it with any payment method active on your site. If the deposit was paid outside the website, the page says you will contact the customer to collect the balance instead. If the remaining amount is paid at pickup and the deposit has not been taken yet (no payment recorded and no paid WooCommerce order), the button is not shown and the customer reads "Your deposit has not been received yet. We will contact you about the payment."; you can still send a payment link from the deposit box.
 
 - Only the booking's current payment link takes a payment. An older link says the amount is no longer current and the customer should ask for a new one. A card that was declined can be retried on the same link.
 - If the remaining-payment order fails or is cancelled, the booking is not cancelled. If a paid remaining order is cancelled later, the money stays on that order; refunding or restoring it is up to you.
@@ -232,6 +232,7 @@ Booking lists and widgets show the WooCommerce order number when the WooCommerce
 ### Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
+| 03.12.2026 | 6.5.2 / Pro 6.7.2 | Cancel without refund needs a reason on the server too; no Pay Remaining Amount before the deposit is taken; a paid booking stays with its vendor (Pro). |
 | 02.12.2026 | 6.5.1 | Calendar view order by nearest pickup; ID, Type and Deposit columns hidden by default; struck-through remaining amount. |
 | 01.12.2026 | 6.5.0 | Online remaining payment on the edit screen (Cancel without refund, hidden buttons), changing the vehicle while a payment is in progress, tax-exclusive re-pricing, remaining-payment order rule, and the Export button (Pro). |
 | 18.11.2026 | 6.4.0 | Booking list cards, filters and fleet calendar; new booking and edit screen layout; Payment Management box with history; re-pricing rules; cancellation and refund from the edit screen; hand transfer confirmation; offline manual bookings no longer auto-cancelled. |

@@ -40,11 +40,11 @@ Ekran şu durumlardan birini gösterir:
 4. **Çevrim dışı ek süre:** lisans sunucusuna ulaşılamıyor ama son kontrol yedi günden daha yeni. Pro özellikleri kalan günler boyunca açık kalır; bağlantı bu sürede geri gelirse hiçbir şey değişmez.
 5. **Lisans sunucusuna 7 gündür ulaşılamadı:** ek süreden sonra kart, sunucuya 7 gündür ulaşılamadığını, bu yüzden Pro özelliklerinin duraklatıldığını ve kiralamanın çalışmaya devam ettiğini söyler. Sitenin bağlantısını kontrol edin ve **Şimdi kontrol et**'e basın. Etkinleştirme korunur; özellikler bir sonraki başarılı kontrolde geri gelir.
 6. **Doğrulanamadı:** anahtar kaydedildi ama bu sitede doğrulanamıyor. Pro özellikleri ve güncellemeler şimdilik kapalı. Kart adımları sıralar: **Şimdi kontrol et**'e basın; site adresini değiştirdiyseniz ya da siteyi kopyaladıysanız lisansı bu sitede devre dışı bırakıp yeniden etkinleştirin; sürerse **Destekle iletişime geç**.
-7. **Lisansın süresi doldu** ya da **Lisans etkin değil:** bitiş tarihi geçti (ya da anahtar reddedildi). **Lisansı yenile** düğmesi ve yeni bir lisans anahtarı alanı sunulur. Kiralama çalışmaya devam eder; yalnızca Pro özellikleri, güncellemeler ve destek durur.
+7. **Lisansın süresi doldu** ya da **Lisans etkin değil:** bitiş tarihi geçti (ya da anahtar reddedildi). **Lisansı yenile** düğmesi ve yeni bir lisans anahtarı alanı sunulur. Kiralama çalışmaya devam eder; yalnızca Pro özellikleri, güncellemeler ve destek durur. Pro etkin olduğu sürece bayi komisyonları kaydedilmeye devam eder; böylece lisansı yenilediğinizde bayinin kazancı eksiksizdir. Ödemeler lisansı bekler (bkz. [Bayi Yönetimi](/docs/vendor/vendor-management#commission-and-the-remainder)).
 
 İki durum birden uyuyorsa ekran şu sırayla ilk uyanı seçer: çevrim dışı ek süre, ek süre sonrası çevrim dışı, doğrulanamadı, süresi doldu, etkin değil, yakında bitiyor, etkin. **Şimdi kontrol et**, lisans sunucusuna hemen yeniden sorar.
 
-**Lisansı başka bir siteye taşıyın:** bir lisans tek sitede çalışır. **Bu sitede devre dışı bırak** (**Evet, devre dışı bırak** ile onayladıktan sonra) lisansı serbest bırakır; anahtarı başka bir sitede etkinleştirebilirsiniz. Aksi hâlde yeni site, lisansın çok fazla etkinleştirmesi olduğunu söyleyebilir.
+**Lisansı başka bir siteye taşıyın:** bir lisans tek sitede çalışır. **Bu sitede devre dışı bırak** (**Evet, devre dışı bırak** ile onayladıktan sonra) lisansı serbest bırakır; anahtarı başka bir sitede etkinleştirebilirsiniz. Aksi hâlde yeni site, lisansın çok fazla etkinleştirmesi olduğunu söyleyebilir. Onay, kartın metninin altında açılır.
 
 ---
 ## 💎 Lite'ta neler var, Pro neler ekler
@@ -92,6 +92,7 @@ Lisans yedi günden uzun süre doğrulanamazsa Pro sitenin etkinleştirmesini si
 ### Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
+| 03.12.2026 | Pro 6.7.2 | Lisans düşmüşken de bayi komisyonları kaydedilir; devre dışı bırakma onayı taşıma kartının metninin altına iner. |
 | 02.12.2026 | Pro 6.7.1 | Etkinleştirme sırasındaki site denetimi yalnızca site karmasıyla yanıt verir; PING_SECRET sabiti artık okunmaz. |
 | 01.12.2026 | Pro 6.7.0 | Lisans ekranı yeniden tasarlandı: maskeli anahtar, sabit sırada her durum için bir kart, çevrim dışı ek süreden sonra açık bir ileti ve telefona sığan düzen. |
 | 19.11.2026 | Pro 6.5.1 | Lisans yedi günden uzun doğrulanamadığında duraklama ve yeniden etkinleştirmeden geri gelme belgelendi. |

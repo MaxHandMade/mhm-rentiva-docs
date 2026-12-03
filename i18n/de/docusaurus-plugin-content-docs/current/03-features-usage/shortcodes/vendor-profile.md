@@ -69,7 +69,7 @@ Slug-Änderungen erzeugen eine permanente **301-Weiterleitung** von der alten UR
 Gehe für den Anbieter zu **Benutzer → Benutzer bearbeiten**. Unter „MHM Rentiva Anbieter-Einstellungen“ erscheinen drei neue Felder:
 
 - **Standard-Filiale/-Standort** – betrieblich, ohne Bezug zum öffentlichen Profil.
-- **Anbieter-Avatar** – eigener Upload über die WP-Mediathek. Ist das Feld leer, greift das öffentliche Profil auf Gravatar (passende E-Mail) und zuletzt auf einen deterministischen SVG-Initialen-Avatar zurück, der aus dem Anzeigenamen abgeleitet wird (so erhält jeder Anbieter ein eigenes, themeunabhängiges Identitätsbild ohne „Mystery Man“).
+- **Anbieter-Avatar** – eigener Upload über die WP-Mediathek. Ist das Feld leer, greift das öffentliche Profil auf Gravatar (passende E-Mail) und zuletzt auf einen deterministischen SVG-Initialen-Avatar zurück, der aus dem Anzeigenamen abgeleitet wird (so erhält jeder Anbieter ein eigenes, themeunabhängiges Identitätsbild ohne „Mystery Man“). Der Initialen-Avatar wird als Datei unter `uploads/mhm-rentiva-avatars/` gespeichert; ist uploads nicht beschreibbar, wird der Standard-Avatar von WordPress verwendet.
 - **Titelform der öffentlichen Profil-URL** – manuell festlegen oder leer lassen, damit sie automatisch aus dem Anzeigenamen erzeugt wird. Eine Änderung erstellt automatisch eine 301-Weiterleitung von der alten URL.
 
 Der Speicherpfad läuft (seit [v4.38.1](/blog/rentiva-v4.38.1-release)) über `VendorSlugManager::change_slug()`, sodass Kollisions-Suffixe (`-2`, `-3`, ...) automatisch angehängt werden, wenn zwei Anbieter denselben Roh-Slug übermitteln.
@@ -167,6 +167,7 @@ Das Modul gibt für jede aktive Anbieterprofilseite einen `<script type="applica
 - `url` (kanonische Profil-URL)
 - `address.addressLocality` (Stadt des Anbieters, sofern gesetzt)
 - `aggregateRating` (gewichteter Durchschnitt auf Anbieterebene + Anzahl der Bewertungen, sofern mindestens 1 Bewertung existiert)
+- `image` (der Avatar des Anbieters, falls vorhanden, als Dateiadresse; nie eine `data:`-Adresse)
 
 Die JSON-Kodierung verwendet `JSON_HEX_TAG | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES` – türkische Zeichen bleiben erhalten (`Ö` als Literal), schädliche `</script>`-Injections werden hex-kodiert.
 

@@ -66,6 +66,8 @@ Cuando dos clientes compiten por las mismas fechas, el que pierde ve un único m
 Se usan para las reservas creadas manualmente desde el panel de administración.
 - **Cobro en efectivo:** Si cobras en efectivo al entregar el vehículo, puedes marcarlo como «Pago fuera de línea» desde los detalles de la reserva.
 - **Transferencia bancaria:** Funciona integrada con el método «BACS» (transferencia bancaria) de WooCommerce. Tras un pedido por transferencia, la página de agradecimiento muestra una tarjeta **Tu transferencia** con el número de pedido como referencia, el importe a enviar (el total del pedido tal como lo cobra WooCommerce, incluidos impuestos, cupones y cargos) y el importe a pagar en la recogida. Un cliente con sesión iniciada sube el justificante de la transferencia desde la reserva en Mi cuenta (**Subir comprobante**); a un invitado se le pide que envíe el justificante por correo electrónico, con el número de pedido, a la dirección de correo de la tienda. La reserva se confirma cuando apruebas el pago.
+  - **Hora límite de pago:** mientras **Activar cancelación automática** está activa, la tarjeta muestra además **Enviar antes de** con la hora (la hora de la reserva más el **Plazo de pago (minutos)**) y la frase «Si el pago no se aprueba antes de esa hora, la reserva se cancela automáticamente.». El correo de la reserva del cliente termina con el mismo aviso, con fecha y hora («Envía tu transferencia antes de: …»); se añade aunque hayas editado el cuerpo del correo, y también cuando vuelves a enviar el correo desde la pantalla de la reserva. No se muestra en una transferencia del importe restante, con la cancelación automática desactivada ni en una reserva que no se cancela automáticamente (por ejemplo, una que introdujiste a mano como fuera de línea o una que espera una revisión de reembolso).
+  - **Archivo del comprobante:** JPG, PNG o PDF, de hasta 5 MB (o el límite de subida del servidor, si es menor). Un archivo mayor se rechaza con «El comprobante es demasiado grande. El tamaño máximo es 5 MB.»
 - **Pedidos no pagados:** Un pedido que no tiene una reserva detrás (por ejemplo, una página de pago que se interrumpió) no se puede pagar, así que no puede llegar dinero sin una reserva.
 
 ---
@@ -182,6 +184,7 @@ Todos los plugins compatibles con WooCommerce funcionan con Rentiva. Los más ut
 ### Registro de cambios
 | Fecha | Versión | Nota |
 | :--- | :--- | :--- |
+| 03.12.2026 | 6.5.2 | Hora límite de pago en la tarjeta de transferencia y en el correo de la reserva; límite de tamaño del comprobante. |
 | 02.12.2026 | 6.5.1 | En un carrito mixto, las opciones de pago usan el color de acento de la tarjeta del anticipo. |
 | 01.12.2026 | 6.5.0 | Se han añadido el ajuste de pago restante (En la recogida o En línea), qué ocurre al vencer el plazo, la regla de pago por separado y notas sobre tarjetas rechazadas, cambio de vehículo e impuestos. |
 | 18.11.2026 | 6.4.0 | Se han añadido el ajuste de página de carrito clásica, las etiquetas de la página de pago, la regla del contra reembolso, la oferta de cuenta para invitados y la tarjeta de transferencia bancaria. |

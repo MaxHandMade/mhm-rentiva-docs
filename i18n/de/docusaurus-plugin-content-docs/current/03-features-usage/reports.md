@@ -76,8 +76,8 @@ Kurze Definitionen, so wie das Plugin sie jetzt berechnet.
 | **Neukunden** | Kunden, deren **allererste** Umsatzbuchung in den Zeitraum fällt. (6.6.0 zählte auch wiederkehrende Kunden mit.) Ein Kunde kann sowohl neu als auch erneut mietend sein. |
 | **Gruppen nach Ausgaben** | **Hohe Ausgaben**: 5.000 oder mehr im Zeitraum ausgegeben; **Normal**: von 1.000 bis 5.000 ausgegeben. Die Beträge sind in deiner Währung angegeben und vorerst fest. |
 
-:::note Begrenzung im Tab „Kunden“
-Der Tab „Kunden“ basiert auf den 100 Kunden mit den höchsten Ausgaben im Zeitraum.
+:::note Tab „Kunden“
+Summen, Gruppen und die Zahlen zu neuen / wiederkehrenden Kunden umfassen alle Kunden des Zeitraums (vor Pro 6.7.2 nur die 100 mit den höchsten Ausgaben). Die Liste zeigt die ersten 50.
 :::
 
 :::info Entfernt
@@ -107,6 +107,7 @@ Der Bildschirm ist eine React-Seite. Seine Daten stammen von `GET /wp-json/mhm-r
 ### Änderungsprotokoll
 | Datum | Version | Hinweis |
 | :--- | :--- | :--- |
+| 03.12.2026 | Pro 6.7.2 | Die Werte im Tab „Kunden“ umfassen alle Kunden des Zeitraums. |
 | 01.12.2026 | Pro 6.7.0 | Berichte neu aufgebaut: ein einziges Zeitraum-Steuerelement, Vergleich mit dem vorherigen Zeitraum, Diagramme mit Tabellenform. Die Definition jedes Werts dokumentiert; Tagesdurchschnitt, durchschnittliche Auslastung, letzter Tag, Summe des Fahrzeugumsatzes und Neukunden korrigiert. |
 | 09.11.2026 | 6.3.1 | Korrektur: Der Hinweis zu Lite / Pro gibt jetzt den tatsächlichen Stand wieder: Der Bildschirm „Berichte“ ist ein Pro-Modul; das Umsatzdiagramm und die anstehenden Vorgänge des Dashboards sind in Lite enthalten. |
 | 12.05.2026 | 4.49.0 | Mobile Korrektur für die vertikale Stapelung des Datumsfilters (Breakpoint 782px). |

@@ -27,7 +27,7 @@ Die Standardfunktion `mail()` von WordPress führt oft dazu, dass E-Mails im Ord
 
 ## 📝 Template-Variablen (Platzhalter)
 
-Verwende die folgenden dynamischen Tags, um Templates zu personalisieren. Das System ersetzt diese Tags beim Versand der E-Mail durch echte Daten:
+Verwende die folgenden dynamischen Tags, um Templates zu personalisieren. Das System ersetzt diese Tags beim Versand der E-Mail durch echte Daten: Im E-Mail-Text werden die Werte als Text ausgegeben (ein Link oder Markup in einem Namen bleibt reiner Text); Tags, die auf `url` enden, werden als Linkadressen bereinigt.
 
 | Tag | Beschreibung |
 | :--- | :--- |
@@ -89,6 +89,7 @@ Mailer::send($to, $subject, $template_id, $data);
 ### Änderungsprotokoll
 | Datum | Version | Hinweis |
 | :--- | :--- | :--- |
+| 03.12.2026 | 6.5.2 | Tag-Werte werden im E-Mail-Text als Text ausgegeben. |
 | 18.11.2026 | 6.4.0 | Platzhalterliste entspricht jetzt dem Plugin (`{salutation_name}`, Zeit- und Datum-Zeit-Tags hinzugefügt; `{vehicle_name}` und `{site_title}` entfernt: Sie werden nicht unterstützt); Datum und Uhrzeit folgen dem Format der Website; Namen der Einstellungen korrigiert. |
 | 23.04.2026 | 4.27.2 | Englische Übersetzung hinzugefügt. |
 | 18.03.2026 | 4.21.2 | Inhalt auf das Hybridmodell aktualisiert; SMTP-Hinweise hinzugefügt. |

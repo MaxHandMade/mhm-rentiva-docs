@@ -14,7 +14,7 @@ Rezervasyon Yönetimi sekmesi, kiralama sürecinin zamanlama kurallarını, otom
 
 ## 📋 Temel Rezervasyon Ayarları
 
-- **Varsayılan Kiralama Günleri:** Rezervasyon formunda (frontend) tarih seçilmeden önce varsayılan olarak seçili gelecek kiralama süresidir (Örn: 1 Gün). Arama çubuğu da bu değerle açılır (en az kiralama süresinin altına inmez); eskiden sabit 3 günle açılırdı. Araç sayfasındaki rezervasyon kartı da bunu izler.
+- **Varsayılan Kiralama Günleri:** Rezervasyon formunda (frontend) tarih seçilmeden önce varsayılan olarak seçili gelecek kiralama süresidir (Örn: 1 Gün). Arama çubuğu da bu değerle açılır (en az kiralama süresinin altına inmez); eskiden sabit 3 günle açılırdı. Araç sayfasındaki rezervasyon kartı da bunu izler. Değer, en az ve en çok kiralama günü arasında kalır.
 
 ---
 
@@ -24,7 +24,7 @@ Rezervasyonların yaşam döngüsü ve operasyonel hazırlık süreleri buradan 
 
 - **İptal Son Tarihi (Saat):** Rezervasyon başlamadan ne kadar süre öncesine kadar müşterinin iptal hakkı olduğunu belirler (Örn: 24 Saat).
 - **Ödeme Son Tarihi (Dakika):** Rezervasyon oluşturulduktan sonra ödemenin tamamlanması için tanınan süredir. `0` girilirse süre sınırı devre dışı kalır.
-- **Otomatik İptal'i Etkinleştir:** Ödeme süresi dolan rezervasyonların sistem tarafından otomatik olarak "İptal Edildi" statüsüne alınmasını sağlar.
+- **Otomatik İptal'i Etkinleştir:** Ödeme süresi dolan rezervasyonların sistem tarafından otomatik olarak "İptal Edildi" statüsüne alınmasını sağlar. Bu ayar açıkken havale ile ödeyen müşteri, havaleyi en geç ne zaman göndermesi gerektiğini (rezervasyon anı + **Ödeme Son Tarihi (Dakika)**) teşekkür sayfasında ve rezervasyon e-postasının sonunda görür. Bkz. [Ödemeler](./payments.md).
 - **Kalan ödeme:** Kapora ödenen bir rezervasyonun geri kalanının nasıl tahsil edileceği. **Teslimde** (varsayılan) eskisi gibi çalışır. **Çevrimiçi, ücretsiz iptal süresi bitene kadar** seçildiğinde müşteri kalanı ücretsiz iptal süresi bitmeden bir ödeme bağlantısıyla öder; o son tarihte hâlâ ödenmemiş rezervasyon iptal edilir ve kapora iade edilmez. Ayarı Çevrimiçi olarak kaydetmek neyin değiştiğini anlatan bir uyarı gösterir. Var olan rezervasyonlar yapıldıkları koşulları korur. Bkz. [Kalan Ödeme](./payments.md#remaining-payment).
 - **Tampon Süresi (Dakika):** İki rezervasyon arasına eklenen "hazırlık ve temizlik" payıdır. Bu süre içinde araç takvimde meşgul görünür.
 
@@ -82,6 +82,7 @@ Açıkken olanlar:
 ### Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
+| 03.12.2026 | 6.5.2 | Varsayılan kiralama günleri en az ve en çok gün arasında kalır; otomatik iptal açıkken havale müşterisi son ödeme saatini görür. |
 | 02.12.2026 | 6.5.1 | Varsayılan kiralama günleri artık arama çubuğunu ve araç sayfasındaki rezervasyon kartını da belirler. |
 | 01.12.2026 | 6.5.0 | Kalan ödeme ayarı eklendi. |
 | 18.11.2026 | 6.4.0 | Kiralama sözleşmesi bölümü eklendi. |

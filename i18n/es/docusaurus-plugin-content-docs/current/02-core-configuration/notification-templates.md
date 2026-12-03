@@ -90,6 +90,10 @@ Añade los siguientes códigos entre corchetes `{}` en el contenido de la planti
 - `{contact_name}` / `{salutation_name}`: nombre del cliente; el segundo está pensado para saludos y muestra «estimado cliente» cuando no hay nombre.
 - `{site_name}`: el nombre de tu sitio.
 
+**Los valores se imprimen como texto.** Lo que una etiqueta pone en el cuerpo del correo (el nombre de un cliente, el título de un vehículo, un mensaje) se imprime como texto, no como HTML, de modo que un enlace o una marca escritos en un nombre no se convierten en un enlace en el correo. Las etiquetas cuyo nombre termina en `url` (por ejemplo, `{my_account_url}`) se limpian como dirección de enlace. La línea de asunto no cambia. Los cuerpos de correo guardados de Rentiva Pro (correos de vendedores, mensajes, pagos y vehículos) funcionan igual a partir de Pro 6.7.2.
+
+**Plazo de la transferencia.** Mientras la cancelación automática está activa, el correo de la reserva del cliente de un pedido por transferencia bancaria termina con la hora límite para enviar la transferencia. Se añade después del cuerpo, así que un cuerpo editado lo conserva (consulta [Pagos](./payments.md)).
+
 ---
 
 ## ✉️ Enviar un correo electrónico a un cliente desde una reserva
@@ -112,6 +116,7 @@ En la pantalla de edición de una reserva, la caja **Enviar correo electrónico 
 ### Registro de cambios
 | Fecha | Versión | Nota |
 | :--- | :--- | :--- |
+| 03.12.2026 | 6.5.2 / Pro 6.7.2 | Los valores de las etiquetas se imprimen como texto; plazo de la transferencia al final del correo de la reserva. |
 | 02.12.2026 | 6.5.1 | La copia del correo de cancelación para el administrador tiene su propio texto. |
 | 01.12.2026 | 6.5.0 | Se añaden los cuatro correos del pago restante, las cajas y botones en las plantillas y la lista de marcadores para vendedores. |
 | 18.11.2026 | 6.4.0 | Se documentan los tipos de plantilla, las etiquetas de fecha y hora, `{salutation_name}`, el asunto «Reserva recibida» de las nuevas reservas, los correos de reembolso para reembolsos a mano y la caja «Enviar correo electrónico al cliente». |
