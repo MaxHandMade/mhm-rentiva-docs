@@ -70,6 +70,10 @@ Wird für Buchungen verwendet, die manuell im Admin-Bereich erstellt werden.
   - **Belegdatei:** JPG, PNG oder PDF, bis 5 MB (oder das Upload-Limit des Servers, falls es niedriger ist). Eine größere Datei wird mit „Der Beleg ist zu groß. Die maximale Größe beträgt 5 MB.“ abgelehnt.
 - **Unbezahlte Bestellungen:** Eine Bestellung ohne zugehörige Buchung (zum Beispiel von einer abgebrochenen Zahlungsseite) kann nicht bezahlt werden, sodass kein Geld ohne Buchung eingehen kann.
 
+![Überweisungskarte auf der Dankeseite](/img/docs/screens/thankyou-transfer-send-by.webp)
+
+*Dankeseite: Bankdaten und die Überweisungskarte mit „Senden bis“*
+
 ---
 
 ## 💰 Anzahlungssystem
@@ -110,6 +114,18 @@ Eine Buchung speichert bei ihrer Erstellung ihre Bedingungen für die Restzahlun
 - **E-Mail:** 24 Stunden vor Ablauf der Frist wird eine Erinnerung mit dem Betrag und dem Zahlungslink verschickt.
 
 Eine Anzahlung wird nur angeboten, wenn Zeit bleibt, den Rest zu bezahlen: Liegt die Abholung näher als die Stunden für die kostenlose Stornierung plus 24 Stunden, bezahlt der Kunde den vollen Betrag.
+
+![Buchungskarte mit Restbetrag online](/img/docs/screens/booking-card-remaining-online.webp)
+
+*Fahrzeugseite: Buchungskarte mit Anzahlung und „Online bis …“ für den Restbetrag*
+
+![Kasse mit Restbetrag online](/img/docs/screens/checkout-remaining-online.webp)
+
+*Kasse: Buchungsübersicht mit Anzahlung, Restbetrag und Frist*
+
+![Buchungsdetails in „Mein Konto“ mit „Restbetrag bezahlen“](/img/docs/screens/account-booking-remaining.webp)
+
+*Mein Konto > Buchungsdetails: Fortschritt, Frist für den Restbetrag und „Restbetrag bezahlen“*
 
 ### Was du als Administrator tun kannst
 

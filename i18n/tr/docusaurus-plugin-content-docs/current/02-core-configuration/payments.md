@@ -70,6 +70,10 @@ Yönetim panelinden manuel oluşturulan rezervasyonlar için kullanılır.
   - **Dekont dosyası:** JPG, PNG ya da PDF, en fazla 5 MB (sunucunun yükleme sınırı daha düşükse o). Daha büyük dosya "Dekont çok büyük. En fazla 5 MB yükleyebilirsiniz." mesajıyla reddedilir.
 - **Ödenmemiş siparişler:** Arkasında rezervasyon olmayan bir sipariş (örneğin yarıda kesilen bir ödeme sayfası) ödenemez; böylece rezervasyonsuz para gelmez.
 
+![Teşekkür sayfasında havale kartı](/img/docs/screens/thankyou-transfer-send-by.webp)
+
+*Teşekkür sayfası: banka bilgileri ve "Son gönderim" satırıyla havale kartı*
+
 ---
 
 ## 💰 Depozito Sistemi
@@ -110,6 +114,18 @@ Rezervasyon, kalan ödeme koşullarını yapıldığı anda kaydeder: politikay�
 - **E-posta:** son tarihten 24 saat önce tutarı ve ödeme bağlantısını içeren bir hatırlatma gider.
 
 Kapora yalnızca kalanı ödemeye zaman varsa sunulur: teslime ücretsiz iptal saati artı 24 saatten az kaldığında müşteri tutarın tamamını öder.
+
+![Kalanı çevrimiçi ödenen araç sayfası rezervasyon kartı](/img/docs/screens/booking-card-remaining-online.webp)
+
+*Araç sayfası: kapora ve kalan tutar için "… tarihine kadar çevrimiçi ödenir" satırıyla rezervasyon kartı*
+
+![Kalanı çevrimiçi ödenen ödeme sayfası](/img/docs/screens/checkout-remaining-online.webp)
+
+*Ödeme sayfası: kapora, kalan tutar ve son tarihiyle rezervasyon özeti*
+
+!["Kalan tutarı öde" ile Hesabım rezervasyon ayrıntısı](/img/docs/screens/account-booking-remaining.webp)
+
+*Hesabım > rezervasyon ayrıntısı: ilerleme, kalan tutarın son tarihi ve "Kalan tutarı öde"*
 
 ### Yönetici olarak neler yapabilirsiniz
 

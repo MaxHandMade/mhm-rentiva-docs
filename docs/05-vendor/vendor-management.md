@@ -85,6 +85,10 @@ The numbers next to a tab name are the number of listings (**My listings**), the
 #### Overview: to do
 The **To do** list holds up to five items, most urgent first: a listing that expired and can still be renewed (**Renew**), a listing that is **Expiring soon**, a **Listing fee due** (**Complete payment**), a penalty reason that is **In review**, a customer **Waiting for your reply** (**Answer**), and a new reply from the site management.
 
+![Vendor panel, Overview](/img/docs/screens/vendor-panel-overview.webp)
+
+*Vendor panel > Overview: cards, to-do list and recent bookings*
+
 #### My listings
 Columns: **Vehicle** (name, plate and year), **Category**, **Daily price**, **Term**, **Status**, **Actions**. The **Term** column shows how long the listing still runs, in the colour of its urgency.
 
@@ -100,6 +104,14 @@ Columns: **Vehicle** (name, plate and year), **Category**, **Daily price**, **Te
 A listing's category, price and photos cannot be edited from the panel; the vendor uses **Report a problem** to ask you for a change.
 
 **Withdraw** and **Pause** open a window that shows the cost first: the number of withdrawals in the last 12 months, the penalty, the trust score before and after, and the waiting period before relisting. The reason is optional. Leave it empty to proceed and accept the penalty, or write at least 20 characters to appeal: the penalty then waits for your decision. Pausing costs trust points but no money; the window and the listing row show how many pauses are left this month.
+
+![Vendor panel, My listings](/img/docs/screens/vendor-panel-listings.webp)
+
+*Vendor panel > My listings: the listing table with Pause, Withdraw and Report a problem*
+
+![Withdraw vehicle window](/img/docs/screens/vendor-panel-withdraw.webp)
+
+*The Withdraw vehicle window: withdrawals in the last 12 months, penalty, trust score and relisting*
 
 #### New listing
 **+ New listing** opens the listing form inside the panel (the **My listings** tab stays highlighted). The same form is also available on its own page with the `[rentiva_vehicle_submit]` shortcode: see [Vendor vehicle submission](../03-features-usage/shortcodes/vehicle-submit.md). On a phone the form opens without the top line and the menu, with a **My listings** link to go back.
@@ -139,6 +151,10 @@ When you warn a vendor (see below), the **Overview** shows a box at the very top
 
 #### Messages
 The **Messages** tab lists the vendor's conversations in two columns on a wide screen (the list and the conversation), one at a time on a phone. Filters: **Waiting for a reply**, **All** and **Site management**. The number next to the tab, and the **To do** items, count the conversations waiting for the vendor. After at least 3 answers the page says *You usually answer within (time)*, and it reminds the vendor that a question left unanswered for 24 hours is reported to the site management. **Write to the site management** starts a conversation with you. Before a booking is confirmed, phone numbers, e-mail addresses and links in a customer's message are hidden. The customer's side and your own Messages screen are described in [Messages](../03-features-usage/messages.md).
+
+![Vendor panel, Messages](/img/docs/screens/vendor-panel-messages.webp)
+
+*Vendor panel > Messages: a customer question waiting for a reply, with the reply box*
 
 #### E-mail to the vendor about bookings
 A vendor receives an e-mail when a booking is made on one of their vehicles and when its status changes (templates **New Reservation (Vendor)** and **Reservation Status Changed (Vendor)**). The e-mail carries the customer's name, the reservation number, the dates, the total in the store currency and the **Payment Status** as the bookings list names it. It never carries the customer's e-mail address, phone number or a cancellation reason. Nothing is sent for the site's own vehicles, nor to a suspended or barred vendor. The button opens the **Bookings** tab.

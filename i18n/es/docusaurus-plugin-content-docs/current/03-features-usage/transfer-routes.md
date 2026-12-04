@@ -55,8 +55,13 @@ Una ruta debe tener un precio. Un precio vacío se rechaza, así que una ruta ya
 
 ---
 
-## 🖼️ IMAGEN: PESTAÑA RUTAS
-*(Tarjetas, filtros, lista de rutas con una lista de vehículos abierta y el formulario de ruta)*
+![Pestaña Rutas](/img/docs/screens/routes-tab.webp)
+
+*Pestaña Rutas: formulario de ruta con precio por kilómetro, su vista previa y "Añadir también la vuelta"*
+
+![Pestaña Rutas con la lista de vehículos abierta](/img/docs/screens/routes-vehicle-list.webp)
+
+*Pestaña Rutas: lista de vehículos de una ruta abierta desde la columna Vehículo*
 
 ---
 

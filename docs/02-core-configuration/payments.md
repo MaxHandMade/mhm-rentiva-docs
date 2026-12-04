@@ -70,6 +70,10 @@ Used for bookings created manually from the admin panel.
   - **Receipt file:** JPG, PNG or PDF, up to 5 MB (or the server's upload limit, if that is lower). A larger file is refused with "The receipt is too large. The maximum size is 5 MB."
 - **Unpaid orders:** An order that has no booking behind it (for example a payment page that was halted) cannot be paid, so no money can arrive without a booking.
 
+![Bank transfer card on the thank-you page](/img/docs/screens/thankyou-transfer-send-by.webp)
+
+*Thank-you page: bank details and the transfer card with "Send by"*
+
 ---
 
 ## 💰 Deposit System
@@ -110,6 +114,18 @@ A booking records its remaining-payment terms when it is made: the policy, the f
 - **E-mail:** a reminder with the amount and the payment link goes out 24 hours before the deadline.
 
 A deposit is offered only when there is time to pay the rest: when pickup is closer than the free cancellation hours plus 24 hours, the customer pays the full amount.
+
+![Vehicle page booking card with the remainder online](/img/docs/screens/booking-card-remaining-online.webp)
+
+*Vehicle page: the booking card with the deposit and "Online by …" for the remainder*
+
+![Checkout with the remainder online](/img/docs/screens/checkout-remaining-online.webp)
+
+*Checkout: the booking summary with the deposit, the remainder and its deadline*
+
+![My Account booking detail with Pay Remaining Amount](/img/docs/screens/account-booking-remaining.webp)
+
+*My Account > booking detail: progress, the remainder deadline and "Pay Remaining Amount"*
 
 ### What you can do as the administrator
 

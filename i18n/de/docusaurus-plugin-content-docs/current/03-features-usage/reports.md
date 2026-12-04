@@ -41,9 +41,21 @@ Das Steuerelement **Zeitraum** befindet sich neben den Tabs. Wähle **Letzte 7 T
 - **Fahrzeuge:** Karten Fahrzeuge, Durchschnittliche Auslastung, Umsatz pro umsatzbringendem Fahrzeug und Umsatzstärkstes Fahrzeug; eine sortier- und durchsuchbare Fahrzeugtabelle (Filter nach Kategorie; Buchungen, gemietete Tage, Auslastung, Umsatz) und eine Tabelle nach Kategorie.
 - **Kunden:** Karten Kunden, Erneut gemietet, Durchschnittliche Ausgaben und Neukunden; die Kunden mit den höchsten Ausgaben, zwei Gruppen nach Ausgaben und eine Zusammenfassung Neu / Erneut gemietet. Der Bildschirm zeigt nur Kundennamen: E-Mail-Adressen werden nicht mehr an den Browser gesendet, und die REST-Route der Berichte gibt sie nicht zurück.
 
+![Berichte, Tab „Übersicht“](/img/docs/screens/reports-overview.webp)
+
+*Berichte > Übersicht: Zeitraum, Übersichtskarten und Diagramme*
+
+![Berichte, Tab „Umsatz“](/img/docs/screens/reports-revenue.webp)
+
+*Berichte > Umsatz: Tagesdurchschnitt, Umsatz pro Buchung, stornierter Umsatz und Tabelle nach Zahlungsart*
+
 ### Diagramme und Tabellen
 
 Jedes Diagramm hat eine Textzusammenfassung für Screenreader, und **Als Tabelle anzeigen** darunter öffnet dieselben Werte als Tabelle.
+
+![Berichte, Tab „Fahrzeuge“](/img/docs/screens/reports-vehicles-table.webp)
+
+*Berichte > Fahrzeuge: Fahrzeugtabelle mit Buchungen, Miettagen, Auslastung und Umsatz*
 
 ---
 

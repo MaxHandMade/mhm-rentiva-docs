@@ -32,7 +32,7 @@ Hier werden der Lebenszyklus und die betrieblichen Vorlaufzeiten von Buchungen v
 
 ![Einstellungen > Tab „Buchungsverwaltung“](/img/docs/screens/settings-booking.webp)
 
-*Einstellungen > Tab „Buchungsverwaltung“, Felder für Stornierungs- und Zahlungsfrist*
+*Einstellungen > Tab „Buchungsverwaltung“, Fristen und das Feld „Restzahlung“ auf „Online“*
 
 ---
 

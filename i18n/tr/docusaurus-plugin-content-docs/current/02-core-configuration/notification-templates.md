@@ -94,6 +94,10 @@ Aşağıya bakın.
 
 **Havale son tarihi.** Otomatik iptal açıkken, havale ile verilen siparişte müşterinin rezervasyon e-postası havalenin en geç gönderileceği saatle biter. Bilgi gövdenin sonuna eklenir; düzenlenmiş bir gövde de onu korur (bkz. [Ödemeler](./payments.md)).
 
+![Havale son tarihli rezervasyon e-postası](/img/docs/screens/email-transfer-deadline.webp)
+
+*Havale ile verilen rezervasyonun e-postası, sonunda havale son gönderim kutusuyla*
+
 ---
 
 ## ✉️ Rezervasyondan müşteriye e-posta gönderme

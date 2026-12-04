@@ -46,8 +46,9 @@ A new location does not show in transfer searches until you link it to a route.
 
 ---
 
-## 🖼️ IMAGE: LOCATIONS TAB
-*(Cards, filters, location list and the form)*
+![Locations tab](/img/docs/screens/locations-tab.webp)
+
+*Locations > Locations tab: cards, filters, the location list and the form*
 
 ---
 

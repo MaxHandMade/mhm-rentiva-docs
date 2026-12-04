@@ -60,6 +60,10 @@ Bir rezervasyonu açtığınızda aracını, tarihlerini, tutarlarını ve zaman
 - Kalan tutar teslimde ödeniyorsa ve kapora henüz alınmadıysa **Kalan tutarı öde** düğmesi görünmez; rezervasyonda "Kaporanız henüz alınmadı. Ödeme için sizinle iletişime geçeceğiz." yazar.
 - Havale dekontu JPG, PNG ya da PDF olabilir; en fazla 5 MB (sunucunun yükleme sınırı daha düşükse o).
 
+![Hesabım rezervasyon ayrıntısı](/img/docs/screens/account-booking-remaining.webp)
+
+*Hesabım > kalanı çevrimiçi ödenen kaporalı bir rezervasyonun ayrıntısı*
+
 ## Özellikler
 
 ### 📱 Responsive Tasarım

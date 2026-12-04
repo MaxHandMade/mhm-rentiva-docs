@@ -60,6 +60,10 @@ Die Bildschirme für Buchungen, Favoriten, Zahlungen und Nachrichten befinden si
 - Wird der Restbetrag bei der Abholung bezahlt und ist die Anzahlung noch nicht eingegangen, wird **Restbetrag bezahlen** nicht angezeigt. Die Buchung zeigt „Deine Anzahlung ist noch nicht eingegangen. Wir melden uns wegen der Zahlung bei dir.“
 - Ein Überweisungsbeleg kann ein JPG, PNG oder PDF bis 5 MB sein (oder das Upload-Limit des Servers, falls es niedriger ist).
 
+![Buchungsdetails in „Mein Konto“](/img/docs/screens/account-booking-remaining.webp)
+
+*Mein Konto > Details einer Buchung mit Anzahlung, deren Restbetrag online bezahlt wird*
+
 ## Funktionen
 
 ### 📱 Responsives Design

@@ -85,6 +85,10 @@ Die Zahlen neben einem Tab-Namen sind die Anzahl der Inserate (**Meine Inserate*
 #### Übersicht: Zu erledigen
 Die Liste **Zu erledigen** enthält bis zu fünf Einträge, die dringendsten zuerst: ein abgelaufenes Inserat, das noch erneuert werden kann (**Erneuern**), ein Inserat mit **Läuft bald ab**, eine **Anzeigengebühr offen** (**Zahlung abschließen**), eine Strafbegründung **In Prüfung**, ein Kunde mit **Wartet auf deine Antwort** (**Antworten**) und eine neue Antwort der Website-Verwaltung.
 
+![Vermieter-Panel, Übersicht](/img/docs/screens/vendor-panel-overview.webp)
+
+*Vermieter-Panel > Übersicht: Karten, Aufgaben und letzte Buchungen*
+
 #### Meine Inserate
 Spalten: **Fahrzeug** (Name, Kennzeichen und Baujahr), **Kategorie**, **Tagespreis**, **Laufzeit**, **Status**, **Aktionen**. Die Spalte **Laufzeit** zeigt, wie lange das Inserat noch läuft, in der Farbe seiner Dringlichkeit.
 
@@ -100,6 +104,14 @@ Spalten: **Fahrzeug** (Name, Kennzeichen und Baujahr), **Kategorie**, **Tagespre
 Kategorie, Preis und Fotos eines Inserats können im Bereich nicht bearbeitet werden; der Anbieter bittet dich über **Problem melden** um eine Änderung.
 
 **Zurückziehen** und **Pausieren** öffnen ein Fenster, das zuerst die Kosten zeigt: die Anzahl der Rückzüge in den letzten 12 Monaten, die Strafe, den Vertrauenswert vorher und nachher und die Wartezeit bis zum erneuten Inserieren. Die Begründung ist optional. Lässt der Anbieter sie leer, wird fortgefahren und die Strafe akzeptiert; schreibt er mindestens 20 Zeichen, legt er Einspruch ein: Die Strafe wartet dann auf deine Entscheidung. Pausieren kostet Vertrauenspunkte, aber kein Geld; das Fenster und die Inseratszeile zeigen, wie viele Pausen in diesem Monat noch übrig sind.
+
+![Vermieter-Panel, Meine Inserate](/img/docs/screens/vendor-panel-listings.webp)
+
+*Vermieter-Panel > Meine Inserate: Inseratstabelle mit Pausieren, Zurückziehen und Problem melden*
+
+![Fenster „Fahrzeug zurückziehen“](/img/docs/screens/vendor-panel-withdraw.webp)
+
+*Fenster „Fahrzeug zurückziehen“: Rückzüge der letzten 12 Monate, Strafe, Vertrauenswert und erneutes Einstellen*
 
 #### Neues Inserat
 **+ Neues Inserat** öffnet das Inseratsformular innerhalb des Bereichs (der Tab **Meine Inserate** bleibt hervorgehoben). Dasselbe Formular steht auch auf einer eigenen Seite mit dem Shortcode `[rentiva_vehicle_submit]` zur Verfügung: siehe [Fahrzeugeinreichung durch Anbieter](../03-features-usage/shortcodes/vehicle-submit.md). Auf dem Smartphone öffnet sich das Formular ohne Kopfzeile und Menü, mit einem Link **Meine Inserate** zum Zurückkehren.
@@ -139,6 +151,10 @@ Wenn du einen Anbieter verwarnst (siehe unten), zeigt die **Übersicht** ganz ob
 
 #### Nachrichten
 Der Tab **Nachrichten** listet die Unterhaltungen des Anbieters auf einem breiten Bildschirm in zwei Spalten (Liste und Unterhaltung), auf dem Smartphone nacheinander. Filter: **Wartet auf Antwort**, **Alle** und **Website-Verwaltung**. Die Zahl neben dem Tab und die Einträge unter **Zu erledigen** zählen die Unterhaltungen, die auf den Anbieter warten. Nach mindestens 3 Antworten zeigt die Seite *Du antwortest normalerweise innerhalb von (Zeit)* und erinnert den Anbieter daran, dass eine Frage, die 24 Stunden unbeantwortet bleibt, der Website-Verwaltung gemeldet wird. **Der Website-Verwaltung schreiben** beginnt eine Unterhaltung mit dir. Bevor eine Buchung bestätigt ist, werden Telefonnummern, E-Mail-Adressen und Links in der Nachricht eines Kunden ausgeblendet. Die Kundenseite und dein eigener Nachrichten-Bildschirm sind unter [Nachrichten](../03-features-usage/messages.md) beschrieben.
+
+![Vermieter-Panel, Nachrichten](/img/docs/screens/vendor-panel-messages.webp)
+
+*Vermieter-Panel > Nachrichten: eine Kundenfrage, die auf Antwort wartet, mit Antwortfeld*
 
 #### E-Mails an den Anbieter zu Buchungen
 Ein Anbieter erhält eine E-Mail, wenn eines seiner Fahrzeuge gebucht wird und wenn sich der Status der Buchung ändert (Vorlagen **Neue Reservierung (Anbieter)** und **Reservierungsstatus geändert (Anbieter)**). Die E-Mail enthält den Namen des Kunden, die Reservierungsnummer, die Daten, die Gesamtsumme in der Shop-Währung und den **Zahlungsstatus**, wie ihn die Buchungsliste nennt. Sie enthält nie die E-Mail-Adresse oder Telefonnummer des Kunden oder einen Stornierungsgrund. Für die eigenen Fahrzeuge der Website wird nichts gesendet, ebenso wenig an einen gesperrten oder ausgeschlossenen Anbieter. Der Button öffnet den Tab **Buchungen**.

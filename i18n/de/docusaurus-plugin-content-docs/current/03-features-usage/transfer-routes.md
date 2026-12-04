@@ -55,8 +55,13 @@ Eine Route muss einen Preis haben. Ein leerer Preis wird abgelehnt, sodass eine 
 
 ---
 
-## 🖼️ BILD: TAB „ROUTEN“
-*(Karten, Filter, Routenliste mit geöffneter Fahrzeugliste und das Routenformular)*
+![Tab „Routen“](/img/docs/screens/routes-tab.webp)
+
+*Tab „Routen“: Routenformular mit Preis pro Kilometer, Vorschau und „Rückweg ebenfalls hinzufügen“*
+
+![Tab „Routen“ mit geöffneter Fahrzeugliste](/img/docs/screens/routes-vehicle-list.webp)
+
+*Tab „Routen“: Fahrzeugliste einer Route, geöffnet über die Spalte „Fahrzeug“*
 
 ---
 

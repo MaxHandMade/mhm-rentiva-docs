@@ -76,6 +76,10 @@ As of v4.22.1, the location filter uses **checkboxes** instead of radio buttons.
 - **Grouped by city:** when the locations are in more than one city, the filter lists only the city headings with a count, for example "Ankara (2)"; pressing a heading opens that city's locations. The city of a selected location is open when the page loads, and locations without a city come last under **Other**. On a site with one city the list stays flat.
 - **Long names:** a long location name wraps without squeezing its checkbox, the numbered locations of a city read in natural order (Branch 2 before Branch 10), and a long city name wraps with its count and arrow still visible.
 
+![Location filter grouped by city](/img/docs/screens/sc-search-results-city-filter.webp)
+
+*Search results: the pickup location filter grouped by city, with one city open*
+
 ## Vehicle cards and date problems
 
 - **Required services in the total:** when the page is opened with dates (for example from a search), each card shows the total for the period. If you marked some additional services as required, a line under the total names them, for example "Required service included: Full insurance 25" (several services are listed with commas and one combined amount; a per-day service is multiplied by the number of days). A card without dates shows the daily price and no such line.

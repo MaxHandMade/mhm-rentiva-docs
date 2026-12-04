@@ -41,9 +41,21 @@ El control de **Periodo** está junto a las pestañas. Elige **Últimos 7 días*
 - **Vehículos:** tarjetas de Vehículos, Ocupación media, Ingresos por vehículo con ingresos y El que más ingresa; una tabla de vehículos que se puede ordenar y en la que se puede buscar (filtro por categoría; reservas, días alquilados, ocupación, ingresos) y una tabla por categoría.
 - **Clientes:** tarjetas de Clientes, Alquilaron de nuevo, Gasto medio y Clientes nuevos; los clientes que más gastan, dos grupos por gasto y un resumen Nuevos / Alquilaron de nuevo. La pantalla muestra solo los nombres de los clientes: las direcciones de correo electrónico ya no se envían al navegador y la ruta REST de Informes no las devuelve.
 
+![Informes, pestaña Resumen](/img/docs/screens/reports-overview.webp)
+
+*Informes > Resumen: control de periodo, tarjetas de resumen y gráficos*
+
+![Informes, pestaña Ingresos](/img/docs/screens/reports-revenue.webp)
+
+*Informes > Ingresos: media diaria, ingreso por reserva, ingresos cancelados y tabla por método de pago*
+
 ### Gráficos y tablas
 
 Cada gráfico tiene un resumen en texto para lectores de pantalla, y **Mostrar como tabla**, debajo de él, abre las mismas cifras en forma de tabla.
+
+![Informes, pestaña Vehículos](/img/docs/screens/reports-vehicles-table.webp)
+
+*Informes > Vehículos: tabla de vehículos con reservas, días alquilados, ocupación e ingresos*
 
 ---
 

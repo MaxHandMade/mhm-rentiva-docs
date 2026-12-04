@@ -60,6 +60,10 @@ Open a booking to see its vehicle, dates, amounts and timeline.
 - When the remaining amount is paid at pickup and the deposit has not been taken yet, **Pay Remaining Amount** is not shown. The booking reads "Your deposit has not been received yet. We will contact you about the payment."
 - A bank transfer receipt can be a JPG, PNG or PDF of up to 5 MB (or the server's upload limit, if that is lower).
 
+![My Account booking detail](/img/docs/screens/account-booking-remaining.webp)
+
+*My Account > booking detail of a deposit booking whose remainder is paid online*
+
 ## Features
 
 ### 📱 Responsive Design

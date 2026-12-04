@@ -32,7 +32,7 @@ Aquí se gestionan el ciclo de vida y los plazos operativos de las reservas.
 
 ![Ajustes > pestaña Gestión de reservas](/img/docs/screens/settings-booking.webp)
 
-*Ajustes > pestaña Gestión de reservas, campos de plazo de cancelación y de pago*
+*Ajustes > pestaña Gestión de reservas, plazos y el campo Pago restante en En línea*
 
 ---
 

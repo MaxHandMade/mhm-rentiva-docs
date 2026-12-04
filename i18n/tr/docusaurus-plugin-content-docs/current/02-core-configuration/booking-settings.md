@@ -32,7 +32,7 @@ Rezervasyonların yaşam döngüsü ve operasyonel hazırlık süreleri buradan 
 
 ![Ayarlar > Rezervasyon Yönetimi sekmesi](/img/docs/screens/settings-booking.webp)
 
-*Ayarlar > Rezervasyon Yönetimi sekmesi, iptal ve ödeme süreleri alanı*
+*Ayarlar > Rezervasyon Yönetimi sekmesi, süreler ve "Çevrimiçi" seçili Kalan ödeme alanı*
 
 ---
 

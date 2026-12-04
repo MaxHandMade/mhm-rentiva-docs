@@ -94,6 +94,10 @@ Füge die folgenden Codes in `{}`-Klammern in den Template-Inhalt ein, damit die
 
 **Frist für die Überweisung.** Solange die automatische Stornierung aktiv ist, endet die Buchungs-E-Mail an den Kunden bei einer Bestellung per Banküberweisung mit der Uhrzeit, bis zu der die Überweisung gesendet werden muss. Sie wird nach dem Text angehängt, ein bearbeiteter Text behält sie also (siehe [Zahlungen](./payments.md)).
 
+![Buchungs-E-Mail mit Überweisungsfrist](/img/docs/screens/email-transfer-deadline.webp)
+
+*Buchungs-E-Mail bei Überweisung, am Ende mit der Frist für die Überweisung*
+
 ---
 
 ## ✉️ Eine E-Mail aus einer Buchung an einen Kunden senden

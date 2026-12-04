@@ -46,8 +46,9 @@ Yeni bir konum, bir güzergâha bağlanana kadar transfer aramalarında görünm
 
 ---
 
-## 🖼️ GÖRSEL: KONUMLAR SEKMESİ
-*(Kartlar, süzgeçler, konum listesi ve form)*
+![Konumlar sekmesi](/img/docs/screens/locations-tab.webp)
+
+*Konumlar > Konumlar sekmesi: kartlar, süzgeçler, konum listesi ve form*
 
 ---
 

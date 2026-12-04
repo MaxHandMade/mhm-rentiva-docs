@@ -46,8 +46,9 @@ Ein neuer Standort erscheint erst dann in Transfersuchen, wenn du ihn mit einer 
 
 ---
 
-## 🖼️ BILD: TAB „STANDORTE“
-*(Karten, Filter, Standortliste und das Formular)*
+![Tab „Standorte“](/img/docs/screens/locations-tab.webp)
+
+*Standorte > Tab „Standorte“: Karten, Filter, Standortliste und Formular*
 
 ---
 

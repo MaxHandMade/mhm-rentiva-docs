@@ -30,6 +30,10 @@ Three tabs, each with the number of records it holds:
 
 The tab you choose is kept in the page address.
 
+![Export screen](/img/docs/screens/export-screen.webp)
+
+*Export: tabs, filters, preview, the file box and the export history*
+
 ---
 
 ## Filters

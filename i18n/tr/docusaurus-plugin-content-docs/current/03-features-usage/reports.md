@@ -41,9 +41,21 @@ Birkaç rakam artık farklı hesaplanıyor ([Her rakam nasıl hesaplanır](#how-
 - **Araçlar:** Araçlar, Ortalama doluluk, Gelir getiren araç başı gelir ve En çok kazandıran kartları; sıralanabilir, aranabilir araç tablosu (kategoriye göre süzülür; rezervasyon, kiralanan gün, doluluk, gelir) ve kategoriye göre tablo.
 - **Müşteriler:** Müşteriler, Yeniden kiraladı, Ortalama harcama ve Yeni müşteriler kartları; en çok harcayanlar, harcamaya göre iki grup ve Yeni / Yeniden kiraladı özeti. Ekran yalnızca müşteri adlarını gösterir: e-posta adresleri artık tarayıcıya gönderilmez, Raporlar REST yolu da bunları döndürmez.
 
+![Raporlar, Genel bakış sekmesi](/img/docs/screens/reports-overview.webp)
+
+*Raporlar > Genel bakış: dönem seçimi, özet kartlar ve grafikler*
+
+![Raporlar, Gelir sekmesi](/img/docs/screens/reports-revenue.webp)
+
+*Raporlar > Gelir: günlük ortalama, rezervasyon başına gelir, iptal edilen gelir ve ödeme yöntemi tablosu*
+
 ### Grafikler ve tablolar
 
 Her grafiğin ekran okuyucular için kısa bir metin özeti vardır; altındaki **Tablo olarak göster** aynı rakamları tablo olarak açar.
+
+![Raporlar, Araçlar sekmesi](/img/docs/screens/reports-vehicles-table.webp)
+
+*Raporlar > Araçlar: rezervasyon, kiralanan gün, doluluk ve gelirle araç tablosu*
 
 ---
 

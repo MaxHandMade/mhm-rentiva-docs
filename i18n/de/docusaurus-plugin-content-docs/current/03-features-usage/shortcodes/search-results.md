@@ -76,6 +76,10 @@ Seit v4.22.1 verwendet der Standortfilter **Checkboxen** statt Radiobuttons. Dad
 - **Nach Stadt gruppiert:** Liegen die Standorte in mehr als einer Stadt, zeigt der Filter nur die Stadtüberschriften mit einer Anzahl, zum Beispiel „Ankara (2)“; ein Klick auf eine Überschrift öffnet die Standorte dieser Stadt. Die Stadt eines ausgewählten Standorts ist beim Laden der Seite geöffnet, und Standorte ohne Stadt stehen am Ende unter **Sonstiges**. Bei einer Website mit nur einer Stadt bleibt die Liste flach.
 - **Lange Namen:** Ein langer Standortname bricht um, ohne sein Kontrollkästchen zu verkleinern, die nummerierten Standorte einer Stadt stehen in natürlicher Reihenfolge (Filiale 2 vor Filiale 10), und ein langer Stadtname bricht um, wobei Anzahl und Pfeil sichtbar bleiben.
 
+![Standortfilter nach Stadt gruppiert](/img/docs/screens/sc-search-results-city-filter.webp)
+
+*Suchergebnisse: Abholort-Filter nach Stadt gruppiert, eine Stadt geöffnet*
+
 ## Fahrzeugkarten und Datumsprobleme
 
 - **Pflichtleistungen im Gesamtpreis:** Wird die Seite mit Daten aufgerufen (zum Beispiel aus einer Suche), zeigt jede Karte den Gesamtpreis für den Zeitraum. Wenn du einige Zusatzleistungen als Pflicht markiert hast, nennt eine Zeile unter dem Gesamtpreis diese, zum Beispiel „Pflichtleistung enthalten: Vollkasko 25“ (mehrere Leistungen werden durch Kommas getrennt mit einem gemeinsamen Betrag aufgeführt; eine Leistung pro Tag wird mit der Anzahl der Tage multipliziert). Eine Karte ohne Daten zeigt den Tagespreis und keine solche Zeile.
