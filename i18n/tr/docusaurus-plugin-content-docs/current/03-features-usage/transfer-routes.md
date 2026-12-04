@@ -55,13 +55,13 @@ Güzergâhın bir fiyatı olmalıdır. Boş fiyat reddedilir; böylece güzergâ
 
 ---
 
-![Rotalar sekmesi](/img/docs/screens/routes-tab.webp)
+![Güzergâhlar sekmesi](/img/docs/screens/routes-tab.webp)
 
-*Rotalar sekmesi: km başı fiyatlı rota formu, önizlemesi ve "Ters yönünü de ekle"*
+*Güzergâhlar sekmesi: km başı fiyatlı güzergâh formu, önizlemesi ve "Ters yönünü de ekle"*
 
-![Araç listesi açık Rotalar sekmesi](/img/docs/screens/routes-vehicle-list.webp)
+![Araç listesi açık Güzergâhlar sekmesi](/img/docs/screens/routes-vehicle-list.webp)
 
-*Rotalar sekmesi: Araç sütunundan açılan rota araç listesi*
+*Güzergâhlar sekmesi: Araç sütunundan açılan güzergâh araç listesi*
 
 ---
 
