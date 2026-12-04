@@ -85,6 +85,10 @@ Sekme adının yanındaki sayılar: ilan sayısı (**İlanlarım**), güven puan
 #### Genel bakış: yapılacaklar
 **Yapılacaklar** listesi en acilden başlayarak en fazla beş kalem taşır: süresi dolmuş ama hâlâ yenilenebilir ilan (**Yenile**), **Süresi doluyor** uyarısı olan ilan, **İlan ücreti bekliyor** (**Ödemeyi tamamla**), **İncelemede** olan bir ceza gerekçesi, **Yanıtınızı bekliyor** diyen bir müşteri (**Yanıtla**) ve site yönetiminden gelen yeni bir yanıt.
 
+![Bayi paneli, Genel bakış](/img/docs/screens/vendor-panel-overview.webp)
+
+*Bayi paneli > Genel bakış: kartlar, yapılacaklar ve son rezervasyonlar*
+
 #### İlanlarım
 Sütunlar: **Araç** (ad, plaka ve yıl), **Kategori**, **Günlük fiyat**, **Süre**, **Durum**, **Eylemler**. **Süre** sütunu ilanın ne kadar süre daha yayında kalacağını aciliyet rengiyle gösterir.
 
@@ -100,6 +104,14 @@ Sütunlar: **Araç** (ad, plaka ve yıl), **Kategori**, **Günlük fiyat**, **S�
 İlanın kategorisi, fiyatı ve fotoğrafları panelden düzenlenemez; bayi değişiklik için **Sorun bildir** ile size yazar.
 
 **Geri çek** ve **Duraklat** önce bedeli gösteren bir pencere açar: son 12 aydaki geri çekme sayısı, para cezası, güven puanının önceki ve sonraki değeri ve yeniden listelemeden önceki bekleme süresi. Sebep isteğe bağlıdır. Boş bırakılırsa işlem ceza kabul edilerek yapılır; en az 20 karakter yazılırsa itiraz sayılır ve ceza kararınıza kadar askıda kalır. Duraklatmak güven puanına mal olur, para cezası yoktur; pencere ve ilan satırı bu ay kaç duraklatma hakkı kaldığını gösterir.
+
+![Bayi paneli, İlanlarım](/img/docs/screens/vendor-panel-listings.webp)
+
+*Bayi paneli > İlanlarım: Duraklat, Geri çek ve Sorun bildir düğmeleriyle ilan tablosu*
+
+![Aracı çek penceresi](/img/docs/screens/vendor-panel-withdraw.webp)
+
+*Aracı çek penceresi: son 12 aydaki geri çekmeler, ceza, güven puanı ve yeniden yayın*
 
 #### Yeni ilan
 **+ Yeni ilan** ilan formunu panelin içinde açar (**İlanlarım** sekmesi seçili kalır). Aynı form `[rentiva_vehicle_submit]` kısa koduyla ayrı bir sayfada da kullanılabilir: bkz. [Bayi araç gönderimi](../03-features-usage/shortcodes/vehicle-submit.md). Telefonda form üst satır ve menü olmadan açılır; geri dönmek için **İlanlarım** bağlantısı vardır.
@@ -139,6 +151,10 @@ Bir bayiyi uyardığınızda (aşağıya bakın) **Genel bakış**'ın en üstü
 
 #### Mesajlar
 **Mesajlar** sekmesi bayinin yazışmalarını geniş ekranda iki sütunda (liste ve yazışma), telefonda tek tek gösterir. Süzgeçler: **Yanıt bekliyor**, **Tümü** ve **Site yönetimi**. Sekmenin yanındaki sayı ve **Yapılacaklar** kalemleri bayiyi bekleyen yazışmaları sayar. En az 3 yanıttan sonra sayfa *Genelde (süre) içinde yanıtlıyorsunuz* der ve 24 saat yanıtlanmayan sorunun site yönetimine bildirileceğini hatırlatır. **Site yönetimine yaz** sizinle bir yazışma başlatır. Rezervasyon onaylanmadan önce müşteri mesajındaki telefon, e-posta ve bağlantılar gizlenir. Müşteri tarafı ve yönetici Mesajlar ekranınız için bkz. [Mesajlar](../03-features-usage/messages.md).
+
+![Bayi paneli, Mesajlar](/img/docs/screens/vendor-panel-messages.webp)
+
+*Bayi paneli > Mesajlar: yanıt bekleyen müşteri sorusu ve yanıt kutusu*
 
 #### Bayiye rezervasyon e-postası
 Bayi, aracına rezervasyon yapıldığında ve rezervasyonun durumu değiştiğinde e-posta alır (**Yeni rezervasyon (bayi)** ve **Rezervasyon durumu değişti (bayi)** şablonları). E-postada müşterinin adı, rezervasyon numarası, tarihler, mağaza para biriminde toplam ve rezervasyon listesindeki adıyla **Ödeme durumu** bulunur. Müşterinin e-posta adresi, telefonu ve iptal gerekçesi e-postaya hiç girmez. Sitenin kendi araçları için, askıdaki ya da engelli bayiye e-posta gitmez. Düğme **Rezervasyonlar** sekmesini açar.

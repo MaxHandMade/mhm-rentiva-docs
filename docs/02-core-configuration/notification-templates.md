@@ -94,6 +94,10 @@ Add the following codes within `{}` brackets in template content to have data po
 
 **Bank transfer deadline.** While auto-cancel is on, the customer's booking e-mail for a bank-transfer order ends with the time to send the transfer by. It is added after the body, so an edited body keeps it (see [Payments](./payments.md)).
 
+![Booking e-mail with the bank transfer deadline](/img/docs/screens/email-transfer-deadline.webp)
+
+*Booking e-mail for a bank transfer, ending with "Send your transfer by"*
+
 ---
 
 ## ✉️ Sending an email to a customer from a booking

@@ -76,6 +76,10 @@ A partir de la versión 4.22.1, el filtro de ubicación usa **casillas de verifi
 - **Agrupadas por ciudad:** cuando las ubicaciones están en más de una ciudad, el filtro solo muestra los encabezados de ciudad con un recuento, por ejemplo «Ankara (2)»; al pulsar un encabezado se abren las ubicaciones de esa ciudad. La ciudad de una ubicación seleccionada aparece abierta al cargar la página, y las ubicaciones sin ciudad van al final, en **Otros**. En un sitio con una sola ciudad la lista sigue siendo plana.
 - **Nombres largos:** un nombre de ubicación largo se ajusta sin encoger su casilla, las ubicaciones numeradas de una ciudad siguen el orden natural (Sucursal 2 antes que Sucursal 10) y un nombre de ciudad largo se ajusta manteniendo visibles su recuento y su flecha.
 
+![Filtro de ubicación agrupado por ciudad](/img/docs/screens/sc-search-results-city-filter.webp)
+
+*Resultados de búsqueda: filtro de lugar de recogida agrupado por ciudad, con una ciudad abierta*
+
 ## Tarjetas de vehículos y problemas con las fechas
 
 - **Servicios obligatorios en el total:** cuando la página se abre con fechas (por ejemplo, desde una búsqueda), cada tarjeta muestra el total del periodo. Si has marcado algunos servicios adicionales como obligatorios, una línea bajo el total los nombra, por ejemplo "Servicio obligatorio incluido: Seguro a todo riesgo 25" (si hay varios servicios, se enumeran separados por comas con un único importe combinado; un servicio por día se multiplica por el número de días). Una tarjeta sin fechas muestra el precio diario y no incluye esa línea.

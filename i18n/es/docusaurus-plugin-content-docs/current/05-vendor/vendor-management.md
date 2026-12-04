@@ -85,6 +85,10 @@ Los números junto al nombre de una pestaña son el número de anuncios (**Mis a
 #### Resumen: tareas pendientes
 La lista de **Tareas pendientes** contiene hasta cinco elementos, los más urgentes primero: un anuncio caducado que todavía se puede renovar (**Renovar**), un anuncio que **Caduca pronto**, una **Tarifa del anuncio pendiente** (**Completar el pago**), un motivo de penalización que está **En revisión**, un cliente que **Espera tu respuesta** (**Responder**) y una nueva respuesta de la administración del sitio.
 
+![Panel del proveedor, Resumen](/img/docs/screens/vendor-panel-overview.webp)
+
+*Panel del proveedor > Resumen: tarjetas, tareas pendientes y reservas recientes*
+
 #### Mis anuncios
 Columnas: **Vehículo** (nombre, matrícula y año), **Categoría**, **Precio diario**, **Plazo**, **Estado**, **Acciones**. La columna **Plazo** muestra cuánto tiempo le queda al anuncio, con el color correspondiente a su urgencia.
 
@@ -100,6 +104,14 @@ Columnas: **Vehículo** (nombre, matrícula y año), **Categoría**, **Precio di
 La categoría, el precio y las fotos de un anuncio no se pueden editar desde el panel; el vendedor usa **Informar de un problema** para pedirte un cambio.
 
 **Retirar** y **Pausar** abren una ventana que primero muestra el coste: el número de retiradas en los últimos 12 meses, la penalización, la puntuación de confianza antes y después, y el periodo de espera antes de volver a publicar. El motivo es opcional. Déjalo vacío para continuar y aceptar la penalización, o escribe al menos 20 caracteres para recurrirla: la penalización queda entonces pendiente de tu decisión. Pausar cuesta puntos de confianza, pero no dinero; la ventana y la fila del anuncio muestran cuántas pausas quedan este mes.
+
+![Panel del proveedor, Mis anuncios](/img/docs/screens/vendor-panel-listings.webp)
+
+*Panel del proveedor > Mis anuncios: tabla de anuncios con Pausar, Retirar e Informar de un problema*
+
+![Ventana Retirar vehículo](/img/docs/screens/vendor-panel-withdraw.webp)
+
+*Ventana Retirar vehículo: retiradas en los últimos 12 meses, penalización, puntuación de confianza y nueva publicación*
 
 #### Nuevo anuncio
 **+ Nuevo anuncio** abre el formulario del anuncio dentro del panel (la pestaña **Mis anuncios** sigue resaltada). El mismo formulario también está disponible en su propia página con el shortcode `[rentiva_vehicle_submit]`: consulta [Envío de vehículos por parte del vendedor](../03-features-usage/shortcodes/vehicle-submit.md). En un móvil, el formulario se abre sin la línea superior ni el menú, con un enlace **Mis anuncios** para volver.
@@ -139,6 +151,10 @@ Cuando avisas a un vendedor (consulta más abajo), el **Resumen** muestra un rec
 
 #### Mensajes
 La pestaña **Mensajes** muestra las conversaciones del vendedor en dos columnas en una pantalla ancha (la lista y la conversación) y de una en una en un móvil. Filtros: **Esperando respuesta**, **Todos** y **Administración del sitio**. El número junto a la pestaña y los elementos de **Tareas pendientes** cuentan las conversaciones que esperan al vendedor. Después de al menos 3 respuestas, la página indica *Sueles responder en (tiempo)* y recuerda al vendedor que una pregunta sin responder durante 24 horas se notifica a la administración del sitio. **Escribir a la administración** inicia una conversación contigo. Antes de que se confirme una reserva, los números de teléfono, las direcciones de correo electrónico y los enlaces de los mensajes de un cliente se ocultan. La parte del cliente y tu propia pantalla de mensajes se describen en [Mensajes](../03-features-usage/messages.md).
+
+![Panel del proveedor, Mensajes](/img/docs/screens/vendor-panel-messages.webp)
+
+*Panel del proveedor > Mensajes: una pregunta de cliente pendiente de respuesta, con el cuadro de respuesta*
 
 #### Correo electrónico al vendedor sobre las reservas
 Un vendedor recibe un correo electrónico cuando se hace una reserva en uno de sus vehículos y cuando cambia su estado (plantillas **Nueva reserva (vendedor)** y **Cambio de estado de la reserva (vendedor)**). El correo incluye el nombre del cliente, el número de reserva, las fechas, el total en la moneda de la tienda y el **Estado del pago** tal como lo denomina la lista de reservas. Nunca incluye la dirección de correo electrónico del cliente, su número de teléfono ni un motivo de cancelación. No se envía nada por los vehículos propios del sitio, ni a un vendedor suspendido o bloqueado. El botón abre la pestaña **Reservas**.

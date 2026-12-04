@@ -41,9 +41,21 @@ The **Period** control sits next to the tabs. Choose **Last 7 days**, **Last 30 
 - **Vehicles:** Vehicles, Average occupancy, Revenue per earning vehicle and Top earner cards; a sortable, searchable vehicle table (filter by category; bookings, rented days, occupancy, revenue) and a table by category.
 - **Customers:** Customers, Rented again, Average spend and New customers cards; the biggest spenders, two groups by spend and a New / Rented again summary. The screen shows customer names only: e-mail addresses are no longer sent to the browser, and the Reports REST route does not return them.
 
+![Reports, Overview tab](/img/docs/screens/reports-overview.webp)
+
+*Reports > Overview: period control, summary cards and charts*
+
+![Reports, Revenue tab](/img/docs/screens/reports-revenue.webp)
+
+*Reports > Revenue: daily average, revenue per booking, cancelled revenue and the payment-method table*
+
 ### Charts and tables
 
 Every chart has a text summary for screen readers, and **Show as table** under it opens the same figures as a table.
+
+![Reports, Vehicles tab](/img/docs/screens/reports-vehicles-table.webp)
+
+*Reports > Vehicles: the vehicle table with bookings, rented days, occupancy and revenue*
 
 ---
 

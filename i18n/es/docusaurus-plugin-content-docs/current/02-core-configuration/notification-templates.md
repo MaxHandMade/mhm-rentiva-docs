@@ -94,6 +94,10 @@ Añade los siguientes códigos entre corchetes `{}` en el contenido de la planti
 
 **Plazo de la transferencia.** Mientras la cancelación automática está activa, el correo de la reserva del cliente de un pedido por transferencia bancaria termina con la hora límite para enviar la transferencia. Se añade después del cuerpo, así que un cuerpo editado lo conserva (consulta [Pagos](./payments.md)).
 
+![Correo de reserva con el plazo de la transferencia](/img/docs/screens/email-transfer-deadline.webp)
+
+*Correo de una reserva por transferencia, que termina con el plazo para enviarla*
+
 ---
 
 ## ✉️ Enviar un correo electrónico a un cliente desde una reserva

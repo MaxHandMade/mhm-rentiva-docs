@@ -46,8 +46,9 @@ Una ubicación nueva no aparece en las búsquedas de transferencia hasta que la 
 
 ---
 
-## 🖼️ IMAGEN: PESTAÑA UBICACIONES
-*(Tarjetas, filtros, lista de ubicaciones y el formulario)*
+![Pestaña Ubicaciones](/img/docs/screens/locations-tab.webp)
+
+*Ubicaciones > pestaña Ubicaciones: tarjetas, filtros, lista de ubicaciones y formulario*
 
 ---
 

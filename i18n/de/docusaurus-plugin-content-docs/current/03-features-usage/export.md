@@ -30,6 +30,10 @@ Drei Tabs, jeweils mit der Anzahl der enthaltenen Datensätze:
 
 Der gewählte Tab wird in der Seitenadresse gespeichert.
 
+![Bildschirm „Export“](/img/docs/screens/export-screen.webp)
+
+*Export: Tabs, Filter, Vorschau, Dateibox und Exportverlauf*
+
 ---
 
 ## Filter

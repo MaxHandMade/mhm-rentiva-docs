@@ -32,7 +32,7 @@ The lifecycle and operational lead times of bookings are managed here.
 
 ![Settings > Booking Management tab](/img/docs/screens/settings-booking.webp)
 
-*Settings > Booking Management tab, cancellation and payment deadline fields*
+*Settings > Booking Management tab, deadlines and the Remaining payment field set to Online*
 
 ---
 

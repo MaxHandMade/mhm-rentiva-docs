@@ -70,6 +70,10 @@ Se usan para las reservas creadas manualmente desde el panel de administración.
   - **Archivo del comprobante:** JPG, PNG o PDF, de hasta 5 MB (o el límite de subida del servidor, si es menor). Un archivo mayor se rechaza con «El comprobante es demasiado grande. El tamaño máximo es 5 MB.»
 - **Pedidos no pagados:** Un pedido que no tiene una reserva detrás (por ejemplo, una página de pago que se interrumpió) no se puede pagar, así que no puede llegar dinero sin una reserva.
 
+![Tarjeta de transferencia en la página de agradecimiento](/img/docs/screens/thankyou-transfer-send-by.webp)
+
+*Página de agradecimiento: datos bancarios y la tarjeta de transferencia con "Enviar antes de"*
+
 ---
 
 ## 💰 Sistema de anticipo
@@ -110,6 +114,18 @@ Una reserva registra sus condiciones de pago restante al crearse: la política, 
 - **Correo electrónico:** se envía un recordatorio con el importe y el enlace de pago 24 horas antes del plazo.
 
 Solo se ofrece un anticipo cuando hay tiempo para pagar el resto: cuando faltan menos de las horas de cancelación gratuita más 24 horas para la recogida, el cliente paga el importe completo.
+
+![Tarjeta de reserva con el resto en línea](/img/docs/screens/booking-card-remaining-online.webp)
+
+*Página del vehículo: tarjeta de reserva con el depósito y "En línea antes del …" para el resto*
+
+![Pago con el resto en línea](/img/docs/screens/checkout-remaining-online.webp)
+
+*Pago: resumen de la reserva con el depósito, el resto y su plazo*
+
+![Detalle de reserva en Mi cuenta con "Pagar el importe restante"](/img/docs/screens/account-booking-remaining.webp)
+
+*Mi cuenta > detalle de reserva: progreso, plazo del resto y "Pagar el importe restante"*
 
 ### Qué puedes hacer como administrador
 

@@ -55,8 +55,13 @@ A route must have a price. An empty price is refused, so a route can no longer e
 
 ---
 
-## 🖼️ IMAGE: ROUTES TAB
-*(Cards, filters, route list with a vehicle list open, and the route form)*
+![Routes tab](/img/docs/screens/routes-tab.webp)
+
+*Routes tab: the route form priced per kilometre, with its preview and "Add the way back too"*
+
+![Routes tab with a vehicle list open](/img/docs/screens/routes-vehicle-list.webp)
+
+*Routes tab: a route's vehicle list opened from the Vehicle column*
 
 ---
 

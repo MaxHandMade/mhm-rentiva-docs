@@ -30,6 +30,10 @@ Tres pestañas, cada una con el número de registros que contiene:
 
 La pestaña que elijas se conserva en la dirección de la página.
 
+![Pantalla Exportar](/img/docs/screens/export-screen.webp)
+
+*Exportar: pestañas, filtros, vista previa, cuadro de archivo e historial*
+
 ---
 
 ## Filtros

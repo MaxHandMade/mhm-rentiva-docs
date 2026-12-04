@@ -60,6 +60,10 @@ Abre una reserva para ver su vehículo, fechas, importes y cronología.
 - Cuando el importe restante se paga en la recogida y aún no se ha cobrado el anticipo, **Pagar el importe restante** no se muestra. La reserva indica «Aún no hemos recibido tu anticipo. Nos pondremos en contacto contigo para el pago.»
 - Un comprobante de transferencia puede ser un JPG, PNG o PDF de hasta 5 MB (o el límite de subida del servidor, si es menor).
 
+![Detalle de reserva en Mi cuenta](/img/docs/screens/account-booking-remaining.webp)
+
+*Mi cuenta > detalle de una reserva con depósito cuyo resto se paga en línea*
+
 ## Características
 
 ### 📱 Diseño adaptable

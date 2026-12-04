@@ -76,6 +76,10 @@ v4.22.1 itibariyla lokasyon filtresi **radio buton** yerine **checkbox** kullani
 - **İllere göre gruplu:** konumlar birden çok ildeyse filtre yalnızca il başlıklarını sayılarıyla listeler, örneğin "Ankara (2)"; başlığa basınca o ilin konumları açılır. Sayfa açılırken seçili konumun ili açık gelir; ili girilmemiş konumlar en sonda **Diğer** altında yer alır. Tek ili olan sitede liste düz kalır.
 - **Uzun adlar:** uzun bir konum adı onay kutusunu küçültmeden satır kırar, bir ilin numaralı konumları doğal sırada görünür (Şube 2, Şube 10'dan önce) ve uzun bir il adı satır kırarken sayısı ve oku görünür kalır.
 
+![İle göre gruplanmış konum süzgeci](/img/docs/screens/sc-search-results-city-filter.webp)
+
+*Arama sonuçları: ile göre gruplanmış alış konumu süzgeci, bir il açık*
+
 ## Araç kartları ve tarih sorunları
 
 - **Toplamda zorunlu hizmetler:** sayfa tarihlerle açıldığında (örneğin bir aramadan), her kart dönem toplamını gösterir. Bazı ek hizmetleri zorunlu işaretlediyseniz toplamın altındaki satır onları adıyla söyler; örneğin "Zorunlu hizmet dahil: Tam sigorta ₺25" (birden çok hizmet virgülle sıralanır ve tek bir toplam tutar yazılır; günlük ücretli hizmet gün sayısıyla çarpılır). Tarihsiz kartta günlük fiyat görünür, bu satır görünmez.
