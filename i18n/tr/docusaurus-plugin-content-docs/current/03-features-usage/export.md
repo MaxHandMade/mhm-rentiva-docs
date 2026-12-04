@@ -30,9 +30,9 @@ Her biri tuttuğu kayıt sayısını gösteren üç sekme vardır:
 
 Seçtiğiniz sekme sayfa adresinde tutulur.
 
-![Dışa aktar ekranı](/img/docs/screens/export-screen.webp)
+![Dışa Aktar ekranı](/img/docs/screens/export-screen.webp)
 
-*Dışa aktar: sekmeler, süzgeçler, önizleme, dosya kutusu ve dışa aktarma geçmişi*
+*Dışa Aktar: sekmeler, süzgeçler, önizleme, dosya kutusu ve dışa aktarma geçmişi*
 
 ---
 
