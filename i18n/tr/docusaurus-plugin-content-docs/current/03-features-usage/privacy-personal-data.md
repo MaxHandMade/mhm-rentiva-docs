@@ -102,6 +102,6 @@ Rezervasyon belgelerinin dışa aktarımı, silmede saklama kilidi ve tutulan e-
 ### Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
-| 13.12.2026 | 6.6.0 / Pro 6.8.0 | Dışa aktarmada rezervasyon belgeleri; silme, e-posta günlüğü temizliği, mesaj yazışmaları ve hesap temizliği ayarladığınız saklama süresine uyar. |
+| 14.12.2026 | 6.6.0 / Pro 6.8.0 | Dışa aktarmada rezervasyon belgeleri; silme, e-posta günlüğü temizliği, mesaj yazışmaları ve hesap temizliği ayarladığınız saklama süresine uyar. |
 | 01.12.2026 | Pro 6.7.0 | Yazışmalar **Araçlar > Dışa aktar** dosyasında yok ve silinmiş hesabın son adresiyle bulunur; bayi uyarıları, engel kaydı ve müşterilere yazılan iletiler için dışa aktarıcı ve silici. |
 | 18.11.2026 | 6.4.0 / Pro 6.5.0 | Sayfa oluşturuldu: kişisel veri dışa aktarma ve silme, politika rehberi metni, Hesabım gizlilik denetimleri. |

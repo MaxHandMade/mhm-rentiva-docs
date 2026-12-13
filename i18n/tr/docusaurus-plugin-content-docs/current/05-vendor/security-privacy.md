@@ -101,6 +101,6 @@ IBAN, e-posta adresi, telefon numarası ve yüklenen belgeler hiçbir zaman yazd
 ## Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 |---|---|---|
-| 13.12.2026 | Pro 6.8.0 | Bayinin aracı için rezervasyon belgelerine yazdırılan bayi bilgileri belgelendi. |
+| 14.12.2026 | Pro 6.8.0 | Bayinin aracı için rezervasyon belgelerine yazdırılan bayi bilgileri belgelendi. |
 | 01.12.2026 | Pro 6.7.0 | Şifreleme, isteğe bağlı `MHM_RENTIVA_SENSITIVE_KEY`, e-postayla gelen kodla bayi tarafı IBAN değişikliği ve denetim günlüğü belgelendi. |
 | 19.03.2026 | 4.21.2 | Veri şifreleme, IBAN onay akışı ve medya izolasyonu detayları eklendi. |

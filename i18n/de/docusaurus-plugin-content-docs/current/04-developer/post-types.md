@@ -96,7 +96,7 @@ Verwaltet Anbieterbewerbungen innerhalb des Anbieter-Marktplatzes.
 ## Änderungsprotokoll
 | Datum | Version | Hinweis |
 |---|---|---|
-| 13.12.2026 | 6.6.0 | Buchungsdatensatz-Meta der Dokumente, der Aufbewahrungssperre und des Zahlungsfensters hinzugefügt. |
+| 14.12.2026 | 6.6.0 | Buchungsdatensatz-Meta der Dokumente, der Aufbewahrungssperre und des Zahlungsfensters hinzugefügt. |
 | 23.04.2026 | 4.27.2 | Englische Übersetzung hinzugefügt. |
 | 27.03.2026 | 4.23.0 | CPTs `mhmrentiva_addon` und `mhmrentiva_vendor_app` sowie Details zum Anbieter-Marktplatz hinzugefügt. |
 | 19.03.2026 | 4.21.2 | Details zu `mhmrentiva_payout`, `mhmrentiva_message` und `LogRetention` hinzugefügt. |

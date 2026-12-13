@@ -135,7 +135,7 @@ Bu e-postaların metnini **MHM Rentiva > Ayarlar > Bildirim şablonları** altı
 ### Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
-| 13.12.2026 | Pro 6.8.0 | Ayarladığınız saklama süresi boyunca tutulan bir rezervasyonla ilgili yazışmalar, kişisel veri silmede ve otomatik çöp boşaltmada tutulur. |
+| 14.12.2026 | Pro 6.8.0 | Ayarladığınız saklama süresi boyunca tutulan bir rezervasyonla ilgili yazışmalar, kişisel veri silmede ve otomatik çöp boşaltmada tutulur. |
 | 01.12.2026 | Pro 6.7.0 | Müşteri ve bayi mesaj ekranları, altı yönetici kutusu, soru yönlendirme, bildirimler, uyarılar, sınırlar ve 24 saatlik hatırlatma. |
 | 11.05.2026 | 4.48.0 | Mesaj tablosu için mobil yığılmış düzen (≤782px). |
 | 11.05.2026 | 4.40.0 | Mesajlar ekranının tam React SPA geçişi. |

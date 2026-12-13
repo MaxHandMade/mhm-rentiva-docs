@@ -135,7 +135,7 @@ You can edit the wording of these e-mails under **MHM Rentiva > Settings > Notif
 ### Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
-| 13.12.2026 | Pro 6.8.0 | Conversations about a booking kept for the retention period you set are kept on personal data erasure and in the automatic trash emptying. |
+| 14.12.2026 | Pro 6.8.0 | Conversations about a booking kept for the retention period you set are kept on personal data erasure and in the automatic trash emptying. |
 | 01.12.2026 | Pro 6.7.0 | Customer and vendor messaging screens, six admin boxes, question routing, reports, warnings, limits and 24-hour reminder. |
 | 11.05.2026 | 4.48.0 | Mobile stacked layout for message table (≤782px). |
 | 11.05.2026 | 4.40.0 | Full React SPA migration of the Messages screen. |

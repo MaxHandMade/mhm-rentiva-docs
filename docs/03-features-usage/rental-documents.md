@@ -122,4 +122,4 @@ When a booking's personal data has been erased, its boxes have no buttons and sa
 ### Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
-| 13.12.2026 | 6.6.0 / Pro 6.8.0 | Page created: documents box, handover and return records, vendor vehicles, retention lock. |
+| 14.12.2026 | 6.6.0 / Pro 6.8.0 | Page created: documents box, handover and return records, vendor vehicles, retention lock. |

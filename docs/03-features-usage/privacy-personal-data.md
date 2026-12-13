@@ -102,6 +102,6 @@ The booking documents export, the retention lock on erasure and the kept e-mail 
 ### Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
-| 13.12.2026 | 6.6.0 / Pro 6.8.0 | Booking documents in the export; erasure, e-mail log clean-up, message conversations and account cleanup respect the retention period you set. |
+| 14.12.2026 | 6.6.0 / Pro 6.8.0 | Booking documents in the export; erasure, e-mail log clean-up, message conversations and account cleanup respect the retention period you set. |
 | 01.12.2026 | Pro 6.7.0 | Conversations are not in the **Tools > Export** file and are found by a deleted account's last address; exporters and erasers for vendor warnings, the ban record and messages to customers. |
 | 18.11.2026 | 6.4.0 / Pro 6.5.0 | Page created: personal data export and erasure, policy guide text, My Account privacy controls. |

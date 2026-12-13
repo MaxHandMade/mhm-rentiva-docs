@@ -101,7 +101,7 @@ IBAN, E-Mail-Adresse, Telefonnummer und hochgeladene Dokumente werden nie gedruc
 ## Änderungsprotokoll
 | Datum | Version | Hinweis |
 |---|---|---|
-| 13.12.2026 | Pro 6.8.0 | Auf den Buchungsdokumenten des Fahrzeugs eines Anbieters gedruckte Anbieterangaben dokumentiert. |
+| 14.12.2026 | Pro 6.8.0 | Auf den Buchungsdokumenten des Fahrzeugs eines Anbieters gedruckte Anbieterangaben dokumentiert. |
 | 01.12.2026 | Pro 6.7.0 | Verschlüsselung, optionales `MHM_RENTIVA_SENSITIVE_KEY`, anbieterseitige IBAN-Änderung mit per E-Mail gesendetem Code und Audit-Log dokumentiert. |
 | 23.04.2026 | 4.27.2 | Englische Übersetzung hinzugefügt. |
 | 19.03.2026 | 4.21.2 | Details zu Datenverschlüsselung, IBAN-Genehmigungsablauf und Medienisolierung hinzugefügt. |

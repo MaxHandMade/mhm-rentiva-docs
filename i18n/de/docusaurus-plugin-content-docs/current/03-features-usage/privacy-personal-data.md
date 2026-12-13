@@ -102,6 +102,6 @@ Der Export der Buchungsdokumente, die Aufbewahrungssperre bei der Löschung und 
 ### Änderungsprotokoll
 | Datum | Version | Hinweis |
 | :--- | :--- | :--- |
-| 13.12.2026 | 6.6.0 / Pro 6.8.0 | Buchungsdokumente im Export; Löschung, Bereinigung des E-Mail-Protokolls, Nachrichtenverläufe und Kontenbereinigung beachten die von dir festgelegte Aufbewahrungsfrist. |
+| 14.12.2026 | 6.6.0 / Pro 6.8.0 | Buchungsdokumente im Export; Löschung, Bereinigung des E-Mail-Protokolls, Nachrichtenverläufe und Kontenbereinigung beachten die von dir festgelegte Aufbewahrungsfrist. |
 | 01.12.2026 | Pro 6.7.0 | Verläufe sind nicht in der Datei aus **Werkzeuge > Daten exportieren** enthalten und werden über die letzte Adresse eines gelöschten Kontos gefunden; Export- und Löschfunktionen für Anbieterverwarnungen, den Sperreintrag und Nachrichten an Kunden. |
 | 18.11.2026 | 6.4.0 / Pro 6.5.0 | Seite erstellt: Export und Löschung personenbezogener Daten, Text für den Datenschutz-Leitfaden, Datenschutz-Einstellungen in Mein Konto. |

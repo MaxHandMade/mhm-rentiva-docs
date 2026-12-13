@@ -122,4 +122,4 @@ Bir rezervasyonun kişisel verileri silinmişse kutularında düğme yoktur ve "
 ### Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
-| 13.12.2026 | 6.6.0 / Pro 6.8.0 | Sayfa oluşturuldu: belgeler kutusu, teslim ve iade tutanakları, bayi araçları, saklama kilidi. |
+| 14.12.2026 | 6.6.0 / Pro 6.8.0 | Sayfa oluşturuldu: belgeler kutusu, teslim ve iade tutanakları, bayi araçları, saklama kilidi. |

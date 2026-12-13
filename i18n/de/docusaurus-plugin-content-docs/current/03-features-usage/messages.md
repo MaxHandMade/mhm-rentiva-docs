@@ -135,7 +135,7 @@ Den Wortlaut dieser E-Mails kannst du unter **MHM Rentiva > Einstellungen > Bena
 ### Änderungsprotokoll
 | Datum | Version | Hinweis |
 | :--- | :--- | :--- |
-| 13.12.2026 | Pro 6.8.0 | Unterhaltungen zu einer Buchung, die für die von dir festgelegte Aufbewahrungsfrist aufbewahrt wird, bleiben bei der Löschung personenbezogener Daten und beim automatischen Leeren des Papierkorbs erhalten. |
+| 14.12.2026 | Pro 6.8.0 | Unterhaltungen zu einer Buchung, die für die von dir festgelegte Aufbewahrungsfrist aufbewahrt wird, bleiben bei der Löschung personenbezogener Daten und beim automatischen Leeren des Papierkorbs erhalten. |
 | 01.12.2026 | Pro 6.7.0 | Nachrichten-Bildschirme für Kunden und Anbieter, sechs Admin-Boxen, Weiterleitung von Fragen, Meldungen, Verwarnungen, Limits und 24-Stunden-Erinnerung. |
 | 11.05.2026 | 4.48.0 | Gestapeltes mobiles Layout für die Nachrichtentabelle (≤782px). |
 | 11.05.2026 | 4.40.0 | Vollständige Migration des Bildschirms „Nachrichten“ zu einer React-SPA. |

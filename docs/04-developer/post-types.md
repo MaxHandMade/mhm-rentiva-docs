@@ -96,7 +96,7 @@ Manages vendor applications within the vendor marketplace.
 ## Changelog
 | Date | Version | Note |
 |---|---|---|
-| 13.12.2026 | 6.6.0 | Booking record meta of the documents, the retention lock and the payment window added. |
+| 14.12.2026 | 6.6.0 | Booking record meta of the documents, the retention lock and the payment window added. |
 | 23.04.2026 | 4.27.2 | English translation added. |
 | 27.03.2026 | 4.23.0 | `mhmrentiva_addon` and `mhmrentiva_vendor_app` CPTs and vendor marketplace details added. |
 | 19.03.2026 | 4.21.2 | `mhmrentiva_payout`, `mhmrentiva_message`, and `LogRetention` details added. |

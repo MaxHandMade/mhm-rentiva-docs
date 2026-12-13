@@ -364,7 +364,7 @@ Bayi, Hesabım'da bayi paneli sayfasını açan bir **Bayi Paneli** sekmesi gör
 ## Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
-| 13.12.2026 | Pro 6.8.0 | Bir bayinin aracının rezervasyon belgeleri siteyi aracı platform olarak anar ve bayinin bilgilerini araç sahibi olarak yazdırır. |
+| 14.12.2026 | Pro 6.8.0 | Bir bayinin aracının rezervasyon belgeleri siteyi aracı platform olarak anar ve bayinin bilgilerini araç sahibi olarak yazdırır. |
 | 03.12.2026 | Pro 6.7.2 | Lisans düşmüşken de komisyon kaydedilir; İşleniyor'a geri alınan kapıda ödeme siparişi bekletilir; ödenmiş rezervasyon bayisinde kalır; bekleyen komisyon ödemeden 7 gün sonra serbest kalır. |
 | 02.12.2026 | Pro 6.7.1 | Onay profil adresini verir; bayi rolü profil kaydında korunur; Durum sütunu ve sözleşme zamanı yerelleştirildi. |
 | 01.12.2026 | Pro 6.7.0 | Yeniden kurulan bayi paneli (genel bakış, ilanlar, rezervasyonlar, hakediş ve ödemeler, güven puanı, mesajlar, profil), site uyarıları, İptal et ve engelle ile Engellenenler sekmesi, askıya alma ve yeniden etkinleştirme kuralları, bayi araçlarında her zaman çevrimiçi kalan tutar, askıdaki komisyon. |

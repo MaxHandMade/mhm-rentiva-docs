@@ -122,4 +122,4 @@ Cuando se han borrado los datos personales de una reserva, sus cajas no tienen b
 ### Registro de cambios
 | Fecha | Versión | Nota |
 | :--- | :--- | :--- |
-| 13.12.2026 | 6.6.0 / Pro 6.8.0 | Página creada: caja Documentos, actas de entrega y devolución, vehículos de vendedores, bloqueo de conservación. |
+| 14.12.2026 | 6.6.0 / Pro 6.8.0 | Página creada: caja Documentos, actas de entrega y devolución, vehículos de vendedores, bloqueo de conservación. |

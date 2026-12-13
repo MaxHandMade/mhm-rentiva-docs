@@ -135,7 +135,7 @@ Puedes editar el texto de estos correos en **MHM Rentiva > Ajustes > Plantillas 
 ### Registro de cambios
 | Fecha | Versión | Nota |
 | :--- | :--- | :--- |
-| 13.12.2026 | Pro 6.8.0 | Las conversaciones sobre una reserva conservada durante el plazo de conservación que has fijado se conservan en el borrado de datos personales y en el vaciado automático de la papelera. |
+| 14.12.2026 | Pro 6.8.0 | Las conversaciones sobre una reserva conservada durante el plazo de conservación que has fijado se conservan en el borrado de datos personales y en el vaciado automático de la papelera. |
 | 01.12.2026 | Pro 6.7.0 | Pantallas de mensajería para clientes y vendedores, seis bandejas de administración, enrutamiento de preguntas, denuncias, avisos, límites y recordatorio de 24 horas. |
 | 11.05.2026 | 4.48.0 | Diseño apilado para móviles en la tabla de mensajes (≤782px). |
 | 11.05.2026 | 4.40.0 | Migración completa de la pantalla Mensajes a una SPA en React. |

@@ -96,7 +96,7 @@ Vendor marketplace kapsaminda satici başvurularini yonetir.
 ## Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 |---|---|---|
-| 13.12.2026 | 6.6.0 | Belgelerin, saklama kilidinin ve ödeme süresinin rezervasyon kaydı meta alanları eklendi. |
+| 14.12.2026 | 6.6.0 | Belgelerin, saklama kilidinin ve ödeme süresinin rezervasyon kaydı meta alanları eklendi. |
 | 27.03.2026 | 4.23.0 | `mhmrentiva_addon` ve `mhmrentiva_vendor_app` CPT'leri, vendor marketplace detaylari eklendi. |
 | 19.03.2026 | 4.21.2 | mhmrentiva_payout, mhmrentiva_message ve LogRetention detaylari eklendi. |
 

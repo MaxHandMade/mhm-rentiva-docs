@@ -364,7 +364,7 @@ Ein Anbieter sieht in „Mein Konto“ einen Tab **Anbieterbereich**; er öffnet
 ## Änderungsprotokoll
 | Datum | Version | Hinweis |
 | :--- | :--- | :--- |
-| 13.12.2026 | Pro 6.8.0 | Buchungsdokumente für das Fahrzeug eines Anbieters nennen die Website als Vermittlungsplattform und drucken die Angaben des Anbieters als Fahrzeugeigentümer. |
+| 14.12.2026 | Pro 6.8.0 | Buchungsdokumente für das Fahrzeug eines Anbieters nennen die Website als Vermittlungsplattform und drucken die Angaben des Anbieters als Fahrzeugeigentümer. |
 | 03.12.2026 | Pro 6.7.2 | Provision wird auch bei abgelaufener Lizenz verbucht; eine auf In Bearbeitung zurückgesetzte Nachnahme-Bestellung wird zurückgehalten; eine bezahlte Buchung bleibt bei ihrem Anbieter; ausstehende Provision wird 7 Tage nach der Zahlung freigegeben. |
 | 02.12.2026 | Pro 6.7.1 | Die Freigabe vergibt die Profiladresse; die Anbieterrolle bleibt beim Speichern des Profils erhalten; Spalte Status und Zeit der Vereinbarung lokalisiert. |
 | 01.12.2026 | Pro 6.7.0 | Neu aufgebauter Anbieterbereich (Übersicht, Inserate, Buchungen, Einnahmen und Auszahlungen, Vertrauenswert, Nachrichten, Profil), Website-Verwarnungen, „Kündigen und ausschließen“ und der Tab „Ausgeschlossen“, Regeln für Sperren/Reaktivieren, Restbetrag bei Anbieterfahrzeugen immer online, zurückgehaltene Provision. |

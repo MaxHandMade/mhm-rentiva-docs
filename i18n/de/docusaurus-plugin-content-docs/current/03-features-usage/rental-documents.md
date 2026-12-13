@@ -122,4 +122,4 @@ Wurden die personenbezogenen Daten einer Buchung gelöscht, haben ihre Felder ke
 ### Änderungsprotokoll
 | Datum | Version | Hinweis |
 | :--- | :--- | :--- |
-| 13.12.2026 | 6.6.0 / Pro 6.8.0 | Seite erstellt: Feld „Dokumente“, Übergabe- und Rückgabeprotokolle, Fahrzeuge von Anbietern, Aufbewahrungssperre. |
+| 14.12.2026 | 6.6.0 / Pro 6.8.0 | Seite erstellt: Feld „Dokumente“, Übergabe- und Rückgabeprotokolle, Fahrzeuge von Anbietern, Aufbewahrungssperre. |

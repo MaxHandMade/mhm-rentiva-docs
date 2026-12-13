@@ -102,6 +102,6 @@ La exportación de documentos de reserva, el bloqueo de conservación en el borr
 ### Registro de cambios
 | Fecha | Versión | Nota |
 | :--- | :--- | :--- |
-| 13.12.2026 | 6.6.0 / Pro 6.8.0 | Documentos de reserva en la exportación; el borrado, la limpieza del registro de correos, las conversaciones de mensajes y la limpieza de cuentas respetan el plazo de conservación que has fijado. |
+| 14.12.2026 | 6.6.0 / Pro 6.8.0 | Documentos de reserva en la exportación; el borrado, la limpieza del registro de correos, las conversaciones de mensajes y la limpieza de cuentas respetan el plazo de conservación que has fijado. |
 | 01.12.2026 | Pro 6.7.0 | Las conversaciones no están en el archivo de **Herramientas > Exportar** y se localizan por la última dirección de una cuenta eliminada; exportadores y borradores para las advertencias de vendedores, el registro de bloqueo y los mensajes a clientes. |
 | 18.11.2026 | 6.4.0 / Pro 6.5.0 | Página creada: exportación y borrado de datos personales, texto de la guía de la política, controles de privacidad en Mi cuenta. |

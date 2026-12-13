@@ -96,7 +96,7 @@ Gestiona las solicitudes de vendedor dentro del marketplace de vendedores.
 ## Registro de cambios
 | Fecha | Versión | Nota |
 |---|---|---|
-| 13.12.2026 | 6.6.0 | Se han añadido los metadatos de registro de la reserva de los documentos, el bloqueo de conservación y el plazo de pago. |
+| 14.12.2026 | 6.6.0 | Se han añadido los metadatos de registro de la reserva de los documentos, el bloqueo de conservación y el plazo de pago. |
 | 23.04.2026 | 4.27.2 | Se ha añadido la traducción al inglés. |
 | 27.03.2026 | 4.23.0 | Se han añadido los CPT `mhmrentiva_addon` y `mhmrentiva_vendor_app` y detalles del marketplace de vendedores. |
 | 19.03.2026 | 4.21.2 | Se han añadido detalles de `mhmrentiva_payout`, `mhmrentiva_message` y `LogRetention`. |

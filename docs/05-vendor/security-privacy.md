@@ -101,7 +101,7 @@ The IBAN, e-mail address, phone number and uploaded documents are never printed.
 ## Changelog
 | Date | Version | Note |
 |---|---|---|
-| 13.12.2026 | Pro 6.8.0 | Vendor details printed on the booking documents of a vendor's vehicle documented. |
+| 14.12.2026 | Pro 6.8.0 | Vendor details printed on the booking documents of a vendor's vehicle documented. |
 | 01.12.2026 | Pro 6.7.0 | Encryption, the optional `MHM_RENTIVA_SENSITIVE_KEY`, the vendor-side IBAN change with an e-mailed code and the audit log documented. |
 | 23.04.2026 | 4.27.2 | English translation added. |
 | 19.03.2026 | 4.21.2 | Data encryption, IBAN approval workflow, and media isolation details added. |

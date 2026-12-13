@@ -363,7 +363,7 @@ A vendor sees a **Vendor Panel** tab in My Account; it opens the vendor panel pa
 ## Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
-| 13.12.2026 | Pro 6.8.0 | Booking documents of a vendor's vehicle name the site as the intermediary platform and print the vendor's details as the vehicle owner. |
+| 14.12.2026 | Pro 6.8.0 | Booking documents of a vendor's vehicle name the site as the intermediary platform and print the vendor's details as the vehicle owner. |
 | 03.12.2026 | Pro 6.7.2 | Commission recorded while the licence is lapsed; cash on delivery taken back to Processing is held; a paid booking stays with its vendor; pending commission released 7 days after payment. |
 | 02.12.2026 | Pro 6.7.1 | Approval gives the profile address; the vendor role survives a profile save; Status column and agreement time localised. |
 | 01.12.2026 | Pro 6.7.0 | Rebuilt vendor panel (overview, listings, bookings, earnings and payouts, trust score, messages, profile), site warnings, Cancel and bar and the Banned tab, suspend/reactivate rules, remainder always online on vendor vehicles, held commission. |

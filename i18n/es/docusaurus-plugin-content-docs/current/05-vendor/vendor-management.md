@@ -364,7 +364,7 @@ Un vendedor ve una pestaña **Panel del vendedor** en Mi cuenta; abre la página
 ## Registro de cambios
 | Fecha | Versión | Nota |
 | :--- | :--- | :--- |
-| 13.12.2026 | Pro 6.8.0 | Los documentos de reserva del vehículo de un vendedor nombran al sitio como plataforma intermediaria e imprimen los datos del vendedor como propietario del vehículo. |
+| 14.12.2026 | Pro 6.8.0 | Los documentos de reserva del vehículo de un vendedor nombran al sitio como plataforma intermediaria e imprimen los datos del vendedor como propietario del vehículo. |
 | 03.12.2026 | Pro 6.7.2 | La comisión se registra con la licencia caducada; un pedido contra reembolso devuelto a Procesando se retiene; una reserva pagada se queda con su vendedor; la comisión pendiente se libera 7 días después del pago. |
 | 02.12.2026 | Pro 6.7.1 | La aprobación da la dirección de perfil; el rol de vendedor sobrevive al guardar el perfil; columna Estado y hora del acuerdo localizadas. |
 | 01.12.2026 | Pro 6.7.0 | Panel del vendedor rediseñado (resumen, anuncios, reservas, ganancias y pagos, puntuación de confianza, mensajes, perfil), avisos del sitio, Cancelar y bloquear y la pestaña Bloqueados, normas de suspensión y reactivación, resto siempre en línea en los vehículos de vendedores, comisión retenida. |

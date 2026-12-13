@@ -101,7 +101,7 @@ El IBAN, la dirección de correo electrónico, el número de teléfono y los doc
 ## Registro de cambios
 | Fecha | Versión | Nota |
 |---|---|---|
-| 13.12.2026 | Pro 6.8.0 | Se documentan los datos del vendedor impresos en los documentos de reserva del vehículo de un vendedor. |
+| 14.12.2026 | Pro 6.8.0 | Se documentan los datos del vendedor impresos en los documentos de reserva del vehículo de un vendedor. |
 | 01.12.2026 | Pro 6.7.0 | Documentados el cifrado, la `MHM_RENTIVA_SENSITIVE_KEY` opcional, el cambio de IBAN por parte del vendedor con un código enviado por correo electrónico y el registro de auditoría. |
 | 23.04.2026 | 4.27.2 | Añadida la traducción al inglés. |
 | 19.03.2026 | 4.21.2 | Añadidos detalles sobre el cifrado de datos, el flujo de aprobación de IBAN y el aislamiento de medios. |
