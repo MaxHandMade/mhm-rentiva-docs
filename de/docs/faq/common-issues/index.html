@@ -5,8 +5,8 @@
 <meta name="generator" content="Docusaurus v3.9.2">
 <title data-rh="true">Häufige Probleme &amp; Lösungen | MHM Rentiva Documentation</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://MaxHandMade.github.io/mhm-rentiva-docs/de/img/docusaurus-social-card.jpg"><meta data-rh="true" name="twitter:image" content="https://MaxHandMade.github.io/mhm-rentiva-docs/de/img/docusaurus-social-card.jpg"><meta data-rh="true" property="og:url" content="https://MaxHandMade.github.io/mhm-rentiva-docs/de/docs/faq/common-issues"><meta data-rh="true" property="og:locale" content="de_DE"><meta data-rh="true" property="og:locale:alternate" content="en_US"><meta data-rh="true" property="og:locale:alternate" content="tr_TR"><meta data-rh="true" property="og:locale:alternate" content="es_ES"><meta data-rh="true" name="docusaurus_locale" content="de"><meta data-rh="true" name="docsearch:language" content="de"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Häufige Probleme &amp; Lösungen | MHM Rentiva Documentation"><meta data-rh="true" name="description" content="Version Docs Updated"><meta data-rh="true" property="og:description" content="Version Docs Updated"><link data-rh="true" rel="icon" href="/mhm-rentiva-docs/de/img/favicon.png"><link data-rh="true" rel="canonical" href="https://MaxHandMade.github.io/mhm-rentiva-docs/de/docs/faq/common-issues"><link data-rh="true" rel="alternate" href="https://MaxHandMade.github.io/mhm-rentiva-docs/docs/faq/common-issues" hreflang="en-US"><link data-rh="true" rel="alternate" href="https://MaxHandMade.github.io/mhm-rentiva-docs/tr/docs/faq/common-issues" hreflang="tr-TR"><link data-rh="true" rel="alternate" href="https://MaxHandMade.github.io/mhm-rentiva-docs/es/docs/faq/common-issues" hreflang="es-ES"><link data-rh="true" rel="alternate" href="https://MaxHandMade.github.io/mhm-rentiva-docs/de/docs/faq/common-issues" hreflang="de-DE"><link data-rh="true" rel="alternate" href="https://MaxHandMade.github.io/mhm-rentiva-docs/docs/faq/common-issues" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FAQ","item":"https://MaxHandMade.github.io/mhm-rentiva-docs/de/docs/faq/faq-overview"},{"@type":"ListItem","position":2,"name":"Häufige Probleme","item":"https://MaxHandMade.github.io/mhm-rentiva-docs/de/docs/faq/common-issues"}]}</script><link rel="alternate" type="application/rss+xml" href="/mhm-rentiva-docs/de/blog/rss.xml" title="MHM Rentiva Documentation RSS Feed">
 <link rel="alternate" type="application/atom+xml" href="/mhm-rentiva-docs/de/blog/atom.xml" title="MHM Rentiva Documentation Atom Feed"><link rel="stylesheet" href="/mhm-rentiva-docs/de/assets/css/styles.b9323dd4.css">
-<script src="/mhm-rentiva-docs/de/assets/js/runtime~main.6bdcb5b6.js" defer="defer"></script>
-<script src="/mhm-rentiva-docs/de/assets/js/main.458fc825.js" defer="defer"></script>
+<script src="/mhm-rentiva-docs/de/assets/js/runtime~main.7ff77a10.js" defer="defer"></script>
+<script src="/mhm-rentiva-docs/de/assets/js/main.81a18153.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
 <svg style="display: none;"><defs>
@@ -32,7 +32,7 @@
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="-2-zahlung--woocommerce-integration">💳 2. Zahlung &amp; WooCommerce-Integration<a href="#-2-zahlung--woocommerce-integration" class="hash-link" aria-label="Direkter Link zur 💳 2. Zahlung &amp; WooCommerce-Integration" title="Direkter Link zur 💳 2. Zahlung &amp; WooCommerce-Integration" translate="no">​</a></h2>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="die-zahlung-war-erfolgreich-aber-der-buchungsstatus-hat-sich-nicht-geändert">Die Zahlung war erfolgreich, aber der Buchungsstatus hat sich nicht geändert?<a href="#die-zahlung-war-erfolgreich-aber-der-buchungsstatus-hat-sich-nicht-geändert" class="hash-link" aria-label="Direkter Link zur Die Zahlung war erfolgreich, aber der Buchungsstatus hat sich nicht geändert?" title="Direkter Link zur Die Zahlung war erfolgreich, aber der Buchungsstatus hat sich nicht geändert?" translate="no">​</a></h3>
 <ul>
-<li class=""><strong>Grund:</strong> Das WooCommerce-Webhook- oder IPN-Signal (Instant Payment Notification) erreicht Rentiva nicht.</li>
+<li class=""><strong>Grund:</strong> Das WooCommerce-Webhook- oder IPN-Signal (Instant Payment Notification) erreicht MHM Rentiva nicht.</li>
 <li class=""><strong>Lösung:</strong>
 <ol>
 <li class="">Prüfe die Fehlerprotokolle unter WooCommerce &gt; Status &gt; Logs.</li>
@@ -70,20 +70,20 @@
 <li class=""><strong>Grund:</strong> Aggressives Seiten-Caching (WP Rocket, LiteSpeed usw.) oder der Browser-Cache.</li>
 <li class=""><strong>Lösung:</strong>
 <ol>
-<li class="">Führe in den Rentiva-Einstellungen einen „Cache Flush“ durch.</li>
+<li class="">Führe in den MHM Rentiva-Einstellungen einen „Cache Flush“ durch.</li>
 <li class="">Versuche, in Shortcodes den Parameter <code>cache=&quot;false&quot;</code> zu verwenden.</li>
 </ol>
 </li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="auf-einer-polylang--oder-wpml-website-sehen-besucher-namen-in-einer-anderen-sprache">Auf einer Polylang- oder WPML-Website sehen Besucher Namen in einer anderen Sprache?<a href="#auf-einer-polylang--oder-wpml-website-sehen-besucher-namen-in-einer-anderen-sprache" class="hash-link" aria-label="Direkter Link zur Auf einer Polylang- oder WPML-Website sehen Besucher Namen in einer anderen Sprache?" title="Direkter Link zur Auf einer Polylang- oder WPML-Website sehen Besucher Namen in einer anderen Sprache?" translate="no">​</a></h3>
 <ul>
-<li class=""><strong>Seit 6.4.0:</strong> Die Verfügbarkeitsmeldung auf der Fahrzeugseite sowie die Namen für Kraftstoff, Getriebe und Kategorie in der Such-Seitenleiste erscheinen in der jeweiligen Sprache des Besuchers. Die gemeinsam genutzten Caches von Rentiva enthalten keinen Text; Kategorienamen werden aus den Begriffen deines Übersetzungs-Plugins gelesen.</li>
+<li class=""><strong>Seit 6.4.0:</strong> Die Verfügbarkeitsmeldung auf der Fahrzeugseite sowie die Namen für Kraftstoff, Getriebe und Kategorie in der Such-Seitenleiste erscheinen in der jeweiligen Sprache des Besuchers. Die gemeinsam genutzten Caches von MHM Rentiva enthalten keinen Text; Kategorienamen werden aus den Begriffen deines Übersetzungs-Plugins gelesen.</li>
 <li class=""><strong>Lösung, falls eine Sprache weiterhin falsche Namen anzeigt:</strong> Übersetze die Fahrzeugkategorien in deinem Übersetzungs-Plugin und leere deinen Seiten-Cache.</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="karten--oder-standortdienste-funktionieren-nicht">Karten- oder Standortdienste funktionieren nicht?<a href="#karten--oder-standortdienste-funktionieren-nicht" class="hash-link" aria-label="Direkter Link zur Karten- oder Standortdienste funktionieren nicht?" title="Direkter Link zur Karten- oder Standortdienste funktionieren nicht?" translate="no">​</a></h3>
 <ul>
 <li class=""><strong>Grund:</strong> Ungültiger Google-Maps-API-Schlüssel oder eingeschränkter HTTP-Referer.</li>
-<li class=""><strong>Lösung:</strong> Teste den Schlüssel unter Rentiva &gt; Einstellungen &gt; Tab „API“.</li>
+<li class=""><strong>Lösung:</strong> Teste den Schlüssel unter MHM Rentiva &gt; Einstellungen &gt; Tab „API“.</li>
 </ul>
 <hr>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="-checkliste-zur-fehlerbehebung">📝 Checkliste zur Fehlerbehebung<a href="#-checkliste-zur-fehlerbehebung" class="hash-link" aria-label="Direkter Link zur 📝 Checkliste zur Fehlerbehebung" title="Direkter Link zur 📝 Checkliste zur Fehlerbehebung" translate="no">​</a></h2>

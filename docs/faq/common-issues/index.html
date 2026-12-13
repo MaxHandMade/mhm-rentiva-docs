@@ -5,7 +5,7 @@
 <meta name="generator" content="Docusaurus v3.9.2">
 <title data-rh="true">Common Issues &amp; Solutions | MHM Rentiva Documentation</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://MaxHandMade.github.io/mhm-rentiva-docs/img/docusaurus-social-card.jpg"><meta data-rh="true" name="twitter:image" content="https://MaxHandMade.github.io/mhm-rentiva-docs/img/docusaurus-social-card.jpg"><meta data-rh="true" property="og:url" content="https://MaxHandMade.github.io/mhm-rentiva-docs/docs/faq/common-issues"><meta data-rh="true" property="og:locale" content="en_US"><meta data-rh="true" property="og:locale:alternate" content="tr_TR"><meta data-rh="true" property="og:locale:alternate" content="es_ES"><meta data-rh="true" property="og:locale:alternate" content="de_DE"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-default-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-default-current"><meta data-rh="true" property="og:title" content="Common Issues &amp; Solutions | MHM Rentiva Documentation"><meta data-rh="true" name="description" content="Version Docs Updated"><meta data-rh="true" property="og:description" content="Version Docs Updated"><link data-rh="true" rel="icon" href="/mhm-rentiva-docs/img/favicon.png"><link data-rh="true" rel="canonical" href="https://MaxHandMade.github.io/mhm-rentiva-docs/docs/faq/common-issues"><link data-rh="true" rel="alternate" href="https://MaxHandMade.github.io/mhm-rentiva-docs/docs/faq/common-issues" hreflang="en-US"><link data-rh="true" rel="alternate" href="https://MaxHandMade.github.io/mhm-rentiva-docs/tr/docs/faq/common-issues" hreflang="tr-TR"><link data-rh="true" rel="alternate" href="https://MaxHandMade.github.io/mhm-rentiva-docs/es/docs/faq/common-issues" hreflang="es-ES"><link data-rh="true" rel="alternate" href="https://MaxHandMade.github.io/mhm-rentiva-docs/de/docs/faq/common-issues" hreflang="de-DE"><link data-rh="true" rel="alternate" href="https://MaxHandMade.github.io/mhm-rentiva-docs/docs/faq/common-issues" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"FAQ","item":"https://MaxHandMade.github.io/mhm-rentiva-docs/docs/faq/faq-overview"},{"@type":"ListItem","position":2,"name":"Common Issues","item":"https://MaxHandMade.github.io/mhm-rentiva-docs/docs/faq/common-issues"}]}</script><link rel="alternate" type="application/rss+xml" href="/mhm-rentiva-docs/blog/rss.xml" title="MHM Rentiva Documentation RSS Feed">
 <link rel="alternate" type="application/atom+xml" href="/mhm-rentiva-docs/blog/atom.xml" title="MHM Rentiva Documentation Atom Feed"><link rel="stylesheet" href="/mhm-rentiva-docs/assets/css/styles.b9323dd4.css">
-<script src="/mhm-rentiva-docs/assets/js/runtime~main.ff1a812a.js" defer="defer"></script>
+<script src="/mhm-rentiva-docs/assets/js/runtime~main.93adf7fa.js" defer="defer"></script>
 <script src="/mhm-rentiva-docs/assets/js/main.0a89455f.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
@@ -32,7 +32,7 @@
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="-2-payment--woocommerce-integration">💳 2. Payment &amp; WooCommerce Integration<a href="#-2-payment--woocommerce-integration" class="hash-link" aria-label="Direct link to 💳 2. Payment &amp; WooCommerce Integration" title="Direct link to 💳 2. Payment &amp; WooCommerce Integration" translate="no">​</a></h2>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="payment-succeeded-but-booking-status-didnt-change">Payment succeeded but booking status didn&#x27;t change?<a href="#payment-succeeded-but-booking-status-didnt-change" class="hash-link" aria-label="Direct link to Payment succeeded but booking status didn&#x27;t change?" title="Direct link to Payment succeeded but booking status didn&#x27;t change?" translate="no">​</a></h3>
 <ul>
-<li class=""><strong>Reason:</strong> The WooCommerce Webhook or IPN (Instant Payment Notification) signal is not reaching Rentiva.</li>
+<li class=""><strong>Reason:</strong> The WooCommerce Webhook or IPN (Instant Payment Notification) signal is not reaching MHM Rentiva.</li>
 <li class=""><strong>Fix:</strong>
 <ol>
 <li class="">Check error logs under WooCommerce &gt; Status &gt; Logs.</li>
@@ -70,20 +70,20 @@
 <li class=""><strong>Reason:</strong> Aggressive page caching (WP Rocket, LiteSpeed, etc.) or browser cache.</li>
 <li class=""><strong>Fix:</strong>
 <ol>
-<li class="">Perform a &quot;Cache Flush&quot; from Rentiva settings.</li>
+<li class="">Perform a &quot;Cache Flush&quot; from MHM Rentiva settings.</li>
 <li class="">Try using the <code>cache=&quot;false&quot;</code> parameter in shortcodes.</li>
 </ol>
 </li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="on-a-polylang-or-wpml-site-visitors-see-another-languages-names">On a Polylang or WPML site, visitors see another language&#x27;s names?<a href="#on-a-polylang-or-wpml-site-visitors-see-another-languages-names" class="hash-link" aria-label="Direct link to On a Polylang or WPML site, visitors see another language&#x27;s names?" title="Direct link to On a Polylang or WPML site, visitors see another language&#x27;s names?" translate="no">​</a></h3>
 <ul>
-<li class=""><strong>Since 6.4.0:</strong> the vehicle page&#x27;s availability message and the search sidebar&#x27;s fuel, transmission and category names appear in each visitor&#x27;s own language. Rentiva&#x27;s shared caches hold no text; category names are read from your translation plugin&#x27;s terms.</li>
+<li class=""><strong>Since 6.4.0:</strong> the vehicle page&#x27;s availability message and the search sidebar&#x27;s fuel, transmission and category names appear in each visitor&#x27;s own language. MHM Rentiva&#x27;s shared caches hold no text; category names are read from your translation plugin&#x27;s terms.</li>
 <li class=""><strong>Fix if one language still shows wrong names:</strong> translate the vehicle categories in your translation plugin, and clear your page cache.</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="map-or-location-services-are-not-working">Map or Location services are not working?<a href="#map-or-location-services-are-not-working" class="hash-link" aria-label="Direct link to Map or Location services are not working?" title="Direct link to Map or Location services are not working?" translate="no">​</a></h3>
 <ul>
 <li class=""><strong>Reason:</strong> Invalid Google Maps API key or restricted HTTP referer.</li>
-<li class=""><strong>Fix:</strong> Test the key from Rentiva &gt; Settings &gt; API tab.</li>
+<li class=""><strong>Fix:</strong> Test the key from MHM Rentiva &gt; Settings &gt; API tab.</li>
 </ul>
 <hr>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="-troubleshooting-checklist">📝 Troubleshooting Checklist<a href="#-troubleshooting-checklist" class="hash-link" aria-label="Direct link to 📝 Troubleshooting Checklist" title="Direct link to 📝 Troubleshooting Checklist" translate="no">​</a></h2>
