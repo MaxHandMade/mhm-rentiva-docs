@@ -14,12 +14,12 @@ Die vollständige Aufteilung findest du unter [Editionen – Lite vs. Pro](/docs
 :::
 
 :::info Zweck
-Diese Anleitung behandelt den Datenschutz in der Rentiva-Infrastruktur, die DSGVO-/KVKK-Konformität und die Prozesse zur Reaktion auf Sicherheitsvorfälle.
+Diese Anleitung behandelt den Datenschutz in der MHM-Rentiva-Infrastruktur, die DSGVO-/KVKK-Konformität und die Prozesse zur Reaktion auf Sicherheitsvorfälle.
 :::
 
 # 🔒 Sicherheits- und Datenschutzbetrieb
 
-Rentiva arbeitet nach dem Prinzip „Security by Design“ und behält die strikte Kontrolle über Daten vom Moment ihrer Erhebung bis zu ihrer Vernichtung.
+MHM Rentiva arbeitet nach dem Prinzip „Security by Design“ und behält die strikte Kontrolle über Daten vom Moment ihrer Erhebung bis zu ihrer Vernichtung.
 
 ---
 
@@ -43,6 +43,8 @@ Jeder Wert, der in die Datenbank gelangt, durchläuft `SecurityHelper::validate_
 Wenn ein Benutzerkonto gelöscht wird oder die gesetzliche Aufbewahrungsfrist abläuft:
 - wird `PrivacyManager::anonymize_user_data()` ausgelöst, das Namen, E-Mail-Adressen und IP-Adressen als `deleted_u_{id}` maskiert.
 - **Regel:** Finanzielle `Ledger`-Datensätze werden anonymisiert, aber nicht gelöscht, um die Integrität der Buchhaltung zu wahren.
+
+- **Von dir festgelegte Aufbewahrungsfrist (Pro 6.8.0):** Die automatische Bereinigung inaktiver Kundenkonten löscht oder anonymisiert keinen Kunden, dessen Buchung für die von dir festgelegte Aufbewahrungsfrist aufbewahrt wird (auch Buchungen im Papierkorb) oder dessen Buchungen nicht gelesen werden können. Das gilt sowohl für das Löschen als auch für das Anonymisieren. Die Bereinigung schreibt pro Kunde und Tag einen Protokolleintrag auf der Stufe „info“, der bei der Standard-Protokollstufe „error“ daher nicht erscheint.
 
 ### 📅 Richtlinie zur Datenaufbewahrung
 - **Web-Logs:** Werden nach 30 Tagen automatisch gelöscht.

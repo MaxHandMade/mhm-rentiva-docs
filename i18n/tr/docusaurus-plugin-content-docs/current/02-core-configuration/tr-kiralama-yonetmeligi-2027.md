@@ -72,7 +72,7 @@ md.11/3 şunu öngörür: «İşletme, rezervasyonun kiracı tarafından onaylan
 MHM Rentiva'da şu an:
 
 - **Nasıl açılır:** **MHM Rentiva > Ayarlar > Rezervasyon yönetimi** altındaki **Ön ödeme (kapora) bildirimi** bölümünde **Ön ödeme bildirimini göster** seçeneği. Varsayılan kapalıdır.
-- **Nerede görünür:** Ödeme sayfasında rezervasyonu onaylayan düğmenin üstünde, "{prepayment_amount} tutarında ön ödeme" metniyle. Sonradan ödenen rezervasyonun ödeme sayfasında da görünür; kalan tutar ödenirken görünmez. **Bildirim metni** boş bırakılırsa varsayılan cümle kullanılır.
+- **Nerede görünür:** Ödeme sayfasında rezervasyonu onaylayan düğmenin üstünde, "`{prepayment_amount}` tutarında ön ödeme" metniyle. Sonradan ödenen rezervasyonun ödeme sayfasında da görünür; kalan tutar ödenirken görünmez. **Bildirim metni** boş bırakılırsa varsayılan cümle kullanılır.
 - **İki kip** (**Nasıl onaylanır**): **Metin olarak gösterilir** ya da **Müşteri bir kutuyu işaretler**. Kutu kipinde kutu işaretlenmeden rezervasyon tamamlanamaz.
 - **Kayıt nerede:** Her gösterim rezervasyona kaydedilir: gösterildiği sayfa, metnin sürümü, tutar, para birimi, kip, müşterinin onayı ve sayfanın bildirimi gerçekten gösterip göstermediği. Kayıtlar rezervasyon ekranındaki **Belgeler** kutusunda listelenir.
 - **Temanızla ilgili not:** Tema ödeme sayfasındaki `woocommerce_review_order_before_submit` ya da `woocommerce_pay_order_before_submit` kancasını kaldırmışsa kayıtta "Onaylandı; sayfada gösterildiği doğrulanamadı" yazar. Blok ödeme sayfası klasik ödeme sayfasına zorlanır; Store API'ye doğrudan istek gönderen bir uygulamada kutu kipi için `extensions.mhmrentiva.prepayment_accepted: true` gerekir.
@@ -210,3 +210,4 @@ Aracı platform ile işletme arasındaki ticari ilişkiyi düzenleyen md.19 hük
 ## 🔗 İlgili sayfalar
 
 - [Rezervasyon Yönetimi (Ayarlar)](./booking-settings.md)
+- [Kiralama Belgeleri](../03-features-usage/rental-documents.md)

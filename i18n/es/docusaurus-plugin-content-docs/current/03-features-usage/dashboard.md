@@ -12,7 +12,7 @@ El Escritorio muestra tu negocio de un vistazo: cifras de reservas, lo que aún 
 
 ![Escritorio de MHM Rentiva](/img/docs/screens/dashboard.webp)
 
-Los avisos de administración aparecen bajo el título de la página, como en todas las pantallas de Rentiva. Cuando un pago restante en línea requiere una decisión (una deuda impagada tras la recogida, una retención que ha caducado, un pago que llegó después de una cancelación, etc.), un aviso aquí cuenta las reservas y enlaza a ellas; consulta [Pago restante](../02-core-configuration/payments.md#remaining-payment). En un móvil, las tablas anchas como **Reservas recientes** se desplazan dentro de su propio cuadro en lugar de ensanchar la página.
+Los avisos de administración aparecen bajo el título de la página, como en todas las pantallas de MHM Rentiva. Los avisos propios de WordPress sobre actualizaciones, mantenimiento y versión de PHP también se muestran aquí (antes de la 6.6.0 estaban ocultos). Cuando un pago restante en línea requiere una decisión (una deuda impagada tras la recogida, una retención que ha caducado, un pago que llegó después de una cancelación, etc.), un aviso aquí cuenta las reservas y enlaza a ellas; consulta [Pago restante](../02-core-configuration/payments.md#remaining-payment). En un móvil, las tablas anchas como **Reservas recientes** se desplazan dentro de su propio cuadro en lugar de ensanchar la página.
 
 ---
 
@@ -45,7 +45,7 @@ Las reservas canceladas y reembolsadas ya no se cuentan en **Total de reservas**
 
 ## ⚡ Acciones rápidas
 
-Accesos directos a **Añadir nueva reserva**, **Todas las reservas**, **Añadir nuevo vehículo**, **Todos los vehículos**, **Ajustes**, **Clientes** y **Servicios adicionales**. Rentiva Pro añade accesos directos a sus propias pantallas (Informes, Vendedores, Mensajes, Exportar); cada uno aparece solo cuando tu licencia incluye esa funcionalidad.
+Accesos directos a **Añadir nueva reserva**, **Todas las reservas**, **Añadir nuevo vehículo**, **Todos los vehículos**, **Ajustes**, **Clientes** y **Servicios adicionales** (desde la 6.6.0, este último abre la pantalla de servicios adicionales). MHM Rentiva Pro añade accesos directos a sus propias pantallas (Informes, Vendedores, Mensajes, Exportar); cada uno aparece solo cuando tu licencia incluye esa funcionalidad.
 
 ---
 
@@ -63,6 +63,7 @@ Todos los cuadros del escritorio funcionan en Lite. Ningún cuadro está reserva
 ### Registro de cambios
 | Fecha | Versión | Nota |
 | :--- | :--- | :--- |
+| 14.12.2026 | 6.6.0 | Los avisos de actualización, mantenimiento y PHP de WordPress se muestran en las pantallas del plugin; el acceso directo a Servicios adicionales abre la pantalla de servicios adicionales. |
 | 02.12.2026 | 6.5.1 | El eje numérico del gráfico sigue el idioma del administrador. |
 | 01.12.2026 | 6.5.0 | Avisos bajo el título, avisos de pago restante, diseño para móvil. |
 | 18.11.2026 | 6.4.0 | Escritorio reescrito para la pantalla actual: tarjeta Valor de las reservas, las reservas canceladas ya no se cuentan, Pago pendiente incluye saldos de anticipos y reservas sin conexión impagadas, primero las reservas creadas más recientemente, eliminado el selector «Últimos 30 días». |

@@ -14,12 +14,12 @@ Die vollständige Aufteilung findest du unter [Editionen – Lite vs. Pro](/docs
 :::
 
 :::info Zweck
-Rentiva kann eine einzelne Vermietungswebsite in einen Marktplatz mit mehreren Anbietern verwandeln. Diese Seite erklärt den Marktplatz von beiden Seiten: was ein Anbieter im **Anbieterbereich** sieht und was du als Administrator auf dem Bildschirm **Anbieterverwaltung** erledigst.
+MHM Rentiva kann eine einzelne Vermietungswebsite in einen Marktplatz mit mehreren Anbietern verwandeln. Diese Seite erklärt den Marktplatz von beiden Seiten: was ein Anbieter im **Anbieterbereich** sieht und was du als Administrator auf dem Bildschirm **Anbieterverwaltung** erledigst.
 :::
 
 # 🤝 Anbieterverwaltung
 
-Die Anbieterverwaltung findest du unter **Rentiva > Anbieterverwaltung**. Die Seite ist eine Single-Page-App (React): Die unten beschriebenen Tabs laden, ohne dass die ganze Seite neu geladen wird.
+Die Anbieterverwaltung findest du unter **MHM Rentiva > Anbieterverwaltung**. Die Seite ist eine Single-Page-App (React): Die unten beschriebenen Tabs laden, ohne dass die ganze Seite neu geladen wird.
 
 ---
 
@@ -59,7 +59,7 @@ Tab **Ausstehende Bewerbungen**: Öffne eine Bewerbung, um sie zu lesen, die Dok
 
 ## 🖥️ Der Anbieterbereich (was der Anbieter sieht) {#vendor-panel}
 
-Der Anbieterbereich ist die Seite mit dem Namen **Anbieterbereich**. Rentiva legt sie selbst an; ihre Adresse ist standardmäßig `/satici-panel/`. Ein Anbieter erreicht sie über den Tab **Anbieterbereich** in „Mein Konto“. Nicht angemeldete Besucher werden zur Anmeldeseite weitergeleitet, und ein angemeldeter Kunde, der kein Anbieter ist, wird zum Bewerbungsformular geleitet (oder zu „Mein Konto“, solange Bewerbungen geschlossen sind). Ein Anbieter, dessen Bewerbung noch aussteht oder dessen Konto gesperrt ist, sieht statt der Abschnitte einen kurzen Hinweis. Auch du als Administrator kannst den Bereich öffnen; er zeigt dann keine Anbieterdaten an und weist darauf hin.
+Der Anbieterbereich ist die Seite mit dem Namen **Anbieterbereich**. MHM Rentiva legt sie selbst an; ihre Adresse ist standardmäßig `/satici-panel/`. Ein Anbieter erreicht sie über den Tab **Anbieterbereich** in „Mein Konto“. Nicht angemeldete Besucher werden zur Anmeldeseite weitergeleitet, und ein angemeldeter Kunde, der kein Anbieter ist, wird zum Bewerbungsformular geleitet (oder zu „Mein Konto“, solange Bewerbungen geschlossen sind). Ein Anbieter, dessen Bewerbung noch aussteht oder dessen Konto gesperrt ist, sieht statt der Abschnitte einen kurzen Hinweis. Auch du als Administrator kannst den Bereich öffnen; er zeigt dann keine Anbieterdaten an und weist darauf hin.
 
 ### Aufbau
 - **Kopfzeile:** der Name des Anbieters und eine Zusammenfassung wie `★ 4.8 · 214 reviews · 38 listings · 31 active` (oder *Noch keine Bewertungen*).
@@ -211,10 +211,20 @@ Der Tab **Ausgeschlossen** listet ausgeschlossene Konten auf: Konto, E-Mail, Dat
 ### IBAN-Anfragen und Provision
 **IBAN-Anfragen** listet die IBAN-Änderungen auf, die Anbieter beantragt haben (aktuelle IBAN maskiert, beantragte IBAN); gib jede frei oder lehne sie ab. Eine Zeile zeigt das Datum, an dem die E-Mail-Adresse des Anbieters zuletzt geändert wurde; hat sich die Anfrage geändert, während du entschieden hast, wird die Entscheidung abgelehnt und du entscheidest erneut. Der Tab **Provision** enthält den globalen Satz und die Volumenstaffeln: siehe [Provisionssätze](/docs/vendor/commission-rates).
 
+### Fahrzeuge von Anbietern auf Buchungsdokumenten {#vendor-documents}
+
+Seit MHM Rentiva Pro 6.8.0 (benötigt MHM Rentiva 6.6.0 oder neuer). Die Unternehmensangaben auf den Dokumenten einer Buchung sind die der Website (**Einstellungen > Buchungsverwaltung**). Bei einem Fahrzeug, das einem Anbieter gehört, ist das nur die halbe Wahrheit: Die Website hat die Miete vermittelt, und der Anbieter vermietet das Fahrzeug. Daher gilt bei einer Buchung für das Fahrzeug eines Anbieters:
+
+- **Hinweis für das Team.** Im Feld **Dokumente** der Buchung siehst du „Dieses Fahrzeug gehört einem Anbieter. Die Unternehmensangaben auf seinen Dokumenten sind die der Website.“.
+- **Überschrift.** Der Mietvertrag und die Übergabe- und Rückgabeprotokolle stellen deinem Block die Überschrift „Vermittlungsplattform“ voran.
+- **Fahrzeugeigentümer.** Die Dokumente ergänzen eine Zeile **Fahrzeugeigentümer** mit den Angaben des Anbieters, die beim Versiegeln des Dokuments übernommen werden, sodass jede Kopie (E-Mail, Ausdruck, Export personenbezogener Daten) sie trägt: der Name des Kontoinhabers (der Anzeigename, falls es keinen gibt), die Stadt und das Finanzamt mit einer 10-stelligen Steuernummer. Eine 11-stellige Nummer ist eine persönliche Ausweisnummer und wird nie gedruckt. Jede Angabe ist eine Zeile einfacher Text, höchstens 120 Zeichen.
+
+Die Angaben stammen aus dem Profil des Anbieters und sind seine eigene Erklärung; die Website überprüft sie nicht. Der Name des Kontoinhabers ist ein Auszahlungsfeld; hat ein Anbieter dort den Namen einer anderen Person eingetragen, wird dieser Name gedruckt. Prüfe die Angaben im Profil des Anbieters, bevor du Dokumente eines neuen Anbieters herausgibst. Das funktioniert auch, wenn die Pro-Lizenz abgelaufen ist, sodass das Fahrzeug eines Anbieters nie wie eines wirkt, das die Website selbst vermietet. Eine Website ohne Anbieter sieht keine Änderung. Siehe [Mietdokumente](../03-features-usage/rental-documents.md).
+
 ### Verwandte Bildschirme
-- **Rentiva > Auszahlungsanfragen**: Auszahlungen freigeben und ablehnen, siehe [Auszahlungsanfragen](/docs/vendor/payout-requests).
-- **Rentiva > Anbietermeldungen**: was Anbieter melden oder anfechten, siehe [Anbietermeldungen](../03-features-usage/vendor-reports.md).
-- **Rentiva > Einstellungen > Anbieter-Marktplatz**: Auszahlungen (**Alle Anbieter-Auszahlungen einfrieren**, **Mindestbetrag für Auszahlungen**), Regeln für Inserate und Rückzüge, Gewichtung des Zuverlässigkeitswerts, **Einstellgebühr**, **Anbietervereinbarung** und **Auszahlungsabrechnung**.
+- **MHM Rentiva > Auszahlungsanfragen**: Auszahlungen freigeben und ablehnen, siehe [Auszahlungsanfragen](/docs/vendor/payout-requests).
+- **MHM Rentiva > Anbietermeldungen**: was Anbieter melden oder anfechten, siehe [Anbietermeldungen](../03-features-usage/vendor-reports.md).
+- **MHM Rentiva > Einstellungen > Anbieter-Marktplatz**: Auszahlungen (**Alle Anbieter-Auszahlungen einfrieren**, **Mindestbetrag für Auszahlungen**), Regeln für Inserate und Rückzüge, Gewichtung des Zuverlässigkeitswerts, **Einstellgebühr**, **Anbietervereinbarung** und **Auszahlungsabrechnung**.
 
 :::note Verschlüsselungsschlüssel für IBANs und Ausweisdokumente
 IBANs und Ausweisdokumente werden verschlüsselt gespeichert. Für den stärksten Schutz füge `wp-config.php` einen eigenen Schlüssel hinzu. Solange keiner gesetzt ist, zeigt die Seite „Anbieterverwaltung“ einen Hinweis mit einer fertigen Zeile; kopiere diese Zeile einmalig in `wp-config.php` oberhalb von „That's all, stop editing!“. Entferne sie danach nicht: Damit gespeicherte Daten können ohne sie nicht gelesen werden, und ein anderer oder fehlender Schlüssel macht sie unlesbar. Verschiebe die Zeile zusammen mit den WordPress-Schlüsseln, wenn du die Website umziehst. **Verstanden, nicht mehr anzeigen** blendet den Hinweis für dich aus; der Hinweis bleibt unter **Werkzeuge > Website-Zustand** erhalten. Siehe [Sicherheit & Datenschutz](/docs/vendor/security-privacy).
@@ -331,7 +341,7 @@ Diese Regeln gelten für Fahrzeuge, die einem Anbieter gehören. Die eigenen Fah
 - **Provision wird für jede bezahlte Bestellung einer Buchung verbucht:** die Anzahlung, den Restbetrag und jede Preisänderung, jeweils als eigene Gutschrift, in dem Moment, in dem die Bestellung **In Bearbeitung** ist. Bei Nachnahme wird sie verbucht, wenn die Bestellung **Abgeschlossen** ist. Setzt du eine solche Bestellung von Abgeschlossen auf **In Bearbeitung** zurück, wird ihre Provision zurückgehalten (die Zahlung gilt als noch nicht eingegangen), und eine Bestellnotiz sagt, sie erst nach Zahlungseingang freizugeben. Wird die Bestellung erneut abgeschlossen, wird sie freigegeben.
 - **Ist eine Bestellung nicht mehr bezahlt** (storniert, angehalten, ausstehend oder fehlgeschlagen), ohne dass sie vollständig erstattet wurde, wird ihre Provision **zurückgehalten**: Sie verschwindet aus dem Guthaben des Anbieters, den ausstehenden Beträgen und den Auszahlungen und wird in den Kontobewegungen des Anbieters als **In Wartestellung** angezeigt. Ein Admin-Hinweis nennt die Bestellung und bietet **Provision freigeben**, **Bestellung erstatten** (in WooCommerce) oder **Bestellung öffnen** an. Eine vollständige Erstattung hebt die Zurückhaltung von selbst auf. Eine Buchung, die zusammen mit anderen Artikeln in einer Bestellung online bezahlt wurde, kann nicht gutgeschrieben werden; der Hinweis bietet dann **Ohne Provision schließen** an.
 - **Eine Buchung, für die bereits Geld gebunden ist, kann nicht zwischen den Fahrzeugen der Website und den Fahrzeugen eines Anbieters verschoben werden.** Innerhalb derselben Seite behält die Buchung ihre Bedingungen.
-  Ab Rentiva Pro 6.7.2 gilt dieselbe Regel für das Fahrzeug eines anderen Anbieters: Die Buchung lässt sich nur auf die übrigen Fahrzeuge desselben Anbieters verschieben.
+  Ab MHM Rentiva Pro 6.7.2 gilt dieselbe Regel für das Fahrzeug eines anderen Anbieters: Die Buchung lässt sich nur auf die übrigen Fahrzeuge desselben Anbieters verschieben.
 - **Provision wird auch bei abgelaufener Lizenz verbucht.** Solange Pro aktiv ist, werden Gutschriften, Erstattungen und Zurückhaltungen auch dann geschrieben, wenn die Lizenz abgelaufen ist oder verlängert wird; so sind die Einnahmen des Anbieters vollständig, wenn die Lizenz zurückkommt. Auszahlungen (Auszahlungsanträge, Abrechnungen, Freigabe des Guthabens, das Anbieter-Panel) benötigen weiterhin die Lizenz. Das Fahrzeug eines Anbieters zieht den Restbetrag weiter online ein. Bestellungen, die bezahlt werden, während Pro deaktiviert ist, werden nicht erfasst.
 
 Die Zahlen findest du unter [Auszahlungen & Hauptbuch](/docs/vendor/payouts-ledger) und [Provisionssätze](/docs/vendor/commission-rates).
@@ -345,14 +355,16 @@ Ein Anbieter sieht in „Mein Konto“ einen Tab **Anbieterbereich**; er öffnet
 ---
 
 ## Zusammenfassung des Abschnitts
-- Du verwaltest Bewerbungen, Anbieter, IBAN-Änderungen, Provision und Ausschlüsse auf einem Bildschirm, **Rentiva > Anbieterverwaltung**.
+- Du verwaltest Bewerbungen, Anbieter, IBAN-Änderungen, Provision und Ausschlüsse auf einem Bildschirm, **MHM Rentiva > Anbieterverwaltung**.
 - Anbieter arbeiten im Anbieterbereich: Übersicht, Inserate, Buchungen, Einnahmen und Auszahlungen, Bewertungen, Vertrauenswert, Nachrichten und Profil.
 - Verwarnungen, Sperrung und **Kündigen und ausschließen** sind deine Werkzeuge gegen Regelverstöße; der Anbieter sieht die Verwarnungen im Bereich.
 - Provision wird pro bezahlter Bestellung verbucht und zurückgehalten, wenn eine Bestellung nicht mehr bezahlt ist.
+- Dokumente für das Fahrzeug eines Anbieters nennen die Website als Vermittlungsplattform und drucken den Anbieter als Fahrzeugeigentümer.
 
 ## Änderungsprotokoll
 | Datum | Version | Hinweis |
 | :--- | :--- | :--- |
+| 13.12.2026 | Pro 6.8.0 | Buchungsdokumente für das Fahrzeug eines Anbieters nennen die Website als Vermittlungsplattform und drucken die Angaben des Anbieters als Fahrzeugeigentümer. |
 | 03.12.2026 | Pro 6.7.2 | Provision wird auch bei abgelaufener Lizenz verbucht; eine auf In Bearbeitung zurückgesetzte Nachnahme-Bestellung wird zurückgehalten; eine bezahlte Buchung bleibt bei ihrem Anbieter; ausstehende Provision wird 7 Tage nach der Zahlung freigegeben. |
 | 02.12.2026 | Pro 6.7.1 | Die Freigabe vergibt die Profiladresse; die Anbieterrolle bleibt beim Speichern des Profils erhalten; Spalte Status und Zeit der Vereinbarung lokalisiert. |
 | 01.12.2026 | Pro 6.7.0 | Neu aufgebauter Anbieterbereich (Übersicht, Inserate, Buchungen, Einnahmen und Auszahlungen, Vertrauenswert, Nachrichten, Profil), Website-Verwarnungen, „Kündigen und ausschließen“ und der Tab „Ausgeschlossen“, Regeln für Sperren/Reaktivieren, Restbetrag bei Anbieterfahrzeugen immer online, zurückgehaltene Provision. |

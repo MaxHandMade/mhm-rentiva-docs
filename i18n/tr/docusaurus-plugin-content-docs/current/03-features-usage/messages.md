@@ -12,10 +12,10 @@ Lite sürümünün parçası değildir; Lite'ın yanına kurulu Pro ve geçerli 
 Tam ayrım için: [Sürümler — Lite ve Pro farkı](/docs/). Pro'yu edinmek için: [wpalemi.com/rentiva](https://wpalemi.com/rentiva/).
 :::
 
-Mesajlar; müşterileriniz, bayileriniz ve sizin aranızdaki yazışmalardır. Müşteri **Hesabım > Mesajlar** sayfasından, bayi bayi panelinin **Mesajlar** sekmesinden yazar; her şeyi **Rentiva > Mesajlar** altında okur ve yanıtlarsınız. Menü öğesindeki sayı kaç yazışmanın okunmadığını gösterir.
+Mesajlar; müşterileriniz, bayileriniz ve sizin aranızdaki yazışmalardır. Müşteri **Hesabım > Mesajlar** sayfasından, bayi bayi panelinin **Mesajlar** sekmesinden yazar; her şeyi **MHM Rentiva > Mesajlar** altında okur ve yanıtlarsınız. Menü öğesindeki sayı kaç yazışmanın okunmadığını gösterir.
 
 :::note İletişim formundan gelen mesajlar
-Ziyaretçilerin sitenizdeki [iletişim formu](./shortcodes/contact.md) üzerinden gönderdiği mesajlar ayrı bir listedir: **Rentiva > İletişim iletileri**. Seçilen rezervasyon mesajda görünür, tür süzgeci formdaki türlerle aynıdır; formun spam koruması ve **Spam** süzgeci de orada bulunur. Bu sayfa, giriş yapmış müşteri ve bayilerin yazışmalarını anlatır.
+Ziyaretçilerin sitenizdeki [iletişim formu](./shortcodes/contact.md) üzerinden gönderdiği mesajlar ayrı bir listedir: **MHM Rentiva > İletişim iletileri**. Seçilen rezervasyon mesajda görünür, tür süzgeci formdaki türlerle aynıdır; formun spam koruması ve **Spam** süzgeci de orada bulunur. Bu sayfa, giriş yapmış müşteri ve bayilerin yazışmalarını anlatır.
 :::
 
 ---
@@ -28,7 +28,7 @@ Müşteri kime yazacağını seçmez; bunu site belirler:
 - **Sitenin kendi aracı** hakkındaki soru ve **genel sorular** size gelir.
 - Bir **rezervasyon** hakkındaki soru, kiralanan aracın bayisine; araç sitenin kendisine aitse size gider.
 
-Bütün soruların size gelmesini isterseniz: **Rentiva > Mesajlar** sayfasında **Mesaj ayarları**'nı açın, **Müşteri soruları** sekmesinde **Site yönetimine**'yi seçin. Bkz. [Mesaj Ayarları](../02-core-configuration/message-settings.md#customer-questions). Bayi pazar yeri kapalıysa bütün sorular size gelir.
+Bütün soruların size gelmesini isterseniz: **MHM Rentiva > Mesajlar** sayfasında **Mesaj ayarları**'nı açın, **Müşteri soruları** sekmesinde **Site yönetimine**'yi seçin. Bkz. [Mesaj Ayarları](../02-core-configuration/message-settings.md#customer-questions). Bayi pazar yeri kapalıysa bütün sorular size gelir.
 
 Mesajlaşmayı daha önce kullanan bir site güncellenince bir bildirim, müşteri sorularının artık bayiye gittiğini bir kez söyler; **Ayarla** ayara götürür, **Kapat** bildirimi kapatır.
 
@@ -84,6 +84,18 @@ Bir müşterinin bayiye yazdığı mesaj 24 saattir yanıtsız kalırsa site, o 
 
 ---
 
+## Bir rezervasyonla ilgili yazışmalar ve ayarladığınız saklama süresi {#retention}
+
+MHM Rentiva Pro 6.8.0'dan beri (MHM Rentiva 6.6.0 veya daha yenisini gerektirir). Rezervasyon belgeleri için bir saklama süresi belirlediyseniz (bkz. [Rezervasyon Yönetimi (Ayarlar)](../02-core-configuration/booking-settings.md) ve [Kiralama Belgeleri](./rental-documents.md)), o süre boyunca tutulan bir rezervasyon yazışmalarını da tutar. Bir yazışmanın ilk mesajı ya da herhangi bir yanıtı o rezervasyonla ilgiliyse yazışma rezervasyona bağlı sayılır.
+
+- **Kişisel veri silme.** Yazışma silinmez. Silme sonucu "N mesaj dizisi, bağlı rezervasyonun saklama süresi bitene kadar tutulur." der. Bu bir başarısızlık değildir; çeyrek saat sonra yeniden çalıştıracak bir şey yoktur. Süre bittiğinde ya da bir yönetici rezervasyondaki kilidi kaldırdığında yeni bir silme isteği yazışmayı siler.
+- **Rezervasyon denetlenemiyorsa** (örneğin rezervasyon o anda okunamadıysa) yazışma yine silinmez ve sonuç "rezervasyonu denetlenemedi" nedenini söyler. Silmeyi daha sonra yeniden çalıştırın.
+- **WordPress'in otomatik çöp boşaltması.** Çöpteki bir yazışma (ya da yanıtlarından biri), rezervasyonu tutulduğu sürece 30 gün sonra silinmek yerine orada kalır. Süre bittiğinde ya da kilit kaldırıldığında silinir.
+- **Kalıcı olarak sil.** Bir yazışmayı elle **Kalıcı olarak sil** ile silmek bilinçli bir işlemdir ve engellenmez.
+- **Daha eski bir MHM Rentiva ile** (6.6.0'dan önce) saklama kilidi yoktur; yazışmalar eskisi gibi silinir.
+
+---
+
 ## Müşteri ve bayi neler görür
 
 - **Müşteriler:** **Hesabım > Mesajlar** sayfası yazışma listesini ve açık yazışmayı yan yana gösterir (telefonda birer birer), bir **Yeni mesaj** düğmesi ve **Tümü**, **Bayiler** ve **Site yönetimi** süzgeçleri vardır. Bir yazışmanın içinde müşteri yanıt yazabilir, **Yöneticiye bildir** ile bildirebilir ve konuşmayı kapatabilir. Bkz. [Hesap mesajları](./shortcodes/messages.md).
@@ -109,19 +121,21 @@ Aynı araç ya da rezervasyon hakkındaki ikinci soru açık yazışmaya eklenir
 - Bir bildirim her seferinde size gelir.
 - 24 saatlik hatırlatma bayiye ve size gider.
 
-Bu e-postaların metnini **Rentiva > Ayarlar > Bildirim şablonları** altında düzenleyebilirsiniz; bkz. [Bildirim Şablonları](../02-core-configuration/notification-templates.md).
+Bu e-postaların metnini **MHM Rentiva > Ayarlar > Bildirim şablonları** altında düzenleyebilirsiniz; bkz. [Bildirim Şablonları](../02-core-configuration/notification-templates.md).
 
 ---
 
 ### Bölüm Özeti
-- Müşteri ve bayiler Hesabım ile bayi panelinden yazar; her şeyi **Rentiva > Mesajlar** altında okursunuz.
+- Müşteri ve bayiler Hesabım ile bayi panelinden yazar; her şeyi **MHM Rentiva > Mesajlar** altında okursunuz.
 - Müşteri sorularının nereye gideceğini **Mesaj ayarları > Müşteri soruları** ile seçin.
 - İletişim bilgileri rezervasyon onaylanana kadar gizli kalır; bayiyi yazışmanın içinden uyarabilirsiniz.
 - Bir müşteri saatte 5 yeni yazışma açabilir ve 30 mesaj gönderebilir.
+- Ayarladığınız saklama süresi boyunca tutulan bir rezervasyonla ilgili yazışma, kişisel veri silmede ve çöpte de rezervasyonla birlikte tutulur (Pro 6.8.0).
 
 ### Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
+| 13.12.2026 | Pro 6.8.0 | Ayarladığınız saklama süresi boyunca tutulan bir rezervasyonla ilgili yazışmalar, kişisel veri silmede ve otomatik çöp boşaltmada tutulur. |
 | 01.12.2026 | Pro 6.7.0 | Müşteri ve bayi mesaj ekranları, altı yönetici kutusu, soru yönlendirme, bildirimler, uyarılar, sınırlar ve 24 saatlik hatırlatma. |
 | 11.05.2026 | 4.48.0 | Mesaj tablosu için mobil yığılmış düzen (≤782px). |
 | 11.05.2026 | 4.40.0 | Mesajlar ekranının tam React SPA geçişi. |

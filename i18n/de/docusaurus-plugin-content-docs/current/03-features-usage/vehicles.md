@@ -72,7 +72,7 @@ MHM Rentiva Pro unterstützt zusätzlich zur Standardvermietung VIP-Transfers. K
 ## Galerie- und Bildverwaltung
 
 - **Fahrzeugbild:** Das Hauptprofilfoto, das in den Suchergebnissen angezeigt wird.
-- **Fahrzeuggalerie:** Bis zu 10 Fotos, die Innen- und Außendetails des Fahrzeugs zeigen.
+- **Fahrzeuggalerie:** Standardmäßig bis zu 50 Fotos, die Innen- und Außendetails des Fahrzeugs zeigen. Das Galerie-Feld nennt das tatsächliche Limit (seit 6.6.0; vorher stand dort 10).
 
 ---
 
@@ -126,7 +126,7 @@ Du kannst ein Fahrzeug über die Zeilenaktion, die Mehrfachaktion oder die Bearb
 
 ## Admin-Bereich des AssetManagers
 
-Seit v4.22.0 läuft `AssetManager::enqueue_admin_assets()` nur noch auf Rentiva-Adminseiten (abgesichert durch `is_rentiva_admin_page()`). In v4.22.1 wurden außerdem die Inhaltstypen `mhmrentiva_vehicle`, `mhmrentiva_booking` und `mhmrentiva_addon` in diese Absicherung aufgenommen. So wird sichergestellt, dass CSS-Variablen (`css-variables.css`) korrekt geladen werden und die KPI-Karten nicht fehlerhaft dargestellt werden.
+Seit v4.22.0 läuft `AssetManager::enqueue_admin_assets()` nur noch auf MHM-Rentiva-Adminseiten (abgesichert durch `is_rentiva_admin_page()`). In v4.22.1 wurden außerdem die Inhaltstypen `mhmrentiva_vehicle`, `mhmrentiva_booking` und `mhmrentiva_addon` in diese Absicherung aufgenommen. So wird sichergestellt, dass CSS-Variablen (`css-variables.css`) korrekt geladen werden und die KPI-Karten nicht fehlerhaft dargestellt werden.
 
 ---
 
@@ -139,6 +139,7 @@ Seit v4.22.0 läuft `AssetManager::enqueue_admin_assets()` nur noch auf Rentiva-
 ### Änderungsprotokoll
 | Datum | Version | Hinweis |
 | :--- | :--- | :--- |
+| 14.12.2026 | 6.6.0 | Das Galerie-Feld nennt das tatsächliche Limit von 50 Bildern. |
 | 02.12.2026 | 6.5.1 | Die Kalenderansicht sortiert die Fahrzeuge nach ihrer nächsten bevorstehenden Abholung. |
 | 01.12.2026 | 6.5.0 | Kalender für blockierte Termine zeigt auf einem Desktop zwei Monate; Hinweise zu den Spalten der Fahrzeugliste. |
 | 18.11.2026 | 6.4.0 | Karten und Spalten der Fahrzeugliste, neues Layout der Fahrzeug-Bearbeitungsseite, Box „Blockierte Termine“ und Papierkorb-Warnung mit „Fahrzeug wiederherstellen“ dokumentiert. |

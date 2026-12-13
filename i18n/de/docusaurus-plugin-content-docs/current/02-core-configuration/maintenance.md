@@ -23,7 +23,7 @@ Das Panel bietet sechs Buttons, die du mit einem einzigen Klick ausführen kanns
 5.  **Optimize Tables:** Gibt ungenutzten Speicher (Overhead) in MySQL-Tabellen frei und aktualisiert die Indizes.
 6.  **Purge Old Logs:** Löscht Protokolle und Warteschlangeneinträge, die älter als 30 Tage sind, dauerhaft.
 
-**Ungültige Meta-Schlüssel** werden direkt im Bericht bereinigt: Nach einer Analyse zeigt die Zeile *Invalid Meta Keys* einen Button **Bereinigen** an, sofern es etwas zu entfernen gibt. Seit 6.1.5 lässt diese Bereinigung Schlüssel unter `_mhmcs_` unangetastet – sie gehören zu MHM Currency Switcher (die festen Preise jedes Produkts und, wenn Bestellungen als Beiträge gespeichert werden, die bei jeder Bestellung erfasste Währung und der Wechselkurs), nicht zu Rentiva.
+**Ungültige Meta-Schlüssel** werden direkt im Bericht bereinigt: Nach einer Analyse zeigt die Zeile *Invalid Meta Keys* einen Button **Bereinigen** an, sofern es etwas zu entfernen gibt. Seit 6.1.5 lässt diese Bereinigung Schlüssel unter `_mhmcs_` unangetastet – sie gehören zu MHM Currency Switcher (die festen Preise jedes Produkts und, wenn Bestellungen als Beiträge gespeichert werden, die bei jeder Bestellung erfasste Währung und der Wechselkurs), nicht zu MHM Rentiva.
 
 :::info Kein Backup, keine Löschung (6.1.5)
 Die Bereinigungen von ungültigen Metadaten, verwaisten Metadaten und alten Protokollen kopieren die zu entfernenden Daten zuerst in eine Backup-Tabelle. Kann diese Backup-Tabelle nicht erstellt oder befüllt werden, **löscht die Bereinigung nichts**, nennt dir den Grund und entfernt die Backup-Tabelle, die sie nicht befüllen konnte. Die Backups jedes Durchlaufs werden unter **Inkrementelle Bereinigungs-Backups** aufgelistet.
@@ -83,7 +83,7 @@ Das Provisionsbuch, die Provisionsrichtlinie, die Anbieterberichte, die Hintergr
 :::
 
 :::caution
-Die Deinstallation kann nicht rückgängig gemacht werden. Fahrzeug-, Buchungs- und Transferdaten werden dauerhaft gelöscht.
+Die Deinstallation kann nicht rückgängig gemacht werden. Fahrzeug-, Buchungs- und Transferdaten werden dauerhaft gelöscht. Die Ausnahme ist eine Buchung, die unter der von dir festgelegten Aufbewahrungsfrist steht (siehe [Mietdokumente](../03-features-usage/rental-documents.md)): Sie bleibt mit ihren Unterlagen erhalten, und der Deinstallationsbericht nennt dir, wie viele aufbewahrt wurden.
 
 **Kundenkonten bleiben erhalten.** Kunden sind WordPress-Benutzer, und das Deinstallationsprogramm löscht weder Benutzer noch deren Profildaten – nur die Buchungen, die auf sie verwiesen haben.
 :::

@@ -70,7 +70,7 @@ The **Handover and return** box has the **Handover** and **Return** tabs. It wor
 
 **Delivery.** Choose e-mail, a printed copy, or both. On the printed way the agreement, the addendum and the record print on one page, and **Mark the printed agreement and record as handed over** records them together. Until delivery is confirmed the box shows "Sealed, not given to the renter yet", with **Send by e-mail** and **Print**.
 
-**Corrections.** A record that was given cannot be edited. **Make a correction** opens a new version; the reasons of the earlier version carry over, and the earlier version stays valid until the new one is issued. A cancelled or refunded booking cannot get a new record.
+**Corrections.** A record that was given cannot be edited. **Make a correction (opens version N)** opens a new version; the reasons of the earlier version carry over, and the earlier version stays valid until the new one is issued. A cancelled or refunded booking cannot get a new record.
 
 The e-mail templates are **Vehicle Handover Record (Customer)** and **Vehicle Return Record (Customer)**; they carry the objection channel you set as the breakdown and accident contact.
 

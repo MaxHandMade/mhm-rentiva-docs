@@ -72,7 +72,7 @@ MHM Rentiva Pro, klasik kiralamanın dışında VIP Transfer operasyonlarını d
 ## Galeri ve Görsel Yönetimi
 
 - **Araç Görseli:** Arama sonuçlarında görünecek ana profil fotoğrafı.
-- **Araç Galerisi:** Aracın iç ve dış detaylarını gösteren maksimum 10 adet fotoğraf.
+- **Araç Galerisi:** Aracın iç ve dış detaylarını gösteren, varsayılan olarak en fazla 50 fotoğraf. Galeri kutusu gerçek sınırı belirtir (6.6.0'dan beri; eskiden 10 yazıyordu).
 
 ---
 
@@ -124,7 +124,7 @@ Aracı satır eyleminden, toplu işlemden ya da düzenleme ekranından çöpe at
 
 ## ⚡ AssetManager Yönetici Kapsamı
 
-v4.22.0 itibarıyla `AssetManager::enqueue_admin_assets()` yalnızca Rentiva yönetici sayfalarında çalışır (`is_rentiva_admin_page()` koruması). v4.22.1 ile `mhmrentiva_vehicle`, `mhmrentiva_booking` ve `mhmrentiva_addon` yazı türleri de bu korumaya eklenmiştir. Bu sayede CSS değişkenleri (`css-variables.css`) doğru şekilde yüklenir ve KPI kartları bozulmaz.
+v4.22.0 itibarıyla `AssetManager::enqueue_admin_assets()` yalnızca MHM Rentiva yönetici sayfalarında çalışır (`is_rentiva_admin_page()` koruması). v4.22.1 ile `mhmrentiva_vehicle`, `mhmrentiva_booking` ve `mhmrentiva_addon` yazı türleri de bu korumaya eklenmiştir. Bu sayede CSS değişkenleri (`css-variables.css`) doğru şekilde yüklenir ve KPI kartları bozulmaz.
 
 ---
 
@@ -138,6 +138,7 @@ v4.22.0 itibarıyla `AssetManager::enqueue_admin_assets()` yalnızca Rentiva yö
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
 | 02.12.2026 | 6.5.1 | Takvim görünümü araçları en yakın yaklaşan teslim alma tarihine göre sıralar. |
+| 14.12.2026 | 6.6.0 | Galeri kutusu 50 görsellik gerçek sınırı belirtir. |
 | 01.12.2026 | 6.5.0 | Kapalı tarihler takvimi masaüstünde iki ay gösterir; araç listesi sütun notları. |
 | 18.11.2026 | 6.4.0 | Araç listesi kartları ve sütunları, yeni araç düzenleme ekranı, Kapalı tarihler kutusu ile çöp uyarısı ve Aracı geri yükle belgelendi. |
 | 29.06.2026 | 4.61.0 | "Ekleyen" (bayi/operatör) araç-listesi sütunu ve Aylık Rezervasyon Takvimi'nden hızlı gün kapatma belgelendi. |

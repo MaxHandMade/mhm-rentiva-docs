@@ -8,7 +8,7 @@ sidebar_position: 10
 ![Version](https://img.shields.io/github/v/release/MaxHandMade/mhm-rentiva?style=flat-square&label=version&color=blue) ![Docs](https://img.shields.io/badge/docs-premium_standard-0f766e?style=flat-square) ![Updated](https://img.shields.io/github/release-date/MaxHandMade/mhm-rentiva?style=flat-square&label=last%20updated&color=orange)
 
 :::info Amaç
-Rentiva, karmaşık iş mantığını (Business Logic) yönetmek için standart WordPress tablolarını Custom Post Type (CPT) mimarisiyle genişletir.
+MHM Rentiva, karmaşık iş mantığını (Business Logic) yönetmek için standart WordPress tablolarını Custom Post Type (CPT) mimarisiyle genişletir.
 :::
 
 # 🗄️ Kayıt Türleri
@@ -55,6 +55,28 @@ Eklenti, asagidaki CPT'ler ile çalışır:
 
 ---
 
+### 6.6.0'dan beri rezervasyon kaydı meta alanları
+
+Rezervasyon belgeleri, saklama kilidi ve ödeme süresi bu meta anahtarlarını bir `mhmrentiva_booking` yazısında saklar. Belgeleri ham satırlardan değil eklentinin kendi sınıfları üzerinden okuyun: bir belge, sha256 özeti olan mühürlü, kanonik bir JSON zarfıdır.
+
+| Meta anahtarı | İçeriği |
+| :--- | :--- |
+| `_mhmrentiva_legal_doc` | Satır başına bir mühürlü belge (kiralama sözleşmesi, ek, teslim ya da iade tutanağı): JSON zarfı ve sha256 özeti. Düzeltme yeni bir satırdır; düzeltilen satır kalır. Düzenlenemez. |
+| `_mhmrentiva_legal_delivery` | Bir belgenin kiracıya her teslimi için bir satır (e-posta, basılı nüsha, başarısız, test modu). |
+| `_mhmrentiva_handover_pickup_delivered_at` | Kiracının bir teslim tutanağını ilk aldığı an. |
+| `_mhmrentiva_handover_return_delivered_at` | Kiracının bir iade tutanağını ilk aldığı an. |
+| `_mhmrentiva_agreement_seal_failed` | Kabul edilen kiralama sözleşmesinin başarısız bir mühürlenmesi: ne zaman ve hata kodu. Başarılı bir mühürlemeyle silinir. |
+| `_mhmrentiva_prepayment_notice` | Ön ödeme bildiriminin her gösterimi için bir satır (nerede, metin sürümü, tutar, para birimi, kip, onay, sayfanın bildirimi gerçekten gösterip göstermediği). |
+| `_mhmrentiva_legal_lock_started_at` | Saklama kilidinin rezervasyonda başladığı an. |
+| `_mhmrentiva_legal_retain_until` | Rezervasyonun tutulduğu tarih (ayarladığınız saklama süresi, son belgeden sayılır). |
+| `_mhmrentiva_legal_unlock` | Kilidin her kaldırılışı için bir satır: yönetici, zaman ve gerekçe. |
+| `_mhmrentiva_privacy_retained_at` | Bir kişisel veri silme işleminin rezervasyonu en son ne zaman tuttuğu; böylece çok sayıda tutulan rezervasyon üzerindeki bir çalıştırma ilerler. |
+| `_mhmrentiva_payment_window_minutes` | Rezervasyonun yapıldığı ödeme süresi; böylece ayarın sonradan değişmesi onu değiştirmez. |
+
+Bir rezervasyonun tutulup tutulmadığını sormak için `LegalLock::is_locked( $booking_id )` kullanın; `mhmrentiva_legal_lock_allows_delete` süzgeci birini serbest bırakabilir. Bkz. [Kancalar ve Süzgeçler](./core/hooks-and-filters.md).
+
+---
+
 ## 5. Vendor Marketplace Kayıt Turleri (Pro)
 
 ### `mhmrentiva_vendor_app` (Vendor Başvurulari)
@@ -74,6 +96,7 @@ Vendor marketplace kapsaminda satici başvurularini yonetir.
 ## Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 |---|---|---|
+| 13.12.2026 | 6.6.0 | Belgelerin, saklama kilidinin ve ödeme süresinin rezervasyon kaydı meta alanları eklendi. |
 | 27.03.2026 | 4.23.0 | `mhmrentiva_addon` ve `mhmrentiva_vendor_app` CPT'leri, vendor marketplace detaylari eklendi. |
 | 19.03.2026 | 4.21.2 | mhmrentiva_payout, mhmrentiva_message ve LogRetention detaylari eklendi. |
 

@@ -14,12 +14,12 @@ Tam ayrım için: [Sürümler — Lite ve Pro farkı](/docs/). Pro'yu edinmek i�
 :::
 
 :::info Amaç
-Rentiva, tek bir kiralama sitesini çok bayili bir pazar yerine dönüştürebilir. Bu sayfa pazar yerini iki taraftan anlatır: bayinin **bayi panelinde** gördükleri ve yönetici olarak **Bayi Yönetimi** ekranında yaptıklarınız.
+MHM Rentiva, tek bir kiralama sitesini çok bayili bir pazar yerine dönüştürebilir. Bu sayfa pazar yerini iki taraftan anlatır: bayinin **bayi panelinde** gördükleri ve yönetici olarak **Bayi Yönetimi** ekranında yaptıklarınız.
 :::
 
 # 🤝 Bayi Yönetimi
 
-Bayi Yönetimi **Rentiva > Bayi Yönetimi** altındadır. Sayfa tek sayfalık bir uygulamadır (React): aşağıdaki sekmeler sayfa yenilenmeden açılır.
+Bayi Yönetimi **MHM Rentiva > Bayi Yönetimi** altındadır. Sayfa tek sayfalık bir uygulamadır (React): aşağıdaki sekmeler sayfa yenilenmeden açılır.
 
 ---
 
@@ -59,7 +59,7 @@ Başvuru verileri `mhmrentiva_vendor_app` kayıtları olarak saklanır: `Bekleme
 
 ## 🖥️ Bayi paneli (bayinin gördükleri) {#vendor-panel}
 
-Bayi paneli **Bayi Paneli** adlı sayfadır. Rentiva bu sayfayı kendisi oluşturur; adresi varsayılan olarak `/satici-panel/` olur. Bayi panele Hesabım'daki **Bayi Paneli** sekmesinden ulaşır. Giriş yapmamış ziyaretçi giriş sayfasına, bayi olmayan giriş yapmış müşteri başvuru formuna (başvurular kapalıyken Hesabım'a) yönlendirilir. Başvurusu beklemede olan ya da hesabı askıya alınmış bayi, bölümler yerine kısa bir not görür. Yönetici olarak siz de paneli açabilirsiniz; panel bayi verisi göstermez ve bunu söyler.
+Bayi paneli **Bayi Paneli** adlı sayfadır. MHM Rentiva bu sayfayı kendisi oluşturur; adresi varsayılan olarak `/satici-panel/` olur. Bayi panele Hesabım'daki **Bayi Paneli** sekmesinden ulaşır. Giriş yapmamış ziyaretçi giriş sayfasına, bayi olmayan giriş yapmış müşteri başvuru formuna (başvurular kapalıyken Hesabım'a) yönlendirilir. Başvurusu beklemede olan ya da hesabı askıya alınmış bayi, bölümler yerine kısa bir not görür. Yönetici olarak siz de paneli açabilirsiniz; panel bayi verisi göstermez ve bunu söyler.
 
 ### Yerleşim
 - **Üst satır:** bayinin adı ve `★ 4,8 · 214 değerlendirme · 38 ilan · 31 aktif` gibi bir özet (değerlendirme yoksa *Henüz değerlendirme yok*).
@@ -211,10 +211,20 @@ Yapılmış rezervasyonlar sürer; onları müşterilerle siz çözersiniz. Hesa
 - REST (`mhm-rentiva/v1` ad alanı, yalnız yöneticiler): `GET` ve `POST /vendors/vendors/{id}/warnings` uyarıları listeler ve uyarı verir; `POST /vendors/vendors/{id}/warnings/{warning_id}/revoke` bir uyarıyı geri alır.
 - `mhmrentiva_vendor_warned( int $vendor_id, array $warning )` eylemi uyarı kaydedildikten sonra çalışır (bayi e-postası bunu dinler).
 
+### Rezervasyon belgelerinde bayi araçları {#vendor-documents}
+
+MHM Rentiva Pro 6.8.0'dan beri (MHM Rentiva 6.6.0 veya daha yenisini gerektirir). Bir rezervasyonun belgelerindeki işletme bilgileri sitenin kendi bilgileridir (**Ayarlar > Rezervasyon yönetimi**). Bir bayinin sahibi olduğu araç için bu, gerçeğin yalnızca yarısıdır: kiralamaya site aracılık etti, aracı ise bayi kiraya veriyor. Bu yüzden bir bayinin aracının rezervasyonunda:
+
+- **Personel uyarısı.** Rezervasyonun **Belgeler** kutusunda "Bu araç bir bayiye ait. Belgelerindeki işletme bilgileri sitenin kendi bilgileridir." yazısını görürsünüz.
+- **Başlık.** Kiralama sözleşmesi ile teslim ve iade tutanakları sizin bloğunuzu "Aracı platform" başlığıyla açar.
+- **Araç sahibi.** Belgeler, bayinin bilgilerini taşıyan bir **Araç sahibi** satırı ekler; bilgiler belge mühürlenirken alınır, böylece her nüsha (e-posta, basılı çıktı, kişisel veri dışa aktarımı) onları taşır: hesap sahibi adı (yoksa görünen ad), şehir ve 10 haneli vergi numarasıyla vergi dairesi. 11 haneli numara kişisel kimlik numarasıdır ve hiçbir zaman yazdırılmaz. Her kalem düz metinden tek satırdır ve en fazla 120 karakterdir.
+
+Bilgiler bayinin profilinden gelir ve bayinin kendi beyanıdır; site bunları doğrulamaz. Hesap sahibi adı bir ödeme alanıdır; bu yüzden bir bayi oraya başkasının adını yazdıysa o ad yazdırılır. Yeni bir bayinin belgelerini vermeden önce bilgileri bayinin profilinde kontrol edin. Bu, Pro lisansı bitmiş olsa da çalışır; böylece bir bayinin aracı hiçbir zaman sitenin kendi kiraya verdiği araç gibi görünmez. Bayisiz bir site değişiklik görmez. Bkz. [Kiralama Belgeleri](../03-features-usage/rental-documents.md).
+
 ### İlgili ekranlar
-- **Rentiva > Bayi Ödeme Talepleri**: ödemeleri onaylama ve reddetme, bkz. [Ödeme Talepleri](/docs/vendor/payout-requests).
-- **Rentiva > Bayi Raporları**: bayilerin bildirdikleri ve itirazları, bkz. [Bayi Raporları](../03-features-usage/vendor-reports.md).
-- **Rentiva > Ayarlar > Bayi Pazar Yeri**: ödemeler (**Tüm bayi ödemelerini dondur**, **Minimum Ödeme Tutarı**), ilan ve geri çekme kuralları, güvenilirlik skoru ağırlıkları, **İlan Ücreti**, **Bayi Sözleşmesi** ve **Hakediş Makbuzu**.
+- **MHM Rentiva > Bayi Ödeme Talepleri**: ödemeleri onaylama ve reddetme, bkz. [Ödeme Talepleri](/docs/vendor/payout-requests).
+- **MHM Rentiva > Bayi Raporları**: bayilerin bildirdikleri ve itirazları, bkz. [Bayi Raporları](../03-features-usage/vendor-reports.md).
+- **MHM Rentiva > Ayarlar > Bayi Pazar Yeri**: ödemeler (**Tüm bayi ödemelerini dondur**, **Minimum Ödeme Tutarı**), ilan ve geri çekme kuralları, güvenilirlik skoru ağırlıkları, **İlan Ücreti**, **Bayi Sözleşmesi** ve **Hakediş Makbuzu**.
 
 :::note IBAN ve kimlik belgeleri için şifreleme anahtarı
 IBAN'lar ve kimlik belgeleri şifreli saklanır. En güçlü koruma için `wp-config.php` dosyasına kendi anahtarınızı ekleyin. Anahtar tanımlı değilken Bayi Yönetimi sayfası hazır bir satırla bir uyarı gösterir; satırı bir kez, "That's all, stop editing!" satırının üstüne `wp-config.php` içine kopyalayın. Sonra silmeyin: bu anahtarla kaydedilen veri anahtarsız okunamaz, farklı ya da kayıp anahtar veriyi okunamaz bırakır. Siteyi taşırken satırı WordPress anahtarlarıyla birlikte taşıyın. **Anladım, bunu bir daha gösterme** uyarıyı sizin için gizler; öneri **Araçlar > Site Sağlığı** altında kalır. Bkz. [Güvenlik ve Gizlilik](/docs/vendor/security-privacy).
@@ -331,7 +341,7 @@ Bu kurallar bir bayiye ait araçlar için geçerlidir. Sitenin kendi araçları 
 - **Komisyon rezervasyonun ödenen her siparişi için yazılır:** kapora, kalan tutar ve fiyat değişikliği; her biri ayrı bir kredi olarak, sipariş **İşleniyor** durumuna geçtiği anda. Kapıda ödeme sipariş **Tamamlandı** olunca yazılır. Böyle bir siparişi Tamamlandı'dan **İşleniyor**'a geri alırsanız komisyonu bekletilir (ödeme henüz alınmamış sayılır) ve sipariş notu komisyonu yalnızca ödeme alındıktan sonra serbest bırakmanızı söyler. Sipariş yeniden tamamlanınca komisyon kendiliğinden serbest kalır.
 - **Bir sipariş ödenmiş olmaktan çıkarsa** (iptal, beklemede, bekleyen ya da başarısız) ve tam iade yoksa komisyonu **askıda tutulur**: bayinin bakiyesinden, bekleyen tutarlardan ve ödemelerden çıkar, bayinin hesap hareketlerinde **Beklemede** görünür. Yönetici bildirimi siparişi anar ve **Komisyonu serbest bırak**, **Siparişi iade et** (WooCommerce'te) ya da **Siparişi aç** seçeneklerini sunar. Tam iade, askıyı kendiliğinden kaldırır. Çevrimiçi ödenen bir rezervasyonun başka ürünlerle aynı siparişte olması kredi yazmayı engeller; bildirim bu durumda **Komisyonsuz kapat** seçeneğini sunar.
 - **Parası ödenmiş ya da ödemesi sürmekte olan rezervasyon, sitenin araçları ile bayi araçları arasında taşınamaz.** Aynı tarafta kalırsa rezervasyon koşullarını korur.
-  Rentiva Pro 6.7.2'den itibaren aynı kural başka bir bayinin aracı için de geçerlidir: rezervasyon yalnızca aynı bayinin diğer araçlarına taşınabilir.
+  MHM Rentiva Pro 6.7.2'den itibaren aynı kural başka bir bayinin aracı için de geçerlidir: rezervasyon yalnızca aynı bayinin diğer araçlarına taşınabilir.
 - **Lisans düşmüşken de komisyon kaydedilir.** Pro etkin olduğu sürece krediler, iadeler ve bekletmeler, lisansın süresi dolmuş ya da yenilenmekte olsa da yazılır; böylece lisans geri geldiğinde bayinin kazancı eksiksizdir. Ödemeler (ödeme talepleri, ekstreler, bakiyenin serbest kalması, bayi paneli) yine lisans ister. Bayinin aracı kalan tutarı çevrimiçi almaya devam eder. Pro devre dışıyken ödenen siparişler kaydedilmez.
 
 Rakamlar için bkz. [Hakediş ve Ödemeler](/docs/vendor/payouts-ledger) ve [Komisyon Oranları](/docs/vendor/commission-rates).
@@ -345,14 +355,16 @@ Bayi, Hesabım'da bayi paneli sayfasını açan bir **Bayi Paneli** sekmesi gör
 ---
 
 ## Bölüm Sonu Özeti
-- Başvuruları, bayileri, IBAN değişikliklerini, komisyonu ve engelleri tek ekrandan, **Rentiva > Bayi Yönetimi**'nden yönetirsiniz.
+- Başvuruları, bayileri, IBAN değişikliklerini, komisyonu ve engelleri tek ekrandan, **MHM Rentiva > Bayi Yönetimi**'nden yönetirsiniz.
 - Bayiler bayi panelinde çalışır: genel bakış, ilanlar, rezervasyonlar, hakediş ve ödemeler, yorumlar, güven puanı, mesajlar ve profil.
 - Uyarı, askıya alma ve **İptal et ve engelle** kural ihlaline karşı araçlarınızdır; bayi uyarıları panelinde görür.
 - Komisyon ödenen her siparişte yazılır, sipariş ödenmiş olmaktan çıkınca askıya alınır.
+- Bir bayinin aracının belgeleri siteyi aracı platform olarak anar ve bayiyi araç sahibi olarak yazdırır.
 
 ## Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
+| 13.12.2026 | Pro 6.8.0 | Bir bayinin aracının rezervasyon belgeleri siteyi aracı platform olarak anar ve bayinin bilgilerini araç sahibi olarak yazdırır. |
 | 03.12.2026 | Pro 6.7.2 | Lisans düşmüşken de komisyon kaydedilir; İşleniyor'a geri alınan kapıda ödeme siparişi bekletilir; ödenmiş rezervasyon bayisinde kalır; bekleyen komisyon ödemeden 7 gün sonra serbest kalır. |
 | 02.12.2026 | Pro 6.7.1 | Onay profil adresini verir; bayi rolü profil kaydında korunur; Durum sütunu ve sözleşme zamanı yerelleştirildi. |
 | 01.12.2026 | Pro 6.7.0 | Yeniden kurulan bayi paneli (genel bakış, ilanlar, rezervasyonlar, hakediş ve ödemeler, güven puanı, mesajlar, profil), site uyarıları, İptal et ve engelle ile Engellenenler sekmesi, askıya alma ve yeniden etkinleştirme kuralları, bayi araçlarında her zaman çevrimiçi kalan tutar, askıdaki komisyon. |

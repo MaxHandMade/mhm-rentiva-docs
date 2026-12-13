@@ -20,7 +20,7 @@ Cuando WooCommerce está instalado, los correos electrónicos transaccionales pr
 
 Define cómo ven los clientes los correos electrónicos:
 
-- **Nombre del remitente:** el nombre que aparece en el campo «Desde» de los correos electrónicos (p. ej., Rentiva Fleet).
+- **Nombre del remitente:** el nombre que aparece en el campo «Desde» de los correos electrónicos (p. ej., City Car Rental).
 - **Correo electrónico del remitente:** la dirección desde la que se envían los correos electrónicos (p. ej., info@site.com).
 - **Dirección de respuesta (Reply-To):** la dirección a la que llegan las respuestas cuando un cliente contesta a un correo electrónico.
 - **Color base:** establece los colores de los botones, los encabezados y los elementos destacados en las plantillas de correo electrónico.
@@ -43,6 +43,7 @@ Define cómo ven los clientes los correos electrónicos:
 - **Envío automático en segundo plano:** envía los correos electrónicos automáticos en segundo plano para no afectar a la velocidad de carga de las páginas.
 - **Activar registros de comunicación:** guarda una copia de todos los correos electrónicos enviados en la base de datos.
 - **Conservación de registros (días):** define cuántos días pasan antes de que los registros se eliminen automáticamente (p. ej., 30 días).
+  - La limpieza diaria no elimina los correos de una reserva que se conserva hasta que termine el plazo de conservación que has fijado (consulta [Ajustes de reservas](./booking-settings.md)). Los revisa de nuevo cada 30 días y los elimina cuando la reserva ya no se conserva. Desde la 6.6.0.
 
 ---
 
@@ -60,5 +61,6 @@ Define cómo ven los clientes los correos electrónicos:
 ### Registro de cambios
 | Fecha | Versión | Nota |
 | :--- | :--- | :--- |
+| 14.12.2026 | 6.6.0 | La limpieza del registro conserva los correos de una reserva que se conserva según el plazo de conservación que has fijado. |
 | 23.04.2026 | 4.27.2 | Se ha añadido la traducción al inglés. |
 | 19.03.2026 | 4.21.2 | Se ha creado la documentación de Configuración del correo electrónico a partir de una captura de pantalla del panel y del análisis del código. |

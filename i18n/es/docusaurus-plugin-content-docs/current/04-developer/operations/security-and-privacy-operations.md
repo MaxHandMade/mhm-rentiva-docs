@@ -14,12 +14,12 @@ Consulta [Ediciones — Lite frente a Pro](/docs/) para ver la división complet
 :::
 
 :::info Propósito
-Esta guía trata la protección de datos en la infraestructura de Rentiva, el cumplimiento del RGPD/KVKK y los procesos de respuesta ante incidentes.
+Esta guía trata la protección de datos en la infraestructura de MHM Rentiva, el cumplimiento del RGPD/KVKK y los procesos de respuesta ante incidentes.
 :::
 
 # 🔒 Operaciones de seguridad y privacidad
 
-Rentiva funciona bajo el principio de «seguridad desde el diseño» y mantiene un control estricto sobre los datos desde el momento en que se recopilan hasta el momento en que se destruyen.
+MHM Rentiva funciona bajo el principio de «seguridad desde el diseño» y mantiene un control estricto sobre los datos desde el momento en que se recopilan hasta el momento en que se destruyen.
 
 ---
 
@@ -43,6 +43,8 @@ Cada valor que entra en la base de datos pasa por los métodos `SecurityHelper::
 Cuando se elimina una cuenta de usuario o vence el plazo legal de conservación:
 - Se activa `PrivacyManager::anonymize_user_data()`, que enmascara los nombres, las direcciones de correo electrónico y las direcciones IP como `deleted_u_{id}`.
 - **Regla:** los registros financieros de `Ledger` se anonimizan pero no se eliminan, para preservar la integridad contable.
+
+- **Plazo de conservación que has fijado (Pro 6.8.0):** la limpieza automática de cuentas de clientes inactivos no elimina ni anonimiza a un cliente cuya reserva se conserva durante el plazo de conservación que has fijado (incluidas las reservas en la papelera), ni a uno cuyas reservas no se pueden leer. Esto vale tanto para la eliminación como para el anonimizado. La limpieza escribe una entrada de registro al día por cliente, con nivel «info», por lo que no aparece con el nivel de registro predeterminado, «error».
 
 ### 📅 Política de conservación de datos
 - **Registros web:** se purgan automáticamente a los 30 días.

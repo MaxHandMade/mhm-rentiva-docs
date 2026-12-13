@@ -29,9 +29,11 @@ Junto a los chips, los desplegables **Todos los pagos** y **Todos los métodos d
 - **Pagado** no devuelve las reservas con anticipo que aún deben un saldo; esas están en **Pagado parcialmente**.
 - El filtro de pago se combina con el chip de estado y también funciona en la vista de la papelera.
 
-**Columnas de la lista:** Cliente, ID de reserva, Vehículo, Fechas, Total, Importe del anticipo, Importe restante, Pago, Estado y Tipo de reserva. Una pequeña **M** junto al tipo indica una reserva introducida a mano. En la columna Pago, la insignia indica No pagado o Pendiente (amarillo), Pagado (verde), Pagado parcialmente (azul) o Reembolsado / Fallido / Cancelado (rojo). Las columnas **ID de reserva**, **Tipo de reserva** e **Importe del anticipo** están ocultas de forma predeterminada; puedes mostrarlas en **Opciones de pantalla**, en la parte superior de la página. El **Importe restante** de una reserva cancelada o reembolsada se muestra tachado.
+**Columnas de la lista:** Cliente, ID de reserva, Vehículo, Fechas, Total, Importe del anticipo, Importe restante, Pago, Estado y Tipo de reserva. Una pequeña **M** junto al tipo indica una reserva introducida a mano. La columna **Pago** también indica el método de pago real del pedido, como tu pasarela de transferencia bancaria (desde la 6.6.0). En la columna Pago, la insignia indica No pagado o Pendiente (amarillo), Pagado (verde), Pagado parcialmente (azul) o Reembolsado / Fallido / Cancelado (rojo). Las columnas **ID de reserva**, **Tipo de reserva** e **Importe del anticipo** están ocultas de forma predeterminada; puedes mostrarlas en **Opciones de pantalla**, en la parte superior de la página. El **Importe restante** de una reserva cancelada o reembolsada se muestra tachado.
 
 En una reserva **Pendiente**, la fila tiene un enlace **Aprobar** que la confirma sin abrir la reserva.
+
+Mientras hay un plazo de conservación configurado, las acciones en lote **Mover a la papelera**, **Borrar permanentemente** y **Vaciar la papelera** omiten las reservas que se conservan, y la lista indica cuántas se han conservado y la fecha más próxima en que podrán eliminarse (consulta [Documentos de alquiler](../03-features-usage/rental-documents.md)).
 
 (Pro) Cuando tu licencia incluye la exportación, los administradores también ven un botón **Exportar** en la barra de herramientas de la lista. Abre la pantalla de exportación. Los editores, y los sitios sin la función de exportación, no lo ven.
 
@@ -96,6 +98,7 @@ Abre una reserva desde la lista para editarla. El encabezado indica «← Reserv
 **Columna izquierda**
 - **Editar detalles de la reserva:** referencia y tipo de la reserva, vehículo, fecha y hora de recogida y devolución, estado, servicios adicionales con cantidades y notas especiales. No hay campo para el número de personas (se conserva un valor ya guardado).
 - **Gestión de pagos:** importes, estado del pago, plazos, historial de pagos, historial de la reserva y entrada de notas (ver más abajo).
+- **Documentos** y **Entrega y devolución** (desde la 6.6.0): el contrato de alquiler de la reserva, los registros del aviso de pago anticipado, las actas de entrega y devolución y el bloqueo de conservación. Consulta [Documentos de alquiler](../03-features-usage/rental-documents.md). No están disponibles en una reserva que aún no se ha guardado.
 
 Las cajas se pueden arrastrar y la disposición se recuerda por usuario; el orden anterior se aplica hasta que las reorganices.
 
@@ -110,7 +113,7 @@ Si el vehículo de la reserva se ha movido a la papelera o ya no está publicado
 Puedes pasar una reserva a otro vehículo con **Actualizar**. Lo que ocurre depende del dinero:
 
 - **Aún no se ha pagado nada:** la reserva se trata como hecha con el nuevo vehículo y adopta las condiciones de pago restante de ese vehículo. En un vehículo cuyo importe restante se paga en línea, pasa a ser una reserva de pago completo abonada mediante enlace de pago.
-- **Un pago cobrado o en curso** (por ejemplo, una transferencia bancaria en espera, un proceso de pago aún no terminado o un pago con tarjeta que se puede reintentar): la reserva mantiene las condiciones con las que se pagó y el importe restante no se pierde. Puedes pasarla a otro vehículo del mismo tipo: tus propios vehículos entre sí, o los vehículos de vendedores entre sí. Con Rentiva Pro 6.7.2, la reserva de un vendedor solo se mueve a vehículos del mismo vendedor; el traslado al vehículo de otro vendedor se rechaza con «Una reserva pagada no se puede mover al vehículo de otro vendedor. Cancélala y crea una reserva nueva.» (o, si hay un pago en curso, con un aviso para esperar el pago o cancelar su pedido).
+- **Un pago cobrado o en curso** (por ejemplo, una transferencia bancaria en espera, un proceso de pago aún no terminado o un pago con tarjeta que se puede reintentar): la reserva mantiene las condiciones con las que se pagó y el importe restante no se pierde. Puedes pasarla a otro vehículo del mismo tipo: tus propios vehículos entre sí, o los vehículos de vendedores entre sí. Con MHM Rentiva Pro 6.7.2, la reserva de un vendedor solo se mueve a vehículos del mismo vendedor; el traslado al vehículo de otro vendedor se rechaza con «Una reserva pagada no se puede mover al vehículo de otro vendedor. Cancélala y crea una reserva nueva.» (o, si hay un pago en curso, con un aviso para esperar el pago o cancelar su pedido).
 - **Entre tus propios vehículos y los de vendedores**, una reserva con dinero cobrado o en camino no se cambia. El vehículo se queda como estaba, el resto del formulario se guarda y un aviso indica que esperes al pago o canceles su pedido o, en el caso de una reserva pagada, que la canceles y crees una nueva.
 
 ### Fechas y días cerrados
@@ -134,7 +137,7 @@ Cuando el precio sí cambia:
 
 En una reserva con anticipo que no se ha pagado en absoluto (sin pago cobrado ni pedido de WooCommerce), un anticipo porcentual sigue al nuevo total con el porcentaje con el que se hizo la reserva: un anticipo del 10 % sigue siendo el 10 % del nuevo total, y el importe restante se registra en consecuencia. El porcentaje de anticipo actual de los ajustes no se aplica a una reserva existente.
 
-**Tiendas que introducen los precios sin impuestos.** Cuando una reserva de este tipo se recalcula después de pagarse su anticipo, el importe restante tiene en cuenta el impuesto del anticipo, y la pantalla de edición acepta cualquier nuevo total válido. Cuando Rentiva calcula cuánto dinero ha conservado después de un reembolso, cuenta el reembolso sin su impuesto. Un anticipo de importe fijo, una reserva vinculada a un pedido o una reserva con un pago mantiene su anticipo tal cual; solo el importe restante sigue al nuevo total.
+**Tiendas que introducen los precios sin impuestos.** Cuando una reserva de este tipo se recalcula después de pagarse su anticipo, el importe restante tiene en cuenta el impuesto del anticipo, y la pantalla de edición acepta cualquier nuevo total válido. Cuando MHM Rentiva calcula cuánto dinero ha conservado después de un reembolso, cuenta el reembolso sin su impuesto. Un anticipo de importe fijo, una reserva vinculada a un pedido o una reserva con un pago mantiene su anticipo tal cual; solo el importe restante sigue al nuevo total.
 
 ---
 
@@ -171,7 +174,7 @@ Un enlace de pago restante creado antes de la actualización puede rechazarse en
 
 La caja **Gestión de pagos** termina con el **Historial de la reserva**.
 
-- **Añadir nota:** escribe una nota, elige el **Tipo** (**Nota** o **Contacto con el cliente**) y haz clic en **Añadir nota**. Una nota vacía se rechaza sin bloquear **Actualizar**, y el resultado se muestra dentro de la caja. Rentiva escribe por sí mismo las filas de estado, pago y sistema.
+- **Añadir nota:** escribe una nota, elige el **Tipo** (**Nota** o **Contacto con el cliente**) y haz clic en **Añadir nota**. Una nota vacía se rechaza sin bloquear **Actualizar**, y el resultado se muestra dentro de la caja. MHM Rentiva escribe por sí mismo las filas de estado, pago y sistema.
 - **Historial:** de más reciente a más antiguo, cada fila con su tipo (Nota, Cambio de estado, Actualización de pago, Contacto con el cliente, Sistema), fecha y nombre en «Por». Las filas escritas por las tareas automáticas muestran **Sistema**. Solo las cinco últimas están abiertas; el resto queda tras «+ N entradas más».
 - Cada cambio de pago es una fila, por ejemplo «Pago: Pendiente → Pagado parcialmente». La aprobación del anticipo, el pago restante, un pedido de WooCommerce, un reembolso, una cancelación automática, un recálculo del precio al pulsar **Actualizar** y un cambio de tipo de pago escriben una fila de este tipo.
 - Otras filas: el cierre de la transferencia manual de un reembolso, el motivo cuando no corresponde ningún reembolso, un correo electrónico enviado al cliente y la creación o el envío por correo electrónico del enlace de pago restante.
@@ -192,9 +195,11 @@ Elegir **Cancelado** en la lista **Estado** y pulsar **Actualizar** hace exactam
 - Una reserva de WooCommerce pagada que no está cancelada muestra «Se puede reembolsar desde la pantalla del pedido de WooCommerce.»
 - Para el dinero fuera de línea, la caja muestra **Canal**, **Pagado**, **Ya reembolsado** e **Importe restante reembolsable**.
 
-**Transferencia manual (efectivo, transferencia bancaria).** Cuando el reembolso se devuelve a mano, el estado indica **Pendiente de transferencia manual**. Una vez que hayas entregado el dinero, escribe, si quieres, una **Referencia del pago (opcional)** y haz clic en **Confirmar transferencia manual**. El historial de la reserva lo registra y, cuando se introduce una referencia, el cliente recibe un correo electrónico que indica que el reembolso se ha transferido con esa referencia. En un reembolso devuelto a mano, el cliente recibe el correo electrónico de Rentiva «el reembolso se te transferirá manualmente» y no el correo electrónico «pedido reembolsado» de WooCommerce; cuando el correo electrónico de Rentiva está desactivado o no hay dirección, se mantiene el de WooCommerce. Un reembolso devuelto a través de la pasarela de pago mantiene el correo electrónico de WooCommerce.
+**Transferencia manual (efectivo, transferencia bancaria).** Cuando el reembolso se devuelve a mano, el estado indica **Pendiente de transferencia manual**. Una vez que hayas entregado el dinero, escribe, si quieres, una **Referencia del pago (opcional)** y haz clic en **Confirmar transferencia manual**. El historial de la reserva lo registra y, cuando se introduce una referencia, el cliente recibe un correo electrónico que indica que el reembolso se ha transferido con esa referencia. En un reembolso devuelto a mano, el cliente recibe el correo electrónico de MHM Rentiva «el reembolso se te transferirá manualmente» y no el correo electrónico «pedido reembolsado» de WooCommerce; cuando el correo electrónico de MHM Rentiva está desactivado o no hay dirección, se mantiene el de WooCommerce. Un reembolso devuelto a través de la pasarela de pago mantiene el correo electrónico de WooCommerce.
 
 **Requiere revisión.** Cuando una cancelación automática encuentra un pedido pagado y no se ha movido dinero, el estado indica **Requiere revisión**. **Cancelar e iniciar el reembolso** cancela e inicia el reembolso. **No corresponde ningún reembolso** cierra la revisión; debes escribir el motivo en **¿Por qué no corresponde ningún reembolso?**, y se registra en el historial. Si la reserva ya está cancelada, reembolsa primero el pedido pagado desde la pantalla del pedido de WooCommerce.
+
+Desde la 6.6.0, una reserva también pasa a **Requiere revisión** cuando cancelas su pedido pagado en WooCommerce (consulta [Pedidos pagados cancelados y revisión de reembolso](../02-core-configuration/payments.md#-cancelled-paid-orders-and-refund-review)). Mientras hay reservas en espera, la lista de reservas muestra un aviso permanente con el número de reservas pendientes, por ejemplo «1 reserva espera una revisión de reembolso: tiene dinero pagado que necesita tu decisión», y un enlace a la lista filtrada.
 
 **Reembolso desde la pantalla del pedido de WooCommerce.** Si allí se reembolsa un pedido por completo:
 - Una reserva que no ha comenzado (Pendiente, Pendiente de pago, Confirmado) se cancela y sus fechas quedan libres; el estado del pago pasa a Reembolsado.
@@ -232,6 +237,7 @@ Las listas y los widgets de reservas muestran el número de pedido de WooCommerc
 ### Registro de cambios
 | Fecha | Versión | Nota |
 | :--- | :--- | :--- |
+| 14.12.2026 | 6.6.0 | Aviso de revisión de reembolso y lista filtrada, método de pago real en la lista, cuadros Documentos y Entrega y devolución, reservas conservadas omitidas por las acciones en lote de papelera y borrado. |
 | 03.12.2026 | 6.5.2 / Pro 6.7.2 | Cancelar sin reembolso también exige motivo en el servidor; sin Pagar el importe restante antes del anticipo; una reserva pagada se queda con su vendedor (Pro). |
 | 02.12.2026 | 6.5.1 | El calendario ordena por la próxima recogida; las columnas ID, Tipo y Anticipo están ocultas de forma predeterminada; importe restante tachado. |
 | 01.12.2026 | 6.5.0 | Pago restante en línea en la pantalla de edición (Cancelar sin reembolso, botones ocultos), cambio de vehículo con un pago en curso, recálculo de precios sin impuestos, regla del pedido de pago restante y botón Exportar (Pro). |

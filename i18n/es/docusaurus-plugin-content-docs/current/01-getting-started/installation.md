@@ -26,10 +26,10 @@ Para un funcionamiento estable, tu servidor y tu instalación de WordPress deben
 
 | Requisito | Versión mínima | Notas |
 | :-- | :-- | :-- |
-| **WordPress** | 7.0+ | Se recomienda la última versión estable. |
+| **WordPress** | 7.0+ | Probado hasta WordPress 7.2. Se recomienda la última versión estable. |
 | **PHP** | 8.1+ | Necesario por seguridad y rendimiento. |
 | **WooCommerce** | Activo, versión actual | **Obligatorio** para todos los flujos de pago en el frontend. El plugin no se activará sin él. |
-| **Rentiva Pro** (opcional) | MHM Rentiva 6.5.2+ | Pro 6.7.2 necesita MHM Rentiva 6.5.2 o posterior; con una versión anterior de MHM Rentiva, Pro se desactiva automáticamente y muestra un aviso en la administración. |
+| **MHM Rentiva Pro** (opcional) | MHM Rentiva 6.6.0+ | Pro 6.8.0 necesita MHM Rentiva 6.6.0 o posterior; con una versión anterior de MHM Rentiva, Pro se desactiva automáticamente y muestra un aviso en la administración. |
 | **Certificado SSL** | HTTPS | Necesario para que funcionen las pasarelas de pago (Stripe, iyzico, etc.). |
 | **Estructura de enlaces permanentes** | Nombre de la entrada | Se recomienda `%postname%` para el SEO y el enrutamiento. |
 
@@ -99,7 +99,7 @@ La primera vez que activas el plugin, el sistema te redirige automáticamente al
 Si el asistente no se abre automáticamente, puedes iniciarlo manualmente desde **MHM Rentiva > Asistente de configuración** en el menú de administración de WordPress.
 :::
 
-**Idiomas:** Rentiva incluye traducciones completas al turco, alemán, español, francés, italiano y portugués de Brasil (interfaz, avisos y correos electrónicos). Sigue el **Idioma del sitio** configurado en **Ajustes > General** de WordPress; cualquier otro idioma se puede traducir.
+**Idiomas:** MHM Rentiva incluye traducciones completas al turco, alemán, español, francés, italiano y portugués de Brasil (interfaz, avisos y correos electrónicos). Sigue el **Idioma del sitio** configurado en **Ajustes > General** de WordPress; cualquier otro idioma se puede traducir.
 
 ---
 
@@ -113,22 +113,26 @@ Cuando `WP_DEBUG` está activado durante el desarrollo, los errores de instalaci
 
 ## Actualización
 
-WordPress actualiza MHM Rentiva como cualquier plugin del directorio. Si también usas **Rentiva Pro**, actualiza primero MHM Rentiva (Lite) y después Pro.
+WordPress actualiza MHM Rentiva como cualquier plugin del directorio. Si también usas **MHM Rentiva Pro**, actualiza primero MHM Rentiva (Lite) y después Pro.
 
 :::info Cambios en la 6.4.0
-MHM Rentiva ahora requiere WordPress 7.0 o posterior (antes era la 6.7). Después de actualizar, **vacía la caché de páginas** (la de tu proveedor de alojamiento, LiteSpeed Cache, WP Rocket, etc.): una página almacenada en caché con la 6.3.x conserva el marcado antiguo del formulario de reserva y del calendario, y los nuevos scripts no se ejecutarán en ella. La caché de corta duración propia de Rentiva se actualiza sola.
+MHM Rentiva ahora requiere WordPress 7.0 o posterior (antes era la 6.7). Después de actualizar, **vacía la caché de páginas** (la de tu proveedor de alojamiento, LiteSpeed Cache, WP Rocket, etc.): una página almacenada en caché con la 6.3.x conserva el marcado antiguo del formulario de reserva y del calendario, y los nuevos scripts no se ejecutarán en ella. La caché de corta duración propia de MHM Rentiva se actualiza sola.
+:::
+
+:::info Actualización a la 6.6.0
+Esta actualización no ejecuta ningún paso de base de datos. Si usas MHM Rentiva Pro, actualiza primero MHM Rentiva a la 6.6.0 y después Pro a la 6.8.0: Pro 6.8.0 necesita MHM Rentiva 6.6.0 o posterior y, junto a una versión anterior de MHM Rentiva, desactiva sus funciones y muestra un aviso en la administración. Todos los ajustes nuevos empiezan vacíos o desactivados, así que tu sitio se comporta como antes hasta que los actives.
 :::
 
 :::info Actualizar a la 6.5.2
-Esta actualización no ejecuta ningún paso de base de datos. Si usas Rentiva Pro, actualiza primero Rentiva a la 6.5.2 y después Pro a la 6.7.2: Pro 6.7.2 necesita Rentiva 6.5.2 o posterior y, junto a una versión anterior de Rentiva, desactiva sus funciones y muestra un aviso en la administración. Actualiza ambos el mismo día: los correos propios de Pro imprimen los valores de los marcadores como texto solo a partir de Pro 6.7.2.
+Esta actualización no ejecuta ningún paso de base de datos. Si usas MHM Rentiva Pro, actualiza primero MHM Rentiva a la 6.5.2 y después Pro a la 6.7.2: Pro 6.7.2 necesita MHM Rentiva 6.5.2 o posterior y, junto a una versión anterior de MHM Rentiva, desactiva sus funciones y muestra un aviso en la administración. Actualiza ambos el mismo día: los correos propios de Pro imprimen los valores de los marcadores como texto solo a partir de Pro 6.7.2.
 :::
 
 :::info Actualizar a la 6.5.1
-Esta actualización no ejecuta ningún paso de base de datos. Si usas Rentiva Pro, actualiza primero Rentiva a la 6.5.1 y después Pro a la 6.7.1: Pro 6.7.1 necesita Rentiva 6.5.1 o posterior y, junto a una versión anterior de Rentiva, desactiva sus funciones y muestra un aviso en el administrador.
+Esta actualización no ejecuta ningún paso de base de datos. Si usas MHM Rentiva Pro, actualiza primero MHM Rentiva a la 6.5.1 y después Pro a la 6.7.1: Pro 6.7.1 necesita MHM Rentiva 6.5.1 o posterior y, junto a una versión anterior de MHM Rentiva, desactiva sus funciones y muestra un aviso en el administrador.
 :::
 
 :::info Actualizar a la 6.5.0
-Esta actualización no ejecuta ningún paso en la base de datos. **Vacía la caché de páginas** después, para que las páginas almacenadas en caché con la 6.4.x carguen el nuevo marcado de la tarjeta de reserva y de Mi cuenta. Si usas Rentiva Pro, actualiza Pro a la 6.7.0 después de Lite 6.5.0: Pro 6.7.0 requiere Rentiva 6.5.0 o posterior y, junto a una versión de Lite anterior, desactiva sus funciones y muestra el aviso «MHM Rentiva Pro requiere MHM Rentiva 6.5.0 o posterior. La versión X está activa, por lo que las funciones Pro están desactivadas hasta que se actualice MHM Rentiva.». Pro 6.6.0 sigue funcionando con Lite 6.5.0 hasta que lo actualices.
+Esta actualización no ejecuta ningún paso en la base de datos. **Vacía la caché de páginas** después, para que las páginas almacenadas en caché con la 6.4.x carguen el nuevo marcado de la tarjeta de reserva y de Mi cuenta. Si usas MHM Rentiva Pro, actualiza Pro a la 6.7.0 después de Lite 6.5.0: Pro 6.7.0 requiere MHM Rentiva 6.5.0 o posterior y, junto a una versión de Lite anterior, desactiva sus funciones y muestra el aviso «MHM Rentiva Pro requiere MHM Rentiva 6.5.0 o posterior. La versión X está activa, por lo que las funciones Pro están desactivadas hasta que se actualice MHM Rentiva.». Pro 6.6.0 sigue funcionando con Lite 6.5.0 hasta que lo actualices.
 :::
 
 ---
@@ -141,8 +145,9 @@ Esta actualización no ejecuta ningún paso en la base de datos. **Vacía la cac
 ### Registro de cambios
 | Fecha | Versión | Nota |
 | :--- | :--- | :--- |
-| 03.12.2026 | 6.5.2 | Nota de actualización de la 6.5.2; Pro 6.7.2 necesita Rentiva 6.5.2 o posterior. |
-| 02.12.2026 | 6.5.1 | Nota de actualización de la 6.5.1; Pro 6.7.1 necesita Rentiva 6.5.1 o posterior. |
+| 14.12.2026 | 6.6.0 | Probado hasta WordPress 7.2; nota de actualización de la 6.6.0; MHM Rentiva Pro 6.8.0 necesita MHM Rentiva 6.6.0 o posterior. |
+| 03.12.2026 | 6.5.2 | Nota de actualización de la 6.5.2; Pro 6.7.2 necesita MHM Rentiva 6.5.2 o posterior. |
+| 02.12.2026 | 6.5.1 | Nota de actualización de la 6.5.1; Pro 6.7.1 necesita MHM Rentiva 6.5.1 o posterior. |
 | 18.11.2026 | 6.4.0 | Versión mínima de WordPress elevada a la 7.0; añadidos el requisito de Pro y las notas de actualización (caché de páginas); actualizada la descripción del asistente. |
 | 01.12.2026 | 6.5.0 | Notas de actualización para la 6.5.0 y el requisito de Pro 6.7.0; idiomas incluidos. |
 | 23.08.2026 | 6.0.7 | La instalación ahora empieza en el directorio de WordPress.org; identificadores posteriores a la activación actualizados por los cambios de nombre de la 6.0.0. |

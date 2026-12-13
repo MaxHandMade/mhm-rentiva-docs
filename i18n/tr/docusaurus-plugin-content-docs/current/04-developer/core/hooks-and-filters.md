@@ -8,7 +8,7 @@ sidebar_position: 6
 ![Version](https://img.shields.io/github/v/release/MaxHandMade/mhm-rentiva?style=flat-square&label=version&color=blue) ![Docs](https://img.shields.io/badge/docs-premium_standard-0f766e?style=flat-square) ![Updated](https://img.shields.io/github/release-date/MaxHandMade/mhm-rentiva?style=flat-square&label=last%20updated&color=orange)
 
 :::info Amaç
-Bu sayfa, eklenti ve tema geliştiricilerinin müşteriye dönük ekranlarda, e-postalarda ve kalan ödeme akışında kullandığı MHM Rentiva (Lite) uzantı noktalarını listeler. 6.5.0 sürümünden itibaren kullanılabilir.
+Bu sayfa, eklenti ve tema geliştiricilerinin müşteriye dönük ekranlarda, e-postalarda ve kalan ödeme akışında kullandığı MHM Rentiva (Lite) uzantı noktalarını listeler. 6.5.0 sürümünden itibaren kullanılabilir; aşağıda "6.6.0'dan beri" ile işaretlenen rezervasyon belgesi, saklama ve ödeme kancaları MHM Rentiva 6.6.0 ile geldi.
 :::
 
 ---
@@ -44,6 +44,46 @@ do_action( 'mhmrentiva_booking_detail_rows', int $booking_id );
 // Her satır: <div><dt>Etiket</dt><dd>Değer</dd></div>
 ```
 
+### `mhmrentiva_legal_doc_sealed`
+
+6.6.0'dan beri. Bir rezervasyonda bir hukuki belge (kiralama sözleşmesi, teslim ya da iade tutanağı) mühürlendikten sonra çalışır.
+
+```php
+do_action( 'mhmrentiva_legal_doc_sealed', int $booking_id, array $doc );
+```
+
+`$doc`, mühürlenen zarftır.
+
+### `mhmrentiva_agreement_frozen`
+
+6.6.0'dan beri. Kiracının kabul ettiği sözleşme bir rezervasyonda mühürlendikten sonra çalışır.
+
+```php
+do_action( 'mhmrentiva_agreement_frozen', int $booking_id, array $doc );
+```
+
+`$doc`, mühürlenen `rental_agreement` zarfıdır.
+
+### `mhmrentiva_handover_sealed`
+
+6.6.0'dan beri. Bir teslim ya da iade tutanağı mühürlendikten sonra, kiracıya verilmeden önce çalışır.
+
+```php
+do_action( 'mhmrentiva_handover_sealed', int $booking_id, string $type, array $doc );
+```
+
+`$type`, `'handover_pickup'` ya da `'handover_return'` değerindedir; `$doc` mühürlenen zarftır.
+
+### `mhmrentiva_handover_delivered`
+
+6.6.0'dan beri. Bir teslim ya da iade tutanağının teslimi kaydedildikten sonra çalışır.
+
+```php
+do_action( 'mhmrentiva_handover_delivered', int $booking_id, string $type, array $row );
+```
+
+`$row` teslimin kendisidir: `method`, `at`, `to`, `delivered_to_renter`, `test_mode`, `mail_ok` ve `handed_by`.
+
 ---
 
 ## 🎚️ Süzgeçler (Filters)
@@ -53,7 +93,7 @@ do_action( 'mhmrentiva_booking_detail_rows', int $booking_id );
 | Süzgeç | Değer ve bağımsız değişkenler | Ne zaman çalışır |
 | :--- | :--- | :--- |
 | `mhmrentiva_account_menu_counts` | `array<string,int> $counts`, `int $user_id`. Menü kısa adı => sayı. 0 sayısı hiçbir şey göstermez. | Hesabım menüsü ön yüzde çizilirken. Lite yaklaşan rezervasyonları ve favorileri kendisi sayar; bunu, uzantınızın eklediği bir öğeye sayı eklemek için kullanın, örneğin "Mesajlar (3)". |
-| `mhmrentiva_account_rvs_screens` | `array<int,string> $screens`. Uç nokta kısa adları ve kısa kod etiketleri. | Rentiva bir Hesabım ekranının hangi stil dosyalarına ihtiyaç duyduğuna karar verirken. Uzantınızın Rentiva'nın yenilenmiş hesap katmanıyla çizdiği ekranları adlandırın; böylece eski stiller yerine yeni stilleri alırlar. |
+| `mhmrentiva_account_rvs_screens` | `array<int,string> $screens`. Uç nokta kısa adları ve kısa kod etiketleri. | MHM Rentiva bir Hesabım ekranının hangi stil dosyalarına ihtiyaç duyduğuna karar verirken. Uzantınızın MHM Rentiva'nın yenilenmiş hesap katmanıyla çizdiği ekranları adlandırın; böylece eski stiller yerine yeni stilleri alırlar. |
 | `mhmrentiva_booking_detail_notice_allowed_html` | `array $allowed`, `wp_kses()` biçiminde. | `mhmrentiva_booking_detail_notice` çıktısı temizlenirken. Bildiriminizin ihtiyaç duyduğu etiketleri ve öznitelikleri döndürün. |
 | `mhmrentiva_receipt_max_bytes` | `int $bytes`, varsayılan `5242880` (5 MB). | Müşteri bir havale dekontu yüklerken. Sınır hiçbir zaman WordPress'in kendi yükleme sınırını aşmaz. |
 | `mhmrentiva_booking_shown_end` | `?int $end_ts`, `int $booking_id`. Unix zaman damgası. | Müşteriye bir dönüş tarihi yazdırılırken: Hesabım, yazdırılabilir özet ve rezervasyon e-postaları. Takvim ve uygunluk rezervasyonun kendi bitişini korur. |
@@ -80,13 +120,13 @@ E-posta şablonları kutulardan (`div`), düğme görünümlü bağlantılardan 
 
 | Süzgeç | Değer ve bağımsız değişkenler | Ne zaman çalışır |
 | :--- | :--- | :--- |
-| `mhmrentiva_vehicle_remaining_policy` | `string $policy` (`'pickup'` ya da `'online'`), `int $vehicle_id`. | Rentiva yeni bir rezervasyon için bir aracın kalan ödeme politikasına ihtiyaç duyduğunda. Varsayılan, **Kalan ödeme** ayarıdır. |
-| `mhmrentiva_vehicle_owner_side` | `string $side` (`'site'` ya da `'vendor'`, varsayılan `'site'`), `int $vehicle_id`. | Rentiva bir aracı kimin kiraya verdiğini bilmek istediğinde. Ödenmiş bir rezervasyon kendi tarafında kalır; bu yüzden diğer taraftaki bir araca taşınamaz. |
-| `mhmrentiva_booking_vehicle_move_refusal` | `string $refusal` (varsayılan `''`), `int $booking_id`, `int $from_vehicle`, `int $to_vehicle`. | Yönetici, para işlenmiş (tahsil edilmiş ya da siparişi yolda) bir rezervasyonu aynı taraftaki başka bir araca taşırken. Taşımayı reddetmek için bir mesaj döndürün: araç kalır, Güncelle'nin geri kalanı kaydedilir ve mesaj gösterilir. Rentiva Pro bunu ödenmiş rezervasyonu bayisinde tutmak için kullanır. |
+| `mhmrentiva_vehicle_remaining_policy` | `string $policy` (`'pickup'` ya da `'online'`), `int $vehicle_id`. | MHM Rentiva yeni bir rezervasyon için bir aracın kalan ödeme politikasına ihtiyaç duyduğunda. Varsayılan, **Kalan ödeme** ayarıdır. |
+| `mhmrentiva_vehicle_owner_side` | `string $side` (`'site'` ya da `'vendor'`, varsayılan `'site'`), `int $vehicle_id`. | MHM Rentiva bir aracı kimin kiraya verdiğini bilmek istediğinde. Ödenmiş bir rezervasyon kendi tarafında kalır; bu yüzden diğer taraftaki bir araca taşınamaz. |
+| `mhmrentiva_booking_vehicle_move_refusal` | `string $refusal` (varsayılan `''`), `int $booking_id`, `int $from_vehicle`, `int $to_vehicle`. | Yönetici, para işlenmiş (tahsil edilmiş ya da siparişi yolda) bir rezervasyonu aynı taraftaki başka bir araca taşırken. Taşımayı reddetmek için bir mesaj döndürün: araç kalır, Güncelle'nin geri kalanı kaydedilir ve mesaj gösterilir. MHM Rentiva Pro bunu ödenmiş rezervasyonu bayisinde tutmak için kullanır. |
 
-Rezervasyon, oluşturulduğu politikayı kaydeder; bu yüzden ayarın (ya da bu süzgeçlerin) sonradan değişmesi var olan bir rezervasyonu yeniden yorumlamaz. Rentiva Pro iki süzgeci de kullanır: bir bayinin aracı kalan tutarı çevrimiçi tahsil eder ve bayi tarafında yer alır.
+Rezervasyon, oluşturulduğu politikayı kaydeder; bu yüzden ayarın (ya da bu süzgeçlerin) sonradan değişmesi var olan bir rezervasyonu yeniden yorumlamaz. MHM Rentiva Pro iki süzgeci de kullanır: bir bayinin aracı kalan tutarı çevrimiçi tahsil eder ve bayi tarafında yer alır.
 
-### Bayi komisyonu (Rentiva Pro)
+### Bayi komisyonu (MHM Rentiva Pro)
 
 | Süzgeç | Değer ve argümanlar | Ne zaman çalışır |
 | :--- | :--- | :--- |
@@ -106,6 +146,40 @@ Kilit zamanında alınamazsa rezervasyon meşgul olarak bildirilir.
 | :--- | :--- | :--- |
 | `mhmrentiva_vehicle_card_dealer_line` | `string $html`, `int $vehicle_id`. Varsayılan olarak boştur. | Kiralık bir araç kartı çizilirken, iki kart şablonunda da. İşaretleme, `wp_kses_post()` süzgecinden geçtikten sonra aracın başlığının altına yazdırılır. |
 
+### İşletme bilgileri ve ülke profilleri
+
+| Süzgeç | Değer ve bağımsız değişkenler | Ne zaman çalışır |
+| :--- | :--- | :--- |
+| `mhmrentiva_business_identity` | `array $identity`, `int $booking_id`. 6.6.0'dan beri. Anahtarlar: `legal_name`, `address`, `tax_id`, `registry_id`, `phone`, `email`, `incident_contact`, `extra` (dizi), `source`, `warnings` (string[]). | Bir rezervasyonun belgelerinin taşıdığı işletme bilgileri okunurken, bir belge mühürlenmeden önce. `'site'` dışındaki bir `source`, bloğu "Aracı platform" başlığıyla açar; `extra['vendor_note']` (düz metin) araç sahibinin bilgileri olarak yazdırılır. MHM Rentiva Pro bunu bir bayinin aracı için kullanır. |
+| `mhmrentiva_country_profiles` | `array<string,CountryProfile> $profiles`, profilin `id()` değeriyle anahtarlanır. 6.6.0'dan beri. | Kullanılabilir ülke profilleri toplanırken. `CountryProfile` olmayan ya da kendi `id()` değerinden başka bir anahtarın altında duran girdi dışarıda bırakılır. **Ülke profili** seçicisi yalnızca bir profil kaydedildiğinde görünür. |
+
+Bir `CountryProfile`, `id()`, `label()`, `recommended()`, `fields()` ve `register()` yöntemlerini uygular.
+
+### Rezervasyon belgeleri ve kayıtları
+
+| Süzgeç | Değer ve bağımsız değişkenler | Ne zaman çalışır |
+| :--- | :--- | :--- |
+| `mhmrentiva_legal_doc_render` | `string $html`, `string $doc_type`, `array $doc`, `string $context` (`'email'` ya da `'print'`). 6.6.0'dan beri. | Bir belgenin HTML'si oluşturulurken. Sonuç `wp_kses_post()` süzgecinden geçer. |
+| `mhmrentiva_legal_doc_type_labels` | `array<string,string> $labels`, belge türü => ad. 6.6.0'dan beri. | Bir belge türünün adına ihtiyaç duyulduğunda. |
+| `mhmrentiva_legal_doc_export_payload` | `array $payload`, `array $doc`. 6.6.0'dan beri. | Bir belge kişisel veri dışa aktarımına girerken. `$payload`, belgenin personel ve ek sürücüler olmadan içeriğidir. |
+| `mhmrentiva_handover_validate` | `WP_Error $errors` (başlangıçta boş), `string $type`, `array $payload`, `int $booking_id`. 6.6.0'dan beri. | Bir teslim ya da iade tutanağı mühürlenmeden önce. Eksik her öğe için, iletisi öğeyi adlandıran bir hata ekleyin; personel yazılı bir gerekçeyle devam edebilir. |
+| `mhmrentiva_handover_notice` | `string $text` (düz metin), `string $key`, `int $booking_id`. 6.6.0'dan beri. | **Teslim ve iade** kutusunun bir notu gösterilirken. `$key`, `'no_agreement'`, `'no_pickup_doc'`, `'contactless_not_electronic'` ya da `'found_items'` değerindedir. |
+
+Belge türleri `rental_agreement`, `agreement_addendum`, `handover_pickup` ve `handover_return`'dür.
+
+### Saklama kilidi
+
+| Süzgeç | Değer ve bağımsız değişkenler | Ne zaman çalışır |
+| :--- | :--- | :--- |
+| `mhmrentiva_legal_lock_allows_delete` | `bool $allows` (varsayılan `false`), `int $booking_id`, `string $until` (rezervasyonun artık tutulmadığı ilk gün). 6.6.0'dan beri. | Ayarladığınız saklama süresi içindeki bir rezervasyon çöpe taşınmak, silinmek ya da anonimleştirilmek üzereyken. Tarihinden önce gitmesine izin vermek için `true` döndürün, örneğin kendi temizlik aracınızdan. |
+
+### Ön ödeme bildirimi ve banka havalesi süresi
+
+| Süzgeç | Değer ve bağımsız değişkenler | Ne zaman çalışır |
+| :--- | :--- | :--- |
+| `mhmrentiva_prepayment_notice_text` | `string $text` (düz metin, tutar doldurulmuş), `array $context`: `surface` (`'checkout'` ya da `'order_pay'`), `amount`, `currency` ve order-pay'de `order_id`. 6.6.0'dan beri. | Ön ödeme bildirimi metni oluşturulurken. |
+| `mhmrentiva_transfer_payment_methods` | `string[] $methods`, WooCommerce ağ geçidi kimlikleri, varsayılan `array( 'bacs' )`. 6.6.0'dan beri. | **Banka havalesi ödeme süresi (dakika)** değerini hangi ödeme yöntemlerinin alacağına karar verilirken. |
+
 ---
 
 ## 📐 Bilinmesi Gereken Değişiklikler
@@ -118,12 +192,13 @@ Kilit zamanında alınamazsa rezervasyon meşgul olarak bildirilir.
 ---
 
 ### Bölüm Özeti
-- Üç eylem ve yukarıdaki süzgeçler; rezervasyon kartı, rezervasyon ayrıntısı, Hesabım menüsü, e-posta düzeni ve kalan ödeme için desteklenen uzantı noktalarıdır.
+- Yukarıdaki eylemler ve süzgeçler; rezervasyon kartı, rezervasyon ayrıntısı, Hesabım menüsü, e-posta düzeni, kalan ödeme, rezervasyon belgeleri, saklama kilidi ve ön ödeme bildirimi için desteklenen uzantı noktalarıdır.
 - `mhmrentiva_booking_detail_notice` ve e-posta gövdeleriyle yazdırılan içerik süzülür; listeleri ilgili `*_allowed_html` süzgeçleriyle genişletin.
 
 ### Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
+| 13.12.2026 | 6.6.0 | Yeni eylemler `mhmrentiva_legal_doc_sealed`, `mhmrentiva_agreement_frozen`, `mhmrentiva_handover_sealed` ve `mhmrentiva_handover_delivered`; yeni süzgeçler `mhmrentiva_business_identity`, `mhmrentiva_country_profiles`, `mhmrentiva_legal_doc_render`, `mhmrentiva_legal_doc_type_labels`, `mhmrentiva_legal_doc_export_payload`, `mhmrentiva_handover_validate`, `mhmrentiva_handover_notice`, `mhmrentiva_legal_lock_allows_delete`, `mhmrentiva_prepayment_notice_text` ve `mhmrentiva_transfer_payment_methods`. |
 | 03.12.2026 | 6.5.2 / Pro 6.7.2 | Yeni süzgeçler `mhmrentiva_booking_vehicle_move_refusal`, `mhmrentiva_receipt_max_bytes` ve `mhmrentiva_pro_unpaid_processing_methods`. |
 | 02.12.2026 | 6.5.1 | Yeni süzgeç `mhmrentiva_vehicle_card_dealer_line`. |
 | 01.12.2026 | 6.5.0 | Sayfa; rezervasyon kutusu, rezervasyon ayrıntısı, Hesabım, yanıt bağlantısı, e-posta düzeni, kalan ödeme ve rezervasyon kilidi kancalarıyla oluşturuldu. |

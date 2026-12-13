@@ -27,7 +27,7 @@ Tedarikçi verileri, veritabanı seviyesinden uygulama arayüzüne kadar dört a
 
 Bayilerin IBAN'ları ve kimlik belgeleri hiçbir zaman düz metin olarak saklanmaz.
 
-- **Şifreleme:** modern, kimlik doğrulamalı şifreleme (XChaCha20-Poly1305). Değer sahibine ve alanına bağlıdır; başka bir kayda kopyalanırsa açılmaz. Rentiva'nın 6.3.0'dan önce sakladığı IBAN'lar güncellemede dönüştürüldü; dönüştürülemeyen bir IBAN bir bildirimde listelenir, bayi onu **Profilim** altında yeniden girer (siz onaylarsınız).
+- **Şifreleme:** modern, kimlik doğrulamalı şifreleme (XChaCha20-Poly1305). Değer sahibine ve alanına bağlıdır; başka bir kayda kopyalanırsa açılmaz. MHM Rentiva'nın 6.3.0'dan önce sakladığı IBAN'lar güncellemede dönüştürüldü; dönüştürülemeyen bir IBAN bir bildirimde listelenir, bayi onu **Profilim** altında yeniden girer (siz onaylarsınız).
 - **Anahtar:** varsayılan olarak WordPress anahtarlarından (salt) türetilir. Kendi anahtarınızı ekleyebilirsiniz: `wp-config.php` içinde `MHM_RENTIVA_SENSITIVE_KEY` tanımlayın (base64 kodlu 32 baytlık değer). Tanımlı değilken Bayi Yönetimi sayfası hazır bir satırla bir uyarı gösterir. Satırı bir kez, "That's all, stop editing!" satırının üstüne ekleyin ve aynı düzenlemede WordPress anahtarlarını değiştirmeyin. Salt'larınız `wp-config.php` içindeyse **Anladım, bunu bir daha gösterme** uyarıyı sizin için gizler; öneri **Araçlar > Site Sağlığı** altında kalır.
 - **Satırı silmeyin.** Anahtarla kaydedilen veri anahtarsız okunamaz. Anahtar kayıpsa ya da farklıysa bir hata bildirimi görürsünüz ve IBAN'lar ile belgeler okunamaz; önceki değeri geri koymak çözer, yeni anahtar tanımlamak hiçbir şeyi kurtarmaz. Siteyi taşırken satırı WordPress anahtarlarıyla birlikte taşıyın.
 - **Görüntüleme kaydedilir.** IBAN her yerde maskelidir; bayinin sayfasında ya da onay penceresinde **Göster** açar. Her açılış, her belge açılışı, IBAN kararı, ödeme kararı ve komisyon değişikliği yönetici ve saatle birlikte bir denetim günlüğüne yazılır.
@@ -74,6 +74,17 @@ Kayıtlar, admin panelindeki **Sistem Günlükleri** bölümünden takip edilebi
 
 ---
 
+## 🧾 5a. Rezervasyon Belgelerindeki Bayi Bilgileri
+
+MHM Rentiva Pro 6.8.0'dan beri. Bir bayinin aracı için kiracıya verilen rezervasyon belgesi (kiralama sözleşmesi, teslim ve iade tutanakları) bir **Araç sahibi** satırı yazdırır. Bayi profilinden yalnızca şu kalemler ona ulaşır ve yalnızca düz metin olarak, her biri tek satır, en fazla 120 karakter:
+
+- hesap sahibi adı (yoksa görünen ad) ve şehir;
+- vergi dairesi ve **10 haneli** vergi numarası. 11 haneli numara kişisel kimlik numarasıdır ve hiçbir zaman yazdırılmaz.
+
+IBAN, e-posta adresi, telefon numarası ve yüklenen belgeler hiçbir zaman yazdırılmaz. Bilgiler bayinin kendi beyanıdır ve doğrulanmaz. Belge mühürlenirken belgeye kopyalanırlar; bu yüzden kiracının nüshası, basılı çıktı ve kişisel veri dışa aktarımı onları o günkü hâliyle taşır ve belge, diğer her belge gibi ayarladığınız saklama süresi boyunca tutulur. Lisans bitmiş olsa da satır eklenir. Bkz. [Kiralama Belgeleri](../03-features-usage/rental-documents.md).
+
+---
+
 ## ⚙️ 5. Teknik Güvenlik Özeti
 
 | Mekanizma | Korunma Tipi | Detay |
@@ -90,5 +101,6 @@ Kayıtlar, admin panelindeki **Sistem Günlükleri** bölümünden takip edilebi
 ## Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 |---|---|---|
+| 13.12.2026 | Pro 6.8.0 | Bayinin aracı için rezervasyon belgelerine yazdırılan bayi bilgileri belgelendi. |
 | 01.12.2026 | Pro 6.7.0 | Şifreleme, isteğe bağlı `MHM_RENTIVA_SENSITIVE_KEY`, e-postayla gelen kodla bayi tarafı IBAN değişikliği ve denetim günlüğü belgelendi. |
 | 19.03.2026 | 4.21.2 | Veri şifreleme, IBAN onay akışı ve medya izolasyonu detayları eklendi. |

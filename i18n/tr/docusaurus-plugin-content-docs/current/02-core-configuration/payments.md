@@ -19,7 +19,7 @@ Sistem, ödemeleri iki temel kanal üzerinden yönetir:
 ### 1. Frontend (Müşteri) Ödemeleri
 Web siteniz üzerinden müşterilerin yaptığı tüm kiralama işlemleri **WooCommerce** sepeti üzerinden döner.
 - **Süreç:** Müşteri aracı seçer > Tarih belirler > "Hemen Kirala" der > Ürün sepete eklenir > Ödeme sayfasında kart bilgileri girilir.
-- **Kritik Not:** Müşteri ödemeyi tamamladığında WooCommerce siparişi "Processing" veya "Completed" olur; buna bağlı olarak Rentiva rezervasyonu da otomatik "Confirmed" olur.
+- **Kritik Not:** Müşteri ödemeyi tamamladığında WooCommerce siparişi "Processing" veya "Completed" olur; buna bağlı olarak MHM Rentiva rezervasyonu da otomatik "Confirmed" olur.
 - **Misafirler:** Giriş yapmamış bir ziyaretçi hesap açmadan rezervasyon yapabilir. Rezervasyon formu ek bilgi istemez; ödeme sayfasındaki fatura bilgilerinden ad, e-posta ve telefon rezervasyona yazılır.
 
 ### 2. Sepet ve Ödeme Sayfası Görünümü
@@ -36,11 +36,11 @@ Sepette bir kiralamayla birlikte başka ürünler varsa, ödeme sayfasındaki ö
 
 ### 3. Klasik Sepet Sayfası
 
-Sepette bir kiralama varken, sayfalarınız Sepet veya Ödeme bloğu kullansa bile Rentiva WooCommerce'in **klasik** sepet ve ödeme sayfalarını gösterir; böylece rezervasyon adımları, kapora ve kalan tutar görünür. Yalnızca mağaza ürünü olan sepet Sepet bloğunu korur, rezervasyonsuz bir sipariş yine Ödeme bloğunu kullanır.
+Sepette bir kiralama varken, sayfalarınız Sepet veya Ödeme bloğu kullansa bile MHM Rentiva WooCommerce'in **klasik** sepet ve ödeme sayfalarını gösterir; böylece rezervasyon adımları, kapora ve kalan tutar görünür. Yalnızca mağaza ürünü olan sepet Sepet bloğunu korur, rezervasyonsuz bir sipariş yine Ödeme bloğunu kullanır.
 
 - **Ayar:** MHM Rentiva > Ayarlar > Ödeme sekmesi > **Klasik sepet sayfası** (varsayılan olarak açık). Bunu yalnızca Sepet bloğunun içinde yaptığınız özelleştirmeleri korumak istiyorsanız kapatın.
 - Klasik sepet, o sepet boşaltılana kadar yerinde kalır.
-- Sepet veya ödeme sayfanız bir blok kullanıyorsa, yöneticiye Rentiva ekranlarında ve Eklentiler sayfasında bunu anlatan bir bilgi notu gösterilir. Notu gizlemek için **Anladım, bunu bir daha gösterme** düğmesine tıklayın; seçim yönetici başına kaydedilir.
+- Sepet veya ödeme sayfanız bir blok kullanıyorsa, yöneticiye MHM Rentiva ekranlarında ve Eklentiler sayfasında bunu anlatan bir bilgi notu gösterilir. Notu gizlemek için **Anladım, bunu bir daha gösterme** düğmesine tıklayın; seçim yönetici başına kaydedilir.
 - Ayar kapalıyken Ödeme bloğu bir kiralama için de tüm ödeme yöntemlerini listeleyebilir; ancak kiralamalarda izin verilmeyen bir yöntem (aşağıya bakın) seçilince reddedilir.
 
 ### 4. Kiralamada Kapıda Ödeme Sunulmaz
@@ -66,7 +66,7 @@ Sepet yine de aynı aracı çakışan tarihlerle iki kez tutuyorsa ödeme sayfas
 Yönetim panelinden manuel oluşturulan rezervasyonlar için kullanılır.
 - **Elden Tahsilat:** Aracı teslim ederken nakit ödeme alıyorsanız, rezervasyon detayından "Offline Payment" olarak işaretleyebilirsiniz.
 - **Banka Havalesi:** WooCommerce üzerindeki "BACS" (Banka Havalesi) yöntemiyle entegre çalışır. Havale siparişinden sonra teşekkür sayfasında, sipariş numarasını referans olarak, gönderilecek tutarı (WooCommerce'in tahsil ettiği sipariş toplamı; vergi, kupon ve ücretler dahil) ve teslimde ödenecek tutarı gösteren **Havaleniz** kartı çıkar. Giriş yapmış müşteri dekontu Hesabım'daki rezervasyondan yükler (**Dekont yükle**); misafirden dekontu sipariş numarasıyla birlikte mağazanın e-posta adresine göndermesi istenir. Ödemeyi onayladığınızda rezervasyon kesinleşir.
-  - **Son ödeme saati:** **Otomatik İptal'i Etkinleştir** açıkken kartta ayrıca saatle birlikte **Son gönderim** satırı (rezervasyon anı + **Ödeme Son Tarihi (Dakika)**) ve "Ödeme bu saate kadar onaylanmazsa rezervasyon otomatik olarak iptal edilir." cümlesi görünür. Müşterinin rezervasyon e-postası da aynı bilgiyle, tarih ve saatle biter ("Havale için son gönderim: …"); e-posta gövdesini değiştirmiş olsanız da ve e-postayı rezervasyon ekranından yeniden gönderdiğinizde de eklenir. Kalan tutarın havalesinde, otomatik iptal kapalıyken ve otomatik iptal edilmeyen bir rezervasyonda (örneğin elle çevrim dışı girdiğiniz ya da iade incelemesi bekleyen bir rezervasyon) görünmez.
+  - **Son ödeme saati:** **Otomatik iptali etkinleştir** açıkken kartta ayrıca saatle birlikte **Son gönderim** satırı (rezervasyon anı + **Ödeme son tarihi (dakika)**) ve "Ödeme bu saate kadar onaylanmazsa rezervasyon otomatik olarak iptal edilir." cümlesi görünür. Müşterinin rezervasyon e-postası da aynı bilgiyle, tarih ve saatle biter ("Havale için son gönderim: …"); e-posta gövdesini değiştirmiş olsanız da ve e-postayı rezervasyon ekranından yeniden gönderdiğinizde de eklenir. Kalan tutarın havalesinde, otomatik iptal kapalıyken ve otomatik iptal edilmeyen bir rezervasyonda (örneğin elle çevrim dışı girdiğiniz ya da iade incelemesi bekleyen bir rezervasyon) görünmez.
   - **Dekont dosyası:** JPG, PNG ya da PDF, en fazla 5 MB (sunucunun yükleme sınırı daha düşükse o). Daha büyük dosya "Dekont çok büyük. En fazla 5 MB yükleyebilirsiniz." mesajıyla reddedilir.
 - **Ödenmemiş siparişler:** Arkasında rezervasyon olmayan bir sipariş (örneğin yarıda kesilen bir ödeme sayfası) ödenemez; böylece rezervasyonsuz para gelmez.
 
@@ -95,7 +95,7 @@ Kapora ödenen bir rezervasyonda **Kalan ödeme** ayarı, geri kalanın nasıl t
 
 | Seçenek | Ne olur |
 | :--- | :--- |
-| **Teslimde** (varsayılan) | Müşteri kalan tutarı araç teslim edilirken öder. Rentiva her zaman böyle çalıştı. |
+| **Teslimde** (varsayılan) | Müşteri kalan tutarı araç teslim edilirken öder. MHM Rentiva her zaman böyle çalıştı. |
 | **Çevrimiçi, ücretsiz iptal süresi bitene kadar** | Müşteri kalan tutarı ücretsiz iptal süresi bitmeden, bir ödeme bağlantısıyla siteniz üzerinden öder. O zamana kadar ödenmezse rezervasyon iptal edilir ve kapora iade edilmez. |
 
 Ücretsiz iptal süresi, aynı bölümdeki **İptal son tarihi (saat)** ayarıdır. Ödeme son tarihi, teslimden o kadar saat öncesidir.
@@ -135,7 +135,7 @@ Rezervasyonun düzenleme ekranında, **Ödeme yönetimi** kutusunda:
 - **İadesiz iptal et**, müşterinin süresi dolup kalan tutar hâlâ ödenmemişse görünür. Nedeni yazın (zorunludur ve rezervasyon geçmişine işlenir) ve onaylayın. Müşteriye iade yapılmaz; otomatik iptaldekiyle aynı e-postayı alır.
 - **Ödeme alındı olarak işaretle**, **Kalan tutarı işle** ve müşterinin dekont yüklemesi bu rezervasyonlarda sunulmaz; çünkü her ödeme bir WooCommerce siparişinden geçer. Banka havalesi dekontunu onaylama da sunulmaz.
 
-Rentiva ayrıca sizin ilgilenmeniz gereken durumlar için rezervasyon listesinde ve panoda uyarılar gösterir: araç teslim edildikten sonra kalan borç, ödenmeden dolan bekletme, iptalden sonra gelen ödeme, son tarihten sonra bekleyen havale ve kimsenin ödemediği elle girilmiş rezervasyon. Her uyarı ilgili rezervasyonlara bağlanır.
+MHM Rentiva ayrıca sizin ilgilenmeniz gereken durumlar için rezervasyon listesinde ve panoda uyarılar gösterir: araç teslim edildikten sonra kalan borç, ödenmeden dolan bekletme, iptalden sonra gelen ödeme, son tarihten sonra bekleyen havale ve kimsenin ödemediği elle girilmiş rezervasyon. Her uyarı ilgili rezervasyonlara bağlanır.
 
 ### Son tarihte ne olur
 
@@ -156,8 +156,44 @@ Kalan tutarı çevrimiçi ödenen rezervasyon tek başına ödenir:
 
 Bu akışa dört müşteri e-postası bağlıdır. Her birinin **Bildirim şablonları** sayfasında (**MHM Rentiva > Ayarlar > Bildirim şablonları**) kendi **Etkin** anahtarı vardır; metinleri orada düzenlenmez: **Kalan ödeme hatırlatması (müşteri)**, **İptal: kalan ödeme alınmadı (müşteri)**, **Rezervasyon değişti: kalan ödeme (müşteri)** ve **İptalden sonra gelen ödeme (müşteri)**. Ödeme bağlantısı e-postası, **Kalan ödeme bağlantısı (müşteri)**, **Ödeme bağlantısı gönder**'e bastığınızda gider. Bkz. [Bildirim Şablonları](./notification-templates.md).
 
-:::info Rentiva Pro
-Rentiva Pro 6.7.0 ile bir bayinin aracı, bu ayar ne olursa olsun kalan tutarı her zaman çevrimiçi tahsil eder. Bayilerin ve müşterilerinin ne gördüğü için bayi sayfalarına bakın.
+:::info MHM Rentiva Pro
+MHM Rentiva Pro 6.7.0 ile bir bayinin aracı, bu ayar ne olursa olsun kalan tutarı her zaman çevrimiçi tahsil eder. Bayilerin ve müşterilerinin ne gördüğü için bayi sayfalarına bakın.
+:::
+
+---
+
+## 🧾 Ödeme Sayfasında Ön Ödeme Bildirimi
+
+6.6.0'dan beri müşteriye, rezervasyonu vermeden önce ön ödemeyi kabul ettiği tutarı gösterebilirsiniz. Varsayılan olarak kapalıdır; [Rezervasyon Yönetimi (Ayarlar)](./booking-settings.md#-prepayment-notice) sayfasındaki **Ön ödeme (kapora) bildirimi** bölümünden açın ve metin ya da işaret kutusu seçin.
+
+- Bildirim, ödeme sayfasında rezervasyonu onaylayan düğmenin üstünde ve sonradan ödenen rezervasyonun ödeme sayfasında durur. Tutar, şu an ödenecek tutardır: kapora alınan rezervasyonda kapora, aksi halde tam fiyat.
+- Müşteri kalan tutarı öderken gösterilmez.
+- **Müşteri bir kutuyu işaretler** kipinde, kutu işaretlenmeden rezervasyon verilemez.
+- Her gösterim rezervasyona kaydedilir ve rezervasyonun **Belgeler** kutusunda görünür (bkz. [Kiralama Belgeleri](../03-features-usage/rental-documents.md)). Temanız bildirimi sayfadan kaldırırsa kayıtta "doğrulanamadı" yazar.
+- Sepette bir kiralama varken ödeme sayfası klasik sayfada kalır; bildirim orada görünür. Sayfayı kullanmadan doğrudan WooCommerce Store API'sine gönderilen bir ödeme, kutu kipi açıkken isteğin içinde ön ödemeyi onaylamak zorundadır.
+
+---
+
+## 🔎 İptal Edilen Ödenmiş Siparişler ve İade İncelemesi {#-cancelled-paid-orders-and-refund-review}
+
+WooCommerce'te ödenmiş bir siparişi iptal ettiğinizde rezervasyon da iptal edilir; siparişte hâlâ iade edilebilir para varsa rezervasyon **iade incelemesine** alınır. 6.6.0'dan beri.
+
+- Tek bir e-posta alırsınız, siparişe not düşülür ve rezervasyon geçmişine kaydedilir. İnceleme, [Rezervasyonlar](../03-features-usage/bookings.md#cancellation-and-refund) sayfasında **İnceleme gerekiyor** altında anlatılanla aynıdır: siparişi iade edin ya da incelemeyi **İade yapılmayacak** ve bir gerekçeyle kapatın.
+- Daha önce "İade yapılmayacak" ile kapattığınız bir inceleme yeniden açılmaz; bunun yerine siparişe bir not, günlüğe bir satır eklenir.
+- İnceleme açıkken sipariş yeniden açılırsa inceleme açık kalır.
+- **Saatlik denetim.** Eklenti saatte bir, bu sürümden önce iptal edilenler dahil, hâlâ ödenmiş para tutan iptal edilmiş siparişleri arar. Rezervasyonun durumunu hiçbir zaman değiştirmez. 6.6.0'a güncelledikten sonra ilk denetimler eski iptal edilmiş siparişlerden de geçer; bu yüzden her biri için bir inceleme e-postası alabilirsiniz.
+- **Uyarı.** Bekleyen rezervasyonlar varken rezervasyon listesi ve pano kalıcı bir uyarı gösterir; örneğin "1 rezervasyon iade incelemesi bekliyor: kararınızı bekleyen ödenmiş para tutuyor", filtrelenmiş listeye bir bağlantıyla.
+
+---
+
+## ⏱️ Ödeme Son Tarihi ve Ödeme Yöntemi
+
+- **Ödeme son tarihi rezervasyon anından itibaren sayılır** ve rezervasyonla birlikte saklanır. Otomatik iptal bu saklanan zamanı okur. Kartı reddedilip banka havalesine geçen müşteri daha uzun bir son tarih alır, hiçbir zaman daha kısa değil. Banka havaleleri, belirlediyseniz **Banka havalesi ödeme süresi (dakika)** değerini kullanır (bkz. [Rezervasyon Yönetimi (Ayarlar)](./booking-settings.md)).
+- **Gerçek ödeme yöntemi gösterilir.** **Ödeme yönetimi** kutusu ve rezervasyon listesi, genel bir "Çevrimiçi" yerine WooCommerce siparişinin ödeme yöntemini, örneğin banka havalesi ağ geçidinizin başlığını gösterir.
+- **WooCommerce sipariş ekranı** artık MHM Rentiva'nın iç anahtarlarını özel alanlar arasında listelemez; bir **Rezervasyon: #N** bağlantısı sizi rezervasyona götürür.
+
+:::note Önceki sürümden güncelleme
+Güncellemeden önce açılmış rezervasyonlar, son tarih artık rezervasyon anından sayıldığı için bir kez beklenenden birkaç dakika erken iptal edilebilir.
 :::
 
 ---
@@ -168,7 +204,7 @@ Rentiva Pro 6.7.0 ile bir bayinin aracı, bu ayar ne olursa olsun kalan tutarı 
 - **Kapora için çok geç rezerve edilen transfer** (Pro): aracın kalan tutarı çevrimiçi ödeniyorsa, başlangıcına ücretsiz iptal saati artı 24 saatten az kalan transfer, kiralamadaki gibi tam ödenir. Kalan tutarı her zaman çevrimiçi tahsil eden bayi aracı da buna dahildir.
 - **Rezervasyonu başka bir araca taşımak**, kapora ödemesi hâlâ sürerken (örneğin beklemedeki bir havale) rezervasyonun ödeme koşullarını korur; kalan tutar kaybolmaz. Kendi araçlarınızla bayi araçları arasındaki taşıma, ödeme tamamlanana ya da siparişi iptal edilene kadar bekler.
 - **Kalan ödeme siparişi bakiyeyi yalnızca yeni parayla kapatır.** Rezervasyonun güncel bağlantısından gelen ve borcun tamamını karşılayan ödeme bakiyeyi kapatır. Güncel olmayan bir bağlantı ya da önceki bir ödemeden sonra yeniden ödendi durumuna geçen bir sipariş bakiyeyi olduğu gibi bırakır ve siz **Kontrol ettim**'e tıklayana kadar rezervasyonda bir uyarı tutar.
-- **Fiyatları vergisiz giren mağazalar:** kapora ödendikten sonra bir rezervasyon yeniden fiyatlandırıldığında kalan tutar kaporanın vergisini hesaba katar; Rentiva ne kadar para elinde kaldığını hesaplarken iadeler vergileri çıkarılarak sayılır.
+- **Fiyatları vergisiz giren mağazalar:** kapora ödendikten sonra bir rezervasyon yeniden fiyatlandırıldığında kalan tutar kaporanın vergisini hesaba katar; MHM Rentiva ne kadar para elinde kaldığını hesaplarken iadeler vergileri çıkarılarak sayılır.
 - **Sepetteki transfer** güzergâhını ve alış saatini gösterir; dönüş tarihi göstermez.
 - **İptal edilmiş ya da iade edilmiş bir kiralamanın teşekkür sayfası** artık rezervasyonun alındığını söylemez ve ödeme için havale bilgilerini göstermez.
 
@@ -176,7 +212,7 @@ Rentiva Pro 6.7.0 ile bir bayinin aracı, bu ayar ne olursa olsun kalan tutarı 
 
 ## 🛠️ Desteklenen Ödeme Yöntemleri
 
-WooCommerce ile uyumlu tüm eklentiler Rentiva ile çalışır. En sık kullanılanlar:
+WooCommerce ile uyumlu tüm eklentiler MHM Rentiva ile çalışır. En sık kullanılanlar:
 - **Global:** Stripe, PayPal, Square.
 - **Yerel (Türkiye):** iyzico, PayTR, Param.
 
@@ -200,6 +236,7 @@ WooCommerce ile uyumlu tüm eklentiler Rentiva ile çalışır. En sık kullanı
 ### Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
+| 14.12.2026 | 6.6.0 | Ön ödeme bildirimi, iptal edilen ödenmiş siparişlerin iade incelemesi, saatlik denetim ve uyarı, rezervasyon anından sayılan ödeme son tarihi, gerçek ödeme yöntemi ve daha temiz WooCommerce sipariş ekranı. |
 | 03.12.2026 | 6.5.2 | Havale kartında ve rezervasyon e-postasında son ödeme saati; dekont boyut sınırı. |
 | 02.12.2026 | 6.5.1 | Karışık sepette ödeme seçenekleri kapora kartının vurgu rengini kullanır. |
 | 01.12.2026 | 6.5.0 | Kalan ödeme ayarı (Teslimde ya da Çevrimiçi), son tarihte olanlar, tek başına ödeme kuralı, reddedilen kart, araç taşıma ve vergi notları eklendi. |

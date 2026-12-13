@@ -8,7 +8,7 @@ sidebar_position: 10
 ![Version](https://img.shields.io/github/v/release/MaxHandMade/mhm-rentiva?style=flat-square&label=version&color=blue) ![Docs](https://img.shields.io/badge/docs-premium_standard-0f766e?style=flat-square) ![Updated](https://img.shields.io/github/release-date/MaxHandMade/mhm-rentiva?style=flat-square&label=last%20updated&color=orange)
 
 :::info Propósito
-Rentiva amplía las tablas estándar de WordPress con una arquitectura de tipos de contenido personalizados (CPT) para gestionar lógica de negocio compleja.
+MHM Rentiva amplía las tablas estándar de WordPress con una arquitectura de tipos de contenido personalizados (CPT) para gestionar lógica de negocio compleja.
 :::
 
 # 🗄️ Tipos de contenido personalizados
@@ -55,6 +55,28 @@ El plugin trabaja con los siguientes CPT:
 
 ---
 
+### Metadatos de registro de la reserva desde la 6.6.0
+
+Los documentos de reserva, el bloqueo de conservación y el plazo de pago guardan estas claves meta en una entrada `mhmrentiva_booking`. Lee los documentos a través de las propias clases del plugin y no de las filas en bruto: un documento es un sobre JSON canónico y sellado con un hash sha256.
+
+| Clave meta | Contiene |
+| :--- | :--- |
+| `_mhmrentiva_legal_doc` | Un documento sellado por fila (contrato de alquiler, anexo, acta de entrega o de devolución): sobre JSON y hash sha256. Una corrección es una fila nueva; la corregida permanece. No editable. |
+| `_mhmrentiva_legal_delivery` | Una fila por cada entrega de un documento al arrendatario (correo electrónico, copia impresa, fallida, modo de prueba). |
+| `_mhmrentiva_handover_pickup_delivered_at` | Cuándo recibió el arrendatario por primera vez un acta de entrega. |
+| `_mhmrentiva_handover_return_delivered_at` | Cuándo recibió el arrendatario por primera vez un acta de devolución. |
+| `_mhmrentiva_agreement_seal_failed` | Un sellado fallido del contrato de alquiler aceptado: cuándo y el código de error. Se borra con un sellado correcto. |
+| `_mhmrentiva_prepayment_notice` | Una fila por cada vez que se muestra el aviso de pago anticipado (dónde, versión del texto, importe, moneda, modo, confirmación, si la página lo mostró realmente). |
+| `_mhmrentiva_legal_lock_started_at` | Cuándo empezó el bloqueo de conservación en la reserva. |
+| `_mhmrentiva_legal_retain_until` | La fecha hasta la que se conserva la reserva (el plazo de conservación que has fijado, contado desde el último documento). |
+| `_mhmrentiva_legal_unlock` | Una fila por cada levantamiento del bloqueo: administrador, hora y motivo. |
+| `_mhmrentiva_privacy_retained_at` | Cuándo conservó la reserva por última vez un borrado de datos personales, para que una ejecución sobre muchas reservas conservadas avance. |
+| `_mhmrentiva_payment_window_minutes` | El plazo de pago con el que se hizo la reserva, para que un cambio posterior del ajuste no lo modifique. |
+
+Usa `LegalLock::is_locked( $booking_id )` para preguntar si una reserva se conserva; el filtro `mhmrentiva_legal_lock_allows_delete` puede liberar una. Consulta [Hooks y filtros](./core/hooks-and-filters.md).
+
+---
+
 ## 5. Tipos de contenido del marketplace de vendedores (Pro)
 
 ### `mhmrentiva_vendor_app` (Solicitudes de vendedor)
@@ -74,6 +96,7 @@ Gestiona las solicitudes de vendedor dentro del marketplace de vendedores.
 ## Registro de cambios
 | Fecha | Versión | Nota |
 |---|---|---|
+| 13.12.2026 | 6.6.0 | Se han añadido los metadatos de registro de la reserva de los documentos, el bloqueo de conservación y el plazo de pago. |
 | 23.04.2026 | 4.27.2 | Se ha añadido la traducción al inglés. |
 | 27.03.2026 | 4.23.0 | Se han añadido los CPT `mhmrentiva_addon` y `mhmrentiva_vendor_app` y detalles del marketplace de vendedores. |
 | 19.03.2026 | 4.21.2 | Se han añadido detalles de `mhmrentiva_payout`, `mhmrentiva_message` y `LogRetention`. |

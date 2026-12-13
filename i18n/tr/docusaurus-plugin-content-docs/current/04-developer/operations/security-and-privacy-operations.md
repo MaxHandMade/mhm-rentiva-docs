@@ -14,12 +14,12 @@ Tam ayrım için: [Sürümler — Lite ve Pro farkı](/docs/). Pro'yu edinmek i�
 :::
 
 :::info Amaç
-Bu rehber, Rentiva altyapısındaki verilerin korunması, GDPR/KVKK uyumluluğu ve olası güvenlik olaylarına müdahale süreçlerini kapsar.
+Bu rehber, MHM Rentiva altyapısındaki verilerin korunması, GDPR/KVKK uyumluluğu ve olası güvenlik olaylarına müdahale süreçlerini kapsar.
 :::
 
 # 🔒 Güvenlik & Gizlilik Operasyonları
 
-Rentiva, "Security by Design" prensibiyle veriyi toplama anından imha anına kadar sıkı denetim altında tutar.
+MHM Rentiva, "Security by Design" prensibiyle veriyi toplama anından imha anına kadar sıkı denetim altında tutar.
 
 ---
 
@@ -43,6 +43,8 @@ Veritabanına giren her veri `SecurityHelper::validate_*` metodlarından geçer:
 Kullanıcı hesabı silindiğinde veya yasal saklama süresi dolduğunda:
 - `PrivacyManager::anonymize_user_data()` tetiklenerek isim, e-posta ve IP adresleri `deleted_u_{id}` şeklinde maskelenir.
 - **Kural:** Finansal `Ledger` kayıtları anonimleştirilir ancak muhasebe bütünlüğü için silinmez.
+
+- **Ayarladığınız saklama süresi (Pro 6.8.0):** etkin olmayan müşteri hesaplarının otomatik temizliği, rezervasyonu ayarladığınız saklama süresi boyunca tutulan (çöptekiler dahil) ya da rezervasyonları okunamayan müşteriyi ne siler ne anonimleştirir. Bu hem silme hem anonimleştirme için geçerlidir. Temizlik müşteri başına günde bir günlük kaydı yazar; kayıt "bilgi" düzeyindedir, bu yüzden varsayılan "hata" günlük düzeyinde görünmez.
 
 ### 📅 Veri Saklama Politikası
 - **Web Logları:** 30 gün sonra otomatik temizlenir.
