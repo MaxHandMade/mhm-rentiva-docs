@@ -83,7 +83,7 @@ Komisyon defteri, komisyon politikası, bayi raporları, arka plan işleri, öde
 :::
 
 :::caution
-Kaldırma işlemi geri alınamaz. Araç, rezervasyon ve transfer verileri kalıcı olarak silinir.
+Kaldırma işlemi geri alınamaz. Araç, rezervasyon ve transfer verileri kalıcı olarak silinir. İstisna, ayarladığınız saklama süresi içindeki rezervasyondur (bkz. [Kiralama Belgeleri](../03-features-usage/rental-documents.md)): kayıtlarıyla birlikte tutulur ve kaldırma raporu kaç tanesinin tutulduğunu söyler.
 
 **Müşteri hesapları kalır.** Müşteriler WordPress kullanıcısıdır; kaldırıcı kullanıcıları ve profil verilerini silmez — yalnızca onlara atıf yapan rezervasyonları siler.
 :::

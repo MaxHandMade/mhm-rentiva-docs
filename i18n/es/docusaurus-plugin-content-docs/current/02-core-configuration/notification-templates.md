@@ -40,6 +40,10 @@ Mensajes principales relacionados con el proceso de alquiler del cliente. Cada u
   - **Reserva modificada: pago restante (cliente):** se envía cuando un cambio realizado por tu equipo mueve el plazo de pago; la reserva no se cancela automáticamente.
   - **Pago recibido tras la cancelación (cliente):** se envía cuando llega un pago después de que la reserva se haya cancelado.
   El propio enlace de pago se envía con **Enlace de pago del importe restante (cliente)** cuando pulsas **Enviar enlace de pago** en una reserva.
+- **Correos de documentos de alquiler** (desde la 6.6.0): tres correos al cliente que incluyen un documento de la reserva, enviados cuando entregas el documento al arrendatario desde el cuadro **Documentos** o **Entrega y devolución** de la reserva (consulta [Documentos de alquiler](../03-features-usage/rental-documents.md)):
+  - **Copia del contrato de alquiler (Cliente):** la copia del contrato que aceptó el arrendatario.
+  - **Acta de entrega del vehículo (Cliente):** el acta del estado del vehículo en la entrega.
+  - **Acta de devolución del vehículo (Cliente):** el acta del estado del vehículo en la devolución.
 
 El asunto y el contenido que ves en estos campos son exactamente lo que se envía. Si guardaste la pantalla de ajustes con un asunto predeterminado anterior, se muestra y se usa el nuevo asunto predeterminado; un asunto que hayas escrito tú se conserva.
 
@@ -120,6 +124,7 @@ En la pantalla de edición de una reserva, la caja **Enviar correo electrónico 
 ### Registro de cambios
 | Fecha | Versión | Nota |
 | :--- | :--- | :--- |
+| 14.12.2026 | 6.6.0 | Se añaden tres correos de documentos de alquiler: Copia del contrato de alquiler, Acta de entrega del vehículo y Acta de devolución del vehículo (Cliente). |
 | 03.12.2026 | 6.5.2 / Pro 6.7.2 | Los valores de las etiquetas se imprimen como texto; plazo de la transferencia al final del correo de la reserva. |
 | 02.12.2026 | 6.5.1 | La copia del correo de cancelación para el administrador tiene su propio texto. |
 | 01.12.2026 | 6.5.0 | Se añaden los cuatro correos del pago restante, las cajas y botones en las plantillas y la lista de marcadores para vendedores. |

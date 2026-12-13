@@ -29,9 +29,11 @@ Next to the chips, the dropdowns **All payments** and **All payment methods**, p
 - **Paid** does not return deposit bookings that still owe a balance; those are under **Partially paid**.
 - The payment filter narrows together with the status chip and also works in the Trash view.
 
-**List columns:** Customer, Booking ID, Vehicle, Dates, Total, Deposit Amount, Remaining Amount, Payment, Status and Booking Type. A small **M** next to the type marks a booking entered by hand. In the Payment column the badge reads Unpaid or Pending (yellow), Paid (green), Partially paid (blue), or Refunded / Failed / Cancelled (red). The **Booking ID**, **Booking Type** and **Deposit Amount** columns are hidden by default; show them under **Screen Options** at the top of the page. The **Remaining Amount** of a cancelled or refunded booking is shown struck through.
+**List columns:** Customer, Booking ID, Vehicle, Dates, Total, Deposit Amount, Remaining Amount, Payment, Status and Booking Type. A small **M** next to the type marks a booking entered by hand. The **Payment** column also names the real payment method of the order, such as your bank transfer gateway (since 6.6.0). In the Payment column the badge reads Unpaid or Pending (yellow), Paid (green), Partially paid (blue), or Refunded / Failed / Cancelled (red). The **Booking ID**, **Booking Type** and **Deposit Amount** columns are hidden by default; show them under **Screen Options** at the top of the page. The **Remaining Amount** of a cancelled or refunded booking is shown struck through.
 
 On a **Pending** booking the row has an **Approve** link that confirms it without opening the booking.
+
+While a retention period is set, the bulk actions **Move to Trash**, **Delete permanently** and **Empty Trash** skip bookings that are kept, and the list says how many were kept and the earliest date they can go (see [Rental Documents](../03-features-usage/rental-documents.md)).
 
 (Pro) When your license includes export, administrators also see an **Export** button in the list toolbar. It opens the Export screen. Editors, and sites without the export feature, do not see it.
 
@@ -96,6 +98,7 @@ Open a booking from the list to edit it. The header reads "← Bookings · Custo
 **Left column**
 - **Edit Booking Details:** booking reference and type, vehicle, pickup and return date and time, status, additional services with quantities, and special notes. There is no guest count field (a value already stored is kept).
 - **Payment Management:** amounts, payment status, deadlines, payment history, booking history and note entry (below).
+- **Documents** and **Handover and return** (since 6.6.0): the booking's rental agreement, prepayment notice records, handover and return records, and the retention lock. See [Rental Documents](../03-features-usage/rental-documents.md). They are not available on a booking that has not been saved yet.
 
 The boxes can be dragged and the layout is remembered per user; the order above applies until you rearrange them.
 
@@ -196,6 +199,8 @@ Choosing **Cancelled** in the **Status** list and pressing **Update** does exact
 
 **Needs review.** When an automatic cancellation finds a paid order and no money moved, the status reads **Needs review**. **Cancel and start the refund** cancels and starts the refund. **No refund is due** closes the review; you must write the reason in **Why is no refund due?**, and it is recorded in the history. If the booking is already cancelled, refund the paid order from the WooCommerce order screen first.
 
+Since 6.6.0, a booking also lands in **Needs review** when you cancel its paid order in WooCommerce (see [Cancelled Paid Orders and Refund Review](../02-core-configuration/payments.md#-cancelled-paid-orders-and-refund-review)). While bookings wait, the booking list shows a lasting notice with the number waiting, for example "1 booking is waiting for a refund review: it holds paid money that needs your decision", and a link to the list filtered to them.
+
 **Refund from the WooCommerce order screen.** If an order is refunded in full there:
 - A booking that has not started (Pending, Pending Payment, Confirmed) is cancelled and its dates are freed; the payment status becomes Refunded.
 - A completed rental stays as **Refunded**.
@@ -232,6 +237,7 @@ Booking lists and widgets show the WooCommerce order number when the WooCommerce
 ### Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
+| 14.12.2026 | 6.6.0 | Refund review notice and filtered list, real payment method in the list, Documents and Handover and return boxes, kept bookings skipped by bulk trash and delete. |
 | 03.12.2026 | 6.5.2 / Pro 6.7.2 | Cancel without refund needs a reason on the server too; no Pay Remaining Amount before the deposit is taken; a paid booking stays with its vendor (Pro). |
 | 02.12.2026 | 6.5.1 | Calendar view order by nearest pickup; ID, Type and Deposit columns hidden by default; struck-through remaining amount. |
 | 01.12.2026 | 6.5.0 | Online remaining payment on the edit screen (Cancel without refund, hidden buttons), changing the vehicle while a payment is in progress, tax-exclusive re-pricing, remaining-payment order rule, and the Export button (Pro). |

@@ -72,7 +72,7 @@ MHM Rentiva Pro admite operaciones de transferencia VIP además de los alquilere
 ## Gestión de la galería y las imágenes
 
 - **Imagen del vehículo:** la foto de perfil principal que se muestra en los resultados de búsqueda.
-- **Galería del vehículo:** hasta 10 fotos que muestran los detalles interiores y exteriores del vehículo.
+- **Galería del vehículo:** hasta 50 fotos de forma predeterminada, que muestran los detalles interiores y exteriores del vehículo. La caja de la galería indica el límite real (desde la 6.6.0; antes decía 10).
 
 ---
 
@@ -140,6 +140,7 @@ Desde la v4.22.0, `AssetManager::enqueue_admin_assets()` solo se ejecuta en las 
 | Fecha | Versión | Nota |
 | :--- | :--- | :--- |
 | 02.12.2026 | 6.5.1 | La vista de calendario ordena los vehículos por su próxima recogida. |
+| 14.12.2026 | 6.6.0 | La caja de la galería indica el límite real de 50 imágenes. |
 | 01.12.2026 | 6.5.0 | El calendario de Fechas bloqueadas muestra dos meses en un ordenador; notas sobre las columnas de la lista de vehículos. |
 | 18.11.2026 | 6.4.0 | Documentadas las tarjetas y columnas de la lista de vehículos, el nuevo diseño de la pantalla de edición del vehículo, la caja Fechas bloqueadas y el aviso de papelera con Restaurar vehículo. |
 | 29.06.2026 | 4.61.0 | Documentados la columna «Añadido por» (vendedor/operador) de la lista de vehículos y el bloqueo rápido de días desde el calendario mensual de reservas. |

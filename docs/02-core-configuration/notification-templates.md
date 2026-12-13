@@ -40,6 +40,10 @@ Core messages related to the customer's rental process. Each one has its own **E
   - **Booking Changed: Remaining Payment (Customer):** sent when a change by your team moves the payment deadline; the booking is not cancelled automatically.
   - **Payment Received After Cancellation (Customer):** sent when a payment arrives after the booking was cancelled.
   The payment link itself is sent by **Remaining Payment Link (Customer)** when you press **Send Payment Link** on a booking.
+- **Rental document e-mails** (Since 6.6.0): three customer e-mails that carry a booking document, sent when you give the renter the document from the booking's **Documents** or **Handover and return** box (see [Rental Documents](../03-features-usage/rental-documents.md)):
+  - **Rental Agreement Copy (Customer):** the copy of the agreement the renter accepted.
+  - **Vehicle Handover Record (Customer):** the record of the vehicle's condition at handover.
+  - **Vehicle Return Record (Customer):** the record of the vehicle's condition at return.
 
 The subject and content you see in these fields are exactly what is sent. If you saved the settings screen with an earlier default subject, the new default is shown and used; a subject you wrote yourself is kept.
 
@@ -120,6 +124,7 @@ On a booking's edit screen, the **Send Email to Customer** box lets you pick a t
 ### Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
+| 14.12.2026 | 6.6.0 | Three rental document e-mails added: Rental Agreement Copy, Vehicle Handover Record and Vehicle Return Record (Customer). |
 | 03.12.2026 | 6.5.2 / Pro 6.7.2 | Tag values printed as text; bank transfer deadline at the end of the booking e-mail. |
 | 02.12.2026 | 6.5.1 | The administrator's copy of the cancellation e-mail has its own text. |
 | 01.12.2026 | 6.5.0 | Four remaining payment e-mails, boxes and buttons in templates, and the vendor placeholder list added. |

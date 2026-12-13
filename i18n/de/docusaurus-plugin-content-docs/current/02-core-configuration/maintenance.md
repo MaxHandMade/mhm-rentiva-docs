@@ -83,7 +83,7 @@ Das Provisionsbuch, die Provisionsrichtlinie, die Anbieterberichte, die Hintergr
 :::
 
 :::caution
-Die Deinstallation kann nicht rückgängig gemacht werden. Fahrzeug-, Buchungs- und Transferdaten werden dauerhaft gelöscht.
+Die Deinstallation kann nicht rückgängig gemacht werden. Fahrzeug-, Buchungs- und Transferdaten werden dauerhaft gelöscht. Die Ausnahme ist eine Buchung, die unter der von dir festgelegten Aufbewahrungsfrist steht (siehe [Mietdokumente](../03-features-usage/rental-documents.md)): Sie bleibt mit ihren Unterlagen erhalten, und der Deinstallationsbericht nennt dir, wie viele aufbewahrt wurden.
 
 **Kundenkonten bleiben erhalten.** Kunden sind WordPress-Benutzer, und das Deinstallationsprogramm löscht weder Benutzer noch deren Profildaten – nur die Buchungen, die auf sie verwiesen haben.
 :::

@@ -211,6 +211,16 @@ Der Tab **Ausgeschlossen** listet ausgeschlossene Konten auf: Konto, E-Mail, Dat
 ### IBAN-Anfragen und Provision
 **IBAN-Anfragen** listet die IBAN-Änderungen auf, die Anbieter beantragt haben (aktuelle IBAN maskiert, beantragte IBAN); gib jede frei oder lehne sie ab. Eine Zeile zeigt das Datum, an dem die E-Mail-Adresse des Anbieters zuletzt geändert wurde; hat sich die Anfrage geändert, während du entschieden hast, wird die Entscheidung abgelehnt und du entscheidest erneut. Der Tab **Provision** enthält den globalen Satz und die Volumenstaffeln: siehe [Provisionssätze](/docs/vendor/commission-rates).
 
+### Fahrzeuge von Anbietern auf Buchungsdokumenten {#vendor-documents}
+
+Seit MHM Rentiva Pro 6.8.0 (benötigt MHM Rentiva 6.6.0 oder neuer). Die Unternehmensangaben auf den Dokumenten einer Buchung sind die der Website (**Einstellungen > Buchungsverwaltung**). Bei einem Fahrzeug, das einem Anbieter gehört, ist das nur die halbe Wahrheit: Die Website hat die Miete vermittelt, und der Anbieter vermietet das Fahrzeug. Daher gilt bei einer Buchung für das Fahrzeug eines Anbieters:
+
+- **Hinweis für das Team.** Im Feld **Dokumente** der Buchung siehst du „Dieses Fahrzeug gehört einem Anbieter. Die Unternehmensangaben auf seinen Dokumenten sind die der Website.“.
+- **Überschrift.** Der Mietvertrag und die Übergabe- und Rückgabeprotokolle stellen deinem Block die Überschrift „Vermittlungsplattform“ voran.
+- **Fahrzeugeigentümer.** Die Dokumente ergänzen eine Zeile **Fahrzeugeigentümer** mit den Angaben des Anbieters, die beim Versiegeln des Dokuments übernommen werden, sodass jede Kopie (E-Mail, Ausdruck, Export personenbezogener Daten) sie trägt: der Name des Kontoinhabers (der Anzeigename, falls es keinen gibt), die Stadt und das Finanzamt mit einer 10-stelligen Steuernummer. Eine 11-stellige Nummer ist eine persönliche Ausweisnummer und wird nie gedruckt. Jede Angabe ist eine Zeile einfacher Text, höchstens 120 Zeichen.
+
+Die Angaben stammen aus dem Profil des Anbieters und sind seine eigene Erklärung; die Website überprüft sie nicht. Der Name des Kontoinhabers ist ein Auszahlungsfeld; hat ein Anbieter dort den Namen einer anderen Person eingetragen, wird dieser Name gedruckt. Prüfe die Angaben im Profil des Anbieters, bevor du Dokumente eines neuen Anbieters herausgibst. Das funktioniert auch, wenn die Pro-Lizenz abgelaufen ist, sodass das Fahrzeug eines Anbieters nie wie eines wirkt, das die Website selbst vermietet. Eine Website ohne Anbieter sieht keine Änderung. Siehe [Mietdokumente](../03-features-usage/rental-documents.md).
+
 ### Verwandte Bildschirme
 - **MHM Rentiva > Auszahlungsanfragen**: Auszahlungen freigeben und ablehnen, siehe [Auszahlungsanfragen](/docs/vendor/payout-requests).
 - **MHM Rentiva > Anbietermeldungen**: was Anbieter melden oder anfechten, siehe [Anbietermeldungen](../03-features-usage/vendor-reports.md).
@@ -349,10 +359,12 @@ Ein Anbieter sieht in „Mein Konto“ einen Tab **Anbieterbereich**; er öffnet
 - Anbieter arbeiten im Anbieterbereich: Übersicht, Inserate, Buchungen, Einnahmen und Auszahlungen, Bewertungen, Vertrauenswert, Nachrichten und Profil.
 - Verwarnungen, Sperrung und **Kündigen und ausschließen** sind deine Werkzeuge gegen Regelverstöße; der Anbieter sieht die Verwarnungen im Bereich.
 - Provision wird pro bezahlter Bestellung verbucht und zurückgehalten, wenn eine Bestellung nicht mehr bezahlt ist.
+- Dokumente für das Fahrzeug eines Anbieters nennen die Website als Vermittlungsplattform und drucken den Anbieter als Fahrzeugeigentümer.
 
 ## Änderungsprotokoll
 | Datum | Version | Hinweis |
 | :--- | :--- | :--- |
+| 14.12.2026 | Pro 6.8.0 | Buchungsdokumente für das Fahrzeug eines Anbieters nennen die Website als Vermittlungsplattform und drucken die Angaben des Anbieters als Fahrzeugeigentümer. |
 | 03.12.2026 | Pro 6.7.2 | Provision wird auch bei abgelaufener Lizenz verbucht; eine auf In Bearbeitung zurückgesetzte Nachnahme-Bestellung wird zurückgehalten; eine bezahlte Buchung bleibt bei ihrem Anbieter; ausstehende Provision wird 7 Tage nach der Zahlung freigegeben. |
 | 02.12.2026 | Pro 6.7.1 | Die Freigabe vergibt die Profiladresse; die Anbieterrolle bleibt beim Speichern des Profils erhalten; Spalte Status und Zeit der Vereinbarung lokalisiert. |
 | 01.12.2026 | Pro 6.7.0 | Neu aufgebauter Anbieterbereich (Übersicht, Inserate, Buchungen, Einnahmen und Auszahlungen, Vertrauenswert, Nachrichten, Profil), Website-Verwarnungen, „Kündigen und ausschließen“ und der Tab „Ausgeschlossen“, Regeln für Sperren/Reaktivieren, Restbetrag bei Anbieterfahrzeugen immer online, zurückgehaltene Provision. |

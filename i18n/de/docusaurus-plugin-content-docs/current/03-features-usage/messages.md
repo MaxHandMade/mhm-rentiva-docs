@@ -84,6 +84,18 @@ Wenn die Nachricht eines Kunden an einen Anbieter 24 Stunden lang unbeantwortet 
 
 ---
 
+## Unterhaltungen zu einer Buchung und die von dir festgelegte Aufbewahrungsfrist {#retention}
+
+Seit MHM Rentiva Pro 6.8.0 (benötigt MHM Rentiva 6.6.0 oder neuer). Wenn du eine Aufbewahrungsfrist für Buchungsdokumente festlegst (siehe [Buchungseinstellungen](../02-core-configuration/booking-settings.md) und [Mietdokumente](./rental-documents.md)), behält eine Buchung, die für diese Frist aufbewahrt wird, auch ihre Unterhaltungen. Eine Unterhaltung gilt als der Buchung zugehörig, wenn ihre erste Nachricht oder eine beliebige Antwort sich auf diese Buchung bezieht.
+
+- **Löschung personenbezogener Daten.** Die Unterhaltung wird nicht gelöscht. Das Ergebnis der Löschung lautet „N Nachrichtenverläufe werden bis zum Ende der Aufbewahrungsfrist ihrer Buchung aufbewahrt.“ Das ist kein Fehler, du musst also nicht nach einer Viertelstunde erneut starten. Wenn die Frist endet oder ein Administrator die Sperre der Buchung aufhebt, löscht eine neue Löschanfrage die Unterhaltung.
+- **Wenn die Buchung nicht geprüft werden kann** (zum Beispiel weil die Buchung in diesem Moment nicht gelesen werden konnte), wird die Unterhaltung ebenfalls nicht gelöscht, und das Ergebnis nennt den Grund „seine Buchung konnte nicht geprüft werden“. Führe die Löschung später erneut aus.
+- **Automatisches Leeren des WordPress-Papierkorbs.** Eine Unterhaltung (oder eine ihrer Antworten) im Papierkorb bleibt dort, solange ihre Buchung aufbewahrt wird, statt nach 30 Tagen gelöscht zu werden. Sie wird gelöscht, wenn die Frist endet oder die Sperre aufgehoben wird.
+- **Endgültig löschen.** Das manuelle Löschen einer Unterhaltung mit **Endgültig löschen** ist eine bewusste Handlung und wird nicht blockiert.
+- **Mit einer älteren MHM-Rentiva-Version** (vor 6.6.0) gibt es keine Aufbewahrungssperre, Unterhaltungen werden also wie bisher gelöscht.
+
+---
+
 ## Was Kunden und Anbieter sehen
 
 - **Kunden:** **Mein Konto > Nachrichten** zeigt die Liste der Unterhaltungen und die geöffnete Unterhaltung nebeneinander (auf einem Smartphone jeweils nur eines davon), eine Schaltfläche **Neue Nachricht** und die Filter **Alle**, **Anbieter** und **Website-Verwaltung**. Innerhalb einer Unterhaltung kann ein Kunde antworten, **Der Website-Verwaltung melden** wählen und die Unterhaltung schließen. Siehe [Kontonachrichten](./shortcodes/messages.md).
@@ -118,10 +130,12 @@ Den Wortlaut dieser E-Mails kannst du unter **MHM Rentiva > Einstellungen > Bena
 - Wähle unter **Nachrichten-Einstellungen > Kundenfragen**, wohin Kundenfragen gehen.
 - Kontaktdaten bleiben verborgen, bis eine Buchung bestätigt ist; du kannst einen Anbieter direkt aus der Unterhaltung verwarnen.
 - Ein Kunde kann pro Stunde 5 neue Unterhaltungen beginnen und 30 Nachrichten senden.
+- Eine Unterhaltung zu einer Buchung, die für die von dir festgelegte Aufbewahrungsfrist aufbewahrt wird, bleibt mit ihr erhalten, auch bei der Löschung personenbezogener Daten und im Papierkorb (Pro 6.8.0).
 
 ### Änderungsprotokoll
 | Datum | Version | Hinweis |
 | :--- | :--- | :--- |
+| 14.12.2026 | Pro 6.8.0 | Unterhaltungen zu einer Buchung, die für die von dir festgelegte Aufbewahrungsfrist aufbewahrt wird, bleiben bei der Löschung personenbezogener Daten und beim automatischen Leeren des Papierkorbs erhalten. |
 | 01.12.2026 | Pro 6.7.0 | Nachrichten-Bildschirme für Kunden und Anbieter, sechs Admin-Boxen, Weiterleitung von Fragen, Meldungen, Verwarnungen, Limits und 24-Stunden-Erinnerung. |
 | 11.05.2026 | 4.48.0 | Gestapeltes mobiles Layout für die Nachrichtentabelle (≤782px). |
 | 11.05.2026 | 4.40.0 | Vollständige Migration des Bildschirms „Nachrichten“ zu einer React-SPA. |

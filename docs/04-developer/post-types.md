@@ -55,6 +55,28 @@ The plugin works with the following CPTs:
 
 ---
 
+### Booking record meta since 6.6.0
+
+Booking documents, the retention lock and the payment window store these meta keys on a `mhmrentiva_booking` post. Read documents through the plugin's own classes rather than the raw rows: a document is a sealed, canonical JSON envelope with a sha256 hash.
+
+| Meta key | Holds |
+| :--- | :--- |
+| `_mhmrentiva_legal_doc` | One sealed document per row (rental agreement, addendum, handover or return record): JSON envelope and sha256 hash. A correction is a new row; the corrected one stays. Not editable. |
+| `_mhmrentiva_legal_delivery` | One row per delivery of a document to the renter (e-mail, printed copy, failed, test mode). |
+| `_mhmrentiva_handover_pickup_delivered_at` | When the renter first received a handover record. |
+| `_mhmrentiva_handover_return_delivered_at` | When the renter first received a return record. |
+| `_mhmrentiva_agreement_seal_failed` | A failed sealing of the accepted rental agreement: when and the error code. Cleared by a successful seal. |
+| `_mhmrentiva_prepayment_notice` | One row per showing of the prepayment notice (where, text version, amount, currency, mode, confirmation, whether the page really showed it). |
+| `_mhmrentiva_legal_lock_started_at` | When the retention lock started on the booking. |
+| `_mhmrentiva_legal_retain_until` | The date until which the booking is kept (the retention period you set, counted from the last document). |
+| `_mhmrentiva_legal_unlock` | One row per lifting of the lock: administrator, time and reason. |
+| `_mhmrentiva_privacy_retained_at` | When a personal data erasure last kept the booking, so a run over many kept bookings moves on. |
+| `_mhmrentiva_payment_window_minutes` | The payment window the booking was made under, so a later change of the setting does not change it. |
+
+Use `LegalLock::is_locked( $booking_id )` to ask whether a booking is kept; the `mhmrentiva_legal_lock_allows_delete` filter can release one. See [Hooks and Filters](./core/hooks-and-filters.md).
+
+---
+
 ## 5. Vendor Marketplace Post Types (Pro)
 
 ### `mhmrentiva_vendor_app` (Vendor Applications)
@@ -74,6 +96,7 @@ Manages vendor applications within the vendor marketplace.
 ## Changelog
 | Date | Version | Note |
 |---|---|---|
+| 14.12.2026 | 6.6.0 | Booking record meta of the documents, the retention lock and the payment window added. |
 | 23.04.2026 | 4.27.2 | English translation added. |
 | 27.03.2026 | 4.23.0 | `mhmrentiva_addon` and `mhmrentiva_vendor_app` CPTs and vendor marketplace details added. |
 | 19.03.2026 | 4.21.2 | `mhmrentiva_payout`, `mhmrentiva_message`, and `LogRetention` details added. |

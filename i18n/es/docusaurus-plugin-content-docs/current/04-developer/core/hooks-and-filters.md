@@ -8,7 +8,7 @@ sidebar_position: 6
 ![Version](https://img.shields.io/github/v/release/MaxHandMade/mhm-rentiva?style=flat-square&label=version&color=blue) ![Docs](https://img.shields.io/badge/docs-premium_standard-0f766e?style=flat-square) ![Updated](https://img.shields.io/github/release-date/MaxHandMade/mhm-rentiva?style=flat-square&label=last%20updated&color=orange)
 
 :::info Objetivo
-Esta página recoge los puntos de extensión de MHM Rentiva (Lite) que usan los desarrolladores de complementos y temas en las pantallas de cara al cliente, los correos electrónicos y el flujo del pago restante. Están disponibles a partir de la versión 6.5.0.
+Esta página recoge los puntos de extensión de MHM Rentiva (Lite) que usan los desarrolladores de complementos y temas en las pantallas de cara al cliente, los correos electrónicos y el flujo del pago restante. Están disponibles a partir de la versión 6.5.0; los hooks de documentos de reserva, conservación y pago marcados como «Desde la 6.6.0» más abajo son novedades de MHM Rentiva 6.6.0.
 :::
 
 ---
@@ -43,6 +43,46 @@ Se ejecuta después de las filas de recogida y devolución del detalle de la res
 do_action( 'mhmrentiva_booking_detail_rows', int $booking_id );
 // Each row: <div><dt>Label</dt><dd>Value</dd></div>
 ```
+
+### `mhmrentiva_legal_doc_sealed`
+
+Desde la 6.6.0. Se ejecuta después de sellar un documento legal (un contrato de alquiler, un acta de entrega o de devolución) en una reserva.
+
+```php
+do_action( 'mhmrentiva_legal_doc_sealed', int $booking_id, array $doc );
+```
+
+`$doc` es el sobre sellado.
+
+### `mhmrentiva_agreement_frozen`
+
+Desde la 6.6.0. Se ejecuta después de sellar en una reserva el contrato que aceptó el arrendatario.
+
+```php
+do_action( 'mhmrentiva_agreement_frozen', int $booking_id, array $doc );
+```
+
+`$doc` es el sobre `rental_agreement` sellado.
+
+### `mhmrentiva_handover_sealed`
+
+Desde la 6.6.0. Se ejecuta después de sellar un acta de entrega o de devolución, antes de entregarla al arrendatario.
+
+```php
+do_action( 'mhmrentiva_handover_sealed', int $booking_id, string $type, array $doc );
+```
+
+`$type` es `'handover_pickup'` o `'handover_return'`; `$doc` es el sobre sellado.
+
+### `mhmrentiva_handover_delivered`
+
+Desde la 6.6.0. Se ejecuta después de registrar una entrega de un acta de entrega o de devolución.
+
+```php
+do_action( 'mhmrentiva_handover_delivered', int $booking_id, string $type, array $row );
+```
+
+`$row` es la entrega: `method`, `at`, `to`, `delivered_to_renter`, `test_mode`, `mail_ok` y `handed_by`.
 
 ---
 
@@ -106,6 +146,40 @@ Si no se puede obtener el bloqueo a tiempo, la reserva se notifica como ocupada.
 | :--- | :--- | :--- |
 | `mhmrentiva_vehicle_card_dealer_line` | `string $html`, `int $vehicle_id`. Vacío de forma predeterminada. | Mientras se dibuja una tarjeta de vehículo de alquiler, en las dos plantillas de tarjeta. El marcado se imprime bajo el título del vehículo después de pasar por `wp_kses_post()`. |
 
+### Datos de la empresa y perfiles de país
+
+| Filtro | Valor y argumentos | Cuándo se ejecuta |
+| :--- | :--- | :--- |
+| `mhmrentiva_business_identity` | `array $identity`, `int $booking_id`. Desde la 6.6.0. Claves: `legal_name`, `address`, `tax_id`, `registry_id`, `phone`, `email`, `incident_contact`, `extra` (array), `source`, `warnings` (string[]). | Cuando se leen los datos de empresa que llevan los documentos de una reserva, antes de sellar un documento. Un `source` distinto de `'site'` encabeza el bloque con «Plataforma intermediaria»; `extra['vendor_note']` (texto sin formato) se imprime como los datos del propietario del vehículo. MHM Rentiva Pro lo usa para el vehículo de un vendedor. |
+| `mhmrentiva_country_profiles` | `array<string,CountryProfile> $profiles`, indexado por el `id()` del perfil. Desde la 6.6.0. | Cuando se reúnen los perfiles de país disponibles. Se omite una entrada que no sea un `CountryProfile` o que esté bajo una clave distinta de su propio `id()`. El selector **Perfil de país** solo aparece cuando hay un perfil registrado. |
+
+Un `CountryProfile` implementa `id()`, `label()`, `recommended()`, `fields()` y `register()`.
+
+### Documentos y registros de reserva
+
+| Filtro | Valor y argumentos | Cuándo se ejecuta |
+| :--- | :--- | :--- |
+| `mhmrentiva_legal_doc_render` | `string $html`, `string $doc_type`, `array $doc`, `string $context` (`'email'` o `'print'`). Desde la 6.6.0. | Cuando se construye el HTML de un documento. El resultado pasa por `wp_kses_post()`. |
+| `mhmrentiva_legal_doc_type_labels` | `array<string,string> $labels`, tipo de documento => nombre. Desde la 6.6.0. | Cuando se necesita el nombre de un tipo de documento. |
+| `mhmrentiva_legal_doc_export_payload` | `array $payload`, `array $doc`. Desde la 6.6.0. | Cuando un documento entra en la exportación de datos personales. `$payload` es el contenido del documento sin el personal ni los conductores adicionales. |
+| `mhmrentiva_handover_validate` | `WP_Error $errors` (vacío al principio), `string $type`, `array $payload`, `int $booking_id`. Desde la 6.6.0. | Antes de sellar un acta de entrega o de devolución. Añade un error por cada elemento que falte, con un mensaje que nombre el elemento; el miembro del personal puede continuar con un motivo escrito. |
+| `mhmrentiva_handover_notice` | `string $text` (texto sin formato), `string $key`, `int $booking_id`. Desde la 6.6.0. | Cuando se muestra una nota de la caja **Entrega y devolución**. `$key` es `'no_agreement'`, `'no_pickup_doc'`, `'contactless_not_electronic'` o `'found_items'`. |
+
+Los tipos de documento son `rental_agreement`, `agreement_addendum`, `handover_pickup` y `handover_return`.
+
+### Bloqueo de conservación
+
+| Filtro | Valor y argumentos | Cuándo se ejecuta |
+| :--- | :--- | :--- |
+| `mhmrentiva_legal_lock_allows_delete` | `bool $allows` (por defecto `false`), `int $booking_id`, `string $until` (el primer día en que la reserva ya no se conserva). Desde la 6.6.0. | Cuando una reserva dentro del plazo de conservación que has fijado está a punto de moverse a la papelera, eliminarse o anonimizarse. Devuelve `true` para dejarla ir antes de su fecha, por ejemplo desde tu propia herramienta de limpieza. |
+
+### Aviso de pago anticipado y plazo de la transferencia bancaria
+
+| Filtro | Valor y argumentos | Cuándo se ejecuta |
+| :--- | :--- | :--- |
+| `mhmrentiva_prepayment_notice_text` | `string $text` (texto sin formato, con el importe ya incluido), `array $context`: `surface` (`'checkout'` o `'order_pay'`), `amount`, `currency` y, en order-pay, `order_id`. Desde la 6.6.0. | Cuando se construye el texto del aviso de pago anticipado. |
+| `mhmrentiva_transfer_payment_methods` | `string[] $methods`, ID de pasarelas de WooCommerce, por defecto `array( 'bacs' )`. Desde la 6.6.0. | Cuando se deciden los métodos de pago que reciben el **Plazo de pago por transferencia bancaria (minutos)**. |
+
 ---
 
 ## 📐 Cambios que debes conocer
@@ -118,12 +192,13 @@ Si no se puede obtener el bloqueo a tiempo, la reserva se notifica como ocupada.
 ---
 
 ### Resumen de la sección
-- Las tres acciones y los filtros anteriores son los puntos de extensión admitidos de la tarjeta de reserva, el detalle de la reserva, el menú de Mi cuenta, el diseño de los correos electrónicos y el pago restante.
+- Las acciones y los filtros anteriores son los puntos de extensión admitidos de la tarjeta de reserva, el detalle de la reserva, el menú de Mi cuenta, el diseño de los correos electrónicos, el pago restante, los documentos de reserva, el bloqueo de conservación y el aviso de pago anticipado.
 - La salida impresa mediante `mhmrentiva_booking_detail_notice` y los cuerpos de los correos electrónicos se filtran; amplía las listas con los filtros `*_allowed_html` correspondientes.
 
 ### Registro de cambios
 | Fecha | Versión | Nota |
 | :--- | :--- | :--- |
+| 14.12.2026 | 6.6.0 | Nuevas acciones `mhmrentiva_legal_doc_sealed`, `mhmrentiva_agreement_frozen`, `mhmrentiva_handover_sealed` y `mhmrentiva_handover_delivered`; nuevos filtros `mhmrentiva_business_identity`, `mhmrentiva_country_profiles`, `mhmrentiva_legal_doc_render`, `mhmrentiva_legal_doc_type_labels`, `mhmrentiva_legal_doc_export_payload`, `mhmrentiva_handover_validate`, `mhmrentiva_handover_notice`, `mhmrentiva_legal_lock_allows_delete`, `mhmrentiva_prepayment_notice_text` y `mhmrentiva_transfer_payment_methods`. |
 | 03.12.2026 | 6.5.2 / Pro 6.7.2 | Nuevos filtros `mhmrentiva_booking_vehicle_move_refusal`, `mhmrentiva_receipt_max_bytes` y `mhmrentiva_pro_unpaid_processing_methods`. |
 | 02.12.2026 | 6.5.1 | Nuevo filtro `mhmrentiva_vehicle_card_dealer_line`. |
 | 01.12.2026 | 6.5.0 | Página creada con los hooks del cuadro de reserva, el detalle de la reserva, Mi cuenta, el enlace de respuesta, el diseño de los correos electrónicos, el pago restante y el bloqueo de reserva. |

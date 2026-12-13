@@ -40,6 +40,10 @@ Grundlegende Nachrichten rund um den Mietvorgang des Kunden. Jede hat (sofern zu
   - **Buchung geändert: Restzahlung (Kunde):** wird gesendet, wenn eine Änderung durch dein Team die Zahlungsfrist verschiebt; die Buchung wird nicht automatisch storniert.
   - **Zahlung nach Stornierung eingegangen (Kunde):** wird gesendet, wenn eine Zahlung eingeht, nachdem die Buchung storniert wurde.
   Den Zahlungslink selbst sendet **Link zur Restzahlung (Kunde)**, wenn du bei einer Buchung auf **Zahlungslink senden** klickst.
+- **E-Mails zu Mietdokumenten** (Seit 6.6.0): drei Kunden-E-Mails, die ein Buchungsdokument enthalten und gesendet werden, wenn du dem Mieter das Dokument über das Feld **Dokumente** oder **Übergabe und Rückgabe** der Buchung übergibst (siehe [Mietdokumente](../03-features-usage/rental-documents.md)):
+  - **Kopie des Mietvertrags (Kunde):** die Kopie des Vertrags, den der Mieter akzeptiert hat.
+  - **Fahrzeug-Übergabeprotokoll (Kunde):** das Protokoll über den Zustand des Fahrzeugs bei der Übergabe.
+  - **Fahrzeug-Rückgabeprotokoll (Kunde):** das Protokoll über den Zustand des Fahrzeugs bei der Rückgabe.
 
 Betreff und Inhalt, die du in diesen Feldern siehst, werden genau so gesendet. Wenn du die Einstellungsseite mit einem früheren Standard-Betreff gespeichert hast, wird der neue Standard angezeigt und verwendet; ein selbst geschriebener Betreff bleibt erhalten.
 
@@ -48,7 +52,7 @@ Templates speziell für Erstattungsvorgänge:
 - **Erstattungs-E-Mail an den Kunden:** Der erstattete Betrag, die Buchungsnummer und wie das Geld zum Kunden gelangt.
 - **Erstattungs-E-Mail an den Administrator:** Informationen für den Administrator zur buchhalterischen und betrieblichen Nachverfolgung.
 
-Wenn eine Erstattung manuell ausgezahlt wird (Banküberweisung, bar), erhält der Kunde statt der WooCommerce-E-Mail „Deine Bestellung wurde erstattet“ die MHM Rentiva-E-Mail „Die Erstattung wird dir manuell ausgezahlt“. Ist die MHM Rentiva-E-Mail deaktiviert oder hat die Buchung keine gültige Adresse, wird wie bisher die WooCommerce-E-Mail gesendet. Bei einer Erstattung, die das Zahlungs-Gateway selbst zurückzahlt, bleibt die WooCommerce-E-Mail unverändert. Wenn du die manuelle Auszahlung einer Erstattung bestätigst, erhält der Kunde eine zweite E-Mail: „…deine Erstattung wurde dir ausgezahlt“, mit der Auszahlungsreferenz, falls du eine eingegeben hast.
+Wenn eine Erstattung manuell ausgezahlt wird (Banküberweisung, bar), erhält der Kunde statt der WooCommerce-E-Mail „Deine Bestellung wurde erstattet“ die MHM-Rentiva-E-Mail „Die Erstattung wird dir manuell ausgezahlt“. Ist die MHM-Rentiva-E-Mail deaktiviert oder hat die Buchung keine gültige Adresse, wird wie bisher die WooCommerce-E-Mail gesendet. Bei einer Erstattung, die das Zahlungs-Gateway selbst zurückzahlt, bleibt die WooCommerce-E-Mail unverändert. Wenn du die manuelle Auszahlung einer Erstattung bestätigst, erhält der Kunde eine zweite E-Mail: „…deine Erstattung wurde dir ausgezahlt“, mit der Auszahlungsreferenz, falls du eine eingegeben hast.
 
 ### 3. Nachrichten- und Anbieterbenachrichtigungen (Pro)
 > Diese Tabs erscheinen, wenn **MHM Rentiva Pro** aktiv ist.
@@ -120,6 +124,7 @@ Auf der Bearbeitungsseite einer Buchung kannst du in der Box **E-Mail an Kunden 
 ### Änderungsprotokoll
 | Datum | Version | Hinweis |
 | :--- | :--- | :--- |
+| 14.12.2026 | 6.6.0 | Drei E-Mails zu Mietdokumenten hinzugefügt: Kopie des Mietvertrags, Fahrzeug-Übergabeprotokoll und Fahrzeug-Rückgabeprotokoll (Kunde). |
 | 03.12.2026 | 6.5.2 / Pro 6.7.2 | Tag-Werte werden als Text ausgegeben; Überweisungsfrist am Ende der Buchungs-E-Mail. |
 | 02.12.2026 | 6.5.1 | Die Administrator-Kopie der Stornierungs-E-Mail hat einen eigenen Text. |
 | 01.12.2026 | 6.5.0 | Vier E-Mails zur Restzahlung, Boxen und Buttons in Templates sowie die Platzhalterliste für Anbieter hinzugefügt. |

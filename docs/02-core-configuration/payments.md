@@ -66,7 +66,7 @@ When two customers race for the same dates, the one who loses sees a single mess
 Used for bookings created manually from the admin panel.
 - **Cash Collection:** If you collect cash on vehicle handover, you can mark it as "Offline Payment" from the booking details.
 - **Bank Transfer:** Works integrated with the "BACS" (Bank Transfer) method in WooCommerce. After a transfer order, the thank-you page shows a **Your transfer** card with the order number as the reference, the amount to send (the order total as WooCommerce charges it, including tax, coupons and fees) and the amount due at pickup. A logged-in customer uploads the transfer receipt from the booking in My Account (**Upload receipt**); a guest is asked to email the receipt, with the order number, to the shop's email address. The booking is confirmed once you approve the payment.
-  - **Time to pay by:** while **Enable Auto-Cancel** is on (Settings > Booking), the card also shows **Send by** with the time (the booking time plus **Payment Deadline (Minutes)**) and the sentence "If the payment is not approved by then, the booking is cancelled automatically." The customer's booking e-mail ends with the same notice, with date and time ("Send your transfer by: …"); it is added even when you edited the e-mail body, and also when you send the e-mail again from the booking screen. It is not shown for a transfer of the remaining amount, while auto-cancel is off, or for a booking that is not cancelled automatically (for example one you entered by hand as offline, or one waiting for a refund review).
+  - **Time to pay by:** while **Enable Auto Cancel** is on (Settings > Booking), the card also shows **Send by** with the time (the booking time plus **Payment Deadline (Minutes)**) and the sentence "If the payment is not approved by then, the booking is cancelled automatically." The customer's booking e-mail ends with the same notice, with date and time ("Send your transfer by: …"); it is added even when you edited the e-mail body, and also when you send the e-mail again from the booking screen. It is not shown for a transfer of the remaining amount, while auto-cancel is off, or for a booking that is not cancelled automatically (for example one you entered by hand as offline, or one waiting for a refund review).
   - **Receipt file:** JPG, PNG or PDF, up to 5 MB (or the server's upload limit, if that is lower). A larger file is refused with "The receipt is too large. The maximum size is 5 MB."
 - **Unpaid orders:** An order that has no booking behind it (for example a payment page that was halted) cannot be paid, so no money can arrive without a booking.
 
@@ -162,6 +162,42 @@ With MHM Rentiva Pro 6.7.0, a vendor's vehicle always collects the remaining amo
 
 ---
 
+## 🧾 Prepayment Notice at Checkout
+
+Since 6.6.0, you can show the customer the amount they agree to prepay before they place the booking. It is off by default; turn it on, and choose text or a tick box, under **Prepayment notice** in [Booking Settings](./booking-settings.md#-prepayment-notice).
+
+- The notice sits above the button that confirms the booking at checkout, and on the payment page of a booking that is paid later. The amount is what is due now: the deposit for a deposit booking, otherwise the full price.
+- It is not shown when the customer pays the remaining amount.
+- With **The customer ticks a box**, a booking cannot be placed until the box is ticked.
+- Each showing is saved with the booking and appears in its **Documents** box (see [Rental Documents](../03-features-usage/rental-documents.md)). If your theme removes the notice from the page, the record reads "not verified".
+- The checkout stays on the classic page when a rental is in the cart, so the notice appears there. A payment sent straight to the WooCommerce Store API, without the page, has to confirm the prepayment in the request when the box mode is on.
+
+---
+
+## 🔎 Cancelled Paid Orders and Refund Review
+
+When you cancel a paid order in WooCommerce, the booking is cancelled with it, and if the order still holds money that can be refunded, the booking is put up for **refund review**. Since 6.6.0.
+
+- You receive one e-mail, the order gets a note, and the booking history records it. The review is the same one described under **Needs review** on [Bookings](../03-features-usage/bookings.md#cancellation-and-refund): refund the order, or close the review with **No refund is due** and a reason.
+- A review you already closed with "No refund is due" is not reopened; the order gets a note and the log gets a line instead.
+- If the order is reopened while the review is open, the review stays open.
+- **Hourly check.** Once an hour the plugin looks for cancelled orders that still hold paid money, including orders cancelled before this version. It never changes a booking's status. After updating to 6.6.0, the first checks also go through older cancelled orders, so you may receive one review e-mail for each of them.
+- **Notice.** While bookings wait, the booking list and the dashboard show a lasting notice, for example "1 booking is waiting for a refund review: it holds paid money that needs your decision", with a link to the filtered list.
+
+---
+
+## ⏱️ Payment Deadline and Payment Method
+
+- **The payment deadline is counted from the booking time** and is stored with the booking. Automatic cancellation reads that stored time. A customer whose card fails and who then switches to bank transfer gets a longer deadline, never a shorter one. Bank transfers use **Bank transfer payment window (minutes)** when you set it (see [Booking Settings](./booking-settings.md)).
+- **The real payment method is shown.** The **Payment Management** box and the booking list show the payment method of the WooCommerce order, for example the title of your bank transfer gateway, instead of a generic "Online".
+- **The WooCommerce order screen** no longer lists MHM Rentiva's internal keys among the custom fields; a **Booking: #N** link takes you to the booking.
+
+:::note Updating from an earlier version
+Bookings opened before the update may be cancelled a few minutes earlier than expected once, because the deadline is now counted from the booking time.
+:::
+
+---
+
 ## 🔁 Payment Details Worth Knowing
 
 - **A declined card does not cancel the booking.** The booking waits for payment and the customer can pay again with WooCommerce's **Pay** link. It is cancelled automatically only if no payment arrives within the **Payment Deadline (Minutes)** (see [Booking Settings](./booking-settings.md)).
@@ -200,6 +236,7 @@ All WooCommerce-compatible plugins work with MHM Rentiva. The most commonly used
 ### Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
+| 14.12.2026 | 6.6.0 | Prepayment notice, refund review of cancelled paid orders, hourly check and notice, payment deadline counted from the booking time, real payment method and cleaner WooCommerce order screen. |
 | 03.12.2026 | 6.5.2 | Time to pay by on the bank transfer card and in the booking e-mail; receipt size limit. |
 | 02.12.2026 | 6.5.1 | Payment options of a mixed cart use the deposit card's accent colour. |
 | 01.12.2026 | 6.5.0 | Remaining payment setting (At pickup or Online), what happens at the deadline, paid-alone rule, declined card, vehicle move and tax notes added. |

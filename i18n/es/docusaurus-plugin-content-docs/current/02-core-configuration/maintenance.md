@@ -83,7 +83,7 @@ El libro de comisiones, la política de comisiones, los informes de vendedores, 
 :::
 
 :::caution
-La desinstalación no se puede deshacer. Los datos de vehículos, reservas y transferencias se borran de forma permanente.
+La desinstalación no se puede deshacer. Los datos de vehículos, reservas y transferencias se borran de forma permanente. La excepción es una reserva dentro del plazo de conservación que has fijado (consulta [Documentos de alquiler](../03-features-usage/rental-documents.md)): se conserva con sus registros, y el informe de desinstalación indica cuántas se han conservado.
 
 **Las cuentas de clientes se conservan.** Los clientes son usuarios de WordPress, y el desinstalador no borra usuarios ni los datos de su perfil, solo las reservas que hacían referencia a ellos.
 :::

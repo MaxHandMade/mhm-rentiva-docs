@@ -20,7 +20,7 @@ When WooCommerce is installed, primary transactional emails (order confirmations
 
 Define how emails appear to customers:
 
-- **Sender Name:** The name shown in the "From" field of emails (e.g., MHM Rentiva Fleet).
+- **Sender Name:** The name shown in the "From" field of emails (e.g., City Car Rental).
 - **Sender Email:** The address emails are sent from (e.g., info@site.com).
 - **Reply-To Address:** The address where replies go when a customer responds to an email.
 - **Base Color:** Sets the button, heading, and accent colors in email templates.
@@ -43,6 +43,7 @@ Define how emails appear to customers:
 - **Automatic Background Sending:** Sends automatic emails in the background to avoid affecting page load speed.
 - **Enable Communication Logs:** Stores a copy of all sent emails in the database.
 - **Log Retention (Days):** Defines how many days before records are automatically deleted (e.g., 30 Days).
+  - The daily cleanup does not delete the e-mail entries of a booking that is kept until the retention period you set ends (see [Booking Settings](./booking-settings.md)). It looks at them again every 30 days and deletes them once the booking is no longer kept. Since 6.6.0.
 
 ---
 
@@ -60,5 +61,6 @@ Define how emails appear to customers:
 ### Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
+| 14.12.2026 | 6.6.0 | Log cleanup keeps the entries of a booking that is kept under the retention period you set. |
 | 23.04.2026 | 4.27.2 | English translation added. |
 | 19.03.2026 | 4.21.2 | Email Configuration documentation created based on panel screenshot and code analysis. |

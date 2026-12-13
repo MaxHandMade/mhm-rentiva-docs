@@ -84,6 +84,18 @@ Cuando el mensaje de un cliente a un vendedor lleva 24 horas sin respuesta, el s
 
 ---
 
+## Conversaciones sobre una reserva y el plazo de conservación que has fijado {#retention}
+
+Desde MHM Rentiva Pro 6.8.0 (necesita MHM Rentiva 6.6.0 o posterior). Si fijas un plazo de conservación para los documentos de reserva (consulta [Ajustes de reservas](../02-core-configuration/booking-settings.md) y [Documentos de alquiler](./rental-documents.md)), una reserva que se conserva durante ese plazo conserva también sus conversaciones. Una conversación se considera vinculada a la reserva cuando su primer mensaje o cualquier respuesta trata de esa reserva.
+
+- **Borrado de datos personales.** La conversación no se elimina. El resultado del borrado indica «N conversaciones se conservan hasta que termine el plazo de conservación de su reserva». No es un fallo, así que no hace falta volver a ejecutarlo al cabo de un cuarto de hora. Cuando termina el plazo, o un administrador levanta el bloqueo de la reserva, una nueva solicitud de borrado elimina la conversación.
+- **Si no se puede comprobar la reserva** (por ejemplo, porque no se pudo leer en ese momento), la conversación tampoco se elimina y el resultado indica el motivo «no se pudo comprobar su reserva». Vuelve a ejecutar el borrado más tarde.
+- **Vaciado automático de la papelera de WordPress.** Una conversación (o una de sus respuestas) que esté en la papelera permanece allí mientras se conserva su reserva, en lugar de eliminarse a los 30 días. Se elimina cuando termina el plazo o se levanta el bloqueo.
+- **Borrar permanentemente.** Eliminar una conversación a mano con **Borrar permanentemente** es una acción deliberada y no se bloquea.
+- **Con una versión anterior de MHM Rentiva** (anterior a la 6.6.0) no hay bloqueo de conservación, así que las conversaciones se eliminan como antes.
+
+---
+
 ## Lo que ven los clientes y los vendedores
 
 - **Clientes:** **Mi cuenta > Mensajes** muestra la lista de conversaciones y la conversación abierta una al lado de la otra (de una en una en un móvil), un botón **Nuevo mensaje** y los filtros **Todos**, **Vendedores** y **Administración del sitio**. Dentro de una conversación, un cliente puede responder, usar **Denunciar a la administración** y cerrar la conversación. Consulta [Mensajes de la cuenta](./shortcodes/messages.md).
@@ -118,10 +130,12 @@ Puedes editar el texto de estos correos en **MHM Rentiva > Ajustes > Plantillas 
 - Elige adónde van las preguntas de los clientes en **Ajustes de mensajes > Preguntas de clientes**.
 - Los datos de contacto permanecen ocultos hasta que se confirma una reserva; puedes avisar a un vendedor desde la conversación.
 - Un cliente puede abrir 5 conversaciones nuevas y enviar 30 mensajes por hora.
+- Una conversación sobre una reserva que se conserva durante el plazo de conservación que has fijado se conserva con ella, también en el borrado de datos personales y en la papelera (Pro 6.8.0).
 
 ### Registro de cambios
 | Fecha | Versión | Nota |
 | :--- | :--- | :--- |
+| 14.12.2026 | Pro 6.8.0 | Las conversaciones sobre una reserva conservada durante el plazo de conservación que has fijado se conservan en el borrado de datos personales y en el vaciado automático de la papelera. |
 | 01.12.2026 | Pro 6.7.0 | Pantallas de mensajería para clientes y vendedores, seis bandejas de administración, enrutamiento de preguntas, denuncias, avisos, límites y recordatorio de 24 horas. |
 | 11.05.2026 | 4.48.0 | Diseño apilado para móviles en la tabla de mensajes (≤782px). |
 | 11.05.2026 | 4.40.0 | Migración completa de la pantalla Mensajes a una SPA en React. |

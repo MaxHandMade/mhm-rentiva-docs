@@ -8,7 +8,7 @@ sidebar_position: 6
 ![Version](https://img.shields.io/github/v/release/MaxHandMade/mhm-rentiva?style=flat-square&label=version&color=blue) ![Docs](https://img.shields.io/badge/docs-premium_standard-0f766e?style=flat-square) ![Updated](https://img.shields.io/github/release-date/MaxHandMade/mhm-rentiva?style=flat-square&label=last%20updated&color=orange)
 
 :::info Purpose
-This page lists the extension points of MHM Rentiva (Lite) that add-on and theme developers use on the customer-facing screens, e-mails and the remaining-payment flow. They are available from 6.5.0.
+This page lists the extension points of MHM Rentiva (Lite) that add-on and theme developers use on the customer-facing screens, e-mails and the remaining-payment flow. They are available from 6.5.0; the booking document, retention and payment hooks marked "Since 6.6.0" below are new in MHM Rentiva 6.6.0.
 :::
 
 ---
@@ -43,6 +43,46 @@ Fires after the pickup and return rows of the booking detail, inside the rows li
 do_action( 'mhmrentiva_booking_detail_rows', int $booking_id );
 // Each row: <div><dt>Label</dt><dd>Value</dd></div>
 ```
+
+### `mhmrentiva_legal_doc_sealed`
+
+Since 6.6.0. Fires after a legal document (a rental agreement, a handover or return record) was sealed on a booking.
+
+```php
+do_action( 'mhmrentiva_legal_doc_sealed', int $booking_id, array $doc );
+```
+
+`$doc` is the sealed envelope.
+
+### `mhmrentiva_agreement_frozen`
+
+Since 6.6.0. Fires after the agreement the renter accepted was sealed on a booking.
+
+```php
+do_action( 'mhmrentiva_agreement_frozen', int $booking_id, array $doc );
+```
+
+`$doc` is the sealed `rental_agreement` envelope.
+
+### `mhmrentiva_handover_sealed`
+
+Since 6.6.0. Fires after a handover or return record was sealed, before it is given to the renter.
+
+```php
+do_action( 'mhmrentiva_handover_sealed', int $booking_id, string $type, array $doc );
+```
+
+`$type` is `'handover_pickup'` or `'handover_return'`; `$doc` is the sealed envelope.
+
+### `mhmrentiva_handover_delivered`
+
+Since 6.6.0. Fires after a delivery of a handover or return record was recorded.
+
+```php
+do_action( 'mhmrentiva_handover_delivered', int $booking_id, string $type, array $row );
+```
+
+`$row` is the delivery: `method`, `at`, `to`, `delivered_to_renter`, `test_mode`, `mail_ok` and `handed_by`.
 
 ---
 
@@ -106,6 +146,40 @@ If the lock cannot be had in time, the booking is reported as busy.
 | :--- | :--- | :--- |
 | `mhmrentiva_vehicle_card_dealer_line` | `string $html`, `int $vehicle_id`. Empty by default. | While a rental vehicle card is drawn, in both card templates. The markup is printed under the vehicle's title after it has passed through `wp_kses_post()`. |
 
+### Business details and country profiles
+
+| Filter | Value and arguments | When it runs |
+| :--- | :--- | :--- |
+| `mhmrentiva_business_identity` | `array $identity`, `int $booking_id`. Since 6.6.0. Keys: `legal_name`, `address`, `tax_id`, `registry_id`, `phone`, `email`, `incident_contact`, `extra` (array), `source`, `warnings` (string[]). | When the business details a booking's documents carry are read, before a document is sealed. A `source` other than `'site'` heads the block "Intermediary platform"; `extra['vendor_note']` (plain text) is printed as the vehicle owner's details. MHM Rentiva Pro uses it for a vendor's vehicle. |
+| `mhmrentiva_country_profiles` | `array<string,CountryProfile> $profiles`, keyed by the profile's `id()`. Since 6.6.0. | When the available country profiles are collected. An entry that is not a `CountryProfile`, or sits under a key other than its own `id()`, is left out. The **Country profile** selector shows only when a profile is registered. |
+
+A `CountryProfile` implements `id()`, `label()`, `recommended()`, `fields()` and `register()`.
+
+### Booking documents and records
+
+| Filter | Value and arguments | When it runs |
+| :--- | :--- | :--- |
+| `mhmrentiva_legal_doc_render` | `string $html`, `string $doc_type`, `array $doc`, `string $context` (`'email'` or `'print'`). Since 6.6.0. | When a document's HTML is built. The result passes through `wp_kses_post()`. |
+| `mhmrentiva_legal_doc_type_labels` | `array<string,string> $labels`, document type => name. Since 6.6.0. | When the name of a document type is needed. |
+| `mhmrentiva_legal_doc_export_payload` | `array $payload`, `array $doc`. Since 6.6.0. | When a document goes into the personal data export. `$payload` is the document's payload without staff and additional drivers. |
+| `mhmrentiva_handover_validate` | `WP_Error $errors` (empty to start with), `string $type`, `array $payload`, `int $booking_id`. Since 6.6.0. | Before a handover or return record is sealed. Add one error per missing item, its message naming the item; the staff member can go on with a written reason. |
+| `mhmrentiva_handover_notice` | `string $text` (plain text), `string $key`, `int $booking_id`. Since 6.6.0. | When a note of the **Handover and return** box is shown. `$key` is `'no_agreement'`, `'no_pickup_doc'`, `'contactless_not_electronic'` or `'found_items'`. |
+
+Document types are `rental_agreement`, `agreement_addendum`, `handover_pickup` and `handover_return`.
+
+### Retention lock
+
+| Filter | Value and arguments | When it runs |
+| :--- | :--- | :--- |
+| `mhmrentiva_legal_lock_allows_delete` | `bool $allows` (default `false`), `int $booking_id`, `string $until` (the first day the booking is no longer kept). Since 6.6.0. | When a booking under the retention period you set is about to be trashed, deleted or anonymised. Return `true` to let it go before its date, for example from your own clean-up tool. |
+
+### Prepayment notice and bank transfer window
+
+| Filter | Value and arguments | When it runs |
+| :--- | :--- | :--- |
+| `mhmrentiva_prepayment_notice_text` | `string $text` (plain text, the amount filled in), `array $context`: `surface` (`'checkout'` or `'order_pay'`), `amount`, `currency` and, on order-pay, `order_id`. Since 6.6.0. | When the prepayment notice text is built. |
+| `mhmrentiva_transfer_payment_methods` | `string[] $methods`, WooCommerce gateway IDs, default `array( 'bacs' )`. Since 6.6.0. | When the payment methods that get the **Bank transfer payment window (minutes)** are decided. |
+
 ---
 
 ## 📐 Changes to Know About
@@ -118,12 +192,13 @@ If the lock cannot be had in time, the booking is reported as busy.
 ---
 
 ### Section Summary
-- Three actions and the filters above are the supported extension points of the booking card, the booking detail, the My Account menu, e-mail layout and remaining payment.
+- The actions and filters above are the supported extension points of the booking card, the booking detail, the My Account menu, e-mail layout, remaining payment, booking documents, the retention lock and the prepayment notice.
 - Output printed through `mhmrentiva_booking_detail_notice` and e-mail bodies is filtered; widen the lists with the matching `*_allowed_html` filters.
 
 ### Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
+| 14.12.2026 | 6.6.0 | New actions `mhmrentiva_legal_doc_sealed`, `mhmrentiva_agreement_frozen`, `mhmrentiva_handover_sealed` and `mhmrentiva_handover_delivered`; new filters `mhmrentiva_business_identity`, `mhmrentiva_country_profiles`, `mhmrentiva_legal_doc_render`, `mhmrentiva_legal_doc_type_labels`, `mhmrentiva_legal_doc_export_payload`, `mhmrentiva_handover_validate`, `mhmrentiva_handover_notice`, `mhmrentiva_legal_lock_allows_delete`, `mhmrentiva_prepayment_notice_text` and `mhmrentiva_transfer_payment_methods`. |
 | 03.12.2026 | 6.5.2 / Pro 6.7.2 | New filters `mhmrentiva_booking_vehicle_move_refusal`, `mhmrentiva_receipt_max_bytes` and `mhmrentiva_pro_unpaid_processing_methods`. |
 | 02.12.2026 | 6.5.1 | New filter `mhmrentiva_vehicle_card_dealer_line`. |
 | 01.12.2026 | 6.5.0 | Page created with the booking box, booking detail, My Account, answer link, e-mail layout, remaining payment and booking lock hooks. |

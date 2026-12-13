@@ -74,6 +74,17 @@ Kayıtlar, admin panelindeki **Sistem Günlükleri** bölümünden takip edilebi
 
 ---
 
+## 🧾 5a. Rezervasyon Belgelerindeki Bayi Bilgileri
+
+MHM Rentiva Pro 6.8.0'dan beri. Bir bayinin aracı için kiracıya verilen rezervasyon belgesi (kiralama sözleşmesi, teslim ve iade tutanakları) bir **Araç sahibi** satırı yazdırır. Bayi profilinden yalnızca şu kalemler ona ulaşır ve yalnızca düz metin olarak, her biri tek satır, en fazla 120 karakter:
+
+- hesap sahibi adı (yoksa görünen ad) ve şehir;
+- vergi dairesi ve **10 haneli** vergi numarası. 11 haneli numara kişisel kimlik numarasıdır ve hiçbir zaman yazdırılmaz.
+
+IBAN, e-posta adresi, telefon numarası ve yüklenen belgeler hiçbir zaman yazdırılmaz. Bilgiler bayinin kendi beyanıdır ve doğrulanmaz. Belge mühürlenirken belgeye kopyalanırlar; bu yüzden kiracının nüshası, basılı çıktı ve kişisel veri dışa aktarımı onları o günkü hâliyle taşır ve belge, diğer her belge gibi ayarladığınız saklama süresi boyunca tutulur. Lisans bitmiş olsa da satır eklenir. Bkz. [Kiralama Belgeleri](../03-features-usage/rental-documents.md).
+
+---
+
 ## ⚙️ 5. Teknik Güvenlik Özeti
 
 | Mekanizma | Korunma Tipi | Detay |
@@ -90,5 +101,6 @@ Kayıtlar, admin panelindeki **Sistem Günlükleri** bölümünden takip edilebi
 ## Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 |---|---|---|
+| 14.12.2026 | Pro 6.8.0 | Bayinin aracı için rezervasyon belgelerine yazdırılan bayi bilgileri belgelendi. |
 | 01.12.2026 | Pro 6.7.0 | Şifreleme, isteğe bağlı `MHM_RENTIVA_SENSITIVE_KEY`, e-postayla gelen kodla bayi tarafı IBAN değişikliği ve denetim günlüğü belgelendi. |
 | 19.03.2026 | 4.21.2 | Veri şifreleme, IBAN onay akışı ve medya izolasyonu detayları eklendi. |

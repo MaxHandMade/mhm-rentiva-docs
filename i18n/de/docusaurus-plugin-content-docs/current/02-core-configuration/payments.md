@@ -19,7 +19,7 @@ Das System verwaltet Zahlungen über zwei Hauptkanäle:
 ### 1. Zahlungen im Frontend (Kunde)
 Alle Miettransaktionen, die Kunden auf deiner Website durchführen, laufen über den **WooCommerce**-Warenkorb.
 - **Ablauf:** Der Kunde wählt ein Fahrzeug > legt die Daten fest > klickt auf „Jetzt mieten“ > das Produkt wird in den Warenkorb gelegt > auf der Zahlungsseite werden die Kartendaten eingegeben.
-- **Wichtiger Hinweis:** Wenn der Kunde die Zahlung abschließt, erhält die WooCommerce-Bestellung den Status „In Bearbeitung“ oder „Abgeschlossen“; entsprechend wird die MHM Rentiva-Buchung automatisch auf „Bestätigt“ gesetzt.
+- **Wichtiger Hinweis:** Wenn der Kunde die Zahlung abschließt, erhält die WooCommerce-Bestellung den Status „In Bearbeitung“ oder „Abgeschlossen“; entsprechend wird die MHM-Rentiva-Buchung automatisch auf „Bestätigt“ gesetzt.
 - **Gäste:** Ein nicht angemeldeter Besucher kann ohne Konto buchen. Das Buchungsformular fragt nichts zusätzlich ab; Name, E-Mail-Adresse und Telefonnummer aus den Rechnungsdaten der Zahlungsseite werden in der Buchung gespeichert.
 
 ### 2. Aussehen von Warenkorb und Zahlungsseite
@@ -40,7 +40,7 @@ Wenn sich eine Miete im Warenkorb befindet, zeigt MHM Rentiva die **klassischen*
 
 - **Einstellung:** MHM Rentiva > Einstellungen > Tab „Zahlung“ > **Klassische Warenkorb-Seite** (standardmäßig aktiviert). Deaktiviere sie nur, wenn du den Warenkorb-Block selbst angepasst hast.
 - Der klassische Warenkorb bleibt bestehen, bis dieser Warenkorb geleert wird.
-- Wenn deine Warenkorb- oder Kasse-Seite einen Block verwendet, sieht ein Administrator auf den MHM Rentiva-Bildschirmen und auf der Plugins-Seite einen Hinweis, der dies erklärt. Klicke auf **Verstanden, nicht mehr anzeigen**, um ihn auszublenden; die Auswahl wird pro Administrator gespeichert.
+- Wenn deine Warenkorb- oder Kasse-Seite einen Block verwendet, sieht ein Administrator auf den MHM-Rentiva-Bildschirmen und auf der Plugins-Seite einen Hinweis, der dies erklärt. Klicke auf **Verstanden, nicht mehr anzeigen**, um ihn auszublenden; die Auswahl wird pro Administrator gespeichert.
 - Ist die Einstellung deaktiviert, kann der Kasse-Block für eine Miete weiterhin alle Zahlungsmethoden auflisten, aber eine Methode, die für Mieten nicht zulässig ist (siehe unten), wird bei der Auswahl abgelehnt.
 
 ### 4. Nachnahme wird für Mieten nicht angeboten
@@ -162,6 +162,42 @@ Mit MHM Rentiva Pro 6.7.0 zieht das Fahrzeug eines Anbieters den Restbetrag imme
 
 ---
 
+## 🧾 Hinweis zur Vorauszahlung im Checkout {#-prepayment-notice}
+
+Seit 6.6.0 kannst du dem Kunden vor der Buchung den Betrag zeigen, den er als Vorauszahlung akzeptiert. Die Funktion ist standardmäßig ausgeschaltet; schalte sie ein und wähle Text oder Kontrollkästchen unter **Hinweis zur Vorauszahlung** in den [Buchungseinstellungen](./booking-settings.md#-prepayment-notice).
+
+- Der Hinweis steht über der Schaltfläche, die die Buchung im Checkout bestätigt, und auf der Zahlungsseite einer Buchung, die später bezahlt wird. Der Betrag ist der jetzt fällige: bei einer Buchung mit Anzahlung die Anzahlung, sonst der volle Preis.
+- Er wird nicht angezeigt, wenn der Kunde den Restbetrag bezahlt.
+- Bei **Der Kunde setzt ein Häkchen** kann keine Buchung abgeschlossen werden, solange das Kästchen nicht angekreuzt ist.
+- Jede Anzeige wird mit der Buchung gespeichert und erscheint in ihrem Feld **Dokumente** (siehe [Mietdokumente](../03-features-usage/rental-documents.md)). Entfernt dein Theme den Hinweis von der Seite, lautet der Eintrag „nicht überprüft“.
+- Der Checkout bleibt bei einer Miete im Warenkorb auf der klassischen Seite, damit der Hinweis dort erscheint. Eine Zahlung, die direkt an die WooCommerce Store API gesendet wird, ohne die Seite, muss die Vorauszahlung in der Anfrage bestätigen, wenn der Kästchen-Modus aktiv ist.
+
+---
+
+## 🔎 Stornierte bezahlte Bestellungen und Erstattungsprüfung {#-cancelled-paid-orders-and-refund-review}
+
+Wenn du in WooCommerce eine bezahlte Bestellung stornierst, wird die Buchung mit storniert, und wenn die Bestellung noch Geld enthält, das erstattet werden kann, kommt die Buchung zur **Erstattungsprüfung**. Seit 6.6.0.
+
+- Du erhältst eine E-Mail, die Bestellung bekommt eine Notiz, und der Buchungsverlauf hält es fest. Die Prüfung ist dieselbe, die unter **Prüfung erforderlich** auf [Buchungen](../03-features-usage/bookings.md#cancellation-and-refund) beschrieben ist: die Bestellung erstatten oder die Prüfung mit **Keine Erstattung fällig** und einem Grund abschließen.
+- Eine Prüfung, die du bereits mit „Keine Erstattung fällig“ abgeschlossen hast, wird nicht wieder geöffnet; stattdessen bekommt die Bestellung eine Notiz und das Protokoll eine Zeile.
+- Wird die Bestellung wieder geöffnet, während die Prüfung offen ist, bleibt die Prüfung offen.
+- **Stündliche Kontrolle.** Einmal pro Stunde sucht das Plugin nach stornierten Bestellungen, die noch bezahltes Geld enthalten, auch nach Bestellungen, die vor dieser Version storniert wurden. Den Status einer Buchung ändert es nie. Nach dem Update auf 6.6.0 gehen die ersten Kontrollen auch ältere stornierte Bestellungen durch, sodass du für jede davon eine E-Mail zur Prüfung erhalten kannst.
+- **Hinweis.** Solange Buchungen warten, zeigen die Buchungsliste und das Dashboard einen dauerhaften Hinweis, zum Beispiel „1 Buchung wartet auf eine Erstattungsprüfung: Sie hält bezahltes Geld, über das du entscheiden musst“, mit einem Link zur gefilterten Liste.
+
+---
+
+## ⏱️ Zahlungsfrist und Zahlungsmethode
+
+- **Die Zahlungsfrist wird ab dem Buchungszeitpunkt gerechnet** und mit der Buchung gespeichert. Die automatische Stornierung liest diesen gespeicherten Zeitpunkt. Ein Kunde, dessen Karte fehlschlägt und der dann zur Banküberweisung wechselt, erhält eine längere Frist, nie eine kürzere. Banküberweisungen nutzen das **Zahlungsfenster für Banküberweisung (Minuten)**, wenn du es festlegst (siehe [Buchungseinstellungen](./booking-settings.md)).
+- **Die tatsächliche Zahlungsmethode wird angezeigt.** Das Feld **Zahlungsverwaltung** und die Buchungsliste zeigen die Zahlungsmethode der WooCommerce-Bestellung, zum Beispiel den Titel deines Überweisungs-Gateways, statt eines allgemeinen „Online“.
+- **Der WooCommerce-Bestellbildschirm** listet die internen Schlüssel von MHM Rentiva nicht mehr unter den benutzerdefinierten Feldern auf; ein Link **Buchung: #N** führt dich zur Buchung.
+
+:::note Update von einer früheren Version
+Buchungen, die vor dem Update eröffnet wurden, werden nach dem Update einmalig einige Minuten früher als erwartet storniert, weil die Frist jetzt ab dem Buchungszeitpunkt gerechnet wird.
+:::
+
+---
+
 ## 🔁 Wissenswerte Details zur Zahlung
 
 - **Eine abgelehnte Karte storniert die Buchung nicht.** Die Buchung wartet auf die Zahlung, und der Kunde kann über den WooCommerce-Link **Bezahlen** erneut bezahlen. Sie wird nur dann automatisch storniert, wenn innerhalb der **Zahlungsfrist (Minuten)** keine Zahlung eingeht (siehe [Buchungseinstellungen](./booking-settings.md)).
@@ -200,6 +236,7 @@ Alle WooCommerce-kompatiblen Plugins funktionieren mit MHM Rentiva. Die am häuf
 ### Änderungsprotokoll
 | Datum | Version | Hinweis |
 | :--- | :--- | :--- |
+| 14.12.2026 | 6.6.0 | Hinweis zur Vorauszahlung, Erstattungsprüfung stornierter bezahlter Bestellungen, stündliche Kontrolle und Hinweis, Zahlungsfrist ab dem Buchungszeitpunkt, tatsächliche Zahlungsmethode und aufgeräumterer WooCommerce-Bestellbildschirm. |
 | 03.12.2026 | 6.5.2 | Zahlungsfrist auf der Überweisungskarte und in der Buchungs-E-Mail; Größenlimit für Belege. |
 | 02.12.2026 | 6.5.1 | Bei einem gemischten Warenkorb nutzen die Zahlungsoptionen die Akzentfarbe der Anzahlungskarte. |
 | 01.12.2026 | 6.5.0 | Einstellung für die Restzahlung (bei der Abholung oder online), Ablauf bei Fristende, Regel zur separaten Bezahlung, abgelehnte Karte, Fahrzeugwechsel und Hinweise zur Steuer hinzugefügt. |

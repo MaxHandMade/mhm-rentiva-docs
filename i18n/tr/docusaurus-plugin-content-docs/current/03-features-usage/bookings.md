@@ -29,9 +29,11 @@ Kartların altındaki durum çipleri listeyi süzer: **Tümü**, **Bekleyen**, *
 - **Ödenen** filtresi, bakiyesi kalan kapora rezervasyonlarını getirmez; onlar **Kısmen ödendi** altındadır.
 - Ödeme filtresi durum çipiyle birlikte daralır ve Çöp kutusu görünümünde de çalışır.
 
-**Liste sütunları:** Müşteri, Rezervasyon kimliği, Araç, Tarihler, Toplam, Kapora tutarı, Kalan tutar, Ödeme, Durum ve Rezervasyon türü. Türün yanındaki küçük **M**, elle girilmiş rezervasyonu belirtir. Ödeme sütunundaki rozet: Ödenmemiş ya da Bekleyen (sarı), Ödenen (yeşil), Kısmen ödendi (mavi), İade edilen / Başarısız / İptal edildi (kırmızı). **Rezervasyon kimliği**, **Rezervasyon türü** ve **Kapora tutarı** sütunları varsayılan olarak gizlidir; sayfanın üstündeki **Ekran Seçenekleri**'nden açabilirsiniz. İptal edilen ya da iade edilen bir rezervasyonun **Kalan tutar**ı üstü çizili gösterilir.
+**Liste sütunları:** Müşteri, Rezervasyon kimliği, Araç, Tarihler, Toplam, Kapora tutarı, Kalan tutar, Ödeme, Durum ve Rezervasyon türü. Türün yanındaki küçük **M**, elle girilmiş rezervasyonu belirtir. **Ödeme** sütunu ayrıca siparişin gerçek ödeme yöntemini, örneğin banka havalesi ağ geçidinizi de belirtir (6.6.0'dan beri). Ödeme sütunundaki rozet: Ödenmemiş ya da Bekleyen (sarı), Ödenen (yeşil), Kısmen ödendi (mavi), İade edilen / Başarısız / İptal edildi (kırmızı). **Rezervasyon kimliği**, **Rezervasyon türü** ve **Kapora tutarı** sütunları varsayılan olarak gizlidir; sayfanın üstündeki **Ekran Seçenekleri**'nden açabilirsiniz. İptal edilen ya da iade edilen bir rezervasyonun **Kalan tutar**ı üstü çizili gösterilir.
 
 **Bekleyen** bir rezervasyonun satırında, rezervasyonu açmadan onaylayan bir **Onayla** bağlantısı bulunur.
+
+Bir saklama süresi belirlenmişken **Çöpe taşı**, **Kalıcı olarak sil** ve **Çöpü boşalt** toplu işlemleri tutulan rezervasyonları atlar; liste kaç tanesinin tutulduğunu ve en erken hangi tarihte silinebileceklerini söyler (bkz. [Kiralama Belgeleri](../03-features-usage/rental-documents.md)).
 
 (Pro) Lisansınız dışa aktarmayı içeriyorsa yöneticiler liste araç çubuğunda ayrıca bir **Dışa Aktar** düğmesi görür; düğme Dışa aktarma ekranını açar. Editörler ve dışa aktarma özelliği olmayan siteler bu düğmeyi görmez.
 
@@ -96,6 +98,7 @@ Düzenlemek için listeden bir rezervasyon açın. Başlık "← Rezervasyonlar 
 **Sol sütun**
 - **Rezervasyon ayrıntılarını düzenle:** rezervasyon referansı ve türü, araç, teslim alma ve dönüş tarihi ve saati, durum, adetleriyle ek hizmetler ve özel notlar. Kişi sayısı alanı yoktur (kayıtlı değer korunur).
 - **Ödeme yönetimi:** tutarlar, ödeme durumu, son tarihler, ödeme geçmişi, rezervasyon geçmişi ve not ekleme (aşağıda).
+- **Belgeler** ve **Teslim ve iade** (6.6.0'dan beri): rezervasyonun kiralama sözleşmesi, ön ödeme bildirimi kayıtları, teslim ve iade tutanakları ve saklama kilidi. Bkz. [Kiralama Belgeleri](../03-features-usage/rental-documents.md). Henüz kaydedilmemiş bir rezervasyonda kullanılamazlar.
 
 Kutuları sürükleyebilirsiniz; düzen kullanıcı başına hatırlanır. Siz yeniden düzenleyene kadar yukarıdaki sıra geçerlidir.
 
@@ -196,6 +199,7 @@ Yükseltmeden önce oluşturulmuş bir kalan ödeme bağlantısı, vergi ya da k
 
 **İnceleme gerekiyor.** Otomatik iptal ödenmiş bir sipariş bulup para hareket ettirmediyse durum **İnceleme gerekiyor — ödenmiş bir sipariş bulundu, para hareket etmedi** olur. **İptal et ve iadeyi başlat** iptal eder ve iadeyi başlatır. **İade yapılmayacak** incelemeyi kapatır; **İade neden yapılmıyor?** alanına gerekçeyi yazmalısınız ve geçmişe kaydedilir. Rezervasyon zaten iptal edilmişse ödenmiş siparişi önce WooCommerce sipariş ekranından iade edin.
 
+6.6.0'dan beri, WooCommerce'te ödenmiş bir siparişi iptal ettiğinizde de rezervasyon **İnceleme gerekiyor** durumuna düşer (bkz. [İptal Edilen Ödenmiş Siparişler ve İade İncelemesi](../02-core-configuration/payments.md#-cancelled-paid-orders-and-refund-review)). Bekleyen rezervasyonlar varken rezervasyon listesi, bekleyenlerin sayısını gösteren kalıcı bir uyarı ve onlara filtrelenmiş listeye bir bağlantı gösterir; örneğin "1 rezervasyon iade incelemesi bekliyor: kararınızı bekleyen ödenmiş para tutuyor".
 **WooCommerce sipariş ekranından iade.** Bir sipariş orada tamamen iade edilirse:
 - Başlamamış bir rezervasyon (Bekleyen, Bekleyen ödeme, Onaylandı) iptal edilir ve tarihleri serbest kalır; ödeme durumu İade edilen olur.
 - Tamamlanmış bir kiralama **İade edilen** olarak kalır.
@@ -232,6 +236,7 @@ Rezervasyon listeleri ve widget'lar, WooCommerce entegrasyonu etkinse WooCommerc
 ### Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
+| 14.12.2026 | 6.6.0 | İade incelemesi uyarısı ve filtrelenmiş liste, listede gerçek ödeme yöntemi, Belgeler ile Teslim ve iade kutuları, toplu çöpe taşıma ve silmede atlanan tutulan rezervasyonlar. |
 | 03.12.2026 | 6.5.2 / Pro 6.7.2 | İadesiz iptal sunucuda da neden ister; kapora alınmadan Kalan tutarı öde yok; ödenmiş rezervasyon bayisinde kalır (Pro). |
 | 02.12.2026 | 6.5.1 | Takvim görünümü en yakın teslim alma tarihine göre sıralanır; kimlik, tür ve kapora sütunları varsayılan olarak gizli; üstü çizili kalan tutar. |
 | 01.12.2026 | 6.5.0 | Düzenleme ekranında çevrimiçi kalan ödeme (İadesiz iptal et, gizlenen düğmeler), ödeme sürerken aracı değiştirme, vergisiz fiyatlı yeniden fiyatlandırma, kalan ödeme siparişi kuralı ve Dışa aktar düğmesi (Pro). |

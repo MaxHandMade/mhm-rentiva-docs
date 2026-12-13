@@ -211,6 +211,16 @@ La pestaña **Bloqueados** enumera las cuentas bloqueadas: cuenta, correo electr
 ### Solicitudes de IBAN y Comisión
 **Solicitudes de IBAN** enumera los cambios de IBAN que han pedido los vendedores (IBAN actual enmascarado, IBAN solicitado); aprueba o rechaza cada uno. Una fila muestra la fecha del último cambio de la dirección de correo electrónico del vendedor; si la solicitud ha cambiado mientras decidías, la decisión se rechaza y tienes que volver a decidir. La pestaña **Comisión** contiene la tasa global y los tramos por volumen: consulta [Tasas de comisión](/docs/vendor/commission-rates).
 
+### Vehículos de vendedores en los documentos de reserva {#vendor-documents}
+
+Desde MHM Rentiva Pro 6.8.0 (necesita MHM Rentiva 6.6.0 o posterior). Los datos de empresa de los documentos de una reserva son los del propio sitio (**Ajustes > Gestión de reservas**). Para un vehículo que pertenece a un vendedor, eso es solo la mitad de la verdad: el sitio intermedió el alquiler y el vendedor alquila el vehículo. Por eso, en una reserva del vehículo de un vendedor:
+
+- **Aviso para el personal.** En la caja **Documentos** de la reserva ves «Este vehículo pertenece a un proveedor. Los datos de empresa de sus documentos son los del propio sitio.»
+- **Encabezado.** El contrato de alquiler y las actas de entrega y devolución encabezan tu bloque con «Plataforma intermediaria».
+- **Propietario del vehículo.** Los documentos añaden una línea **Propietario del vehículo** con los datos del vendedor, tomados cuando se sella el documento, de modo que todas las copias (correo electrónico, impresión, exportación de datos personales) los llevan: el nombre del titular de la cuenta (el nombre visible si no lo hay), la ciudad, y la oficina tributaria con un número fiscal de 10 dígitos. Un número de 11 dígitos es un número de identidad personal y nunca se imprime. Cada dato es una línea de texto sin formato, de 120 caracteres como máximo.
+
+Los datos proceden del perfil del vendedor y son una declaración del propio vendedor; el sitio no los verifica. El nombre del titular de la cuenta es un campo de pago, así que si un vendedor introdujo ahí el nombre de otra persona, se imprime ese nombre. Comprueba los datos en el perfil del vendedor antes de entregar documentos de un vendedor nuevo. Esto funciona incluso cuando la licencia Pro ha caducado, de modo que el vehículo de un vendedor nunca aparece como uno que el sitio alquila por sí mismo. Un sitio sin vendedores no ve ningún cambio. Consulta [Documentos de alquiler](../03-features-usage/rental-documents.md).
+
 ### Pantallas relacionadas
 - **MHM Rentiva > Solicitudes de pago**: aprobar y rechazar pagos; consulta [Solicitudes de pago](/docs/vendor/payout-requests).
 - **MHM Rentiva > Informes de vendedores**: lo que los vendedores notifican o recurren; consulta [Informes de vendedores](../03-features-usage/vendor-reports.md).
@@ -349,10 +359,12 @@ Un vendedor ve una pestaña **Panel del vendedor** en Mi cuenta; abre la página
 - Los vendedores trabajan en el panel del vendedor: resumen, anuncios, reservas, ganancias y pagos, reseñas, puntuación de confianza, mensajes y perfil.
 - Los avisos, la suspensión y **Cancelar y bloquear** son tus herramientas frente al incumplimiento de las normas; el vendedor ve los avisos en el panel.
 - La comisión se genera por cada pedido pagado y se retiene cuando un pedido deja de estar pagado.
+- Los documentos del vehículo de un vendedor nombran al sitio como plataforma intermediaria e imprimen al vendedor como propietario del vehículo.
 
 ## Registro de cambios
 | Fecha | Versión | Nota |
 | :--- | :--- | :--- |
+| 14.12.2026 | Pro 6.8.0 | Los documentos de reserva del vehículo de un vendedor nombran al sitio como plataforma intermediaria e imprimen los datos del vendedor como propietario del vehículo. |
 | 03.12.2026 | Pro 6.7.2 | La comisión se registra con la licencia caducada; un pedido contra reembolso devuelto a Procesando se retiene; una reserva pagada se queda con su vendedor; la comisión pendiente se libera 7 días después del pago. |
 | 02.12.2026 | Pro 6.7.1 | La aprobación da la dirección de perfil; el rol de vendedor sobrevive al guardar el perfil; columna Estado y hora del acuerdo localizadas. |
 | 01.12.2026 | Pro 6.7.0 | Panel del vendedor rediseñado (resumen, anuncios, reservas, ganancias y pagos, puntuación de confianza, mensajes, perfil), avisos del sitio, Cancelar y bloquear y la pestaña Bloqueados, normas de suspensión y reactivación, resto siempre en línea en los vehículos de vendedores, comisión retenida. |

@@ -20,7 +20,7 @@ Sistemde WooCommerce yüklü ise, ana işlem e-postaları (sipariş onayı vb.) 
 
 E-postaların müşteriye nasıl görüneceğini buradan belirleyin:
 
-- **Gönderen Adı:** E-postanın "Kimden" kısmında görünecek isim (Örn: MHM Rentiva Filo).
+- **Gönderen Adı:** E-postanın "Kimden" kısmında görünecek isim (Örn: Şehir Oto Kiralama).
 - **Gönderen E-postası:** Mesajın hangi adresten çıkış yapacağı (Örn: info@site.com).
 - **Yanıt adresi:** Müşteri e-postayı yanıtladığında mesajın gideceği adres.
 - **Temel Renk:** E-posta şablonlarındaki buton, başlık ve vurgu renklerini belirler.
@@ -43,6 +43,7 @@ E-postaların müşteriye nasıl görüneceğini buradan belirleyin:
 - **Arka planda otomatik gönderim:** Sayfa hızını etkilememek için otomatik e-postaları arka planda gönderir.
 - **İletişim günlüklerini etkinleştir:** Gönderilen tüm e-postaların bir kopyasını veritabanında saklar.
 - **Günlük saklama süresi (gün):** Kayıtların kaç gün sonra otomatik silineceğini belirler (Örn: 30 Gün).
+  - Günlük temizlik, ayarladığınız saklama süresi bitene kadar tutulan bir rezervasyonun e-posta kayıtlarını silmez (bkz. [Rezervasyon Yönetimi (Ayarlar)](./booking-settings.md)). Bu kayıtlara 30 günde bir yeniden bakar ve rezervasyon artık tutulmadığında siler. 6.6.0'dan beri.
 
 ---
 
@@ -60,4 +61,5 @@ E-postaların müşteriye nasıl görüneceğini buradan belirleyin:
 ### Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
+| 14.12.2026 | 6.6.0 | Günlük temizliği, ayarladığınız saklama süresi boyunca tutulan bir rezervasyonun kayıtlarını korur. |
 | 19.03.2026 | 4.21.2 | E-posta Yapılandırması dökümanı panel ekran görüntüsü ve kod analizine göre oluşturuldu. |

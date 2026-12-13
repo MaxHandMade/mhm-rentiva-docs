@@ -74,6 +74,17 @@ Protokolle können im Bereich **System-Logs** des Admin-Bereichs überwacht werd
 
 ---
 
+## 🧾 5a. Anbieterangaben auf Buchungsdokumenten
+
+Seit MHM Rentiva Pro 6.8.0. Ein Buchungsdokument, das einem Mieter übergeben wird (Mietvertrag, Übergabe- und Rückgabeprotokolle), druckt für das Fahrzeug eines Anbieters eine Zeile **Fahrzeugeigentümer**. Nur diese Angaben des Anbieterprofils gelangen hinein, und nur als einfacher Text, je eine Zeile, höchstens 120 Zeichen:
+
+- der Name des Kontoinhabers (der Anzeigename, falls es keinen gibt) und die Stadt;
+- das Finanzamt und eine **10-stellige** Steuernummer. Eine 11-stellige Nummer ist eine persönliche Ausweisnummer und wird nie gedruckt.
+
+IBAN, E-Mail-Adresse, Telefonnummer und hochgeladene Dokumente werden nie gedruckt. Die Angaben sind die eigene Erklärung des Anbieters und werden nicht überprüft. Sie werden beim Versiegeln in das Dokument kopiert, sodass die Kopie des Mieters, der Ausdruck und der Export personenbezogener Daten sie so tragen, wie sie damals waren, und das Dokument wird wie jedes andere unter der von dir festgelegten Aufbewahrungsfrist aufbewahrt. Die Zeile wird auch hinzugefügt, wenn die Lizenz abgelaufen ist. Siehe [Mietdokumente](../03-features-usage/rental-documents.md).
+
+---
+
 ## ⚙️ 5. Technische Sicherheitsübersicht
 
 | Mechanismus | Schutzart | Detail |
@@ -90,6 +101,7 @@ Protokolle können im Bereich **System-Logs** des Admin-Bereichs überwacht werd
 ## Änderungsprotokoll
 | Datum | Version | Hinweis |
 |---|---|---|
+| 14.12.2026 | Pro 6.8.0 | Auf den Buchungsdokumenten des Fahrzeugs eines Anbieters gedruckte Anbieterangaben dokumentiert. |
 | 01.12.2026 | Pro 6.7.0 | Verschlüsselung, optionales `MHM_RENTIVA_SENSITIVE_KEY`, anbieterseitige IBAN-Änderung mit per E-Mail gesendetem Code und Audit-Log dokumentiert. |
 | 23.04.2026 | 4.27.2 | Englische Übersetzung hinzugefügt. |
 | 19.03.2026 | 4.21.2 | Details zu Datenverschlüsselung, IBAN-Genehmigungsablauf und Medienisolierung hinzugefügt. |

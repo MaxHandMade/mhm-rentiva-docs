@@ -211,6 +211,16 @@ Yapılmış rezervasyonlar sürer; onları müşterilerle siz çözersiniz. Hesa
 - REST (`mhm-rentiva/v1` ad alanı, yalnız yöneticiler): `GET` ve `POST /vendors/vendors/{id}/warnings` uyarıları listeler ve uyarı verir; `POST /vendors/vendors/{id}/warnings/{warning_id}/revoke` bir uyarıyı geri alır.
 - `mhmrentiva_vendor_warned( int $vendor_id, array $warning )` eylemi uyarı kaydedildikten sonra çalışır (bayi e-postası bunu dinler).
 
+### Rezervasyon belgelerinde bayi araçları {#vendor-documents}
+
+MHM Rentiva Pro 6.8.0'dan beri (MHM Rentiva 6.6.0 veya daha yenisini gerektirir). Bir rezervasyonun belgelerindeki işletme bilgileri sitenin kendi bilgileridir (**Ayarlar > Rezervasyon yönetimi**). Bir bayinin sahibi olduğu araç için bu, gerçeğin yalnızca yarısıdır: kiralamaya site aracılık etti, aracı ise bayi kiraya veriyor. Bu yüzden bir bayinin aracının rezervasyonunda:
+
+- **Personel uyarısı.** Rezervasyonun **Belgeler** kutusunda "Bu araç bir bayiye ait. Belgelerindeki işletme bilgileri sitenin kendi bilgileridir." yazısını görürsünüz.
+- **Başlık.** Kiralama sözleşmesi ile teslim ve iade tutanakları sizin bloğunuzu "Aracı platform" başlığıyla açar.
+- **Araç sahibi.** Belgeler, bayinin bilgilerini taşıyan bir **Araç sahibi** satırı ekler; bilgiler belge mühürlenirken alınır, böylece her nüsha (e-posta, basılı çıktı, kişisel veri dışa aktarımı) onları taşır: hesap sahibi adı (yoksa görünen ad), şehir ve 10 haneli vergi numarasıyla vergi dairesi. 11 haneli numara kişisel kimlik numarasıdır ve hiçbir zaman yazdırılmaz. Her kalem düz metinden tek satırdır ve en fazla 120 karakterdir.
+
+Bilgiler bayinin profilinden gelir ve bayinin kendi beyanıdır; site bunları doğrulamaz. Hesap sahibi adı bir ödeme alanıdır; bu yüzden bir bayi oraya başkasının adını yazdıysa o ad yazdırılır. Yeni bir bayinin belgelerini vermeden önce bilgileri bayinin profilinde kontrol edin. Bu, Pro lisansı bitmiş olsa da çalışır; böylece bir bayinin aracı hiçbir zaman sitenin kendi kiraya verdiği araç gibi görünmez. Bayisiz bir site değişiklik görmez. Bkz. [Kiralama Belgeleri](../03-features-usage/rental-documents.md).
+
 ### İlgili ekranlar
 - **MHM Rentiva > Bayi Ödeme Talepleri**: ödemeleri onaylama ve reddetme, bkz. [Ödeme Talepleri](/docs/vendor/payout-requests).
 - **MHM Rentiva > Bayi Raporları**: bayilerin bildirdikleri ve itirazları, bkz. [Bayi Raporları](../03-features-usage/vendor-reports.md).
@@ -349,10 +359,12 @@ Bayi, Hesabım'da bayi paneli sayfasını açan bir **Bayi Paneli** sekmesi gör
 - Bayiler bayi panelinde çalışır: genel bakış, ilanlar, rezervasyonlar, hakediş ve ödemeler, yorumlar, güven puanı, mesajlar ve profil.
 - Uyarı, askıya alma ve **İptal et ve engelle** kural ihlaline karşı araçlarınızdır; bayi uyarıları panelinde görür.
 - Komisyon ödenen her siparişte yazılır, sipariş ödenmiş olmaktan çıkınca askıya alınır.
+- Bir bayinin aracının belgeleri siteyi aracı platform olarak anar ve bayiyi araç sahibi olarak yazdırır.
 
 ## Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
+| 14.12.2026 | Pro 6.8.0 | Bir bayinin aracının rezervasyon belgeleri siteyi aracı platform olarak anar ve bayinin bilgilerini araç sahibi olarak yazdırır. |
 | 03.12.2026 | Pro 6.7.2 | Lisans düşmüşken de komisyon kaydedilir; İşleniyor'a geri alınan kapıda ödeme siparişi bekletilir; ödenmiş rezervasyon bayisinde kalır; bekleyen komisyon ödemeden 7 gün sonra serbest kalır. |
 | 02.12.2026 | Pro 6.7.1 | Onay profil adresini verir; bayi rolü profil kaydında korunur; Durum sütunu ve sözleşme zamanı yerelleştirildi. |
 | 01.12.2026 | Pro 6.7.0 | Yeniden kurulan bayi paneli (genel bakış, ilanlar, rezervasyonlar, hakediş ve ödemeler, güven puanı, mesajlar, profil), site uyarıları, İptal et ve engelle ile Engellenenler sekmesi, askıya alma ve yeniden etkinleştirme kuralları, bayi araçlarında her zaman çevrimiçi kalan tutar, askıdaki komisyon. |

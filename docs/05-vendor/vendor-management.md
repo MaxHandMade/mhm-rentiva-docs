@@ -211,6 +211,16 @@ The **Banned** tab lists barred accounts: account, e-mail, date, reason, number 
 ### IBAN Requests and Commission
 **IBAN Requests** lists the IBAN changes vendors asked for (current IBAN masked, requested IBAN); approve or reject each one. A row shows the date the vendor's e-mail address last changed; if the request changed while you were deciding, the decision is refused and you decide again. The **Commission** tab holds the global rate and the volume tiers: see [Commission Rates](/docs/vendor/commission-rates).
 
+### Vendor vehicles on booking documents {#vendor-documents}
+
+Since MHM Rentiva Pro 6.8.0 (it needs MHM Rentiva 6.6.0 or newer). The business details on a booking's documents are the site's own (**Settings > Booking Management**). For a vehicle a vendor owns, that is only half the truth: the site brokered the rental and the vendor rents the vehicle out. So for a booking of a vendor's vehicle:
+
+- **Staff notice.** In the **Documents** box of the booking you see "This vehicle belongs to a vendor. The business details on its documents are the site's own."
+- **Heading.** The rental agreement and the handover and return records head your block "Intermediary platform".
+- **Vehicle owner.** The documents add a **Vehicle owner** line with the vendor's details, taken when the document is sealed, so every copy (e-mail, print, personal data export) carries them: the account holder name (the display name if there is none), the city, and the tax office with a 10-digit tax number. An 11-digit number is a personal ID number and is never printed. Each item is one line of plain text, at most 120 characters.
+
+The details come from the vendor's profile and are the vendor's own declaration; the site does not verify them. The account holder name is a payout field, so if a vendor entered someone else's name there, that name is printed. Check the details in the vendor's profile before you hand out documents of a new vendor. This works even when the Pro licence has lapsed, so a vendor's vehicle never reads as one the site rents out itself. A site without vendors sees no change. See [Rental documents](../03-features-usage/rental-documents.md).
+
 ### Related screens
 - **MHM Rentiva > Payout Requests**: approving and rejecting payouts, see [Payout Requests](/docs/vendor/payout-requests).
 - **MHM Rentiva > Vendor Reports**: what vendors report or appeal, see [Vendor Reports](../03-features-usage/vendor-reports.md).
@@ -348,10 +358,12 @@ A vendor sees a **Vendor Panel** tab in My Account; it opens the vendor panel pa
 - Vendors work in the vendor panel: overview, listings, bookings, earnings and payouts, reviews, trust score, messages and profile.
 - Warnings, suspension and **Cancel and bar** are your tools against rule breaking; the vendor sees the warnings in the panel.
 - Commission is written per paid order and held when an order stops being paid.
+- Documents of a vendor's vehicle name the site as the intermediary platform and print the vendor as the vehicle owner.
 
 ## Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
+| 14.12.2026 | Pro 6.8.0 | Booking documents of a vendor's vehicle name the site as the intermediary platform and print the vendor's details as the vehicle owner. |
 | 03.12.2026 | Pro 6.7.2 | Commission recorded while the licence is lapsed; cash on delivery taken back to Processing is held; a paid booking stays with its vendor; pending commission released 7 days after payment. |
 | 02.12.2026 | Pro 6.7.1 | Approval gives the profile address; the vendor role survives a profile save; Status column and agreement time localised. |
 | 01.12.2026 | Pro 6.7.0 | Rebuilt vendor panel (overview, listings, bookings, earnings and payouts, trust score, messages, profile), site warnings, Cancel and bar and the Banned tab, suspend/reactivate rules, remainder always online on vendor vehicles, held commission. |

@@ -20,7 +20,7 @@ Wenn WooCommerce installiert ist, werden die wichtigsten Transaktions-E-Mails (B
 
 Lege fest, wie E-Mails für Kunden aussehen:
 
-- **Absendername:** Der Name, der im Feld „Von“ der E-Mails angezeigt wird (z. B. MHM Rentiva Fleet).
+- **Absendername:** Der Name, der im Feld „Von“ der E-Mails angezeigt wird (z. B. City Car Rental).
 - **Absender-E-Mail:** Die Adresse, von der E-Mails gesendet werden (z. B. info@site.com).
 - **Antwortadresse (Reply-To):** Die Adresse, an die Antworten gehen, wenn ein Kunde auf eine E-Mail antwortet.
 - **Grundfarbe:** Legt die Farben für Buttons, Überschriften und Akzente in den E-Mail-Vorlagen fest.
@@ -43,6 +43,7 @@ Lege fest, wie E-Mails für Kunden aussehen:
 - **Automatischer Hintergrundversand:** Sendet automatische E-Mails im Hintergrund, damit die Ladegeschwindigkeit der Seite nicht beeinträchtigt wird.
 - **Kommunikationsprotokolle aktivieren:** Speichert eine Kopie aller gesendeten E-Mails in der Datenbank.
 - **Aufbewahrung der Protokolle (Tage):** Legt fest, nach wie vielen Tagen Einträge automatisch gelöscht werden (z. B. 30 Tage).
+  - Die tägliche Bereinigung löscht die E-Mail-Einträge einer Buchung nicht, die bis zum Ende der von dir festgelegten Aufbewahrungsfrist aufbewahrt wird (siehe [Buchungseinstellungen](./booking-settings.md)). Sie prüft sie alle 30 Tage erneut und löscht sie, sobald die Buchung nicht mehr aufbewahrt wird. Seit 6.6.0.
 
 ---
 
@@ -60,5 +61,6 @@ Lege fest, wie E-Mails für Kunden aussehen:
 ### Änderungsprotokoll
 | Datum | Version | Hinweis |
 | :--- | :--- | :--- |
+| 14.12.2026 | 6.6.0 | Die Protokollbereinigung behält die Einträge einer Buchung, die unter der von dir festgelegten Aufbewahrungsfrist aufbewahrt wird. |
 | 23.04.2026 | 4.27.2 | Englische Übersetzung hinzugefügt. |
 | 19.03.2026 | 4.21.2 | Dokumentation zur E-Mail-Konfiguration auf Basis eines Panel-Screenshots und einer Code-Analyse erstellt. |

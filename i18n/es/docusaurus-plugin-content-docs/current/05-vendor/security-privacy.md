@@ -74,6 +74,17 @@ Los registros pueden supervisarse desde la sección **Registros del sistema** de
 
 ---
 
+## 🧾 5a. Datos del vendedor en los documentos de reserva
+
+Desde MHM Rentiva Pro 6.8.0. Un documento de reserva entregado a un arrendatario (contrato de alquiler, actas de entrega y devolución) para el vehículo de un vendedor imprime una línea **Propietario del vehículo**. Solo estos datos del perfil del vendedor llegan a ella, y solo como texto sin formato, una línea cada uno, de 120 caracteres como máximo:
+
+- el nombre del titular de la cuenta (el nombre visible si no lo hay) y la ciudad;
+- la oficina tributaria y un número fiscal de **10 dígitos**. Un número de 11 dígitos es un número de identidad personal y nunca se imprime.
+
+El IBAN, la dirección de correo electrónico, el número de teléfono y los documentos subidos nunca se imprimen. Los datos son una declaración del propio vendedor y no se verifican. Se copian en el documento cuando se sella, de modo que la copia del arrendatario, la impresión y la exportación de datos personales los llevan tal como eran entonces, y el documento se conserva durante el plazo de conservación que has fijado como cualquier otro. La línea se añade incluso cuando la licencia ha caducado. Consulta [Documentos de alquiler](../03-features-usage/rental-documents.md).
+
+---
+
 ## ⚙️ 5. Resumen técnico de seguridad
 
 | Mecanismo | Tipo de protección | Detalle |
@@ -90,6 +101,7 @@ Los registros pueden supervisarse desde la sección **Registros del sistema** de
 ## Registro de cambios
 | Fecha | Versión | Nota |
 |---|---|---|
+| 14.12.2026 | Pro 6.8.0 | Se documentan los datos del vendedor impresos en los documentos de reserva del vehículo de un vendedor. |
 | 01.12.2026 | Pro 6.7.0 | Documentados el cifrado, la `MHM_RENTIVA_SENSITIVE_KEY` opcional, el cambio de IBAN por parte del vendedor con un código enviado por correo electrónico y el registro de auditoría. |
 | 23.04.2026 | 4.27.2 | Añadida la traducción al inglés. |
 | 19.03.2026 | 4.21.2 | Añadidos detalles sobre el cifrado de datos, el flujo de aprobación de IBAN y el aislamiento de medios. |

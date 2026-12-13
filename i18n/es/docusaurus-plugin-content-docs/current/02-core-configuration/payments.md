@@ -162,6 +162,42 @@ Con MHM Rentiva Pro 6.7.0, el vehículo de un vendedor siempre cobra el importe 
 
 ---
 
+## 🧾 Aviso de pago anticipado en el pago {#-prepayment-notice-checkout}
+
+Desde la 6.6.0 puedes mostrar al cliente el importe que acepta pagar por adelantado antes de hacer la reserva. Está desactivado de forma predeterminada; actívalo, y elige texto o casilla, en **Aviso de pago anticipado** en [Ajustes de reservas](./booking-settings.md#-prepayment-notice).
+
+- El aviso aparece encima del botón que confirma la reserva en el pago, y en la página de pago de una reserva que se paga más tarde. El importe es el que se debe ahora: el anticipo en una reserva con anticipo y, en caso contrario, el precio total.
+- No se muestra cuando el cliente paga el importe restante.
+- Con **El cliente marca una casilla**, no se puede hacer la reserva hasta que se marque la casilla.
+- Cada vez que se muestra se guarda con la reserva y aparece en su cuadro **Documentos** (consulta [Documentos de alquiler](../03-features-usage/rental-documents.md)). Si tu tema elimina el aviso de la página, el registro indica «no verificado».
+- El pago sigue en la página clásica cuando hay un alquiler en el carrito, así que el aviso aparece ahí. Un pago enviado directamente a la API Store de WooCommerce, sin la página, tiene que confirmar el pago anticipado en la solicitud cuando el modo de casilla está activado.
+
+---
+
+## 🔎 Pedidos pagados cancelados y revisión de reembolso {#-cancelled-paid-orders-and-refund-review}
+
+Cuando cancelas un pedido pagado en WooCommerce, la reserva se cancela con él y, si el pedido aún contiene dinero que se puede reembolsar, la reserva pasa a **revisión de reembolso**. Desde la 6.6.0.
+
+- Recibes un correo electrónico, el pedido recibe una nota y el historial de la reserva lo registra. La revisión es la misma que se describe en **Requiere revisión** en [Reservas](../03-features-usage/bookings.md#cancellation-and-refund): reembolsa el pedido o cierra la revisión con **No corresponde ningún reembolso** y un motivo.
+- Una revisión que ya cerraste con «No corresponde ningún reembolso» no se reabre; en su lugar, el pedido recibe una nota y el registro una línea.
+- Si el pedido se reabre mientras la revisión está abierta, la revisión sigue abierta.
+- **Comprobación cada hora.** Una vez por hora, el plugin busca pedidos cancelados que aún contienen dinero pagado, incluidos los pedidos cancelados antes de esta versión. Nunca cambia el estado de una reserva. Tras actualizar a la 6.6.0, las primeras comprobaciones también recorren los pedidos cancelados más antiguos, por lo que puedes recibir un correo de revisión por cada uno.
+- **Aviso.** Mientras hay reservas en espera, la lista de reservas y el escritorio muestran un aviso permanente, por ejemplo «1 reserva espera una revisión de reembolso: tiene dinero pagado que necesita tu decisión», con un enlace a la lista filtrada.
+
+---
+
+## ⏱️ Plazo de pago y método de pago
+
+- **El plazo de pago se cuenta desde la hora de la reserva** y se guarda con la reserva. La cancelación automática lee esa hora guardada. Un cliente cuya tarjeta falla y que cambia después a transferencia bancaria recibe un plazo más largo, nunca más corto. Las transferencias bancarias usan **Plazo de pago por transferencia bancaria (minutos)** cuando lo has configurado (consulta [Ajustes de reservas](./booking-settings.md)).
+- **Se muestra el método de pago real.** El cuadro **Gestión de pagos** y la lista de reservas muestran el método de pago del pedido de WooCommerce, por ejemplo el título de tu pasarela de transferencia bancaria, en lugar de un genérico «En línea».
+- **La pantalla de pedido de WooCommerce** ya no muestra las claves internas de MHM Rentiva entre los campos personalizados; un enlace **Reserva: #N** te lleva a la reserva.
+
+:::note Actualización desde una versión anterior
+Las reservas abiertas antes de la actualización pueden cancelarse una vez unos minutos antes de lo esperado, porque el plazo ahora se cuenta desde la hora de la reserva.
+:::
+
+---
+
 ## 🔁 Detalles de pago que conviene conocer
 
 - **Una tarjeta rechazada no cancela la reserva.** La reserva queda a la espera del pago y el cliente puede volver a pagar con el enlace **Pagar** de WooCommerce. Solo se cancela automáticamente si no llega ningún pago dentro del **Plazo de pago (minutos)** (consulta [Ajustes de reservas](./booking-settings.md)).
@@ -200,6 +236,7 @@ Todos los plugins compatibles con WooCommerce funcionan con MHM Rentiva. Los má
 ### Registro de cambios
 | Fecha | Versión | Nota |
 | :--- | :--- | :--- |
+| 14.12.2026 | 6.6.0 | Aviso de pago anticipado, revisión de reembolso de pedidos pagados cancelados, comprobación cada hora y aviso, plazo de pago contado desde la hora de la reserva, método de pago real y pantalla de pedido de WooCommerce más limpia. |
 | 03.12.2026 | 6.5.2 | Hora límite de pago en la tarjeta de transferencia y en el correo de la reserva; límite de tamaño del comprobante. |
 | 02.12.2026 | 6.5.1 | En un carrito mixto, las opciones de pago usan el color de acento de la tarjeta del anticipo. |
 | 01.12.2026 | 6.5.0 | Se han añadido el ajuste de pago restante (En la recogida o En línea), qué ocurre al vencer el plazo, la regla de pago por separado y notas sobre tarjetas rechazadas, cambio de vehículo e impuestos. |

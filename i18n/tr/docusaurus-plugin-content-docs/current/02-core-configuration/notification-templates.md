@@ -40,6 +40,10 @@ Müşterinin kiralama süreciyle ilgili temel mesajlar. Her birinin kendi **Etki
   - **Rezervasyon değişti: kalan ödeme (müşteri):** ekibinizin yaptığı bir değişiklik ödeme son tarihini kaydırdığında gider; rezervasyon otomatik iptal edilmez.
   - **İptalden sonra gelen ödeme (müşteri):** rezervasyon iptal edildikten sonra bir ödeme geldiğinde gider.
   Ödeme bağlantısının kendisi, bir rezervasyonda **Ödeme bağlantısı gönder**'e bastığınızda **Kalan ödeme bağlantısı (müşteri)** ile gönderilir.
+- **Kiralama belgesi e-postaları** (6.6.0'dan beri): bir rezervasyon belgesini taşıyan üç müşteri e-postası; belgeyi kiracıya rezervasyonun **Belgeler** ya da **Teslim ve iade** kutusundan verdiğinizde gider (bkz. [Kiralama Belgeleri](../03-features-usage/rental-documents.md)):
+  - **Kira sözleşmesi nüshası (müşteri):** kiracının kabul ettiği sözleşmenin nüshası.
+  - **Araç teslim tutanağı (müşteri):** teslimde aracın durumunu gösteren tutanak.
+  - **Araç iade tutanağı (müşteri):** iadede aracın durumunu gösteren tutanak.
 
 Bu alanlarda gördüğünüz konu ve içerik, gönderilenin kendisidir. Ayarlar ekranını eski bir varsayılan konuyla kaydettiyseniz yeni varsayılan konu görünür ve kullanılır; kendi yazdığınız konu korunur.
 
@@ -120,6 +124,7 @@ Bir rezervasyonun düzenleme ekranındaki **Müşteriye e-posta gönder** kutusu
 ### Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
+| 14.12.2026 | 6.6.0 | Üç kiralama belgesi e-postası eklendi: Kira sözleşmesi nüshası, Araç teslim tutanağı ve Araç iade tutanağı (müşteri). |
 | 03.12.2026 | 6.5.2 / Pro 6.7.2 | Etiket değerleri düz metin olarak basılır; rezervasyon e-postasının sonunda havale son tarihi. |
 | 02.12.2026 | 6.5.1 | Yöneticiye giden iptal e-postası kopyasının kendi metni var. |
 | 01.12.2026 | 6.5.0 | Dört kalan ödeme e-postası, şablonlarda kutular ve düğmeler ve bayi yer tutucu listesi eklendi. |

@@ -29,9 +29,11 @@ Neben den Chips grenzen die Dropdowns **Alle Zahlungen** und **Alle Zahlungsmeth
 - **Bezahlt** liefert keine Anzahlungsbuchungen, bei denen noch ein Restbetrag offen ist; diese findest du unter **Teilweise bezahlt**.
 - Der Zahlungsfilter wirkt zusammen mit dem Status-Chip und funktioniert auch in der Papierkorb-Ansicht.
 
-**Listenspalten:** Kunde, Buchungs-ID, Fahrzeug, Zeitraum, Gesamt, Anzahlungsbetrag, Restbetrag, Zahlung, Status und Buchungstyp. Ein kleines **M** neben dem Typ kennzeichnet eine manuell eingegebene Buchung. In der Spalte Zahlung lautet das Badge Unbezahlt oder Ausstehend (gelb), Bezahlt (grün), Teilweise bezahlt (blau) oder Erstattet / Fehlgeschlagen / Storniert (rot). Die Spalten **Buchungs-ID**, **Buchungstyp** und **Anzahlungsbetrag** sind standardmäßig ausgeblendet; du kannst sie oben auf der Seite unter **Ansicht anpassen** einblenden. Der **Restbetrag** einer stornierten oder erstatteten Buchung wird durchgestrichen angezeigt.
+**Listenspalten:** Kunde, Buchungs-ID, Fahrzeug, Zeitraum, Gesamt, Anzahlungsbetrag, Restbetrag, Zahlung, Status und Buchungstyp. Ein kleines **M** neben dem Typ kennzeichnet eine manuell eingegebene Buchung. Die Spalte **Zahlung** nennt außerdem die tatsächliche Zahlungsmethode der Bestellung, zum Beispiel dein Überweisungs-Gateway (seit 6.6.0). In der Spalte Zahlung lautet das Badge Unbezahlt oder Ausstehend (gelb), Bezahlt (grün), Teilweise bezahlt (blau) oder Erstattet / Fehlgeschlagen / Storniert (rot). Die Spalten **Buchungs-ID**, **Buchungstyp** und **Anzahlungsbetrag** sind standardmäßig ausgeblendet; du kannst sie oben auf der Seite unter **Ansicht anpassen** einblenden. Der **Restbetrag** einer stornierten oder erstatteten Buchung wird durchgestrichen angezeigt.
 
 Bei einer **ausstehenden** Buchung hat die Zeile einen Link **Freigeben**, der sie bestätigt, ohne die Buchung zu öffnen.
+
+Solange eine Aufbewahrungsfrist festgelegt ist, überspringen die Sammelaktionen **In den Papierkorb verschieben**, **Endgültig löschen** und **Papierkorb leeren** aufbewahrte Buchungen, und die Liste nennt, wie viele aufbewahrt wurden und ab welchem frühesten Datum sie entfernt werden können (siehe [Mietdokumente](../03-features-usage/rental-documents.md)).
 
 (Pro) Wenn deine Lizenz den Export umfasst, sehen Administratoren in der Werkzeugleiste der Liste außerdem einen Button **Export**. Er öffnet die Export-Ansicht. Redakteure und Websites ohne die Export-Funktion sehen ihn nicht.
 
@@ -96,6 +98,7 @@ Manuell eingegebene Offline-Buchungen wurden früher durch den automatischen Dur
 **Linke Spalte**
 - **Buchungsdetails bearbeiten:** Buchungsreferenz und -typ, Fahrzeug, Datum und Uhrzeit von Abholung und Rückgabe, Status, Zusatzleistungen mit Mengen und besondere Hinweise. Ein Feld für die Anzahl der Gäste gibt es nicht (ein bereits gespeicherter Wert bleibt erhalten).
 - **Zahlungsverwaltung:** Beträge, Zahlungsstatus, Fristen, Zahlungsverlauf, Buchungsverlauf und Notizeingabe (siehe unten).
+- **Dokumente** und **Übergabe und Rückgabe** (seit 6.6.0): der Mietvertrag der Buchung, die Einträge zum Hinweis zur Vorauszahlung, die Übergabe- und Rückgabeprotokolle und die Aufbewahrungssperre. Siehe [Mietdokumente](../03-features-usage/rental-documents.md). Bei einer Buchung, die noch nicht gespeichert wurde, stehen sie nicht zur Verfügung.
 
 Die Boxen lassen sich verschieben, und der Aufbau wird pro Benutzer gespeichert; die obige Reihenfolge gilt, bis du sie umordnest.
 
@@ -196,6 +199,8 @@ Wenn du in der Liste **Status** die Option **Storniert** wählst und **Aktualisi
 
 **Prüfung erforderlich.** Findet eine automatische Stornierung eine bezahlte Bestellung, ohne dass Geld bewegt wurde, lautet der Status **Prüfung erforderlich**. **Stornieren und Erstattung starten** storniert und startet die Erstattung. **Keine Erstattung fällig** schließt die Prüfung ab; du musst den Grund unter **Warum ist keine Erstattung fällig?** angeben, und er wird im Verlauf festgehalten. Ist die Buchung bereits storniert, erstatte zuerst die bezahlte Bestellung in der WooCommerce-Bestellansicht.
 
+Seit 6.6.0 landet eine Buchung auch dann in **Prüfung erforderlich**, wenn du ihre bezahlte Bestellung in WooCommerce stornierst (siehe [Stornierte bezahlte Bestellungen und Erstattungsprüfung](../02-core-configuration/payments.md#-cancelled-paid-orders-and-refund-review)). Solange Buchungen warten, zeigt die Buchungsliste einen dauerhaften Hinweis mit der Anzahl der wartenden, zum Beispiel „1 Buchung wartet auf eine Erstattungsprüfung: Sie hält bezahltes Geld, über das du entscheiden musst“, und einen Link zur darauf gefilterten Liste.
+
 **Erstattung in der WooCommerce-Bestellansicht.** Wird eine Bestellung dort vollständig erstattet:
 - Eine noch nicht begonnene Buchung (Ausstehend, Zahlung ausstehend, Bestätigt) wird storniert und ihre Daten werden freigegeben; der Zahlungsstatus wird zu Erstattet.
 - Eine abgeschlossene Miete bleibt **Erstattet**.
@@ -232,6 +237,7 @@ Buchungslisten und Widgets zeigen die WooCommerce-Bestellnummer, wenn die WooCom
 ### Änderungsprotokoll
 | Datum | Version | Hinweis |
 | :--- | :--- | :--- |
+| 14.12.2026 | 6.6.0 | Hinweis und gefilterte Liste zur Erstattungsprüfung, tatsächliche Zahlungsmethode in der Liste, die Felder Dokumente und Übergabe und Rückgabe, aufbewahrte Buchungen werden bei Sammelaktionen zum Papierkorb und Löschen übersprungen. |
 | 03.12.2026 | 6.5.2 / Pro 6.7.2 | Ohne Erstattung stornieren verlangt auch auf dem Server einen Grund; kein Restbetrag bezahlen vor der Anzahlung; eine bezahlte Buchung bleibt bei ihrem Anbieter (Pro). |
 | 02.12.2026 | 6.5.1 | Der Kalender sortiert nach der nächsten Abholung; die Spalten ID, Typ und Anzahlung sind standardmäßig ausgeblendet; durchgestrichener Restbetrag. |
 | 01.12.2026 | 6.5.0 | Online-Restzahlung in der Bearbeitungsansicht (Ohne Erstattung stornieren, ausgeblendete Buttons), Fahrzeugwechsel während einer laufenden Zahlung, Neuberechnung bei Preisen ohne Steuer, Regel für Restzahlungsbestellungen und der Button Export (Pro). |

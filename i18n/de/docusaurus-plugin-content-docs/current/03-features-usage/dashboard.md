@@ -12,7 +12,7 @@ Das Dashboard zeigt dir dein Geschäft auf einen Blick: Buchungszahlen, offene B
 
 ![MHM Rentiva Dashboard](/img/docs/screens/dashboard.webp)
 
-Admin-Hinweise erscheinen wie auf jedem MHM Rentiva-Bildschirm unter dem Seitentitel. Wenn eine Online-Restzahlung eine Entscheidung erfordert (eine unbezahlte Forderung nach der Abholung, eine abgelaufene Reservierung des Betrags, eine Zahlung, die nach einer Stornierung eingegangen ist usw.), zählt ein Hinweis hier die betroffenen Buchungen und verlinkt auf sie; siehe [Restzahlung](../02-core-configuration/payments.md#remaining-payment). Auf einem Smartphone scrollen breite Tabellen wie **Neueste Buchungen** innerhalb ihres eigenen Kastens, statt die Seite zu verbreitern.
+Admin-Hinweise erscheinen wie auf jedem MHM-Rentiva-Bildschirm unter dem Seitentitel. Die eigenen Hinweise von WordPress zu Updates, Wartung und zur PHP-Version erscheinen hier ebenfalls (vor 6.6.0 waren sie ausgeblendet). Wenn eine Online-Restzahlung eine Entscheidung erfordert (eine unbezahlte Forderung nach der Abholung, eine abgelaufene Reservierung des Betrags, eine Zahlung, die nach einer Stornierung eingegangen ist usw.), zählt ein Hinweis hier die betroffenen Buchungen und verlinkt auf sie; siehe [Restzahlung](../02-core-configuration/payments.md#remaining-payment). Auf einem Smartphone scrollen breite Tabellen wie **Neueste Buchungen** innerhalb ihres eigenen Kastens, statt die Seite zu verbreitern.
 
 ---
 
@@ -45,7 +45,7 @@ Stornierte und erstattete Buchungen werden nicht mehr in **Buchungen gesamt**, d
 
 ## ⚡ Schnellaktionen
 
-Verknüpfungen zu **Neue Buchung hinzufügen**, **Alle Buchungen**, **Neues Fahrzeug hinzufügen**, **Alle Fahrzeuge**, **Einstellungen**, **Kunden** und **Zusatzleistungen**. MHM Rentiva Pro fügt Verknüpfungen zu seinen eigenen Bildschirmen hinzu (Berichte, Anbieter, Nachrichten, Export); jede erscheint nur, wenn deine Lizenz die entsprechende Funktion enthält.
+Verknüpfungen zu **Neue Buchung hinzufügen**, **Alle Buchungen**, **Neues Fahrzeug hinzufügen**, **Alle Fahrzeuge**, **Einstellungen**, **Kunden** und **Zusatzleistungen** (seit 6.6.0 öffnet die letzte den Bildschirm für Zusatzleistungen). MHM Rentiva Pro fügt Verknüpfungen zu seinen eigenen Bildschirmen hinzu (Berichte, Anbieter, Nachrichten, Export); jede erscheint nur, wenn deine Lizenz die entsprechende Funktion enthält.
 
 ---
 
@@ -63,6 +63,7 @@ Jeder Dashboard-Kasten funktioniert in Lite. Kein Kasten ist Pro vorbehalten.
 ### Änderungsprotokoll
 | Datum | Version | Hinweis |
 | :--- | :--- | :--- |
+| 14.12.2026 | 6.6.0 | Update-, Wartungs- und PHP-Hinweise von WordPress erscheinen auf den Plugin-Bildschirmen; die Verknüpfung zu den Zusatzleistungen öffnet deren Bildschirm. |
 | 02.12.2026 | 6.5.1 | Die Zahlenachse des Diagramms folgt der Admin-Sprache. |
 | 01.12.2026 | 6.5.0 | Hinweise unter dem Titel, Hinweise zur Restzahlung, Smartphone-Layout. |
 | 18.11.2026 | 6.4.0 | Dashboard für den aktuellen Bildschirm neu geschrieben: Karte „Buchungswert“, stornierte Buchungen werden nicht mehr gezählt, „Zahlung ausstehend“ umfasst Restbeträge nach Anzahlung und unbezahlte Offline-Buchungen, zuletzt erstellte Buchungen zuerst, Auswahl „Letzte 30 Tage“ entfernt. |

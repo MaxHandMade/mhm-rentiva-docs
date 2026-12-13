@@ -99,10 +99,10 @@ EN sayfa eklendiğinde / değiştiğinde TR karşılığı aynı commit'te günc
 ### 5. Blog post pipeline
 
 Yeni release blog post'u:
-- EN: `blog/YYYY-MM-DD-vX.Y.Z-release.md`
-- TR: `i18n/tr/docusaurus-plugin-content-blog/YYYY-MM-DD-vX.Y.Z-release.md`
+- EN: `blog/YYYY-MM-DD-rentiva-vX.Y.Z-release.md` (MHM Rentiva) · `blog/YYYY-MM-DD-rentiva-pro-vX.Y.Z-release.md` (MHM Rentiva Pro)
+- TR / ES / DE: aynı dosya adıyla `i18n/<tr|es|de>/docusaurus-plugin-content-blog/` altında
 - Kaynak: `mhm-rentiva` repo'sundaki `changelog.json` + `changelog-tr.json`
-- Frontmatter `slug:` zorunlu (kısa, anlamlı; `vX.Y.Z-something` formatında)
+- Frontmatter `slug:` zorunlu ve dosya adıyla aynı: `rentiva-vX.Y.Z-release` / `rentiva-pro-vX.Y.Z-release`. Ürün öneki şart: MHM Rentiva ile MHM Rentiva Pro'nun sürüm numaraları çakışır (ör. ikisinin de 6.6.0'ı var), yalın `vX.Y.Z-…` iki yazıyı aynı adrese düşürür. 4.x dönemi yazıları eski `vX.Y.Z-…` biçimindedir; adresleri değiştirilmez.
 
 İkisini birden ekle. Sadece EN eklenince TR'de fallback bozuk görünür.
 

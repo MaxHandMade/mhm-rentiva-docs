@@ -83,7 +83,7 @@ The commission ledger, commission policy, vendor reports, background jobs, payou
 :::
 
 :::caution
-The uninstall operation cannot be undone. Vehicle, booking and transfer data is permanently deleted.
+The uninstall operation cannot be undone. Vehicle, booking and transfer data is permanently deleted. The exception is a booking under the retention period you set (see [Rental documents](../03-features-usage/rental-documents.md)): it is kept with its records, and the uninstall report tells you how many were kept.
 
 **Customer accounts survive.** Customers are WordPress users, and the uninstaller does not delete users or their profile data — only the bookings that referenced them.
 :::

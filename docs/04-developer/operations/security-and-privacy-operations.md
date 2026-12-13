@@ -44,6 +44,8 @@ When a user account is deleted or the legal retention period expires:
 - `PrivacyManager::anonymize_user_data()` is triggered, masking names, email addresses, and IP addresses as `deleted_u_{id}`.
 - **Rule:** Financial `Ledger` records are anonymized but not deleted, in order to preserve accounting integrity.
 
+- **Retention period you set (Pro 6.8.0):** the automatic cleanup of inactive customer accounts neither deletes nor anonymises a customer whose booking is kept for the retention period you set (bookings in the trash included), or whose bookings cannot be read. This holds for both deletion and anonymising. The cleanup writes one log entry a day per customer, at the "info" level, so it does not show at the default "error" log level.
+
 ### 📅 Data Retention Policy
 - **Web Logs:** Automatically purged after 30 days.
 - **Audit Logs:** Retained as read-only for 2 years as required by law.

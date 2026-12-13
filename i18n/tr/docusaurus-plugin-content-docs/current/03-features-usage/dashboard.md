@@ -12,7 +12,7 @@ Kontrol Paneli işletmenizi tek bakışta gösterir: rezervasyon rakamları, hen
 
 ![MHM Rentiva Başlangıç ekranı](/img/docs/screens/dashboard.webp)
 
-Yönetici uyarıları, her MHM Rentiva ekranında olduğu gibi sayfa başlığının altında görünür. Çevrimiçi kalan ödemede bir karar gerektiren durum olduğunda (teslimden sonra kalan borç, süresi dolan bekletme, iptalden sonra gelen ödeme gibi) buradaki bir uyarı rezervasyonları sayar ve onlara bağlanır; bkz. [Kalan Ödeme](../02-core-configuration/payments.md#remaining-payment). Telefonda **Son rezervasyonlar** gibi geniş tablolar sayfayı genişletmek yerine kendi kutuları içinde kayar.
+Yönetici uyarıları, her MHM Rentiva ekranında olduğu gibi sayfa başlığının altında görünür. WordPress'in kendi güncelleme, bakım ve PHP sürümü uyarıları da burada görünür (6.6.0'dan önce gizliydi). Çevrimiçi kalan ödemede bir karar gerektiren durum olduğunda (teslimden sonra kalan borç, süresi dolan bekletme, iptalden sonra gelen ödeme gibi) buradaki bir uyarı rezervasyonları sayar ve onlara bağlanır; bkz. [Kalan Ödeme](../02-core-configuration/payments.md#remaining-payment). Telefonda **Son rezervasyonlar** gibi geniş tablolar sayfayı genişletmek yerine kendi kutuları içinde kayar.
 
 ---
 
@@ -45,7 +45,7 @@ Yönetici uyarıları, her MHM Rentiva ekranında olduğu gibi sayfa başlığı
 
 ## ⚡ Hızlı İşlemler
 
-**Yeni rezervasyon ekle**, **Tüm rezervasyonlar**, **Yeni araç ekle**, **Tüm araçlar**, **Ayarlar**, **Müşteriler** ve **Ek hizmetler** kısayolları. MHM Rentiva Pro kendi ekranlarına (Raporlar, Bayiler, Mesajlar, Dışa aktarma) kısayol ekler; her biri yalnızca lisansınız o özelliği içeriyorsa görünür.
+**Yeni rezervasyon ekle**, **Tüm rezervasyonlar**, **Yeni araç ekle**, **Tüm araçlar**, **Ayarlar**, **Müşteriler** ve **Ek hizmetler** kısayolları (6.6.0'dan beri sonuncusu eklenti ekranını açar). MHM Rentiva Pro kendi ekranlarına (Raporlar, Bayiler, Mesajlar, Dışa aktarma) kısayol ekler; her biri yalnızca lisansınız o özelliği içeriyorsa görünür.
 
 ---
 
@@ -63,6 +63,7 @@ Panodaki her kutu Lite'ta çalışır. Hiçbir kutu Pro'ya ayrılmamıştır.
 ### Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
+| 14.12.2026 | 6.6.0 | WordPress güncelleme, bakım ve PHP uyarıları eklenti ekranlarında görünür; Ek hizmetler kısayolu eklenti ekranını açar. |
 | 02.12.2026 | 6.5.1 | Grafiğin sayı ekseni yönetim paneli dilini izler. |
 | 01.12.2026 | 6.5.0 | Başlığın altındaki uyarılar, kalan ödeme uyarıları, telefon düzeni. |
 | 18.11.2026 | 6.4.0 | Başlangıç ekranı güncel hâline göre yeniden yazıldı: Rezervasyon tutarı kartı, iptallerin sayılmaması, kapora bakiyelerini ve ödenmemiş çevrim dışı kayıtları sayan Bekleyen ödeme, en yeni oluşturulan önce sıralama, "Son 30 gün" seçicisinin kalkması. |
