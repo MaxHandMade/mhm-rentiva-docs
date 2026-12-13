@@ -37,6 +37,8 @@ Eine Buchung, die noch nicht gespeichert ist, hat keine Dokumente. Das Feld **Do
 
 ## Das Feld „Dokumente“
 
+![Das Feld „Dokumente“ einer Buchung: Vorauszahlungshinweis, Mietvertrag, Übergabeprotokoll und die Zeile zur Aufbewahrung](/img/docs/screens/booking-documents-box.webp)
+
 Das Feld **Dokumente** steht in der Seitenspalte des Buchungsbildschirms. Es zeigt:
 
 - **Hinweis zur Vorauszahlung:** jede Anzeige, mit der Textversion und ob sie auf der Zahlungsseite angezeigt wurde („Auf der Zahlungsseite angezeigt“) oder ohne Überprüfung der Anzeige bestätigt wurde („Bestätigt; die Anzeige auf der Seite wurde nicht überprüft“). Die Seite wird nicht überprüft, wenn dein Theme den Hook für den Checkout-Hinweis entfernt.
@@ -61,6 +63,10 @@ Jede Übergabe wird festgehalten: „Per E-Mail gesendet“, „Auf Papier über
 Ist der E-Mail-Testmodus eingeschaltet (siehe [E-Mail-Konfiguration](../02-core-configuration/email-configuration.md)), geht eine aus dem Feld gesendete Kopie nur an deine Testadresse. Das Feld zeigt „Im Testmodus gesendet – hat den Mieter nicht erreicht“. Eine im Testmodus gesendete Kopie gilt nicht als übergeben: Wenn du den Testmodus ausschaltest, erhält der Mieter trotzdem noch eine echte Kopie. Eine Übergabe im Testmodus hinterlässt eine Notiz im Buchungsverlauf.
 
 ## Das Feld „Übergabe und Rückgabe“
+
+![Der Reiter „Übergabe“ im Feld „Übergabe und Rückgabe“, bevor das Protokoll ausgestellt wird](/img/docs/screens/booking-handover-form.webp)
+
+![Der Reiter „Rückgabe“ mit den Werten bei Übergabe neben den Werten bei Rückgabe](/img/docs/screens/booking-return-tab.webp)
 
 Das Feld **Übergabe und Rückgabe** hat die Tabs **Übergabe** und **Rückgabe**. Es funktioniert, ohne die Buchung erneut zu speichern, und jeder Tab zeigt, wie der Mieter das Protokoll erhält.
 

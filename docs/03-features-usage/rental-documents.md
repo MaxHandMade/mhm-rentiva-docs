@@ -37,6 +37,8 @@ A booking that is not saved yet has no documents. The **Documents** box says "Sa
 
 ## The Documents box
 
+![The Documents box on a booking: prepayment notice, rental agreement, vehicle handover record and the Retention row](/img/docs/screens/booking-documents-box.webp)
+
 The **Documents** box sits in the side column of the booking screen. It shows:
 
 - **Prepayment notice:** each display, with the text version and whether it was shown on the payment page ("Shown on the payment page") or confirmed without the page being verified ("Confirmed; showing it on the page was not verified"). The page is not verified when your theme removes the checkout notice hook.
@@ -61,6 +63,10 @@ Every delivery is recorded: "Sent by e-mail", "Handed over on paper", or the e-m
 When the e-mail test mode is on (see [E-mail configuration](../02-core-configuration/email-configuration.md)), a copy sent from the box goes to your test address only. The box shows "Sent in test mode — it did not reach the renter". A copy sent in test mode does not count as given: when you switch test mode off, the renter still gets a real copy. A handover made in test mode leaves a note in the booking history.
 
 ## The Handover and return box
+
+![The Handover tab of the Handover and return box, before the record is issued](/img/docs/screens/booking-handover-form.webp)
+
+![The Return tab, with the values at handover next to the values at return](/img/docs/screens/booking-return-tab.webp)
 
 The **Handover and return** box has the **Handover** and **Return** tabs. It works without saving the booking again, and each tab shows how the renter will receive the record.
 

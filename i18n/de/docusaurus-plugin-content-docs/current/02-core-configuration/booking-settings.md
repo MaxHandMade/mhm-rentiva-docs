@@ -70,6 +70,8 @@ Was passiert, wenn die Option aktiviert ist:
 
 ## 🧾 Hinweis zur Vorauszahlung {#-prepayment-notice}
 
+![Einstellungen > Buchungsverwaltung: Hinweis zur Vorauszahlung](/img/docs/screens/settings-prepayment-notice.webp)
+
 Teilt dem Kunden vor der Buchung mit, welchen Betrag er als Vorauszahlung akzeptiert. Jede Bestätigung wird mit der Buchung gespeichert. Standardmäßig deaktiviert, damit eine Website, die aktualisiert wird, ihren Checkout unverändert behält. Seit 6.6.0.
 
 - **Hinweis zur Vorauszahlung anzeigen:** Zeigt den Hinweis über der Schaltfläche, die die Buchung im Checkout bestätigt, und auf der Zahlungsseite, wenn eine Buchung später bezahlt wird. Beim Bezahlen des Restbetrags wird er nicht angezeigt.
@@ -81,6 +83,8 @@ Jede Anzeige wird mit der Buchung gespeichert: wo sie angezeigt wurde, der Text,
 ---
 
 ## 🏢 Unternehmensangaben und Buchungsunterlagen
+
+![Einstellungen > Buchungsverwaltung: Unternehmensangaben und Buchungsunterlagen](/img/docs/screens/settings-business-details.webp)
 
 Das Mietunternehmen, wie es in den Buchungsdokumenten genannt wird, und wie lange diese Dokumente aufbewahrt werden. Seit 6.6.0. Alles beginnt leer oder ausgeschaltet, ein Update ändert also nichts, bis du es ausfüllst.
 

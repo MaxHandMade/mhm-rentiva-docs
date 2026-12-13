@@ -37,6 +37,8 @@ Una reserva que aún no se ha guardado no tiene documentos. La caja **Documentos
 
 ## La caja Documentos
 
+![La caja Documentos de una reserva: aviso de pago anticipado, contrato de alquiler, acta de entrega del vehículo y la fila de conservación](/img/docs/screens/booking-documents-box.webp)
+
 La caja **Documentos** está en la columna lateral de la pantalla de la reserva. Muestra:
 
 - **Aviso de pago anticipado:** cada vez que se mostró, con la versión del texto y si se mostró en la página de pago («Mostrado en la página de pago») o se confirmó sin que se verificara que la página lo mostraba («Confirmado; no se verificó que se mostrara en la página»). La página no se verifica cuando tu tema elimina el gancho del aviso del pago.
@@ -61,6 +63,10 @@ Cada entrega queda registrada: «Enviada por correo», «Entregada en papel», o
 Cuando el modo de prueba del correo electrónico está activado (consulta [Configuración del correo electrónico](../02-core-configuration/email-configuration.md)), una copia enviada desde la caja va solo a tu dirección de prueba. La caja muestra «Enviado en modo de prueba: no llegó al arrendatario». Una copia enviada en modo de prueba no cuenta como entregada: cuando desactivas el modo de prueba, el arrendatario sigue recibiendo una copia real. Una entrega hecha en modo de prueba deja una nota en el historial de la reserva.
 
 ## La caja Entrega y devolución
+
+![La pestaña Entrega de la caja Entrega y devolución, antes de emitir el acta](/img/docs/screens/booking-handover-form.webp)
+
+![La pestaña Devolución, con los valores de la entrega junto a los de la devolución](/img/docs/screens/booking-return-tab.webp)
 
 La caja **Entrega y devolución** tiene las pestañas **Entrega** y **Devolución**. Funciona sin volver a guardar la reserva, y cada pestaña muestra cómo recibirá el arrendatario el acta.
 

@@ -70,6 +70,8 @@ Açıkken olanlar:
 
 ## 🧾 Ön ödeme (kapora) bildirimi {#-prepayment-notice}
 
+![Ayarlar > Rezervasyon Yönetimi: Ön ödeme (kapora) bildirimi](/img/docs/screens/settings-prepayment-notice.webp)
+
 Müşteriye, rezervasyonu vermeden önce ön ödemeyi kabul ettiği tutarı bildirir. Her onay rezervasyonla birlikte kaydedilir. Varsayılan olarak kapalıdır; böylece güncelleme yapan site ödeme sayfasını olduğu gibi korur. 6.6.0'dan beri.
 
 - **Ön ödeme bildirimini göster:** Bildirimi ödeme sayfasında rezervasyonu onaylayan düğmenin üstünde ve sonradan ödenen rezervasyonun ödeme sayfasında gösterir. Kalan tutar ödenirken gösterilmez.
@@ -81,6 +83,8 @@ Her gösterim rezervasyona kaydedilir: nerede gösterildiği, metin, tutar, onay
 ---
 
 ## 🏢 İşletme bilgileri ve rezervasyon kayıtları
+
+![Ayarlar > Rezervasyon Yönetimi: İşletme bilgileri ve rezervasyon kayıtları](/img/docs/screens/settings-business-details.webp)
 
 Rezervasyon belgelerinin işletmeyi nasıl andığı ve bu belgelerin ne kadar saklanacağı. 6.6.0'dan beri. Buradaki her şey boş ya da kapalı başlar; siz doldurana kadar güncelleme hiçbir şeyi değiştirmez.
 

@@ -37,6 +37,8 @@ Henüz kaydedilmemiş bir rezervasyonun belgesi yoktur. **Belgeler** kutusu "Ön
 
 ## Belgeler kutusu
 
+![Rezervasyondaki Belgeler kutusu: ön ödeme bildirimi, kiralama sözleşmesi, araç teslim tutanağı ve Saklama satırı](/img/docs/screens/booking-documents-box.webp)
+
 **Belgeler** kutusu rezervasyon ekranının yan sütunundadır. Şunları gösterir:
 
 - **Ön ödeme bildirimi:** her gösterim, metin sürümü ve bildirimin ödeme sayfasında gösterilip gösterilmediği ("Ödeme sayfasında gösterildi") ya da sayfada gösterildiği doğrulanmadan onaylanıp onaylanmadığı ("Onaylandı; sayfada gösterildiği doğrulanamadı"). Temanız ödeme sayfasındaki bildirim kancasını kaldırırsa sayfa doğrulanamaz.
@@ -61,6 +63,10 @@ Her teslim kaydedilir: "E-postayla verildi", "Basılı olarak elden verildi" ya 
 E-posta test modu açıkken ([E-posta Yapılandırması](../02-core-configuration/email-configuration.md) sayfasına bakın) kutudan gönderilen nüsha yalnızca test adresinize gider. Kutu "Test modunda gönderildi — kiracıya ulaşmadı" yazar. Test modunda gönderilen nüsha verilmiş sayılmaz: test modunu kapattığınızda kiracı yine gerçek bir nüsha alır. Test modunda yapılan bir teslim, rezervasyon geçmişine bir not düşer.
 
 ## Teslim ve iade kutusu
+
+![Teslim ve iade kutusunun Teslim sekmesi, tutanak düzenlenmeden önce](/img/docs/screens/booking-handover-form.webp)
+
+![İade sekmesi: teslimdeki değerler iadedeki değerlerin yanında](/img/docs/screens/booking-return-tab.webp)
 
 **Teslim ve iade** kutusunun **Teslim** ve **İade** sekmeleri vardır. Rezervasyonu yeniden kaydetmeden çalışır ve her sekme kiracının tutanağı nasıl alacağını gösterir.
 

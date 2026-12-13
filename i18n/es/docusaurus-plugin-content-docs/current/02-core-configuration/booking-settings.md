@@ -70,6 +70,8 @@ Qué ocurre cuando está activado:
 
 ## 🧾 Aviso de pago anticipado {#-prepayment-notice}
 
+![Ajustes > Gestión de reservas: aviso de pago anticipado](/img/docs/screens/settings-prepayment-notice.webp)
+
 Informa al cliente, antes de hacer la reserva, del importe que acepta pagar por adelantado. Cada confirmación se guarda con la reserva. Está desactivado de forma predeterminada, para que un sitio que se actualiza conserve su pago tal como estaba. Desde la 6.6.0.
 
 - **Mostrar el aviso de pago anticipado:** Muestra el aviso encima del botón que confirma la reserva en el pago y en la página de pago cuando una reserva se paga más tarde. No se muestra cuando se paga el importe restante.
@@ -81,6 +83,8 @@ Cada vez que se muestra se guarda con la reserva: dónde se mostró, el texto, e
 ---
 
 ## 🏢 Datos de la empresa y registros de reservas
+
+![Ajustes > Gestión de reservas: datos de la empresa y registros de reservas](/img/docs/screens/settings-business-details.webp)
 
 La empresa de alquiler tal como la nombran los documentos de reserva, y cuánto tiempo se conservan esos documentos. Desde la 6.6.0. Todo empieza vacío o desactivado, así que la actualización no cambia nada hasta que lo rellenes.
 

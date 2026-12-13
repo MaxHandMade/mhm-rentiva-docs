@@ -70,6 +70,8 @@ What happens when it is on:
 
 ## 🧾 Prepayment Notice
 
+![Settings > Booking Management: Prepayment notice](/img/docs/screens/settings-prepayment-notice.webp)
+
 Tells the customer, before they place a booking, the amount they agree to prepay. Each confirmation is saved with the booking. Off by default, so a site that updates keeps its checkout as it was. Since 6.6.0.
 
 - **Show the prepayment notice:** Shows the notice above the button that confirms the booking at checkout, and on the payment page when a booking is paid later. It is not shown when the remaining amount is paid.
@@ -81,6 +83,8 @@ Every showing is saved with the booking: where it was shown, the text, the amoun
 ---
 
 ## 🏢 Business Details and Booking Records
+
+![Settings > Booking Management: Business details and booking records](/img/docs/screens/settings-business-details.webp)
 
 The rental business as booking documents name it, and how long those documents are kept. Since 6.6.0. Everything here starts empty or off, so updating changes nothing until you fill it in.
 
