@@ -14,7 +14,7 @@ See [Editions — Lite vs Pro](/docs/) for the full split, or get Pro at [wpalem
 :::
 
 :::info Purpose
-This page documents the test processes for Rentiva's asynchronously operating transfer module and the externally exposed webhook endpoints.
+This page documents the test processes for MHM Rentiva's asynchronously operating transfer module and the externally exposed webhook endpoints.
 :::
 
 # 🛰️ Transfer & Webhook Test Model

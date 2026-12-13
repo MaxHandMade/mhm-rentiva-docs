@@ -1,12 +1,12 @@
 ---
 slug: rentiva-pro-v6.7.1-release
-title: "Rentiva Pro 6.7.1 — Eine Profiladresse für freigegebene Anbieter, der Anbieter auf den Fahrzeugkarten und Auszahlungsabrechnungen mit Erstattungen in einer eigenen Zeile"
+title: "MHM Rentiva Pro 6.7.1 — Eine Profiladresse für freigegebene Anbieter, der Anbieter auf den Fahrzeugkarten und Auszahlungsabrechnungen mit Erstattungen in einer eigenen Zeile"
 authors: [maxhandmade]
 tags: [release, rentiva, pro, vendor, payouts, license]
 date: 2026-12-02T12:30
 ---
 
-6.7.1 ist ein kleines Update für den Anbieter-Marktplatz. Ein Anbieter, den du freigibst, erhält jetzt seine Profiladresse, sodass seine Karte im Verzeichnis auf seine Seite verlinkt, und ein freigegebener Anbieter behält die Anbieterrolle, wenn du sein Benutzerprofil speicherst. Mietfahrzeugkarten zeigen den Anbieter, und die Auszahlungsabrechnung führt Erstattungen an Kunden in einer eigenen Zeile auf. **Aktualisiere zuerst Rentiva (Lite) auf 6.5.1 und danach Pro:** Neben einer älteren Lite-Version schaltet sich Pro 6.7.1 mit einem Hinweis selbst ab. Pro führt bei diesem Update keinen Datenbankschritt aus. Lizenzierte Websites sehen unter Rentiva Pro auf dem Plugins-Bildschirm die Zeile „6.7.1 ist verfügbar“; lade das ZIP aus deinem Konto bei wpalemi.com herunter und lade es hoch.
+6.7.1 ist ein kleines Update für den Anbieter-Marktplatz. Ein Anbieter, den du freigibst, erhält jetzt seine Profiladresse, sodass seine Karte im Verzeichnis auf seine Seite verlinkt, und ein freigegebener Anbieter behält die Anbieterrolle, wenn du sein Benutzerprofil speicherst. Mietfahrzeugkarten zeigen den Anbieter, und die Auszahlungsabrechnung führt Erstattungen an Kunden in einer eigenen Zeile auf. **Aktualisiere zuerst MHM Rentiva (Lite) auf 6.5.1 und danach Pro:** Neben einer älteren Lite-Version schaltet sich Pro 6.7.1 mit einem Hinweis selbst ab. Pro führt bei diesem Update keinen Datenbankschritt aus. Lizenzierte Websites sehen unter MHM Rentiva Pro auf dem Plugins-Bildschirm die Zeile „6.7.1 ist verfügbar“; lade das ZIP aus deinem Konto bei wpalemi.com herunter und lade es hoch.
 
 <!--truncate-->
 

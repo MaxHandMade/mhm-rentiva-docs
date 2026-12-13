@@ -71,7 +71,7 @@ In **Trust score > Score and penalty history** a charged penalty has **Appeal th
 
 ### List page
 
-**Rentiva > Vendor Reports** opens a paginated list filtered by status (default: `open`) and context. Columns:
+**MHM Rentiva > Vendor Reports** opens a paginated list filtered by status (default: `open`) and context. Columns:
 
 - Report ID
 - Vendor name + ID

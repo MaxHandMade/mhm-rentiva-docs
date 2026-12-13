@@ -32,7 +32,7 @@ Die folgenden Themen sind nach den Szenarien gegliedert, die in Support-Anfragen
 ## 💳 2. Zahlung & WooCommerce-Integration
 
 ### Die Zahlung war erfolgreich, aber der Buchungsstatus hat sich nicht geändert?
-- **Grund:** Das WooCommerce-Webhook- oder IPN-Signal (Instant Payment Notification) erreicht Rentiva nicht.
+- **Grund:** Das WooCommerce-Webhook- oder IPN-Signal (Instant Payment Notification) erreicht MHM Rentiva nicht.
 - **Lösung:**
     1. Prüfe die Fehlerprotokolle unter WooCommerce > Status > Logs.
     2. Verwende `Order > Actions > Re-send Payment Notification` zum manuellen Auslösen.
@@ -65,16 +65,16 @@ Die folgenden Themen sind nach den Szenarien gegliedert, die in Support-Anfragen
 ### Änderungen werden im Frontend nicht angezeigt?
 - **Grund:** Aggressives Seiten-Caching (WP Rocket, LiteSpeed usw.) oder der Browser-Cache.
 - **Lösung:**
-    1. Führe in den Rentiva-Einstellungen einen „Cache Flush“ durch.
+    1. Führe in den MHM Rentiva-Einstellungen einen „Cache Flush“ durch.
     2. Versuche, in Shortcodes den Parameter `cache="false"` zu verwenden.
 
 ### Auf einer Polylang- oder WPML-Website sehen Besucher Namen in einer anderen Sprache?
-- **Seit 6.4.0:** Die Verfügbarkeitsmeldung auf der Fahrzeugseite sowie die Namen für Kraftstoff, Getriebe und Kategorie in der Such-Seitenleiste erscheinen in der jeweiligen Sprache des Besuchers. Die gemeinsam genutzten Caches von Rentiva enthalten keinen Text; Kategorienamen werden aus den Begriffen deines Übersetzungs-Plugins gelesen.
+- **Seit 6.4.0:** Die Verfügbarkeitsmeldung auf der Fahrzeugseite sowie die Namen für Kraftstoff, Getriebe und Kategorie in der Such-Seitenleiste erscheinen in der jeweiligen Sprache des Besuchers. Die gemeinsam genutzten Caches von MHM Rentiva enthalten keinen Text; Kategorienamen werden aus den Begriffen deines Übersetzungs-Plugins gelesen.
 - **Lösung, falls eine Sprache weiterhin falsche Namen anzeigt:** Übersetze die Fahrzeugkategorien in deinem Übersetzungs-Plugin und leere deinen Seiten-Cache.
 
 ### Karten- oder Standortdienste funktionieren nicht?
 - **Grund:** Ungültiger Google-Maps-API-Schlüssel oder eingeschränkter HTTP-Referer.
-- **Lösung:** Teste den Schlüssel unter Rentiva > Einstellungen > Tab „API“.
+- **Lösung:** Teste den Schlüssel unter MHM Rentiva > Einstellungen > Tab „API“.
 
 ---
 

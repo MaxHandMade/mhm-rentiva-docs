@@ -16,7 +16,7 @@ Diese Seite beschreibt das Modul „Kontozahlungen“ als Standardreferenz und d
 - Funktionen
 - Hinweise für Entwickler
 
-Das Modul „Kontozahlungen“ dient dazu, den Zahlungsverlauf des **Kontos** auf der Rentiva-Plattform zu verwalten und Besuchern anzuzeigen.
+Das Modul „Kontozahlungen“ dient dazu, den Zahlungsverlauf des **Kontos** auf der MHM Rentiva-Plattform zu verwalten und Besuchern anzuzeigen.
 
 ## Verwendung
 
@@ -41,7 +41,7 @@ Im Shortcode stehen die folgenden Parameter zur Verfügung:
 | `limit` | `20` | Maximale Anzahl der angezeigten Einträge. |
 | `hide_nav` | `false` | Sichtbarkeitsschalter. `1` (an) oder `0` (aus). |
 
-Die Option **Navigation ausblenden** wird in den Editoren nicht mehr angeboten. Bei aktivem WooCommerce (Rentiva setzt es voraus) hatte sie nie eine Wirkung, daher sehen Seiten, die sie noch enthalten, unverändert aus.
+Die Option **Navigation ausblenden** wird in den Editoren nicht mehr angeboten. Bei aktivem WooCommerce (MHM Rentiva setzt es voraus) hatte sie nie eine Wirkung, daher sehen Seiten, die sie noch enthalten, unverändert aus.
 
 Eine Zahlung außerhalb von WooCommerce zeigt **Offline-Zahlung** als Zahlungsart; die Buchungs-E-Mails verwenden dieselbe Bezeichnung.
 

@@ -1,6 +1,6 @@
 ---
 slug: rentiva-pro-v6.1.0-release
-title: "Rentiva Pro 6.1.0 — Eine Löschschaltfläche, die nur ein Kunde drücken kann"
+title: "MHM Rentiva Pro 6.1.0 — Eine Löschschaltfläche, die nur ein Kunde drücken kann"
 authors: [maxhandmade]
 tags: [release, rentiva, pro, privacy, gdpr, security, money]
 date: 2026-09-08T02:00

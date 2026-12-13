@@ -1,12 +1,12 @@
 ---
 slug: rentiva-pro-v6.5.0-release
-title: "Rentiva Pro 6.5.0 — Komisyon doğru bayiye yazılıyor, gizlilik talepleri e-postayla, çalışan bayi sözleşmesi ve site saat dilimine göre raporlar"
+title: "MHM Rentiva Pro 6.5.0 — Komisyon doğru bayiye yazılıyor, gizlilik talepleri e-postayla, çalışan bayi sözleşmesi ve site saat dilimine göre raporlar"
 authors: [maxhandmade]
 tags: [release, rentiva, pro, vendor, privacy, security]
 date: 2026-11-18T22:30
 ---
 
-6.5.0 bayi parasının, iptallerin ve kişisel verilerin ele alınışını düzeltiyor. Komisyon artık rezervasyon yapılan aracın sahibi olan bayiye yazılıyor; önceden rezervasyonu yapan müşteriye yazılabiliyordu. İade yalnızca gerçekten yazılmış bir komisyonu geri alıyor. İletiler, bayi verileri ve onay kayıtları WordPress gizlilik araçlarında görünüyor; Hesabım'daki "Veri Dışa Aktarma Talebi" ve "Veri Silme Talebi" düğmeleri e-postayla onaylanan bir gizlilik talebi başlatıyor. "Bayi sözleşmesini zorunlu kıl" açıldığında artık her zaman bir sözleşme gösteriliyor; metin boşsa hazır bir şablon çıkıyor. Raporlar ve bayi analizleri site saat dilimini izliyor. **Pro 6.5.0, WordPress 7.0 ve üstünü ile Rentiva (Lite) 6.4.0 ve üstünü gerektiriyor: önce Lite'ı, sonra Pro'yu güncelleyin.**
+6.5.0 bayi parasının, iptallerin ve kişisel verilerin ele alınışını düzeltiyor. Komisyon artık rezervasyon yapılan aracın sahibi olan bayiye yazılıyor; önceden rezervasyonu yapan müşteriye yazılabiliyordu. İade yalnızca gerçekten yazılmış bir komisyonu geri alıyor. İletiler, bayi verileri ve onay kayıtları WordPress gizlilik araçlarında görünüyor; Hesabım'daki "Veri Dışa Aktarma Talebi" ve "Veri Silme Talebi" düğmeleri e-postayla onaylanan bir gizlilik talebi başlatıyor. "Bayi sözleşmesini zorunlu kıl" açıldığında artık her zaman bir sözleşme gösteriliyor; metin boşsa hazır bir şablon çıkıyor. Raporlar ve bayi analizleri site saat dilimini izliyor. **Pro 6.5.0, WordPress 7.0 ve üstünü ile MHM Rentiva (Lite) 6.4.0 ve üstünü gerektiriyor: önce Lite'ı, sonra Pro'yu güncelleyin.**
 
 <!--truncate-->
 
@@ -50,12 +50,12 @@ Müşteri ve Rezervasyon raporlarındaki rezervasyon tarihleri ve CSV dışa akt
 - **Araç düzenleme ekranı.** Pro kutularını yeni tasarımın sırasıyla, Lite'ın yan kutularından sonra gösteriyor (kutuları kendiniz düzenlemediyseniz) ve her birinde "Pro" etiketi var. Yaşam döngüsü kutusu durumu renkli bir rozet olarak gösteriyor, 10 gün ya da daha az kaldığında uyarı veriyor ve renkleri beyaz üstünde okunuyor. Belgeler ve Transfer kutuları aynı stilleri kullanıyor, "yalnız kiralama" transfer alanlarını kayarak değil hemen gizliyor.
 - **Yalnızca transfer için sunulan bir aracın kartında** artık karşılaştır düğmesi yok; karşılaştırma yalnızca kiralanabilen araçları tutuyor.
 - **Lite 6.4.0 ile uyumlu.** Pro, Lite 6.4.0'daki yenilenen rezervasyon formu, Hesabım, karşılaştırma, takvim, iletişim ve yorumlarla uyumlu çalışıyor. Transfer ek hizmet penceresi site para birimi simgesini kendisi gösteriyor, bayi rezervasyonları sayfası kendi stillerini yüklüyor. Konumlar değiştiğinde ya da transfer içe aktarıldığında önbellekteki konum listesi yenileniyor.
-- **Lisans hatırlatması.** Son 14 gündeki hatırlatma bitiş tarihini yazıyor, lisans sayfasına bağlantı veriyor ve "3 gün sonra hatırlat" seçeneği sunuyor; her yönetici sayfası yerine Rentiva ekranlarında, Eklentiler'de ve WordPress panosunda çıkıyor.
+- **Lisans hatırlatması.** Son 14 gündeki hatırlatma bitiş tarihini yazıyor, lisans sayfasına bağlantı veriyor ve "3 gün sonra hatırlat" seçeneği sunuyor; her yönetici sayfası yerine MHM Rentiva ekranlarında, Eklentiler'de ve WordPress panosunda çıkıyor.
 - **Türkçe:** "Details" her yerde Lite'taki gibi "Ayrıntı"; bayi dizininin süzgeç paneli başlığı "Filtre", bayi hesap dökümünün uygula düğmesi "Filtrele".
 
 ## Güncellemeden sonra neye bakmalı
 
-- **Güncelleme sırası:** önce Rentiva (Lite) 6.4.0, sonra Pro 6.5.0. İkisi de WordPress 7.0 ve üstünü gerektiriyor (önceden 6.7).
+- **Güncelleme sırası:** önce MHM Rentiva (Lite) 6.4.0, sonra Pro 6.5.0. İkisi de WordPress 7.0 ve üstünü gerektiriyor (önceden 6.7).
 - **Komisyon:** bu güncellemeden önce yazılmış satırlar düzeltilmez; geçmiş bayi kazançlarına bunu aklınızda tutarak bakın.
 - **Bayi sözleşmesi:** "Bayi sözleşmesini zorunlu kıl" açıksa, özellikle metniniz boştuysa, başvuranların artık gördüğü metni okuyun.
 - **Gizlilik talepleri:** müşterilerinize Hesabım düğmelerinin artık bir onay e-postası gönderdiğini söyleyin.
@@ -63,4 +63,4 @@ Müşteri ve Rezervasyon raporlarındaki rezervasyon tarihleri ve CSV dışa akt
 
 ---
 
-**Nereden alınır.** Pro 6.5.0, daha önce olduğu gibi lisans sahipleri için wpalemi.com üzerinden sunuluyor. Önce [Rentiva'yı 6.4.0'a](/blog/rentiva-v6.4.0-release) güncelleyin. Tam sürüm notu eklentiyle birlikte iki dilde geliyor.
+**Nereden alınır.** Pro 6.5.0, daha önce olduğu gibi lisans sahipleri için wpalemi.com üzerinden sunuluyor. Önce [MHM Rentiva'yı 6.4.0'a](/blog/rentiva-v6.4.0-release) güncelleyin. Tam sürüm notu eklentiyle birlikte iki dilde geliyor.

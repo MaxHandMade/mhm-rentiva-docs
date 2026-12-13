@@ -8,12 +8,12 @@ sidebar_position: 4
 ![Version](https://img.shields.io/github/v/release/MaxHandMade/mhm-rentiva?style=flat-square&label=version&color=blue) ![Docs](https://img.shields.io/badge/docs-premium_standard-0f766e?style=flat-square) ![Updated](https://img.shields.io/github/release-date/MaxHandMade/mhm-rentiva?style=flat-square&label=last%20updated&color=orange)
 
 :::info Amaç
-Bu sayfa, Rentiva yönetim panelindeki tüm tabloların temelini oluşturan `AbstractListTable` sınıfını ve veri listeleme standartlarını açıklar.
+Bu sayfa, MHM Rentiva yönetim panelindeki tüm tabloların temelini oluşturan `AbstractListTable` sınıfını ve veri listeleme standartlarını açıklar.
 :::
 
 # 📋 Liste Tablo Standartları
 
-Rentiva, WordPress'in yerleşik `WP_List_Table` sınıfını modernize eden ve kod tekrarını önleyen bir **Abstract (Soyut)** katman kullanır.
+MHM Rentiva, WordPress'in yerleşik `WP_List_Table` sınıfını modernize eden ve kod tekrarını önleyen bir **Abstract (Soyut)** katman kullanır.
 
 ---
 

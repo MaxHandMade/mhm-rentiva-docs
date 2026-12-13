@@ -19,7 +19,7 @@ This page provides a technical explanation of the vendor onboarding process — 
 
 # 🚀 Vendor Onboarding Process
 
-The Rentiva onboarding module uses a **two-stage approval mechanism** to guarantee a controlled Marketplace structure.
+The MHM Rentiva onboarding module uses a **two-stage approval mechanism** to guarantee a controlled Marketplace structure.
 
 ---
 

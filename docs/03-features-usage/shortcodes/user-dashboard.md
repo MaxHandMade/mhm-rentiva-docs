@@ -1,6 +1,6 @@
 ---
 title: Master account dashboard (retired)
-description: The customer dashboard shortcode, block and Elementor widget were retired in Rentiva 6.2.0; customers use the My Account page.
+description: The customer dashboard shortcode, block and Elementor widget were retired in MHM Rentiva 6.2.0; customers use the My Account page.
 sidebar_position: 13
 ---
 ![Version](https://img.shields.io/github/v/release/MaxHandMade/mhm-rentiva?style=flat-square&label=version&color=blue) ![Docs](https://img.shields.io/badge/docs-premium_standard-0f766e?style=flat-square) ![Updated](https://img.shields.io/github/release-date/MaxHandMade/mhm-rentiva?style=flat-square&label=last%20updated&color=orange)
@@ -24,7 +24,7 @@ The shortcode is still registered, so a page that contains it does not break:
 [rentiva_user_dashboard]
 ```
 
-Since Rentiva 6.2.0 the shortcode, the **Master Account Dashboard** block and the Elementor widget no longer render a dashboard:
+Since MHM Rentiva 6.2.0 the shortcode, the **Master Account Dashboard** block and the Elementor widget no longer render a dashboard:
 
 | Who views the page | What they see |
 | :--- | :--- |

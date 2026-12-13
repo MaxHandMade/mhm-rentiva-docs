@@ -8,21 +8,21 @@ sidebar_position: 5
 ![Version](https://img.shields.io/github/v/release/MaxHandMade/mhm-rentiva?style=flat-square&label=version&color=blue) ![Docs](https://img.shields.io/badge/docs-premium_standard-0f766e?style=flat-square) ![Updated](https://img.shields.io/github/release-date/MaxHandMade/mhm-rentiva?style=flat-square&label=last%20updated&color=orange)
 
 :::info Amaç
-Bu sayfa, Rentiva'nın ödeme ayarları mimarisini ve `PaymentSettings` sınıfının ödeme geçitlerini (Gateways) yönetmek yerine **WooCommerce** ile nasıl köprü kurduğunu açıklar.
+Bu sayfa, MHM Rentiva'nın ödeme ayarları mimarisini ve `PaymentSettings` sınıfının ödeme geçitlerini (Gateways) yönetmek yerine **WooCommerce** ile nasıl köprü kurduğunu açıklar.
 :::
 
 # 💳 PaymentSettings Sınıfı
 
-Rentiva, ödeme güvenliği ve esneklik için "Tekerleği Yeniden İcat Etme" prensibini izleyerek tüm ödeme işlemlerini **WooCommerce** katmanına delege eder. `PaymentSettings`, bu entegrasyonun sağlık durumunu yöneten bir kontrol merkezidir.
+MHM Rentiva, ödeme güvenliği ve esneklik için "Tekerleği Yeniden İcat Etme" prensibini izleyerek tüm ödeme işlemlerini **WooCommerce** katmanına delege eder. `PaymentSettings`, bu entegrasyonun sağlık durumunu yöneten bir kontrol merkezidir.
 
 ---
 
 ## 🏗️ Mimari Strateji: Delegasyon
 
-Rentiva çekirdeği (Core), doğrudan kredi kartı veya banka verisi işlemez. Bunun yerine:
+MHM Rentiva çekirdeği (Core), doğrudan kredi kartı veya banka verisi işlemez. Bunun yerine:
 1.  **Frontend:** Rezervasyon formu tamamlandığında bir WooCommerce siparişi oluşturulur.
 2.  **PaymentSettings:** Bu sınıf, WooCommerce'in aktif olup olmadığını denetler ve yöneticiyi WC ayarlarında doğru yere yönlendirir.
-3.  **Hukuksal Uyumluluk:** Ödeme verileri WC standartlarında saklanır, Rentiva sadece işlem ID'sini referans alır.
+3.  **Hukuksal Uyumluluk:** Ödeme verileri WC standartlarında saklanır, MHM Rentiva sadece işlem ID'sini referans alır.
 
 ---
 
@@ -43,7 +43,7 @@ if ( class_exists( 'WooCommerce' ) ) {
 
 ## 🔗 Kayıt ve Settings API
 
-`PaymentSettings`, Rentiva'nın merkezi ayar sayfasında (`SettingsCore::PAGE`) bir bölüm (Section) olarak kaydedilir.
+`PaymentSettings`, MHM Rentiva'nın merkezi ayar sayfasında (`SettingsCore::PAGE`) bir bölüm (Section) olarak kaydedilir.
 
 -   **Section ID:** `mhmrentiva_general_payment_section`
 -   **Hook:** `admin_init` (Merkezi `SettingsManager` üzerinden).
@@ -61,7 +61,7 @@ if ( class_exists( 'WooCommerce' ) ) {
 | `MaintenanceSettings` | Ödeme sayfalarındaki Rate Limit ve Güvenlik kuralları. |
 
 ## Bölüm Sonu Özeti
-- Rentiva ödeme geçidi yönetmez; **WooCommerce**'i bir motor olarak kullanır.
+- MHM Rentiva ödeme geçidi yönetmez; **WooCommerce**'i bir motor olarak kullanır.
 - `PaymentSettings`, bu köprünün ayarlarını ve bağlantı durumunu görselleştirir.
 - Geçit (Gateway) bazlı ayarlar (Iyzico, Stripe vb.) her zaman WC üzerinden yapılır.
 

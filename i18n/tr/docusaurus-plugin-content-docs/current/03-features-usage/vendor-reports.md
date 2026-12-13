@@ -71,7 +71,7 @@ Varsayılan olarak ilanı geri çekmek güven puanına mal olur ve deftere bir c
 
 ### Liste sayfası
 
-**Rentiva > Bayi Raporları** durum (varsayılan: `open`) ve bağlam ile filtrelenmiş sayfalı liste açar. Sütunlar:
+**MHM Rentiva > Bayi Raporları** durum (varsayılan: `open`) ve bağlam ile filtrelenmiş sayfalı liste açar. Sütunlar:
 
 - Rapor ID
 - Bayi adı + ID

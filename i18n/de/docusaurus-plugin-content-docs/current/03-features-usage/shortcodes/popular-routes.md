@@ -249,7 +249,7 @@ Das Abfrageergebnis wird 1 Stunde lang als Transient zwischengespeichert. Ein Au
 
 ## Verhalten in Lite vs. Pro
 
-VIP-Transfer und damit auch dieser Shortcode sind Teil von Rentiva Pro und werden mit jeder aktiven Pro-Lizenz freigeschaltet. Es gibt kein Routenkontingent: Der Admin kann beliebig viele Routen definieren, und der Bereich gibt so viele Karten aus, wie das Attribut `limit` verlangt (Standard 6, maximal 50). Ohne aktive Pro-Lizenz gibt das Tag nichts aus.
+VIP-Transfer und damit auch dieser Shortcode sind Teil von MHM Rentiva Pro und werden mit jeder aktiven Pro-Lizenz freigeschaltet. Es gibt kein Routenkontingent: Der Admin kann beliebig viele Routen definieren, und der Bereich gibt so viele Karten aus, wie das Attribut `limit` verlangt (Standard 6, maximal 50). Ohne aktive Pro-Lizenz gibt das Tag nichts aus.
 
 ## Leerer Zustand
 

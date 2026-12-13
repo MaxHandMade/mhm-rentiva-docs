@@ -1,6 +1,6 @@
 ---
 slug: rentiva-pro-v6.0.0-release
-title: "Rentiva Pro 6.0.0 — Her şey tutarlı adlandırıldı ve askıya alma artık gerçekten askıya alıyor"
+title: "MHM Rentiva Pro 6.0.0 — Her şey tutarlı adlandırıldı ve askıya alma artık gerçekten askıya alıyor"
 authors: [maxhandmade]
 tags: [release, rentiva, pro, vendors, security, breaking]
 date: 2026-08-29T05:00

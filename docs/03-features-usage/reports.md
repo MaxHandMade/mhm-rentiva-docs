@@ -12,10 +12,10 @@ Lite edition on WordPress.org and requires Pro installed alongside Lite plus a v
 See [Editions — Lite vs Pro](/docs/) for the full split, or get Pro at [wpalemi.com/rentiva](https://wpalemi.com/rentiva/).
 :::
 
-Reports turns your bookings into figures and charts. Open it from **Rentiva > Reports**. It has five tabs (Overview, Revenue, Bookings, Vehicles, Customers) and one **Period** control that applies to all of them.
+Reports turns your bookings into figures and charts. Open it from **MHM Rentiva > Reports**. It has five tabs (Overview, Revenue, Bookings, Vehicles, Customers) and one **Period** control that applies to all of them.
 
 :::caution Lite / Pro Difference
-The **Reports** screen comes with Rentiva Pro and opens when your license includes the advanced reports feature. Lite has no Reports screen; the Lite dashboard has its own stat cards, revenue chart and upcoming operations.
+The **Reports** screen comes with MHM Rentiva Pro and opens when your license includes the advanced reports feature. Lite has no Reports screen; the Lite dashboard has its own stat cards, revenue chart and upcoming operations.
 :::
 
 :::info Figures can differ from 6.6.0

@@ -19,7 +19,7 @@ Este documento describe las capacidades técnicas y el flujo operativo de la cla
 
 # 🧾 Tabla de lista de pagos al proveedor
 
-`PayoutListTable` es el componente principal de interfaz de administración de la capa de gobernanza financiera de Rentiva. Construido sobre la clase `WP_List_Table`, presenta datos financieros complejos en un formato legible y sobre el que se puede actuar.
+`PayoutListTable` es el componente principal de interfaz de administración de la capa de gobernanza financiera de MHM Rentiva. Construido sobre la clase `WP_List_Table`, presenta datos financieros complejos en un formato legible y sobre el que se puede actuar.
 
 ---
 

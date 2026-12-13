@@ -1,12 +1,12 @@
 ---
 slug: rentiva-pro-v6.2.0-release
-title: "Rentiva Pro 6.2.0: un panel propio para los vendedores, una sola moneda en el libro contable y reembolsos que revierten la comisión exactamente"
+title: "MHM Rentiva Pro 6.2.0: un panel propio para los vendedores, una sola moneda en el libro contable y reembolsos que revierten la comisión exactamente"
 authors: [maxhandmade]
 tags: [release, rentiva, pro, vendor, payouts, money, security]
 date: 2026-09-17T06:30
 ---
 
-Los vendedores tienen un panel propio, y el dinero que hay detrás pasa a una base común: una sola moneda en el libro contable y reembolsos que retiran exactamente la comisión que se abonó. **Actualiza primero MHM Rentiva a la 6.1.5 y después Pro.** Si Pro encuentra una versión anterior de Rentiva, se desactiva a sí mismo con un aviso y no crea nada.
+Los vendedores tienen un panel propio, y el dinero que hay detrás pasa a una base común: una sola moneda en el libro contable y reembolsos que retiran exactamente la comisión que se abonó. **Actualiza primero MHM Rentiva a la 6.1.5 y después Pro.** Si Pro encuentra una versión anterior de MHM Rentiva, se desactiva a sí mismo con un aviso y no crea nada.
 
 <!--truncate-->
 
@@ -20,7 +20,7 @@ Pro crea automáticamente una página **Panel del vendedor**, en la dirección `
 
 ## Una sola moneda en el libro contable
 
-El libro contable de vendedores registra ahora cada importe en **la moneda base de la tienda**, con la precisión decimal propia de la tienda, incluso cuando un visitante ha pagado en otra moneda mediante Currency Switcher. La comisión de un pedido así se convierte con **el tipo de cambio registrado en ese pedido**, y por eso esta versión necesita Rentiva 6.1.5: la 6.1.5 evita que la limpieza de la base de datos de Rentiva elimine precisamente ese tipo registrado.
+El libro contable de vendedores registra ahora cada importe en **la moneda base de la tienda**, con la precisión decimal propia de la tienda, incluso cuando un visitante ha pagado en otra moneda mediante Currency Switcher. La comisión de un pedido así se convierte con **el tipo de cambio registrado en ese pedido**, y por eso esta versión necesita MHM Rentiva 6.1.5: la 6.1.5 evita que la limpieza de la base de datos de MHM Rentiva elimine precisamente ese tipo registrado.
 
 Los saldos y los totales cuentan solo importes en la moneda base. Un saldo que un vendedor aún tenga en otra moneda se indica por separado en la tarjeta de saldo disponible, en lugar de sumarse sin avisar. Las columnas de importes del libro contable se amplían a cuatro decimales mediante una actualización única de la base de datos; el hash de auditoría de cada fila existente del libro contable no cambia.
 
@@ -36,7 +36,7 @@ Los pagos al proveedor aprobados desde la pantalla de pagos se registraban con u
 
 - **Seguridad.** Con las tarifas de publicación activadas, una solicitud de renovación o de nueva publicación metía el anuncio en el carrito del vendedor solicitante **antes de comprobar que el anuncio era suyo**: un vendedor activo podía renovar o volver a publicar el anuncio de otro vendedor. Ahora se comprueba primero la propiedad.
 - Con las tarifas de publicación activadas, una renovación o nueva publicación de pago también cobraba la tarifa **antes** de comprobar si el anuncio podía renovarse o volver a publicarse: una renovación fuera de su periodo de gracia se pagaba y el anuncio seguía caducado, y una nueva publicación se saltaba su periodo de espera. Ahora las reglas se comprueban antes del pago y de nuevo cuando el pago se completa.
-- En un sitio en el que Rentiva se activó antes que Pro (el único orden que Pro permite), las tablas propias de Pro (libro contable de vendedores, auditoría de pagos, registro de claves, política de comisiones, informes de vendedores y las tablas de transferencias) nunca se creaban, así que **la comisión no se registraba y nada indicaba por qué**. Ahora Pro crea cualquier tabla que falte en la siguiente carga de una página de administración y sigue reintentándolo hasta que existan todas.
+- En un sitio en el que MHM Rentiva se activó antes que Pro (el único orden que Pro permite), las tablas propias de Pro (libro contable de vendedores, auditoría de pagos, registro de claves, política de comisiones, informes de vendedores y las tablas de transferencias) nunca se creaban, así que **la comisión no se registraba y nada indicaba por qué**. Ahora Pro crea cualquier tabla que falte en la siguiente carga de una página de administración y sigue reintentándolo hasta que existan todas.
 - La comprobación de integridad del libro contable escribía su resultado dentro de su propia transacción de solo lectura, por lo que una discrepancia detectada nunca se guardaba. Ahora se guarda.
 
 ## También en esta versión
@@ -45,4 +45,4 @@ Las fechas del libro contable se muestran en la zona horaria de tu sitio en luga
 
 ---
 
-**Dónde conseguirlo.** Pro 6.2.0 está publicado en GitHub como `v6.2.0` y se distribuye a través de la descarga de Rentiva Pro en wpalemi.com. Actualiza primero [Rentiva a la 6.1.5](/blog/rentiva-v6.1.5-release). El registro de cambios completo se incluye con el plugin en ambos idiomas.
+**Dónde conseguirlo.** Pro 6.2.0 está publicado en GitHub como `v6.2.0` y se distribuye a través de la descarga de MHM Rentiva Pro en wpalemi.com. Actualiza primero [MHM Rentiva a la 6.1.5](/blog/rentiva-v6.1.5-release). El registro de cambios completo se incluye con el plugin en ambos idiomas.

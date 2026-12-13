@@ -23,8 +23,8 @@
   "Powerful Booking Infrastructure": {
     "message": "Leistungsstarke Buchungsinfrastruktur"
   },
-  "The Rentiva dashboard showing total bookings, booking value, a seven-day chart, booking statuses and payments": {
-    "message": "Das Rentiva-Dashboard mit Gesamtbuchungen, Buchungswert, Sieben-Tage-Diagramm, Buchungsstatus und Zahlungen"
+  "The MHM Rentiva dashboard showing total bookings, booking value, a seven-day chart, booking statuses and payments": {
+    "message": "Das MHM Rentiva-Dashboard mit Gesamtbuchungen, Buchungswert, Sieben-Tage-Diagramm, Buchungsstatus und Zahlungen"
   },
   "The dashboard tracks bookings, booking value and payments together — a seven-day chart, status breakdown, pending payments and held deposits — while checkout and payment run through WooCommerce.": {
     "message": "Das Dashboard erfasst Buchungen, Buchungswert und Zahlungen gemeinsam – mit Sieben-Tage-Diagramm, Statusübersicht, ausstehenden Zahlungen und vereinnahmten Anzahlungen –, während Checkout und Zahlung über WooCommerce laufen."

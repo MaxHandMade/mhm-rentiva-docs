@@ -16,7 +16,7 @@ This page describes the Experimental POC Shortcode module as a standard referenc
 - Features
 - Developer Notes
 
-The Experimental POC Shortcode module is designed to manage and present **support** processes to visitors on the Rentiva platform.
+The Experimental POC Shortcode module is designed to manage and present **support** processes to visitors on the MHM Rentiva platform.
 
 ## Usage
 

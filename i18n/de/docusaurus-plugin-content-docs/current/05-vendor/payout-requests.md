@@ -13,10 +13,10 @@ Lite-Edition auf WordPress.org und setzt voraus, dass Pro zusätzlich zu Lite in
 Die vollständige Aufteilung findest du unter [Editionen — Lite vs. Pro](/docs/), Pro erhältst du unter [wpalemi.com/rentiva](https://wpalemi.com/rentiva/).
 :::
 
-Wenn der Anbieter-Marktplatz aktiv ist, verwaltest du die Auszahlung der Einnahmen an die Anbieter auf dem Bildschirm **Rentiva > Auszahlungsanfragen**.
+Wenn der Anbieter-Marktplatz aktiv ist, verwaltest du die Auszahlung der Einnahmen an die Anbieter auf dem Bildschirm **MHM Rentiva > Auszahlungsanfragen**.
 
-:::info Rentiva bewegt kein Geld
-Du sendest die Zahlung von deiner eigenen Bank an die IBAN, die in der Anfrage angezeigt wird. Wenn du eine Anfrage in Rentiva genehmigst, wird nur festgehalten, dass du bezahlt hast: Der Anbieter erhält den Beleg per E-Mail und der Betrag wird von seinem Guthaben abgezogen.
+:::info MHM Rentiva bewegt kein Geld
+Du sendest die Zahlung von deiner eigenen Bank an die IBAN, die in der Anfrage angezeigt wird. Wenn du eine Anfrage in MHM Rentiva genehmigst, wird nur festgehalten, dass du bezahlt hast: Der Anbieter erhält den Beleg per E-Mail und der Betrag wird von seinem Guthaben abgezogen.
 :::
 
 ---

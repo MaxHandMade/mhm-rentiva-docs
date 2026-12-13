@@ -53,7 +53,7 @@ Se muestra una lista de comprobación final con el estado de cada paso.
 - Usa **Abrir ajustes**, **Revisar páginas de shortcodes** o **Enviar correo electrónico de prueba** para una última comprobación y, después, **Completar configuración** (o **Ir al escritorio**).
 
 :::info Licencia
-El asistente no tiene ningún paso de licencia. Si usas Rentiva Pro, activa tu clave desde la página **Licencia**.
+El asistente no tiene ningún paso de licencia. Si usas MHM Rentiva Pro, activa tu clave desde la página **Licencia**.
 :::
 
 ---

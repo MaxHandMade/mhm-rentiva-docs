@@ -249,7 +249,7 @@ Sorgu sonucu 1 saat boyunca transient-cache'lenir. `TransferRouteProvider::clear
 
 ## Lite ve Pro davranışı
 
-VIP Transfer ve onunla birlikte bu kısa kod Rentiva Pro ile gelir; herhangi bir etkin Pro lisansıyla açılır. Rota kotası yoktur: yönetici istediği kadar rota tanımlayabilir, bölüm de `limit` özniteliğinin istediği kadar kart gösterir (varsayılan 6, en çok 50). Etkin Pro lisansı yoksa etiket hiçbir şey göstermez.
+VIP Transfer ve onunla birlikte bu kısa kod MHM Rentiva Pro ile gelir; herhangi bir etkin Pro lisansıyla açılır. Rota kotası yoktur: yönetici istediği kadar rota tanımlayabilir, bölüm de `limit` özniteliğinin istediği kadar kart gösterir (varsayılan 6, en çok 50). Etkin Pro lisansı yoksa etiket hiçbir şey göstermez.
 
 ## Boş durum
 

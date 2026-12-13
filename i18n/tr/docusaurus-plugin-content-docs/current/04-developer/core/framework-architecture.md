@@ -19,7 +19,7 @@ MHM Rentiva, sadece bir araç kiralama eklentisi değil; otomobil, bisiklet, tek
 
 Lite'ta lisans katmanı yoktur. Eski `MHMRentiva\Admin\Licensing\Mode` sınıfı 5.2.0'da Lite'tan kaldırıldı, onunla birlikte bütün kapasite sınırları da gitti: Lite'ta **araç, rezervasyon, müşteri, galeri ya da ek hizmet sınırı yoktur**.
 
-Lisanslama yalnız Rentiva Pro eklentisinde yaşar. Pro, her modülünü kaydetmeden önce kendi kapısı `MHMRentiva\Pro\Edition` sınıfına sorar.
+Lisanslama yalnız MHM Rentiva Pro eklentisinde yaşar. Pro, her modülünü kaydetmeden önce kendi kapısı `MHMRentiva\Pro\Edition` sınıfına sorar.
 
 ### 📊 Pro lisans özellikleri
 | Pro modülü | Kapı |

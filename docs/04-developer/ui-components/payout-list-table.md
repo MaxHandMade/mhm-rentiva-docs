@@ -19,7 +19,7 @@ This document describes the technical capabilities and operational flow of the `
 
 # 🧾 Payout List Table
 
-`PayoutListTable` is the primary admin-side UI component of Rentiva's financial governance layer. Built on the `WP_List_Table` class, it presents complex financial data in a readable, actionable format.
+`PayoutListTable` is the primary admin-side UI component of MHM Rentiva's financial governance layer. Built on the `WP_List_Table` class, it presents complex financial data in a readable, actionable format.
 
 ---
 

@@ -1,12 +1,12 @@
 ---
 slug: rentiva-pro-v6.7.0-release
-title: "Rentiva Pro 6.7.0 — A rebuilt vendor panel with messaging, new Reports, Export and Locations screens, and spreadsheet files that cannot run formulas"
+title: "MHM Rentiva Pro 6.7.0 — A rebuilt vendor panel with messaging, new Reports, Export and Locations screens, and spreadsheet files that cannot run formulas"
 authors: [maxhandmade]
 tags: [release, rentiva, pro, vendor, messages, reports, export, transfer, security]
 date: 2026-12-01T12:30
 ---
 
-6.7.0 rebuilds what vendors and administrators work in. The vendor panel has a new shell with an overview, listings, bookings, earnings, trust score, profile and messages; customers and vendors write to each other from My Account and the vendor panel, and administrators can warn, suspend or bar a vendor. Reports, Export, Locations and Payout requests are new admin screens, and the license screen is redesigned. Every CSV and XLS file Pro writes now escapes spreadsheet formulas, and the Export screen needs the manage options permission. On a vendor's vehicle the remaining amount is paid online before free cancellation ends, and the vendor commission is written for every paid order. **Update Rentiva (Lite) to 6.5.0 first, then Pro:** beside an older Lite, Pro 6.7.0 switches itself off with a notice. Pro runs no database step on this update. Licensed sites see a "6.7.0 is available" line under Rentiva Pro on the Plugins screen; download the ZIP from your wpalemi.com account and upload it.
+6.7.0 rebuilds what vendors and administrators work in. The vendor panel has a new shell with an overview, listings, bookings, earnings, trust score, profile and messages; customers and vendors write to each other from My Account and the vendor panel, and administrators can warn, suspend or bar a vendor. Reports, Export, Locations and Payout requests are new admin screens, and the license screen is redesigned. Every CSV and XLS file Pro writes now escapes spreadsheet formulas, and the Export screen needs the manage options permission. On a vendor's vehicle the remaining amount is paid online before free cancellation ends, and the vendor commission is written for every paid order. **Update MHM Rentiva (Lite) to 6.5.0 first, then Pro:** beside an older Lite, Pro 6.7.0 switches itself off with a notice. Pro runs no database step on this update. Licensed sites see a "6.7.0 is available" line under MHM Rentiva Pro on the Plugins screen; download the ZIP from your wpalemi.com account and upload it.
 
 <!--truncate-->
 
@@ -80,7 +80,7 @@ A role that has only the "export" permission is now refused (403) on the Export 
 
 - **The license screen is redesigned,** with the key shown masked, ten clear states (none, active, expiring, grace, expired and more) and a layout that fits a phone. It no longer shows an expired key as "Lite edition active", and after the grace period it says the site has been offline too long instead of "0 more days".
 - **German, Spanish, French, Italian and Brazilian Portuguese translations ship with Pro,** next to Turkish.
-- **Pro admin screens share the admin look of Rentiva:** 4 px cards, round status badges, one block spacing and notices under the page title. On a phone, wide tables scroll inside their box and Reports amounts no longer overflow. On themes with a narrow content column, the vendor panel's Messages screen shows the list or the conversation instead of squeezing the conversation to one word a line.
+- **Pro admin screens share the admin look of MHM Rentiva:** 4 px cards, round status badges, one block spacing and notices under the page title. On a phone, wide tables scroll inside their box and Reports amounts no longer overflow. On themes with a narrow content column, the vendor panel's Messages screen shows the list or the conversation instead of squeezing the conversation to one word a line.
 - **Also:** the advice to give IBANs and identity documents an encryption key of their own can be put away ("Got it, do not show this again") and stays in Tools > Site Health. Text a person writes (listing brand, notes, messages, reports, rejection reasons, receipts, the About text) keeps "%10" and backslashes; text saved earlier is not restored. After a WordPress import the admin no longer shows a notice pointing to a "Transfer Import" page that never existed, and the German License screen no longer says "noch" twice.
 
 ## For developers and site owners

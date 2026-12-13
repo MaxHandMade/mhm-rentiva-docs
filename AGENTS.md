@@ -111,7 +111,7 @@ Yeni release blog post'u:
 - Hafıza: pencere kartındaki `.claude/memory` (junction; gerçek yer kartın `hafıza:` satırında değil, `memory-migrate.py` kurar).
   🔴 **Bu projenin KENDİ defteri budur** (D6 Faz 3, 2026-07-27'de kuruldu). Eskiden burada
   `c--projects-rentiva-dev/memory/` yazıyordu — bayattı; docs işinin kaydı komşunun defterine
-  yazılmaz. Rentiva penceresinden bu depoya çalışılabilir (aile kuralı,
+  yazılmaz. MHM Rentiva penceresinden bu depoya çalışılabilir (aile kuralı,
   `wp-knowledge/laws/feedback_calisma_penceresi_kapsami.md`), ama kayıt **buraya** düşer.
 - Hot.md tepesinde "BROKEN-LINK FIX = nav simüle et" uyarısı var
 - Detay: `feedback_link_navigation_testing.md`

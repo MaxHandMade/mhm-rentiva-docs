@@ -12,10 +12,10 @@ gratuita Lite de WordPress.org y requiere tener Pro instalado junto a Lite, adem
 Consulta [Ediciones: Lite frente a Pro](/docs/) para ver la división completa, o consigue Pro en [wpalemi.com/rentiva](https://wpalemi.com/rentiva/).
 :::
 
-Informes convierte tus reservas en cifras y gráficos. Ábrelo desde **Rentiva > Informes**. Tiene cinco pestañas (Resumen, Ingresos, Reservas, Vehículos, Clientes) y un único control de **Periodo** que se aplica a todas ellas.
+Informes convierte tus reservas en cifras y gráficos. Ábrelo desde **MHM Rentiva > Informes**. Tiene cinco pestañas (Resumen, Ingresos, Reservas, Vehículos, Clientes) y un único control de **Periodo** que se aplica a todas ellas.
 
 :::caution Diferencia Lite / Pro
-La pantalla **Informes** viene con Rentiva Pro y se abre cuando tu licencia incluye la función de informes avanzados. Lite no tiene pantalla de Informes; el escritorio de Lite tiene sus propias tarjetas de estadísticas, su gráfico de ingresos y sus próximas operaciones.
+La pantalla **Informes** viene con MHM Rentiva Pro y se abre cuando tu licencia incluye la función de informes avanzados. Lite no tiene pantalla de Informes; el escritorio de Lite tiene sus propias tarjetas de estadísticas, su gráfico de ingresos y sus próximas operaciones.
 :::
 
 :::info Las cifras pueden diferir de las de la 6.6.0

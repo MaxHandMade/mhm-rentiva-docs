@@ -14,7 +14,7 @@ See [Editions — Lite vs Pro](/docs/) for the full split, or get Pro at [wpalem
 :::
 
 :::info Purpose
-This page describes how the `CommissionBridge` component manages the data flow between WooCommerce orders and the Rentiva financial core (Ledger).
+This page describes how the `CommissionBridge` component manages the data flow between WooCommerce orders and the MHM Rentiva financial core (Ledger).
 :::
 
 # 🌉 WooCommerce Commission Bridge
@@ -84,7 +84,7 @@ As soon as a financial entry is written to the Ledger, `MetricCacheManager` is t
 | `order_id` | `parent_id` / `source_id` | Indicates the source is a WC order. |
 | `order_total` | `gross_amount` | Total amount including tax. |
 | `currency` | `currency` | Currency of the order. |
-| `_mhmrentiva_booking_id` | `reference_id` | Rentiva booking reference. |
+| `_mhmrentiva_booking_id` | `reference_id` | MHM Rentiva booking reference. |
 
 ## Section Summary
 - `CommissionBridge` converts WooCommerce events into financial Transaction structures.

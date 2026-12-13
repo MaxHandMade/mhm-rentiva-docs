@@ -13,7 +13,7 @@ Diese Seite beschreibt die Architektur der KPI-Karten, Widgets und Analytics-Kom
 
 # Architektur der Dashboard-Widgets
 
-In der Rentiva-Dokumentation bezeichnet „Widget“ unabhängige UI-Blöcke, die Daten visualisieren und Interaktionen anbieten. Diese Blöcke arbeiten in zwei Hauptebenen: **Frontend (Elementor)** und **Admin (Custom List Tables)**.
+In der MHM Rentiva-Dokumentation bezeichnet „Widget“ unabhängige UI-Blöcke, die Daten visualisieren und Interaktionen anbieten. Diese Blöcke arbeiten in zwei Hauptebenen: **Frontend (Elementor)** und **Admin (Custom List Tables)**.
 
 ---
 

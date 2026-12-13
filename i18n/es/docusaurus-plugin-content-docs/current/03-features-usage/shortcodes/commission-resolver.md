@@ -22,7 +22,7 @@ Esta página describe el módulo Commission Resolver como referencia estándar, 
 - Características
 - Notas para desarrolladores
 
-El módulo Commission Resolver está diseñado para gestionar y presentar a los visitantes los procesos de **cuenta** en la plataforma Rentiva.
+El módulo Commission Resolver está diseñado para gestionar y presentar a los visitantes los procesos de **cuenta** en la plataforma MHM Rentiva.
 
 ## Uso
 

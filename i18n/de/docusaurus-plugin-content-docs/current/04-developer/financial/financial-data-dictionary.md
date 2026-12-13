@@ -19,7 +19,7 @@ Diese Seite ist die Standard-Referenzdokumentation für alle Schlüsselwörter, 
 
 # 📖 Finanzdaten-Wörterbuch
 
-Finanzdaten werden im Rentiva-Ökosystem in drei Hauptebenen gespeichert: **Globale Einstellungen (Options)**, **Benutzerinformationen (User Meta)** und **Transaktionsdetails (Auszahlungs-/Buchungs-Meta)**.
+Finanzdaten werden im MHM Rentiva-Ökosystem in drei Hauptebenen gespeichert: **Globale Einstellungen (Options)**, **Benutzerinformationen (User Meta)** und **Transaktionsdetails (Auszahlungs-/Buchungs-Meta)**.
 
 ## ⚙️ Globale Einstellungen (Options)
 Systemweite Finanzkonfigurationen, die in der Tabelle `wp_options` gespeichert werden:

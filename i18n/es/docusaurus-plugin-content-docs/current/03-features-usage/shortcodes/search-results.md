@@ -16,7 +16,7 @@ Esta página describe el módulo Resultados de búsqueda como referencia estánd
 - Características
 - Notas para desarrolladores
 
-El módulo Resultados de búsqueda está diseñado para gestionar y mostrar a los visitantes los resultados de búsqueda de **vehículos** en la plataforma Rentiva.
+El módulo Resultados de búsqueda está diseñado para gestionar y mostrar a los visitantes los resultados de búsqueda de **vehículos** en la plataforma MHM Rentiva.
 
 ## Uso
 

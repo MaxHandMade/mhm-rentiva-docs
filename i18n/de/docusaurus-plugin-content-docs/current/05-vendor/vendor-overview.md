@@ -91,7 +91,7 @@ Nutze die Karten unten, um ausführliche Informationen zum Onboarding von Anbiet
 ### Zusammenfassung des Abschnitts
 - Dieser Abschnitt definiert die kaufmännische und technische Brücke zwischen Admin und Anbieter.
 - Alle Finanztransaktionen werden im nur erweiterbaren (append-only) **MHM Ledger** erfasst.
-- Anbieter arbeiten im Anbieter-Panel; du verwaltest Bewerbungen, Verwarnungen, Auszahlungen und Ausschlüsse unter **Rentiva > Anbieterverwaltung** und **Rentiva > Auszahlungsanfragen**.
+- Anbieter arbeiten im Anbieter-Panel; du verwaltest Bewerbungen, Verwarnungen, Auszahlungen und Ausschlüsse unter **MHM Rentiva > Anbieterverwaltung** und **MHM Rentiva > Auszahlungsanfragen**.
 
 ## Änderungsprotokoll
 | Datum | Version | Hinweis |

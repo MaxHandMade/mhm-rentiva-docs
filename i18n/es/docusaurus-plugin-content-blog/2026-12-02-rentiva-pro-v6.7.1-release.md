@@ -1,12 +1,12 @@
 ---
 slug: rentiva-pro-v6.7.1-release
-title: "Rentiva Pro 6.7.1 — Una dirección de perfil para los vendedores aprobados, el vendedor en las tarjetas de vehículo y extractos de pago que muestran los reembolsos en su propia línea"
+title: "MHM Rentiva Pro 6.7.1 — Una dirección de perfil para los vendedores aprobados, el vendedor en las tarjetas de vehículo y extractos de pago que muestran los reembolsos en su propia línea"
 authors: [maxhandmade]
 tags: [release, rentiva, pro, vendor, payouts, license]
 date: 2026-12-02T12:30
 ---
 
-6.7.1 es una actualización pequeña para el marketplace de vendedores. Un vendedor que apruebas recibe ahora su dirección de perfil, de modo que su tarjeta del directorio enlaza con su página, y un vendedor aprobado conserva el rol de vendedor cuando guardas su perfil de usuario. Las tarjetas de vehículos de alquiler muestran al vendedor, y el extracto de pago lista los reembolsos a clientes en una línea propia. **Actualiza primero Rentiva (Lite) a la 6.5.1 y después Pro:** junto a una versión anterior de Lite, Pro 6.7.1 se desactiva con un aviso. Pro no ejecuta ningún paso de base de datos en esta actualización. Los sitios con licencia ven una línea «6.7.1 está disponible» bajo Rentiva Pro en la pantalla de Plugins; descarga el ZIP desde tu cuenta de wpalemi.com y súbelo.
+6.7.1 es una actualización pequeña para el marketplace de vendedores. Un vendedor que apruebas recibe ahora su dirección de perfil, de modo que su tarjeta del directorio enlaza con su página, y un vendedor aprobado conserva el rol de vendedor cuando guardas su perfil de usuario. Las tarjetas de vehículos de alquiler muestran al vendedor, y el extracto de pago lista los reembolsos a clientes en una línea propia. **Actualiza primero MHM Rentiva (Lite) a la 6.5.1 y después Pro:** junto a una versión anterior de Lite, Pro 6.7.1 se desactiva con un aviso. Pro no ejecuta ningún paso de base de datos en esta actualización. Los sitios con licencia ven una línea «6.7.1 está disponible» bajo MHM Rentiva Pro en la pantalla de Plugins; descarga el ZIP desde tu cuenta de wpalemi.com y súbelo.
 
 <!--truncate-->
 

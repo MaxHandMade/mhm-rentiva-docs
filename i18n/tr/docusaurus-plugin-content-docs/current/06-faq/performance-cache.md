@@ -8,7 +8,7 @@ sidebar_position: 40
 ![Version](https://img.shields.io/github/v/release/MaxHandMade/mhm-rentiva?style=flat-square&label=version&color=blue) ![Docs](https://img.shields.io/badge/docs-premium_standard-0f766e?style=flat-square) ![Updated](https://img.shields.io/github/release-date/MaxHandMade/mhm-rentiva?style=flat-square&label=last%20updated&color=orange)
 
 :::info Amaç
-Rentiva'nın yüksek trafikli araç kiralama sitelerinde verimli çalışması için kullanılan önbellekleme (caching) mimarisini ve yaygın performans sorunlarının çözümünü açıklar.
+MHM Rentiva'nın yüksek trafikli araç kiralama sitelerinde verimli çalışması için kullanılan önbellekleme (caching) mimarisini ve yaygın performans sorunlarının çözümünü açıklar.
 :::
 
 # ⚡ Performans ve Önbellek Yönetimi
@@ -35,7 +35,7 @@ Sistem; Object Cache, Transients ve Page Cache olmak üzere üç ana katmanda op
 
 ### Yavaş Araç Arama Sonuçları
 - **Neden:** Çok fazla `WP_Query` meta anahtarı (Meta Key) üzerinden arama yapılması.
-- **Çözüm:** Rentiva "Meta Optimizer" özelliğini aktifleştirin. Sık kullanılan meta verilerini (Marka, Model, Yıl vb.) ayrı bir tabloda veya optimize edilmiş bir index yapısında saklamayı düşünün.
+- **Çözüm:** MHM Rentiva "Meta Optimizer" özelliğini aktifleştirin. Sık kullanılan meta verilerini (Marka, Model, Yıl vb.) ayrı bir tabloda veya optimize edilmiş bir index yapısında saklamayı düşünün.
 
 ### Admin Panelinde "Yönetim" Sayfalarının Yavaşlığı
 - **Neden:** Çok fazla rezervasyon verisinin (10k+) aynı anda listelenmesi.
@@ -49,12 +49,12 @@ Sistem; Object Cache, Transients ve Page Cache olmak üzere üç ana katmanda op
 - **Olası Nedenler:**
     1. **Page Cache:** WP Rocket, LiteSpeed gibi eklentilerin sayfa önbelleği eski kalmıştır.
     2. **Fragment Cache:** Fiyat tablosu veya SSS gibi alanlar bağımsız önbelleğe sahip olabilir.
-- **Çözüm:** Rentiva > Hızlı İşlemler > Cache Sıfırla butonuna basın.
+- **Çözüm:** MHM Rentiva > Hızlı İşlemler > Cache Sıfırla butonuna basın.
 
 ---
 
-### Rentiva güncellemesinden sonra (6.4.0)
-Güncellemeden sonra sayfa önbelleğinizi bir kez temizleyin (barındırmanızın önbelleği, LiteSpeed Cache, WP Rocket vb.). 6.3.x altında önbelleğe alınmış bir sayfa eski rezervasyon formu ve takvim işaretlemesini tutar; yeni betikler onu çalıştıramaz. Rentiva'nın kendi kısa önbelleği kendiliğinden yenilenir. Aynısı, **Ayarlar > Ön yüz ve görünüm > Renkler** altında ön yüz ana rengini değiştirdiğinizde de geçerlidir.
+### MHM Rentiva güncellemesinden sonra (6.4.0)
+Güncellemeden sonra sayfa önbelleğinizi bir kez temizleyin (barındırmanızın önbelleği, LiteSpeed Cache, WP Rocket vb.). 6.3.x altında önbelleğe alınmış bir sayfa eski rezervasyon formu ve takvim işaretlemesini tutar; yeni betikler onu çalıştıramaz. MHM Rentiva'nın kendi kısa önbelleği kendiliğinden yenilenir. Aynısı, **Ayarlar > Ön yüz ve görünüm > Renkler** altında ön yüz ana rengini değiştirdiğinizde de geçerlidir.
 
 ---
 
@@ -62,7 +62,7 @@ Güncellemeden sonra sayfa önbelleğinizi bir kez temizleyin (barındırmanız�
 
 Sitenizin performansını takip etmek için şunları izleyin:
 - **TTFB (Time to First Byte):** Sunucu hızı ve PHP yürütme süresi.
-- **Sorgu Sayısı (SQL Queries):** "Query Monitor" eklentisiyle Rentiva sorgularının toplam içindeki payını görün.
+- **Sorgu Sayısı (SQL Queries):** "Query Monitor" eklentisiyle MHM Rentiva sorgularının toplam içindeki payını görün.
 - **Cron Jobs:** Finansal güncellemelerin veya temizlik işlemlerinin düzenli çalışıp çalışmadığını kontrol edin.
 
 ## Denetim Listesi

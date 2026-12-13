@@ -13,7 +13,7 @@ Finansal katmandaki testlerin %100 kapsama (Coverage) ile geçmesi zorunludur. H
 
 # 🛡️ Finansal Test Stratejisi
 
-Rentiva Finansal Katmanı, paranın izini sürmek ve hatalı işlemleri önlemek için çok katmanlı bir test stratejisi kullanır. Bu stratejinin merkezinde **Değişmezlik (Immutability)** ve **Atomiklik (Atomicity)** prensipleri yer alır.
+MHM Rentiva Finansal Katmanı, paranın izini sürmek ve hatalı işlemleri önlemek için çok katmanlı bir test stratejisi kullanır. Bu stratejinin merkezinde **Değişmezlik (Immutability)** ve **Atomiklik (Atomicity)** prensipleri yer alır.
 
 ---
 

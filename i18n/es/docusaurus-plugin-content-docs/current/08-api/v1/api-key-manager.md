@@ -13,7 +13,7 @@ sidebar_position: 30
 
 # 🔑 Gestión de claves API
 
-Las claves API son identidades digitales que permiten a software de terceros (aplicaciones móviles, sistemas ERP, software de contabilidad, etc.) acceder a los datos de Rentiva.
+Las claves API son identidades digitales que permiten a software de terceros (aplicaciones móviles, sistemas ERP, software de contabilidad, etc.) acceder a los datos de MHM Rentiva.
 
 ---
 

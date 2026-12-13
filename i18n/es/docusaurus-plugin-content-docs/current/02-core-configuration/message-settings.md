@@ -14,7 +14,7 @@ Lite de WordPress.org y requiere tener Pro instalado junto a Lite, además de un
 Consulta [Ediciones — Lite frente a Pro](/docs/) para ver la división completa, o consigue Pro en [wpalemi.com/rentiva](https://wpalemi.com/rentiva/).
 :::
 
-La pestaña Ajustes de mensajes es donde configuras el sistema de chat interno entre clientes y personal, las preferencias de avisos y las categorías del flujo de trabajo. Accede a ella desde **Rentiva > Ajustes > Ajustes de mensajes**. La pantalla **Rentiva > Mensajes** también tiene un enlace **Ajustes de mensajes**; su página tiene las pestañas **Correo electrónico**, **Categorías**, **Estados** y **Preguntas de clientes**, y guarda en los mismos ajustes.
+La pestaña Ajustes de mensajes es donde configuras el sistema de chat interno entre clientes y personal, las preferencias de avisos y las categorías del flujo de trabajo. Accede a ella desde **MHM Rentiva > Ajustes > Ajustes de mensajes**. La pantalla **MHM Rentiva > Mensajes** también tiene un enlace **Ajustes de mensajes**; su página tiene las pestañas **Correo electrónico**, **Categorías**, **Estados** y **Preguntas de clientes**, y guarda en los mismos ajustes.
 
 :::important Función Pro
 El sistema de mensajería está disponible como parte del paquete Premium. Tu licencia debe admitir esta función para que los ajustes estén activos.
@@ -55,14 +55,14 @@ Se usan para seguir el ciclo de vida de los mensajes:
 - *Los tres estados son fijos; puedes cambiar el nombre con el que se muestra cada uno. La urgencia se establece con la prioridad del mensaje (Normal, Alta, Urgente), no con un estado.*
 
 :::note Mensajes del formulario de contacto
-Los mensajes enviados a través del formulario de contacto del sitio web forman una lista aparte (**Rentiva > Mensajes de contacto**) con su propia protección contra spam; consulta [Formulario de contacto](../03-features-usage/shortcodes/contact.md).
+Los mensajes enviados a través del formulario de contacto del sitio web forman una lista aparte (**MHM Rentiva > Mensajes de contacto**) con su propia protección contra spam; consulta [Formulario de contacto](../03-features-usage/shortcodes/contact.md).
 :::
 
 ---
 
 ## Preguntas de clientes {#customer-questions}
 
-Este ajuste decide quién recibe la pregunta de un cliente sobre el vehículo o el perfil de un vendedor. Está en la pestaña **Preguntas de clientes** de **Rentiva > Mensajes > Ajustes de mensajes**.
+Este ajuste decide quién recibe la pregunta de un cliente sobre el vehículo o el perfil de un vendedor. Está en la pestaña **Preguntas de clientes** de **MHM Rentiva > Mensajes > Ajustes de mensajes**.
 
 - **Al vendedor del vehículo** (predeterminado): la pregunta va a ese vendedor; tú ves todas las conversaciones y puedes escribir en ellas. Las preguntas sobre los vehículos propios del sitio y las preguntas generales te siguen llegando a ti.
 - **A la administración del sitio:** todas las preguntas te llegan a ti. Las conversaciones ya abiertas con un vendedor continúan.

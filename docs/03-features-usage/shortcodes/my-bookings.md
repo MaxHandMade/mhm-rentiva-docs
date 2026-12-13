@@ -16,7 +16,7 @@ This page describes the Account Bookings module as a standard reference, coverin
 - Features
 - Developer Notes
 
-The Account Bookings module is designed to manage and present **account** booking processes to visitors on the Rentiva platform.
+The Account Bookings module is designed to manage and present **account** booking processes to visitors on the MHM Rentiva platform.
 
 ## Usage
 
@@ -43,7 +43,7 @@ The following parameters are available inside the shortcode:
 | `order` | `DESC` | Controls the module's **general** sorting direction. |
 | `hide_nav` | `false` | Visibility toggle. `1` (on) or `0` (off). |
 
-The **Hide navigation** and **Show vehicle image** options are no longer offered in the editors. With WooCommerce active (Rentiva requires it) they never had an effect, so pages that still carry them render the same.
+The **Hide navigation** and **Show vehicle image** options are no longer offered in the editors. With WooCommerce active (MHM Rentiva requires it) they never had an effect, so pages that still carry them render the same.
 
 
 ## The My Account Page {#my-account-page}

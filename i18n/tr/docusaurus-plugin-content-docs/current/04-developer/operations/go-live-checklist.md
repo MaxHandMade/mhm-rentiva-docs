@@ -13,7 +13,7 @@ Canlı ortama geçiş öncesi tüm maddelerin "Yeşil" (Passed) olması zorunlud
 
 # 🚀 Canlıya Alma Kontrol Listesi
 
-Bu protokol, Rentiva sürüm geçişlerinde sistem sürekliliğini ve veri güvenliğini garanti altına almak için tasarlanmıştır.
+Bu protokol, MHM Rentiva sürüm geçişlerinde sistem sürekliliğini ve veri güvenliğini garanti altına almak için tasarlanmıştır.
 
 ---
 
@@ -30,7 +30,7 @@ Bu protokol, Rentiva sürüm geçişlerinde sistem sürekliliğini ve veri güve
 
 - [ ] **HMAC Secrets:** Üretim ortamı (Production) için özel API Secret ve Key setleri doğru girildi mi?
 - [ ] **Webhook Idempotency:** Tekrarlanan callback'lerin `Ledger` üzerinde çift kayıt oluşturmadığı (Test mode kapalıyken) doğrulandı mı?
-- [ ] **Currency Codes:** Mevcut WooCommerce para birimi ayarlarının Rentiva `CurrencyHelper` ile uyumlu olduğu teyit edildi mi?
+- [ ] **Currency Codes:** Mevcut WooCommerce para birimi ayarlarının MHM Rentiva `CurrencyHelper` ile uyumlu olduğu teyit edildi mi?
 - [ ] **Governance Freeze:** Kritik finansal yetkiler (Bulk Approve) sadece yetkili `Checker` rollerine atandı mı?
 
 ---

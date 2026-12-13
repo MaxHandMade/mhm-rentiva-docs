@@ -32,7 +32,7 @@ The topics below are organized around the scenarios most frequently seen in supp
 ## 💳 2. Payment & WooCommerce Integration
 
 ### Payment succeeded but booking status didn't change?
-- **Reason:** The WooCommerce Webhook or IPN (Instant Payment Notification) signal is not reaching Rentiva.
+- **Reason:** The WooCommerce Webhook or IPN (Instant Payment Notification) signal is not reaching MHM Rentiva.
 - **Fix:**
     1. Check error logs under WooCommerce > Status > Logs.
     2. Use `Order > Actions > Re-send Payment Notification` for manual triggering.
@@ -65,16 +65,16 @@ The topics below are organized around the scenarios most frequently seen in supp
 ### Changes are not reflecting on the frontend?
 - **Reason:** Aggressive page caching (WP Rocket, LiteSpeed, etc.) or browser cache.
 - **Fix:**
-    1. Perform a "Cache Flush" from Rentiva settings.
+    1. Perform a "Cache Flush" from MHM Rentiva settings.
     2. Try using the `cache="false"` parameter in shortcodes.
 
 ### On a Polylang or WPML site, visitors see another language's names?
-- **Since 6.4.0:** the vehicle page's availability message and the search sidebar's fuel, transmission and category names appear in each visitor's own language. Rentiva's shared caches hold no text; category names are read from your translation plugin's terms.
+- **Since 6.4.0:** the vehicle page's availability message and the search sidebar's fuel, transmission and category names appear in each visitor's own language. MHM Rentiva's shared caches hold no text; category names are read from your translation plugin's terms.
 - **Fix if one language still shows wrong names:** translate the vehicle categories in your translation plugin, and clear your page cache.
 
 ### Map or Location services are not working?
 - **Reason:** Invalid Google Maps API key or restricted HTTP referer.
-- **Fix:** Test the key from Rentiva > Settings > API tab.
+- **Fix:** Test the key from MHM Rentiva > Settings > API tab.
 
 ---
 

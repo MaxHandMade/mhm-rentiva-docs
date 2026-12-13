@@ -14,7 +14,7 @@ Consulta [Ediciones — Lite frente a Pro](/docs/) para ver la división complet
 :::
 
 :::info Propósito
-Esta página documenta los procesos de prueba del módulo de transferencias de Rentiva, que funciona de forma asíncrona, y de los endpoints de webhook expuestos al exterior.
+Esta página documenta los procesos de prueba del módulo de transferencias de MHM Rentiva, que funciona de forma asíncrona, y de los endpoints de webhook expuestos al exterior.
 :::
 
 # 🛰️ Modelo de pruebas de transferencias y webhooks

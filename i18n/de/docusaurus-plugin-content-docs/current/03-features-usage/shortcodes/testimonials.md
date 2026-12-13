@@ -16,7 +16,7 @@ Diese Seite beschreibt das Modul „Kundenbewertungen“ als Standardreferenz un
 - Funktionen
 - Hinweise für Entwickler
 
-Das Modul „Kundenbewertungen“ dient dazu, **Support**-Bewertungen auf der Rentiva-Plattform zu verwalten und Besuchern anzuzeigen.
+Das Modul „Kundenbewertungen“ dient dazu, **Support**-Bewertungen auf der MHM Rentiva-Plattform zu verwalten und Besuchern anzuzeigen.
 
 ## Verwendung
 

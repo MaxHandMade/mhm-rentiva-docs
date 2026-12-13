@@ -91,7 +91,7 @@ Aşağıdaki kartlar üzerinden tedarikçi oryantasyonu, hakediş (Payout) süre
 ### Bölüm Özeti
 - Bu alan, Admin ve Vendor arasındaki ticari ve teknik köprüyü tanımlar.
 - Tüm finansal işlemler yalnızca eklenebilen **MHM Ledger** defterine yazılır.
-- Bayiler bayi panelinde çalışır; başvuruları, uyarıları, ödemeleri ve engelleri **Rentiva > Bayi Yönetimi** ve **Rentiva > Bayi Ödeme Talepleri** altından yönetirsiniz.
+- Bayiler bayi panelinde çalışır; başvuruları, uyarıları, ödemeleri ve engelleri **MHM Rentiva > Bayi Yönetimi** ve **MHM Rentiva > Bayi Ödeme Talepleri** altından yönetirsiniz.
 
 ## Değişiklik Günlüğü
 | Tarih | Sürüm | Not |

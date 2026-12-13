@@ -19,7 +19,7 @@ Bu sayfa, MHM Rentiva finansal modülünde kullanılan tüm anahtar kelimelerin,
 
 # 📖 Finansal Veri Sözlüğü
 
-Finansal veriler Rentiva ekosisteminde üç ana katmanda saklanır: **Global Ayarlar (Options)**, **Kullanıcı Bilgileri (User Meta)** ve **İşlem Detayları (Payout/Booking Meta)**.
+Finansal veriler MHM Rentiva ekosisteminde üç ana katmanda saklanır: **Global Ayarlar (Options)**, **Kullanıcı Bilgileri (User Meta)** ve **İşlem Detayları (Payout/Booking Meta)**.
 
 ## ⚙️ Global Ayarlar (Options)
 `wp_options` tablosunda saklanan sistem geneli finansal konfigürasyonlar:

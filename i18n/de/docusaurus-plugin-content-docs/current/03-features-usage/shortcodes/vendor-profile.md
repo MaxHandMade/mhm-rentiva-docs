@@ -34,7 +34,7 @@ Das Modul „Öffentliches Anbieterprofil“ gibt jedem freigegebenen Anbieter e
 
 ## Was dieses Modul ist
 
-Eine **Conversion-Fläche für den Marktplatz**, kein Admin-Bereich. Das Bewerbungsformular für Anbieter (`[rentiva_vendor_apply]`) übernimmt das Onboarding; die Seite „Anbieter-Panel“ (Rentiva Pro 6.2.0+) übernimmt den laufenden Betrieb. Das öffentliche Anbieterprofil ist die öffentliche, schreibgeschützte Ansicht, die ein Kunde sieht, wenn er auf einer Fahrzeugkarte auf „Anbieter ansehen“ klickt oder über die Suche bzw. einen geteilten Link dort landet.
+Eine **Conversion-Fläche für den Marktplatz**, kein Admin-Bereich. Das Bewerbungsformular für Anbieter (`[rentiva_vendor_apply]`) übernimmt das Onboarding; die Seite „Anbieter-Panel“ (MHM Rentiva Pro 6.2.0+) übernimmt den laufenden Betrieb. Das öffentliche Anbieterprofil ist die öffentliche, schreibgeschützte Ansicht, die ein Kunde sieht, wenn er auf einer Fahrzeugkarte auf „Anbieter ansehen“ klickt oder über die Suche bzw. einen geteilten Link dort landet.
 
 Drei Darstellungsflächen teilen sich einen einzigen kanonischen Renderer (Render-Parity-Vertrag):
 

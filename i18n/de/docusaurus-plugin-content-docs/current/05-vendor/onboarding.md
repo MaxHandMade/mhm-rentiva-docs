@@ -19,7 +19,7 @@ Diese Seite erklärt technisch den Onboarding-Prozess für Anbieter – vom Bewe
 
 # 🚀 Onboarding-Prozess für Anbieter
 
-Das Onboarding-Modul von Rentiva nutzt einen **zweistufigen Freigabemechanismus**, um eine kontrollierte Marktplatz-Struktur zu gewährleisten.
+Das Onboarding-Modul von MHM Rentiva nutzt einen **zweistufigen Freigabemechanismus**, um eine kontrollierte Marktplatz-Struktur zu gewährleisten.
 
 ---
 

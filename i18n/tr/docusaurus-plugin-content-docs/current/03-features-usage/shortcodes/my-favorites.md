@@ -16,7 +16,7 @@ Bu sayfa, Account favorites modülü konusunu teknik ve operasyonel açıdan sta
 - Özellikler
 - Geliştirici Notları
 
-Account favorites modülü, Rentiva platformundaki **account** süreçlerini yönetmek ve kullanıcılara sunmak için tasarlanmıştır.
+Account favorites modülü, MHM Rentiva platformundaki **account** süreçlerini yönetmek ve kullanıcılara sunmak için tasarlanmıştır.
 
 ## Kullanım
 

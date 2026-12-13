@@ -249,7 +249,7 @@ The query result is transient-cached for 1 hour. Calling `TransferRouteProvider:
 
 ## Lite vs Pro behavior
 
-VIP Transfer, and this shortcode with it, comes with Rentiva Pro and opens with any active Pro license. There is no route quota: the admin can define as many routes as needed, and the section renders as many cards as the `limit` attribute asks for (default 6, max 50). Without an active Pro license the tag renders nothing.
+VIP Transfer, and this shortcode with it, comes with MHM Rentiva Pro and opens with any active Pro license. There is no route quota: the admin can define as many routes as needed, and the section renders as many cards as the `limit` attribute asks for (default 6, max 50). Without an active Pro license the tag renders nothing.
 
 ## Empty state
 

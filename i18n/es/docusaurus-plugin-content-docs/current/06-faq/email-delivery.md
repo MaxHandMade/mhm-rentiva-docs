@@ -20,12 +20,12 @@ Los correos electrónicos del sistema (`Mailer::send`) utilizan la función pred
 ## ❌ 1. Los correos electrónicos no se envían en absoluto (errores del sistema)
 
 ### Comprobación de registros
-- **Diagnóstico:** Revisa los errores de correo electrónico en la pestaña Rentiva > Registros del sistema (AdvancedLogger). El tipo de contenido `EmailLog` registra cada intento de envío.
+- **Diagnóstico:** Revisa los errores de correo electrónico en la pestaña MHM Rentiva > Registros del sistema (AdvancedLogger). El tipo de contenido `EmailLog` registra cada intento de envío.
 - **Solución:** Actualiza tus ajustes de SMTP según el mensaje de error devuelto por la clase `Mailer`.
 
 ### Configuración de SMTP
 - **Motivo:** La función de PHP `mail()` está bloqueada en muchos servidores modernos.
-- **Solución:** Configura un proveedor SMTP (SendGrid, Mailgun, etc.) mediante un plugin como «WP Mail SMTP» o directamente desde los ajustes de Rentiva.
+- **Solución:** Configura un proveedor SMTP (SendGrid, Mailgun, etc.) mediante un plugin como «WP Mail SMTP» o directamente desde los ajustes de MHM Rentiva.
 
 ---
 

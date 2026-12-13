@@ -14,15 +14,15 @@ slug: /core-configuration/frontend-display
 
 ## 🎨 Renkler
 
-**Renkler** bölümü sekmenin en üstündedir. Eklentinin sitenizde kullandığı tek ana rengi belirler: birincil düğmeler, bağlantılar, seçili takvim günleri ve rezervasyon ekranlarının hafif tonlu sayfa zemini. Rentiva ön yüzü ayrıca Plus Jakarta Sans yazı tipini eklentinin kendi dosyalarından sunar (Google'a istek gitmez) ve kartlarda, düğmelerde, rezervasyon kutularında 4 px köşe kullanır.
+**Renkler** bölümü sekmenin en üstündedir. Eklentinin sitenizde kullandığı tek ana rengi belirler: birincil düğmeler, bağlantılar, seçili takvim günleri ve rezervasyon ekranlarının hafif tonlu sayfa zemini. MHM Rentiva ön yüzü ayrıca Plus Jakarta Sans yazı tipini eklentinin kendi dosyalarından sunar (Google'a istek gitmez) ve kartlarda, düğmelerde, rezervasyon kutularında 4 px köşe kullanır.
 
 **Ana renk** altında bir kip seçersiniz:
 
-- **Otomatik — sitenin rengini kullan:** Rentiva rengi sitenizden okur. Kaynakları şu sırayla dener ve bulduğu ilk gerçek rengi kullanır:
+- **Otomatik — sitenin rengini kullan:** MHM Rentiva rengi sitenizden okur. Kaynakları şu sırayla dener ve bulduğu ilk gerçek rengi kullanır:
   1. **Tema ayarı:** desteklenen bir temanın ana rengi (Thembay temaları, Avanam, listeo, politic, upstudy ve Astra). Hiç değiştirmediyseniz temanın kendi varsayılanı kullanılır ve kaynak satırında "tema varsayılanı" yazar.
   2. **Elementor global rengi:** **Vurgu** global rengi, sonra **Birincil**. Elementor'un fabrika renkleri yok sayılır; yalnız sizin belirlediğiniz renk sayılır.
   3. **Tema renk paleti (theme.json):** blok temanın düğme rengi, sonra `primary` ve `accent` palet renkleri.
-  4. **Rentiva varsayılanı:** yukarıdakilerden renk çıkmazsa bir mavi (`#2271b1`).
+  4. **MHM Rentiva varsayılanı:** yukarıdakilerden renk çıkmazsa bir mavi (`#2271b1`).
 - **Özel renk:** renk seçiciyle kendi rengini seçersiniz. Otomatik sonucun yerine geçer.
 
 Seçicinin altında şunları görürsünüz:

@@ -13,7 +13,7 @@ Bu sayfa, hem WordPress yönetim panelinde (Admin) hem de on yuz (Frontend) kull
 
 # Dashboard Widget Mimarisi
 
-Rentiva dokumantasyonunda "Widget", veriyi görsellestiren ve etkilesim sunan bagimsiz UI bloklarini ifade eder. Bu bloklar iki ana katmanda çalışır: **Frontend (Elementor)** ve **Admin (Custom List Tables)**.
+MHM Rentiva dokumantasyonunda "Widget", veriyi görsellestiren ve etkilesim sunan bagimsiz UI bloklarini ifade eder. Bu bloklar iki ana katmanda çalışır: **Frontend (Elementor)** ve **Admin (Custom List Tables)**.
 
 ---
 

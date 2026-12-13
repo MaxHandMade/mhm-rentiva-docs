@@ -16,7 +16,7 @@ Diese Seite beschreibt das Modul „Konto-Favoriten“ als Standardreferenz und 
 - Funktionen
 - Hinweise für Entwickler
 
-Das Modul „Konto-Favoriten“ dient dazu, **Konto**-Favoriten auf der Rentiva-Plattform zu verwalten und Besuchern anzuzeigen.
+Das Modul „Konto-Favoriten“ dient dazu, **Konto**-Favoriten auf der MHM Rentiva-Plattform zu verwalten und Besuchern anzuzeigen.
 
 ## Verwendung
 

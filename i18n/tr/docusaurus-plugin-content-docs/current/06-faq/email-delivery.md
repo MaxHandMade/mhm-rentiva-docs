@@ -20,12 +20,12 @@ Sistem e-postaları (`Mailer::send`), varsayılan WordPress `wp_mail()` fonksiyo
 ## ❌ 1. E-posta Hiç Gönderilmiyor (Sistem Hataları)
 
 ### Log Kontrolü
-- **Teşhis:** Rentiva > Sistem Günlükleri (AdvancedLogger) sekmesinden e-posta hatalarını kontrol edin. `EmailLog` post tipi, her gönderim denemesini kaydeder.
+- **Teşhis:** MHM Rentiva > Sistem Günlükleri (AdvancedLogger) sekmesinden e-posta hatalarını kontrol edin. `EmailLog` post tipi, her gönderim denemesini kaydeder.
 - **Çözüm:** `Mailer` sınıfının döndürdüğü hata mesajına göre SMTP ayarlarınızı güncelleyin.
 
 ### SMTP Yapılandırması
 - **Neden:** PHP `mail()` fonksiyonu birçok modern sunucuda engellenmiştir.
-- **Çözüm:** "WP Mail SMTP" gibi eklentilerle veya Rentiva ayarlarından doğrudan bir SMTP sağlayıcısı (SendGrid, Mailgun vb.) kullanarak yapılandırma yapın.
+- **Çözüm:** "WP Mail SMTP" gibi eklentilerle veya MHM Rentiva ayarlarından doğrudan bir SMTP sağlayıcısı (SendGrid, Mailgun vb.) kullanarak yapılandırma yapın.
 
 ---
 

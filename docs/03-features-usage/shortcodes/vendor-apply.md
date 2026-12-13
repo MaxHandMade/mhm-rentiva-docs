@@ -22,7 +22,7 @@ This page describes the Vendor Application Form module as a standard reference, 
 - Features
 - Developer Notes
 
-The Vendor Application Form module is designed to manage and present **vendor** onboarding processes to visitors on the Rentiva platform.
+The Vendor Application Form module is designed to manage and present **vendor** onboarding processes to visitors on the MHM Rentiva platform.
 
 ## Usage
 

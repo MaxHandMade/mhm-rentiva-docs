@@ -19,7 +19,7 @@ MHM Rentiva is not just a vehicle rental plugin; it is a flexible **Rental Frame
 
 Lite has no licensing layer. The old `MHMRentiva\Admin\Licensing\Mode` class was removed from Lite in 5.2.0, and with it every capacity limit: Lite has **no vehicle, booking, customer, gallery or add-on caps**.
 
-Licensing lives only in the Rentiva Pro add-on. Pro checks its own gate, `MHMRentiva\Pro\Edition`, before it registers each of its modules.
+Licensing lives only in the MHM Rentiva Pro add-on. Pro checks its own gate, `MHMRentiva\Pro\Edition`, before it registers each of its modules.
 
 ### 📊 Pro license features
 | Pro module | Gate |

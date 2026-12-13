@@ -13,7 +13,7 @@ All items must be "Green" (Passed) before going live. In particular, the correct
 
 # 🚀 Go-Live Checklist
 
-This protocol is designed to guarantee system continuity and data security during Rentiva version transitions.
+This protocol is designed to guarantee system continuity and data security during MHM Rentiva version transitions.
 
 ---
 
@@ -30,7 +30,7 @@ This protocol is designed to guarantee system continuity and data security durin
 
 - [ ] **HMAC Secrets:** Have the dedicated API Secret and Key sets for the production environment been entered correctly?
 - [ ] **Webhook Idempotency:** Has it been verified that repeated callbacks do not create duplicate entries in `Ledger` (with test mode off)?
-- [ ] **Currency Codes:** Has it been confirmed that the current WooCommerce currency settings are compatible with Rentiva `CurrencyHelper`?
+- [ ] **Currency Codes:** Has it been confirmed that the current WooCommerce currency settings are compatible with MHM Rentiva `CurrencyHelper`?
 - [ ] **Governance Freeze:** Have critical financial permissions (Bulk Approve) been assigned exclusively to authorized `Checker` roles?
 
 ---

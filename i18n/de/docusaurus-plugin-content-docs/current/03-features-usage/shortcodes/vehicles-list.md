@@ -16,7 +16,7 @@ Diese Seite beschreibt das Modul „Fahrzeugliste“ als Standardreferenz und de
 - Funktionen
 - Hinweise für Entwickler
 
-Das Modul „Fahrzeugliste“ dient dazu, **Fahrzeug**-Einträge auf der Rentiva-Plattform zu verwalten und Besuchern anzuzeigen.
+Das Modul „Fahrzeugliste“ dient dazu, **Fahrzeug**-Einträge auf der MHM Rentiva-Plattform zu verwalten und Besuchern anzuzeigen.
 
 ## Verwendung
 

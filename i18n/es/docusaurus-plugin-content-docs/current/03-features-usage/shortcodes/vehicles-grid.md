@@ -16,7 +16,7 @@ Esta página describe el módulo Cuadrícula de vehículos como referencia está
 - Características
 - Notas para desarrolladores
 
-El módulo Cuadrícula de vehículos está diseñado para gestionar y presentar a los visitantes los listados de **vehículos** en la plataforma Rentiva.
+El módulo Cuadrícula de vehículos está diseñado para gestionar y presentar a los visitantes los listados de **vehículos** en la plataforma MHM Rentiva.
 
 ## Uso
 

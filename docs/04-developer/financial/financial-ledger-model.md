@@ -14,7 +14,7 @@ See [Editions — Lite vs Pro](/docs/) for the full split, or get Pro at [wpalem
 :::
 
 :::info Purpose
-This page details the Immutable Ledger data schema, storage rules, and financial logic that form the foundation of the Rentiva financial system.
+This page details the Immutable Ledger data schema, storage rules, and financial logic that form the foundation of the MHM Rentiva financial system.
 :::
 
 # 🧾 Ledger Data Model

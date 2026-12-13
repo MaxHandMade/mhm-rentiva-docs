@@ -16,7 +16,7 @@ Bu sayfa, Experimental POC shortcode modülü konusunu teknik ve operasyonel aç
 - Özellikler
 - Geliştirici Notları
 
-Experimental POC shortcode modülü, Rentiva platformundaki **support** süreçlerini yönetmek ve kullanıcılara sunmak için tasarlanmıştır.
+Experimental POC shortcode modülü, MHM Rentiva platformundaki **support** süreçlerini yönetmek ve kullanıcılara sunmak için tasarlanmıştır.
 
 ## Kullanım
 

@@ -44,7 +44,7 @@ Después de completar los pasos de instalación y el asistente de configuración
 Si encuentras algún problema técnico, comprueba lo siguiente:
 
 1. **Enlaces permanentes:** Visita `Settings > Permalinks` y haz clic en «Guardar cambios» para regenerar las reglas de reescritura (`flush_rewrite_rules`).
-2. **Sincronización con WooCommerce:** Usa los registros de `WooCommerceBridge` para verificar que Rentiva está enviando datos al carrito de WooCommerce.
+2. **Sincronización con WooCommerce:** Usa los registros de `WooCommerceBridge` para verificar que MHM Rentiva está enviando datos al carrito de WooCommerce.
 3. **Comprobación de la base de datos:** Puedes verificar los datos de las sesiones activas en la tabla `wp_mhmrentiva_sessions` mediante phpMyAdmin.
 
 ---

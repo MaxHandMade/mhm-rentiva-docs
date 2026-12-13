@@ -23,7 +23,7 @@ const FeatureList = [
     image: 'img/rentiva-rezervasyon-altyapisi.webp',
     alt: translate({
       message:
-        'The Rentiva dashboard showing total bookings, booking value, a seven-day chart, booking statuses and payments',
+        'The MHM Rentiva dashboard showing total bookings, booking value, a seven-day chart, booking statuses and payments',
     }),
     description: (
       <Translate>

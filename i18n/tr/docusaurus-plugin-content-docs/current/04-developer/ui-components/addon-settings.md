@@ -8,7 +8,7 @@ sidebar_position: 1
 ![Version](https://img.shields.io/github/v/release/MaxHandMade/mhm-rentiva?style=flat-square&label=version&color=blue) ![Docs](https://img.shields.io/badge/docs-premium_standard-0f766e?style=flat-square) ![Updated](https://img.shields.io/github/release-date/MaxHandMade/mhm-rentiva?style=flat-square&label=last%20updated&color=orange)
 
 :::info Amaç
-Bu sayfa, Rentiva "Ek Hizmetler" (Addons) ayarlarının yönetim panelinde nasıl yapılandırıldığını ve `AddonSettings` sınıfının teknik mimarisini açıklar.
+Bu sayfa, MHM Rentiva "Ek Hizmetler" (Addons) ayarlarının yönetim panelinde nasıl yapılandırıldığını ve `AddonSettings` sınıfının teknik mimarisini açıklar.
 :::
 
 # 🛠️ AddonSettings Sınıfı

@@ -14,7 +14,7 @@ Consulta [Ediciones — Lite vs Pro](/docs/) para ver la división completa, u o
 :::
 
 :::info Propósito
-Esta página detalla el esquema de datos del libro mayor inmutable, las reglas de almacenamiento y la lógica financiera que constituyen la base del sistema financiero de Rentiva.
+Esta página detalla el esquema de datos del libro mayor inmutable, las reglas de almacenamiento y la lógica financiera que constituyen la base del sistema financiero de MHM Rentiva.
 :::
 
 # 🧾 Modelo de datos del libro mayor

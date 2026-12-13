@@ -16,7 +16,7 @@ This page describes the Account Payments module as a standard reference, coverin
 - Features
 - Developer Notes
 
-The Account Payments module is designed to manage and present **account** payment history to visitors on the Rentiva platform.
+The Account Payments module is designed to manage and present **account** payment history to visitors on the MHM Rentiva platform.
 
 ## Usage
 
@@ -41,7 +41,7 @@ The following parameters are available inside the shortcode:
 | `limit` | `20` | Maximum number of items to display. |
 | `hide_nav` | `false` | Visibility toggle. `1` (on) or `0` (off). |
 
-The **Hide navigation** option is no longer offered in the editors. With WooCommerce active (Rentiva requires it) it never had an effect, so pages that still carry it render the same.
+The **Hide navigation** option is no longer offered in the editors. With WooCommerce active (MHM Rentiva requires it) it never had an effect, so pages that still carry it render the same.
 
 A payment made outside WooCommerce shows **Offline Payment** as its method; the booking e-mails use the same label.
 

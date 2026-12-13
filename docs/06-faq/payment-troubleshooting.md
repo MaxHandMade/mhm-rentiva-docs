@@ -21,7 +21,7 @@ Payment errors typically originate from API connections, status mappings, or dat
 
 ### HTTP 400 / 401 (Bad Request / Unauthorized)
 - **Reason:** API keys (Public/Private Key) entered incorrectly, or Test/Live mode mismatch.
-- **Fix:** Confirm the keys and "Operating Mode" from the Rentiva > Payment Settings tab.
+- **Fix:** Confirm the keys and "Operating Mode" from the MHM Rentiva > Payment Settings tab.
 
 ### HTTP 403 (Access Denied)
 - **Reason:** The payment provider's IP addresses may be blocked by the server firewall (WAF/Cloudflare).
@@ -37,8 +37,8 @@ Payment errors typically originate from API connections, status mappings, or dat
 
 ### Payment "Completed" but booking still "Pending"?
 - **Check:** Ensure the WooCommerce order status is `processing` or `completed`.
-- **Technical Detail:** Rentiva listens to WooCommerce status hooks (`woocommerce_order_status_changed`). If automatic triggering is not occurring, there may be a plugin conflict.
-- **Fix:** Perform a manual order update and test whether Rentiva status synchronizes.
+- **Technical Detail:** MHM Rentiva listens to WooCommerce status hooks (`woocommerce_order_status_changed`). If automatic triggering is not occurring, there may be a plugin conflict.
+- **Fix:** Perform a manual order update and test whether MHM Rentiva status synchronizes.
 
 ---
 
@@ -64,7 +64,7 @@ An `idempotency` key is used in all API calls:
 ## 🙋 5. Cart, Payment Page & Guests: Common Questions
 
 ### Why does my cart or payment page look "classic" when I use the Cart/Checkout block?
-While a rental is in the cart, Rentiva shows WooCommerce's classic cart, and the classic payment page, so the booking steps, the deposit and the remaining amount appear. A cart with only shop products keeps the Cart block. To keep the Cart block, turn off **Classic cart page** in MHM Rentiva > Settings > Payment tab; see [Payment Settings](../02-core-configuration/payments.md).
+While a rental is in the cart, MHM Rentiva shows WooCommerce's classic cart, and the classic payment page, so the booking steps, the deposit and the remaining amount appear. A cart with only shop products keeps the Cart block. To keep the Cart block, turn off **Classic cart page** in MHM Rentiva > Settings > Payment tab; see [Payment Settings](../02-core-configuration/payments.md).
 
 ### Why is there no "Cash on delivery" for a rental?
 It is never offered for a booking: a deposit paid at the door is not a deposit, and the remaining amount is paid at pickup anyway. Shop-only orders keep it. If cash on delivery is your only enabled method, enable card or bank transfer in WooCommerce > Settings > Payments. If it is chosen anyway (for example in the Checkout block with the classic cart setting off), it is listed but refused when chosen, with "Cash on delivery is not available for a booking. Please choose another payment method."
@@ -76,7 +76,7 @@ Choosing the same vehicle again for overlapping dates (for example after the bro
 Another customer booked those dates first. The customer sees one message that the vehicle is no longer available for the dates, and on the cart page the line is removed with that reason. They can pick other dates or another vehicle.
 
 ### A button reads "Got it, do not show this again". What does it do?
-It hides the notice about block-based cart or payment pages for you only; other administrators still see it. The notice appears only on Rentiva screens and the Plugins page.
+It hides the notice about block-based cart or payment pages for you only; other administrators still see it. The notice appears only on MHM Rentiva screens and the Plugins page.
 
 ### The customer is a guest. How do they see their reservation?
 On the payment page, a guest sees WooCommerce's **Create an account?** box while a rental is in the cart. If they create an account, the booking appears in **My Account**. Without an account there is no My Account page for them; the thank-you page and the emails carry the booking details.
@@ -89,7 +89,7 @@ These questions apply when **Remaining payment** is set to **Online, by the end 
 The customer did not pay the remaining amount by the deadline (pickup minus **Cancellation Deadline (Hours)**). What was paid is kept, and the customer received the cancellation e-mail. The booking history says why. If you want to cancel such a booking yourself after the customer's time ran out, use **Cancel without refund** in the **Payment Management** box.
 
 ### The deadline passed and the booking was not cancelled.
-Rentiva does not cancel by itself when a bank transfer for the remaining amount is **On hold** in WooCommerce (confirm it or use **Cancel without refund**), when the booking changed without the customer asking (the customer has at least 24 hours after the e-mail), or when its payments cannot be told apart (an order shared with other items, more than one currency, or records that disagree). A notice on the booking list and the dashboard counts these bookings and links to them.
+MHM Rentiva does not cancel by itself when a bank transfer for the remaining amount is **On hold** in WooCommerce (confirm it or use **Cancel without refund**), when the booking changed without the customer asking (the customer has at least 24 hours after the e-mail), or when its payments cannot be told apart (an order shared with other items, more than one currency, or records that disagree). A notice on the booking list and the dashboard counts these bookings and links to them.
 
 ### The customer paid after the booking was cancelled.
 The payment is not applied and the booking is not reopened. A warning on the booking offers **Refund this payment** or **Reopen the booking** (if the dates are still free). The customer is told the payment is being reviewed.
@@ -114,7 +114,7 @@ These questions apply when **Remaining payment** is set to **Online, by the end 
 The customer did not pay the remaining amount by the deadline (pickup minus **Cancellation Deadline (Hours)**). What was paid is kept, and the customer received the cancellation e-mail. The booking history says why. If you want to cancel such a booking yourself after the customer's time ran out, use **Cancel without refund** in the **Payment Management** box.
 
 ### The deadline passed and the booking was not cancelled.
-Rentiva does not cancel by itself when a bank transfer for the remaining amount is **On hold** in WooCommerce (confirm it or use **Cancel without refund**), when the booking changed without the customer asking (the customer has at least 24 hours after the e-mail), or when its payments cannot be told apart (an order shared with other items, more than one currency, or records that disagree). A notice on the booking list and the dashboard counts these bookings and links to them.
+MHM Rentiva does not cancel by itself when a bank transfer for the remaining amount is **On hold** in WooCommerce (confirm it or use **Cancel without refund**), when the booking changed without the customer asking (the customer has at least 24 hours after the e-mail), or when its payments cannot be told apart (an order shared with other items, more than one currency, or records that disagree). A notice on the booking list and the dashboard counts these bookings and links to them.
 
 ### The customer paid after the booking was cancelled.
 The payment is not applied and the booking is not reopened. A warning on the booking offers **Refund this payment** or **Reopen the booking** (if the dates are still free). The customer is told the payment is being reviewed.

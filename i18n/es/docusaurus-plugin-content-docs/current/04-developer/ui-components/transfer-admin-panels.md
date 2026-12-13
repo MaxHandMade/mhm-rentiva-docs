@@ -14,7 +14,7 @@ Consulta [Ediciones — Lite frente a Pro](/docs/) para ver la división complet
 :::
 
 :::info Propósito
-Esta página describe la arquitectura técnica y las reglas de introducción de datos de las interfaces de administración que gestionan las operaciones de transferencia de vehículos de Rentiva (VIP de aeropuerto, interurbanas, etc.).
+Esta página describe la arquitectura técnica y las reglas de introducción de datos de las interfaces de administración que gestionan las operaciones de transferencia de vehículos de MHM Rentiva (VIP de aeropuerto, interurbanas, etc.).
 :::
 
 # 🛣️ Paneles de administración de transferencias

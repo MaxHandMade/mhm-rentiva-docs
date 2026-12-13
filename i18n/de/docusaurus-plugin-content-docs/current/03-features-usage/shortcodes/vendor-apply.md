@@ -22,7 +22,7 @@ Diese Seite beschreibt das Modul „Anbieter-Bewerbungsformular“ als Standardr
 - Funktionen
 - Hinweise für Entwickler
 
-Das Modul „Anbieter-Bewerbungsformular“ dient dazu, das Onboarding von **Anbietern** auf der Rentiva-Plattform zu verwalten und den Besuchern zu präsentieren.
+Das Modul „Anbieter-Bewerbungsformular“ dient dazu, das Onboarding von **Anbietern** auf der MHM Rentiva-Plattform zu verwalten und den Besuchern zu präsentieren.
 
 ## Verwendung
 

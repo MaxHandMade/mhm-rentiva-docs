@@ -16,7 +16,7 @@ Diese Seite beschreibt das Modul „Verfügbarkeitskalender“ als Standardrefer
 - Funktionen
 - Hinweise für Entwickler
 
-Das Modul „Verfügbarkeitskalender“ dient dazu, die **Buchungs**-Verfügbarkeit auf der Rentiva-Plattform zu verwalten und Besuchern anzuzeigen.
+Das Modul „Verfügbarkeitskalender“ dient dazu, die **Buchungs**-Verfügbarkeit auf der MHM Rentiva-Plattform zu verwalten und Besuchern anzuzeigen.
 
 ## Verwendung
 

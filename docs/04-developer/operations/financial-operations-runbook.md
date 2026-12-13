@@ -8,7 +8,7 @@ sidebar_position: 1
 ![Version](https://img.shields.io/github/v/release/MaxHandMade/mhm-rentiva?style=flat-square&label=version&color=blue) ![Docs](https://img.shields.io/badge/docs-premium_standard-0f766e?style=flat-square) ![Updated](https://img.shields.io/github/release-date/MaxHandMade/mhm-rentiva?style=flat-square&label=last%20updated&color=orange)
 
 :::info Purpose
-This guide defines daily routines and critical intervention steps for the Rentiva financial operations team and system administrators.
+This guide defines daily routines and critical intervention steps for the MHM Rentiva financial operations team and system administrators.
 :::
 
 # 📖 Financial Operations Runbook

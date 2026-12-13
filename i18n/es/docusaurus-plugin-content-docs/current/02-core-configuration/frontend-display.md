@@ -14,15 +14,15 @@ La pestaña Página pública y visualización es un área de administración com
 
 ## 🎨 Colores
 
-La sección **Colores** es la primera de la pestaña. Define el único color de acento (principal) que el plugin usa en tu sitio: botones principales, enlaces, días seleccionados del calendario y el suave fondo tintado de las pantallas de reserva. La parte pública de Rentiva también usa la fuente Plus Jakarta Sans, servida desde los propios archivos del plugin (sin solicitudes a Google), y esquinas de 4 px en tarjetas, botones y cuadros de reserva.
+La sección **Colores** es la primera de la pestaña. Define el único color de acento (principal) que el plugin usa en tu sitio: botones principales, enlaces, días seleccionados del calendario y el suave fondo tintado de las pantallas de reserva. La parte pública de MHM Rentiva también usa la fuente Plus Jakarta Sans, servida desde los propios archivos del plugin (sin solicitudes a Google), y esquinas de 4 px en tarjetas, botones y cuadros de reserva.
 
 En **Color de acento** eliges un modo:
 
-- **Automático — usar el color del sitio:** Rentiva lee el color de tu sitio. Comprueba estas fuentes en orden y usa el primer color real que encuentra:
+- **Automático — usar el color del sitio:** MHM Rentiva lee el color de tu sitio. Comprueba estas fuentes en orden y usa el primer color real que encuentra:
   1. **Ajuste del tema:** el color principal de un tema compatible (temas de Thembay, Avanam, listeo, politic, upstudy y Astra). Si nunca lo has cambiado, se usa el valor predeterminado del propio tema y la línea de origen indica "predeterminado del tema".
   2. **Color global de Elementor:** el color global **Accent** y, después, **Primary**. Los colores de fábrica de Elementor se ignoran, así que solo cuenta un color que hayas definido tú.
   3. **Paleta de colores del tema (theme.json):** el color de botón de un tema de bloques y, después, los colores de paleta `primary` y `accent`.
-  4. **Predeterminado de Rentiva:** un azul (`#2271b1`) cuando ninguna de las fuentes anteriores proporciona un color.
+  4. **Predeterminado de MHM Rentiva:** un azul (`#2271b1`) cuando ninguna de las fuentes anteriores proporciona un color.
 - **Color personalizado:** elige tu propio color con el selector de color. Anula el resultado automático.
 
 Debajo del selector verás:
