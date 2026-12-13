@@ -14,7 +14,7 @@ Siehe [Editionen – Lite vs. Pro](/docs/) für die vollständige Aufteilung ode
 :::
 
 :::info Zweck
-Diese Seite beschreibt, wie die Komponente `CommissionBridge` den Datenfluss zwischen WooCommerce-Bestellungen und dem Finanzkern von Rentiva (Ledger) steuert.
+Diese Seite beschreibt, wie die Komponente `CommissionBridge` den Datenfluss zwischen WooCommerce-Bestellungen und dem Finanzkern von MHM Rentiva (Ledger) steuert.
 :::
 
 # 🌉 WooCommerce-Provisionsbrücke
@@ -84,7 +84,7 @@ Sobald ein Finanzeintrag in den Ledger geschrieben wird, wird `MetricCacheManage
 | `order_id` | `parent_id` / `source_id` | Gibt an, dass die Quelle eine WC-Bestellung ist. |
 | `order_total` | `gross_amount` | Gesamtbetrag inklusive Steuern. |
 | `currency` | `currency` | Währung der Bestellung. |
-| `_mhmrentiva_booking_id` | `reference_id` | Rentiva-Buchungsreferenz. |
+| `_mhmrentiva_booking_id` | `reference_id` | MHM Rentiva-Buchungsreferenz. |
 
 ## Zusammenfassung des Abschnitts
 - `CommissionBridge` wandelt WooCommerce-Ereignisse in finanzielle Transaktionsstrukturen um.

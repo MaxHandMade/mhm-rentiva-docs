@@ -22,7 +22,7 @@ Bu sayfa, Commission resolver modülü konusunu teknik ve operasyonel açıdan s
 - Özellikler
 - Geliştirici Notları
 
-Commission resolver modülü, Rentiva platformundaki **account** süreçlerini yönetmek ve kullanıcılara sunmak için tasarlanmıştır.
+Commission resolver modülü, MHM Rentiva platformundaki **account** süreçlerini yönetmek ve kullanıcılara sunmak için tasarlanmıştır.
 
 ## Kullanım
 

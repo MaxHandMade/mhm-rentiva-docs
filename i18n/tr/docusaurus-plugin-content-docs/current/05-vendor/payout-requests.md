@@ -13,10 +13,10 @@ Lite sürümünün parçası değildir; Lite'ın yanına kurulu Pro ve geçerli 
 Tam ayrım için: [Sürümler — Lite ve Pro farkı](/docs/). Pro'yu edinmek için: [wpalemi.com/rentiva](https://wpalemi.com/rentiva/).
 :::
 
-Bayi pazar yeri etkinken bayilere kazandıklarının ödenmesi **Rentiva > Bayi Ödeme Talepleri** ekranından yönetilir.
+Bayi pazar yeri etkinken bayilere kazandıklarının ödenmesi **MHM Rentiva > Bayi Ödeme Talepleri** ekranından yönetilir.
 
-:::info Rentiva para aktarmaz
-Ödemeyi kendi bankanızdan, talepte görünen IBAN'a siz gönderirsiniz. Rentiva'da talebi onaylamak yalnızca ödediğinizi kaydeder: bayiye makbuz e-postayla gider ve tutar bakiyesinden düşer.
+:::info MHM Rentiva para aktarmaz
+Ödemeyi kendi bankanızdan, talepte görünen IBAN'a siz gönderirsiniz. MHM Rentiva'da talebi onaylamak yalnızca ödediğinizi kaydeder: bayiye makbuz e-postayla gider ve tutar bakiyesinden düşer.
 :::
 
 ---

@@ -1,12 +1,12 @@
 ---
 slug: license-security-sprint-v4.30.x
-title: "License Security Hardening Sprint: Rentiva v4.30.0 → v4.30.2 (with mhm-license-server v1.9.0–v1.9.3 and CS v0.5.x)"
+title: "License Security Hardening Sprint: MHM Rentiva v4.30.0 → v4.30.2 (with mhm-license-server v1.9.0–v1.9.3 and CS v0.5.x)"
 authors: [maxhandmade]
 tags: [release, security, license, hardening, mhm-rentiva, mhm-license-server, mhm-currency-switcher]
 date: 2026-04-25T22:00
 ---
 
-A two-day cross-plugin sprint that hardened the Rentiva (and Currency Switcher) Pro licensing layer against source-edit bypass attacks. **Three Rentiva client releases** (v4.30.0 / v4.30.1 / v4.30.2) shipped alongside **four license-server releases** (v1.9.0 → v1.9.3) and **three Currency Switcher releases** (v0.5.0 / v0.5.1 / v0.5.2). Live-deployed and verified end-to-end on mhmrentiva.com + wpalemi.com.
+A two-day cross-plugin sprint that hardened the MHM Rentiva (and Currency Switcher) Pro licensing layer against source-edit bypass attacks. **Three MHM Rentiva client releases** (v4.30.0 / v4.30.1 / v4.30.2) shipped alongside **four license-server releases** (v1.9.0 → v1.9.3) and **three Currency Switcher releases** (v0.5.0 / v0.5.1 / v0.5.2). Live-deployed and verified end-to-end on mhmrentiva.com + wpalemi.com.
 
 <!--truncate-->
 
@@ -16,14 +16,14 @@ This post is the record of a release that shipped **before 6.0.0**, which rename
 
 ## Why this sprint happened
 
-The Rentiva plugin source ships on a **public GitHub repository**. A motivated attacker can clone, patch `Mode::canUseVendorMarketplace()` to `return true;`, and unlock Pro features without ever calling the license server. v1.8.0 closed *cross-product* key reuse (Currency Switcher key on Rentiva) but did nothing about source-edit bypass. **v4.30.x raises the cost: a crack now has to forge an HMAC signature, host a fake validator, AND keep emitting fresh feature tokens — and even then, tokens expire within 24 hours.**
+The MHM Rentiva plugin source ships on a **public GitHub repository**. A motivated attacker can clone, patch `Mode::canUseVendorMarketplace()` to `return true;`, and unlock Pro features without ever calling the license server. v1.8.0 closed *cross-product* key reuse (Currency Switcher key on MHM Rentiva) but did nothing about source-edit bypass. **v4.30.x raises the cost: a crack now has to forge an HMAC signature, host a fake validator, AND keep emitting fresh feature tokens — and even then, tokens expire within 24 hours.**
 
 Five attack scenarios were used as the design target:
 
 | Attack | Mechanism | Defended by |
 |---|---|---|
 | Source-edit `isActive() { return true; }` | Patch local Pro gate | Layer 4 (feature token) |
-| Cross-product key reuse | Use CS key on Rentiva | Layer 1 (slug binding, v1.8.0) |
+| Cross-product key reuse | Use CS key on MHM Rentiva | Layer 1 (slug binding, v1.8.0) |
 | Empty `product_slug` body | Strip the line, ride legacy compat | Layer 1 hardened in v1.9.3 |
 | Fake activate POST from script | No control over claimed site | Layer 3 (reverse site validation) |
 | Pirated key + fake server | DNS hijack to lookalike | Layer 2 (response signing) |
@@ -52,7 +52,7 @@ A `return true;` patch on `isActive()` no longer unlocks anything because the ga
 
 ### LicenseManager wiring
 
-- `activate()` request body now includes `client_version = MHM_RENTIVA_VERSION`. Server uses this for per-version reverse-validation enforcement (≥4.30.0 floor for Rentiva).
+- `activate()` request body now includes `client_version = MHM_RENTIVA_VERSION`. Server uses this for per-version reverse-validation enforcement (≥4.30.0 floor for MHM Rentiva).
 - Successful response's `feature_token` field is persisted alongside the existing license record.
 - Daily verification cron refreshes the token on every tick.
 
@@ -126,7 +126,7 @@ Three live attack scenarios were curl-verified against `wpalemi.com` after v1.9.
 | Scenario | Expected | Live result |
 |---|---|---|
 | `product_slug` removed from body | `product_slug_required` reject | ✅ confirmed |
-| Cross-product slug swap (CS slug + Rentiva site) | `site_unreachable` (CS verify endpoint absent on Rentiva site) | ✅ confirmed |
+| Cross-product slug swap (CS slug + MHM Rentiva site) | `site_unreachable` (CS verify endpoint absent on MHM Rentiva site) | ✅ confirmed |
 | Correct flow regression | 200 active | ✅ confirmed |
 
 ## Companion Currency Switcher releases
@@ -135,7 +135,7 @@ Three live attack scenarios were curl-verified against `wpalemi.com` after v1.9.
 
 ## Customer-facing impact
 
-After this sprint, customers on Rentiva v4.30.1+ (and CS v0.5.2+):
+After this sprint, customers on MHM Rentiva v4.30.1+ (and CS v0.5.2+):
 
 - **Just enter the license key and click Activate.** No `wp-config.php` edits.
 - Server-side three-layer defense (slug binding + response signing + reverse validation) is fully active.
@@ -159,6 +159,6 @@ Closing the source-edit + zero-config gap requires **asymmetric crypto** (RSA-si
 ---
 
 *GitHub Releases:*
-- *Rentiva: v4.30.0 · v4.30.1 · v4.30.2*
+- *MHM Rentiva: v4.30.0 · v4.30.1 · v4.30.2*
 - *License Server: [v1.9.0](https://github.com/MaxHandMade/mhm-license-server/releases/tag/v1.9.0) · [v1.9.1](https://github.com/MaxHandMade/mhm-license-server/releases/tag/v1.9.1) · [v1.9.2](https://github.com/MaxHandMade/mhm-license-server/releases/tag/v1.9.2) · [v1.9.3](https://github.com/MaxHandMade/mhm-license-server/releases/tag/v1.9.3)*
 - *Currency Switcher: [v0.5.0](https://github.com/MaxHandMade/mhm-currency-switcher/releases/tag/v0.5.0) · [v0.5.1](https://github.com/MaxHandMade/mhm-currency-switcher/releases/tag/v0.5.1) · [v0.5.2](https://github.com/MaxHandMade/mhm-currency-switcher/releases/tag/v0.5.2)*

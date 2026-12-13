@@ -8,7 +8,7 @@ sidebar_position: 1
 ![Version](https://img.shields.io/github/v/release/MaxHandMade/mhm-rentiva?style=flat-square&label=version&color=blue) ![Docs](https://img.shields.io/badge/docs-premium_standard-0f766e?style=flat-square) ![Updated](https://img.shields.io/github/release-date/MaxHandMade/mhm-rentiva?style=flat-square&label=last%20updated&color=orange)
 
 :::info Propósito
-Esta página explica cómo se configuran en el panel de administración los ajustes de «Servicios adicionales» (Add-ons) de Rentiva y describe la arquitectura técnica de la clase `AddonSettings`.
+Esta página explica cómo se configuran en el panel de administración los ajustes de «Servicios adicionales» (Add-ons) de MHM Rentiva y describe la arquitectura técnica de la clase `AddonSettings`.
 :::
 
 # 🛠️ Clase AddonSettings

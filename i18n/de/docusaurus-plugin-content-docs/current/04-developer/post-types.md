@@ -8,7 +8,7 @@ sidebar_position: 10
 ![Version](https://img.shields.io/github/v/release/MaxHandMade/mhm-rentiva?style=flat-square&label=version&color=blue) ![Docs](https://img.shields.io/badge/docs-premium_standard-0f766e?style=flat-square) ![Updated](https://img.shields.io/github/release-date/MaxHandMade/mhm-rentiva?style=flat-square&label=last%20updated&color=orange)
 
 :::info Zweck
-Rentiva erweitert die Standard-Tabellen von WordPress um eine Architektur aus Custom Post Types (CPT), um komplexe Geschäftslogik zu verwalten.
+MHM Rentiva erweitert die Standard-Tabellen von WordPress um eine Architektur aus Custom Post Types (CPT), um komplexe Geschäftslogik zu verwalten.
 :::
 
 # 🗄️ Custom Post Types

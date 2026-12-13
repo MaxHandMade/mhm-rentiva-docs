@@ -14,12 +14,12 @@ See [Editions — Lite vs Pro](/docs/) for the full split, or get Pro at [wpalem
 :::
 
 :::info Purpose
-Rentiva can turn a single rental site into a multi-vendor marketplace. This page explains the marketplace from both sides: what a vendor sees in the **vendor panel**, and what you do as administrator on the **Vendor Management** screen.
+MHM Rentiva can turn a single rental site into a multi-vendor marketplace. This page explains the marketplace from both sides: what a vendor sees in the **vendor panel**, and what you do as administrator on the **Vendor Management** screen.
 :::
 
 # 🤝 Vendor Management
 
-Vendor Management lives at **Rentiva > Vendor Management**. The page is a single-page app (React): the tabs below load without a full page reload.
+Vendor Management lives at **MHM Rentiva > Vendor Management**. The page is a single-page app (React): the tabs below load without a full page reload.
 
 ---
 
@@ -59,7 +59,7 @@ Applicant data is stored as `mhmrentiva_vendor_app` records: `Pending` → `Appr
 
 ## 🖥️ The vendor panel (what the vendor sees) {#vendor-panel}
 
-The vendor panel is the page called **Vendor Panel**. Rentiva creates it on its own; its address defaults to `/satici-panel/`. A vendor reaches it from the **Vendor Panel** tab in My Account. Visitors who are not logged in are sent to the login page, and a logged-in customer who is not a vendor is sent to the application form (or to My Account while applications are closed). A vendor whose application is still waiting, or whose account is suspended, sees a short notice instead of the sections. You, as administrator, can open the panel too; it shows no vendor data and says so.
+The vendor panel is the page called **Vendor Panel**. MHM Rentiva creates it on its own; its address defaults to `/satici-panel/`. A vendor reaches it from the **Vendor Panel** tab in My Account. Visitors who are not logged in are sent to the login page, and a logged-in customer who is not a vendor is sent to the application form (or to My Account while applications are closed). A vendor whose application is still waiting, or whose account is suspended, sees a short notice instead of the sections. You, as administrator, can open the panel too; it shows no vendor data and says so.
 
 ### Layout
 - **Top line:** the vendor's name, and a summary such as `★ 4.8 · 214 reviews · 38 listings · 31 active` (or *No reviews yet*).
@@ -212,9 +212,9 @@ The **Banned** tab lists barred accounts: account, e-mail, date, reason, number 
 **IBAN Requests** lists the IBAN changes vendors asked for (current IBAN masked, requested IBAN); approve or reject each one. A row shows the date the vendor's e-mail address last changed; if the request changed while you were deciding, the decision is refused and you decide again. The **Commission** tab holds the global rate and the volume tiers: see [Commission Rates](/docs/vendor/commission-rates).
 
 ### Related screens
-- **Rentiva > Payout Requests**: approving and rejecting payouts, see [Payout Requests](/docs/vendor/payout-requests).
-- **Rentiva > Vendor Reports**: what vendors report or appeal, see [Vendor Reports](../03-features-usage/vendor-reports.md).
-- **Rentiva > Settings > Vendor Marketplace**: payouts (**Freeze all vendor payouts**, **Minimum payout amount**), listing and withdrawal rules, reliability score weights, **Listing Fee**, **Vendor Agreement** and **Payout Statement**.
+- **MHM Rentiva > Payout Requests**: approving and rejecting payouts, see [Payout Requests](/docs/vendor/payout-requests).
+- **MHM Rentiva > Vendor Reports**: what vendors report or appeal, see [Vendor Reports](../03-features-usage/vendor-reports.md).
+- **MHM Rentiva > Settings > Vendor Marketplace**: payouts (**Freeze all vendor payouts**, **Minimum payout amount**), listing and withdrawal rules, reliability score weights, **Listing Fee**, **Vendor Agreement** and **Payout Statement**.
 
 :::note Encryption key for IBANs and identity documents
 IBANs and identity documents are stored encrypted. For the strongest protection, add a key of your own to `wp-config.php`. While none is set, the Vendor Management page shows a notice with a ready-made line; copy the line into `wp-config.php` above "That's all, stop editing!" once. Do not remove it afterwards: data saved with it cannot be read without it, and a different or missing key leaves it unreadable. Move the line together with the WordPress keys when you move the site. **Got it, do not show this again** hides the notice for you; the advice stays under **Tools > Site Health**. See [Security & Privacy](/docs/vendor/security-privacy).
@@ -344,7 +344,7 @@ A vendor sees a **Vendor Panel** tab in My Account; it opens the vendor panel pa
 ---
 
 ## Section Summary
-- You manage applications, vendors, IBAN changes, commission and bans on one screen, **Rentiva > Vendor Management**.
+- You manage applications, vendors, IBAN changes, commission and bans on one screen, **MHM Rentiva > Vendor Management**.
 - Vendors work in the vendor panel: overview, listings, bookings, earnings and payouts, reviews, trust score, messages and profile.
 - Warnings, suspension and **Cancel and bar** are your tools against rule breaking; the vendor sees the warnings in the panel.
 - Commission is written per paid order and held when an order stops being paid.

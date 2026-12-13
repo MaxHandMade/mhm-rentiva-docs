@@ -13,10 +13,10 @@ Lite de WordPress.org y requiere Pro instalado junto a Lite, además de una lice
 Consulta [Ediciones — Lite vs Pro](/docs/) para ver la división completa, u obtén Pro en [wpalemi.com/rentiva](https://wpalemi.com/rentiva/).
 :::
 
-Cuando el mercado de vendedores está activo, el pago a los vendedores de lo que han ganado se gestiona en la pantalla **Rentiva > Solicitudes de pago**.
+Cuando el mercado de vendedores está activo, el pago a los vendedores de lo que han ganado se gestiona en la pantalla **MHM Rentiva > Solicitudes de pago**.
 
-:::info Rentiva no mueve dinero
-Tú envías el pago desde tu propio banco al IBAN que aparece en la solicitud. Aprobar una solicitud en Rentiva solo registra que has pagado: el vendedor recibe el recibo por correo electrónico y el importe sale de su saldo.
+:::info MHM Rentiva no mueve dinero
+Tú envías el pago desde tu propio banco al IBAN que aparece en la solicitud. Aprobar una solicitud en MHM Rentiva solo registra que has pagado: el vendedor recibe el recibo por correo electrónico y el importe sale de su saldo.
 :::
 
 ---

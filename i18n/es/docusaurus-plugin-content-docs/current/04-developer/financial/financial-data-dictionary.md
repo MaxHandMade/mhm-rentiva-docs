@@ -19,7 +19,7 @@ Esta página es la documentación de referencia estándar de todas las palabras 
 
 # 📖 Diccionario de datos financieros
 
-Los datos financieros del ecosistema Rentiva se almacenan en tres capas principales: **Ajustes globales (Options)**, **Información de usuario (User Meta)** y **Detalles de transacciones (Payout/Booking Meta)**.
+Los datos financieros del ecosistema MHM Rentiva se almacenan en tres capas principales: **Ajustes globales (Options)**, **Información de usuario (User Meta)** y **Detalles de transacciones (Payout/Booking Meta)**.
 
 ## ⚙️ Ajustes globales (Options)
 Configuraciones financieras de todo el sistema almacenadas en la tabla `wp_options`:

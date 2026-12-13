@@ -1,12 +1,12 @@
 ---
 slug: rentiva-pro-v6.3.0-release
-title: "Rentiva Pro 6.3.0 – IBANs und Dokumente der Anbieter verschlüsselt gespeichert, Nachrichten als Unterhaltungen neu aufgebaut und alle Anbieter-Einstellungen an einem Ort"
+title: "MHM Rentiva Pro 6.3.0 – IBANs und Dokumente der Anbieter verschlüsselt gespeichert, Nachrichten als Unterhaltungen neu aufgebaut und alle Anbieter-Einstellungen an einem Ort"
 authors: [maxhandmade]
 tags: [release, rentiva, pro, vendor, security, messages, admin]
 date: 2026-10-11T06:30
 ---
 
-6.3.0 schützt, was Anbieter übermitteln: IBANs, Ausweisdokumente und Fahrzeugdokumente werden verschlüsselt und von der Mediathek ferngehalten. Nachrichten werden als Unterhaltungen neu aufgebaut, und die Anbieterverwaltung erhält eine Detailseite für Anbieter sowie einen zentralen Ort für alle Anbieter-Einstellungen. **Aktualisiere zuerst MHM Rentiva (Lite) auf 6.2.0, danach Pro.** Rentiva Pro 6.1.0 oder älter bricht neben Rentiva 6.2.0 im Anbieter-Panel mit einem Fehler ab, führe die beiden Updates also direkt nacheinander durch.
+6.3.0 schützt, was Anbieter übermitteln: IBANs, Ausweisdokumente und Fahrzeugdokumente werden verschlüsselt und von der Mediathek ferngehalten. Nachrichten werden als Unterhaltungen neu aufgebaut, und die Anbieterverwaltung erhält eine Detailseite für Anbieter sowie einen zentralen Ort für alle Anbieter-Einstellungen. **Aktualisiere zuerst MHM Rentiva (Lite) auf 6.2.0, danach Pro.** MHM Rentiva Pro 6.1.0 oder älter bricht neben MHM Rentiva 6.2.0 im Anbieter-Panel mit einem Fehler ab, führe die beiden Updates also direkt nacheinander durch.
 
 <!--truncate-->
 
@@ -31,7 +31,7 @@ Eine Unterhaltung besteht aus einer ersten Nachricht und ihren Antworten. Es gib
 - **Eine Detailseite für Anbieter:** Kennzahlen, Kontakt (Stadt bearbeitbar), Zahlung und Steuern mit protokollierter IBAN-Anzeige, die genehmigte Bewerbung und ihre Dokumente, Zuverlässigkeit und Abzeichen, die effektive Provision und ihre Herkunft, Buchungen und Bewertungen zu den Fahrzeugen des Anbieters sowie Sperren / Reaktivieren.
 - **Die Anbieterverwaltung öffnet sich mit „Aktive Anbieter“**, mit E-Mail, Stadt, Fahrzeuganzahl, effektiver Provision und Bewertung pro Anbieter, einer Zählerleiste und einer Karte „Umsatz nach Stadt“. Die Aktionen Genehmigen, Ablehnen, IBAN und Sperren werden innerhalb der Seite bestätigt statt in einem Browser-Pop-up. Eine Bewerbung wird abgelehnt, wenn ihre drei Dokumente nicht angehängt sind.
 - **Alle Anbieter-Einstellungen wandern nach Plugin-Einstellungen > Anbieter-Marktplatz**, und die Anbieterverwaltung verliert ihren Tab „Einstellungen“. Ein neuer Schalter „Neue Anbieter-Bewerbungen annehmen“ ist standardmäßig aktiviert. Die Einstellungen für Listungsgebühren werden jetzt tatsächlich gespeichert. Die acht verstreuten Anbieter-Optionen werden beim Update dorthin verschoben.
-- Im Rentiva-Bildschirm **Kunden** tragen Anbieter das Abzeichen „Anbieter“ oder „Gesperrter Anbieter“, und der Bildschirm **Buchungen** erhält einen Anbieter-Filter und eine Anbieter-Spalte.
+- Im MHM Rentiva-Bildschirm **Kunden** tragen Anbieter das Abzeichen „Anbieter“ oder „Gesperrter Anbieter“, und der Bildschirm **Buchungen** erhält einen Anbieter-Filter und eine Anbieter-Spalte.
 
 ## Fehlerbehebungen
 
@@ -47,4 +47,4 @@ Entfernt: die Action `mhmrentiva_message_read`, der Filter `mhmrentiva_account_v
 
 ---
 
-**Bezugsquelle.** Pro 6.3.0 ist auf GitHub als `v6.3.0` veröffentlicht und wird über den Rentiva-Pro-Download auf wpalemi.com bereitgestellt. Aktualisiere zuerst [Rentiva auf 6.2.0](/blog/rentiva-v6.2.0-release). Das vollständige Changelog wird mit dem Plugin in beiden Sprachen ausgeliefert.
+**Bezugsquelle.** Pro 6.3.0 ist auf GitHub als `v6.3.0` veröffentlicht und wird über den MHM Rentiva-Pro-Download auf wpalemi.com bereitgestellt. Aktualisiere zuerst [MHM Rentiva auf 6.2.0](/blog/rentiva-v6.2.0-release). Das vollständige Changelog wird mit dem Plugin in beiden Sprachen ausgeliefert.

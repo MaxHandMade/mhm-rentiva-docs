@@ -1,12 +1,12 @@
 ---
 slug: license-security-sprint-v4.30.x
-title: "Lisans Güvenlik Sertleştirme Sprint'i: Rentiva v4.30.0 → v4.30.2 (mhm-license-server v1.9.0–v1.9.3 ve CS v0.5.x ile)"
+title: "Lisans Güvenlik Sertleştirme Sprint'i: MHM Rentiva v4.30.0 → v4.30.2 (mhm-license-server v1.9.0–v1.9.3 ve CS v0.5.x ile)"
 authors: [maxhandmade]
 tags: [release, security, license, hardening, mhm-rentiva, mhm-license-server, mhm-currency-switcher]
 date: 2026-04-25T22:00
 ---
 
-Rentiva (ve Currency Switcher) Pro lisans katmanını kaynak-düzenleme bypass saldırılarına karşı sertleştiren iki günlük çapraz-eklenti sprint'i. **Üç Rentiva istemci sürümü** (v4.30.0 / v4.30.1 / v4.30.2), **dört lisans-sunucu sürümü** (v1.9.0 → v1.9.3) ve **üç Currency Switcher sürümü** (v0.5.0 / v0.5.1 / v0.5.2) ile birlikte yayımlandı. Canlıda mhmrentiva.com + wpalemi.com üzerinde uçtan-uca doğrulandı.
+MHM Rentiva (ve Currency Switcher) Pro lisans katmanını kaynak-düzenleme bypass saldırılarına karşı sertleştiren iki günlük çapraz-eklenti sprint'i. **Üç MHM Rentiva istemci sürümü** (v4.30.0 / v4.30.1 / v4.30.2), **dört lisans-sunucu sürümü** (v1.9.0 → v1.9.3) ve **üç Currency Switcher sürümü** (v0.5.0 / v0.5.1 / v0.5.2) ile birlikte yayımlandı. Canlıda mhmrentiva.com + wpalemi.com üzerinde uçtan-uca doğrulandı.
 
 <!--truncate-->
 
@@ -16,14 +16,14 @@ Bu yazı, **6.0.0'dan önce** çıkmış bir sürümün kaydıdır; 6.0.0 eklent
 
 ## Bu sprint neden gerçekleşti
 
-Rentiva eklentisi kaynak kodu **public GitHub repository'sinde** yayınlanıyor. Motive bir saldırgan kodu klonlayıp `Mode::canUseVendorMarketplace()`'i `return true;` olarak yamalayabilir ve lisans sunucusunu hiç çağırmadan Pro özellikleri açabilir. v1.8.0 *çapraz ürün* anahtar yeniden kullanımını (Currency Switcher anahtarı Rentiva'da) kapattı, ancak kaynak-düzenleme bypass'a karşı hiçbir şey yapmadı. **v4.30.x maliyeti yükseltir: bir crack artık HMAC imzası taklit etmek, sahte bir doğrulayıcı barındırmak VE sürekli yeni feature token'lar yaymak zorunda — ve yine de token'lar 24 saat içinde sona erer.**
+MHM Rentiva eklentisi kaynak kodu **public GitHub repository'sinde** yayınlanıyor. Motive bir saldırgan kodu klonlayıp `Mode::canUseVendorMarketplace()`'i `return true;` olarak yamalayabilir ve lisans sunucusunu hiç çağırmadan Pro özellikleri açabilir. v1.8.0 *çapraz ürün* anahtar yeniden kullanımını (Currency Switcher anahtarı MHM Rentiva'da) kapattı, ancak kaynak-düzenleme bypass'a karşı hiçbir şey yapmadı. **v4.30.x maliyeti yükseltir: bir crack artık HMAC imzası taklit etmek, sahte bir doğrulayıcı barındırmak VE sürekli yeni feature token'lar yaymak zorunda — ve yine de token'lar 24 saat içinde sona erer.**
 
 Tasarım hedefi olarak beş saldırı senaryosu kullanıldı:
 
 | Saldırı | Mekanizma | Tarafından savunulur |
 |---|---|---|
 | Kaynak-düzenleme `isActive() { return true; }` | Yerel Pro kapısını yama | Katman 4 (feature token) |
-| Çapraz ürün anahtar yeniden kullanımı | CS anahtarını Rentiva'da kullan | Katman 1 (slug bağlama, v1.8.0) |
+| Çapraz ürün anahtar yeniden kullanımı | CS anahtarını MHM Rentiva'da kullan | Katman 1 (slug bağlama, v1.8.0) |
 | Boş `product_slug` gövde | Satırı sil, eski uyumluluğa bin | v1.9.3'te sertleştirilmiş Katman 1 |
 | Sahte activate POST (script'ten) | İddia edilen site üzerinde kontrol yok | Katman 3 (ters site doğrulaması) |
 | Korsan anahtar + sahte sunucu | DNS hijack ile benzer | Katman 2 (yanıt imzalama) |
@@ -52,7 +52,7 @@ Tasarım hedefi olarak beş saldırı senaryosu kullanıldı:
 
 ### LicenseManager bağlantısı
 
-- `activate()` istek gövdesi artık `client_version = MHM_RENTIVA_VERSION` içeriyor. Sunucu bunu sürüm-bazlı ters doğrulama enforcement için kullanır (Rentiva için ≥4.30.0 alt sınır).
+- `activate()` istek gövdesi artık `client_version = MHM_RENTIVA_VERSION` içeriyor. Sunucu bunu sürüm-bazlı ters doğrulama enforcement için kullanır (MHM Rentiva için ≥4.30.0 alt sınır).
 - Başarılı yanıtın `feature_token` alanı mevcut lisans kaydının yanında saklanır.
 - Günlük doğrulama cron'u her tikte token'ı yeniler.
 
@@ -126,7 +126,7 @@ v1.9.3 deploy'undan sonra üç canlı saldırı senaryosu `wpalemi.com`'da curl 
 | Senaryo | Beklenen | Canlı sonuç |
 |---|---|---|
 | `product_slug` gövdeden kaldırılmış | `product_slug_required` reject | ✅ teyit |
-| Çapraz ürün slug swap (CS slug + Rentiva site) | `site_unreachable` (CS verify endpoint Rentiva site'inde yok) | ✅ teyit |
+| Çapraz ürün slug swap (CS slug + MHM Rentiva site) | `site_unreachable` (CS verify endpoint MHM Rentiva site'inde yok) | ✅ teyit |
 | Doğru akış regression | 200 active | ✅ teyit |
 
 ## Eşlik eden Currency Switcher sürümleri
@@ -135,7 +135,7 @@ v1.9.3 deploy'undan sonra üç canlı saldırı senaryosu `wpalemi.com`'da curl 
 
 ## Müşteri etkisi
 
-Bu sprint'ten sonra Rentiva v4.30.1+ (ve CS v0.5.2+) müşterileri:
+Bu sprint'ten sonra MHM Rentiva v4.30.1+ (ve CS v0.5.2+) müşterileri:
 
 - **Sadece lisans anahtarını girip Activate'e basar.** `wp-config.php` düzenlemesi yok.
 - Sunucu tarafı üç katmanlı savunma (slug bağlama + yanıt imzalama + ters doğrulama) tam aktif.
@@ -159,6 +159,6 @@ Kaynak-düzenleme + zero-config açığını kapatmak **asimetrik kripto** gerek
 ---
 
 *GitHub Releases:*
-- *Rentiva: v4.30.0 · v4.30.1 · v4.30.2*
+- *MHM Rentiva: v4.30.0 · v4.30.1 · v4.30.2*
 - *License Server: [v1.9.0](https://github.com/MaxHandMade/mhm-license-server/releases/tag/v1.9.0) · [v1.9.1](https://github.com/MaxHandMade/mhm-license-server/releases/tag/v1.9.1) · [v1.9.2](https://github.com/MaxHandMade/mhm-license-server/releases/tag/v1.9.2) · [v1.9.3](https://github.com/MaxHandMade/mhm-license-server/releases/tag/v1.9.3)*
 - *Currency Switcher: [v0.5.0](https://github.com/MaxHandMade/mhm-currency-switcher/releases/tag/v0.5.0) · [v0.5.1](https://github.com/MaxHandMade/mhm-currency-switcher/releases/tag/v0.5.1) · [v0.5.2](https://github.com/MaxHandMade/mhm-currency-switcher/releases/tag/v0.5.2)*

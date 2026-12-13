@@ -16,7 +16,7 @@ Bu sayfa, Vehicles list modülü konusunu teknik ve operasyonel açıdan standar
 - Özellikler
 - Geliştirici Notları
 
-Vehicles list modülü, Rentiva platformundaki **vehicle** süreçlerini yönetmek ve kullanıcılara sunmak için tasarlanmıştır.
+Vehicles list modülü, MHM Rentiva platformundaki **vehicle** süreçlerini yönetmek ve kullanıcılara sunmak için tasarlanmıştır.
 
 ## Kullanım
 

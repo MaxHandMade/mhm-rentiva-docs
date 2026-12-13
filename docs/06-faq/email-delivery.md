@@ -20,12 +20,12 @@ System emails (`Mailer::send`) use the default WordPress `wp_mail()` function. D
 ## ❌ 1. Emails Not Sent at All (System Errors)
 
 ### Log Check
-- **Diagnose:** Check email errors from the Rentiva > System Logs (AdvancedLogger) tab. The `EmailLog` post type records every sending attempt.
+- **Diagnose:** Check email errors from the MHM Rentiva > System Logs (AdvancedLogger) tab. The `EmailLog` post type records every sending attempt.
 - **Fix:** Update your SMTP settings based on the error message returned by the `Mailer` class.
 
 ### SMTP Configuration
 - **Reason:** The PHP `mail()` function is blocked on many modern servers.
-- **Fix:** Configure a SMTP provider (SendGrid, Mailgun, etc.) using a plugin like "WP Mail SMTP" or directly from Rentiva settings.
+- **Fix:** Configure a SMTP provider (SendGrid, Mailgun, etc.) using a plugin like "WP Mail SMTP" or directly from MHM Rentiva settings.
 
 ---
 

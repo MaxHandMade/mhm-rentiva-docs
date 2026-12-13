@@ -16,7 +16,7 @@ Diese Seite beschreibt das Modul „Unified Search“ als Standardreferenz und b
 - Funktionen
 - Hinweise für Entwickler
 
-Das Modul „Unified Search“ dient dazu, **Fahrzeug**-Suchvorgänge auf der Rentiva-Plattform zu verwalten und Besuchern bereitzustellen.
+Das Modul „Unified Search“ dient dazu, **Fahrzeug**-Suchvorgänge auf der MHM Rentiva-Plattform zu verwalten und Besuchern bereitzustellen.
 
 ## Verwendung
 

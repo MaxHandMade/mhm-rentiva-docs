@@ -22,7 +22,7 @@ Bu sayfa, Vendor application form modülü konusunu teknik ve operasyonel açıd
 - Özellikler
 - Geliştirici Notları
 
-Vendor application form modülü, Rentiva platformundaki **vendor** süreçlerini yönetmek ve kullanıcılara sunmak için tasarlanmıştır.
+Vendor application form modülü, MHM Rentiva platformundaki **vendor** süreçlerini yönetmek ve kullanıcılara sunmak için tasarlanmıştır.
 
 ## Kullanım
 

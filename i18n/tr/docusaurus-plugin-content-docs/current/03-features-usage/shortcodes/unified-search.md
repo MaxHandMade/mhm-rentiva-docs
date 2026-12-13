@@ -16,7 +16,7 @@ Bu sayfa, Unified search modülü konusunu teknik ve operasyonel açıdan standa
 - Özellikler
 - Geliştirici Notları
 
-Unified search modülü, Rentiva platformundaki **vehicle** süreçlerini yönetmek ve kullanıcılara sunmak için tasarlanmıştır.
+Unified search modülü, MHM Rentiva platformundaki **vehicle** süreçlerini yönetmek ve kullanıcılara sunmak için tasarlanmıştır.
 
 ## Kullanım
 

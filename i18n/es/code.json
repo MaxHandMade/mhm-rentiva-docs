@@ -23,8 +23,8 @@
   "Powerful Booking Infrastructure": {
     "message": "Potente infraestructura de reservas"
   },
-  "The Rentiva dashboard showing total bookings, booking value, a seven-day chart, booking statuses and payments": {
-    "message": "El escritorio de Rentiva con el total de reservas, el valor de las reservas, un gráfico de siete días, los estados de las reservas y los pagos"
+  "The MHM Rentiva dashboard showing total bookings, booking value, a seven-day chart, booking statuses and payments": {
+    "message": "El escritorio de MHM Rentiva con el total de reservas, el valor de las reservas, un gráfico de siete días, los estados de las reservas y los pagos"
   },
   "The dashboard tracks bookings, booking value and payments together — a seven-day chart, status breakdown, pending payments and held deposits — while checkout and payment run through WooCommerce.": {
     "message": "El escritorio reúne reservas, valor de las reservas y pagos (un gráfico de siete días, desglose por estado, pagos pendientes y anticipos retenidos), mientras que el proceso de compra y el pago se gestionan a través de WooCommerce."

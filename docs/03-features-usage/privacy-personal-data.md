@@ -8,7 +8,7 @@ slug: /features-usage/privacy-personal-data
 
 ![Version](https://img.shields.io/github/v/release/MaxHandMade/mhm-rentiva?style=flat-square&label=version&color=blue) ![Docs](https://img.shields.io/badge/docs-usage_guide-0f766e?style=flat-square) ![Updated](https://img.shields.io/github/release-date/MaxHandMade/mhm-rentiva?style=flat-square&label=last%20updated&color=orange)
 
-MHM Rentiva plugs into WordPress's own personal data tools. When a customer asks what you hold about them, or asks you to erase it, you handle the request from **Tools > Export Personal Data** and **Tools > Erase Personal Data**, and Rentiva adds its data to both. It also adds a ready-made section to your privacy policy guide.
+MHM Rentiva plugs into WordPress's own personal data tools. When a customer asks what you hold about them, or asks you to erase it, you handle the request from **Tools > Export Personal Data** and **Tools > Erase Personal Data**, and MHM Rentiva adds its data to both. It also adds a ready-made section to your privacy policy guide.
 
 > Parts marked **(Pro)** need **MHM Rentiva Pro**. They keep working after a license ends, because the data and the customer's rights over it remain.
 
@@ -38,7 +38,7 @@ The erasure follows these rules:
 
 - **Bookings:** completed, cancelled, refunded and no-show bookings are **anonymised**: name, contact details and notes are removed; the date, vehicle and amount stay for your accounts, and the copy on the linked WooCommerce order line is anonymised too. Bookings that are pending, confirmed or in progress are **kept** and listed in the result, because a running rental still needs someone to reach. Run the erasure again once they end. If a booking cannot be fully anonymised the result says so; run it again in 15 minutes.
 - **Contact messages, e-mail log and application log:** deleted.
-- **Account details:** Rentiva's account details are deleted. The WordPress user account is **not** deleted; delete it from **Users** if you need to. If the customer had switched an e-mail notification **off**, that choice is kept so the deleted account does not start receiving e-mails again.
+- **Account details:** MHM Rentiva's account details are deleted. The WordPress user account is **not** deleted; delete it from **Users** if you need to. If the customer had switched an e-mail notification **off**, that choice is kept so the deleted account does not start receiving e-mails again.
 - **Linked WooCommerce orders** keep their billing details according to your WooCommerce privacy setting.
 - **Messages (Pro):** the person's conversations are deleted completely, your replies included. A conversation that has an open report stays until you close the report, and the result says so.
 - **Messages to customers (Pro):** a vendor's conversations stay with the customers, closed, without the vendor's name and contact details.
@@ -50,9 +50,9 @@ The erasure follows these rules:
 
 ## Policy guide text
 
-Under **Settings > Privacy** (the policy guide) Rentiva adds two suggestions that you copy into your own privacy policy. Keep what applies to your site and adjust the retention periods:
+Under **Settings > Privacy** (the policy guide) MHM Rentiva adds two suggestions that you copy into your own privacy policy. Keep what applies to your site and adjust the retention periods:
 
-- **MHM Rentiva:** sections for **Bookings**, **Contact form**, **E-mails and logs** and **Your account**, plus a reminder that database backups made with Rentiva's database tools contain this data and are not changed by an erasure request: delete old backups yourself.
+- **MHM Rentiva:** sections for **Bookings**, **Contact form**, **E-mails and logs** and **Your account**, plus a reminder that database backups made with MHM Rentiva's database tools contain this data and are not changed by an erasure request: delete old backups yourself.
 - **MHM Rentiva Pro (Pro):** sections for **Messages** (including that a vendor sees the customer's first name and initial, and that contact details are hidden until a booking is confirmed), **Vendors** (including the warnings and the ban record) and **Consent**, plus a reminder that report caches hold copies of customer names and e-mail addresses for up to 24 hours, that report CSV files saved in `uploads/mhm-rentiva-exports/` are not deleted automatically (delete them when you no longer need them), and that the administrator audit log, which records which staff member viewed bank or document details, is kept.
 
 ---
@@ -73,7 +73,7 @@ The personal data export and erasure, the policy guide text and the My Account r
 ---
 
 ### Section Summary
-- Use **Tools > Export / Erase Personal Data**; Rentiva adds bookings, contact messages, e-mail log, account details and the application log (erase only). Pro adds messages, vendor data, vendor warnings and ban records, and consent records.
+- Use **Tools > Export / Erase Personal Data**; MHM Rentiva adds bookings, contact messages, e-mail log, account details and the application log (erase only). Pro adds messages, vendor data, vendor warnings and ban records, and consent records.
 - Closed bookings are anonymised, running ones are kept.
 - Copy the policy guide sections into your privacy policy.
 

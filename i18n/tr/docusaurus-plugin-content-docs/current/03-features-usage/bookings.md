@@ -110,7 +110,7 @@ Rezervasyonun aracı çöpe atılmışsa ya da yayında değilse araç listesi o
 **Güncelle** ile bir rezervasyonu başka bir araca taşıyabilirsiniz. Ne olacağı paraya bağlıdır:
 
 - **Henüz ödeme yoksa:** rezervasyon yeni araçta yapılmış sayılır ve o aracın kalan ödeme koşullarını alır. Kalan tutarı çevrimiçi ödenen bir araçta rezervasyon, ödeme bağlantısıyla ödenen tam ödemeli bir rezervasyona dönüşür.
-- **Tahsil edilmiş ya da yolda bir ödeme varsa** (örneğin beklemedeki bir havale, bitmemiş bir ödeme ya da yeniden denenebilir bir kart ödemesi): rezervasyon, ödendiği koşulları korur ve kalan tutar kaybolmaz. Aynı türden bir araca taşıyabilirsiniz: kendi araçlarınızı kendi aranızda ya da bayi araçlarını kendi aralarında. Rentiva Pro 6.7.2 ile bir bayinin rezervasyonu yalnızca aynı bayinin araçlarına taşınabilir; başka bir bayinin aracına taşıma "Ödemesi alınmış bir rezervasyon başka bir bayinin aracına taşınamaz. İptal edip yeni bir rezervasyon oluşturun." uyarısıyla reddedilir (ödeme sürüyorsa ödemenin tamamlanmasını beklemenizi ya da siparişi iptal etmenizi söyleyen bir uyarıyla).
+- **Tahsil edilmiş ya da yolda bir ödeme varsa** (örneğin beklemedeki bir havale, bitmemiş bir ödeme ya da yeniden denenebilir bir kart ödemesi): rezervasyon, ödendiği koşulları korur ve kalan tutar kaybolmaz. Aynı türden bir araca taşıyabilirsiniz: kendi araçlarınızı kendi aranızda ya da bayi araçlarını kendi aralarında. MHM Rentiva Pro 6.7.2 ile bir bayinin rezervasyonu yalnızca aynı bayinin araçlarına taşınabilir; başka bir bayinin aracına taşıma "Ödemesi alınmış bir rezervasyon başka bir bayinin aracına taşınamaz. İptal edip yeni bir rezervasyon oluşturun." uyarısıyla reddedilir (ödeme sürüyorsa ödemenin tamamlanmasını beklemenizi ya da siparişi iptal etmenizi söyleyen bir uyarıyla).
 - **Kendi araçlarınızla bayi araçları arasında**, parası tahsil edilmiş ya da yolda olan rezervasyon taşınmaz. Araç olduğu gibi kalır, formun geri kalanı kaydedilir ve bir uyarı ödemeyi beklemenizi ya da siparişini iptal etmenizi, ödenmiş bir rezervasyonda ise onu iptal edip yeni bir rezervasyon oluşturmanızı söyler.
 
 ### Tarihler ve kapalı günler
@@ -134,7 +134,7 @@ Fiyat değiştiğinde:
 
 Hiç ödeme alınmamış (tahsilat yok, siparişe bağlı değil) yüzde kaporalı bir rezervasyonda kapora, yeni toplama rezervasyonun kendi oranıyla uyar: %10'luk kapora yeni toplamın %10'u olur ve kalan tutar buna göre yazılır. Ayarlardaki bugünkü kapora oranı eski rezervasyona uygulanmaz. Sabit tutarlı kapora, siparişe bağlı ya da ödemesi olan rezervasyonda kapora olduğu gibi kalır; yalnızca kalan tutar yeni toplamı izler.
 
-**Fiyatları vergisiz giren mağazalar.** Böyle bir rezervasyon, kapora ödendikten sonra yeniden fiyatlandırıldığında kalan tutar kaporanın vergisini hesaba katar ve düzenleme ekranı geçerli her yeni toplamı kabul eder. Rentiva bir iadeden sonra ne kadar para elinde kaldığını hesaplarken iadeyi vergisiz sayar.
+**Fiyatları vergisiz giren mağazalar.** Böyle bir rezervasyon, kapora ödendikten sonra yeniden fiyatlandırıldığında kalan tutar kaporanın vergisini hesaba katar ve düzenleme ekranı geçerli her yeni toplamı kabul eder. MHM Rentiva bir iadeden sonra ne kadar para elinde kaldığını hesaplarken iadeyi vergisiz sayar.
 
 ---
 
@@ -171,7 +171,7 @@ Yükseltmeden önce oluşturulmuş bir kalan ödeme bağlantısı, vergi ya da k
 
 **Ödeme yönetimi** kutusu **Rezervasyon geçmişi** ile biter.
 
-- **Not ekle:** bir not yazın, **Tür**ü seçin (**Not** ya da **Müşteri iletişimi**) ve **Not ekle** düğmesine basın. Boş not, **Güncelle**'yi engellemeden reddedilir ve sonuç kutunun içinde gösterilir. Durum, ödeme ve sistem satırlarını Rentiva kendisi yazar.
+- **Not ekle:** bir not yazın, **Tür**ü seçin (**Not** ya da **Müşteri iletişimi**) ve **Not ekle** düğmesine basın. Boş not, **Güncelle**'yi engellemeden reddedilir ve sonuç kutunun içinde gösterilir. Durum, ödeme ve sistem satırlarını MHM Rentiva kendisi yazar.
 - **Geçmiş:** en yeni üstte; her satırda tür (Not, Durum değişikliği, Ödeme güncellemesi, Müşteri iletişimi, Sistem), tarih ve "… tarafından" adı. Otomatik işlerin yazdığı satırlar **Sistem** gösterir. Yalnızca son beş kayıt açıktır; kalanı "+ N daha fazla kayıt" altındadır.
 - Her ödeme değişikliği tek satır yazılır, örneğin "Ödeme: Bekleyen → Kısmen ödendi". Kapora onayı, kalan ödeme, WooCommerce siparişi, iade, otomatik iptal, **Güncelle** ile yeniden fiyatlama ve ödeme türü değişimi böyle bir satır yazar.
 - Diğer satırlar: elden iadenin kapatılması, iade yapılmayacağının gerekçesi, müşteriye gönderilen e-posta ve kalan ödeme bağlantısının oluşturulması ya da e-postalanması.
@@ -192,7 +192,7 @@ Yükseltmeden önce oluşturulmuş bir kalan ödeme bağlantısı, vergi ya da k
 - İptal edilmemiş, ödenmiş bir WooCommerce rezervasyonunda "WooCommerce sipariş ekranından iade edilebilir." yazar.
 - Çevrim dışı para için kutu **Kanal**, **Ödenen**, **Zaten iade edildi** ve **İade edilebilir kalan tutar** satırlarını listeler.
 
-**Elden iade (nakit, havale).** İade elle geri ödenecekse durum **Elden transfer bekleniyor** olur. Parayı teslim ettiğinizde isteğe bağlı bir **Ödeme referansı (isteğe bağlı)** yazın ve **Elden transferi onayla** düğmesine basın. Rezervasyon geçmişine yazılır; referans girildiyse müşteriye, iadesinin o referansla aktarıldığını söyleyen bir e-posta gider. Elle geri ödenen iadede müşteri WooCommerce'in "siparişiniz iade edildi" e-postasını almaz; yalnızca Rentiva'nın "iade size manuel olarak aktarılacaktır" e-postası gider (Rentiva e-postası kapalıysa ya da adres yoksa WooCommerce'inki kalır). Ödeme ağ geçidinin geri verdiği iadede WooCommerce e-postası değişmez.
+**Elden iade (nakit, havale).** İade elle geri ödenecekse durum **Elden transfer bekleniyor** olur. Parayı teslim ettiğinizde isteğe bağlı bir **Ödeme referansı (isteğe bağlı)** yazın ve **Elden transferi onayla** düğmesine basın. Rezervasyon geçmişine yazılır; referans girildiyse müşteriye, iadesinin o referansla aktarıldığını söyleyen bir e-posta gider. Elle geri ödenen iadede müşteri WooCommerce'in "siparişiniz iade edildi" e-postasını almaz; yalnızca MHM Rentiva'nın "iade size manuel olarak aktarılacaktır" e-postası gider (MHM Rentiva e-postası kapalıysa ya da adres yoksa WooCommerce'inki kalır). Ödeme ağ geçidinin geri verdiği iadede WooCommerce e-postası değişmez.
 
 **İnceleme gerekiyor.** Otomatik iptal ödenmiş bir sipariş bulup para hareket ettirmediyse durum **İnceleme gerekiyor — ödenmiş bir sipariş bulundu, para hareket etmedi** olur. **İptal et ve iadeyi başlat** iptal eder ve iadeyi başlatır. **İade yapılmayacak** incelemeyi kapatır; **İade neden yapılmıyor?** alanına gerekçeyi yazmalısınız ve geçmişe kaydedilir. Rezervasyon zaten iptal edilmişse ödenmiş siparişi önce WooCommerce sipariş ekranından iade edin.
 

@@ -21,7 +21,7 @@ Zahlungsfehler entstehen in der Regel durch API-Verbindungen, Status-Zuordnungen
 
 ### HTTP 400 / 401 (Bad Request / Unauthorized)
 - **Grund:** API-Schlüssel (Public/Private Key) falsch eingegeben oder Test-/Live-Modus stimmt nicht überein.
-- **Lösung:** Prüfe die Schlüssel und den „Betriebsmodus“ im Tab Rentiva > Zahlungseinstellungen.
+- **Lösung:** Prüfe die Schlüssel und den „Betriebsmodus“ im Tab MHM Rentiva > Zahlungseinstellungen.
 
 ### HTTP 403 (Zugriff verweigert)
 - **Grund:** Die IP-Adressen des Zahlungsanbieters werden möglicherweise von der Server-Firewall (WAF/Cloudflare) blockiert.
@@ -37,8 +37,8 @@ Zahlungsfehler entstehen in der Regel durch API-Verbindungen, Status-Zuordnungen
 
 ### Zahlung „Abgeschlossen“, aber Buchung noch „Ausstehend“?
 - **Prüfen:** Stelle sicher, dass der WooCommerce-Bestellstatus `processing` oder `completed` ist.
-- **Technisches Detail:** Rentiva lauscht auf die WooCommerce-Status-Hooks (`woocommerce_order_status_changed`). Wenn die automatische Auslösung nicht erfolgt, liegt möglicherweise ein Plugin-Konflikt vor.
-- **Lösung:** Aktualisiere die Bestellung manuell und teste, ob sich der Rentiva-Status synchronisiert.
+- **Technisches Detail:** MHM Rentiva lauscht auf die WooCommerce-Status-Hooks (`woocommerce_order_status_changed`). Wenn die automatische Auslösung nicht erfolgt, liegt möglicherweise ein Plugin-Konflikt vor.
+- **Lösung:** Aktualisiere die Bestellung manuell und teste, ob sich der MHM Rentiva-Status synchronisiert.
 
 ---
 
@@ -64,7 +64,7 @@ Bei allen API-Aufrufen wird ein `idempotency`-Schlüssel verwendet:
 ## 🙋 5. Warenkorb, Zahlungsseite und Gäste: Häufige Fragen
 
 ### Warum sieht mein Warenkorb oder meine Zahlungsseite „klassisch“ aus, obwohl ich den Warenkorb-/Kasse-Block verwende?
-Solange sich eine Miete im Warenkorb befindet, zeigt Rentiva den klassischen Warenkorb von WooCommerce und die klassische Zahlungsseite an, damit die Buchungsschritte, die Anzahlung und der Restbetrag erscheinen. Ein Warenkorb, der nur Shop-Produkte enthält, behält den Warenkorb-Block. Um den Warenkorb-Block beizubehalten, deaktiviere **Klassische Warenkorb-Seite** unter MHM Rentiva > Einstellungen > Tab „Zahlung“; siehe [Zahlungseinstellungen](../02-core-configuration/payments.md).
+Solange sich eine Miete im Warenkorb befindet, zeigt MHM Rentiva den klassischen Warenkorb von WooCommerce und die klassische Zahlungsseite an, damit die Buchungsschritte, die Anzahlung und der Restbetrag erscheinen. Ein Warenkorb, der nur Shop-Produkte enthält, behält den Warenkorb-Block. Um den Warenkorb-Block beizubehalten, deaktiviere **Klassische Warenkorb-Seite** unter MHM Rentiva > Einstellungen > Tab „Zahlung“; siehe [Zahlungseinstellungen](../02-core-configuration/payments.md).
 
 ### Warum gibt es bei einer Miete keine „Nachnahme“?
 Sie wird bei einer Buchung nie angeboten: Eine an der Haustür gezahlte Anzahlung ist keine Anzahlung, und der Restbetrag wird ohnehin bei der Abholung bezahlt. Reine Shop-Bestellungen behalten sie. Wenn Nachnahme deine einzige aktivierte Zahlungsart ist, aktiviere Karte oder Banküberweisung unter WooCommerce > Einstellungen > Zahlungen. Falls sie dennoch ausgewählt wird (zum Beispiel im Kasse-Block, wenn die Einstellung für den klassischen Warenkorb deaktiviert ist), wird sie zwar angezeigt, bei Auswahl aber abgelehnt mit „Nachnahme ist für eine Buchung nicht verfügbar. Bitte wähle eine andere Zahlungsart.“
@@ -76,7 +76,7 @@ Wird dasselbe Fahrzeug erneut für sich überschneidende Daten gewählt (zum Bei
 Ein anderer Kunde hat diese Daten zuerst gebucht. Der Kunde sieht eine Meldung, dass das Fahrzeug für die Daten nicht mehr verfügbar ist, und auf der Warenkorb-Seite wird die Zeile mit dieser Begründung entfernt. Er kann andere Daten oder ein anderes Fahrzeug wählen.
 
 ### Auf einem Button steht „Verstanden, nicht mehr anzeigen“. Was bewirkt er?
-Er blendet den Hinweis zu blockbasierten Warenkorb- oder Zahlungsseiten nur für dich aus; andere Administratoren sehen ihn weiterhin. Der Hinweis erscheint nur auf Rentiva-Seiten und auf der Plugins-Seite.
+Er blendet den Hinweis zu blockbasierten Warenkorb- oder Zahlungsseiten nur für dich aus; andere Administratoren sehen ihn weiterhin. Der Hinweis erscheint nur auf MHM Rentiva-Seiten und auf der Plugins-Seite.
 
 ### Der Kunde ist ein Gast. Wie sieht er seine Reservierung?
 Auf der Zahlungsseite sieht ein Gast das WooCommerce-Feld **Ein Konto erstellen?**, solange sich eine Miete im Warenkorb befindet. Erstellt er ein Konto, erscheint die Buchung unter **Mein Konto**. Ohne Konto gibt es für ihn keine Seite „Mein Konto“; die Dankeseite und die E-Mails enthalten die Buchungsdetails.
@@ -89,7 +89,7 @@ Diese Fragen gelten, wenn **Restzahlung** auf **Online, bis zum Ende des Zeitrau
 Der Kunde hat den Restbetrag nicht bis zur Frist bezahlt (Abholung minus **Stornierungsfrist (Stunden)**). Was bereits bezahlt wurde, wird einbehalten, und der Kunde hat die Stornierungs-E-Mail erhalten. Der Buchungsverlauf nennt den Grund. Wenn du eine solche Buchung selbst stornieren möchtest, nachdem die Frist des Kunden abgelaufen ist, verwende **Ohne Erstattung stornieren** im Feld **Zahlungsverwaltung**.
 
 ### Die Frist ist abgelaufen und die Buchung wurde nicht storniert.
-Rentiva storniert nicht von selbst, wenn eine Banküberweisung für den Restbetrag in WooCommerce **In Wartestellung** ist (bestätige sie oder verwende **Ohne Erstattung stornieren**), wenn die Buchung ohne Anfrage des Kunden geändert wurde (der Kunde hat nach der E-Mail mindestens 24 Stunden Zeit) oder wenn ihre Zahlungen nicht auseinandergehalten werden können (eine Bestellung, die mit anderen Artikeln geteilt wird, mehr als eine Währung oder widersprüchliche Datensätze). Ein Hinweis in der Buchungsliste und im Dashboard zählt diese Buchungen und verlinkt darauf.
+MHM Rentiva storniert nicht von selbst, wenn eine Banküberweisung für den Restbetrag in WooCommerce **In Wartestellung** ist (bestätige sie oder verwende **Ohne Erstattung stornieren**), wenn die Buchung ohne Anfrage des Kunden geändert wurde (der Kunde hat nach der E-Mail mindestens 24 Stunden Zeit) oder wenn ihre Zahlungen nicht auseinandergehalten werden können (eine Bestellung, die mit anderen Artikeln geteilt wird, mehr als eine Währung oder widersprüchliche Datensätze). Ein Hinweis in der Buchungsliste und im Dashboard zählt diese Buchungen und verlinkt darauf.
 
 ### Der Kunde hat bezahlt, nachdem die Buchung storniert wurde.
 Die Zahlung wird nicht verbucht und die Buchung wird nicht wieder geöffnet. Eine Warnung in der Buchung bietet **Diese Zahlung erstatten** oder **Buchung wieder öffnen** an (falls die Daten noch frei sind). Der Kunde erhält die Information, dass die Zahlung geprüft wird.
@@ -114,7 +114,7 @@ Diese Fragen gelten, wenn **Restzahlung** auf **Online, bis zum Ende des Zeitrau
 Der Kunde hat den Restbetrag nicht bis zur Frist bezahlt (Abholung minus **Stornierungsfrist (Stunden)**). Was bereits bezahlt wurde, wird einbehalten, und der Kunde hat die Stornierungs-E-Mail erhalten. Der Buchungsverlauf nennt den Grund. Wenn du eine solche Buchung selbst stornieren möchtest, nachdem die Frist des Kunden abgelaufen ist, verwende **Ohne Erstattung stornieren** im Feld **Zahlungsverwaltung**.
 
 ### Die Frist ist abgelaufen und die Buchung wurde nicht storniert.
-Rentiva storniert nicht von selbst, wenn eine Banküberweisung für den Restbetrag in WooCommerce **In Wartestellung** ist (bestätige sie oder verwende **Ohne Erstattung stornieren**), wenn die Buchung ohne Anfrage des Kunden geändert wurde (der Kunde hat nach der E-Mail mindestens 24 Stunden Zeit) oder wenn ihre Zahlungen nicht auseinandergehalten werden können (eine Bestellung, die mit anderen Artikeln geteilt wird, mehr als eine Währung oder widersprüchliche Datensätze). Ein Hinweis in der Buchungsliste und im Dashboard zählt diese Buchungen und verlinkt darauf.
+MHM Rentiva storniert nicht von selbst, wenn eine Banküberweisung für den Restbetrag in WooCommerce **In Wartestellung** ist (bestätige sie oder verwende **Ohne Erstattung stornieren**), wenn die Buchung ohne Anfrage des Kunden geändert wurde (der Kunde hat nach der E-Mail mindestens 24 Stunden Zeit) oder wenn ihre Zahlungen nicht auseinandergehalten werden können (eine Bestellung, die mit anderen Artikeln geteilt wird, mehr als eine Währung oder widersprüchliche Datensätze). Ein Hinweis in der Buchungsliste und im Dashboard zählt diese Buchungen und verlinkt darauf.
 
 ### Der Kunde hat bezahlt, nachdem die Buchung storniert wurde.
 Die Zahlung wird nicht verbucht und die Buchung wird nicht wieder geöffnet. Eine Warnung in der Buchung bietet **Diese Zahlung erstatten** oder **Buchung wieder öffnen** an (falls die Daten noch frei sind). Der Kunde erhält die Information, dass die Zahlung geprüft wird.

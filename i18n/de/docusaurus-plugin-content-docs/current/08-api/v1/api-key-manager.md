@@ -13,7 +13,7 @@ sidebar_position: 30
 
 # 🔑 API-Schlüsselverwaltung
 
-API-Schlüssel sind digitale Identitäten, mit denen Software von Drittanbietern (mobile Apps, ERP-Systeme, Buchhaltungssoftware usw.) auf Rentiva-Daten zugreifen kann.
+API-Schlüssel sind digitale Identitäten, mit denen Software von Drittanbietern (mobile Apps, ERP-Systeme, Buchhaltungssoftware usw.) auf MHM Rentiva-Daten zugreifen kann.
 
 ---
 

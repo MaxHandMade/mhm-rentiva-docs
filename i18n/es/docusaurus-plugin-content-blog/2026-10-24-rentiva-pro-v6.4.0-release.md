@@ -1,12 +1,12 @@
 ---
 slug: rentiva-pro-v6.4.0-release
-title: "Rentiva Pro 6.4.0: las transferencias cobran el anticipo que configuras, el carrito de transferencias se calcula en el servidor y vistas previas seguras en los editores"
+title: "MHM Rentiva Pro 6.4.0: las transferencias cobran el anticipo que configuras, el carrito de transferencias se calcula en el servidor y vistas previas seguras en los editores"
 authors: [maxhandmade]
 tags: [release, rentiva, pro, transfer, payments, elementor, security]
 date: 2026-10-24T06:30
 ---
 
-6.4.0 hace que las transferencias cobren lo que indican tus ajustes. El carrito de transferencias ahora calcula el precio de cada transferencia en el servidor y cobra el anticipo configurado en Ajustes > Transferencia; antes, tomaba el precio del navegador y siempre cobraba el importe completo. Los widgets de Pro muestran vistas previas seguras en los editores, y los correos electrónicos de Pro reciben nombres traducidos y el idioma del sitio. No se ejecuta ningún paso de base de datos al actualizar. **Actualiza primero MHM Rentiva (Lite) a 6.3.0 y después Pro.** Junto a Rentiva 6.2.1 o anterior, Pro 6.4.0 desactiva sus funciones hasta que se actualice Rentiva, así que haz las dos actualizaciones una tras otra.
+6.4.0 hace que las transferencias cobren lo que indican tus ajustes. El carrito de transferencias ahora calcula el precio de cada transferencia en el servidor y cobra el anticipo configurado en Ajustes > Transferencia; antes, tomaba el precio del navegador y siempre cobraba el importe completo. Los widgets de Pro muestran vistas previas seguras en los editores, y los correos electrónicos de Pro reciben nombres traducidos y el idioma del sitio. No se ejecuta ningún paso de base de datos al actualizar. **Actualiza primero MHM Rentiva (Lite) a 6.3.0 y después Pro.** Junto a MHM Rentiva 6.2.1 o anterior, Pro 6.4.0 desactiva sus funciones hasta que se actualice MHM Rentiva, así que haz las dos actualizaciones una tras otra.
 
 <!--truncate-->
 
@@ -32,13 +32,13 @@ Las transferencias ahora cobran el anticipo que configuras en **Ajustes > Transf
 ## Elementor y los editores
 
 - **Los widgets de Elementor Resultados de transferencias (11 ajustes) y Mis mensajes (1 ajuste)** tienen una sección «Ajustes adicionales» con los mismos ajustes que sus bloques. Los valores por defecto equivalen a la salida actual, así que las páginas guardadas se ven igual.
-- **Vistas previas seguras.** En los editores de Elementor y de bloques, Resultados de transferencias, Perfil del vendedor, Mis mensajes, Búsqueda de transferencias, Rutas populares y Directorio de vendedores se muestran dentro del mismo marco de vista previa que los widgets de Rentiva. Hasta que eliges ubicaciones de búsqueda o un vendedor, muestran transferencias de ejemplo, un vendedor de ejemplo y conversaciones de mensajes de ejemplo con una nota; las ubicaciones elegidas ejecutan una búsqueda real y un vendedor elegido muestra ese perfil. Tus propios mensajes nunca aparecen y los formularios están inactivos. Perfil del vendedor explica cuándo no se encuentra ningún vendedor en lugar de mostrar un recuadro vacío.
-- **Los bloques de Pro están traducidos** y se encuentran en la categoría «Rentiva» junto con los bloques de Rentiva. Se ha eliminado el prefijo «MHM » de los nombres de los widgets y bloques de Pro, y han cambiado dos títulos de bloque: «Mensajes» ahora es «Mis mensajes» y «Rutas de transferencia populares» ahora es «Rutas populares».
+- **Vistas previas seguras.** En los editores de Elementor y de bloques, Resultados de transferencias, Perfil del vendedor, Mis mensajes, Búsqueda de transferencias, Rutas populares y Directorio de vendedores se muestran dentro del mismo marco de vista previa que los widgets de MHM Rentiva. Hasta que eliges ubicaciones de búsqueda o un vendedor, muestran transferencias de ejemplo, un vendedor de ejemplo y conversaciones de mensajes de ejemplo con una nota; las ubicaciones elegidas ejecutan una búsqueda real y un vendedor elegido muestra ese perfil. Tus propios mensajes nunca aparecen y los formularios están inactivos. Perfil del vendedor explica cuándo no se encuentra ningún vendedor en lugar de mostrar un recuadro vacío.
+- **Los bloques de Pro están traducidos** y se encuentran en la categoría «MHM Rentiva» junto con los bloques de MHM Rentiva. Se ha eliminado el prefijo «MHM » de los nombres de los widgets y bloques de Pro, y han cambiado dos títulos de bloque: «Mensajes» ahora es «Mis mensajes» y «Rutas de transferencia populares» ahora es «Rutas populares».
 
 ## Correos electrónicos
 
 - **La vista previa de correos electrónicos muestra las 31 plantillas de Pro con su nombre traducido** (aparecían «Vendor approved», «Payout approved», etc. en inglés), cada una rellenada con datos de ejemplo de vendedor, pago al proveedor, comisión, informe y mensaje en lugar de huecos vacíos.
-- **Los correos electrónicos de Pro usan el idioma del sitio**, junto con los de Rentiva, incluso mientras trabaja un administrador con otro idioma en su perfil.
+- **Los correos electrónicos de Pro usan el idioma del sitio**, junto con los de MHM Rentiva, incluso mientras trabaja un administrador con otro idioma en su perfil.
 
 ## Correcciones
 
@@ -54,8 +54,8 @@ Un vendedor cuyo IBAN no se pudo leer tras la actualización a 6.3.0 no puede so
 
 ## Para desarrolladores
 
-Requiere MHM Rentiva 6.3.0 (antes 6.2.0). Eliminado: una antigua página de ajustes de transferencia a la que no llegaba ningún menú ni enlace, su gestor de guardado y la acción `admin_post_mhmrentiva_save_transfer_settings`. El carrito de transferencias solo lee las claves `mhmrentiva_transfer_deposit_*` de la pestaña Transferencia, ya no `rentiva_transfer_deposit_*`. Pro se engancha a `mhmrentiva_cart_item_name`, `mhmrentiva_email_template_labels`, `mhmrentiva_email_preview_context` y `mhmrentiva_parity_labels` de Rentiva. Los filtros `_html` de Directorio de vendedores, Perfil del vendedor y Rutas populares ahora también reciben las salidas vacías tempranas, con atributos normalizados.
+Requiere MHM Rentiva 6.3.0 (antes 6.2.0). Eliminado: una antigua página de ajustes de transferencia a la que no llegaba ningún menú ni enlace, su gestor de guardado y la acción `admin_post_mhmrentiva_save_transfer_settings`. El carrito de transferencias solo lee las claves `mhmrentiva_transfer_deposit_*` de la pestaña Transferencia, ya no `rentiva_transfer_deposit_*`. Pro se engancha a `mhmrentiva_cart_item_name`, `mhmrentiva_email_template_labels`, `mhmrentiva_email_preview_context` y `mhmrentiva_parity_labels` de MHM Rentiva. Los filtros `_html` de Directorio de vendedores, Perfil del vendedor y Rutas populares ahora también reciben las salidas vacías tempranas, con atributos normalizados.
 
 ---
 
-**Dónde conseguirlo.** Pro 6.4.0 está publicado en GitHub como `v6.4.0` y se distribuye mediante la descarga de Rentiva Pro en wpalemi.com. Actualiza primero [Rentiva a 6.3.0](/blog/rentiva-v6.3.0-release). El registro de cambios completo se incluye con el plugin en ambos idiomas.
+**Dónde conseguirlo.** Pro 6.4.0 está publicado en GitHub como `v6.4.0` y se distribuye mediante la descarga de MHM Rentiva Pro en wpalemi.com. Actualiza primero [MHM Rentiva a 6.3.0](/blog/rentiva-v6.3.0-release). El registro de cambios completo se incluye con el plugin en ambos idiomas.

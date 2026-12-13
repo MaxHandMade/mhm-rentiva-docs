@@ -8,7 +8,7 @@ sidebar_position: 4
 ![Versión](https://img.shields.io/github/v/release/MaxHandMade/mhm-rentiva?style=flat-square&label=version&color=blue) ![Documentación](https://img.shields.io/badge/docs-premium_standard-0f766e?style=flat-square) ![Actualizado](https://img.shields.io/github/release-date/MaxHandMade/mhm-rentiva?style=flat-square&label=last%20updated&color=orange)
 
 :::info Propósito
-Este documento reúne, como referencia técnica, los límites de responsabilidad, el flujo de datos y la jerarquía de dependencias entre servicios de los módulos de Rentiva.
+Este documento reúne, como referencia técnica, los límites de responsabilidad, el flujo de datos y la jerarquía de dependencias entre servicios de los módulos de MHM Rentiva.
 :::
 
 # 🧱 Arquitectura de módulos de MHM Rentiva

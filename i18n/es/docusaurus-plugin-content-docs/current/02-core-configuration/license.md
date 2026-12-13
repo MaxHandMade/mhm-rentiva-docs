@@ -8,7 +8,7 @@ slug: /core-configuration/license
 
 ![Version](https://img.shields.io/github/v/release/MaxHandMade/mhm-rentiva?style=flat-square&label=version&color=blue) ![Docs](https://img.shields.io/badge/docs-premium_standard-0f766e?style=flat-square) ![Updated](https://img.shields.io/github/release-date/MaxHandMade/mhm-rentiva?style=flat-square&label=last%20updated&color=orange)
 
-MHM Rentiva (Lite) es gratuito y no necesita clave de licencia. **Rentiva Pro** es un plugin complementario independiente, y sus funciones (Transferencia VIP, Mensajería, Informes avanzados, el marketplace de vendedores y más) necesitan una clave de licencia válida. Con Pro instalado, gestiona tu clave desde el menú **MHM Rentiva > Licencia**.
+MHM Rentiva (Lite) es gratuito y no necesita clave de licencia. **MHM Rentiva Pro** es un plugin complementario independiente, y sus funciones (Transferencia VIP, Mensajería, Informes avanzados, el marketplace de vendedores y más) necesitan una clave de licencia válida. Con Pro instalado, gestiona tu clave desde el menú **MHM Rentiva > Licencia**.
 
 ---
 
@@ -30,7 +30,7 @@ Al activar una clave, el servidor de licencias consulta de vuelta a tu sitio par
 
 ## 🟢 Estado y activación de la licencia
 
-**Rentiva > Licencia** es una única pantalla que siempre muestra el estado de tu licencia, desde la primera activación hasta una clave caducada. Nunca muestra la clave completa: la clave aparece enmascarada y no vuelve a mostrarse completa después de activarla.
+**MHM Rentiva > Licencia** es una única pantalla que siempre muestra el estado de tu licencia, desde la primera activación hasta una clave caducada. Nunca muestra la clave completa: la clave aparece enmascarada y no vuelve a mostrarse completa después de activarla.
 
 La pantalla muestra uno de estos estados:
 
@@ -68,7 +68,7 @@ Lite **no tiene límites de vehículos, reservas, clientes ni servicios adiciona
 
 ## ⏰ Recordatorio de renovación y problemas de conexión (Pro)
 
-- **Recordatorio de renovación:** En los últimos 14 días antes de que caduque la licencia, un aviso indica la **fecha de caducidad** e incluye un botón **Gestionar licencia** que abre la página de la licencia. Solo se muestra en las pantallas de Rentiva, en **Plugins** y en el escritorio de WordPress, no en todas las páginas de administración. **Recordármelo dentro de 3 días** lo oculta para ti durante tres días; el botón solo se ofrece mientras queden al menos cuatro días, y el último día el recordatorio se muestra siempre.
+- **Recordatorio de renovación:** En los últimos 14 días antes de que caduque la licencia, un aviso indica la **fecha de caducidad** e incluye un botón **Gestionar licencia** que abre la página de la licencia. Solo se muestra en las pantallas de MHM Rentiva, en **Plugins** y en el escritorio de WordPress, no en todas las páginas de administración. **Recordármelo dentro de 3 días** lo oculta para ti durante tres días; el botón solo se ofrece mientras queden al menos cuatro días, y el último día el recordatorio se muestra siempre.
 - **Problemas con el servidor de licencias:** Si no se puede contactar con el servidor de licencias, este responde con un fallo temporal (HTTP 5xx) o un límite de peticiones (HTTP 429), o la respuesta no procede del propio servidor (por ejemplo, una página de portal cautivo), Pro no se desactiva: sigue funcionando hasta **siete días** después de la última comprobación de licencia correcta y muestra un aviso de **Advertencia de conexión**.
 - **Más de siete días:** Si la licencia sigue sin poder verificarse después de siete días, Pro **pausa** sus funciones y muestra un aviso con un botón **Comprobar ahora**; la pantalla de la licencia indica que no se ha podido contactar con el servidor durante 7 días. La activación se conserva: las funciones vuelven por sí solas con la siguiente comprobación correcta (la comprobación programada se ejecuta cada seis horas; **Comprobar ahora** comprueba al instante), así que no necesitas volver a activarla.
 - **Un rechazo real:** Cualquier rechazo del servidor de licencias (por ejemplo, una licencia no válida, revocada o desconocida) sigue desactivando Pro.
@@ -84,7 +84,7 @@ Cuando la licencia no puede verificarse durante más de siete días, Pro se paus
 ---
 
 ### Resumen de la sección
-- Lite funciona sin licencia y no tiene límites; una clave de licencia solo desbloquea los módulos de Rentiva Pro.
+- Lite funciona sin licencia y no tiene límites; una clave de licencia solo desbloquea los módulos de MHM Rentiva Pro.
 - Tu licencia se activa o se desactiva en un solo paso desde el menú **MHM Rentiva > Licencia**.
 - Se necesita una licencia válida en todas partes, incluidos los sitios locales y de pruebas; desde la 5.0.0 no existe ningún entorno que desbloquee Pro sin ella.
 - Antes de cambiar de dominio, libera siempre la licencia antigua con el botón **Desactivar**.

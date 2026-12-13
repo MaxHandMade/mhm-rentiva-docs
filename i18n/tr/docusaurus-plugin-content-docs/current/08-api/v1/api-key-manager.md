@@ -13,7 +13,7 @@ sidebar_position: 30
 
 # 🔑 API Anahtar Yönetimi
 
-API anahtarları, üçüncü taraf yazılımların (Mobil App, ERP, Muhasebe Yazılımları vb.) Rentiva verilerine erişimini sağlayan dijital kimliklerdir.
+API anahtarları, üçüncü taraf yazılımların (Mobil App, ERP, Muhasebe Yazılımları vb.) MHM Rentiva verilerine erişimini sağlayan dijital kimliklerdir.
 
 ---
 

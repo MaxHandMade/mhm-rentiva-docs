@@ -13,7 +13,7 @@ Alle Punkte müssen „Grün“ (bestanden) sein, bevor du live gehst. Insbesond
 
 # 🚀 Go-Live-Checkliste
 
-Dieses Protokoll soll die Systemkontinuität und Datensicherheit bei Versionswechseln von Rentiva gewährleisten.
+Dieses Protokoll soll die Systemkontinuität und Datensicherheit bei Versionswechseln von MHM Rentiva gewährleisten.
 
 ---
 
@@ -30,7 +30,7 @@ Dieses Protokoll soll die Systemkontinuität und Datensicherheit bei Versionswec
 
 - [ ] **HMAC-Secrets:** Wurden die eigens für die Produktivumgebung vorgesehenen API-Secret- und Key-Sätze korrekt eingetragen?
 - [ ] **Webhook-Idempotenz:** Wurde überprüft, dass wiederholte Callbacks keine doppelten Einträge in `Ledger` erzeugen (bei deaktiviertem Testmodus)?
-- [ ] **Währungscodes:** Wurde bestätigt, dass die aktuellen WooCommerce-Währungseinstellungen mit Rentiva `CurrencyHelper` kompatibel sind?
+- [ ] **Währungscodes:** Wurde bestätigt, dass die aktuellen WooCommerce-Währungseinstellungen mit MHM Rentiva `CurrencyHelper` kompatibel sind?
 - [ ] **Governance Freeze:** Wurden kritische Finanzberechtigungen (Massenfreigabe) ausschließlich autorisierten `Checker`-Rollen zugewiesen?
 
 ---

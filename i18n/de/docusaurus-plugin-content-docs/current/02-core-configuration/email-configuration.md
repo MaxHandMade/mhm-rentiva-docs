@@ -20,7 +20,7 @@ Wenn WooCommerce installiert ist, werden die wichtigsten Transaktions-E-Mails (B
 
 Lege fest, wie E-Mails für Kunden aussehen:
 
-- **Absendername:** Der Name, der im Feld „Von“ der E-Mails angezeigt wird (z. B. Rentiva Fleet).
+- **Absendername:** Der Name, der im Feld „Von“ der E-Mails angezeigt wird (z. B. MHM Rentiva Fleet).
 - **Absender-E-Mail:** Die Adresse, von der E-Mails gesendet werden (z. B. info@site.com).
 - **Antwortadresse (Reply-To):** Die Adresse, an die Antworten gehen, wenn ein Kunde auf eine E-Mail antwortet.
 - **Grundfarbe:** Legt die Farben für Buttons, Überschriften und Akzente in den E-Mail-Vorlagen fest.

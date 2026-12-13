@@ -14,12 +14,12 @@ Tam ayrım için: [Sürümler — Lite ve Pro farkı](/docs/). Pro'yu edinmek i�
 :::
 
 :::info Amaç
-Bu rehber, Rentiva altyapısındaki verilerin korunması, GDPR/KVKK uyumluluğu ve olası güvenlik olaylarına müdahale süreçlerini kapsar.
+Bu rehber, MHM Rentiva altyapısındaki verilerin korunması, GDPR/KVKK uyumluluğu ve olası güvenlik olaylarına müdahale süreçlerini kapsar.
 :::
 
 # 🔒 Güvenlik & Gizlilik Operasyonları
 
-Rentiva, "Security by Design" prensibiyle veriyi toplama anından imha anına kadar sıkı denetim altında tutar.
+MHM Rentiva, "Security by Design" prensibiyle veriyi toplama anından imha anına kadar sıkı denetim altında tutar.
 
 ---
 

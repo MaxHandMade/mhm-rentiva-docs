@@ -16,7 +16,7 @@ Esta página describe el módulo Lista de vehículos como referencia estándar y
 - Características
 - Notas para desarrolladores
 
-El módulo Lista de vehículos está diseñado para gestionar y mostrar a los visitantes los listados de **vehículos** en la plataforma Rentiva.
+El módulo Lista de vehículos está diseñado para gestionar y mostrar a los visitantes los listados de **vehículos** en la plataforma MHM Rentiva.
 
 ## Uso
 

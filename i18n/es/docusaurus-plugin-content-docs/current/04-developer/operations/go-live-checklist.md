@@ -13,7 +13,7 @@ Todos los elementos deben estar en «Verde» (superados) antes de pasar a produc
 
 # 🚀 Lista de comprobación para la puesta en producción
 
-Este protocolo está diseñado para garantizar la continuidad del sistema y la seguridad de los datos durante las transiciones de versión de Rentiva.
+Este protocolo está diseñado para garantizar la continuidad del sistema y la seguridad de los datos durante las transiciones de versión de MHM Rentiva.
 
 ---
 
@@ -30,7 +30,7 @@ Este protocolo está diseñado para garantizar la continuidad del sistema y la s
 
 - [ ] **Secretos HMAC:** ¿Se han introducido correctamente los conjuntos dedicados de API Secret y Key para el entorno de producción?
 - [ ] **Idempotencia de webhooks:** ¿Se ha verificado que las llamadas repetidas no crean entradas duplicadas en `Ledger` (con el modo de prueba desactivado)?
-- [ ] **Códigos de moneda:** ¿Se ha confirmado que los ajustes de moneda actuales de WooCommerce son compatibles con `CurrencyHelper` de Rentiva?
+- [ ] **Códigos de moneda:** ¿Se ha confirmado que los ajustes de moneda actuales de WooCommerce son compatibles con `CurrencyHelper` de MHM Rentiva?
 - [ ] **Congelación de gobernanza:** ¿Se han asignado los permisos financieros críticos (aprobación masiva) exclusivamente a los roles `Checker` autorizados?
 
 ---

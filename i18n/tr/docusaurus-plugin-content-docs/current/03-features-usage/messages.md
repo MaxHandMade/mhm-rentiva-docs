@@ -12,10 +12,10 @@ Lite sürümünün parçası değildir; Lite'ın yanına kurulu Pro ve geçerli 
 Tam ayrım için: [Sürümler — Lite ve Pro farkı](/docs/). Pro'yu edinmek için: [wpalemi.com/rentiva](https://wpalemi.com/rentiva/).
 :::
 
-Mesajlar; müşterileriniz, bayileriniz ve sizin aranızdaki yazışmalardır. Müşteri **Hesabım > Mesajlar** sayfasından, bayi bayi panelinin **Mesajlar** sekmesinden yazar; her şeyi **Rentiva > Mesajlar** altında okur ve yanıtlarsınız. Menü öğesindeki sayı kaç yazışmanın okunmadığını gösterir.
+Mesajlar; müşterileriniz, bayileriniz ve sizin aranızdaki yazışmalardır. Müşteri **Hesabım > Mesajlar** sayfasından, bayi bayi panelinin **Mesajlar** sekmesinden yazar; her şeyi **MHM Rentiva > Mesajlar** altında okur ve yanıtlarsınız. Menü öğesindeki sayı kaç yazışmanın okunmadığını gösterir.
 
 :::note İletişim formundan gelen mesajlar
-Ziyaretçilerin sitenizdeki [iletişim formu](./shortcodes/contact.md) üzerinden gönderdiği mesajlar ayrı bir listedir: **Rentiva > İletişim iletileri**. Seçilen rezervasyon mesajda görünür, tür süzgeci formdaki türlerle aynıdır; formun spam koruması ve **Spam** süzgeci de orada bulunur. Bu sayfa, giriş yapmış müşteri ve bayilerin yazışmalarını anlatır.
+Ziyaretçilerin sitenizdeki [iletişim formu](./shortcodes/contact.md) üzerinden gönderdiği mesajlar ayrı bir listedir: **MHM Rentiva > İletişim iletileri**. Seçilen rezervasyon mesajda görünür, tür süzgeci formdaki türlerle aynıdır; formun spam koruması ve **Spam** süzgeci de orada bulunur. Bu sayfa, giriş yapmış müşteri ve bayilerin yazışmalarını anlatır.
 :::
 
 ---
@@ -28,7 +28,7 @@ Müşteri kime yazacağını seçmez; bunu site belirler:
 - **Sitenin kendi aracı** hakkındaki soru ve **genel sorular** size gelir.
 - Bir **rezervasyon** hakkındaki soru, kiralanan aracın bayisine; araç sitenin kendisine aitse size gider.
 
-Bütün soruların size gelmesini isterseniz: **Rentiva > Mesajlar** sayfasında **Mesaj ayarları**'nı açın, **Müşteri soruları** sekmesinde **Site yönetimine**'yi seçin. Bkz. [Mesaj Ayarları](../02-core-configuration/message-settings.md#customer-questions). Bayi pazar yeri kapalıysa bütün sorular size gelir.
+Bütün soruların size gelmesini isterseniz: **MHM Rentiva > Mesajlar** sayfasında **Mesaj ayarları**'nı açın, **Müşteri soruları** sekmesinde **Site yönetimine**'yi seçin. Bkz. [Mesaj Ayarları](../02-core-configuration/message-settings.md#customer-questions). Bayi pazar yeri kapalıysa bütün sorular size gelir.
 
 Mesajlaşmayı daha önce kullanan bir site güncellenince bir bildirim, müşteri sorularının artık bayiye gittiğini bir kez söyler; **Ayarla** ayara götürür, **Kapat** bildirimi kapatır.
 
@@ -109,12 +109,12 @@ Aynı araç ya da rezervasyon hakkındaki ikinci soru açık yazışmaya eklenir
 - Bir bildirim her seferinde size gelir.
 - 24 saatlik hatırlatma bayiye ve size gider.
 
-Bu e-postaların metnini **Rentiva > Ayarlar > Bildirim şablonları** altında düzenleyebilirsiniz; bkz. [Bildirim Şablonları](../02-core-configuration/notification-templates.md).
+Bu e-postaların metnini **MHM Rentiva > Ayarlar > Bildirim şablonları** altında düzenleyebilirsiniz; bkz. [Bildirim Şablonları](../02-core-configuration/notification-templates.md).
 
 ---
 
 ### Bölüm Özeti
-- Müşteri ve bayiler Hesabım ile bayi panelinden yazar; her şeyi **Rentiva > Mesajlar** altında okursunuz.
+- Müşteri ve bayiler Hesabım ile bayi panelinden yazar; her şeyi **MHM Rentiva > Mesajlar** altında okursunuz.
 - Müşteri sorularının nereye gideceğini **Mesaj ayarları > Müşteri soruları** ile seçin.
 - İletişim bilgileri rezervasyon onaylanana kadar gizli kalır; bayiyi yazışmanın içinden uyarabilirsiniz.
 - Bir müşteri saatte 5 yeni yazışma açabilir ve 30 mesaj gönderebilir.

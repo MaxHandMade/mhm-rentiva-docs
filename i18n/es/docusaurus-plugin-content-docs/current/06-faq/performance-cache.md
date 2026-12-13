@@ -8,7 +8,7 @@ sidebar_position: 40
 ![Version](https://img.shields.io/github/v/release/MaxHandMade/mhm-rentiva?style=flat-square&label=version&color=blue) ![Docs](https://img.shields.io/badge/docs-premium_standard-0f766e?style=flat-square) ![Updated](https://img.shields.io/github/release-date/MaxHandMade/mhm-rentiva?style=flat-square&label=last%20updated&color=orange)
 
 :::info Propósito
-Explica la arquitectura de caché que utiliza Rentiva para funcionar de forma eficiente en sitios de alquiler de vehículos con mucho tráfico y cómo resolver los problemas de rendimiento más habituales.
+Explica la arquitectura de caché que utiliza MHM Rentiva para funcionar de forma eficiente en sitios de alquiler de vehículos con mucho tráfico y cómo resolver los problemas de rendimiento más habituales.
 :::
 
 # ⚡ Gestión del rendimiento y la caché
@@ -35,7 +35,7 @@ El sistema ofrece optimización en tres capas principales: caché de objetos, tr
 
 ### Resultados lentos en la búsqueda de vehículos
 - **Motivo:** se busca en demasiadas claves meta de `WP_Query`.
-- **Solución:** activa la función «Meta Optimizer» de Rentiva. Plantéate guardar los metadatos de uso frecuente (marca, modelo, año, etc.) en una tabla independiente o en una estructura de índices optimizada.
+- **Solución:** activa la función «Meta Optimizer» de MHM Rentiva. Plantéate guardar los metadatos de uso frecuente (marca, modelo, año, etc.) en una tabla independiente o en una estructura de índices optimizada.
 
 ### Páginas de gestión del panel de administración lentas
 - **Motivo:** se listan a la vez grandes volúmenes de datos de reservas (más de 10 000).
@@ -49,12 +49,12 @@ El sistema ofrece optimización en tres capas principales: caché de objetos, tr
 - **Posibles motivos:**
     1. **Caché de página:** la caché de página de plugins como WP Rocket o LiteSpeed está desactualizada.
     2. **Caché de fragmentos:** zonas como la tabla de precios o las preguntas frecuentes pueden tener cachés independientes.
-- **Solución:** pulsa el botón de restablecer la caché en Rentiva > Acciones rápidas > Restablecer caché.
+- **Solución:** pulsa el botón de restablecer la caché en MHM Rentiva > Acciones rápidas > Restablecer caché.
 
 ---
 
-### Después de actualizar Rentiva (6.4.0)
-Vacía la caché de página una vez después de la actualización (la caché de tu proveedor de alojamiento, LiteSpeed Cache, WP Rocket, etc.). Una página almacenada en caché con la versión 6.3.x conserva el marcado antiguo del formulario de reserva y del calendario, y los nuevos scripts no pueden ejecutarse en ella. La caché breve propia de Rentiva se actualiza sola. Lo mismo se aplica después de cambiar el color de acento de la parte pública en **Ajustes > Página pública y visualización > Colores**.
+### Después de actualizar MHM Rentiva (6.4.0)
+Vacía la caché de página una vez después de la actualización (la caché de tu proveedor de alojamiento, LiteSpeed Cache, WP Rocket, etc.). Una página almacenada en caché con la versión 6.3.x conserva el marcado antiguo del formulario de reserva y del calendario, y los nuevos scripts no pueden ejecutarse en ella. La caché breve propia de MHM Rentiva se actualiza sola. Lo mismo se aplica después de cambiar el color de acento de la parte pública en **Ajustes > Página pública y visualización > Colores**.
 
 ---
 
@@ -62,7 +62,7 @@ Vacía la caché de página una vez después de la actualización (la caché de 
 
 Supervisa lo siguiente para hacer un seguimiento del rendimiento de tu sitio:
 - **TTFB (tiempo hasta el primer byte):** velocidad del servidor y tiempo de ejecución de PHP.
-- **Número de consultas (consultas SQL):** usa el plugin «Query Monitor» para ver qué proporción del total representan las consultas de Rentiva.
+- **Número de consultas (consultas SQL):** usa el plugin «Query Monitor» para ver qué proporción del total representan las consultas de MHM Rentiva.
 - **Tareas cron:** comprueba si las actualizaciones financieras o las tareas de limpieza se ejecutan según lo programado.
 
 ## Lista de comprobación

@@ -1,12 +1,12 @@
 ---
 slug: rentiva-pro-v6.4.0-release
-title: "Rentiva Pro 6.4.0 — Transfers take the deposit you set, the transfer cart is priced on the server, and safe editor previews"
+title: "MHM Rentiva Pro 6.4.0 — Transfers take the deposit you set, the transfer cart is priced on the server, and safe editor previews"
 authors: [maxhandmade]
 tags: [release, rentiva, pro, transfer, payments, elementor, security]
 date: 2026-10-24T06:30
 ---
 
-6.4.0 makes transfers charge what your settings say. The transfer cart now prices every transfer on the server and takes the deposit set under Settings > Transfer; before, it took the browser's price and always charged in full. Pro widgets show safe previews in the editors, and Pro e-mails get translated names and the site language. No database step runs on update. **Update MHM Rentiva (Lite) to 6.3.0 first, then Pro.** Beside Rentiva 6.2.1 or older, Pro 6.4.0 switches its features off until Rentiva is updated, so do the two updates back to back.
+6.4.0 makes transfers charge what your settings say. The transfer cart now prices every transfer on the server and takes the deposit set under Settings > Transfer; before, it took the browser's price and always charged in full. Pro widgets show safe previews in the editors, and Pro e-mails get translated names and the site language. No database step runs on update. **Update MHM Rentiva (Lite) to 6.3.0 first, then Pro.** Beside MHM Rentiva 6.2.1 or older, Pro 6.4.0 switches its features off until MHM Rentiva is updated, so do the two updates back to back.
 
 <!--truncate-->
 
@@ -32,13 +32,13 @@ Transfers now take the deposit you set under **Settings > Transfer** instead of 
 ## Elementor and the editors
 
 - **Transfer Results (11 settings) and My Messages (1 setting)** Elementor widgets have an "Additional Settings" section with the same settings as their blocks. The defaults equal today's output, so saved pages look the same.
-- **Safe previews.** In the Elementor and block editors, Transfer Results, Vendor Profile, My Messages, Transfer Search, Popular Routes and Vendor Directory render inside the same preview frame as Rentiva's widgets. Until you pick search locations or a vendor they show sample transfers, a sample vendor and sample message threads with a note; picked locations run a real search and a picked vendor shows that profile. Your own messages never appear and the forms are inert. Vendor Profile explains when no vendor is found instead of showing an empty box.
-- **Pro blocks are translated** and sit in the "Rentiva" category together with the Rentiva blocks. The "MHM " prefix was removed from Pro widget and block names, and two block titles changed: "Messages" is now "My Messages" and "Popular Transfer Routes" is now "Popular Routes".
+- **Safe previews.** In the Elementor and block editors, Transfer Results, Vendor Profile, My Messages, Transfer Search, Popular Routes and Vendor Directory render inside the same preview frame as MHM Rentiva's widgets. Until you pick search locations or a vendor they show sample transfers, a sample vendor and sample message threads with a note; picked locations run a real search and a picked vendor shows that profile. Your own messages never appear and the forms are inert. Vendor Profile explains when no vendor is found instead of showing an empty box.
+- **Pro blocks are translated** and sit in the "MHM Rentiva" category together with the MHM Rentiva blocks. The "MHM " prefix was removed from Pro widget and block names, and two block titles changed: "Messages" is now "My Messages" and "Popular Transfer Routes" is now "Popular Routes".
 
 ## E-mails
 
 - **The e-mail preview lists all 31 Pro templates by translated name** (they showed "Vendor approved", "Payout approved" and so on in English), each filled with sample vendor, payout, commission, report and message data instead of empty gaps.
-- **Pro e-mails use the site language**, together with Rentiva's, even while an admin with another profile language is working.
+- **Pro e-mails use the site language**, together with MHM Rentiva's, even while an admin with another profile language is working.
 
 ## Fixes
 
@@ -54,8 +54,8 @@ A vendor whose IBAN could not be read after the 6.3.0 update cannot request a pa
 
 ## For developers
 
-Requires MHM Rentiva 6.3.0 (raised from 6.2.0). Removed: an old Transfer settings page that no menu or link reached, its save handler and the `admin_post_mhmrentiva_save_transfer_settings` action. The transfer cart reads only the Transfer tab's `mhmrentiva_transfer_deposit_*` keys, no longer `rentiva_transfer_deposit_*`. Pro hooks Rentiva's `mhmrentiva_cart_item_name`, `mhmrentiva_email_template_labels`, `mhmrentiva_email_preview_context` and `mhmrentiva_parity_labels`. The `_html` filters of Vendor Directory, Vendor Profile and Popular Routes now also receive the early empty outputs, with normalised attributes.
+Requires MHM Rentiva 6.3.0 (raised from 6.2.0). Removed: an old Transfer settings page that no menu or link reached, its save handler and the `admin_post_mhmrentiva_save_transfer_settings` action. The transfer cart reads only the Transfer tab's `mhmrentiva_transfer_deposit_*` keys, no longer `rentiva_transfer_deposit_*`. Pro hooks MHM Rentiva's `mhmrentiva_cart_item_name`, `mhmrentiva_email_template_labels`, `mhmrentiva_email_preview_context` and `mhmrentiva_parity_labels`. The `_html` filters of Vendor Directory, Vendor Profile and Popular Routes now also receive the early empty outputs, with normalised attributes.
 
 ---
 
-**Where to get it.** Pro 6.4.0 is published on GitHub as `v6.4.0` and served through the Rentiva Pro download on wpalemi.com. Update [Rentiva to 6.3.0](/blog/rentiva-v6.3.0-release) first. The full changelog ships with the plugin in both languages.
+**Where to get it.** Pro 6.4.0 is published on GitHub as `v6.4.0` and served through the MHM Rentiva Pro download on wpalemi.com. Update [MHM Rentiva to 6.3.0](/blog/rentiva-v6.3.0-release) first. The full changelog ships with the plugin in both languages.

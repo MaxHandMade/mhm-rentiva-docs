@@ -16,7 +16,7 @@ Esta página describe el módulo Vehículos destacados como referencia estándar
 - Características
 - Notas para desarrolladores
 
-El módulo Vehículos destacados está diseñado para gestionar y presentar a los visitantes los listados de **vehículo** en la plataforma Rentiva.
+El módulo Vehículos destacados está diseñado para gestionar y presentar a los visitantes los listados de **vehículo** en la plataforma MHM Rentiva.
 
 ## Uso
 

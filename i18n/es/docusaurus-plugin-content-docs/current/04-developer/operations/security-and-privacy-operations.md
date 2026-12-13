@@ -14,12 +14,12 @@ Consulta [Ediciones — Lite frente a Pro](/docs/) para ver la división complet
 :::
 
 :::info Propósito
-Esta guía trata la protección de datos en la infraestructura de Rentiva, el cumplimiento del RGPD/KVKK y los procesos de respuesta ante incidentes.
+Esta guía trata la protección de datos en la infraestructura de MHM Rentiva, el cumplimiento del RGPD/KVKK y los procesos de respuesta ante incidentes.
 :::
 
 # 🔒 Operaciones de seguridad y privacidad
 
-Rentiva funciona bajo el principio de «seguridad desde el diseño» y mantiene un control estricto sobre los datos desde el momento en que se recopilan hasta el momento en que se destruyen.
+MHM Rentiva funciona bajo el principio de «seguridad desde el diseño» y mantiene un control estricto sobre los datos desde el momento en que se recopilan hasta el momento en que se destruyen.
 
 ---
 

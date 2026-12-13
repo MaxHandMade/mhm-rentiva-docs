@@ -16,7 +16,7 @@ This page describes the Unified Search module as a standard reference, covering 
 - Features
 - Developer Notes
 
-The Unified Search module is designed to manage and present **vehicle** search processes to visitors on the Rentiva platform.
+The Unified Search module is designed to manage and present **vehicle** search processes to visitors on the MHM Rentiva platform.
 
 ## Usage
 

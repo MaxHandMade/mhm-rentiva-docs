@@ -16,7 +16,7 @@ Bu sayfa, Featured vehicles modülü konusunu teknik ve operasyonel açıdan sta
 - Özellikler
 - Geliştirici Notları
 
-Featured vehicles modülü, Rentiva platformundaki **vehicle** süreçlerini yönetmek ve kullanıcılara sunmak için tasarlanmıştır.
+Featured vehicles modülü, MHM Rentiva platformundaki **vehicle** süreçlerini yönetmek ve kullanıcılara sunmak için tasarlanmıştır.
 
 ## Kullanım
 

@@ -16,7 +16,7 @@ Bu sayfa, Search results modülü konusunu teknik ve operasyonel açıdan standa
 - Özellikler
 - Geliştirici Notları
 
-Search results modülü, Rentiva platformundaki **vehicle** süreçlerini yönetmek ve kullanıcılara sunmak için tasarlanmıştır.
+Search results modülü, MHM Rentiva platformundaki **vehicle** süreçlerini yönetmek ve kullanıcılara sunmak için tasarlanmıştır.
 
 ## Kullanım
 

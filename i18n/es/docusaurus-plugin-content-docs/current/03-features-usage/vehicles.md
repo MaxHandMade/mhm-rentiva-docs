@@ -126,7 +126,7 @@ Puedes mover un vehículo a la papelera desde la acción de fila, la acción en 
 
 ## Ámbito de AssetManager en la administración
 
-Desde la v4.22.0, `AssetManager::enqueue_admin_assets()` solo se ejecuta en las páginas de administración de Rentiva (protegido por `is_rentiva_admin_page()`). En la v4.22.1 también se añadieron a la protección los tipos de contenido `mhmrentiva_vehicle`, `mhmrentiva_booking` y `mhmrentiva_addon`. Así se garantiza que las variables CSS (`css-variables.css`) se carguen correctamente y que las tarjetas de KPI no se rompan.
+Desde la v4.22.0, `AssetManager::enqueue_admin_assets()` solo se ejecuta en las páginas de administración de MHM Rentiva (protegido por `is_rentiva_admin_page()`). En la v4.22.1 también se añadieron a la protección los tipos de contenido `mhmrentiva_vehicle`, `mhmrentiva_booking` y `mhmrentiva_addon`. Así se garantiza que las variables CSS (`css-variables.css`) se carguen correctamente y que las tarjetas de KPI no se rompan.
 
 ---
 

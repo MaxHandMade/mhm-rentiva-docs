@@ -16,7 +16,7 @@ Bu sayfa, Vehicles grid modülü konusunu teknik ve operasyonel açıdan standar
 - Özellikler
 - Geliştirici Notları
 
-Vehicles grid modülü, Rentiva platformundaki **vehicle** süreçlerini yönetmek ve kullanıcılara sunmak için tasarlanmıştır.
+Vehicles grid modülü, MHM Rentiva platformundaki **vehicle** süreçlerini yönetmek ve kullanıcılara sunmak için tasarlanmıştır.
 
 ## Kullanım
 

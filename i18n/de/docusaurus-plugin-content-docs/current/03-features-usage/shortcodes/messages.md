@@ -23,7 +23,7 @@ Diese Seite beschreibt das Modul „Kontonachrichten“: den Bildschirm, auf dem
 - Funktionen
 - Hinweise für Entwickler
 
-Das Modul „Kontonachrichten“ zeigt einem Kunden seine Unterhaltungen mit den Anbietern, an die er sich gewandt hat, und mit der Website-Verwaltung. Administratoren lesen dieselben Unterhaltungen unter **Rentiva > Nachrichten**; siehe [Nachrichtensystem](../messages.md).
+Das Modul „Kontonachrichten“ zeigt einem Kunden seine Unterhaltungen mit den Anbietern, an die er sich gewandt hat, und mit der Website-Verwaltung. Administratoren lesen dieselben Unterhaltungen unter **MHM Rentiva > Nachrichten**; siehe [Nachrichtensystem](../messages.md).
 
 ## Verwendung
 
@@ -49,7 +49,7 @@ Die folgenden Parameter stehen im Shortcode zur Verfügung:
 | `show_thread_preview` | `0` | `1` zeigt die ersten Wörter der letzten Nachricht unter jedem Betreff an. |
 | `class` | `(empty)` | Fügt dem Modul deine eigene CSS-Klasse hinzu. |
 
-Die Option **Navigation ausblenden** wird in den Editoren nicht mehr angeboten. Bei aktivem WooCommerce (Rentiva setzt es voraus) hatte sie nie eine Wirkung, daher sehen Seiten, die sie noch enthalten, unverändert aus.
+Die Option **Navigation ausblenden** wird in den Editoren nicht mehr angeboten. Bei aktivem WooCommerce (MHM Rentiva setzt es voraus) hatte sie nie eine Wirkung, daher sehen Seiten, die sie noch enthalten, unverändert aus.
 
 ## Was der Kunde sieht
 

@@ -126,7 +126,7 @@ Du kannst ein Fahrzeug über die Zeilenaktion, die Mehrfachaktion oder die Bearb
 
 ## Admin-Bereich des AssetManagers
 
-Seit v4.22.0 läuft `AssetManager::enqueue_admin_assets()` nur noch auf Rentiva-Adminseiten (abgesichert durch `is_rentiva_admin_page()`). In v4.22.1 wurden außerdem die Inhaltstypen `mhmrentiva_vehicle`, `mhmrentiva_booking` und `mhmrentiva_addon` in diese Absicherung aufgenommen. So wird sichergestellt, dass CSS-Variablen (`css-variables.css`) korrekt geladen werden und die KPI-Karten nicht fehlerhaft dargestellt werden.
+Seit v4.22.0 läuft `AssetManager::enqueue_admin_assets()` nur noch auf MHM Rentiva-Adminseiten (abgesichert durch `is_rentiva_admin_page()`). In v4.22.1 wurden außerdem die Inhaltstypen `mhmrentiva_vehicle`, `mhmrentiva_booking` und `mhmrentiva_addon` in diese Absicherung aufgenommen. So wird sichergestellt, dass CSS-Variablen (`css-variables.css`) korrekt geladen werden und die KPI-Karten nicht fehlerhaft dargestellt werden.
 
 ---
 

@@ -16,7 +16,7 @@ Diese Seite beschreibt das Modul „Vehicles Grid“ als Standardreferenz und de
 - Funktionen
 - Hinweise für Entwickler
 
-Das Modul „Vehicles Grid“ dient dazu, **Fahrzeug**-Einträge auf der Rentiva-Plattform zu verwalten und Besuchern zu präsentieren.
+Das Modul „Vehicles Grid“ dient dazu, **Fahrzeug**-Einträge auf der MHM Rentiva-Plattform zu verwalten und Besuchern zu präsentieren.
 
 ## Verwendung
 

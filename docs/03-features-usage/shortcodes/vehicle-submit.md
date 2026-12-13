@@ -16,7 +16,7 @@ This page describes the Vendor Vehicle Submission module as a standard reference
 - Features
 - Developer Notes
 
-The Vendor Vehicle Submission module is designed to manage and present **vendor** vehicle submission processes to visitors on the Rentiva platform.
+The Vendor Vehicle Submission module is designed to manage and present **vendor** vehicle submission processes to visitors on the MHM Rentiva platform.
 
 ## Usage
 

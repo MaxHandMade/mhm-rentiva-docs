@@ -19,7 +19,7 @@ MHM Rentiva ist nicht nur ein Plugin für die Fahrzeugvermietung, sondern ein fl
 
 Lite hat keine Lizenzierungsschicht. Die alte Klasse `MHMRentiva\Admin\Licensing\Mode` wurde in 5.2.0 aus Lite entfernt und mit ihr sämtliche Kapazitätsgrenzen: Lite hat **keine Obergrenzen für Fahrzeuge, Buchungen, Kunden, Galerien oder Zusatzleistungen**.
 
-Die Lizenzierung befindet sich ausschließlich im Add-on Rentiva Pro. Pro prüft seine eigene Sperre, `MHMRentiva\Pro\Edition`, bevor es jedes seiner Module registriert.
+Die Lizenzierung befindet sich ausschließlich im Add-on MHM Rentiva Pro. Pro prüft seine eigene Sperre, `MHMRentiva\Pro\Edition`, bevor es jedes seiner Module registriert.
 
 ### 📊 Funktionen der Pro-Lizenz
 | Pro-Modul | Sperre |

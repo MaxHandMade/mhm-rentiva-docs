@@ -16,7 +16,7 @@ Esta página describe el módulo de comparación de vehículos como referencia e
 - Características
 - Notas para desarrolladores
 
-El módulo de comparación de vehículos está diseñado para gestionar y presentar a los visitantes los procesos de comparación de **vehículos** en la plataforma Rentiva.
+El módulo de comparación de vehículos está diseñado para gestionar y presentar a los visitantes los procesos de comparación de **vehículos** en la plataforma MHM Rentiva.
 
 ## Uso
 

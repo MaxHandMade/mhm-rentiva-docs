@@ -8,7 +8,7 @@ slug: /features-usage/privacy-personal-data
 
 ![Version](https://img.shields.io/github/v/release/MaxHandMade/mhm-rentiva?style=flat-square&label=version&color=blue) ![Docs](https://img.shields.io/badge/docs-usage_guide-0f766e?style=flat-square) ![Updated](https://img.shields.io/github/release-date/MaxHandMade/mhm-rentiva?style=flat-square&label=last%20updated&color=orange)
 
-MHM Rentiva se integra con las herramientas de datos personales propias de WordPress. Cuando un cliente pregunta qué datos guardas sobre él, o te pide que los borres, gestionas la solicitud desde **Herramientas > Exportar datos personales** y **Herramientas > Borrar datos personales**, y Rentiva añade sus datos a ambas. También añade una sección ya preparada a tu guía de la política de privacidad.
+MHM Rentiva se integra con las herramientas de datos personales propias de WordPress. Cuando un cliente pregunta qué datos guardas sobre él, o te pide que los borres, gestionas la solicitud desde **Herramientas > Exportar datos personales** y **Herramientas > Borrar datos personales**, y MHM Rentiva añade sus datos a ambas. También añade una sección ya preparada a tu guía de la política de privacidad.
 
 > Las partes marcadas con **(Pro)** necesitan **MHM Rentiva Pro**. Siguen funcionando cuando caduca la licencia, porque los datos y los derechos del cliente sobre ellos se mantienen.
 
@@ -38,7 +38,7 @@ El borrado sigue estas reglas:
 
 - **Reservas:** las reservas completadas, canceladas, reembolsadas y no presentadas se **anonimizan**: se eliminan el nombre, los datos de contacto y las notas; la fecha, el vehículo y el importe se conservan para tu contabilidad, y la copia en la línea del pedido de WooCommerce vinculado también se anonimiza. Las reservas pendientes, confirmadas o en curso se **conservan** y aparecen en el resultado, porque un alquiler en curso sigue necesitando a alguien con quien contactar. Vuelve a ejecutar el borrado cuando terminen. Si una reserva no se puede anonimizar por completo, el resultado lo indica; vuelve a ejecutarlo dentro de 15 minutos.
 - **Mensajes de contacto, registro de correos electrónicos y registro de solicitudes:** se eliminan.
-- **Datos de la cuenta:** se eliminan los datos de la cuenta de Rentiva. La cuenta de usuario de WordPress **no** se elimina; elimínala desde **Usuarios** si lo necesitas. Si el cliente había **desactivado** una notificación por correo electrónico, esa preferencia se conserva para que la cuenta eliminada no vuelva a recibir correos.
+- **Datos de la cuenta:** se eliminan los datos de la cuenta de MHM Rentiva. La cuenta de usuario de WordPress **no** se elimina; elimínala desde **Usuarios** si lo necesitas. Si el cliente había **desactivado** una notificación por correo electrónico, esa preferencia se conserva para que la cuenta eliminada no vuelva a recibir correos.
 - **Los pedidos de WooCommerce vinculados** conservan sus datos de facturación según tu ajuste de privacidad de WooCommerce.
 - **Mensajes (Pro):** las conversaciones de la persona se eliminan por completo, incluidas tus respuestas. Una conversación con una denuncia abierta se mantiene hasta que cierres la denuncia, y el resultado lo indica.
 - **Mensajes a clientes (Pro):** las conversaciones de un vendedor se quedan con los clientes, cerradas, sin el nombre ni los datos de contacto del vendedor.
@@ -50,9 +50,9 @@ El borrado sigue estas reglas:
 
 ## Texto de la guía de la política
 
-En **Ajustes > Privacidad** (la guía de la política), Rentiva añade dos sugerencias que puedes copiar en tu propia política de privacidad. Conserva lo que se aplique a tu sitio y ajusta los plazos de conservación:
+En **Ajustes > Privacidad** (la guía de la política), MHM Rentiva añade dos sugerencias que puedes copiar en tu propia política de privacidad. Conserva lo que se aplique a tu sitio y ajusta los plazos de conservación:
 
-- **MHM Rentiva:** secciones para **Reservas**, **Formulario de contacto**, **Correos electrónicos y registros** y **Tu cuenta**, además de un recordatorio de que las copias de seguridad de la base de datos realizadas con las herramientas de base de datos de Rentiva contienen estos datos y no se modifican con una solicitud de borrado: elimina tú mismo las copias de seguridad antiguas.
+- **MHM Rentiva:** secciones para **Reservas**, **Formulario de contacto**, **Correos electrónicos y registros** y **Tu cuenta**, además de un recordatorio de que las copias de seguridad de la base de datos realizadas con las herramientas de base de datos de MHM Rentiva contienen estos datos y no se modifican con una solicitud de borrado: elimina tú mismo las copias de seguridad antiguas.
 - **MHM Rentiva Pro (Pro):** secciones para **Mensajes** (incluido que un vendedor ve el nombre y la inicial del apellido del cliente, y que los datos de contacto permanecen ocultos hasta que se confirma una reserva), **Vendedores** (incluidas las advertencias y el registro de bloqueo) y **Consentimiento**, además de un recordatorio de que las cachés de informes guardan copias de los nombres y las direcciones de correo electrónico de los clientes durante un máximo de 24 horas, de que los archivos CSV de informes guardados en `uploads/mhm-rentiva-exports/` no se eliminan automáticamente (elimínalos cuando ya no los necesites) y de que se conserva el registro de auditoría de administradores, que registra qué miembro del personal consultó los datos bancarios o de documentos.
 
 ---
@@ -73,7 +73,7 @@ La exportación y el borrado de datos personales, el texto de la guía de la pol
 ---
 
 ### Resumen de la sección
-- Usa **Herramientas > Exportar / Borrar datos personales**; Rentiva añade reservas, mensajes de contacto, registro de correos electrónicos, datos de la cuenta y el registro de solicitudes (solo borrado). Pro añade mensajes, datos del vendedor, advertencias y registros de bloqueo de vendedores, y registros de consentimiento.
+- Usa **Herramientas > Exportar / Borrar datos personales**; MHM Rentiva añade reservas, mensajes de contacto, registro de correos electrónicos, datos de la cuenta y el registro de solicitudes (solo borrado). Pro añade mensajes, datos del vendedor, advertencias y registros de bloqueo de vendedores, y registros de consentimiento.
 - Las reservas cerradas se anonimizan; las que están en curso se conservan.
 - Copia las secciones de la guía de la política en tu política de privacidad.
 

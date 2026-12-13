@@ -16,7 +16,7 @@ Esta página describe el módulo Formulario de reserva como referencia estándar
 - Características
 - Notas para desarrolladores
 
-El módulo Formulario de reserva está diseñado para gestionar y presentar los procesos de **reserva** a los visitantes en la plataforma Rentiva.
+El módulo Formulario de reserva está diseñado para gestionar y presentar los procesos de **reserva** a los visitantes en la plataforma MHM Rentiva.
 
 ## Uso
 

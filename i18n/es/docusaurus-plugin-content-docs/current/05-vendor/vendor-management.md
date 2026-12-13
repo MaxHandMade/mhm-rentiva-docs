@@ -14,12 +14,12 @@ Consulta [Ediciones — Lite frente a Pro](/docs/) para ver la división complet
 :::
 
 :::info Propósito
-Rentiva puede convertir un sitio de alquiler individual en un mercado de varios vendedores. Esta página explica el mercado desde ambos lados: lo que ve un vendedor en el **panel del vendedor** y lo que haces tú como administrador en la pantalla **Gestión de vendedores**.
+MHM Rentiva puede convertir un sitio de alquiler individual en un mercado de varios vendedores. Esta página explica el mercado desde ambos lados: lo que ve un vendedor en el **panel del vendedor** y lo que haces tú como administrador en la pantalla **Gestión de vendedores**.
 :::
 
 # 🤝 Gestión de vendedores
 
-La gestión de vendedores se encuentra en **Rentiva > Gestión de vendedores**. La página es una aplicación de una sola página (React): las pestañas siguientes se cargan sin recargar la página completa.
+La gestión de vendedores se encuentra en **MHM Rentiva > Gestión de vendedores**. La página es una aplicación de una sola página (React): las pestañas siguientes se cargan sin recargar la página completa.
 
 ---
 
@@ -59,7 +59,7 @@ Pestaña **Solicitudes pendientes**: abre una solicitud para leerla, ver los doc
 
 ## 🖥️ El panel del vendedor (lo que ve el vendedor) {#vendor-panel}
 
-El panel del vendedor es la página llamada **Panel del vendedor**. Rentiva la crea por sí solo; su dirección predeterminada es `/satici-panel/`. Un vendedor accede a ella desde la pestaña **Panel del vendedor** de Mi cuenta. Los visitantes que no han iniciado sesión se envían a la página de acceso, y un cliente con sesión iniciada que no es vendedor se envía al formulario de solicitud (o a Mi cuenta mientras las solicitudes estén cerradas). Un vendedor cuya solicitud sigue pendiente, o cuya cuenta está suspendida, ve un breve aviso en lugar de las secciones. Tú, como administrador, también puedes abrir el panel; no muestra datos de ningún vendedor y así lo indica.
+El panel del vendedor es la página llamada **Panel del vendedor**. MHM Rentiva la crea por sí solo; su dirección predeterminada es `/satici-panel/`. Un vendedor accede a ella desde la pestaña **Panel del vendedor** de Mi cuenta. Los visitantes que no han iniciado sesión se envían a la página de acceso, y un cliente con sesión iniciada que no es vendedor se envía al formulario de solicitud (o a Mi cuenta mientras las solicitudes estén cerradas). Un vendedor cuya solicitud sigue pendiente, o cuya cuenta está suspendida, ve un breve aviso en lugar de las secciones. Tú, como administrador, también puedes abrir el panel; no muestra datos de ningún vendedor y así lo indica.
 
 ### Diseño
 - **Línea superior:** el nombre del vendedor y un resumen como `★ 4.8 · 214 reviews · 38 listings · 31 active` (o *Aún no hay reseñas*).
@@ -212,9 +212,9 @@ La pestaña **Bloqueados** enumera las cuentas bloqueadas: cuenta, correo electr
 **Solicitudes de IBAN** enumera los cambios de IBAN que han pedido los vendedores (IBAN actual enmascarado, IBAN solicitado); aprueba o rechaza cada uno. Una fila muestra la fecha del último cambio de la dirección de correo electrónico del vendedor; si la solicitud ha cambiado mientras decidías, la decisión se rechaza y tienes que volver a decidir. La pestaña **Comisión** contiene la tasa global y los tramos por volumen: consulta [Tasas de comisión](/docs/vendor/commission-rates).
 
 ### Pantallas relacionadas
-- **Rentiva > Solicitudes de pago**: aprobar y rechazar pagos; consulta [Solicitudes de pago](/docs/vendor/payout-requests).
-- **Rentiva > Informes de vendedores**: lo que los vendedores notifican o recurren; consulta [Informes de vendedores](../03-features-usage/vendor-reports.md).
-- **Rentiva > Ajustes > Mercado de vendedores**: pagos (**Congelar todos los pagos a vendedores**, **Importe mínimo de pago**), normas de anuncios y de retirada, ponderaciones de la puntuación de fiabilidad, **Cuota de publicación**, **Acuerdo de vendedor** y **Extracto de pago**.
+- **MHM Rentiva > Solicitudes de pago**: aprobar y rechazar pagos; consulta [Solicitudes de pago](/docs/vendor/payout-requests).
+- **MHM Rentiva > Informes de vendedores**: lo que los vendedores notifican o recurren; consulta [Informes de vendedores](../03-features-usage/vendor-reports.md).
+- **MHM Rentiva > Ajustes > Mercado de vendedores**: pagos (**Congelar todos los pagos a vendedores**, **Importe mínimo de pago**), normas de anuncios y de retirada, ponderaciones de la puntuación de fiabilidad, **Cuota de publicación**, **Acuerdo de vendedor** y **Extracto de pago**.
 
 :::note Clave de cifrado para IBAN y documentos de identidad
 Los IBAN y los documentos de identidad se guardan cifrados. Para obtener la máxima protección, añade una clave propia a `wp-config.php`. Mientras no haya ninguna definida, la página Gestión de vendedores muestra un aviso con una línea ya preparada; copia la línea en `wp-config.php` encima de "That's all, stop editing!" una sola vez. No la elimines después: los datos guardados con ella no se pueden leer sin ella, y una clave distinta o ausente los deja ilegibles. Traslada la línea junto con las claves de WordPress cuando migres el sitio. **Entendido, no volver a mostrar esto** oculta el aviso para ti; la recomendación sigue disponible en **Herramientas > Salud del sitio**. Consulta [Seguridad y privacidad](/docs/vendor/security-privacy).
@@ -331,7 +331,7 @@ Estas normas se aplican a los vehículos que pertenecen a un vendedor. Los vehí
 - **La comisión se genera por cada pedido pagado de una reserva:** el anticipo, el resto y cualquier cambio de precio, cada uno como un abono independiente, en el momento en que el pedido pasa a **En proceso**. El contra reembolso se genera cuando el pedido pasa a **Completado**. Si devuelves un pedido así de Completado a **Procesando**, su comisión se retiene (el pago cuenta como no cobrado) y una nota del pedido indica que la liberes solo cuando se reciba el pago. Al completar de nuevo el pedido se libera.
 - **Si un pedido deja de estar pagado** (cancelado, en espera, pendiente o fallido) sin un reembolso completo, su comisión queda **retenida**: sale del saldo del vendedor, de las cifras pendientes y de los pagos, y aparece como **En espera** en los movimientos de la cuenta del vendedor. Un aviso para el administrador indica el pedido y ofrece **Liberar la comisión**, **Reembolsar el pedido** (en WooCommerce) o **Abrir el pedido**. Un reembolso completo libera la retención por sí solo. Una reserva pagada en línea junto con otros artículos en un mismo pedido no se puede abonar; en ese caso, el aviso ofrece **Cerrar sin comisión**.
 - **Una reserva con dinero comprometido no se puede trasladar entre los vehículos del sitio y los de un vendedor.** Dentro del mismo lado, la reserva mantiene sus condiciones.
-  Desde Rentiva Pro 6.7.2 la misma regla vale para el vehículo de otro vendedor: la reserva solo puede moverse a los demás vehículos del mismo vendedor.
+  Desde MHM Rentiva Pro 6.7.2 la misma regla vale para el vehículo de otro vendedor: la reserva solo puede moverse a los demás vehículos del mismo vendedor.
 - **La comisión se registra con la licencia caducada.** Mientras Pro está activo, los abonos, reembolsos y retenciones se registran aunque la licencia haya caducado o se esté renovando, de modo que las ganancias del vendedor están completas cuando vuelve la licencia. Los pagos (solicitudes de pago, extractos, liberación del saldo, el panel del vendedor) siguen necesitando la licencia. El vehículo de un vendedor sigue cobrando el resto en línea. Los pedidos pagados mientras Pro está desactivado no se registran.
 
 Consulta [Pagos y libro de cuentas](/docs/vendor/payouts-ledger) y [Tasas de comisión](/docs/vendor/commission-rates) para conocer las cifras.
@@ -345,7 +345,7 @@ Un vendedor ve una pestaña **Panel del vendedor** en Mi cuenta; abre la página
 ---
 
 ## Resumen de la sección
-- Gestionas las solicitudes, los vendedores, los cambios de IBAN, la comisión y los bloqueos en una sola pantalla, **Rentiva > Gestión de vendedores**.
+- Gestionas las solicitudes, los vendedores, los cambios de IBAN, la comisión y los bloqueos en una sola pantalla, **MHM Rentiva > Gestión de vendedores**.
 - Los vendedores trabajan en el panel del vendedor: resumen, anuncios, reservas, ganancias y pagos, reseñas, puntuación de confianza, mensajes y perfil.
 - Los avisos, la suspensión y **Cancelar y bloquear** son tus herramientas frente al incumplimiento de las normas; el vendedor ve los avisos en el panel.
 - La comisión se genera por cada pedido pagado y se retiene cuando un pedido deja de estar pagado.

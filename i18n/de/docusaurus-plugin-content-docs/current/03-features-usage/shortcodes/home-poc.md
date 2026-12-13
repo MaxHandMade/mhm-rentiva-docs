@@ -16,7 +16,7 @@ Diese Seite beschreibt das Modul „Experimental POC Shortcode“ als Standardre
 - Funktionen
 - Hinweise für Entwickler
 
-Das Modul „Experimental POC Shortcode“ dient dazu, **Support**-Prozesse auf der Rentiva-Plattform zu verwalten und Besuchern darzustellen.
+Das Modul „Experimental POC Shortcode“ dient dazu, **Support**-Prozesse auf der MHM Rentiva-Plattform zu verwalten und Besuchern darzustellen.
 
 ## Verwendung
 

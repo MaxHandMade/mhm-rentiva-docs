@@ -12,7 +12,7 @@ Lite-Edition auf WordPress.org und erfordert, dass Pro zusätzlich zu Lite insta
 Eine vollständige Gegenüberstellung findest du unter [Editionen — Lite vs. Pro](/docs/), Pro erhältst du unter [wpalemi.com/rentiva](https://wpalemi.com/rentiva/).
 :::
 
-Der Export-Bildschirm schreibt deine Vermietungsdaten für Auswertungen, Buchhaltung oder Sicherungen in eine Datei. Du öffnest ihn über **Rentiva > Export** oder über die Schaltfläche **Export** oben rechts in der Buchungsliste.
+Der Export-Bildschirm schreibt deine Vermietungsdaten für Auswertungen, Buchhaltung oder Sicherungen in eine Datei. Du öffnest ihn über **MHM Rentiva > Export** oder über die Schaltfläche **Export** oben rechts in der Buchungsliste.
 
 :::info Wer exportieren darf
 Nur Benutzer mit der Berechtigung **manage options** (Administratoren) können den Bildschirm öffnen, eine Datei herunterladen oder die zugehörigen REST-Routen verwenden. Eine Rolle, die nur die WordPress-Berechtigung „export“ besitzt, wird mit einem 403-Fehler abgewiesen.

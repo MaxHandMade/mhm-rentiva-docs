@@ -20,7 +20,7 @@ When WooCommerce is installed, primary transactional emails (order confirmations
 
 Define how emails appear to customers:
 
-- **Sender Name:** The name shown in the "From" field of emails (e.g., Rentiva Fleet).
+- **Sender Name:** The name shown in the "From" field of emails (e.g., MHM Rentiva Fleet).
 - **Sender Email:** The address emails are sent from (e.g., info@site.com).
 - **Reply-To Address:** The address where replies go when a customer responds to an email.
 - **Base Color:** Sets the button, heading, and accent colors in email templates.

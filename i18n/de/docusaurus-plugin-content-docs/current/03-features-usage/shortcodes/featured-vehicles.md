@@ -16,7 +16,7 @@ Diese Seite beschreibt das Modul „Hervorgehobene Fahrzeuge“ als Standardrefe
 - Funktionen
 - Hinweise für Entwickler
 
-Das Modul „Hervorgehobene Fahrzeuge“ dient dazu, **Fahrzeug**-Einträge auf der Rentiva-Plattform zu verwalten und Besuchern zu präsentieren.
+Das Modul „Hervorgehobene Fahrzeuge“ dient dazu, **Fahrzeug**-Einträge auf der MHM Rentiva-Plattform zu verwalten und Besuchern zu präsentieren.
 
 ## Verwendung
 

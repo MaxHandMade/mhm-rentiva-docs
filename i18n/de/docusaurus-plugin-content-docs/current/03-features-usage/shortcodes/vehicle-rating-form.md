@@ -16,7 +16,7 @@ Diese Seite beschreibt das Modul „Fahrzeugbewertungsformular“ als Standardre
 - Funktionen
 - Hinweise für Entwickler
 
-Das Modul „Fahrzeugbewertungsformular“ dient dazu, Besuchern auf der Rentiva-Plattform **Support**-Bewertungsformulare bereitzustellen und diese zu verwalten.
+Das Modul „Fahrzeugbewertungsformular“ dient dazu, Besuchern auf der MHM Rentiva-Plattform **Support**-Bewertungsformulare bereitzustellen und diese zu verwalten.
 
 ## Verwendung
 

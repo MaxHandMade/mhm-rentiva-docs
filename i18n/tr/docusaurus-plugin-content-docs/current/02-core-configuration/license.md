@@ -8,7 +8,7 @@ slug: /core-configuration/license
 
 ![Version](https://img.shields.io/github/v/release/MaxHandMade/mhm-rentiva?style=flat-square&label=version&color=blue) ![Docs](https://img.shields.io/badge/docs-premium_standard-0f766e?style=flat-square) ![Updated](https://img.shields.io/github/release-date/MaxHandMade/mhm-rentiva?style=flat-square&label=last%20updated&color=orange)
 
-MHM Rentiva (Lite) ücretsizdir ve lisans anahtarı istemez. **Rentiva Pro** ayrı bir eklentidir; onun özellikleri (VIP Transfer, Mesajlaşma, Gelişmiş Raporlar, bayi pazaryeri ve diğerleri) geçerli bir lisans anahtarıyla açılır. Pro kuruluysa anahtarınızı **MHM Rentiva > Lisans** menüsünden yönetirsiniz.
+MHM Rentiva (Lite) ücretsizdir ve lisans anahtarı istemez. **MHM Rentiva Pro** ayrı bir eklentidir; onun özellikleri (VIP Transfer, Mesajlaşma, Gelişmiş Raporlar, bayi pazaryeri ve diğerleri) geçerli bir lisans anahtarıyla açılır. Pro kuruluysa anahtarınızı **MHM Rentiva > Lisans** menüsünden yönetirsiniz.
 
 ---
 
@@ -68,7 +68,7 @@ Lite'ta **araç, rezervasyon, müşteri ya da ek hizmet sınırı yoktur; sürel
 
 ## ⏰ Yenileme hatırlatması ve bağlantı sorunları (Pro)
 
-- **Yenileme hatırlatması:** Lisansın bitmesine son 14 günde, **bitiş tarihini** yazan ve Lisans sayfasını açan **Lisansı yönet** düğmeli bir bildirim görünür. Yalnız Rentiva ekranlarında, **Eklentiler**'de ve WordPress panosunda görünür; her yönetici sayfasında değil. **3 gün sonra hatırlat** bildirimi sizin için üç gün gizler; düğme yalnız bitişe en az dört gün varken sunulur ve son gün hatırlatma hep görünür.
+- **Yenileme hatırlatması:** Lisansın bitmesine son 14 günde, **bitiş tarihini** yazan ve Lisans sayfasını açan **Lisansı yönet** düğmeli bir bildirim görünür. Yalnız MHM Rentiva ekranlarında, **Eklentiler**'de ve WordPress panosunda görünür; her yönetici sayfasında değil. **3 gün sonra hatırlat** bildirimi sizin için üç gün gizler; düğme yalnız bitişe en az dört gün varken sunulur ve son gün hatırlatma hep görünür.
 - **Lisans sunucusu sorunları:** Lisans sunucusuna ulaşılamazsa, sunucu geçici bir hata (HTTP 5xx) ya da istek sınırı (HTTP 429) yanıtı verirse veya gelen yanıt sunucunun kendi yanıtı değilse (örneğin bir ağ giriş sayfası) Pro kapanmaz: son başarılı lisans denetiminden itibaren en fazla **yedi gün** çalışmaya devam eder ve **Bağlantı Uyarısı** bildirimi gösterir.
 - **Yedi günden uzun sürerse:** Lisans yedi günün sonunda hâlâ doğrulanamıyorsa Pro özelliklerini **duraklatır** ve **Şimdi kontrol et** düğmeli bir bildirim gösterir. Lisans ekranı sunucuya 7 gündür ulaşılamadığını söyler. Etkinleştirme korunur: özellikler bir sonraki başarılı denetimde kendiliğinden geri gelir (zamanlanmış denetim altı saatte bir çalışır; **Şimdi kontrol et** hemen denetler); lisansı yeniden etkinleştirmeniz gerekmez.
 - **Gerçek bir ret:** Lisans sunucusundan gelen her ret (örneğin geçersiz, iptal edilmiş ya da bilinmeyen lisans) Pro'yu yine kapatır.
@@ -84,7 +84,7 @@ Lisans yedi günden uzun süre doğrulanamazsa Pro sitenin etkinleştirmesini si
 ---
 
 ### Bölüm Özeti
-- Lite lisanssız çalışır ve sınırı yoktur; lisans anahtarı yalnız Rentiva Pro'nun modüllerini açar.
+- Lite lisanssız çalışır ve sınırı yoktur; lisans anahtarı yalnız MHM Rentiva Pro'nun modüllerini açar.
 - Lisansınız **MHM Rentiva > Lisans** menüsünden tek tuşla aktifleştirilir veya iptal edilir.
 - Lisans her yerde gereklidir — yerel ve staging siteleri dahil; 5.0.0'dan itibaren Pro'yu lisanssız açan bir ortam yoktur.
 - Domain taşıma öncesi eski lisans mutlaka **Devre Dışı Bırak** butonuyla serbest bırakılmalıdır.

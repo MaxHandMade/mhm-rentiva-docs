@@ -53,7 +53,7 @@ A final checklist is presented showing the status of every step.
 - Use **Open Settings**, **Review Shortcode Pages** or **Send Test Email** for a last check, then **Complete Setup** (or **Go to Dashboard**).
 
 :::info License
-The wizard has no licence step. If you use Rentiva Pro, activate your key from the **License** page.
+The wizard has no licence step. If you use MHM Rentiva Pro, activate your key from the **License** page.
 :::
 
 ---

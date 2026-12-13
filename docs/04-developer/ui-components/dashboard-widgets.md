@@ -13,7 +13,7 @@ This page describes the architecture of KPI cards, widgets, and analytics compon
 
 # Dashboard Widget Architecture
 
-In Rentiva documentation, "Widget" refers to independent UI blocks that visualize data and offer interactions. These blocks operate in two main layers: **Frontend (Elementor)** and **Admin (Custom List Tables)**.
+In MHM Rentiva documentation, "Widget" refers to independent UI blocks that visualize data and offer interactions. These blocks operate in two main layers: **Frontend (Elementor)** and **Admin (Custom List Tables)**.
 
 ---
 

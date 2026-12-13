@@ -16,7 +16,7 @@ This page describes the Booking Form module as a standard reference, covering bo
 - Features
 - Developer Notes
 
-The Booking Form module is designed to manage and present **booking** processes to visitors on the Rentiva platform.
+The Booking Form module is designed to manage and present **booking** processes to visitors on the MHM Rentiva platform.
 
 ## Usage
 

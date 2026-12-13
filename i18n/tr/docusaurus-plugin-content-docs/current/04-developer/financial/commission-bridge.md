@@ -14,7 +14,7 @@ Tam ayrım için: [Sürümler — Lite ve Pro farkı](/docs/). Pro'yu edinmek i�
 :::
 
 :::info Amaç
-Bu sayfa, `CommissionBridge` bileşeninin WooCommerce siparişleri ile Rentiva finansal çekirdeği (Ledger) arasındaki veri akışını nasıl yönettiğini açıklar.
+Bu sayfa, `CommissionBridge` bileşeninin WooCommerce siparişleri ile MHM Rentiva finansal çekirdeği (Ledger) arasındaki veri akışını nasıl yönettiğini açıklar.
 :::
 
 # 🌉 WooCommerce Commission Bridge
@@ -84,7 +84,7 @@ Bir finansal kayıt deftere işlendiği anda, `MetricCacheManager` tetiklenerek 
 | `order_id` | `parent_id` / `source_id` | Kaynağın WC siparişi olduğunu belirtir. |
 | `order_total` | `gross_amount` | Vergi dahil toplam tutar. |
 | `currency` | `currency` | Siparişin para birimi. |
-| `_mhmrentiva_booking_id` | `reference_id` | Rentiva rezervasyon referansı. |
+| `_mhmrentiva_booking_id` | `reference_id` | MHM Rentiva rezervasyon referansı. |
 
 ## Bölüm Sonu Özeti
 - `CommissionBridge`, WooCommerce olaylarını finansal "Transaction" yapılarına dönüştürür.

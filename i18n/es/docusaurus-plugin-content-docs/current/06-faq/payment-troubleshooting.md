@@ -21,7 +21,7 @@ Los errores de pago suelen originarse en las conexiones de la API, en la corresp
 
 ### HTTP 400 / 401 (Solicitud incorrecta / No autorizado)
 - **Motivo:** Las claves de la API (clave pública/privada) se han introducido incorrectamente o hay una discrepancia entre el modo de prueba y el modo real.
-- **Solución:** Comprueba las claves y el «Modo de funcionamiento» en la pestaña Rentiva > Ajustes de pago.
+- **Solución:** Comprueba las claves y el «Modo de funcionamiento» en la pestaña MHM Rentiva > Ajustes de pago.
 
 ### HTTP 403 (Acceso denegado)
 - **Motivo:** Es posible que el cortafuegos del servidor (WAF/Cloudflare) esté bloqueando las direcciones IP del proveedor de pagos.
@@ -37,8 +37,8 @@ Los errores de pago suelen originarse en las conexiones de la API, en la corresp
 
 ### ¿Pago «Completado» pero la reserva sigue «Pendiente»?
 - **Comprobación:** Asegúrate de que el estado del pedido de WooCommerce sea `processing` o `completed`.
-- **Detalle técnico:** Rentiva escucha los hooks de estado de WooCommerce (`woocommerce_order_status_changed`). Si la activación automática no se produce, puede haber un conflicto con algún plugin.
-- **Solución:** Actualiza el pedido manualmente y comprueba si el estado de Rentiva se sincroniza.
+- **Detalle técnico:** MHM Rentiva escucha los hooks de estado de WooCommerce (`woocommerce_order_status_changed`). Si la activación automática no se produce, puede haber un conflicto con algún plugin.
+- **Solución:** Actualiza el pedido manualmente y comprueba si el estado de MHM Rentiva se sincroniza.
 
 ---
 
@@ -64,7 +64,7 @@ En todas las llamadas a la API se utiliza una clave `idempotency`:
 ## 🙋 5. Carrito, página de pago e invitados: preguntas frecuentes
 
 ### ¿Por qué mi carrito o mi página de pago tienen un aspecto «clásico» cuando uso el bloque Carrito/Finalizar compra?
-Mientras haya un alquiler en el carrito, Rentiva muestra el carrito clásico de WooCommerce y la página de pago clásica, para que aparezcan los pasos de la reserva, el anticipo y el importe restante. Un carrito que solo contiene productos de la tienda mantiene el bloque Carrito. Para mantener el bloque Carrito, desactiva **Página de carrito clásica** en la pestaña MHM Rentiva > Ajustes > Pago; consulta [Ajustes de pago](../02-core-configuration/payments.md).
+Mientras haya un alquiler en el carrito, MHM Rentiva muestra el carrito clásico de WooCommerce y la página de pago clásica, para que aparezcan los pasos de la reserva, el anticipo y el importe restante. Un carrito que solo contiene productos de la tienda mantiene el bloque Carrito. Para mantener el bloque Carrito, desactiva **Página de carrito clásica** en la pestaña MHM Rentiva > Ajustes > Pago; consulta [Ajustes de pago](../02-core-configuration/payments.md).
 
 ### ¿Por qué no aparece «Contra reembolso» para un alquiler?
 Nunca se ofrece para una reserva: un anticipo pagado en la puerta no es un anticipo, y el importe restante se paga de todos modos en la recogida. Los pedidos que solo contienen productos de la tienda lo mantienen. Si contra reembolso es tu único método activado, activa el pago con tarjeta o la transferencia bancaria en WooCommerce > Ajustes > Pagos. Si aun así se elige (por ejemplo, en el bloque Finalizar compra con el ajuste de carrito clásico desactivado), aparece en la lista pero se rechaza al elegirlo, con el mensaje «El pago contra reembolso no está disponible para una reserva. Elige otro método de pago.»
@@ -76,7 +76,7 @@ Si se vuelve a elegir el mismo vehículo para fechas que se solapan (por ejemplo
 Otro cliente reservó esas fechas antes. El cliente ve un único mensaje indicando que el vehículo ya no está disponible para esas fechas y, en la página del carrito, la línea se elimina con ese motivo. Puede elegir otras fechas u otro vehículo.
 
 ### Un botón dice «Entendido, no volver a mostrar esto». ¿Qué hace?
-Oculta el aviso sobre las páginas de carrito o de pago basadas en bloques solo para ti; los demás administradores lo siguen viendo. El aviso solo aparece en las pantallas de Rentiva y en la página Plugins.
+Oculta el aviso sobre las páginas de carrito o de pago basadas en bloques solo para ti; los demás administradores lo siguen viendo. El aviso solo aparece en las pantallas de MHM Rentiva y en la página Plugins.
 
 ### El cliente es un invitado. ¿Cómo ve su reserva?
 En la página de pago, un invitado ve la casilla **¿Crear una cuenta?** de WooCommerce mientras haya un alquiler en el carrito. Si crea una cuenta, la reserva aparece en **Mi cuenta**. Sin cuenta no tiene página de Mi cuenta; la página de agradecimiento y los correos electrónicos incluyen los datos de la reserva.
@@ -89,7 +89,7 @@ Estas preguntas se aplican cuando **Pago restante** está configurado como **En 
 El cliente no pagó el importe restante antes del plazo (la recogida menos el **Plazo de cancelación (horas)**). Lo que se pagó se conserva y el cliente recibió el correo electrónico de cancelación. El historial de la reserva indica el motivo. Si quieres cancelar tú mismo una reserva así después de que se haya agotado el plazo del cliente, usa **Cancelar sin reembolso** en el cuadro **Gestión de pagos**.
 
 ### El plazo ha vencido y la reserva no se ha cancelado.
-Rentiva no cancela por sí mismo cuando una transferencia bancaria del importe restante está **En espera** en WooCommerce (confírmala o usa **Cancelar sin reembolso**), cuando la reserva ha cambiado sin que el cliente lo haya pedido (el cliente dispone de al menos 24 horas tras el correo electrónico) o cuando no se pueden distinguir sus pagos (un pedido compartido con otros artículos, más de una moneda o registros que no coinciden). Un aviso en la lista de reservas y en el escritorio cuenta estas reservas y enlaza a ellas.
+MHM Rentiva no cancela por sí mismo cuando una transferencia bancaria del importe restante está **En espera** en WooCommerce (confírmala o usa **Cancelar sin reembolso**), cuando la reserva ha cambiado sin que el cliente lo haya pedido (el cliente dispone de al menos 24 horas tras el correo electrónico) o cuando no se pueden distinguir sus pagos (un pedido compartido con otros artículos, más de una moneda o registros que no coinciden). Un aviso en la lista de reservas y en el escritorio cuenta estas reservas y enlaza a ellas.
 
 ### El cliente pagó después de que se cancelara la reserva.
 El pago no se aplica y la reserva no se reabre. Un aviso en la reserva ofrece **Reembolsar este pago** o **Reabrir la reserva** (si las fechas siguen libres). Se informa al cliente de que el pago se está revisando.
@@ -114,7 +114,7 @@ Estas preguntas se aplican cuando **Pago restante** está configurado como **En 
 El cliente no pagó el importe restante antes del plazo (la recogida menos el **Plazo de cancelación (horas)**). Lo que se pagó se conserva y el cliente recibió el correo electrónico de cancelación. El historial de la reserva indica el motivo. Si quieres cancelar tú mismo una reserva así después de que se haya agotado el plazo del cliente, usa **Cancelar sin reembolso** en el cuadro **Gestión de pagos**.
 
 ### El plazo ha vencido y la reserva no se ha cancelado.
-Rentiva no cancela por sí mismo cuando una transferencia bancaria del importe restante está **En espera** en WooCommerce (confírmala o usa **Cancelar sin reembolso**), cuando la reserva ha cambiado sin que el cliente lo haya pedido (el cliente dispone de al menos 24 horas tras el correo electrónico) o cuando no se pueden distinguir sus pagos (un pedido compartido con otros artículos, más de una moneda o registros que no coinciden). Un aviso en la lista de reservas y en el escritorio cuenta estas reservas y enlaza a ellas.
+MHM Rentiva no cancela por sí mismo cuando una transferencia bancaria del importe restante está **En espera** en WooCommerce (confírmala o usa **Cancelar sin reembolso**), cuando la reserva ha cambiado sin que el cliente lo haya pedido (el cliente dispone de al menos 24 horas tras el correo electrónico) o cuando no se pueden distinguir sus pagos (un pedido compartido con otros artículos, más de una moneda o registros que no coinciden). Un aviso en la lista de reservas y en el escritorio cuenta estas reservas y enlaza a ellas.
 
 ### El cliente pagó después de que se cancelara la reserva.
 El pago no se aplica y la reserva no se reabre. Un aviso en la reserva ofrece **Reembolsar este pago** o **Reabrir la reserva** (si las fechas siguen libres). Se informa al cliente de que el pago se está revisando.

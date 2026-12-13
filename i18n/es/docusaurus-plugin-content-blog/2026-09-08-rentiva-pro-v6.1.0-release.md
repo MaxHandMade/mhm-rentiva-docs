@@ -1,6 +1,6 @@
 ---
 slug: rentiva-pro-v6.1.0-release
-title: "Rentiva Pro 6.1.0 — Un botón de eliminación que solo un cliente puede pulsar"
+title: "MHM Rentiva Pro 6.1.0 — Un botón de eliminación que solo un cliente puede pulsar"
 authors: [maxhandmade]
 tags: [release, rentiva, pro, privacy, gdpr, security, money]
 date: 2026-09-08T02:00

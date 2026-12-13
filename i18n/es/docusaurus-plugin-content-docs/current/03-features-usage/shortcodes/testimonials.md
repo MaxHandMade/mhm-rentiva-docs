@@ -16,7 +16,7 @@ Esta página describe el módulo Testimonios como referencia estándar y abarca 
 - Características
 - Notas para desarrolladores
 
-El módulo Testimonios está diseñado para gestionar y mostrar a los visitantes las valoraciones de **soporte** en la plataforma Rentiva.
+El módulo Testimonios está diseñado para gestionar y mostrar a los visitantes las valoraciones de **soporte** en la plataforma MHM Rentiva.
 
 ## Uso
 

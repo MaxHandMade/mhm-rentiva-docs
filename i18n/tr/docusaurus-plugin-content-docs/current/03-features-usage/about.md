@@ -26,7 +26,7 @@ Eklentinin mevcut durumu ve platform büyüklüğünüz hakkında makro düzeyde
 
 Hakkında sayfasında artık **Özellikler** sekmesi yok. Sekmeler şunlar: **Genel bilgi**, **Sistem bilgisi**, **Destek** ve **Geliştirici**.
 
-Lite'ta **araç, rezervasyon, müşteri ya da ek hizmet sınırı yoktur**; süreli özellik ya da kilitli ekran da yoktur. Rentiva Pro ayrı bir eklentidir ve kendi modüllerini ekler (bayi pazaryeri ve ödemeler, VIP Transfer, Mesajlar, Raporlar, Genişletilmiş Dışa Aktarım, GDPR araçları). Lite'ta neler olduğunun ve Pro'nun neler eklediğinin tam listesi için [Lisans Yönetimi](../02-core-configuration/license.md) sayfasına bakın.
+Lite'ta **araç, rezervasyon, müşteri ya da ek hizmet sınırı yoktur**; süreli özellik ya da kilitli ekran da yoktur. MHM Rentiva Pro ayrı bir eklentidir ve kendi modüllerini ekler (bayi pazaryeri ve ödemeler, VIP Transfer, Mesajlar, Raporlar, Genişletilmiş Dışa Aktarım, GDPR araçları). Lite'ta neler olduğunun ve Pro'nun neler eklediğinin tam listesi için [Lisans Yönetimi](../02-core-configuration/license.md) sayfasına bakın.
 
 ---
 

@@ -26,7 +26,7 @@ Ofrece un resumen general del estado actual del plugin y de la escala de tu plat
 
 La página Acerca de ya no tiene una pestaña **Características**. Sus pestañas son **Información general**, **Información del sistema**, **Asistencia** y **Desarrollador**.
 
-Lite **no tiene límites de vehículos, reservas, clientes ni servicios adicionales**, ni temporizadores de funciones ni pantallas bloqueadas. Rentiva Pro es un plugin complementario independiente que añade sus propios módulos (marketplace de vendedores y pagos al proveedor, transferencia VIP, Mensajes, Informes, Exportación ampliada, herramientas del RGPD). Para ver la lista completa de lo que incluye Lite y lo que añade Pro, consulta [Gestión de licencias](../02-core-configuration/license.md).
+Lite **no tiene límites de vehículos, reservas, clientes ni servicios adicionales**, ni temporizadores de funciones ni pantallas bloqueadas. MHM Rentiva Pro es un plugin complementario independiente que añade sus propios módulos (marketplace de vendedores y pagos al proveedor, transferencia VIP, Mensajes, Informes, Exportación ampliada, herramientas del RGPD). Para ver la lista completa de lo que incluye Lite y lo que añade Pro, consulta [Gestión de licencias](../02-core-configuration/license.md).
 
 ---
 

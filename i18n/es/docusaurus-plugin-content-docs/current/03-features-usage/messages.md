@@ -12,10 +12,10 @@ Lite de WordPress.org y requiere tener Pro instalado junto a Lite, además de un
 Consulta [Ediciones — Lite frente a Pro](/docs/) para ver la división completa, o consigue Pro en [wpalemi.com/rentiva](https://wpalemi.com/rentiva/).
 :::
 
-Los mensajes son las conversaciones entre tus clientes, tus vendedores y tú. Un cliente escribe desde **Mi cuenta > Mensajes**, un vendedor desde la pestaña **Mensajes** del panel del vendedor, y tú lees y respondes todo en **Rentiva > Mensajes**. Un número en el elemento del menú muestra cuántas conversaciones no se han leído.
+Los mensajes son las conversaciones entre tus clientes, tus vendedores y tú. Un cliente escribe desde **Mi cuenta > Mensajes**, un vendedor desde la pestaña **Mensajes** del panel del vendedor, y tú lees y respondes todo en **MHM Rentiva > Mensajes**. Un número en el elemento del menú muestra cuántas conversaciones no se han leído.
 
 :::note Mensajes del formulario de contacto
-Los mensajes que los visitantes envían a través del [formulario de contacto](./shortcodes/contact.md) del sitio web forman una lista distinta: **Rentiva > Mensajes de contacto**. Allí se muestra en el mensaje la reserva seleccionada, el filtro de tipo coincide con los tipos del formulario y se encuentran la protección contra spam del formulario y el filtro **Spam**. Esta página trata sobre las conversaciones de clientes y vendedores que han iniciado sesión.
+Los mensajes que los visitantes envían a través del [formulario de contacto](./shortcodes/contact.md) del sitio web forman una lista distinta: **MHM Rentiva > Mensajes de contacto**. Allí se muestra en el mensaje la reserva seleccionada, el filtro de tipo coincide con los tipos del formulario y se encuentran la protección contra spam del formulario y el filtro **Spam**. Esta página trata sobre las conversaciones de clientes y vendedores que han iniciado sesión.
 :::
 
 ---
@@ -28,7 +28,7 @@ Un cliente nunca elige a qué persona escribir. Lo decide el sitio:
 - Una pregunta sobre **un vehículo propio del sitio** y una **pregunta general** te llegan a ti.
 - Una pregunta sobre una **reserva** va al vendedor del vehículo reservado, o a ti si el vehículo es propio del sitio.
 
-En su lugar, puedes hacer que todas las preguntas te lleguen a ti: abre **Rentiva > Mensajes**, elige **Ajustes de mensajes** y, en la pestaña **Preguntas de clientes**, selecciona **A la administración del sitio**. Consulta [Ajustes de mensajes](../02-core-configuration/message-settings.md#customer-questions). Sin el marketplace de vendedores, todas las preguntas te llegan a ti.
+En su lugar, puedes hacer que todas las preguntas te lleguen a ti: abre **MHM Rentiva > Mensajes**, elige **Ajustes de mensajes** y, en la pestaña **Preguntas de clientes**, selecciona **A la administración del sitio**. Consulta [Ajustes de mensajes](../02-core-configuration/message-settings.md#customer-questions). Sin el marketplace de vendedores, todas las preguntas te llegan a ti.
 
 Cuando se actualiza un sitio que ya usaba mensajes, un aviso te indica una sola vez que las preguntas de los clientes ahora van al vendedor; **Configurar** abre el ajuste y **Descartar** cierra el aviso.
 
@@ -109,12 +109,12 @@ Una segunda pregunta sobre el mismo vehículo o la misma reserva se añade a la 
 - Una denuncia te llega cada vez.
 - El recordatorio de 24 horas va al vendedor y a ti.
 
-Puedes editar el texto de estos correos en **Rentiva > Ajustes > Plantillas de aviso**; consulta [Plantillas de aviso](../02-core-configuration/notification-templates.md).
+Puedes editar el texto de estos correos en **MHM Rentiva > Ajustes > Plantillas de aviso**; consulta [Plantillas de aviso](../02-core-configuration/notification-templates.md).
 
 ---
 
 ### Resumen de la sección
-- Los clientes y los vendedores escriben desde Mi cuenta y el panel del vendedor; tú lees todo en **Rentiva > Mensajes**.
+- Los clientes y los vendedores escriben desde Mi cuenta y el panel del vendedor; tú lees todo en **MHM Rentiva > Mensajes**.
 - Elige adónde van las preguntas de los clientes en **Ajustes de mensajes > Preguntas de clientes**.
 - Los datos de contacto permanecen ocultos hasta que se confirma una reserva; puedes avisar a un vendedor desde la conversación.
 - Un cliente puede abrir 5 conversaciones nuevas y enviar 30 mensajes por hora.

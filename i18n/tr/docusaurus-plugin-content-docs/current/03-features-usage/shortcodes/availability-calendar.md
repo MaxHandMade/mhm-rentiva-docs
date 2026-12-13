@@ -16,7 +16,7 @@ Bu sayfa, Availability calendar modülü konusunu teknik ve operasyonel açıdan
 - Özellikler
 - Geliştirici Notları
 
-Availability calendar modülü, Rentiva platformundaki **reservation** süreçlerini yönetmek ve kullanıcılara sunmak için tasarlanmıştır.
+Availability calendar modülü, MHM Rentiva platformundaki **reservation** süreçlerini yönetmek ve kullanıcılara sunmak için tasarlanmıştır.
 
 ## Kullanım
 
@@ -76,7 +76,7 @@ Müşteri dönüş gününü başlangıç olarak seçerse teslim alma saati o sa
 Kısa koddaki `vehicle_id` artık var olmayan ya da kiralanamayan bir araca işaret ediyorsa takvim **Araç bulunamadı.** gösterir. Kısa koddaki kimliği kontrol edin.
 
 :::info 6.4.0 güncellemesinden sonra sayfa önbelleği
-Güncellemeden sonra sayfa önbelleğinizi (barındırmanız, LiteSpeed Cache, WP Rocket vb.) temizleyin. 6.3.x altında önbelleğe alınmış bir sayfa eski rezervasyon formu ve takvim işaretlemesini tutar; yeni betikler onu çalıştıramaz. Rentiva'nın kendi kısa önbelleği kendiliğinden yenilenir. Bkz. [Performans ve önbellek](../../06-faq/performance-cache.md).
+Güncellemeden sonra sayfa önbelleğinizi (barındırmanız, LiteSpeed Cache, WP Rocket vb.) temizleyin. 6.3.x altında önbelleğe alınmış bir sayfa eski rezervasyon formu ve takvim işaretlemesini tutar; yeni betikler onu çalıştıramaz. MHM Rentiva'nın kendi kısa önbelleği kendiliğinden yenilenir. Bkz. [Performans ve önbellek](../../06-faq/performance-cache.md).
 :::
 
 ## Geliştirici Notları

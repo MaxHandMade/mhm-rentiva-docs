@@ -53,7 +53,7 @@ Her adımın durumunu gösteren son bir kontrol listesi sunulur.
 - Son kontrol için **Ayarları aç**, **Kısa kod sayfalarını incele** veya **Test e-postası gönder** düğmelerini kullanın, ardından **Kurulumu tamamla** (ya da **Başlangıç ekranına git**) deyin.
 
 :::info Lisans
-Sihirbazda lisans adımı yoktur. Rentiva Pro kullanıyorsanız anahtarınızı **Lisans** sayfasından etkinleştirin.
+Sihirbazda lisans adımı yoktur. MHM Rentiva Pro kullanıyorsanız anahtarınızı **Lisans** sayfasından etkinleştirin.
 :::
 
 ---

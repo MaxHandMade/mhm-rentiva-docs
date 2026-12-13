@@ -16,7 +16,7 @@ Bu sayfa, Account bookings modülü konusunu teknik ve operasyonel açıdan stan
 - Özellikler
 - Geliştirici Notları
 
-Account bookings modülü, Rentiva platformundaki **account** süreçlerini yönetmek ve kullanıcılara sunmak için tasarlanmıştır.
+Account bookings modülü, MHM Rentiva platformundaki **account** süreçlerini yönetmek ve kullanıcılara sunmak için tasarlanmıştır.
 
 ## Kullanım
 
@@ -43,7 +43,7 @@ Aşağıdaki parametreler kısa kod içerisinde kullanılabilir:
 | `order` | `DESC` | Modülün **general** davranışını kontrol eder. |
 | `hide_nav` | `false` | Görünürlük kontrolü. `1` (Açık) veya `0` (Kapalı). |
 
-**Gezinmeyi gizle** ve **Aracın görselini göster** seçenekleri artık düzenleyicilerde sunulmuyor. WooCommerce etkinken (Rentiva onu gerektirir) hiçbir zaman etkileri olmadı; bu yüzden hâlâ taşıyan sayfalar aynı görünür.
+**Gezinmeyi gizle** ve **Aracın görselini göster** seçenekleri artık düzenleyicilerde sunulmuyor. WooCommerce etkinken (MHM Rentiva onu gerektirir) hiçbir zaman etkileri olmadı; bu yüzden hâlâ taşıyan sayfalar aynı görünür.
 
 
 ## Hesabım Sayfası {#my-account-page}

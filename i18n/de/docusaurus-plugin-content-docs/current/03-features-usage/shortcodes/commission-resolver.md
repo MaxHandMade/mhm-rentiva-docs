@@ -22,7 +22,7 @@ Diese Seite beschreibt das Modul „Commission Resolver“ als Standardreferenz 
 - Funktionen
 - Hinweise für Entwickler
 
-Das Modul „Commission Resolver“ dient dazu, **Konto**-Prozesse auf der Rentiva-Plattform zu verwalten und Besuchern darzustellen.
+Das Modul „Commission Resolver“ dient dazu, **Konto**-Prozesse auf der MHM Rentiva-Plattform zu verwalten und Besuchern darzustellen.
 
 ## Verwendung
 

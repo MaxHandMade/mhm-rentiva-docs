@@ -16,7 +16,7 @@ This page describes the Account Favorites module as a standard reference, coveri
 - Features
 - Developer Notes
 
-The Account Favorites module is designed to manage and present **account** favorites to visitors on the Rentiva platform.
+The Account Favorites module is designed to manage and present **account** favorites to visitors on the MHM Rentiva platform.
 
 ## Usage
 

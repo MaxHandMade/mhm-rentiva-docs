@@ -53,7 +53,7 @@ do_action( 'mhmrentiva_booking_detail_rows', int $booking_id );
 | Filter | Value and arguments | When it runs |
 | :--- | :--- | :--- |
 | `mhmrentiva_account_menu_counts` | `array<string,int> $counts`, `int $user_id`. Menu slug => count. A count of 0 shows nothing. | While the My Account menu is drawn on the front end. Lite counts upcoming bookings and favorites itself; use this to add a count to an item your extension registers, for example "Messages (3)". |
-| `mhmrentiva_account_rvs_screens` | `array<int,string> $screens`. Endpoint slugs and shortcode tags. | When Rentiva decides which stylesheets a My Account screen needs. Name the screens your extension draws with Rentiva's redesigned account layer, so they get the new styles instead of the old ones. |
+| `mhmrentiva_account_rvs_screens` | `array<int,string> $screens`. Endpoint slugs and shortcode tags. | When MHM Rentiva decides which stylesheets a My Account screen needs. Name the screens your extension draws with MHM Rentiva's redesigned account layer, so they get the new styles instead of the old ones. |
 | `mhmrentiva_booking_detail_notice_allowed_html` | `array $allowed`, in `wp_kses()` form. | When the output of `mhmrentiva_booking_detail_notice` is cleaned. Return the tags and attributes your notice needs. |
 | `mhmrentiva_receipt_max_bytes` | `int $bytes`, default `5242880` (5 MB). | When a customer uploads a bank transfer receipt. The limit never goes above WordPress's own upload limit. |
 | `mhmrentiva_booking_shown_end` | `?int $end_ts`, `int $booking_id`. A Unix timestamp. | When a return date is printed to the customer: My Account, the printable summary and the booking e-mails. The calendar and availability keep the booking's own end. |
@@ -80,13 +80,13 @@ E-mail templates are built from boxes (`div`), button-style links and small prin
 
 | Filter | Value and arguments | When it runs |
 | :--- | :--- | :--- |
-| `mhmrentiva_vehicle_remaining_policy` | `string $policy` (`'pickup'` or `'online'`), `int $vehicle_id`. | When Rentiva needs the remaining-payment policy of a vehicle for a new booking. The default is the **Remaining payment** setting. |
-| `mhmrentiva_vehicle_owner_side` | `string $side` (`'site'` or `'vendor'`, default `'site'`), `int $vehicle_id`. | When Rentiva needs to know who rents a vehicle out. A booking that has been paid stays on its side, so it cannot be moved to a vehicle on the other side. |
-| `mhmrentiva_booking_vehicle_move_refusal` | `string $refusal` (default `''`), `int $booking_id`, `int $from_vehicle`, `int $to_vehicle`. | When an administrator moves a booking with money committed (collected, or an order on its way) to another vehicle on the same side. Return a message to refuse the move: the vehicle stays, the rest of the Update is saved and the message is shown. Rentiva Pro uses it to keep a paid booking with its vendor. |
+| `mhmrentiva_vehicle_remaining_policy` | `string $policy` (`'pickup'` or `'online'`), `int $vehicle_id`. | When MHM Rentiva needs the remaining-payment policy of a vehicle for a new booking. The default is the **Remaining payment** setting. |
+| `mhmrentiva_vehicle_owner_side` | `string $side` (`'site'` or `'vendor'`, default `'site'`), `int $vehicle_id`. | When MHM Rentiva needs to know who rents a vehicle out. A booking that has been paid stays on its side, so it cannot be moved to a vehicle on the other side. |
+| `mhmrentiva_booking_vehicle_move_refusal` | `string $refusal` (default `''`), `int $booking_id`, `int $from_vehicle`, `int $to_vehicle`. | When an administrator moves a booking with money committed (collected, or an order on its way) to another vehicle on the same side. Return a message to refuse the move: the vehicle stays, the rest of the Update is saved and the message is shown. MHM Rentiva Pro uses it to keep a paid booking with its vendor. |
 
-A booking records the policy it was created under, so a later change of the setting (or of these filters) never reinterprets an existing booking. Rentiva Pro uses both filters: a vendor's vehicle collects the remaining amount online and sits on the vendor side.
+A booking records the policy it was created under, so a later change of the setting (or of these filters) never reinterprets an existing booking. MHM Rentiva Pro uses both filters: a vendor's vehicle collects the remaining amount online and sits on the vendor side.
 
-### Vendor commission (Rentiva Pro)
+### Vendor commission (MHM Rentiva Pro)
 
 | Filter | Value and arguments | When it runs |
 | :--- | :--- | :--- |

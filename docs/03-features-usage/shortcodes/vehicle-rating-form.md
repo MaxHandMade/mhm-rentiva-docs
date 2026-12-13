@@ -16,7 +16,7 @@ This page describes the Vehicle Rating Form module as a standard reference, cove
 - Features
 - Developer Notes
 
-The Vehicle Rating Form module is designed to manage and present **support** review forms to visitors on the Rentiva platform.
+The Vehicle Rating Form module is designed to manage and present **support** review forms to visitors on the MHM Rentiva platform.
 
 ## Usage
 

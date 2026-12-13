@@ -20,7 +20,7 @@ Sistemde WooCommerce yüklü ise, ana işlem e-postaları (sipariş onayı vb.) 
 
 E-postaların müşteriye nasıl görüneceğini buradan belirleyin:
 
-- **Gönderen Adı:** E-postanın "Kimden" kısmında görünecek isim (Örn: Rentiva Filo).
+- **Gönderen Adı:** E-postanın "Kimden" kısmında görünecek isim (Örn: MHM Rentiva Filo).
 - **Gönderen E-postası:** Mesajın hangi adresten çıkış yapacağı (Örn: info@site.com).
 - **Yanıt adresi:** Müşteri e-postayı yanıtladığında mesajın gideceği adres.
 - **Temel Renk:** E-posta şablonlarındaki buton, başlık ve vurgu renklerini belirler.

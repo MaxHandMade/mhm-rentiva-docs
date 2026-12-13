@@ -53,7 +53,7 @@ do_action( 'mhmrentiva_booking_detail_rows', int $booking_id );
 | Filtro | Valor y argumentos | Cuándo se ejecuta |
 | :--- | :--- | :--- |
 | `mhmrentiva_account_menu_counts` | `array<string,int> $counts`, `int $user_id`. Slug del menú => recuento. Un recuento de 0 no muestra nada. | Mientras se genera el menú de Mi cuenta en la parte pública. Lite cuenta por sí mismo las próximas reservas y los favoritos; usa este filtro para añadir un recuento a un elemento que registre tu extensión, por ejemplo "Mensajes (3)". |
-| `mhmrentiva_account_rvs_screens` | `array<int,string> $screens`. Slugs de endpoints y etiquetas de shortcodes. | Cuando Rentiva decide qué hojas de estilo necesita una pantalla de Mi cuenta. Indica las pantallas que tu extensión genera con la capa de cuenta rediseñada de Rentiva, para que reciban los estilos nuevos en lugar de los antiguos. |
+| `mhmrentiva_account_rvs_screens` | `array<int,string> $screens`. Slugs de endpoints y etiquetas de shortcodes. | Cuando MHM Rentiva decide qué hojas de estilo necesita una pantalla de Mi cuenta. Indica las pantallas que tu extensión genera con la capa de cuenta rediseñada de MHM Rentiva, para que reciban los estilos nuevos en lugar de los antiguos. |
 | `mhmrentiva_booking_detail_notice_allowed_html` | `array $allowed`, en formato `wp_kses()`. | Cuando se limpia la salida de `mhmrentiva_booking_detail_notice`. Devuelve las etiquetas y los atributos que necesita tu aviso. |
 | `mhmrentiva_receipt_max_bytes` | `int $bytes`, por defecto `5242880` (5 MB). | Cuando un cliente sube un comprobante de transferencia. El límite nunca supera el límite de subida propio de WordPress. |
 | `mhmrentiva_booking_shown_end` | `?int $end_ts`, `int $booking_id`. Una marca de tiempo Unix. | Cuando se muestra al cliente una fecha de devolución: Mi cuenta, el resumen imprimible y los correos electrónicos de la reserva. El calendario y la disponibilidad mantienen el final propio de la reserva. |
@@ -80,13 +80,13 @@ Las plantillas de correo electrónico se construyen con cajas (`div`), enlaces c
 
 | Filtro | Valor y argumentos | Cuándo se ejecuta |
 | :--- | :--- | :--- |
-| `mhmrentiva_vehicle_remaining_policy` | `string $policy` (`'pickup'` o `'online'`), `int $vehicle_id`. | Cuando Rentiva necesita la política de pago restante de un vehículo para una nueva reserva. El valor por defecto es el ajuste **Pago restante**. |
-| `mhmrentiva_vehicle_owner_side` | `string $side` (`'site'` o `'vendor'`, por defecto `'site'`), `int $vehicle_id`. | Cuando Rentiva necesita saber quién alquila un vehículo. Una reserva que ya se ha pagado se queda en su lado, por lo que no puede trasladarse a un vehículo del otro lado. |
-| `mhmrentiva_booking_vehicle_move_refusal` | `string $refusal` (por defecto `''`), `int $booking_id`, `int $from_vehicle`, `int $to_vehicle`. | Cuando un administrador mueve una reserva con dinero comprometido (cobrado o con un pedido en curso) a otro vehículo del mismo lado. Devuelve un mensaje para rechazar el traslado: el vehículo se mantiene, el resto de Actualizar se guarda y se muestra el mensaje. Rentiva Pro lo usa para mantener una reserva pagada con su vendedor. |
+| `mhmrentiva_vehicle_remaining_policy` | `string $policy` (`'pickup'` o `'online'`), `int $vehicle_id`. | Cuando MHM Rentiva necesita la política de pago restante de un vehículo para una nueva reserva. El valor por defecto es el ajuste **Pago restante**. |
+| `mhmrentiva_vehicle_owner_side` | `string $side` (`'site'` o `'vendor'`, por defecto `'site'`), `int $vehicle_id`. | Cuando MHM Rentiva necesita saber quién alquila un vehículo. Una reserva que ya se ha pagado se queda en su lado, por lo que no puede trasladarse a un vehículo del otro lado. |
+| `mhmrentiva_booking_vehicle_move_refusal` | `string $refusal` (por defecto `''`), `int $booking_id`, `int $from_vehicle`, `int $to_vehicle`. | Cuando un administrador mueve una reserva con dinero comprometido (cobrado o con un pedido en curso) a otro vehículo del mismo lado. Devuelve un mensaje para rechazar el traslado: el vehículo se mantiene, el resto de Actualizar se guarda y se muestra el mensaje. MHM Rentiva Pro lo usa para mantener una reserva pagada con su vendedor. |
 
-Una reserva registra la política con la que se creó, de modo que un cambio posterior del ajuste (o de estos filtros) nunca reinterpreta una reserva existente. Rentiva Pro usa ambos filtros: el vehículo de un vendedor cobra el importe restante en línea y se sitúa en el lado del vendedor.
+Una reserva registra la política con la que se creó, de modo que un cambio posterior del ajuste (o de estos filtros) nunca reinterpreta una reserva existente. MHM Rentiva Pro usa ambos filtros: el vehículo de un vendedor cobra el importe restante en línea y se sitúa en el lado del vendedor.
 
-### Comisión del vendedor (Rentiva Pro)
+### Comisión del vendedor (MHM Rentiva Pro)
 
 | Filtro | Valor y argumentos | Cuándo se ejecuta |
 | :--- | :--- | :--- |

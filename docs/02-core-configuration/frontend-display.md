@@ -14,15 +14,15 @@ The Frontend & Display tab is a comprehensive administration area where you cust
 
 ## 🎨 Colors
 
-The **Colors** section comes first on the tab. It sets the single accent (main) color the plugin uses on your site: primary buttons, links, selected calendar days, and the soft tinted page background of the booking screens. Rentiva's front end also uses the Plus Jakarta Sans font, served from the plugin's own files (no request to Google), and 4 px corners on cards, buttons and booking boxes.
+The **Colors** section comes first on the tab. It sets the single accent (main) color the plugin uses on your site: primary buttons, links, selected calendar days, and the soft tinted page background of the booking screens. MHM Rentiva's front end also uses the Plus Jakarta Sans font, served from the plugin's own files (no request to Google), and 4 px corners on cards, buttons and booking boxes.
 
 Under **Accent color** you choose a mode:
 
-- **Automatic — use the site's color:** Rentiva reads the color from your site. It checks these sources in order and uses the first real color it finds:
+- **Automatic — use the site's color:** MHM Rentiva reads the color from your site. It checks these sources in order and uses the first real color it finds:
   1. **Theme setting:** the main color of a supported theme (Thembay themes, Avanam, listeo, politic, upstudy and Astra). If you never changed it, the theme's own default is used and the source line says "theme default".
   2. **Elementor global color:** the **Accent** global color, then **Primary**. Elementor's factory colors are ignored, so only a color you set counts.
   3. **Theme color palette (theme.json):** the button color of a block theme, then the `primary` and `accent` palette colors.
-  4. **Rentiva default:** a blue (`#2271b1`) when nothing above gives a color.
+  4. **MHM Rentiva default:** a blue (`#2271b1`) when nothing above gives a color.
 - **Custom color:** pick your own color with the color picker. It overrides the automatic result.
 
 Below the picker you see:

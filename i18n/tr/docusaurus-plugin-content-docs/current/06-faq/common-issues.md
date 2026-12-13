@@ -32,7 +32,7 @@ Aşağıdaki başlıklar, destek taleplerinde en sık karşılaşılan senaryola
 ## 💳 2. Ödeme ve WooCommerce Entegrasyonu
 
 ### Ödeme başarılı ancak rezervasyon statüsü değişmiyor?
-- **Neden:** WooCommerce Webhook veya IPN (Instant Payment Notification) sinyali Rentiva'ya ulaşmıyor.
+- **Neden:** WooCommerce Webhook veya IPN (Instant Payment Notification) sinyali MHM Rentiva'ya ulaşmıyor.
 - **Çözüm:** 
     1. WooCommerce > Durum > Günlükler sekmesinden hata kayıtlarını inceleyin.
     2. Manuel tetikleme için `Order > Actions > Re-send Payment Notification` seçeneğini kullanın.
@@ -65,16 +65,16 @@ Aşağıdaki başlıklar, destek taleplerinde en sık karşılaşılan senaryola
 ### Değişiklikler frontend tarafında yansımıyor?
 - **Neden:** Agresif bir sayfa önbellekleme (WP Rocket, Litespeed vb.) veya tarayıcı önbelleği.
 - **Çözüm:** 
-    1. Rentiva ayarlarından "Cache Flush" yapın.
+    1. MHM Rentiva ayarlarından "Cache Flush" yapın.
     2. Kısa kodlarda `cache="false"` parametresini kullanmayı deneyin.
 
 ### Polylang ya da WPML kullanan sitede ziyaretçiler başka bir dilin adlarını görüyor?
-- **6.4.0'dan beri:** araç sayfasının müsaitlik mesajı ile arama kenar çubuğunun yakıt, vites ve kategori adları her ziyaretçiye kendi dilinde gösterilir. Rentiva'nın paylaşılan önbellekleri metin tutmaz; kategori adları çeviri eklentinizin terimlerinden okunur.
+- **6.4.0'dan beri:** araç sayfasının müsaitlik mesajı ile arama kenar çubuğunun yakıt, vites ve kategori adları her ziyaretçiye kendi dilinde gösterilir. MHM Rentiva'nın paylaşılan önbellekleri metin tutmaz; kategori adları çeviri eklentinizin terimlerinden okunur.
 - **Bir dilde hâlâ yanlış ad görünüyorsa:** araç kategorilerini çeviri eklentinizde çevirin ve sayfa önbelleğinizi temizleyin.
 
 ### Harita veya Konum servisleri çalışmıyor?
 - **Neden:** Geçersiz Google Maps API anahtarı veya kısıtlanmış HTTP referer.
-- **Çözüm:** Rentiva > Ayarlar > API sekmesinden anahtarı test edin.
+- **Çözüm:** MHM Rentiva > Ayarlar > API sekmesinden anahtarı test edin.
 
 ---
 

@@ -48,7 +48,7 @@ Templates speziell für Erstattungsvorgänge:
 - **Erstattungs-E-Mail an den Kunden:** Der erstattete Betrag, die Buchungsnummer und wie das Geld zum Kunden gelangt.
 - **Erstattungs-E-Mail an den Administrator:** Informationen für den Administrator zur buchhalterischen und betrieblichen Nachverfolgung.
 
-Wenn eine Erstattung manuell ausgezahlt wird (Banküberweisung, bar), erhält der Kunde statt der WooCommerce-E-Mail „Deine Bestellung wurde erstattet“ die Rentiva-E-Mail „Die Erstattung wird dir manuell ausgezahlt“. Ist die Rentiva-E-Mail deaktiviert oder hat die Buchung keine gültige Adresse, wird wie bisher die WooCommerce-E-Mail gesendet. Bei einer Erstattung, die das Zahlungs-Gateway selbst zurückzahlt, bleibt die WooCommerce-E-Mail unverändert. Wenn du die manuelle Auszahlung einer Erstattung bestätigst, erhält der Kunde eine zweite E-Mail: „…deine Erstattung wurde dir ausgezahlt“, mit der Auszahlungsreferenz, falls du eine eingegeben hast.
+Wenn eine Erstattung manuell ausgezahlt wird (Banküberweisung, bar), erhält der Kunde statt der WooCommerce-E-Mail „Deine Bestellung wurde erstattet“ die MHM Rentiva-E-Mail „Die Erstattung wird dir manuell ausgezahlt“. Ist die MHM Rentiva-E-Mail deaktiviert oder hat die Buchung keine gültige Adresse, wird wie bisher die WooCommerce-E-Mail gesendet. Bei einer Erstattung, die das Zahlungs-Gateway selbst zurückzahlt, bleibt die WooCommerce-E-Mail unverändert. Wenn du die manuelle Auszahlung einer Erstattung bestätigst, erhält der Kunde eine zweite E-Mail: „…deine Erstattung wurde dir ausgezahlt“, mit der Auszahlungsreferenz, falls du eine eingegeben hast.
 
 ### 3. Nachrichten- und Anbieterbenachrichtigungen (Pro)
 > Diese Tabs erscheinen, wenn **MHM Rentiva Pro** aktiv ist.
@@ -90,7 +90,7 @@ Füge die folgenden Codes in `{}`-Klammern in den Template-Inhalt ein, damit die
 - `{contact_name}` / `{salutation_name}`: Kundenname; der zweite ist für Anreden gedacht und gibt „geschätzter Kunde“ aus, wenn kein Name vorhanden ist.
 - `{site_name}`: Der Name deiner Website.
 
-**Werte werden als Text ausgegeben.** Was ein Tag in den E-Mail-Text einsetzt (der Name eines Kunden, ein Fahrzeugtitel, eine Nachricht), wird als Text und nicht als HTML ausgegeben; ein Link oder Markup, das in einen Namen eingetippt wurde, wird in der E-Mail nicht zum Link. Tags, deren Name auf `url` endet (zum Beispiel `{my_account_url}`), werden als Linkadresse bereinigt. Die Betreffzeile bleibt unverändert. Die gespeicherten E-Mail-Texte von Rentiva Pro (Anbieter-, Nachrichten-, Auszahlungs- und Fahrzeug-E-Mails) verhalten sich ab Pro 6.7.2 genauso.
+**Werte werden als Text ausgegeben.** Was ein Tag in den E-Mail-Text einsetzt (der Name eines Kunden, ein Fahrzeugtitel, eine Nachricht), wird als Text und nicht als HTML ausgegeben; ein Link oder Markup, das in einen Namen eingetippt wurde, wird in der E-Mail nicht zum Link. Tags, deren Name auf `url` endet (zum Beispiel `{my_account_url}`), werden als Linkadresse bereinigt. Die Betreffzeile bleibt unverändert. Die gespeicherten E-Mail-Texte von MHM Rentiva Pro (Anbieter-, Nachrichten-, Auszahlungs- und Fahrzeug-E-Mails) verhalten sich ab Pro 6.7.2 genauso.
 
 **Frist für die Überweisung.** Solange die automatische Stornierung aktiv ist, endet die Buchungs-E-Mail an den Kunden bei einer Bestellung per Banküberweisung mit der Uhrzeit, bis zu der die Überweisung gesendet werden muss. Sie wird nach dem Text angehängt, ein bearbeiteter Text behält sie also (siehe [Zahlungen](./payments.md)).
 

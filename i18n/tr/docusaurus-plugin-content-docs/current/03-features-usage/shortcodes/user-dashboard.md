@@ -1,6 +1,6 @@
 ---
 title: Master account dashboard (emekli)
-description: Müşteri paneli kısa kodu, bloğu ve Elementor bileşeni Rentiva 6.2.0'da emekliye ayrıldı; müşteriler Hesabım sayfasını kullanır.
+description: Müşteri paneli kısa kodu, bloğu ve Elementor bileşeni MHM Rentiva 6.2.0'da emekliye ayrıldı; müşteriler Hesabım sayfasını kullanır.
 sidebar_position: 13
 ---
 ![Version](https://img.shields.io/github/v/release/MaxHandMade/mhm-rentiva?style=flat-square&label=version&color=blue) ![Docs](https://img.shields.io/badge/docs-premium_standard-0f766e?style=flat-square) ![Updated](https://img.shields.io/github/release-date/MaxHandMade/mhm-rentiva?style=flat-square&label=last%20updated&color=orange)
@@ -24,7 +24,7 @@ Kısa kod hâlâ kayıtlı; içinde bu kısa kod bulunan bir sayfa bozulmaz:
 [rentiva_user_dashboard]
 ```
 
-Rentiva 6.2.0'dan beri kısa kod, **Master account dashboard** bloğu ve Elementor bileşeni artık bir panel çizmiyor:
+MHM Rentiva 6.2.0'dan beri kısa kod, **Master account dashboard** bloğu ve Elementor bileşeni artık bir panel çizmiyor:
 
 | Sayfayı kim görüntülüyor | Ne görüyor |
 | :--- | :--- |

@@ -14,7 +14,7 @@ Siehe [Editionen – Lite vs. Pro](/docs/) für die vollständige Aufteilung ode
 :::
 
 :::info Zweck
-Diese Seite dokumentiert die Testprozesse für das asynchron arbeitende Transfer-Modul von Rentiva und die nach außen bereitgestellten Webhook-Endpunkte.
+Diese Seite dokumentiert die Testprozesse für das asynchron arbeitende Transfer-Modul von MHM Rentiva und die nach außen bereitgestellten Webhook-Endpunkte.
 :::
 
 # 🛰️ Testmodell für Transfer & Webhooks

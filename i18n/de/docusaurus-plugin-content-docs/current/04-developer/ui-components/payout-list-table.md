@@ -19,7 +19,7 @@ Dieses Dokument beschreibt die technischen Fähigkeiten und den Betriebsablauf d
 
 # 🧾 Auszahlungs-Listentabelle
 
-`PayoutListTable` ist die zentrale Admin-Komponente der Finanzsteuerungsebene von Rentiva. Sie basiert auf der Klasse `WP_List_Table` und stellt komplexe Finanzdaten in einem lesbaren, handlungsorientierten Format dar.
+`PayoutListTable` ist die zentrale Admin-Komponente der Finanzsteuerungsebene von MHM Rentiva. Sie basiert auf der Klasse `WP_List_Table` und stellt komplexe Finanzdaten in einem lesbaren, handlungsorientierten Format dar.
 
 ---
 

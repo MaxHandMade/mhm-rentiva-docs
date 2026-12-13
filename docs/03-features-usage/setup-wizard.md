@@ -13,7 +13,7 @@ The Setup Wizard guides you through preparing MHM Rentiva on a new WordPress ins
 
 ## Step 1: System Requirements (System Check)
 
-Scans your WordPress environment to confirm that Rentiva can run reliably. Each row shows the current value, the recommended value and a status. Resolve everything marked as required before continuing:
+Scans your WordPress environment to confirm that MHM Rentiva can run reliably. Each row shows the current value, the recommended value and a status. Resolve everything marked as required before continuing:
 
 - **WooCommerce:** Installed and Active status is checked (required).
 - **PHP Version:** Compared with the minimum the plugin requires (PHP 8.1+).
@@ -31,7 +31,7 @@ The minimum PHP and WordPress versions are read from the plugin itself, so this 
 
 ## Step 2: Required Pages
 
-Rentiva uses custom WordPress pages for search, vehicle details, booking and contact (shortcode pages). You can create these pages with the **Create Missing Pages** button, or open **Open Shortcode Pages** to link existing ones. The pages configured by the wizard (with their recommended URLs) are:
+MHM Rentiva uses custom WordPress pages for search, vehicle details, booking and contact (shortcode pages). You can create these pages with the **Create Missing Pages** button, or open **Open Shortcode Pages** to link existing ones. The pages configured by the wizard (with their recommended URLs) are:
 
 1. **Booking Form** (`[rentiva_booking_form]`) -> `/booking-form/`
 2. **Unified Search** (`[rentiva_unified_search]`) -> `/unified-search/`

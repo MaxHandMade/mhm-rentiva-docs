@@ -16,7 +16,7 @@ Esta página describe el módulo Shortcode experimental POC como referencia est�
 - Características
 - Notas para desarrolladores
 
-El módulo Shortcode experimental POC está diseñado para gestionar y presentar a los visitantes los procesos de **soporte** en la plataforma Rentiva.
+El módulo Shortcode experimental POC está diseñado para gestionar y presentar a los visitantes los procesos de **soporte** en la plataforma MHM Rentiva.
 
 ## Uso
 

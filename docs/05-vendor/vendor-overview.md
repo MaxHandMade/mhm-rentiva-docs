@@ -91,7 +91,7 @@ Use the cards below to find detailed information about vendor onboarding, payout
 ### Section Summary
 - This section defines the commercial and technical bridge between Admin and Vendor.
 - All financial transactions are recorded in the append-only **MHM Ledger**.
-- Vendors work in the vendor panel; you manage applications, warnings, payouts and bans from **Rentiva > Vendor Management** and **Rentiva > Payout Requests**.
+- Vendors work in the vendor panel; you manage applications, warnings, payouts and bans from **MHM Rentiva > Vendor Management** and **MHM Rentiva > Payout Requests**.
 
 ## Changelog
 | Date | Version | Note |

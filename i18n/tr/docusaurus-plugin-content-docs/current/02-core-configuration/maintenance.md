@@ -23,7 +23,7 @@ Panelde tek tıkla çalıştırabileceğiniz altı düğme bulunur:
 5.  **Tabloları Optimize Et:** MySQL tablolarındaki boş alanları (overhead) geri kazanır ve dizinleri (index) yeniler.
 6.  **Eski Günlükleri Temizle:** 30 günden eski günlükleri ve kuyruk kayıtlarını kalıcı olarak siler.
 
-**Geçersiz meta anahtarları** raporun içinden temizlenir: bir analizden sonra, kaldırılacak bir şey varsa *Geçersiz Meta Anahtarları* satırında **Temiz** düğmesi görünür. 6.1.5'ten beri bu temizlik `_mhmcs_` altındaki anahtarlara dokunmaz — bunlar Rentiva'nın değil, MHM Currency Switcher'ın verisidir (her ürünün sabit fiyatları ve siparişleri yazı olarak saklayan mağazalarda her siparişe kaydedilen para birimi ile döviz kuru).
+**Geçersiz meta anahtarları** raporun içinden temizlenir: bir analizden sonra, kaldırılacak bir şey varsa *Geçersiz Meta Anahtarları* satırında **Temiz** düğmesi görünür. 6.1.5'ten beri bu temizlik `_mhmcs_` altındaki anahtarlara dokunmaz — bunlar MHM Rentiva'nın değil, MHM Currency Switcher'ın verisidir (her ürünün sabit fiyatları ve siparişleri yazı olarak saklayan mağazalarda her siparişe kaydedilen para birimi ile döviz kuru).
 
 :::info Yedek yoksa silme yok (6.1.5)
 Geçersiz meta, sahipsiz meta ve eski günlük temizlikleri, silecekleri kayıtları önce bir yedek tabloya kopyalar. Bu yedek tablo oluşturulamaz ya da doldurulamazsa temizlik **hiçbir şey silmez**, nedenini söyler ve dolduramadığı yedek tabloyu kaldırır. Her çalıştırmanın aldığı yedekler **Artımlı Temizleme Yedeklemeleri** altında listelenir.

@@ -16,7 +16,7 @@ This page describes the Vehicle Details module as a standard reference, covering
 - Features
 - Developer Notes
 
-The Vehicle Details module is designed to manage and present **vehicle** detail information to visitors on the Rentiva platform.
+The Vehicle Details module is designed to manage and present **vehicle** detail information to visitors on the MHM Rentiva platform.
 
 ## Usage
 

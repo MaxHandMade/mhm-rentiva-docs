@@ -71,7 +71,7 @@ Unter **Vertrauenswert > Verlauf von Wert und Strafen** hat eine erhobene Strafe
 
 ### Listenseite
 
-**Rentiva > Anbietermeldungen** öffnet eine seitenweise Liste, gefiltert nach Status (Standard: `open`) und Kontext. Spalten:
+**MHM Rentiva > Anbietermeldungen** öffnet eine seitenweise Liste, gefiltert nach Status (Standard: `open`) und Kontext. Spalten:
 
 - Meldungs-ID
 - Name + ID des Anbieters

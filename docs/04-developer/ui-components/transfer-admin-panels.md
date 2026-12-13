@@ -14,7 +14,7 @@ See [Editions — Lite vs Pro](/docs/) for the full split, or get Pro at [wpalem
 :::
 
 :::info Purpose
-This page describes the technical architecture and data entry rules of the admin interfaces that manage Rentiva's vehicle transfer operations (Airport VIP, Intercity, etc.).
+This page describes the technical architecture and data entry rules of the admin interfaces that manage MHM Rentiva's vehicle transfer operations (Airport VIP, Intercity, etc.).
 :::
 
 # 🛣️ Transfer Admin Panels

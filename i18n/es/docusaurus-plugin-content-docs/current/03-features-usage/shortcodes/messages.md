@@ -23,7 +23,7 @@ Esta página describe el módulo Mensajes de la cuenta: la pantalla en la que un
 - Características
 - Notas para desarrolladores
 
-El módulo Mensajes de la cuenta muestra a un cliente sus conversaciones con los vendedores a los que ha preguntado y con la administración del sitio. Los administradores leen las mismas conversaciones en **Rentiva > Mensajes**; consulta [Sistema de mensajería](../messages.md).
+El módulo Mensajes de la cuenta muestra a un cliente sus conversaciones con los vendedores a los que ha preguntado y con la administración del sitio. Los administradores leen las mismas conversaciones en **MHM Rentiva > Mensajes**; consulta [Sistema de mensajería](../messages.md).
 
 ## Uso
 
@@ -49,7 +49,7 @@ Los siguientes parámetros están disponibles dentro del shortcode:
 | `show_thread_preview` | `0` | `1` muestra las primeras palabras del último mensaje debajo de cada asunto. |
 | `class` | `(empty)` | Añade tu propia clase CSS al módulo. |
 
-La opción **Ocultar navegación** ya no se ofrece en los editores. Con WooCommerce activo (Rentiva lo requiere) nunca tuvo efecto, así que las páginas que aún la conservan se muestran igual.
+La opción **Ocultar navegación** ya no se ofrece en los editores. Con WooCommerce activo (MHM Rentiva lo requiere) nunca tuvo efecto, así que las páginas que aún la conservan se muestran igual.
 
 ## Lo que ve el cliente
 

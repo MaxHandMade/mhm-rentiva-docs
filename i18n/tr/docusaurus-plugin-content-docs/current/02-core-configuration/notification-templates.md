@@ -48,7 +48,7 @@ Bu alanlarda gördüğünüz konu ve içerik, gönderilenin kendisidir. Ayarlar 
 - **Müşteri iade e-postası:** İade edilen tutar, rezervasyon numarası ve paranın müşteriye nasıl ulaşacağı.
 - **Yönetici iade e-postası:** Muhasebe ve operasyon takibi için yöneticiye giden bilgi.
 
-İade havale ya da nakit gibi yollarla elle geri ödendiğinde müşteri, WooCommerce'in "siparişiniz iade edildi" e-postası yerine Rentiva'nın "iade size manuel olarak aktarılacaktır" e-postasını alır. Rentiva e-postası kapalıysa ya da rezervasyonda geçerli bir adres yoksa WooCommerce'inki eskisi gibi gönderilir. Ödeme ağ geçidinin kendisinin geri verdiği iadede WooCommerce e-postası değişmez. İadenin elden transferini onayladığınızda müşteriye ikinci bir e-posta gider: "… tutarındaki iadeniz size aktarıldı"; bir referans yazdıysanız aktarım referansı da eklenir.
+İade havale ya da nakit gibi yollarla elle geri ödendiğinde müşteri, WooCommerce'in "siparişiniz iade edildi" e-postası yerine MHM Rentiva'nın "iade size manuel olarak aktarılacaktır" e-postasını alır. MHM Rentiva e-postası kapalıysa ya da rezervasyonda geçerli bir adres yoksa WooCommerce'inki eskisi gibi gönderilir. Ödeme ağ geçidinin kendisinin geri verdiği iadede WooCommerce e-postası değişmez. İadenin elden transferini onayladığınızda müşteriye ikinci bir e-posta gider: "… tutarındaki iadeniz size aktarıldı"; bir referans yazdıysanız aktarım referansı da eklenir.
 
 ### 3. Mesaj ve Bayi bildirimleri (Pro)
 > Bu sekmeler **MHM Rentiva Pro** etkin olduğunda görünür.
@@ -90,7 +90,7 @@ Aşağıya bakın.
 - `{contact_name}` / `{salutation_name}`: Müşteri adı; ikincisi selamlama içindir ve ad yoksa "değerli müşterimiz" yazar.
 - `{site_name}`: Sitenizin adı.
 
-**Değerler düz metin olarak basılır.** Bir etiketin e-posta gövdesine koyduğu değer (müşteri adı, araç başlığı, mesaj) HTML olarak değil metin olarak basılır; bir ada yazılmış bağlantı ya da biçimlendirme e-postada bağlantıya dönüşmez. Adı `url` ile biten etiketler (örneğin `{my_account_url}`) bağlantı adresi olarak süzülür. Konu satırı değişmedi. Rentiva Pro'nun kayıtlı e-posta gövdeleri (bayi, mesaj, ödeme ve araç e-postaları) Pro 6.7.2'den itibaren aynı şekilde çalışır.
+**Değerler düz metin olarak basılır.** Bir etiketin e-posta gövdesine koyduğu değer (müşteri adı, araç başlığı, mesaj) HTML olarak değil metin olarak basılır; bir ada yazılmış bağlantı ya da biçimlendirme e-postada bağlantıya dönüşmez. Adı `url` ile biten etiketler (örneğin `{my_account_url}`) bağlantı adresi olarak süzülür. Konu satırı değişmedi. MHM Rentiva Pro'nun kayıtlı e-posta gövdeleri (bayi, mesaj, ödeme ve araç e-postaları) Pro 6.7.2'den itibaren aynı şekilde çalışır.
 
 **Havale son tarihi.** Otomatik iptal açıkken, havale ile verilen siparişte müşterinin rezervasyon e-postası havalenin en geç gönderileceği saatle biter. Bilgi gövdenin sonuna eklenir; düzenlenmiş bir gövde de onu korur (bkz. [Ödemeler](./payments.md)).
 

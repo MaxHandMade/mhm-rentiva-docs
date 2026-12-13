@@ -32,7 +32,7 @@ Los temas siguientes están organizados en torno a los escenarios que aparecen c
 ## 💳 2. Pagos e integración con WooCommerce
 
 ### ¿El pago se ha realizado correctamente pero el estado de la reserva no ha cambiado?
-- **Motivo:** La señal del webhook de WooCommerce o del IPN (Instant Payment Notification) no llega a Rentiva.
+- **Motivo:** La señal del webhook de WooCommerce o del IPN (Instant Payment Notification) no llega a MHM Rentiva.
 - **Solución:**
     1. Revisa los registros de errores en WooCommerce > Estado > Registros.
     2. Usa `Order > Actions > Re-send Payment Notification` para activarlo manualmente.
@@ -65,16 +65,16 @@ Los temas siguientes están organizados en torno a los escenarios que aparecen c
 ### ¿Los cambios no se reflejan en la parte pública?
 - **Motivo:** Caché de página agresiva (WP Rocket, LiteSpeed, etc.) o caché del navegador.
 - **Solución:**
-    1. Vacía la caché («Cache Flush») desde los ajustes de Rentiva.
+    1. Vacía la caché («Cache Flush») desde los ajustes de MHM Rentiva.
     2. Prueba a usar el parámetro `cache="false"` en los shortcodes.
 
 ### ¿En un sitio con Polylang o WPML los visitantes ven nombres en otro idioma?
-- **Desde la 6.4.0:** el mensaje de disponibilidad de la página del vehículo y los nombres de combustible, transmisión y categoría de la barra lateral de búsqueda aparecen en el idioma de cada visitante. Las cachés compartidas de Rentiva no almacenan texto; los nombres de las categorías se leen de los términos de tu plugin de traducción.
+- **Desde la 6.4.0:** el mensaje de disponibilidad de la página del vehículo y los nombres de combustible, transmisión y categoría de la barra lateral de búsqueda aparecen en el idioma de cada visitante. Las cachés compartidas de MHM Rentiva no almacenan texto; los nombres de las categorías se leen de los términos de tu plugin de traducción.
 - **Solución si un idioma sigue mostrando nombres incorrectos:** traduce las categorías de vehículos en tu plugin de traducción y vacía la caché de página.
 
 ### ¿No funcionan el mapa o los servicios de ubicación?
 - **Motivo:** Clave de la API de Google Maps no válida o HTTP referer restringido.
-- **Solución:** Prueba la clave desde Rentiva > Ajustes > pestaña API.
+- **Solución:** Prueba la clave desde MHM Rentiva > Ajustes > pestaña API.
 
 ---
 

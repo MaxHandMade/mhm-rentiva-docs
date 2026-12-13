@@ -19,7 +19,7 @@ Das System verwaltet Zahlungen über zwei Hauptkanäle:
 ### 1. Zahlungen im Frontend (Kunde)
 Alle Miettransaktionen, die Kunden auf deiner Website durchführen, laufen über den **WooCommerce**-Warenkorb.
 - **Ablauf:** Der Kunde wählt ein Fahrzeug > legt die Daten fest > klickt auf „Jetzt mieten“ > das Produkt wird in den Warenkorb gelegt > auf der Zahlungsseite werden die Kartendaten eingegeben.
-- **Wichtiger Hinweis:** Wenn der Kunde die Zahlung abschließt, erhält die WooCommerce-Bestellung den Status „In Bearbeitung“ oder „Abgeschlossen“; entsprechend wird die Rentiva-Buchung automatisch auf „Bestätigt“ gesetzt.
+- **Wichtiger Hinweis:** Wenn der Kunde die Zahlung abschließt, erhält die WooCommerce-Bestellung den Status „In Bearbeitung“ oder „Abgeschlossen“; entsprechend wird die MHM Rentiva-Buchung automatisch auf „Bestätigt“ gesetzt.
 - **Gäste:** Ein nicht angemeldeter Besucher kann ohne Konto buchen. Das Buchungsformular fragt nichts zusätzlich ab; Name, E-Mail-Adresse und Telefonnummer aus den Rechnungsdaten der Zahlungsseite werden in der Buchung gespeichert.
 
 ### 2. Aussehen von Warenkorb und Zahlungsseite
@@ -36,11 +36,11 @@ Enthält der Warenkorb eine Miete zusammen mit anderen Produkten, verwenden die 
 
 ### 3. Klassische Warenkorb-Seite
 
-Wenn sich eine Miete im Warenkorb befindet, zeigt Rentiva die **klassischen** Warenkorb- und Zahlungsseiten von WooCommerce an, auch wenn deine Seiten den Warenkorb- oder Kasse-Block verwenden, damit die Buchungsschritte, die Anzahlung und der Restbetrag angezeigt werden. Ein Warenkorb, der nur Shop-Produkte enthält, behält den Warenkorb-Block, und eine Bestellung ohne Buchung verwendet weiterhin den Kasse-Block.
+Wenn sich eine Miete im Warenkorb befindet, zeigt MHM Rentiva die **klassischen** Warenkorb- und Zahlungsseiten von WooCommerce an, auch wenn deine Seiten den Warenkorb- oder Kasse-Block verwenden, damit die Buchungsschritte, die Anzahlung und der Restbetrag angezeigt werden. Ein Warenkorb, der nur Shop-Produkte enthält, behält den Warenkorb-Block, und eine Bestellung ohne Buchung verwendet weiterhin den Kasse-Block.
 
 - **Einstellung:** MHM Rentiva > Einstellungen > Tab „Zahlung“ > **Klassische Warenkorb-Seite** (standardmäßig aktiviert). Deaktiviere sie nur, wenn du den Warenkorb-Block selbst angepasst hast.
 - Der klassische Warenkorb bleibt bestehen, bis dieser Warenkorb geleert wird.
-- Wenn deine Warenkorb- oder Kasse-Seite einen Block verwendet, sieht ein Administrator auf den Rentiva-Bildschirmen und auf der Plugins-Seite einen Hinweis, der dies erklärt. Klicke auf **Verstanden, nicht mehr anzeigen**, um ihn auszublenden; die Auswahl wird pro Administrator gespeichert.
+- Wenn deine Warenkorb- oder Kasse-Seite einen Block verwendet, sieht ein Administrator auf den MHM Rentiva-Bildschirmen und auf der Plugins-Seite einen Hinweis, der dies erklärt. Klicke auf **Verstanden, nicht mehr anzeigen**, um ihn auszublenden; die Auswahl wird pro Administrator gespeichert.
 - Ist die Einstellung deaktiviert, kann der Kasse-Block für eine Miete weiterhin alle Zahlungsmethoden auflisten, aber eine Methode, die für Mieten nicht zulässig ist (siehe unten), wird bei der Auswahl abgelehnt.
 
 ### 4. Nachnahme wird für Mieten nicht angeboten
@@ -95,7 +95,7 @@ Bei einer Buchung mit Anzahlung legt **Restzahlung** fest, wie der Rest eingezog
 
 | Option | Was passiert |
 | :--- | :--- |
-| **Bei der Abholung** (Standard) | Der Kunde bezahlt den Restbetrag bei der Übergabe des Fahrzeugs. So hat Rentiva schon immer funktioniert. |
+| **Bei der Abholung** (Standard) | Der Kunde bezahlt den Restbetrag bei der Übergabe des Fahrzeugs. So hat MHM Rentiva schon immer funktioniert. |
 | **Online, bis zum Ende des Zeitraums für die kostenlose Stornierung** | Der Kunde bezahlt den Restbetrag über deine Website per Zahlungslink, bevor die kostenlose Stornierung endet. Wird er bis dahin nicht bezahlt, wird die Buchung storniert und die Anzahlung nicht erstattet. |
 
 Der Zeitraum für die kostenlose Stornierung ist die **Stornierungsfrist (Stunden)** im selben Abschnitt. Die Zahlungsfrist endet entsprechend viele Stunden vor der Abholung.
@@ -135,7 +135,7 @@ Im Bearbeitungsbildschirm der Buchung, in der Box **Zahlungsverwaltung**:
 - **Ohne Erstattung stornieren** erscheint, sobald die Frist des Kunden abgelaufen und der Restbetrag noch unbezahlt ist. Gib den Grund ein (er ist erforderlich und wird in den Buchungsverlauf übernommen) und bestätige. Der Kunde erhält keine Erstattung und bekommt dieselbe E-Mail wie bei der automatischen Stornierung.
 - **Zahlung als erhalten markieren**, **Restbetrag verarbeiten** und das Hochladen eines Belegs durch den Kunden werden bei diesen Buchungen nicht angeboten, da jede Zahlung über eine WooCommerce-Bestellung läuft. Auch die Freigabe eines Banküberweisungsbelegs wird nicht angeboten.
 
-Rentiva zeigt außerdem in seiner Buchungsliste und im Dashboard Hinweise für die Fälle, die deine Aufmerksamkeit erfordern: eine unbezahlte Forderung nach der Übergabe des Fahrzeugs, eine unbezahlt abgelaufene Reservierung, eine Zahlung, die nach der Stornierung eingegangen ist, eine Banküberweisung, die nach Ablauf der Frist noch aussteht, und eine manuell erfasste Buchung, die niemand bezahlt hat. Jeder Hinweis verlinkt auf die betreffenden Buchungen.
+MHM Rentiva zeigt außerdem in seiner Buchungsliste und im Dashboard Hinweise für die Fälle, die deine Aufmerksamkeit erfordern: eine unbezahlte Forderung nach der Übergabe des Fahrzeugs, eine unbezahlt abgelaufene Reservierung, eine Zahlung, die nach der Stornierung eingegangen ist, eine Banküberweisung, die nach Ablauf der Frist noch aussteht, und eine manuell erfasste Buchung, die niemand bezahlt hat. Jeder Hinweis verlinkt auf die betreffenden Buchungen.
 
 ### Was bei Ablauf der Frist passiert
 
@@ -156,8 +156,8 @@ Eine Buchung, deren Restbetrag online bezahlt wird, wird separat bezahlt:
 
 Zu diesem Ablauf gehören vier Kunden-E-Mails. Jede hat unter **MHM Rentiva > Einstellungen > Benachrichtigungs-Templates** einen eigenen Schalter **Aktiviert** (ihr Text wird dort nicht bearbeitet): **Erinnerung an die Restzahlung (Kunde)**, **Storniert: Restzahlung nicht eingegangen (Kunde)**, **Buchung geändert: Restzahlung (Kunde)** und **Zahlung nach Stornierung eingegangen (Kunde)**. Die E-Mail mit dem Zahlungslink, **Link zur Restzahlung (Kunde)**, wird gesendet, wenn du auf **Zahlungslink senden** klickst. Siehe [Benachrichtigungs-Templates](./notification-templates.md).
 
-:::info Rentiva Pro
-Mit Rentiva Pro 6.7.0 zieht das Fahrzeug eines Anbieters den Restbetrag immer online ein, unabhängig von dieser Einstellung. Auf den Seiten zu Anbietern erfährst du, was Anbieter und ihre Kunden sehen.
+:::info MHM Rentiva Pro
+Mit MHM Rentiva Pro 6.7.0 zieht das Fahrzeug eines Anbieters den Restbetrag immer online ein, unabhängig von dieser Einstellung. Auf den Seiten zu Anbietern erfährst du, was Anbieter und ihre Kunden sehen.
 :::
 
 ---
@@ -168,7 +168,7 @@ Mit Rentiva Pro 6.7.0 zieht das Fahrzeug eines Anbieters den Restbetrag immer on
 - **Ein für eine Anzahlung zu spät gebuchter Transfer** (Pro): Wird der Restbetrag des Fahrzeugs online bezahlt, wird ein Transfer, dessen Beginn näher liegt als die Stunden für die kostenlose Stornierung plus 24 Stunden, wie eine Miete vollständig bezahlt. Das gilt auch für das Fahrzeug eines Anbieters, das den Restbetrag immer online einzieht.
 - **Das Verschieben einer Buchung auf ein anderes Fahrzeug**, während die Zahlung ihrer Anzahlung noch läuft (zum Beispiel eine Banküberweisung in Wartestellung), behält die Zahlungsbedingungen der Buchung bei, und der Restbetrag geht nicht verloren. Ein Wechsel zwischen deinen eigenen Fahrzeugen und Fahrzeugen von Anbietern wartet, bis die Zahlung abgeschlossen oder ihre Bestellung storniert ist.
 - **Eine Bestellung für die Restzahlung gleicht den Saldo nur mit neuem Geld aus.** Eine Zahlung über den aktuellen Link der Buchung über den vollen fälligen Betrag schließt den Saldo. Ein veralteter Link oder eine Bestellung, die nach einer früheren Zahlung erneut bezahlt wird, lässt den Saldo unverändert und versieht die Buchung mit einer Warnung, bis du auf **Ich habe es geprüft** klickst.
-- **Shops, die Preise ohne Steuern eingeben:** Wird eine Buchung nach Bezahlung ihrer Anzahlung neu bepreist, berücksichtigt der Restbetrag die Steuer der Anzahlung, und Erstattungen werden ohne ihre Steuer gezählt, wenn Rentiva berechnet, wie viel Geld einbehalten wurde.
+- **Shops, die Preise ohne Steuern eingeben:** Wird eine Buchung nach Bezahlung ihrer Anzahlung neu bepreist, berücksichtigt der Restbetrag die Steuer der Anzahlung, und Erstattungen werden ohne ihre Steuer gezählt, wenn MHM Rentiva berechnet, wie viel Geld einbehalten wurde.
 - **Ein Transfer im Warenkorb** zeigt seine Route und die Abholzeit, aber kein Rückgabedatum.
 - **Die Danke-Seite einer stornierten oder erstatteten Miete** gibt nicht mehr an, dass die Buchung eingegangen ist, und zeigt keine Bankdaten zur Bezahlung mehr an.
 
@@ -176,7 +176,7 @@ Mit Rentiva Pro 6.7.0 zieht das Fahrzeug eines Anbieters den Restbetrag immer on
 
 ## 🛠️ Unterstützte Zahlungsmethoden
 
-Alle WooCommerce-kompatiblen Plugins funktionieren mit Rentiva. Die am häufigsten verwendeten:
+Alle WooCommerce-kompatiblen Plugins funktionieren mit MHM Rentiva. Die am häufigsten verwendeten:
 - **Global:** Stripe, PayPal, Square.
 - **Lokal (Türkei):** iyzico, PayTR, Param.
 

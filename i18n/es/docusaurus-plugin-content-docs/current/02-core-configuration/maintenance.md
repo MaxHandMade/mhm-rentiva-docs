@@ -23,7 +23,7 @@ El panel tiene seis botones que puedes ejecutar con un solo clic:
 5.  **Optimizar tablas:** Recupera el espacio sobrante en las tablas de MySQL y actualiza los índices.
 6.  **Purgar registros antiguos:** Borra de forma permanente los registros y las entradas de la cola con más de 30 días de antigüedad.
 
-Las **claves meta no válidas** se limpian desde el propio informe: tras un análisis, la fila *Claves meta no válidas* muestra un botón **Limpiar** cuando hay algo que eliminar. Desde la versión 6.1.5, esta limpieza no toca las claves bajo `_mhmcs_`: pertenecen a MHM Currency Switcher (los precios fijos de cada producto y, cuando los pedidos se guardan como entradas, la moneda y el tipo de cambio registrados en cada pedido), no a Rentiva.
+Las **claves meta no válidas** se limpian desde el propio informe: tras un análisis, la fila *Claves meta no válidas* muestra un botón **Limpiar** cuando hay algo que eliminar. Desde la versión 6.1.5, esta limpieza no toca las claves bajo `_mhmcs_`: pertenecen a MHM Currency Switcher (los precios fijos de cada producto y, cuando los pedidos se guardan como entradas, la moneda y el tipo de cambio registrados en cada pedido), no a MHM Rentiva.
 
 :::info Sin copia de seguridad no se borra nada (6.1.5)
 Las limpiezas de metadatos no válidos, metadatos huérfanos y registros antiguos copian primero lo que van a eliminar en una tabla de copia de seguridad. Si esa tabla de copia de seguridad no se puede crear o rellenar, la limpieza **no borra nada**, te indica el motivo y elimina la tabla de copia de seguridad que no ha podido rellenar. Las copias de seguridad que crea cada ejecución aparecen en **Copias de seguridad incrementales de limpieza**.

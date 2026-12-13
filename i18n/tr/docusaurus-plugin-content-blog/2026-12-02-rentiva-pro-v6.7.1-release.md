@@ -1,12 +1,12 @@
 ---
 slug: rentiva-pro-v6.7.1-release
-title: "Rentiva Pro 6.7.1 — Onaylanan bayilere profil adresi, araç kartlarında bayi ve iadeleri ayrı satırda gösteren ödeme makbuzları"
+title: "MHM Rentiva Pro 6.7.1 — Onaylanan bayilere profil adresi, araç kartlarında bayi ve iadeleri ayrı satırda gösteren ödeme makbuzları"
 authors: [maxhandmade]
 tags: [release, rentiva, pro, vendor, payouts, license]
 date: 2026-12-02T12:30
 ---
 
-6.7.1, bayi pazaryeri için küçük bir güncelleme. Onayladığınız bir bayi artık profil adresini alıyor; böylece dizindeki kartı bayinin sayfasına bağlanıyor. Onaylı bir bayi, kullanıcı profilini kaydettiğinizde bayi rolünü koruyor. Kiralık araç kartlarında bayi görünüyor ve ödeme makbuzu müşteri iadelerini kendi satırında gösteriyor. **Önce Rentiva'yı (Lite) 6.5.1'e güncelleyin, sonra Pro'yu:** eski bir Lite ile birlikte Pro 6.7.1 bir uyarıyla kendini kapatır. Pro bu güncellemede veritabanı adımı çalıştırmaz. Lisanslı sitelerde Eklentiler ekranında Rentiva Pro'nun altında "6.7.1 mevcut" satırı görünür; ZIP'i wpalemi.com hesabınızdan indirip yükleyin.
+6.7.1, bayi pazaryeri için küçük bir güncelleme. Onayladığınız bir bayi artık profil adresini alıyor; böylece dizindeki kartı bayinin sayfasına bağlanıyor. Onaylı bir bayi, kullanıcı profilini kaydettiğinizde bayi rolünü koruyor. Kiralık araç kartlarında bayi görünüyor ve ödeme makbuzu müşteri iadelerini kendi satırında gösteriyor. **Önce MHM Rentiva'yı (Lite) 6.5.1'e güncelleyin, sonra Pro'yu:** eski bir Lite ile birlikte Pro 6.7.1 bir uyarıyla kendini kapatır. Pro bu güncellemede veritabanı adımı çalıştırmaz. Lisanslı sitelerde Eklentiler ekranında MHM Rentiva Pro'nun altında "6.7.1 mevcut" satırı görünür; ZIP'i wpalemi.com hesabınızdan indirip yükleyin.
 
 <!--truncate-->
 

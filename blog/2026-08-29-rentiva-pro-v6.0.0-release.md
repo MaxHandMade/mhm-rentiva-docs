@@ -1,6 +1,6 @@
 ---
 slug: rentiva-pro-v6.0.0-release
-title: "Rentiva Pro 6.0.0 — Everything is named consistently, and suspension finally means suspension"
+title: "MHM Rentiva Pro 6.0.0 — Everything is named consistently, and suspension finally means suspension"
 authors: [maxhandmade]
 tags: [release, rentiva, pro, vendors, security, breaking]
 date: 2026-08-29T05:00

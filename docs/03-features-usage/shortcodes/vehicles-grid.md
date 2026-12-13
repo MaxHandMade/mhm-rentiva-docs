@@ -16,7 +16,7 @@ This page describes the Vehicles Grid module as a standard reference, covering b
 - Features
 - Developer Notes
 
-The Vehicles Grid module is designed to manage and present **vehicle** listings to visitors on the Rentiva platform.
+The Vehicles Grid module is designed to manage and present **vehicle** listings to visitors on the MHM Rentiva platform.
 
 ## Usage
 

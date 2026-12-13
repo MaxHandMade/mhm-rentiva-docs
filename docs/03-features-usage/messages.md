@@ -12,10 +12,10 @@ Lite edition on WordPress.org and requires Pro installed alongside Lite plus a v
 See [Editions — Lite vs Pro](/docs/) for the full split, or get Pro at [wpalemi.com/rentiva](https://wpalemi.com/rentiva/).
 :::
 
-Messages are the conversations between your customers, your vendors and you. A customer writes from **My Account > Messages**, a vendor from the **Messages** tab of the vendor panel, and you read and answer everything under **Rentiva > Messages**. A number on the menu item shows how many conversations are unread.
+Messages are the conversations between your customers, your vendors and you. A customer writes from **My Account > Messages**, a vendor from the **Messages** tab of the vendor panel, and you read and answer everything under **MHM Rentiva > Messages**. A number on the menu item shows how many conversations are unread.
 
 :::note Messages from the contact form
-Messages that visitors send through the website's [contact form](./shortcodes/contact.md) are a different list: **Rentiva > Contact Messages**. There the selected booking is shown on the message, the type filter matches the types on the form, and the form's spam protection and **Spam** filter live. This page is about the conversations of signed-in customers and vendors.
+Messages that visitors send through the website's [contact form](./shortcodes/contact.md) are a different list: **MHM Rentiva > Contact Messages**. There the selected booking is shown on the message, the type filter matches the types on the form, and the form's spam protection and **Spam** filter live. This page is about the conversations of signed-in customers and vendors.
 :::
 
 ---
@@ -28,7 +28,7 @@ A customer never picks a person to write to. The site decides:
 - A question about **the site's own vehicle** and a **general question** come to you.
 - A question about a **booking** goes to the vendor of the booked vehicle, or to you when the vehicle is the site's own.
 
-You can send every question to yourself instead: open **Rentiva > Messages**, choose **Message settings**, and on the **Customer questions** tab pick **To the site management**. See [Message Settings](../02-core-configuration/message-settings.md#customer-questions). Without the vendor marketplace, every question comes to you.
+You can send every question to yourself instead: open **MHM Rentiva > Messages**, choose **Message settings**, and on the **Customer questions** tab pick **To the site management**. See [Message Settings](../02-core-configuration/message-settings.md#customer-questions). Without the vendor marketplace, every question comes to you.
 
 When a site that was already using messages is updated, a notice tells you once that customer questions now go to the vendor; **Configure** opens the setting and **Dismiss** closes the notice.
 
@@ -109,12 +109,12 @@ A second question about the same vehicle or booking joins the open conversation.
 - A report goes to you each time.
 - The 24-hour reminder goes to the vendor and to you.
 
-You can edit the wording of these e-mails under **Rentiva > Settings > Notification Templates**; see [Notification Templates](../02-core-configuration/notification-templates.md).
+You can edit the wording of these e-mails under **MHM Rentiva > Settings > Notification Templates**; see [Notification Templates](../02-core-configuration/notification-templates.md).
 
 ---
 
 ### Section Summary
-- Customers and vendors write from My Account and the vendor panel; you read everything under **Rentiva > Messages**.
+- Customers and vendors write from My Account and the vendor panel; you read everything under **MHM Rentiva > Messages**.
 - Choose where customer questions go in **Message settings > Customer questions**.
 - Contact details stay hidden until a booking is confirmed; you can warn a vendor from the conversation.
 - A customer can open 5 new conversations and send 30 messages an hour.

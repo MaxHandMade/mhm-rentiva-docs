@@ -13,7 +13,7 @@ Tests in der Finanzschicht müssen mit 100 % Abdeckung bestehen. Jeder Fehlschla
 
 # 🛡️ Finanzielle Teststrategie
 
-Die Rentiva-Finanzschicht nutzt eine mehrstufige Teststrategie, um Geldflüsse nachzuverfolgen und fehlerhafte Transaktionen zu verhindern. Die Grundprinzipien dieser Strategie sind **Unveränderlichkeit** und **Atomarität**.
+Die MHM Rentiva-Finanzschicht nutzt eine mehrstufige Teststrategie, um Geldflüsse nachzuverfolgen und fehlerhafte Transaktionen zu verhindern. Die Grundprinzipien dieser Strategie sind **Unveränderlichkeit** und **Atomarität**.
 
 ---
 

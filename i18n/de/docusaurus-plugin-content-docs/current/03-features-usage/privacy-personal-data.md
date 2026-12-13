@@ -8,7 +8,7 @@ slug: /features-usage/privacy-personal-data
 
 ![Version](https://img.shields.io/github/v/release/MaxHandMade/mhm-rentiva?style=flat-square&label=version&color=blue) ![Docs](https://img.shields.io/badge/docs-usage_guide-0f766e?style=flat-square) ![Updated](https://img.shields.io/github/release-date/MaxHandMade/mhm-rentiva?style=flat-square&label=last%20updated&color=orange)
 
-MHM Rentiva klinkt sich in die WordPress-eigenen Werkzeuge für personenbezogene Daten ein. Wenn ein Kunde wissen möchte, welche Daten du über ihn gespeichert hast, oder deren Löschung verlangt, bearbeitest du die Anfrage unter **Werkzeuge > Personenbezogene Daten exportieren** und **Werkzeuge > Personenbezogene Daten löschen**, und Rentiva ergänzt beide um seine Daten. Außerdem fügt es deinem Leitfaden für die Datenschutzerklärung einen fertigen Abschnitt hinzu.
+MHM Rentiva klinkt sich in die WordPress-eigenen Werkzeuge für personenbezogene Daten ein. Wenn ein Kunde wissen möchte, welche Daten du über ihn gespeichert hast, oder deren Löschung verlangt, bearbeitest du die Anfrage unter **Werkzeuge > Personenbezogene Daten exportieren** und **Werkzeuge > Personenbezogene Daten löschen**, und MHM Rentiva ergänzt beide um seine Daten. Außerdem fügt es deinem Leitfaden für die Datenschutzerklärung einen fertigen Abschnitt hinzu.
 
 > Mit **(Pro)** gekennzeichnete Teile erfordern **MHM Rentiva Pro**. Sie funktionieren auch nach Ablauf einer Lizenz weiter, weil die Daten und die Rechte des Kunden an ihnen bestehen bleiben.
 
@@ -38,7 +38,7 @@ Die Löschung folgt diesen Regeln:
 
 - **Buchungen:** Abgeschlossene, stornierte, erstattete und nicht wahrgenommene Buchungen werden **anonymisiert**: Name, Kontaktdaten und Notizen werden entfernt; Datum, Fahrzeug und Betrag bleiben für deine Buchhaltung erhalten, und die Kopie in der Position der verknüpften WooCommerce-Bestellung wird ebenfalls anonymisiert. Ausstehende, bestätigte oder laufende Buchungen werden **behalten** und im Ergebnis aufgeführt, da bei einer laufenden Miete weiterhin jemand erreichbar sein muss. Führe die Löschung erneut aus, sobald sie beendet sind. Kann eine Buchung nicht vollständig anonymisiert werden, weist das Ergebnis darauf hin; führe die Löschung dann in 15 Minuten erneut aus.
 - **Kontaktnachrichten, E-Mail-Protokoll und Bewerbungsprotokoll:** werden gelöscht.
-- **Kontodaten:** Die Rentiva-Kontodaten werden gelöscht. Das WordPress-Benutzerkonto wird **nicht** gelöscht; lösche es bei Bedarf unter **Benutzer**. Hatte der Kunde eine E-Mail-Benachrichtigung **ausgeschaltet**, bleibt diese Einstellung erhalten, damit das gelöschte Konto nicht erneut E-Mails erhält.
+- **Kontodaten:** Die MHM Rentiva-Kontodaten werden gelöscht. Das WordPress-Benutzerkonto wird **nicht** gelöscht; lösche es bei Bedarf unter **Benutzer**. Hatte der Kunde eine E-Mail-Benachrichtigung **ausgeschaltet**, bleibt diese Einstellung erhalten, damit das gelöschte Konto nicht erneut E-Mails erhält.
 - **Verknüpfte WooCommerce-Bestellungen** behalten ihre Rechnungsdaten gemäß deiner WooCommerce-Datenschutzeinstellung.
 - **Nachrichten (Pro):** Die Verläufe der Person werden vollständig gelöscht, einschließlich deiner Antworten. Ein Verlauf mit einer offenen Meldung bleibt bestehen, bis du die Meldung schließt, und das Ergebnis weist darauf hin.
 - **Nachrichten an Kunden (Pro):** Die Verläufe eines Anbieters bleiben bei den Kunden erhalten, geschlossen und ohne Namen und Kontaktdaten des Anbieters.
@@ -50,9 +50,9 @@ Die Löschung folgt diesen Regeln:
 
 ## Text für den Datenschutz-Leitfaden
 
-Unter **Einstellungen > Datenschutz** (dem Leitfaden für die Datenschutzerklärung) fügt Rentiva zwei Vorschläge hinzu, die du in deine eigene Datenschutzerklärung kopierst. Behalte, was auf deine Website zutrifft, und passe die Aufbewahrungsfristen an:
+Unter **Einstellungen > Datenschutz** (dem Leitfaden für die Datenschutzerklärung) fügt MHM Rentiva zwei Vorschläge hinzu, die du in deine eigene Datenschutzerklärung kopierst. Behalte, was auf deine Website zutrifft, und passe die Aufbewahrungsfristen an:
 
-- **MHM Rentiva:** Abschnitte für **Buchungen**, **Kontaktformular**, **E-Mails und Protokolle** und **Dein Konto**, dazu ein Hinweis, dass mit den Datenbank-Werkzeugen von Rentiva erstellte Datenbank-Backups diese Daten enthalten und durch eine Löschanfrage nicht verändert werden: Lösche alte Backups selbst.
+- **MHM Rentiva:** Abschnitte für **Buchungen**, **Kontaktformular**, **E-Mails und Protokolle** und **Dein Konto**, dazu ein Hinweis, dass mit den Datenbank-Werkzeugen von MHM Rentiva erstellte Datenbank-Backups diese Daten enthalten und durch eine Löschanfrage nicht verändert werden: Lösche alte Backups selbst.
 - **MHM Rentiva Pro (Pro):** Abschnitte für **Nachrichten** (einschließlich dessen, dass ein Anbieter den Vornamen und die Initiale des Kunden sieht und dass Kontaktdaten verborgen bleiben, bis eine Buchung bestätigt ist), **Anbieter** (einschließlich der Verwarnungen und des Sperreintrags) und **Einwilligung**, dazu ein Hinweis, dass Berichts-Caches Kopien von Kundennamen und E-Mail-Adressen bis zu 24 Stunden lang enthalten, dass in `uploads/mhm-rentiva-exports/` gespeicherte Berichts-CSV-Dateien nicht automatisch gelöscht werden (lösche sie, wenn du sie nicht mehr benötigst) und dass das Administrator-Prüfprotokoll, das erfasst, welcher Mitarbeiter Bank- oder Dokumentdaten angesehen hat, aufbewahrt wird.
 
 ---
@@ -73,7 +73,7 @@ Export und Löschung personenbezogener Daten, der Text für den Datenschutz-Leit
 ---
 
 ### Zusammenfassung des Abschnitts
-- Verwende **Werkzeuge > Personenbezogene Daten exportieren / löschen**; Rentiva ergänzt Buchungen, Kontaktnachrichten, E-Mail-Protokoll, Kontodaten und das Bewerbungsprotokoll (nur Löschung). Pro ergänzt Nachrichten, Anbieterdaten, Anbieterverwarnungen und Sperreinträge sowie Einwilligungsnachweise.
+- Verwende **Werkzeuge > Personenbezogene Daten exportieren / löschen**; MHM Rentiva ergänzt Buchungen, Kontaktnachrichten, E-Mail-Protokoll, Kontodaten und das Bewerbungsprotokoll (nur Löschung). Pro ergänzt Nachrichten, Anbieterdaten, Anbieterverwarnungen und Sperreinträge sowie Einwilligungsnachweise.
 - Abgeschlossene Buchungen werden anonymisiert, laufende werden behalten.
 - Kopiere die Abschnitte des Datenschutz-Leitfadens in deine Datenschutzerklärung.
 

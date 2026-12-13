@@ -16,7 +16,7 @@ This page describes the Vehicle Comparison module as a standard reference, cover
 - Features
 - Developer Notes
 
-The Vehicle Comparison module is designed to manage and present **vehicle** comparison processes to visitors on the Rentiva platform.
+The Vehicle Comparison module is designed to manage and present **vehicle** comparison processes to visitors on the MHM Rentiva platform.
 
 ## Usage
 

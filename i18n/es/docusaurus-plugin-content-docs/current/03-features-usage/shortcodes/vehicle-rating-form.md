@@ -16,7 +16,7 @@ Esta página describe el módulo Formulario de valoración de vehículos como re
 - Características
 - Notas para desarrolladores
 
-El módulo Formulario de valoración de vehículos está diseñado para gestionar y mostrar a los visitantes formularios de valoración de **soporte** en la plataforma Rentiva.
+El módulo Formulario de valoración de vehículos está diseñado para gestionar y mostrar a los visitantes formularios de valoración de **soporte** en la plataforma MHM Rentiva.
 
 ## Uso
 

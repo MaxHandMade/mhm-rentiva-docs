@@ -19,7 +19,7 @@ Bu döküman, yönetim panelindeki "Ödeme Talepleri" ekranını yöneten `Payou
 
 # 🧾 Payout List Table
 
-`PayoutListTable`, Rentiva'nın finansal yönetişim katmanının admin tarafındaki ana UI bileşenidir. `WP_List_Table` sınıfını temel alarak, karmaşık finansal verileri okunabilir ve aksiyon alınabilir bir formatta sunar.
+`PayoutListTable`, MHM Rentiva'nın finansal yönetişim katmanının admin tarafındaki ana UI bileşenidir. `WP_List_Table` sınıfını temel alarak, karmaşık finansal verileri okunabilir ve aksiyon alınabilir bir formatta sunar.
 
 ---
 

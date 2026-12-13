@@ -1,12 +1,12 @@
 ---
 slug: rentiva-pro-v6.5.0-release
-title: "Rentiva Pro 6.5.0 — Commission credited to the right vendor, privacy requests by e-mail, a working vendor agreement and reports in the site timezone"
+title: "MHM Rentiva Pro 6.5.0 — Commission credited to the right vendor, privacy requests by e-mail, a working vendor agreement and reports in the site timezone"
 authors: [maxhandmade]
 tags: [release, rentiva, pro, vendor, privacy, security]
 date: 2026-11-18T22:30
 ---
 
-6.5.0 fixes how vendor money, cancellations and personal data are handled. Commission now goes to the vendor who owns the booked vehicle; before, it could go to the customer who made the booking. A refund only reverses a commission that was actually credited. Messages, vendor data and consent records now appear in the WordPress privacy tools, and the My Account "Request Data Export" and "Request Data Erasure" buttons start a privacy request confirmed by e-mail. Switching on "Require vendor agreement" now always shows an agreement, with a starting template when the text is empty. Reports and vendor analytics follow the site timezone. **Pro 6.5.0 requires WordPress 7.0 or newer and Rentiva (Lite) 6.4.0 or newer: update Lite first, then Pro.**
+6.5.0 fixes how vendor money, cancellations and personal data are handled. Commission now goes to the vendor who owns the booked vehicle; before, it could go to the customer who made the booking. A refund only reverses a commission that was actually credited. Messages, vendor data and consent records now appear in the WordPress privacy tools, and the My Account "Request Data Export" and "Request Data Erasure" buttons start a privacy request confirmed by e-mail. Switching on "Require vendor agreement" now always shows an agreement, with a starting template when the text is empty. Reports and vendor analytics follow the site timezone. **Pro 6.5.0 requires WordPress 7.0 or newer and MHM Rentiva (Lite) 6.4.0 or newer: update Lite first, then Pro.**
 
 <!--truncate-->
 
@@ -50,12 +50,12 @@ Booking dates in the Customer and Booking reports and the CSV export, the vehicl
 - **Vehicle Edit screen.** It shows the Pro boxes in the order of the new design, after Lite's side boxes (unless you arranged the boxes yourself), each with a "Pro" label. The Lifecycle box shows the status as a coloured pill with a warning at 10 days left or fewer, and its colours are readable on white. The Documents and Transfer boxes use the same styles, and "rental only" hides the transfer fields at once instead of sliding.
 - **A transfer-only vehicle's card** no longer has a compare button, so the comparison only holds vehicles that can be rented.
 - **Works with Lite 6.4.0.** Pro works with the redesigned booking form, My Account, comparison, calendar, contact and reviews in Lite 6.4.0. The transfer add-on window shows the site currency symbol on its own, and the vendor bookings page loads its own styles. Changing locations or running a transfer import refreshes the cached location list.
-- **Licence reminder.** In the last 14 days it names the expiry date, links the licence page and offers "Remind me in 3 days"; it shows on the Rentiva screens, Plugins and the WordPress dashboard instead of on every admin page.
+- **Licence reminder.** In the last 14 days it names the expiry date, links the licence page and offers "Remind me in 3 days"; it shows on the MHM Rentiva screens, Plugins and the WordPress dashboard instead of on every admin page.
 - **Turkish:** "Details" is "Ayrıntı" everywhere, as in Lite, and the vendor directory's filter panel heading reads "Filtre" and the vendor ledger's apply button "Filtrele".
 
 ## What to check after updating
 
-- **Update order:** Rentiva (Lite) 6.4.0 first, then Pro 6.5.0. Both need WordPress 7.0 or newer (it was 6.7).
+- **Update order:** MHM Rentiva (Lite) 6.4.0 first, then Pro 6.5.0. Both need WordPress 7.0 or newer (it was 6.7).
 - **Commission:** rows written before this update are not corrected; look over past vendor earnings with that in mind.
 - **Vendor agreement:** if "Require vendor agreement" is on, read the text applicants now see, especially if yours was empty.
 - **Privacy requests:** tell your customers the My Account buttons now send a confirmation e-mail.
@@ -63,4 +63,4 @@ Booking dates in the Customer and Booking reports and the CSV export, the vehicl
 
 ---
 
-**Where to get it.** Pro 6.5.0 is available from the same place as before, for licence holders on wpalemi.com. Update [Rentiva to 6.4.0](/blog/rentiva-v6.4.0-release) first. The full changelog ships with the plugin in both languages.
+**Where to get it.** Pro 6.5.0 is available from the same place as before, for licence holders on wpalemi.com. Update [MHM Rentiva to 6.4.0](/blog/rentiva-v6.4.0-release) first. The full changelog ships with the plugin in both languages.

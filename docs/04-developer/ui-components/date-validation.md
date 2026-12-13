@@ -8,12 +8,12 @@ sidebar_position: 3
 ![Version](https://img.shields.io/github/v/release/MaxHandMade/mhm-rentiva?style=flat-square&label=version&color=blue) ![Docs](https://img.shields.io/badge/docs-premium_standard-0f766e?style=flat-square) ![Updated](https://img.shields.io/github/release-date/MaxHandMade/mhm-rentiva?style=flat-square&label=last%20updated&color=orange)
 
 :::info Purpose
-This document explains the operating principles of the `SecurityHelper::validate_date` method and the date normalization standards used across the Rentiva ecosystem.
+This document explains the operating principles of the `SecurityHelper::validate_date` method and the date normalization standards used across the MHM Rentiva ecosystem.
 :::
 
 # 📅 Date Validation and Normalization
 
-Dates in Rentiva can arrive in various formats (UI, API, DatePicker). The `SecurityHelper::validate_date` method acts as a "Secure Gate" that converts all these inputs into the standard **ISO (YYYY-MM-DD)** format.
+Dates in MHM Rentiva can arrive in various formats (UI, API, DatePicker). The `SecurityHelper::validate_date` method acts as a "Secure Gate" that converts all these inputs into the standard **ISO (YYYY-MM-DD)** format.
 
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: "Master-Konto-Dashboard (eingestellt)"
-description: "Der Shortcode, der Block und das Elementor-Widget für das Kunden-Dashboard wurden in Rentiva 6.2.0 eingestellt; Kunden nutzen die Seite „Mein Konto“."
+description: "Der Shortcode, der Block und das Elementor-Widget für das Kunden-Dashboard wurden in MHM Rentiva 6.2.0 eingestellt; Kunden nutzen die Seite „Mein Konto“."
 sidebar_position: 13
 ---
 ![Version](https://img.shields.io/github/v/release/MaxHandMade/mhm-rentiva?style=flat-square&label=version&color=blue) ![Docs](https://img.shields.io/badge/docs-premium_standard-0f766e?style=flat-square) ![Updated](https://img.shields.io/github/release-date/MaxHandMade/mhm-rentiva?style=flat-square&label=last%20updated&color=orange)
@@ -24,7 +24,7 @@ Der Shortcode ist weiterhin registriert, sodass eine Seite, die ihn enthält, ni
 [rentiva_user_dashboard]
 ```
 
-Seit Rentiva 6.2.0 geben der Shortcode, der Block **Master Account Dashboard** und das Elementor-Widget kein Dashboard mehr aus:
+Seit MHM Rentiva 6.2.0 geben der Shortcode, der Block **Master Account Dashboard** und das Elementor-Widget kein Dashboard mehr aus:
 
 | Wer die Seite aufruft | Was angezeigt wird |
 | :--- | :--- |
