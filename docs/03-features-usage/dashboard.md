@@ -12,7 +12,7 @@ The Dashboard shows your business at a glance: booking figures, what is still ow
 
 ![MHM Rentiva Dashboard](/img/docs/screens/dashboard.webp)
 
-Admin notices appear under the page title, as on every Rentiva screen. When an online remaining payment needs a decision (an unpaid debt after pickup, a hold that ran out, a payment that arrived after a cancellation and so on), a notice here counts the bookings and links to them; see [Remaining Payment](../02-core-configuration/payments.md#remaining-payment). On a phone, wide tables such as **Recent Bookings** scroll inside their own box instead of widening the page.
+Admin notices appear under the page title, as on every MHM Rentiva screen. When an online remaining payment needs a decision (an unpaid debt after pickup, a hold that ran out, a payment that arrived after a cancellation and so on), a notice here counts the bookings and links to them; see [Remaining Payment](../02-core-configuration/payments.md#remaining-payment). On a phone, wide tables such as **Recent Bookings** scroll inside their own box instead of widening the page.
 
 ---
 
@@ -45,7 +45,7 @@ Cancelled and refunded bookings are no longer counted in **Total Bookings**, thi
 
 ## ⚡ Quick Actions
 
-Shortcuts to **Add New Booking**, **All Bookings**, **Add New Vehicle**, **All Vehicles**, **Settings**, **Customers** and **Additional Services**. Rentiva Pro adds shortcuts to its own screens (Reports, Vendors, Messages, Export); each one appears only when your license includes that feature.
+Shortcuts to **Add New Booking**, **All Bookings**, **Add New Vehicle**, **All Vehicles**, **Settings**, **Customers** and **Additional Services**. MHM Rentiva Pro adds shortcuts to its own screens (Reports, Vendors, Messages, Export); each one appears only when your license includes that feature.
 
 ---
 

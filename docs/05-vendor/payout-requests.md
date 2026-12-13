@@ -13,10 +13,10 @@ Lite edition on WordPress.org and requires Pro installed alongside Lite plus a v
 See [Editions — Lite vs Pro](/docs/) for the full split, or get Pro at [wpalemi.com/rentiva](https://wpalemi.com/rentiva/).
 :::
 
-When the vendor marketplace is active, paying vendors what they earned is managed on the **Rentiva > Payout Requests** screen.
+When the vendor marketplace is active, paying vendors what they earned is managed on the **MHM Rentiva > Payout Requests** screen.
 
-:::info Rentiva moves no money
-You send the payment from your own bank, to the IBAN shown on the request. Approving a request in Rentiva only records that you paid: the vendor gets the receipt by e-mail and the amount leaves their balance.
+:::info MHM Rentiva moves no money
+You send the payment from your own bank, to the IBAN shown on the request. Approving a request in MHM Rentiva only records that you paid: the vendor gets the receipt by e-mail and the amount leaves their balance.
 :::
 
 ---

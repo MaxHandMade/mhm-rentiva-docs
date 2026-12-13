@@ -19,7 +19,7 @@ This page is the standard reference documentation for all keywords, database fie
 
 # 📖 Financial Data Dictionary
 
-Financial data in the Rentiva ecosystem is stored across three main layers: **Global Settings (Options)**, **User Information (User Meta)**, and **Transaction Details (Payout/Booking Meta)**.
+Financial data in the MHM Rentiva ecosystem is stored across three main layers: **Global Settings (Options)**, **User Information (User Meta)**, and **Transaction Details (Payout/Booking Meta)**.
 
 ## ⚙️ Global Settings (Options)
 System-wide financial configurations stored in the `wp_options` table:

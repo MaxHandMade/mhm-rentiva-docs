@@ -22,7 +22,7 @@ Esta página describe el módulo Formulario de solicitud de vendedor como refere
 - Características
 - Notas para desarrolladores
 
-El módulo Formulario de solicitud de vendedor está diseñado para gestionar y presentar a los visitantes los procesos de alta de **vendedor** en la plataforma Rentiva.
+El módulo Formulario de solicitud de vendedor está diseñado para gestionar y presentar a los visitantes los procesos de alta de **vendedor** en la plataforma MHM Rentiva.
 
 ## Uso
 

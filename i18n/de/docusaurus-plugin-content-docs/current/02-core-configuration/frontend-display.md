@@ -14,15 +14,15 @@ Der Tab „Frontend & Darstellung“ ist ein umfassender Verwaltungsbereich, in 
 
 ## 🎨 Farben
 
-Der Abschnitt **Farben** steht an erster Stelle des Tabs. Er legt die eine Akzentfarbe (Hauptfarbe) fest, die das Plugin auf deiner Website verwendet: primäre Buttons, Links, ausgewählte Kalendertage und den dezent getönten Seitenhintergrund der Buchungsbildschirme. Das Frontend von Rentiva verwendet außerdem die Schriftart Plus Jakarta Sans, die aus den eigenen Dateien des Plugins geladen wird (keine Anfrage an Google), sowie 4-px-Ecken bei Karten, Buttons und Buchungsboxen.
+Der Abschnitt **Farben** steht an erster Stelle des Tabs. Er legt die eine Akzentfarbe (Hauptfarbe) fest, die das Plugin auf deiner Website verwendet: primäre Buttons, Links, ausgewählte Kalendertage und den dezent getönten Seitenhintergrund der Buchungsbildschirme. Das Frontend von MHM Rentiva verwendet außerdem die Schriftart Plus Jakarta Sans, die aus den eigenen Dateien des Plugins geladen wird (keine Anfrage an Google), sowie 4-px-Ecken bei Karten, Buttons und Buchungsboxen.
 
 Unter **Akzentfarbe** wählst du einen Modus:
 
-- **Automatisch – Farbe der Website verwenden:** Rentiva liest die Farbe von deiner Website aus. Es prüft diese Quellen der Reihe nach und verwendet die erste echte Farbe, die es findet:
+- **Automatisch – Farbe der Website verwenden:** MHM Rentiva liest die Farbe von deiner Website aus. Es prüft diese Quellen der Reihe nach und verwendet die erste echte Farbe, die es findet:
   1. **Theme-Einstellung:** die Hauptfarbe eines unterstützten Themes (Thembay-Themes, Avanam, listeo, politic, upstudy und Astra). Wenn du sie nie geändert hast, wird der Standardwert des Themes verwendet und die Quellzeile zeigt „Theme-Standard“.
   2. **Globale Elementor-Farbe:** die globale Farbe **Akzent**, danach **Primär**. Die Werksfarben von Elementor werden ignoriert, es zählt also nur eine Farbe, die du selbst festgelegt hast.
   3. **Farbpalette des Themes (theme.json):** die Button-Farbe eines Block-Themes, danach die Palettenfarben `primary` und `accent`.
-  4. **Rentiva-Standard:** ein Blau (`#2271b1`), wenn keine der obigen Quellen eine Farbe liefert.
+  4. **MHM Rentiva-Standard:** ein Blau (`#2271b1`), wenn keine der obigen Quellen eine Farbe liefert.
 - **Eigene Farbe:** Wähle deine eigene Farbe mit dem Farbwähler. Sie überschreibt das automatische Ergebnis.
 
 Unterhalb des Farbwählers siehst du:

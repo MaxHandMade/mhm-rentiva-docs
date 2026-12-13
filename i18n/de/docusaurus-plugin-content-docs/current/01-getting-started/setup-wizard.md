@@ -53,7 +53,7 @@ Eine abschließende Checkliste zeigt den Status jedes Schritts an.
 - Nutze **Einstellungen öffnen**, **Shortcode-Seiten prüfen** oder **Test-E-Mail senden** für eine letzte Kontrolle und klicke dann auf **Einrichtung abschließen** (oder **Zum Dashboard**).
 
 :::info Lizenz
-Der Assistent enthält keinen Lizenzschritt. Wenn du Rentiva Pro verwendest, aktiviere deinen Schlüssel auf der Seite **Lizenz**.
+Der Assistent enthält keinen Lizenzschritt. Wenn du MHM Rentiva Pro verwendest, aktiviere deinen Schlüssel auf der Seite **Lizenz**.
 :::
 
 ---

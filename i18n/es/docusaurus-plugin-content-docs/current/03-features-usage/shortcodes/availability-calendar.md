@@ -16,7 +16,7 @@ Esta página describe el módulo Calendario de disponibilidad como referencia es
 - Características
 - Notas para desarrolladores
 
-El módulo Calendario de disponibilidad está diseñado para gestionar y mostrar a los visitantes la disponibilidad de **reservas** en la plataforma Rentiva.
+El módulo Calendario de disponibilidad está diseñado para gestionar y mostrar a los visitantes la disponibilidad de **reservas** en la plataforma MHM Rentiva.
 
 ## Uso
 
@@ -76,7 +76,7 @@ Si un cliente elige un día de devolución como inicio, la hora de recogida pasa
 Si el `vehicle_id` del shortcode apunta a un vehículo que ya no existe o que no se puede alquilar, el calendario muestra **No se ha encontrado el vehículo.** Comprueba el ID en el shortcode.
 
 :::info Caché de página después de actualizar a la 6.4.0
-Después de actualizar, vacía la caché de página (la de tu alojamiento, LiteSpeed Cache, WP Rocket, etc.). Una página almacenada en caché con la 6.3.x conserva el marcado antiguo del formulario de reserva y del calendario, y los nuevos scripts no pueden ejecutarse en ella. La caché breve propia de Rentiva se actualiza sola. Consulta [Rendimiento y caché](../../06-faq/performance-cache.md).
+Después de actualizar, vacía la caché de página (la de tu alojamiento, LiteSpeed Cache, WP Rocket, etc.). Una página almacenada en caché con la 6.3.x conserva el marcado antiguo del formulario de reserva y del calendario, y los nuevos scripts no pueden ejecutarse en ella. La caché breve propia de MHM Rentiva se actualiza sola. Consulta [Rendimiento y caché](../../06-faq/performance-cache.md).
 :::
 
 ## Notas para desarrolladores

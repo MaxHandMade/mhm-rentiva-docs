@@ -1,6 +1,6 @@
 ---
 slug: rentiva-pro-v6.0.0-release
-title: "Rentiva Pro 6.0.0 — Alles ist einheitlich benannt, und Sperrung bedeutet endlich Sperrung"
+title: "MHM Rentiva Pro 6.0.0 — Alles ist einheitlich benannt, und Sperrung bedeutet endlich Sperrung"
 authors: [maxhandmade]
 tags: [release, rentiva, pro, vendors, security, breaking]
 date: 2026-08-29T05:00

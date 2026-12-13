@@ -8,7 +8,7 @@ slug: /core-configuration/license
 
 ![Version](https://img.shields.io/github/v/release/MaxHandMade/mhm-rentiva?style=flat-square&label=version&color=blue) ![Docs](https://img.shields.io/badge/docs-premium_standard-0f766e?style=flat-square) ![Updated](https://img.shields.io/github/release-date/MaxHandMade/mhm-rentiva?style=flat-square&label=last%20updated&color=orange)
 
-MHM Rentiva (Lite) is free and needs no license key. **Rentiva Pro** is a separate add-on plugin, and its features (VIP Transfer, Messaging, Advanced Reports, the vendor marketplace and more) need a valid license key. With Pro installed, manage your key via the **MHM Rentiva > License** menu.
+MHM Rentiva (Lite) is free and needs no license key. **MHM Rentiva Pro** is a separate add-on plugin, and its features (VIP Transfer, Messaging, Advanced Reports, the vendor marketplace and more) need a valid license key. With Pro installed, manage your key via the **MHM Rentiva > License** menu.
 
 ---
 
@@ -30,7 +30,7 @@ When you activate a key, the license server checks back with your site to confir
 
 ## 🟢 License Status & Activation
 
-**Rentiva > License** is one screen that always shows the state of your license, from the first activation to an expired key. It never prints the full key: the key is shown masked and is not displayed in full again after you activate it.
+**MHM Rentiva > License** is one screen that always shows the state of your license, from the first activation to an expired key. It never prints the full key: the key is shown masked and is not displayed in full again after you activate it.
 
 The screen shows one of these states:
 
@@ -68,7 +68,7 @@ Lite has **no vehicle, booking, customer or add-on caps, no feature timers and n
 
 ## ⏰ Renewal reminder and connection problems (Pro)
 
-- **Renewal reminder:** In the last 14 days before the license expires, a notice names the **expiry date** and has a **Manage license** button that opens the License page. It shows only on the Rentiva screens, on **Plugins** and on the WordPress dashboard, not on every admin page. **Remind me in 3 days** hides it for you for three days; the button is offered only while at least four days remain, and on the last day the reminder always shows.
+- **Renewal reminder:** In the last 14 days before the license expires, a notice names the **expiry date** and has a **Manage license** button that opens the License page. It shows only on the MHM Rentiva screens, on **Plugins** and on the WordPress dashboard, not on every admin page. **Remind me in 3 days** hides it for you for three days; the button is offered only while at least four days remain, and on the last day the reminder always shows.
 - **License server problems:** If the license server cannot be reached, answers with a temporary fault (HTTP 5xx) or a rate limit (HTTP 429), or the answer is not the server's own (for example a captive-portal page), Pro does not switch off: it keeps working for up to **seven days** after the last successful license check and shows a **Connection Warning** notice.
 - **Longer than seven days:** If the license still cannot be verified after seven days, Pro **pauses** its features and shows a notice with a **Check now** button; the License screen says the server has not been reached for 7 days. The activation is kept: the features come back on their own at the next successful check (the scheduled check runs every six hours; **Check now** checks at once), so you do not need to activate again.
 - **A real refusal:** Any refusal from the license server (for example an invalid, revoked or unknown license) still deactivates Pro.
@@ -84,7 +84,7 @@ When the license cannot be verified for more than seven days, Pro pauses instead
 ---
 
 ### Section Summary
-- Lite works without a license and has no caps; a license key unlocks only Rentiva Pro's modules.
+- Lite works without a license and has no caps; a license key unlocks only MHM Rentiva Pro's modules.
 - Your license is activated or deactivated in one step from the **MHM Rentiva > License** menu.
 - A valid license is required everywhere, including local and staging sites — as of 5.0.0 there is no environment that unlocks Pro without one.
 - Before moving a domain, always release the old license using the **Deactivate** button.

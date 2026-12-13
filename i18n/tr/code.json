@@ -391,8 +391,8 @@
   "The dashboard tracks bookings, booking value and payments together — a seven-day chart, status breakdown, pending payments and held deposits — while checkout and payment run through WooCommerce.": {
     "message": "Kontrol paneli rezervasyonları, rezervasyon tutarını ve ödemeleri birlikte izler — yedi günlük grafik, durum dağılımı, bekleyen ödemeler ve bloke depozitolar — sepet ve ödeme ise WooCommerce üzerinden yürür."
   },
-  "The Rentiva dashboard showing total bookings, booking value, a seven-day chart, booking statuses and payments": {
-    "message": "Rentiva kontrol paneli: toplam rezervasyonu, rezervasyon tutarını, yedi günlük grafiği, rezervasyon durumlarını ve ödemeleri gösterir"
+  "The MHM Rentiva dashboard showing total bookings, booking value, a seven-day chart, booking statuses and payments": {
+    "message": "MHM Rentiva kontrol paneli: toplam rezervasyonu, rezervasyon tutarını, yedi günlük grafiği, rezervasyon durumlarını ve ödemeleri gösterir"
   },
   "Settings covers everything from payments and email to integrations, system performance and cron job monitoring — and for developers who need more, a REST API and hook/filter system underneath.": {
     "message": "Ayarlar ödemeden e-postaya, entegrasyonlardan sistem performansına ve cron iş izlemesine kadar her şeyi kapsar — daha fazlasını isteyen geliştiriciler için altyapıda REST API ve hook/filter sistemi de hazır."

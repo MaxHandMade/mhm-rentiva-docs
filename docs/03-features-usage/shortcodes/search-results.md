@@ -16,7 +16,7 @@ This page describes the Search Results module as a standard reference, covering 
 - Features
 - Developer Notes
 
-The Search Results module is designed to manage and present **vehicle** search results to visitors on the Rentiva platform.
+The Search Results module is designed to manage and present **vehicle** search results to visitors on the MHM Rentiva platform.
 
 ## Usage
 

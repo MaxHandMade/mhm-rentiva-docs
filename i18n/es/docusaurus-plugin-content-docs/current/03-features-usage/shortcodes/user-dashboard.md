@@ -1,6 +1,6 @@
 ---
 title: "Panel de cuenta principal (retirado)"
-description: "El shortcode, el bloque y el widget de Elementor del panel del cliente se retiraron en Rentiva 6.2.0; los clientes usan la página Mi cuenta."
+description: "El shortcode, el bloque y el widget de Elementor del panel del cliente se retiraron en MHM Rentiva 6.2.0; los clientes usan la página Mi cuenta."
 sidebar_position: 13
 ---
 ![Version](https://img.shields.io/github/v/release/MaxHandMade/mhm-rentiva?style=flat-square&label=version&color=blue) ![Docs](https://img.shields.io/badge/docs-premium_standard-0f766e?style=flat-square) ![Updated](https://img.shields.io/github/release-date/MaxHandMade/mhm-rentiva?style=flat-square&label=last%20updated&color=orange)
@@ -24,7 +24,7 @@ El shortcode sigue registrado, así que una página que lo contenga no se rompe:
 [rentiva_user_dashboard]
 ```
 
-Desde Rentiva 6.2.0, el shortcode, el bloque **Master Account Dashboard** y el widget de Elementor ya no muestran ningún panel:
+Desde MHM Rentiva 6.2.0, el shortcode, el bloque **Master Account Dashboard** y el widget de Elementor ya no muestran ningún panel:
 
 | Quién ve la página | Qué ve |
 | :--- | :--- |

@@ -48,7 +48,7 @@ Plantillas específicas para los procesos de reembolso:
 - **Correo de reembolso al cliente:** el importe reembolsado, el número de reserva y cómo llega el dinero al cliente.
 - **Correo de reembolso al administrador:** información enviada al administrador para la contabilidad y el seguimiento operativo.
 
-Cuando un reembolso se devuelve a mano (transferencia bancaria, efectivo), el cliente recibe el correo de Rentiva «el reembolso se te transferirá manualmente» en lugar del correo de WooCommerce «tu pedido ha sido reembolsado». Si el correo de Rentiva está desactivado o la reserva no tiene una dirección válida, se envía el correo de WooCommerce como antes. Para un reembolso que devuelve la propia pasarela de pago, el correo de WooCommerce no cambia. Cuando confirmas la transferencia manual de un reembolso, el cliente recibe un segundo correo: «…se te ha transferido el reembolso», con la referencia de la transferencia si la has introducido.
+Cuando un reembolso se devuelve a mano (transferencia bancaria, efectivo), el cliente recibe el correo de MHM Rentiva «el reembolso se te transferirá manualmente» en lugar del correo de WooCommerce «tu pedido ha sido reembolsado». Si el correo de MHM Rentiva está desactivado o la reserva no tiene una dirección válida, se envía el correo de WooCommerce como antes. Para un reembolso que devuelve la propia pasarela de pago, el correo de WooCommerce no cambia. Cuando confirmas la transferencia manual de un reembolso, el cliente recibe un segundo correo: «…se te ha transferido el reembolso», con la referencia de la transferencia si la has introducido.
 
 ### 3. Avisos de mensajes y de vendedores (Pro)
 > Estas pestañas aparecen cuando **MHM Rentiva Pro** está activo.
@@ -90,7 +90,7 @@ Añade los siguientes códigos entre corchetes `{}` en el contenido de la planti
 - `{contact_name}` / `{salutation_name}`: nombre del cliente; el segundo está pensado para saludos y muestra «estimado cliente» cuando no hay nombre.
 - `{site_name}`: el nombre de tu sitio.
 
-**Los valores se imprimen como texto.** Lo que una etiqueta pone en el cuerpo del correo (el nombre de un cliente, el título de un vehículo, un mensaje) se imprime como texto, no como HTML, de modo que un enlace o una marca escritos en un nombre no se convierten en un enlace en el correo. Las etiquetas cuyo nombre termina en `url` (por ejemplo, `{my_account_url}`) se limpian como dirección de enlace. La línea de asunto no cambia. Los cuerpos de correo guardados de Rentiva Pro (correos de vendedores, mensajes, pagos y vehículos) funcionan igual a partir de Pro 6.7.2.
+**Los valores se imprimen como texto.** Lo que una etiqueta pone en el cuerpo del correo (el nombre de un cliente, el título de un vehículo, un mensaje) se imprime como texto, no como HTML, de modo que un enlace o una marca escritos en un nombre no se convierten en un enlace en el correo. Las etiquetas cuyo nombre termina en `url` (por ejemplo, `{my_account_url}`) se limpian como dirección de enlace. La línea de asunto no cambia. Los cuerpos de correo guardados de MHM Rentiva Pro (correos de vendedores, mensajes, pagos y vehículos) funcionan igual a partir de Pro 6.7.2.
 
 **Plazo de la transferencia.** Mientras la cancelación automática está activa, el correo de la reserva del cliente de un pedido por transferencia bancaria termina con la hora límite para enviar la transferencia. Se añade después del cuerpo, así que un cuerpo editado lo conserva (consulta [Pagos](./payments.md)).
 

@@ -124,7 +124,7 @@ Aracı satır eyleminden, toplu işlemden ya da düzenleme ekranından çöpe at
 
 ## ⚡ AssetManager Yönetici Kapsamı
 
-v4.22.0 itibarıyla `AssetManager::enqueue_admin_assets()` yalnızca Rentiva yönetici sayfalarında çalışır (`is_rentiva_admin_page()` koruması). v4.22.1 ile `mhmrentiva_vehicle`, `mhmrentiva_booking` ve `mhmrentiva_addon` yazı türleri de bu korumaya eklenmiştir. Bu sayede CSS değişkenleri (`css-variables.css`) doğru şekilde yüklenir ve KPI kartları bozulmaz.
+v4.22.0 itibarıyla `AssetManager::enqueue_admin_assets()` yalnızca MHM Rentiva yönetici sayfalarında çalışır (`is_rentiva_admin_page()` koruması). v4.22.1 ile `mhmrentiva_vehicle`, `mhmrentiva_booking` ve `mhmrentiva_addon` yazı türleri de bu korumaya eklenmiştir. Bu sayede CSS değişkenleri (`css-variables.css`) doğru şekilde yüklenir ve KPI kartları bozulmaz.
 
 ---
 

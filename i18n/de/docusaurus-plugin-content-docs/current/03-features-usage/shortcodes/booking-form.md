@@ -16,7 +16,7 @@ Diese Seite beschreibt das Modul „Buchungsformular“ als Standardreferenz und
 - Funktionen
 - Hinweise für Entwickler
 
-Das Modul „Buchungsformular“ dient dazu, **Buchungs**prozesse auf der Rentiva-Plattform zu verwalten und Besuchern darzustellen.
+Das Modul „Buchungsformular“ dient dazu, **Buchungs**prozesse auf der MHM Rentiva-Plattform zu verwalten und Besuchern darzustellen.
 
 ## Verwendung
 

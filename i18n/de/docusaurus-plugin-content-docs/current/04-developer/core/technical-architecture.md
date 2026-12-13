@@ -8,7 +8,7 @@ sidebar_position: 4
 ![Version](https://img.shields.io/github/v/release/MaxHandMade/mhm-rentiva?style=flat-square&label=version&color=blue) ![Docs](https://img.shields.io/badge/docs-premium_standard-0f766e?style=flat-square) ![Updated](https://img.shields.io/github/release-date/MaxHandMade/mhm-rentiva?style=flat-square&label=last%20updated&color=orange)
 
 :::info Zweck
-Dieses Dokument fasst die Verantwortungsgrenzen, den Datenfluss und die Abhängigkeitshierarchie zwischen den Services der Module von Rentiva als technische Referenz zusammen.
+Dieses Dokument fasst die Verantwortungsgrenzen, den Datenfluss und die Abhängigkeitshierarchie zwischen den Services der Module von MHM Rentiva als technische Referenz zusammen.
 :::
 
 # 🧱 Modularchitektur von MHM Rentiva

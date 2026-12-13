@@ -13,7 +13,7 @@ Esta página describe la arquitectura de las tarjetas KPI, los widgets y los com
 
 # Arquitectura de widgets del escritorio
 
-En la documentación de Rentiva, «widget» se refiere a bloques de interfaz independientes que visualizan datos y ofrecen interacciones. Estos bloques funcionan en dos capas principales: **Frontend (Elementor)** y **Administración (tablas de listas personalizadas)**.
+En la documentación de MHM Rentiva, «widget» se refiere a bloques de interfaz independientes que visualizan datos y ofrecen interacciones. Estos bloques funcionan en dos capas principales: **Frontend (Elementor)** y **Administración (tablas de listas personalizadas)**.
 
 ---
 

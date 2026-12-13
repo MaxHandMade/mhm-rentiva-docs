@@ -14,7 +14,7 @@ Siehe [Editionen — Lite vs. Pro](/docs/) für die vollständige Aufteilung, od
 :::
 
 :::info Zweck
-Diese Seite beschreibt das Datenschema, die Speicherregeln und die Finanzlogik des unveränderlichen Ledgers (Immutable Ledger), die die Grundlage des Finanzsystems von Rentiva bilden.
+Diese Seite beschreibt das Datenschema, die Speicherregeln und die Finanzlogik des unveränderlichen Ledgers (Immutable Ledger), die die Grundlage des Finanzsystems von MHM Rentiva bilden.
 :::
 
 # 🧾 Ledger-Datenmodell

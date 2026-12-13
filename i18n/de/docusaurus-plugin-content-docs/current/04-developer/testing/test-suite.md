@@ -8,12 +8,12 @@ sidebar_position: 2
 ![Version](https://img.shields.io/github/v/release/MaxHandMade/mhm-rentiva?style=flat-square&label=version&color=blue) ![Docs](https://img.shields.io/badge/docs-premium_standard-0f766e?style=flat-square) ![Updated](https://img.shields.io/github/release-date/MaxHandMade/mhm-rentiva?style=flat-square&label=last%20updated&color=orange)
 
 :::info Zweck
-Diese Seite erklärt Entwicklern das Test-Ökosystem von Rentiva – PHPUnit-Konfiguration, CI-Matrix, Docker-Wrapper und die eigene Listener-Struktur.
+Diese Seite erklärt Entwicklern das Test-Ökosystem von MHM Rentiva – PHPUnit-Konfiguration, CI-Matrix, Docker-Wrapper und die eigene Listener-Struktur.
 :::
 
 # Architektur der Testsuite
 
-Rentiva verwendet eine für WordPress angepasste **PHPUnit 9.6**-Infrastruktur. Diese Infrastruktur wird durch eigene Werkzeuge ergänzt, die sowohl die Testgeschwindigkeit als auch eine saubere Bereinigung der Datenbank garantieren.
+MHM Rentiva verwendet eine für WordPress angepasste **PHPUnit 9.6**-Infrastruktur. Diese Infrastruktur wird durch eigene Werkzeuge ergänzt, die sowohl die Testgeschwindigkeit als auch eine saubere Bereinigung der Datenbank garantieren.
 
 ---
 

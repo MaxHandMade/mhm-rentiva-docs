@@ -8,7 +8,7 @@ sidebar_position: 40
 ![Version](https://img.shields.io/github/v/release/MaxHandMade/mhm-rentiva?style=flat-square&label=version&color=blue) ![Docs](https://img.shields.io/badge/docs-premium_standard-0f766e?style=flat-square) ![Updated](https://img.shields.io/github/release-date/MaxHandMade/mhm-rentiva?style=flat-square&label=last%20updated&color=orange)
 
 :::info Purpose
-Explains the caching architecture Rentiva uses to operate efficiently on high-traffic vehicle rental sites, and how to resolve common performance issues.
+Explains the caching architecture MHM Rentiva uses to operate efficiently on high-traffic vehicle rental sites, and how to resolve common performance issues.
 :::
 
 # ⚡ Performance & Cache Management
@@ -35,7 +35,7 @@ The system provides optimization across three main layers: Object Cache, Transie
 
 ### Slow Vehicle Search Results
 - **Reason:** Searching across too many `WP_Query` meta keys.
-- **Fix:** Activate the Rentiva "Meta Optimizer" feature. Consider storing frequently used meta data (Make, Model, Year, etc.) in a separate table or an optimized index structure.
+- **Fix:** Activate the MHM Rentiva "Meta Optimizer" feature. Consider storing frequently used meta data (Make, Model, Year, etc.) in a separate table or an optimized index structure.
 
 ### Slow Admin Panel Management Pages
 - **Reason:** A large volume of booking data (10k+) being listed at the same time.
@@ -49,12 +49,12 @@ The system provides optimization across three main layers: Object Cache, Transie
 - **Possible Reasons:**
     1. **Page Cache:** The page cache of plugins like WP Rocket or LiteSpeed is out of date.
     2. **Fragment Cache:** Areas like the pricing table or FAQ may have independent caches.
-- **Fix:** Press the Cache Reset button at Rentiva > Quick Actions > Reset Cache.
+- **Fix:** Press the Cache Reset button at MHM Rentiva > Quick Actions > Reset Cache.
 
 ---
 
-### After updating Rentiva (6.4.0)
-Clear your page cache once after the update (your host's cache, LiteSpeed Cache, WP Rocket and so on). A page cached under 6.3.x keeps the old booking form and calendar markup, and the new scripts cannot run on it. Rentiva's own short cache refreshes by itself. The same applies after you change the front-end accent color under **Settings > Frontend & Display > Colors**.
+### After updating MHM Rentiva (6.4.0)
+Clear your page cache once after the update (your host's cache, LiteSpeed Cache, WP Rocket and so on). A page cached under 6.3.x keeps the old booking form and calendar markup, and the new scripts cannot run on it. MHM Rentiva's own short cache refreshes by itself. The same applies after you change the front-end accent color under **Settings > Frontend & Display > Colors**.
 
 ---
 
@@ -62,7 +62,7 @@ Clear your page cache once after the update (your host's cache, LiteSpeed Cache,
 
 Monitor the following to track your site's performance:
 - **TTFB (Time to First Byte):** Server speed and PHP execution time.
-- **Query Count (SQL Queries):** Use the "Query Monitor" plugin to see Rentiva queries as a share of the total.
+- **Query Count (SQL Queries):** Use the "Query Monitor" plugin to see MHM Rentiva queries as a share of the total.
 - **Cron Jobs:** Check whether financial updates or cleanup tasks are running on schedule.
 
 ## Checklist

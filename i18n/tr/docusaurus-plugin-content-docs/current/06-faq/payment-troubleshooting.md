@@ -21,7 +21,7 @@ sidebar_position: 30
 
 ### HTTP 400 / 401 (Hatalı İstek / Yetkisiz Erişim)
 - **Neden:** API anahtarları (Public/Private Key) yanlış girilmiş veya Test/Live modu uyumsuz.
-- **Çözüm:** Rentiva > Ödeme Ayarları sekmesinden anahtarların doğruluğunu ve "Çalışma Modunu" konfirme edin.
+- **Çözüm:** MHM Rentiva > Ödeme Ayarları sekmesinden anahtarların doğruluğunu ve "Çalışma Modunu" konfirme edin.
 
 ### HTTP 403 (Erişim Engellendi)
 - **Neden:** Ödeme sağlayıcısının IP adresleri sunucu güvenlik duvarı (WAF/Cloudflare) tarafından engelleniyor olabilir.
@@ -37,8 +37,8 @@ sidebar_position: 30
 
 ### Ödeme "Tamamlandı" ama rezervasyon hala "Beklemede"?
 - **Kontrol:** WooCommerce sipariş statüsünün `processing` veya `completed` olduğundan emin olun.
-- **Teknik Detay:** Rentiva, WooCommerce status hook'larını (`woocommerce_order_status_changed`) dinler. Eğer otomatik tetiklenme olmuyorsa, eklenti çakışması olabilir.
-- **Çözüm:** Manuel sipariş güncellemesi yaparak Rentiva statüsünün senkronize olup olmadığını test edin.
+- **Teknik Detay:** MHM Rentiva, WooCommerce status hook'larını (`woocommerce_order_status_changed`) dinler. Eğer otomatik tetiklenme olmuyorsa, eklenti çakışması olabilir.
+- **Çözüm:** Manuel sipariş güncellemesi yaparak MHM Rentiva statüsünün senkronize olup olmadığını test edin.
 
 ---
 
@@ -64,7 +64,7 @@ Tüm API çağrılarında `idempotency` anahtarı kullanılır:
 ## 🙋 5. Sepet, Ödeme Sayfası ve Misafirler: Sık Sorulanlar
 
 ### Sepet/Ödeme bloğu kullanıyorum, sepetim ya da ödeme sayfam neden klasik görünüyor?
-Sepette bir kiralama varken Rentiva, rezervasyon adımları, kapora ve kalan tutar görünsün diye WooCommerce'in klasik sepetini ve klasik ödeme sayfasını gösterir. Yalnızca mağaza ürünü olan sepet Sepet bloğunu korur. Sepet bloğunu korumak için MHM Rentiva > Ayarlar > Ödeme sekmesinde **Klasik sepet sayfası** seçeneğini kapatın; bkz. [Ödeme Ayarları](../02-core-configuration/payments.md).
+Sepette bir kiralama varken MHM Rentiva, rezervasyon adımları, kapora ve kalan tutar görünsün diye WooCommerce'in klasik sepetini ve klasik ödeme sayfasını gösterir. Yalnızca mağaza ürünü olan sepet Sepet bloğunu korur. Sepet bloğunu korumak için MHM Rentiva > Ayarlar > Ödeme sekmesinde **Klasik sepet sayfası** seçeneğini kapatın; bkz. [Ödeme Ayarları](../02-core-configuration/payments.md).
 
 ### Kiralamada kapıda ödeme neden yok?
 Rezervasyonda hiçbir zaman sunulmaz: kapıda ödenen kapora kapora sayılmaz, kalan tutar zaten teslimde ödenir. Yalnızca mağaza ürünü içeren siparişlerde kullanılmaya devam eder. Kapıda ödeme etkin tek yönteminizse WooCommerce > Ayarlar > Ödemeler bölümünden kart ya da havale yöntemini etkinleştirin. Yine de seçilirse (örneğin klasik sepet ayarı kapalıyken Ödeme bloğunda) listelenir ama seçilince "Rezervasyonlarda kapıda ödeme kullanılamaz. Lütfen başka bir ödeme yöntemi seçin." iletisiyle reddedilir.
@@ -76,7 +76,7 @@ Aynı aracı çakışan tarihlerle yeniden seçmek (örneğin tarayıcının ger
 O tarihleri başka bir müşteri önce rezerve etmiştir. Müşteri, aracın o tarihlerde artık müsait olmadığını söyleyen tek bir ileti görür; sepet sayfasında satır bu neden gösterilerek kaldırılır. Farklı tarihler ya da başka bir araç seçebilir.
 
 ### "Anladım, bunu bir daha gösterme" düğmesi ne yapar?
-Blok tabanlı sepet ya da ödeme sayfası bilgi notunu yalnızca sizin için gizler; diğer yöneticiler notu görmeye devam eder. Not yalnızca Rentiva ekranlarında ve Eklentiler sayfasında görünür.
+Blok tabanlı sepet ya da ödeme sayfası bilgi notunu yalnızca sizin için gizler; diğer yöneticiler notu görmeye devam eder. Not yalnızca MHM Rentiva ekranlarında ve Eklentiler sayfasında görünür.
 
 ### Müşteri misafir. Rezervasyonunu nasıl görür?
 Sepette kiralama varken misafir, ödeme sayfasında WooCommerce'in **Hesap oluştur?** kutusunu görür. Hesap açarsa rezervasyon **Hesabım**'da görünür. Hesap açmayan misafirin Hesabım sayfası olmaz; rezervasyon bilgilerini teşekkür sayfası ve e-postalar taşır.
@@ -89,7 +89,7 @@ Bu sorular **Kalan ödeme** ayarı **Çevrimiçi, ücretsiz iptal süresi bitene
 Müşteri kalan tutarı son tarihe kadar ödemedi (teslim saatinden **İptal son tarihi (saat)** kadar önce). Ödenen tutar kalır ve müşteri iptal e-postasını aldı. Rezervasyon geçmişi nedenini yazar. Müşterinin süresi dolduktan sonra böyle bir rezervasyonu kendiniz iptal etmek isterseniz **Ödeme yönetimi** kutusundaki **İadesiz iptal et**'i kullanın.
 
 ### Son tarih geçti, rezervasyon iptal edilmedi.
-Kalan tutar için bir havale WooCommerce'te **Beklemede** ise (onaylayın ya da **İadesiz iptal et**'i kullanın), rezervasyon müşteri istemeden değiştiyse (müşterinin e-postadan sonra en az 24 saati vardır) ya da ödemeleri birbirinden ayırt edilemiyorsa (başka ürünlerle paylaşılan bir sipariş, birden fazla para birimi ya da birbirini tutmayan kayıtlar) Rentiva kendiliğinden iptal etmez. Rezervasyon listesindeki ve panodaki bir uyarı bu rezervasyonları sayar ve onlara bağlanır.
+Kalan tutar için bir havale WooCommerce'te **Beklemede** ise (onaylayın ya da **İadesiz iptal et**'i kullanın), rezervasyon müşteri istemeden değiştiyse (müşterinin e-postadan sonra en az 24 saati vardır) ya da ödemeleri birbirinden ayırt edilemiyorsa (başka ürünlerle paylaşılan bir sipariş, birden fazla para birimi ya da birbirini tutmayan kayıtlar) MHM Rentiva kendiliğinden iptal etmez. Rezervasyon listesindeki ve panodaki bir uyarı bu rezervasyonları sayar ve onlara bağlanır.
 
 ### Müşteri rezervasyon iptal edildikten sonra ödedi.
 Ödeme işlenmez ve rezervasyon yeniden açılmaz. Rezervasyondaki bir uyarı **Bu ödemeyi iade et** ya da (tarihler hâlâ boşsa) **Rezervasyonu yeniden aç** seçeneğini sunar. Müşteriye ödemenin incelendiği söylenir.

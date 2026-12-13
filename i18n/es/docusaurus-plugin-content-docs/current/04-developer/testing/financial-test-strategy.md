@@ -13,7 +13,7 @@ Las pruebas de la capa financiera deben superarse con una cobertura del 100 %. C
 
 # 🛡️ Estrategia de pruebas financieras
 
-La capa financiera de Rentiva utiliza una estrategia de pruebas de varias capas para rastrear el dinero y evitar transacciones erróneas. Los principios fundamentales de esta estrategia son la **inmutabilidad** y la **atomicidad**.
+La capa financiera de MHM Rentiva utiliza una estrategia de pruebas de varias capas para rastrear el dinero y evitar transacciones erróneas. Los principios fundamentales de esta estrategia son la **inmutabilidad** y la **atomicidad**.
 
 ---
 

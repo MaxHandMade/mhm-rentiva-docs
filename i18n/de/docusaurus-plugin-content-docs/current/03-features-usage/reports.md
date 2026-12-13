@@ -12,10 +12,10 @@ Lite-Edition auf WordPress.org und erfordert, dass Pro zusätzlich zu Lite insta
 Die vollständige Aufteilung findest du unter [Editionen – Lite vs. Pro](/docs/), Pro erhältst du unter [wpalemi.com/rentiva](https://wpalemi.com/rentiva/).
 :::
 
-„Berichte“ verwandelt deine Buchungen in Kennzahlen und Diagramme. Du öffnest die Seite über **Rentiva > Berichte**. Sie hat fünf Tabs (Übersicht, Umsatz, Buchungen, Fahrzeuge, Kunden) und ein einziges Steuerelement **Zeitraum**, das für alle Tabs gilt.
+„Berichte“ verwandelt deine Buchungen in Kennzahlen und Diagramme. Du öffnest die Seite über **MHM Rentiva > Berichte**. Sie hat fünf Tabs (Übersicht, Umsatz, Buchungen, Fahrzeuge, Kunden) und ein einziges Steuerelement **Zeitraum**, das für alle Tabs gilt.
 
 :::caution Unterschied Lite / Pro
-Der Bildschirm **Berichte** gehört zu Rentiva Pro und öffnet sich, wenn deine Lizenz die Funktion für erweiterte Berichte umfasst. Lite hat keinen Bildschirm „Berichte“; das Lite-Dashboard hat eigene Statistikkarten, ein Umsatzdiagramm und anstehende Vorgänge.
+Der Bildschirm **Berichte** gehört zu MHM Rentiva Pro und öffnet sich, wenn deine Lizenz die Funktion für erweiterte Berichte umfasst. Lite hat keinen Bildschirm „Berichte“; das Lite-Dashboard hat eigene Statistikkarten, ein Umsatzdiagramm und anstehende Vorgänge.
 :::
 
 :::info Werte können von 6.6.0 abweichen

@@ -249,7 +249,7 @@ El resultado de la consulta se guarda en caché transitoria durante 1 hora. Llam
 
 ## Comportamiento en Lite frente a Pro
 
-La transferencia VIP, y con ella este shortcode, viene con Rentiva Pro y se activa con cualquier licencia Pro activa. No hay cuota de rutas: el administrador puede definir tantas rutas como necesite, y la sección renderiza tantas tarjetas como pida el atributo `limit` (6 por defecto, 50 como máximo). Sin una licencia Pro activa, la etiqueta no renderiza nada.
+La transferencia VIP, y con ella este shortcode, viene con MHM Rentiva Pro y se activa con cualquier licencia Pro activa. No hay cuota de rutas: el administrador puede definir tantas rutas como necesite, y la sección renderiza tantas tarjetas como pida el atributo `limit` (6 por defecto, 50 como máximo). Sin una licencia Pro activa, la etiqueta no renderiza nada.
 
 ## Estado vacío
 

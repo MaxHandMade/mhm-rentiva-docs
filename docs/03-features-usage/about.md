@@ -26,7 +26,7 @@ Provides a high-level summary of the plugin's current status and your platform's
 
 The About page no longer has a **Features** tab. Its tabs are **General Information**, **System Information**, **Support** and **Developer**.
 
-Lite has **no vehicle, booking, customer or add-on caps**, no feature timers and no locked screens. Rentiva Pro is a separate add-on plugin that adds its own modules (vendor marketplace and payouts, VIP Transfer, Messages, Reports, Expanded Export, GDPR tools). For the full list of what Lite includes and what Pro adds, see [License Management](../02-core-configuration/license.md).
+Lite has **no vehicle, booking, customer or add-on caps**, no feature timers and no locked screens. MHM Rentiva Pro is a separate add-on plugin that adds its own modules (vendor marketplace and payouts, VIP Transfer, Messages, Reports, Expanded Export, GDPR tools). For the full list of what Lite includes and what Pro adds, see [License Management](../02-core-configuration/license.md).
 
 ---
 

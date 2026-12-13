@@ -71,7 +71,7 @@ En **Puntuación de confianza > Historial de puntuación y penalizaciones**, una
 
 ### Página de listado
 
-**Rentiva > Informes de vendedores** abre un listado paginado filtrado por estado (por defecto: `open`) y contexto. Columnas:
+**MHM Rentiva > Informes de vendedores** abre un listado paginado filtrado por estado (por defecto: `open`) y contexto. Columnas:
 
 - ID del informe
 - Nombre del vendedor + ID

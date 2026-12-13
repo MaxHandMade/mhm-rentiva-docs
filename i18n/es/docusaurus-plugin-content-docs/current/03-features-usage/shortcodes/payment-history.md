@@ -16,7 +16,7 @@ Esta página describe el módulo Pagos de la cuenta como referencia estándar y 
 - Características
 - Notas para desarrolladores
 
-El módulo Pagos de la cuenta está diseñado para gestionar y mostrar a los visitantes el historial de pagos de la **cuenta** en la plataforma Rentiva.
+El módulo Pagos de la cuenta está diseñado para gestionar y mostrar a los visitantes el historial de pagos de la **cuenta** en la plataforma MHM Rentiva.
 
 ## Uso
 
@@ -41,7 +41,7 @@ Los siguientes parámetros están disponibles dentro del shortcode:
 | `limit` | `20` | Número máximo de elementos que se mostrarán. |
 | `hide_nav` | `false` | Interruptor de visibilidad. `1` (activado) o `0` (desactivado). |
 
-La opción **Ocultar navegación** ya no se ofrece en los editores. Con WooCommerce activo (Rentiva lo requiere) nunca tuvo efecto, así que las páginas que aún la conservan se muestran igual.
+La opción **Ocultar navegación** ya no se ofrece en los editores. Con WooCommerce activo (MHM Rentiva lo requiere) nunca tuvo efecto, así que las páginas que aún la conservan se muestran igual.
 
 Un pago hecho fuera de WooCommerce muestra **Pago fuera de línea** como método; los correos de la reserva usan la misma etiqueta.
 

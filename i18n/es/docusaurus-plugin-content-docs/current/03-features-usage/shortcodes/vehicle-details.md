@@ -16,7 +16,7 @@ Esta página describe el módulo Detalles del vehículo como referencia estánda
 - Características
 - Notas para desarrolladores
 
-El módulo Detalles del vehículo está diseñado para gestionar y mostrar a los visitantes la información detallada del **vehículo** en la plataforma Rentiva.
+El módulo Detalles del vehículo está diseñado para gestionar y mostrar a los visitantes la información detallada del **vehículo** en la plataforma MHM Rentiva.
 
 ## Uso
 

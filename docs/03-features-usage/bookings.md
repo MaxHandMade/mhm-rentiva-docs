@@ -110,7 +110,7 @@ If the booking's vehicle was moved to the Trash or is no longer published, the v
 You can move a booking to another vehicle with **Update**. What happens depends on the money:
 
 - **Nothing paid yet:** the booking is treated as made on the new vehicle, and takes that vehicle's remaining-payment terms. On a vehicle whose remaining amount is paid online, it becomes a full-payment booking paid by payment link.
-- **A payment collected, or in progress** (for example a bank transfer on hold, a checkout not yet finished or a card payment that can be retried): the booking keeps the terms it was paid under, and the remaining amount is not lost. You can move it to another vehicle of the same kind: your own vehicles with each other, or vendor vehicles with each other. With Rentiva Pro 6.7.2 a vendor's booking moves only to the same vendor's vehicles; a move to another vendor's vehicle is refused with "A paid booking cannot be moved to another vendor's vehicle. Cancel it and create a new booking." (or, while a payment is in progress, a notice to wait for the payment or cancel its order).
+- **A payment collected, or in progress** (for example a bank transfer on hold, a checkout not yet finished or a card payment that can be retried): the booking keeps the terms it was paid under, and the remaining amount is not lost. You can move it to another vehicle of the same kind: your own vehicles with each other, or vendor vehicles with each other. With MHM Rentiva Pro 6.7.2 a vendor's booking moves only to the same vendor's vehicles; a move to another vendor's vehicle is refused with "A paid booking cannot be moved to another vendor's vehicle. Cancel it and create a new booking." (or, while a payment is in progress, a notice to wait for the payment or cancel its order).
 - **Between your own vehicles and vendor vehicles**, a booking with money collected or on its way is not moved. The vehicle stays as it was, the rest of the form is saved and a notice says to wait for the payment or cancel its order, or, for a paid booking, to cancel it and create a new one.
 
 ### Dates and closed days
@@ -134,7 +134,7 @@ When the price does change:
 
 For a deposit booking that has not been paid at all (no payment collected, no WooCommerce order), a percentage deposit follows the new total at the rate the booking was made with: a 10% deposit stays 10% of the new total, and the remaining amount is written accordingly. Today's deposit rate in the settings is not applied to an existing booking.
 
-**Stores that enter prices without tax.** When such a booking is re-priced after its deposit was paid, the remaining amount takes the deposit's tax into account, and the edit screen accepts every valid new total. When Rentiva works out how much money it kept after a refund, it counts the refund without its tax. A fixed-amount deposit, a booking linked to an order, or a booking with a payment keeps its deposit as it is; only the remaining amount follows the new total.
+**Stores that enter prices without tax.** When such a booking is re-priced after its deposit was paid, the remaining amount takes the deposit's tax into account, and the edit screen accepts every valid new total. When MHM Rentiva works out how much money it kept after a refund, it counts the refund without its tax. A fixed-amount deposit, a booking linked to an order, or a booking with a payment keeps its deposit as it is; only the remaining amount follows the new total.
 
 ---
 
@@ -171,7 +171,7 @@ A remaining-payment link created before upgrading may be refused at checkout bec
 
 The **Payment Management** box ends with the **Booking History**.
 
-- **Add Note:** write a note, choose the **Type** (**Note** or **Customer Contact**) and click **Add Note**. An empty note is refused without blocking **Update**, and the result is shown inside the box. Rentiva writes the status, payment and system rows itself.
+- **Add Note:** write a note, choose the **Type** (**Note** or **Customer Contact**) and click **Add Note**. An empty note is refused without blocking **Update**, and the result is shown inside the box. MHM Rentiva writes the status, payment and system rows itself.
 - **History:** newest first, each row with its type (Note, Status Change, Payment Update, Customer Contact, System), date and "By" name. Rows written by the automatic jobs show **System**. Only the latest five are open; the rest sit behind "+ N more entries".
 - Every payment change is one row, for example "Payment: Pending → Partially paid". Deposit approval, remaining payment, a WooCommerce order, a refund, an automatic cancellation, a re-price on **Update** and a payment type change all write such a row.
 - Other rows: the hand transfer of a refund being closed, the reason when no refund is due, an email sent to the customer, and the remaining-payment link being created or emailed.
@@ -192,7 +192,7 @@ Choosing **Cancelled** in the **Status** list and pressing **Update** does exact
 - A paid WooCommerce booking that is not cancelled shows "It can be refunded from the WooCommerce order screen."
 - For offline money the box lists **Channel**, **Paid**, **Already refunded** and **Remaining refundable**.
 
-**Hand transfer (cash, bank transfer).** When the refund is paid back by hand, the status reads **Awaiting hand transfer**. Once you have handed the money over, type an optional **Payment reference (optional)** and click **Confirm hand transfer**. The booking history records it and, when a reference is entered, the customer receives an email saying the refund has been transferred with that reference. For a refund paid back by hand, the customer receives Rentiva's "refund will be transferred to you manually" email and not WooCommerce's "order refunded" email; when Rentiva's email is off or there is no address, WooCommerce's stays. A refund returned through the payment gateway keeps WooCommerce's email.
+**Hand transfer (cash, bank transfer).** When the refund is paid back by hand, the status reads **Awaiting hand transfer**. Once you have handed the money over, type an optional **Payment reference (optional)** and click **Confirm hand transfer**. The booking history records it and, when a reference is entered, the customer receives an email saying the refund has been transferred with that reference. For a refund paid back by hand, the customer receives MHM Rentiva's "refund will be transferred to you manually" email and not WooCommerce's "order refunded" email; when MHM Rentiva's email is off or there is no address, WooCommerce's stays. A refund returned through the payment gateway keeps WooCommerce's email.
 
 **Needs review.** When an automatic cancellation finds a paid order and no money moved, the status reads **Needs review**. **Cancel and start the refund** cancels and starts the refund. **No refund is due** closes the review; you must write the reason in **Why is no refund due?**, and it is recorded in the history. If the booking is already cancelled, refund the paid order from the WooCommerce order screen first.
 

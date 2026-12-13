@@ -16,7 +16,7 @@ Bu sayfa, Vehicle rating form modülü konusunu teknik ve operasyonel açıdan s
 - Özellikler
 - Geliştirici Notları
 
-Vehicle rating form modülü, Rentiva platformundaki **support** süreçlerini yönetmek ve kullanıcılara sunmak için tasarlanmıştır.
+Vehicle rating form modülü, MHM Rentiva platformundaki **support** süreçlerini yönetmek ve kullanıcılara sunmak için tasarlanmıştır.
 
 ## Kullanım
 

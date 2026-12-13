@@ -13,7 +13,7 @@ sidebar_position: 30
 
 # 🔑 API Key Management
 
-API keys are digital identities that allow third-party software (Mobile Apps, ERP systems, accounting software, etc.) to access Rentiva data.
+API keys are digital identities that allow third-party software (Mobile Apps, ERP systems, accounting software, etc.) to access MHM Rentiva data.
 
 ---
 

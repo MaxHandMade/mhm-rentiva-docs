@@ -19,7 +19,7 @@ Esta página describe la clase `TransferSettings`, que define el comportamiento 
 
 # ⚙️ Ajustes de transferencia
 
-`TransferSettings` es la clase central que define las reglas financieras y estructurales de las operaciones de transferencia. Está totalmente integrada con la arquitectura moderna `SettingsHelper` y `SettingsCore` de Rentiva.
+`TransferSettings` es la clase central que define las reglas financieras y estructurales de las operaciones de transferencia. Está totalmente integrada con la arquitectura moderna `SettingsHelper` y `SettingsCore` de MHM Rentiva.
 
 ---
 
@@ -83,7 +83,7 @@ Hay métodos estáticos disponibles para acceder de forma segura a estos ajustes
 
 ## Resumen de la sección
 - Todas las reglas globales del módulo de transferencias se gestionan mediante esta clase.
-- Los ajustes se presentan como una sección integrada en la página de ajustes generales de Rentiva.
+- Los ajustes se presentan como una sección integrada en la página de ajustes generales de MHM Rentiva.
 - `TransferBookingHandler` hace referencia directa a las reglas de pago.
 
 ## Registro de cambios

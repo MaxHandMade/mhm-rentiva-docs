@@ -13,7 +13,7 @@ El asistente de configuración te guía para preparar MHM Rentiva en una nueva i
 
 ## Paso 1: Requisitos del sistema (Comprobación del sistema)
 
-Analiza tu entorno de WordPress para confirmar que Rentiva puede funcionar de forma fiable. Cada fila muestra el valor actual, el valor recomendado y un estado. Resuelve todo lo que esté marcado como obligatorio antes de continuar:
+Analiza tu entorno de WordPress para confirmar que MHM Rentiva puede funcionar de forma fiable. Cada fila muestra el valor actual, el valor recomendado y un estado. Resuelve todo lo que esté marcado como obligatorio antes de continuar:
 
 - **WooCommerce:** Se comprueba que esté instalado y activo (obligatorio).
 - **Versión de PHP:** Se compara con la mínima que requiere el plugin (PHP 8.1+).
@@ -31,7 +31,7 @@ Las versiones mínimas de PHP y WordPress se leen del propio plugin, por lo que 
 
 ## Paso 2: Páginas necesarias
 
-Rentiva utiliza páginas personalizadas de WordPress para la búsqueda, los detalles del vehículo, la reserva y el contacto (páginas de shortcodes). Puedes crear estas páginas con el botón **Crear páginas que faltan** o usar **Abrir páginas de shortcodes** para enlazar páginas existentes. Las páginas que configura el asistente (con sus URL recomendadas) son:
+MHM Rentiva utiliza páginas personalizadas de WordPress para la búsqueda, los detalles del vehículo, la reserva y el contacto (páginas de shortcodes). Puedes crear estas páginas con el botón **Crear páginas que faltan** o usar **Abrir páginas de shortcodes** para enlazar páginas existentes. Las páginas que configura el asistente (con sus URL recomendadas) son:
 
 1. **Formulario de reserva** (`[rentiva_booking_form]`) -> `/formulario-de-reserva/`
 2. **Búsqueda unificada** (`[rentiva_unified_search]`) -> `/busqueda-unificada/`

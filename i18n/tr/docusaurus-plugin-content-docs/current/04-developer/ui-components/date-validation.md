@@ -8,12 +8,12 @@ sidebar_position: 3
 ![Version](https://img.shields.io/github/v/release/MaxHandMade/mhm-rentiva?style=flat-square&label=version&color=blue) ![Docs](https://img.shields.io/badge/docs-premium_standard-0f766e?style=flat-square) ![Updated](https://img.shields.io/github/release-date/MaxHandMade/mhm-rentiva?style=flat-square&label=last%20updated&color=orange)
 
 :::info Amaç
-Bu döküman, `SecurityHelper::validate_date` metodunun çalışma prensiplerini ve Rentiva ekosistemindeki tarih normalizasyonu standartlarını açıklar.
+Bu döküman, `SecurityHelper::validate_date` metodunun çalışma prensiplerini ve MHM Rentiva ekosistemindeki tarih normalizasyonu standartlarını açıklar.
 :::
 
 # 📅 Tarih Doğrulama ve Normalizasyon
 
-Rentiva'da tarihler farklı formatlarda (UI, API, DatePicker) gelebilir. `SecurityHelper::validate_date` metodu, tüm bu girdileri standart **ISO (YYYY-MM-DD)** formatına dönüştüren "Güvenli Kapı" görevini görür.
+MHM Rentiva'da tarihler farklı formatlarda (UI, API, DatePicker) gelebilir. `SecurityHelper::validate_date` metodu, tüm bu girdileri standart **ISO (YYYY-MM-DD)** formatına dönüştüren "Güvenli Kapı" görevini görür.
 
 ---
 

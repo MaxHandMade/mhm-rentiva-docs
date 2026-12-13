@@ -1,12 +1,12 @@
 ---
 slug: rentiva-pro-v6.3.0-release
-title: "Rentiva Pro 6.3.0 — Bayi IBAN'ları ve belgeleri şifreli saklanıyor, mesajlar konuşma olarak yeniden kuruldu, bayi ayarları tek yerde"
+title: "MHM Rentiva Pro 6.3.0 — Bayi IBAN'ları ve belgeleri şifreli saklanıyor, mesajlar konuşma olarak yeniden kuruldu, bayi ayarları tek yerde"
 authors: [maxhandmade]
 tags: [release, rentiva, pro, vendor, security, messages, admin]
 date: 2026-10-11T06:30
 ---
 
-6.3.0 bayilerin teslim ettiklerini koruyor: IBAN'lar, kimlik belgeleri ve araç belgeleri şifreleniyor ve medya kütüphanesinin dışında tutuluyor. Mesajlar konuşma olarak yeniden kuruldu; Bayi Yönetimi bir bayi ayrıntı sayfası ve bütün bayi ayarları için tek bir yer kazandı. **Önce MHM Rentiva'yı (Lite) 6.2.0'a, sonra Pro'yu güncelleyin.** Rentiva Pro 6.1.0 ve öncesi Rentiva 6.2.0 ile birlikte bayi panelinde hatayla duruyor; iki güncellemeyi art arda yapın.
+6.3.0 bayilerin teslim ettiklerini koruyor: IBAN'lar, kimlik belgeleri ve araç belgeleri şifreleniyor ve medya kütüphanesinin dışında tutuluyor. Mesajlar konuşma olarak yeniden kuruldu; Bayi Yönetimi bir bayi ayrıntı sayfası ve bütün bayi ayarları için tek bir yer kazandı. **Önce MHM Rentiva'yı (Lite) 6.2.0'a, sonra Pro'yu güncelleyin.** MHM Rentiva Pro 6.1.0 ve öncesi MHM Rentiva 6.2.0 ile birlikte bayi panelinde hatayla duruyor; iki güncellemeyi art arda yapın.
 
 <!--truncate-->
 
@@ -31,7 +31,7 @@ Bir konuşma, bir ilk mesaj ve onun yanıtlarından oluşuyor. Yeni bir yönetic
 - **Bir bayi ayrıntı sayfası:** rakamlar, iletişim (şehir düzenlenebilir), denetlenen IBAN gösterimiyle ödeme ve vergi bilgileri, onaylanmış başvuru ve belgeleri, güvenilirlik ve rozet, geçerli komisyon ve kaynağı, bayinin araçlarındaki rezervasyonlar ve yorumlar, askıya alma / yeniden etkinleştirme.
 - **Bayi Yönetimi Aktif Bayiler ile açılıyor**; her bayi için e-posta, şehir, araç sayısı, geçerli komisyon ve puan, bir sayaç şeridi ve bir "Şehre göre gelir" kartı var. Onaylama, reddetme, IBAN ve askıya alma işlemleri tarayıcı açılır penceresi yerine sayfa içinde onay istiyor. Üç belgesi eklenmemiş bir başvuru reddediliyor.
 - **Bütün bayi ayarları Eklenti Ayarları > Bayi Pazaryeri altına taşındı**; Bayi Yönetimi'nin Ayarlar sekmesi kalktı. Yeni "Yeni bayi başvurularını kabul et" anahtarı varsayılan olarak açık. İlan ücreti ayarları artık gerçekten kaydediliyor. Sekiz ayrı bayi seçeneği güncellemede oraya taşınıyor.
-- Rentiva'nın **Müşteriler** ekranında bayiler "Bayi" ya da "Askıdaki bayi" rozeti taşıyor; **Rezervasyonlar** ekranına Bayi süzgeci ve sütunu eklendi.
+- MHM Rentiva'nın **Müşteriler** ekranında bayiler "Bayi" ya da "Askıdaki bayi" rozeti taşıyor; **Rezervasyonlar** ekranına Bayi süzgeci ve sütunu eklendi.
 
 ## Düzeltmeler
 
@@ -47,4 +47,4 @@ Kaldırılanlar: `mhmrentiva_message_read` eylemi, `mhmrentiva_account_vendor_pa
 
 ---
 
-**Nereden alınır.** Pro 6.3.0, GitHub'da `v6.3.0` olarak yayınlandı ve wpalemi.com üzerindeki Rentiva Pro indirmesiyle sunuluyor. Önce [Rentiva'yı 6.2.0'a](/blog/rentiva-v6.2.0-release) güncelleyin. Tam sürüm notu eklentiyle birlikte iki dilde geliyor.
+**Nereden alınır.** Pro 6.3.0, GitHub'da `v6.3.0` olarak yayınlandı ve wpalemi.com üzerindeki MHM Rentiva Pro indirmesiyle sunuluyor. Önce [MHM Rentiva'yı 6.2.0'a](/blog/rentiva-v6.2.0-release) güncelleyin. Tam sürüm notu eklentiyle birlikte iki dilde geliyor.

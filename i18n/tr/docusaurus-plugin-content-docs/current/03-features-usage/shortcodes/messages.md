@@ -23,7 +23,7 @@ Bu sayfa, Account messages modülünü anlatır: giriş yapmış bir müşterini
 - Özellikler
 - Geliştirici Notları
 
-Account messages modülü, müşteriye sorduğu bayilerle ve site yönetimiyle olan yazışmalarını gösterir. Yöneticiler aynı yazışmaları **Rentiva > Mesajlar** altında okur; bkz. [Mesajlaşma Sistemi](../messages.md).
+Account messages modülü, müşteriye sorduğu bayilerle ve site yönetimiyle olan yazışmalarını gösterir. Yöneticiler aynı yazışmaları **MHM Rentiva > Mesajlar** altında okur; bkz. [Mesajlaşma Sistemi](../messages.md).
 
 ## Kullanım
 
@@ -49,7 +49,7 @@ Aşağıdaki parametreler kısa kod içerisinde kullanılabilir:
 | `show_thread_preview` | `0` | `1`, her konunun altında son mesajın ilk sözcüklerini gösterir. |
 | `class` | `(boş)` | Modüle kendi CSS sınıfınızı ekler. |
 
-**Gezinmeyi gizle** seçeneği artık düzenleyicilerde sunulmuyor. WooCommerce etkinken (Rentiva onu gerektirir) hiçbir zaman etkisi olmadı; bu yüzden hâlâ taşıyan sayfalar aynı görünür.
+**Gezinmeyi gizle** seçeneği artık düzenleyicilerde sunulmuyor. WooCommerce etkinken (MHM Rentiva onu gerektirir) hiçbir zaman etkisi olmadı; bu yüzden hâlâ taşıyan sayfalar aynı görünür.
 
 ## Müşterinin gördükleri
 

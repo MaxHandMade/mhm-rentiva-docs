@@ -19,7 +19,7 @@ El sistema gestiona los pagos a través de dos canales principales:
 ### 1. Pagos en la parte pública (cliente)
 Todas las transacciones de alquiler que realizan los clientes en tu web pasan por el carrito de **WooCommerce**.
 - **Proceso:** El cliente selecciona un vehículo > fija las fechas > hace clic en «Alquilar ahora» > el producto se añade al carrito > introduce los datos de la tarjeta en la página de pago.
-- **Nota importante:** Cuando el cliente completa el pago, el pedido de WooCommerce pasa a «En proceso» o «Completado»; en consecuencia, la reserva de Rentiva se establece automáticamente como «Confirmado».
+- **Nota importante:** Cuando el cliente completa el pago, el pedido de WooCommerce pasa a «En proceso» o «Completado»; en consecuencia, la reserva de MHM Rentiva se establece automáticamente como «Confirmado».
 - **Invitados:** Un visitante que no ha iniciado sesión puede reservar sin cuenta. El formulario de reserva no pide nada adicional; el nombre, el correo electrónico y el teléfono de los datos de facturación de la página de pago se guardan en la reserva.
 
 ### 2. Aspecto del carrito y de la página de pago
@@ -36,11 +36,11 @@ Cuando el carrito tiene un alquiler junto con otros productos, las opciones de p
 
 ### 3. Página de carrito clásica
 
-Cuando el carrito contiene un alquiler, Rentiva muestra las páginas de carrito y de pago **clásicas** de WooCommerce aunque tus páginas usen el bloque Carrito o Finalizar compra, para que se muestren los pasos de la reserva, el anticipo y el importe restante. Un carrito que solo contiene productos de la tienda mantiene el bloque Carrito, y un pedido sin reserva sigue usando el bloque Finalizar compra.
+Cuando el carrito contiene un alquiler, MHM Rentiva muestra las páginas de carrito y de pago **clásicas** de WooCommerce aunque tus páginas usen el bloque Carrito o Finalizar compra, para que se muestren los pasos de la reserva, el anticipo y el importe restante. Un carrito que solo contiene productos de la tienda mantiene el bloque Carrito, y un pedido sin reserva sigue usando el bloque Finalizar compra.
 
 - **Ajuste:** MHM Rentiva > Ajustes > pestaña Pago > **Página de carrito clásica** (activado por defecto). Desactívalo solo si has personalizado el propio bloque Carrito.
 - El carrito clásico se mantiene hasta que se vacía ese carrito.
-- Si tu página de carrito o de pago usa un bloque, un administrador ve un aviso en las pantallas de Rentiva y en la página Plugins que lo explica. Haz clic en **Entendido, no volver a mostrar esto** para ocultarlo; la elección se guarda por administrador.
+- Si tu página de carrito o de pago usa un bloque, un administrador ve un aviso en las pantallas de MHM Rentiva y en la página Plugins que lo explica. Haz clic en **Entendido, no volver a mostrar esto** para ocultarlo; la elección se guarda por administrador.
 - Con el ajuste desactivado, el bloque Finalizar compra puede seguir mostrando todos los métodos de pago para un alquiler, pero un método que no está permitido para alquileres (ver más abajo) se rechaza al elegirlo.
 
 ### 4. El contra reembolso no se ofrece para alquileres
@@ -95,7 +95,7 @@ En una reserva con anticipo, **Pago restante** determina cómo se cobra el resto
 
 | Opción | Qué ocurre |
 | :--- | :--- |
-| **En la recogida** (por defecto) | El cliente paga el importe restante cuando se le entrega el vehículo. Así es como Rentiva ha funcionado siempre. |
+| **En la recogida** (por defecto) | El cliente paga el importe restante cuando se le entrega el vehículo. Así es como MHM Rentiva ha funcionado siempre. |
 | **En línea, antes de que termine el periodo de cancelación gratuita** | El cliente paga el importe restante a través de tu web, mediante un enlace de pago, antes de que termine la cancelación gratuita. Si no lo ha pagado para entonces, la reserva se cancela y el anticipo no se reembolsa. |
 
 El periodo de cancelación gratuita es el **Plazo de cancelación (horas)** de la misma sección. El plazo de pago vence ese número de horas antes de la recogida.
@@ -135,7 +135,7 @@ En la pantalla de edición de la reserva, en la caja **Gestión de pagos**:
 - **Cancelar sin reembolso** aparece cuando el plazo del cliente ha vencido y el importe restante sigue sin pagar. Introduce el motivo (es obligatorio y se guarda en el historial de la reserva) y confirma. Al cliente no se le reembolsa nada y recibe el mismo correo que en la cancelación automática.
 - **Marcar como pagado**, **Procesar importe restante** y la subida del comprobante por parte del cliente no se ofrecen en estas reservas, porque todos los pagos pasan por un pedido de WooCommerce. Tampoco se ofrece aprobar un justificante de transferencia bancaria.
 
-Rentiva también muestra avisos en su lista de reservas y en el escritorio para los casos que requieren tu atención: una deuda sin pagar después de entregar el vehículo, una retención que venció sin pago, un pago que llegó después de la cancelación, una transferencia bancaria todavía pendiente después del plazo y una reserva introducida a mano que nadie ha pagado. Cada aviso enlaza a las reservas correspondientes.
+MHM Rentiva también muestra avisos en su lista de reservas y en el escritorio para los casos que requieren tu atención: una deuda sin pagar después de entregar el vehículo, una retención que venció sin pago, un pago que llegó después de la cancelación, una transferencia bancaria todavía pendiente después del plazo y una reserva introducida a mano que nadie ha pagado. Cada aviso enlaza a las reservas correspondientes.
 
 ### Qué ocurre al vencer el plazo
 
@@ -156,8 +156,8 @@ Una reserva cuyo importe restante se paga en línea se paga sola:
 
 Cuatro correos para el cliente forman parte de este flujo. Cada uno tiene su propio interruptor **Activado** en **MHM Rentiva > Ajustes > Plantillas de aviso** (su texto no se edita ahí): **Recordatorio del pago restante (cliente)**, **Cancelada: pago restante no recibido (cliente)**, **Reserva modificada: pago restante (cliente)** y **Pago recibido después de la cancelación (cliente)**. El correo del enlace de pago, **Enlace de pago del importe restante (cliente)**, se envía cuando pulsas **Enviar enlace de pago**. Consulta [Plantillas de aviso](./notification-templates.md).
 
-:::info Rentiva Pro
-Con Rentiva Pro 6.7.0, el vehículo de un vendedor siempre cobra el importe restante en línea, diga lo que diga este ajuste. Consulta las páginas de vendedores para ver qué ven los vendedores y sus clientes.
+:::info MHM Rentiva Pro
+Con MHM Rentiva Pro 6.7.0, el vehículo de un vendedor siempre cobra el importe restante en línea, diga lo que diga este ajuste. Consulta las páginas de vendedores para ver qué ven los vendedores y sus clientes.
 :::
 
 ---
@@ -168,7 +168,7 @@ Con Rentiva Pro 6.7.0, el vehículo de un vendedor siempre cobra el importe rest
 - **Una transferencia reservada demasiado tarde para un anticipo** (Pro): cuando el importe restante del vehículo se paga en línea, una transferencia cuyo inicio está a menos de las horas de cancelación gratuita más 24 horas se paga por completo, igual que un alquiler. Esto incluye el vehículo de un vendedor, que siempre cobra el importe restante en línea.
 - **Mover una reserva a otro vehículo** mientras el pago de su anticipo sigue en curso (por ejemplo, una transferencia bancaria en espera) conserva las condiciones de pago de la reserva, y el importe restante no se pierde. Un cambio entre tus propios vehículos y vehículos de vendedores espera hasta que el pago se completa o su pedido se cancela.
 - **Un pedido de pago restante solo salda el saldo con dinero nuevo.** Un pago a través del enlace actual de la reserva, por el importe total adeudado, salda el saldo. Un enlace caducado, o un pedido que se vuelve a pagar después de un pago anterior, deja el saldo como está y muestra una advertencia en la reserva hasta que haces clic en **Lo he comprobado**.
-- **Tiendas que introducen los precios sin impuestos:** cuando se recalcula el precio de una reserva después de pagar su anticipo, el importe restante tiene en cuenta el impuesto del anticipo, y los reembolsos se cuentan sin su impuesto cuando Rentiva calcula cuánto dinero ha conservado.
+- **Tiendas que introducen los precios sin impuestos:** cuando se recalcula el precio de una reserva después de pagar su anticipo, el importe restante tiene en cuenta el impuesto del anticipo, y los reembolsos se cuentan sin su impuesto cuando MHM Rentiva calcula cuánto dinero ha conservado.
 - **Una transferencia en el carrito** muestra su ruta y la hora de recogida, y ninguna fecha de devolución.
 - **La página de agradecimiento de un alquiler cancelado o reembolsado** ya no dice que se ha recibido la reserva ni muestra los datos bancarios para pagarla.
 
@@ -176,7 +176,7 @@ Con Rentiva Pro 6.7.0, el vehículo de un vendedor siempre cobra el importe rest
 
 ## 🛠️ Métodos de pago compatibles
 
-Todos los plugins compatibles con WooCommerce funcionan con Rentiva. Los más utilizados:
+Todos los plugins compatibles con WooCommerce funcionan con MHM Rentiva. Los más utilizados:
 - **Globales:** Stripe, PayPal, Square.
 - **Locales (Turquía):** iyzico, PayTR, Param.
 

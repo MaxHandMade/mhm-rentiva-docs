@@ -14,7 +14,7 @@ Tam ayrım için: [Sürümler — Lite ve Pro farkı](/docs/). Pro'yu edinmek i�
 :::
 
 :::info Amaç
-Bu sayfa, Rentiva'nın asenkron çalışan transfer modülü ve dış dünyaya açık Webhook uç noktalarının (Endpoint) test süreçlerini dökümante eder.
+Bu sayfa, MHM Rentiva'nın asenkron çalışan transfer modülü ve dış dünyaya açık Webhook uç noktalarının (Endpoint) test süreçlerini dökümante eder.
 :::
 
 # 🛰️ Transfer & Webhook Test Modeli

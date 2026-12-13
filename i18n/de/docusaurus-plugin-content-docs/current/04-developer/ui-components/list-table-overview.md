@@ -8,12 +8,12 @@ sidebar_position: 4
 ![Version](https://img.shields.io/github/v/release/MaxHandMade/mhm-rentiva?style=flat-square&label=version&color=blue) ![Docs](https://img.shields.io/badge/docs-premium_standard-0f766e?style=flat-square) ![Updated](https://img.shields.io/github/release-date/MaxHandMade/mhm-rentiva?style=flat-square&label=last%20updated&color=orange)
 
 :::info Zweck
-Diese Seite beschreibt die Klasse `AbstractListTable` – die Grundlage aller Tabellen im Rentiva-Adminbereich – sowie die Standards für Datenlisten, die sie durchsetzt.
+Diese Seite beschreibt die Klasse `AbstractListTable` – die Grundlage aller Tabellen im MHM Rentiva-Adminbereich – sowie die Standards für Datenlisten, die sie durchsetzt.
 :::
 
 # 📋 Standards für Listentabellen
 
-Rentiva verwendet eine **abstrakte** Schicht, die die in WordPress integrierte Klasse `WP_List_Table` modernisiert und doppelten Code vermeidet.
+MHM Rentiva verwendet eine **abstrakte** Schicht, die die in WordPress integrierte Klasse `WP_List_Table` modernisiert und doppelten Code vermeidet.
 
 ---
 

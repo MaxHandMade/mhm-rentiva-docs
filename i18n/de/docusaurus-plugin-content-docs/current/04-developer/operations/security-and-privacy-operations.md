@@ -14,12 +14,12 @@ Die vollständige Aufteilung findest du unter [Editionen – Lite vs. Pro](/docs
 :::
 
 :::info Zweck
-Diese Anleitung behandelt den Datenschutz in der Rentiva-Infrastruktur, die DSGVO-/KVKK-Konformität und die Prozesse zur Reaktion auf Sicherheitsvorfälle.
+Diese Anleitung behandelt den Datenschutz in der MHM Rentiva-Infrastruktur, die DSGVO-/KVKK-Konformität und die Prozesse zur Reaktion auf Sicherheitsvorfälle.
 :::
 
 # 🔒 Sicherheits- und Datenschutzbetrieb
 
-Rentiva arbeitet nach dem Prinzip „Security by Design“ und behält die strikte Kontrolle über Daten vom Moment ihrer Erhebung bis zu ihrer Vernichtung.
+MHM Rentiva arbeitet nach dem Prinzip „Security by Design“ und behält die strikte Kontrolle über Daten vom Moment ihrer Erhebung bis zu ihrer Vernichtung.
 
 ---
 

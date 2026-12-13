@@ -14,7 +14,7 @@ Lite edition on WordPress.org and requires Pro installed alongside Lite plus a v
 See [Editions — Lite vs Pro](/docs/) for the full split, or get Pro at [wpalemi.com/rentiva](https://wpalemi.com/rentiva/).
 :::
 
-The Message Settings tab is where you configure the internal chat system between customers and staff, notification preferences, and workflow categories. Access it via **Rentiva > Settings > Message Settings**. The **Rentiva > Messages** screen also has a **Message settings** link; its page has the tabs **Email**, **Categories**, **Statuses** and **Customer questions**, and saves to the same settings.
+The Message Settings tab is where you configure the internal chat system between customers and staff, notification preferences, and workflow categories. Access it via **MHM Rentiva > Settings > Message Settings**. The **MHM Rentiva > Messages** screen also has a **Message settings** link; its page has the tabs **Email**, **Categories**, **Statuses** and **Customer questions**, and saves to the same settings.
 
 :::important Pro Feature
 The messaging system is available as part of the Premium package. Your license must support this feature for the settings to be active.
@@ -55,14 +55,14 @@ Used to track the lifecycle of messages:
 - *The three states are fixed; you can rename how each is displayed. Urgency is set with the message priority (Normal, High, Urgent), not with a status.*
 
 :::note Contact form messages
-Messages sent through the website's contact form are a separate list (**Rentiva > Contact Messages**) with their own spam protection; see [Contact form](../03-features-usage/shortcodes/contact.md).
+Messages sent through the website's contact form are a separate list (**MHM Rentiva > Contact Messages**) with their own spam protection; see [Contact form](../03-features-usage/shortcodes/contact.md).
 :::
 
 ---
 
 ## Customer questions {#customer-questions}
 
-This setting decides who receives a customer's question about a vendor's vehicle or profile. It is on the **Customer questions** tab of **Rentiva > Messages > Message settings**.
+This setting decides who receives a customer's question about a vendor's vehicle or profile. It is on the **Customer questions** tab of **MHM Rentiva > Messages > Message settings**.
 
 - **To the vehicle's vendor** (default): the question goes to that vendor; you see every conversation and can write in it. Questions about the site's own vehicles and general questions still come to you.
 - **To the site management:** every question comes to you. Conversations already open with a vendor go on.

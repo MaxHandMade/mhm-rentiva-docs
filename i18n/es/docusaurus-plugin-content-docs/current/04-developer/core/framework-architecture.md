@@ -19,7 +19,7 @@ MHM Rentiva no es solo un plugin de alquiler de vehículos; es un **framework de
 
 Lite no tiene capa de licencias. La antigua clase `MHMRentiva\Admin\Licensing\Mode` se eliminó de Lite en la versión 5.2.0 y, con ella, todos los límites de capacidad: Lite **no tiene límites de vehículos, reservas, clientes, galería ni servicios adicionales**.
 
-Las licencias solo existen en el complemento Rentiva Pro. Pro comprueba su propia condición de acceso, `MHMRentiva\Pro\Edition`, antes de registrar cada uno de sus módulos.
+Las licencias solo existen en el complemento MHM Rentiva Pro. Pro comprueba su propia condición de acceso, `MHMRentiva\Pro\Edition`, antes de registrar cada uno de sus módulos.
 
 ### 📊 Funciones de la licencia Pro
 | Módulo Pro | Condición de acceso |

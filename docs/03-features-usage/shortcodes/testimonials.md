@@ -16,7 +16,7 @@ This page describes the Testimonials module as a standard reference, covering bo
 - Features
 - Developer Notes
 
-The Testimonials module is designed to manage and present **support** reviews to visitors on the Rentiva platform.
+The Testimonials module is designed to manage and present **support** reviews to visitors on the MHM Rentiva platform.
 
 ## Usage
 

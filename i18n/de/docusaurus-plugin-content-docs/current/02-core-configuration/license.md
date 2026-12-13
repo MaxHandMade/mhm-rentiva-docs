@@ -8,7 +8,7 @@ slug: /core-configuration/license
 
 ![Version](https://img.shields.io/github/v/release/MaxHandMade/mhm-rentiva?style=flat-square&label=version&color=blue) ![Docs](https://img.shields.io/badge/docs-premium_standard-0f766e?style=flat-square) ![Updated](https://img.shields.io/github/release-date/MaxHandMade/mhm-rentiva?style=flat-square&label=last%20updated&color=orange)
 
-MHM Rentiva (Lite) ist kostenlos und benötigt keinen Lizenzschlüssel. **Rentiva Pro** ist ein separates Add-on-Plugin, und seine Funktionen (VIP-Transfer, Nachrichten, erweiterte Berichte, der Anbieter-Marktplatz und mehr) benötigen einen gültigen Lizenzschlüssel. Wenn Pro installiert ist, verwaltest du deinen Schlüssel über das Menü **MHM Rentiva > Lizenz**.
+MHM Rentiva (Lite) ist kostenlos und benötigt keinen Lizenzschlüssel. **MHM Rentiva Pro** ist ein separates Add-on-Plugin, und seine Funktionen (VIP-Transfer, Nachrichten, erweiterte Berichte, der Anbieter-Marktplatz und mehr) benötigen einen gültigen Lizenzschlüssel. Wenn Pro installiert ist, verwaltest du deinen Schlüssel über das Menü **MHM Rentiva > Lizenz**.
 
 ---
 
@@ -30,7 +30,7 @@ Wenn du einen Schlüssel aktivierst, fragt der Lizenzserver bei deiner Website n
 
 ## 🟢 Lizenzstatus & Aktivierung
 
-**Rentiva > Lizenz** ist ein einziger Bildschirm, der immer den Zustand deiner Lizenz anzeigt – von der ersten Aktivierung bis zu einem abgelaufenen Schlüssel. Der vollständige Schlüssel wird nie ausgegeben: Er wird maskiert angezeigt und nach der Aktivierung nicht mehr vollständig dargestellt.
+**MHM Rentiva > Lizenz** ist ein einziger Bildschirm, der immer den Zustand deiner Lizenz anzeigt – von der ersten Aktivierung bis zu einem abgelaufenen Schlüssel. Der vollständige Schlüssel wird nie ausgegeben: Er wird maskiert angezeigt und nach der Aktivierung nicht mehr vollständig dargestellt.
 
 Der Bildschirm zeigt einen dieser Zustände:
 
@@ -68,7 +68,7 @@ Lite hat **keine Obergrenzen für Fahrzeuge, Buchungen, Kunden oder Zusatzleistu
 
 ## ⏰ Verlängerungserinnerung und Verbindungsprobleme (Pro)
 
-- **Verlängerungserinnerung:** In den letzten 14 Tagen vor Ablauf der Lizenz nennt ein Hinweis das **Ablaufdatum** und enthält einen Button **Lizenz verwalten**, der die Lizenzseite öffnet. Er wird nur auf den Rentiva-Bildschirmen, unter **Plugins** und im WordPress-Dashboard angezeigt, nicht auf jeder Admin-Seite. **In 3 Tagen erinnern** blendet ihn für dich drei Tage lang aus; der Button wird nur angeboten, solange noch mindestens vier Tage übrig sind, und am letzten Tag wird die Erinnerung immer angezeigt.
+- **Verlängerungserinnerung:** In den letzten 14 Tagen vor Ablauf der Lizenz nennt ein Hinweis das **Ablaufdatum** und enthält einen Button **Lizenz verwalten**, der die Lizenzseite öffnet. Er wird nur auf den MHM Rentiva-Bildschirmen, unter **Plugins** und im WordPress-Dashboard angezeigt, nicht auf jeder Admin-Seite. **In 3 Tagen erinnern** blendet ihn für dich drei Tage lang aus; der Button wird nur angeboten, solange noch mindestens vier Tage übrig sind, und am letzten Tag wird die Erinnerung immer angezeigt.
 - **Probleme mit dem Lizenzserver:** Wenn der Lizenzserver nicht erreichbar ist, mit einem vorübergehenden Fehler (HTTP 5xx) oder einer Ratenbegrenzung (HTTP 429) antwortet oder die Antwort nicht vom Server selbst stammt (zum Beispiel eine Captive-Portal-Seite), schaltet sich Pro nicht ab: Es funktioniert bis zu **sieben Tage** nach der letzten erfolgreichen Lizenzprüfung weiter und zeigt einen Hinweis **Verbindungswarnung** an.
 - **Länger als sieben Tage:** Wenn die Lizenz auch nach sieben Tagen nicht verifiziert werden kann, **pausiert** Pro seine Funktionen und zeigt einen Hinweis mit einem Button **Jetzt prüfen**; der Lizenzbildschirm zeigt an, dass der Server seit 7 Tagen nicht erreicht wurde. Die Aktivierung bleibt erhalten: Die Funktionen kehren bei der nächsten erfolgreichen Prüfung von selbst zurück (die geplante Prüfung läuft alle sechs Stunden; **Jetzt prüfen** prüft sofort), sodass du nicht erneut aktivieren musst.
 - **Eine echte Ablehnung:** Jede Ablehnung durch den Lizenzserver (zum Beispiel eine ungültige, widerrufene oder unbekannte Lizenz) deaktiviert Pro weiterhin.
@@ -84,7 +84,7 @@ Wenn die Lizenz länger als sieben Tage nicht verifiziert werden kann, pausiert 
 ---
 
 ### Zusammenfassung des Abschnitts
-- Lite funktioniert ohne Lizenz und hat keine Obergrenzen; ein Lizenzschlüssel schaltet nur die Module von Rentiva Pro frei.
+- Lite funktioniert ohne Lizenz und hat keine Obergrenzen; ein Lizenzschlüssel schaltet nur die Module von MHM Rentiva Pro frei.
 - Deine Lizenz wird in einem Schritt über das Menü **MHM Rentiva > Lizenz** aktiviert oder deaktiviert.
 - Eine gültige Lizenz ist überall erforderlich, auch auf lokalen und Staging-Websites – seit 5.0.0 gibt es keine Umgebung, die Pro ohne Lizenz freischaltet.
 - Bevor du eine Domain umziehst, gib die alte Lizenz immer mit dem Button **Deaktivieren** frei.

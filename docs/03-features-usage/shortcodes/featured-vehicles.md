@@ -16,7 +16,7 @@ This page describes the Featured Vehicles module as a standard reference, coveri
 - Features
 - Developer Notes
 
-The Featured Vehicles module is designed to manage and present **vehicle** listings to visitors on the Rentiva platform.
+The Featured Vehicles module is designed to manage and present **vehicle** listings to visitors on the MHM Rentiva platform.
 
 ## Usage
 

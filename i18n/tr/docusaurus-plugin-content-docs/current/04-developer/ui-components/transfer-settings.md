@@ -19,7 +19,7 @@ Bu sayfa, transfer modülünün global davranışını (ödeme kuralları, kapor
 
 # ⚙️ Transfer Settings
 
-`TransferSettings`, transfer operasyonlarının finansal ve yapısal kurallarını belirleyen merkezi sınıftır. Rentiva'nın modern `SettingsHelper` ve `SettingsCore` mimarisine tam entegre çalışır.
+`TransferSettings`, transfer operasyonlarının finansal ve yapısal kurallarını belirleyen merkezi sınıftır. MHM Rentiva'nın modern `SettingsHelper` ve `SettingsCore` mimarisine tam entegre çalışır.
 
 ---
 
@@ -83,7 +83,7 @@ Kodun diğer kısımlarından bu ayarlara güvenli erişim için statik metodlar
 
 ## Bölüm Sonu Özeti
 - Transfer modülünün tüm global kuralları bu sınıf tarafından yönetilir.
-- Ayarlar Rentiva'nın genel ayar sayfasında entegre bir bölüm olarak sunulur.
+- Ayarlar MHM Rentiva'nın genel ayar sayfasında entegre bir bölüm olarak sunulur.
 - Ödeme kuralları doğrudan `TransferBookingHandler` tarafından referans alınır.
 
 ## Değişiklik Günlüğü

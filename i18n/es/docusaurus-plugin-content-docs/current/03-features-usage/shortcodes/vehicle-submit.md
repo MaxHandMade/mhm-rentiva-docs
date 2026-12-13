@@ -16,7 +16,7 @@ Esta página describe el módulo de envío de vehículos por vendedores como ref
 - Características
 - Notas para desarrolladores
 
-El módulo de envío de vehículos por vendedores está diseñado para gestionar y presentar a los visitantes los procesos de envío de vehículos de los **vendedores** en la plataforma Rentiva.
+El módulo de envío de vehículos por vendedores está diseñado para gestionar y presentar a los visitantes los procesos de envío de vehículos de los **vendedores** en la plataforma MHM Rentiva.
 
 ## Uso
 

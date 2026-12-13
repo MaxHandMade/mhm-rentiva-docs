@@ -1,12 +1,12 @@
 ---
 slug: rentiva-pro-v6.3.0-release
-title: "Rentiva Pro 6.3.0 — Vendor IBANs and documents encrypted at rest, messages rebuilt as conversations, and every vendor setting in one place"
+title: "MHM Rentiva Pro 6.3.0 — Vendor IBANs and documents encrypted at rest, messages rebuilt as conversations, and every vendor setting in one place"
 authors: [maxhandmade]
 tags: [release, rentiva, pro, vendor, security, messages, admin]
 date: 2026-10-11T06:30
 ---
 
-6.3.0 protects what vendors hand over: IBANs, identity documents and vehicle documents are encrypted and kept out of the media library. Messages are rebuilt as conversations, and Vendor Management gets a vendor detail page and one home for every vendor setting. **Update MHM Rentiva (Lite) to 6.2.0 first, then Pro.** Rentiva Pro 6.1.0 or older stops with an error on the vendor panel beside Rentiva 6.2.0, so do the two updates back to back.
+6.3.0 protects what vendors hand over: IBANs, identity documents and vehicle documents are encrypted and kept out of the media library. Messages are rebuilt as conversations, and Vendor Management gets a vendor detail page and one home for every vendor setting. **Update MHM Rentiva (Lite) to 6.2.0 first, then Pro.** MHM Rentiva Pro 6.1.0 or older stops with an error on the vendor panel beside MHM Rentiva 6.2.0, so do the two updates back to back.
 
 <!--truncate-->
 
@@ -31,7 +31,7 @@ A conversation is one first message plus its replies. There is a new admin inbox
 - **A vendor detail page:** figures, contact (city editable), payment and tax with the audited IBAN reveal, the approved application and its documents, reliability and badge, the effective commission and where it comes from, bookings and reviews on the vendor's vehicles, and suspend / reactivate.
 - **Vendor Management opens on Active Vendors**, with e-mail, city, vehicle count, effective commission and rating per vendor, a counters strip, and a "Revenue by city" card. Approve, reject, IBAN and suspend actions confirm inside the page instead of a browser pop-up. An application is refused unless its three documents are attached.
 - **Every vendor setting moves to Plugin Settings > Vendor Marketplace**, and Vendor Management loses its Settings tab. A new "Accept new vendor applications" switch is on by default. The listing-fee settings are now actually saved. The eight loose vendor options move there on update.
-- On Rentiva's **Customers** screen, vendors carry a "Vendor" or "Suspended vendor" badge, and the **Bookings** screen gains a Vendor filter and column.
+- On MHM Rentiva's **Customers** screen, vendors carry a "Vendor" or "Suspended vendor" badge, and the **Bookings** screen gains a Vendor filter and column.
 
 ## Fixes
 
@@ -47,4 +47,4 @@ Removed: the `mhmrentiva_message_read` action, the `mhmrentiva_account_vendor_pa
 
 ---
 
-**Where to get it.** Pro 6.3.0 is published on GitHub as `v6.3.0` and served through the Rentiva Pro download on wpalemi.com. Update [Rentiva to 6.2.0](/blog/rentiva-v6.2.0-release) first. The full changelog ships with the plugin in both languages.
+**Where to get it.** Pro 6.3.0 is published on GitHub as `v6.3.0` and served through the MHM Rentiva Pro download on wpalemi.com. Update [MHM Rentiva to 6.2.0](/blog/rentiva-v6.2.0-release) first. The full changelog ships with the plugin in both languages.

@@ -1,12 +1,12 @@
 ---
 slug: rentiva-pro-v6.5.0-release
-title: "Rentiva Pro 6.5.0: comisión abonada al vendedor correcto, solicitudes de privacidad por correo electrónico, acuerdo de vendedor funcional e informes en la zona horaria del sitio"
+title: "MHM Rentiva Pro 6.5.0: comisión abonada al vendedor correcto, solicitudes de privacidad por correo electrónico, acuerdo de vendedor funcional e informes en la zona horaria del sitio"
 authors: [maxhandmade]
 tags: [release, rentiva, pro, vendor, privacy, security]
 date: 2026-11-18T22:30
 ---
 
-La 6.5.0 corrige cómo se gestionan el dinero de los vendedores, las cancelaciones y los datos personales. La comisión ahora va al vendedor propietario del vehículo reservado; antes, podía ir al cliente que hizo la reserva. Un reembolso solo revierte una comisión que realmente se haya abonado. Los mensajes, los datos de vendedores y los registros de consentimiento aparecen ahora en las herramientas de privacidad de WordPress, y los botones "Solicitar exportación de datos" y "Solicitar borrado de datos" de Mi cuenta inician una solicitud de privacidad que se confirma por correo electrónico. Activar "Exigir acuerdo de vendedor" ahora siempre muestra un acuerdo, con una plantilla inicial cuando el texto está vacío. Los informes y las analíticas de vendedores siguen la zona horaria del sitio. **Pro 6.5.0 requiere WordPress 7.0 o posterior y Rentiva (Lite) 6.4.0 o posterior: actualiza primero Lite y después Pro.**
+La 6.5.0 corrige cómo se gestionan el dinero de los vendedores, las cancelaciones y los datos personales. La comisión ahora va al vendedor propietario del vehículo reservado; antes, podía ir al cliente que hizo la reserva. Un reembolso solo revierte una comisión que realmente se haya abonado. Los mensajes, los datos de vendedores y los registros de consentimiento aparecen ahora en las herramientas de privacidad de WordPress, y los botones "Solicitar exportación de datos" y "Solicitar borrado de datos" de Mi cuenta inician una solicitud de privacidad que se confirma por correo electrónico. Activar "Exigir acuerdo de vendedor" ahora siempre muestra un acuerdo, con una plantilla inicial cuando el texto está vacío. Los informes y las analíticas de vendedores siguen la zona horaria del sitio. **Pro 6.5.0 requiere WordPress 7.0 o posterior y MHM Rentiva (Lite) 6.4.0 o posterior: actualiza primero Lite y después Pro.**
 
 <!--truncate-->
 
@@ -50,12 +50,12 @@ Las fechas de reserva en los informes de Clientes y de Reservas y en la exportac
 - **Pantalla de edición del vehículo.** Muestra las cajas de Pro en el orden del nuevo diseño, después de las cajas laterales de Lite (salvo que hayas ordenado tú las cajas), cada una con una etiqueta "Pro". La caja Ciclo de vida muestra el estado como una píldora de color con un aviso cuando quedan 10 días o menos, y sus colores se leen bien sobre fondo blanco. Las cajas Documentos y Transferencia usan los mismos estilos, y "solo alquiler" oculta los campos de transferencia de inmediato en lugar de deslizarlos.
 - **La tarjeta de un vehículo solo de transferencia** ya no tiene botón de comparar, así que la comparación solo incluye vehículos que se pueden alquilar.
 - **Compatible con Lite 6.4.0.** Pro funciona con el formulario de reserva, Mi cuenta, la comparación, el calendario, el contacto y las reseñas rediseñados de Lite 6.4.0. La ventana de servicios adicionales de transferencia muestra el símbolo de la moneda del sitio por sí solo, y la página de reservas del vendedor carga sus propios estilos. Cambiar ubicaciones o ejecutar una importación de transferencias actualiza la lista de ubicaciones en caché.
-- **Recordatorio de licencia.** En los últimos 14 días indica la fecha de caducidad, enlaza a la página de la licencia y ofrece "Recordármelo dentro de 3 días"; se muestra en las pantallas de Rentiva, en Plugins y en el escritorio de WordPress en lugar de en todas las páginas de administración.
+- **Recordatorio de licencia.** En los últimos 14 días indica la fecha de caducidad, enlaza a la página de la licencia y ofrece "Recordármelo dentro de 3 días"; se muestra en las pantallas de MHM Rentiva, en Plugins y en el escritorio de WordPress en lugar de en todas las páginas de administración.
 - **Turco:** "Detalles" es "Ayrıntı" en todas partes, como en Lite, el encabezado del panel de filtros del directorio de vendedores es "Filtre" y el botón de aplicar del libro de cuentas del vendedor es "Filtrele".
 
 ## Qué comprobar después de actualizar
 
-- **Orden de actualización:** primero Rentiva (Lite) 6.4.0 y después Pro 6.5.0. Ambos necesitan WordPress 7.0 o posterior (antes era 6.7).
+- **Orden de actualización:** primero MHM Rentiva (Lite) 6.4.0 y después Pro 6.5.0. Ambos necesitan WordPress 7.0 o posterior (antes era 6.7).
 - **Comisión:** las filas escritas antes de esta actualización no se corrigen; revisa las ganancias anteriores de los vendedores teniéndolo en cuenta.
 - **Acuerdo de vendedor:** si "Exigir acuerdo de vendedor" está activado, lee el texto que ven ahora los solicitantes, sobre todo si el tuyo estaba vacío.
 - **Solicitudes de privacidad:** avisa a tus clientes de que los botones de Mi cuenta ahora envían un correo electrónico de confirmación.
@@ -63,4 +63,4 @@ Las fechas de reserva en los informes de Clientes y de Reservas y en la exportac
 
 ---
 
-**Dónde conseguirlo.** Pro 6.5.0 está disponible en el mismo sitio que antes, para los titulares de licencia en wpalemi.com. Actualiza primero [Rentiva a la 6.4.0](/blog/rentiva-v6.4.0-release). El registro de cambios completo se incluye con el plugin en ambos idiomas.
+**Dónde conseguirlo.** Pro 6.5.0 está disponible en el mismo sitio que antes, para los titulares de licencia en wpalemi.com. Actualiza primero [MHM Rentiva a la 6.4.0](/blog/rentiva-v6.4.0-release). El registro de cambios completo se incluye con el plugin en ambos idiomas.

@@ -8,7 +8,7 @@ slug: /features-usage/privacy-personal-data
 
 ![Version](https://img.shields.io/github/v/release/MaxHandMade/mhm-rentiva?style=flat-square&label=version&color=blue) ![Docs](https://img.shields.io/badge/docs-usage_guide-0f766e?style=flat-square) ![Updated](https://img.shields.io/github/release-date/MaxHandMade/mhm-rentiva?style=flat-square&label=last%20updated&color=orange)
 
-MHM Rentiva, WordPress'in kendi kişisel veri araçlarına bağlanır. Bir müşteri hakkında neler tuttuğunuzu sorduğunda ya da verilerinin silinmesini istediğinde talebi **Araçlar > Kişisel Verileri Dışa Aktar** ve **Araçlar > Kişisel Verileri Sil** ekranlarından yürütürsünüz; Rentiva verilerini ikisine de ekler. Ayrıca gizlilik politikası rehberinize hazır bir bölüm ekler.
+MHM Rentiva, WordPress'in kendi kişisel veri araçlarına bağlanır. Bir müşteri hakkında neler tuttuğunuzu sorduğunda ya da verilerinin silinmesini istediğinde talebi **Araçlar > Kişisel Verileri Dışa Aktar** ve **Araçlar > Kişisel Verileri Sil** ekranlarından yürütürsünüz; MHM Rentiva verilerini ikisine de ekler. Ayrıca gizlilik politikası rehberinize hazır bir bölüm ekler.
 
 > **(Pro)** ile işaretli kısımlar **MHM Rentiva Pro** gerektirir. Lisans bittikten sonra da çalışmaya devam ederler; çünkü veriler ve müşterinin bu veriler üzerindeki hakları sürer.
 
@@ -38,7 +38,7 @@ Silme şu kurallara göre çalışır:
 
 - **Rezervasyonlar:** tamamlanmış, iptal edilmiş, iade edilmiş ve gelmedi rezervasyonlar **anonimleştirilir**: ad, iletişim bilgileri ve notlar kaldırılır; tarih, araç ve tutar muhasebeniz için kalır, bağlı WooCommerce sipariş satırındaki kopya da anonimleştirilir. Bekleyen, onaylı ve devam eden rezervasyonlar **tutulur** ve sonuçta listelenir; çünkü süren bir kiralamada kişiye ulaşılabilmesi gerekir. Bunlar bittikten sonra silmeyi yeniden çalıştırın. Bir rezervasyon tam anonimleştirilemezse sonuç bunu söyler; 15 dakika sonra yeniden çalıştırın.
 - **İletişim mesajları, e-posta günlüğü ve uygulama günlüğü:** silinir.
-- **Hesap bilgileri:** Rentiva'nın hesap bilgileri silinir. WordPress kullanıcı hesabı **silinmez**; gerekirse **Kullanıcılar**'dan silin. Müşteri bir e-posta bildirimini **kapatmışsa** bu tercih korunur; böylece silinen hesap yeniden e-posta almaya başlamaz.
+- **Hesap bilgileri:** MHM Rentiva'nın hesap bilgileri silinir. WordPress kullanıcı hesabı **silinmez**; gerekirse **Kullanıcılar**'dan silin. Müşteri bir e-posta bildirimini **kapatmışsa** bu tercih korunur; böylece silinen hesap yeniden e-posta almaya başlamaz.
 - **Bağlı WooCommerce siparişleri** fatura bilgilerini WooCommerce gizlilik ayarınıza göre korur.
 - **Mesajlar (Pro):** kişinin yazışmaları, sizin yanıtlarınız dahil tümüyle silinir. Açık bildirimi olan bir yazışma, siz bildirimi kapatana kadar kalır; sonuç bunu söyler.
 - **Müşterilere yazılan iletiler (Pro):** bir bayinin yazışmaları müşterilerde kalır; kapatılır, bayinin adı ve iletişim bilgileri çıkarılır.
@@ -50,9 +50,9 @@ Silme şu kurallara göre çalışır:
 
 ## Politika rehberi metni
 
-**Ayarlar > Gizlilik** altındaki politika rehberine Rentiva iki öneri ekler; kendi gizlilik politikanıza kopyalarsınız. Sitenize uyanları tutun ve saklama sürelerini kendinize göre düzenleyin:
+**Ayarlar > Gizlilik** altındaki politika rehberine MHM Rentiva iki öneri ekler; kendi gizlilik politikanıza kopyalarsınız. Sitenize uyanları tutun ve saklama sürelerini kendinize göre düzenleyin:
 
-- **MHM Rentiva:** **Rezervasyonlar**, **İletişim formu**, **E-postalar ve günlükler** ve **Hesabınız** bölümleri; ayrıca Rentiva'nın veritabanı araçlarıyla alınan yedeklerin bu verileri içerdiği ve silme talebiyle değişmediği, eski yedekleri kendinizin silmesi gerektiği hatırlatması.
+- **MHM Rentiva:** **Rezervasyonlar**, **İletişim formu**, **E-postalar ve günlükler** ve **Hesabınız** bölümleri; ayrıca MHM Rentiva'nın veritabanı araçlarıyla alınan yedeklerin bu verileri içerdiği ve silme talebiyle değişmediği, eski yedekleri kendinizin silmesi gerektiği hatırlatması.
 - **MHM Rentiva Pro (Pro):** **Mesajlar** (bayinin müşterinin adını ve soyadının baş harfini görmesi ile iletişim bilgilerinin rezervasyon onaylanana kadar gizlenmesi dahil), **Bayiler** (uyarılar ve engel kaydı dahil) ve **Onay** bölümleri; ayrıca rapor önbelleklerinin müşteri adı ve e-posta kopyalarını en fazla 24 saat tuttuğu, `uploads/mhm-rentiva-exports/` içine kaydedilen rapor CSV dosyalarının otomatik silinmediği (artık gerekmediğinde silin) ve hangi personelin banka ya da belge bilgisine baktığını kaydeden yönetici denetim günlüğünün tutulduğu hatırlatması.
 
 ---
@@ -73,7 +73,7 @@ Kişisel veri dışa aktarma ve silme, politika rehberi metni ve Hesabım talepl
 ---
 
 ### Bölüm Özeti
-- **Araçlar > Kişisel Verileri Dışa Aktar / Sil** kullanın; Rentiva rezervasyonları, iletişim mesajlarını, e-posta günlüğünü, hesap bilgilerini ve uygulama günlüğünü (yalnız silme) ekler. Pro; mesajları, bayi verilerini, bayi uyarıları ve engel kayıtlarını ve onay kayıtlarını ekler.
+- **Araçlar > Kişisel Verileri Dışa Aktar / Sil** kullanın; MHM Rentiva rezervasyonları, iletişim mesajlarını, e-posta günlüğünü, hesap bilgilerini ve uygulama günlüğünü (yalnız silme) ekler. Pro; mesajları, bayi verilerini, bayi uyarıları ve engel kayıtlarını ve onay kayıtlarını ekler.
 - Kapanmış rezervasyonlar anonimleştirilir, süren rezervasyonlar tutulur.
 - Politika rehberi bölümlerini gizlilik politikanıza kopyalayın.
 

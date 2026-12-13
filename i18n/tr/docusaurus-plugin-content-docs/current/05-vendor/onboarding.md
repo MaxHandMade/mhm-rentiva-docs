@@ -19,7 +19,7 @@ Bu sayfa, bir kullanıcının tedarikçi olma sürecini; başvuru formundan admi
 
 # 🚀 Tedarikçi Katılım Süreci
 
-Rentiva onboarding modülü, kontrollü bir pazar yeri (Marketplace) yapısını garanti etmek için **iki aşamalı onay mekanizması** kullanır.
+MHM Rentiva onboarding modülü, kontrollü bir pazar yeri (Marketplace) yapısını garanti etmek için **iki aşamalı onay mekanizması** kullanır.
 
 ---
 

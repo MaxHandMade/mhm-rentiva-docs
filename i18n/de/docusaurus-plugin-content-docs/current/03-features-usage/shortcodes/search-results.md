@@ -16,7 +16,7 @@ Diese Seite beschreibt das Modul „Suchergebnisse“ als Standardreferenz und b
 - Funktionen
 - Hinweise für Entwickler
 
-Das Modul „Suchergebnisse“ dient dazu, Suchergebnisse für **Fahrzeuge** auf der Rentiva-Plattform zu verwalten und Besuchern anzuzeigen.
+Das Modul „Suchergebnisse“ dient dazu, Suchergebnisse für **Fahrzeuge** auf der MHM Rentiva-Plattform zu verwalten und Besuchern anzuzeigen.
 
 ## Verwendung
 

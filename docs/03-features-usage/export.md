@@ -12,7 +12,7 @@ Lite edition on WordPress.org and requires Pro installed alongside Lite plus a v
 See [Editions — Lite vs Pro](/docs/) for the full split, or get Pro at [wpalemi.com/rentiva](https://wpalemi.com/rentiva/).
 :::
 
-The Export screen writes your rental data to a file for analysis, accounting or backup. Open it from **Rentiva > Export**, or from the **Export** button at the top right of the bookings list.
+The Export screen writes your rental data to a file for analysis, accounting or backup. Open it from **MHM Rentiva > Export**, or from the **Export** button at the top right of the bookings list.
 
 :::info Who can export
 Only users with the **manage options** permission (administrators) can open the screen, download a file or use its REST routes. A role that has only the WordPress "export" permission is refused with a 403 error.

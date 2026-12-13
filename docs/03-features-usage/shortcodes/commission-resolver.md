@@ -22,7 +22,7 @@ This page describes the Commission Resolver module as a standard reference, cove
 - Features
 - Developer Notes
 
-The Commission Resolver module is designed to manage and present **account** processes to visitors on the Rentiva platform.
+The Commission Resolver module is designed to manage and present **account** processes to visitors on the MHM Rentiva platform.
 
 ## Usage
 

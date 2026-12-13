@@ -16,7 +16,7 @@ Bu sayfa, Vendor vehicle submission modülü konusunu teknik ve operasyonel aç�
 - Özellikler
 - Geliştirici Notları
 
-Vendor vehicle submission modülü, Rentiva platformundaki **vendor** süreçlerini yönetmek ve kullanıcılara sunmak için tasarlanmıştır.
+Vendor vehicle submission modülü, MHM Rentiva platformundaki **vendor** süreçlerini yönetmek ve kullanıcılara sunmak için tasarlanmıştır.
 
 ## Kullanım
 

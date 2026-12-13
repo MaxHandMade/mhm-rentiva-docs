@@ -20,12 +20,12 @@ System-E-Mails (`Mailer::send`) verwenden die Standardfunktion `wp_mail()` von W
 ## ❌ 1. E-Mails werden überhaupt nicht gesendet (Systemfehler)
 
 ### Log-Prüfung
-- **Diagnose:** Prüfe E-Mail-Fehler im Tab „Rentiva > System Logs“ (AdvancedLogger). Der Beitragstyp `EmailLog` protokolliert jeden Sendeversuch.
+- **Diagnose:** Prüfe E-Mail-Fehler im Tab „MHM Rentiva > System Logs“ (AdvancedLogger). Der Beitragstyp `EmailLog` protokolliert jeden Sendeversuch.
 - **Lösung:** Passe deine SMTP-Einstellungen anhand der Fehlermeldung an, die von der Klasse `Mailer` zurückgegeben wird.
 
 ### SMTP-Konfiguration
 - **Grund:** Die PHP-Funktion `mail()` ist auf vielen modernen Servern blockiert.
-- **Lösung:** Konfiguriere einen SMTP-Anbieter (SendGrid, Mailgun usw.) mit einem Plugin wie „WP Mail SMTP“ oder direkt in den Rentiva-Einstellungen.
+- **Lösung:** Konfiguriere einen SMTP-Anbieter (SendGrid, Mailgun usw.) mit einem Plugin wie „WP Mail SMTP“ oder direkt in den MHM Rentiva-Einstellungen.
 
 ---
 

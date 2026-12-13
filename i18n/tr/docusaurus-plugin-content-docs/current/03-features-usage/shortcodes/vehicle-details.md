@@ -16,7 +16,7 @@ Bu sayfa, Vehicle details modülü konusunu teknik ve operasyonel açıdan stand
 - Özellikler
 - Geliştirici Notları
 
-Vehicle details modülü, Rentiva platformundaki **vehicle** süreçlerini yönetmek ve kullanıcılara sunmak için tasarlanmıştır.
+Vehicle details modülü, MHM Rentiva platformundaki **vehicle** süreçlerini yönetmek ve kullanıcılara sunmak için tasarlanmıştır.
 
 ## Kullanım
 

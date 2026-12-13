@@ -13,7 +13,7 @@ Der Einrichtungsassistent führt dich durch die Vorbereitung von MHM Rentiva auf
 
 ## Schritt 1: Systemanforderungen (Systemprüfung)
 
-Prüft deine WordPress-Umgebung, um sicherzustellen, dass Rentiva zuverlässig läuft. Jede Zeile zeigt den aktuellen Wert, den empfohlenen Wert und einen Status. Behebe alle als erforderlich markierten Punkte, bevor du fortfährst:
+Prüft deine WordPress-Umgebung, um sicherzustellen, dass MHM Rentiva zuverlässig läuft. Jede Zeile zeigt den aktuellen Wert, den empfohlenen Wert und einen Status. Behebe alle als erforderlich markierten Punkte, bevor du fortfährst:
 
 - **WooCommerce:** Der Status „Installiert“ und „Aktiv“ wird geprüft (erforderlich).
 - **PHP-Version:** Wird mit der vom Plugin geforderten Mindestversion verglichen (PHP 8.1+).
@@ -31,7 +31,7 @@ Die Mindestversionen für PHP und WordPress werden direkt aus dem Plugin ausgele
 
 ## Schritt 2: Erforderliche Seiten
 
-Rentiva verwendet eigene WordPress-Seiten für Suche, Fahrzeugdetails, Buchung und Kontakt (Shortcode-Seiten). Du kannst diese Seiten mit der Schaltfläche **Fehlende Seiten erstellen** anlegen oder über **Shortcode-Seiten öffnen** bestehende Seiten verknüpfen. Folgende Seiten werden vom Assistenten eingerichtet (mit ihren empfohlenen URLs):
+MHM Rentiva verwendet eigene WordPress-Seiten für Suche, Fahrzeugdetails, Buchung und Kontakt (Shortcode-Seiten). Du kannst diese Seiten mit der Schaltfläche **Fehlende Seiten erstellen** anlegen oder über **Shortcode-Seiten öffnen** bestehende Seiten verknüpfen. Folgende Seiten werden vom Assistenten eingerichtet (mit ihren empfohlenen URLs):
 
 1. **Buchungsformular** (`[rentiva_booking_form]`) -> `/buchungsformular/`
 2. **Einheitliche Suche** (`[rentiva_unified_search]`) -> `/einheitliche-suche/`

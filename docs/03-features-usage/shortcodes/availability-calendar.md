@@ -16,7 +16,7 @@ This page describes the Availability Calendar module as a standard reference, co
 - Features
 - Developer Notes
 
-The Availability Calendar module is designed to manage and present **booking** availability to visitors on the Rentiva platform.
+The Availability Calendar module is designed to manage and present **booking** availability to visitors on the MHM Rentiva platform.
 
 ## Usage
 
@@ -76,7 +76,7 @@ If a customer picks a return day as the start, the pickup time moves to that tim
 If the shortcode's `vehicle_id` points to a vehicle that no longer exists or cannot be rented, the calendar shows **Vehicle not found.** Check the ID in the shortcode.
 
 :::info Page cache after updating to 6.4.0
-After updating, clear your page cache (your host, LiteSpeed Cache, WP Rocket and so on). A page cached under 6.3.x keeps the old booking form and calendar markup, and the new scripts cannot run on it. Rentiva's own short cache refreshes by itself. See [Performance & Cache](../../06-faq/performance-cache.md).
+After updating, clear your page cache (your host, LiteSpeed Cache, WP Rocket and so on). A page cached under 6.3.x keeps the old booking form and calendar markup, and the new scripts cannot run on it. MHM Rentiva's own short cache refreshes by itself. See [Performance & Cache](../../06-faq/performance-cache.md).
 :::
 
 ## Developer Notes

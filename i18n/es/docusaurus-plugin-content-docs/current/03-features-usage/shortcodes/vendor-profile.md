@@ -34,7 +34,7 @@ El módulo de perfil público del vendedor ofrece a cada vendedor aprobado una p
 
 ## Qué es este módulo
 
-Una **superficie de conversión para el mercado**, no un panel de administración. El formulario de solicitud de vendedor (`[rentiva_vendor_apply]`) se encarga de la incorporación; la página del panel del vendedor (Rentiva Pro 6.2.0+) se encarga de las operaciones. El perfil público del vendedor es la vista pública de solo lectura que ve un cliente cuando hace clic en «ver vendedor» en la tarjeta de un vehículo o llega a través de una búsqueda o un enlace compartido.
+Una **superficie de conversión para el mercado**, no un panel de administración. El formulario de solicitud de vendedor (`[rentiva_vendor_apply]`) se encarga de la incorporación; la página del panel del vendedor (MHM Rentiva Pro 6.2.0+) se encarga de las operaciones. El perfil público del vendedor es la vista pública de solo lectura que ve un cliente cuando hace clic en «ver vendedor» en la tarjeta de un vehículo o llega a través de una búsqueda o un enlace compartido.
 
 Tres superficies de renderizado comparten un único renderizador canónico (contrato de paridad de renderizado):
 

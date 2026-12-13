@@ -91,7 +91,7 @@ Usa las tarjetas de abajo para encontrar información detallada sobre la incorpo
 ### Resumen de la sección
 - Esta sección define el puente comercial y técnico entre el administrador y el vendedor.
 - Todas las transacciones financieras se registran en el **MHM Ledger**, que solo admite añadir entradas.
-- Los vendedores trabajan en el panel del vendedor; tú gestionas las solicitudes, los avisos, los pagos al proveedor y los bloqueos desde **Rentiva > Gestión de vendedores** y **Rentiva > Solicitudes de pago**.
+- Los vendedores trabajan en el panel del vendedor; tú gestionas las solicitudes, los avisos, los pagos al proveedor y los bloqueos desde **MHM Rentiva > Gestión de vendedores** y **MHM Rentiva > Solicitudes de pago**.
 
 ## Registro de cambios
 | Fecha | Versión | Nota |

@@ -44,7 +44,7 @@ Nachdem du die Installationsschritte und den Einrichtungsassistenten abgeschloss
 Wenn ein technisches Problem auftritt, prüfe Folgendes:
 
 1. **Permalinks:** Rufe `Settings > Permalinks` auf und klicke auf „Änderungen speichern“, um die Rewrite-Regeln zu leeren (`flush_rewrite_rules`).
-2. **WooCommerce-Synchronisierung:** Prüfe anhand der `WooCommerceBridge`-Logs, ob Rentiva Daten an den WooCommerce-Warenkorb sendet.
+2. **WooCommerce-Synchronisierung:** Prüfe anhand der `WooCommerceBridge`-Logs, ob MHM Rentiva Daten an den WooCommerce-Warenkorb sendet.
 3. **Datenbankprüfung:** Über phpMyAdmin kannst du aktive Sitzungsdaten in der Tabelle `wp_mhmrentiva_sessions` überprüfen.
 
 ---

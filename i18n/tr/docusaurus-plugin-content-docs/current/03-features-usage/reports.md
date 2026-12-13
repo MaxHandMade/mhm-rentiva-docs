@@ -15,7 +15,7 @@ Tam ayrım için: [Sürümler — Lite ve Pro farkı](/docs/). Pro'yu edinmek i�
 Raporlar, rezervasyonlarınızı rakamlara ve grafiklere dönüştürür. **MHM Rentiva > Raporlar** menüsünden açılır. Beş sekmesi (Genel bakış, Gelir, Rezervasyon, Araçlar, Müşteriler) ve hepsi için geçerli tek bir **Dönem** denetimi vardır.
 
 :::caution Lite / Pro farkı
-**Raporlar** ekranı Rentiva Pro ile gelir ve lisansınız gelişmiş raporlar özelliğini kapsıyorsa açılır. Lite'ta Raporlar ekranı yoktur; Lite panosunun kendi istatistik kartları, gelir grafiği ve yaklaşan operasyonları vardır.
+**Raporlar** ekranı MHM Rentiva Pro ile gelir ve lisansınız gelişmiş raporlar özelliğini kapsıyorsa açılır. Lite'ta Raporlar ekranı yoktur; Lite panosunun kendi istatistik kartları, gelir grafiği ve yaklaşan operasyonları vardır.
 :::
 
 :::info Rakamlar 6.6.0'dan farklı olabilir

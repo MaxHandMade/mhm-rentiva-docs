@@ -16,7 +16,7 @@ This page describes the Vehicles List module as a standard reference, covering b
 - Features
 - Developer Notes
 
-The Vehicles List module is designed to manage and present **vehicle** listings to visitors on the Rentiva platform.
+The Vehicles List module is designed to manage and present **vehicle** listings to visitors on the MHM Rentiva platform.
 
 ## Usage
 

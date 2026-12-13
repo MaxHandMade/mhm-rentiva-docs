@@ -16,7 +16,7 @@ Bu sayfa, Vehicle comparison modülü konusunu teknik ve operasyonel açıdan st
 - Özellikler
 - Geliştirici Notları
 
-Vehicle comparison modülü, Rentiva platformundaki **vehicle** süreçlerini yönetmek ve kullanıcılara sunmak için tasarlanmıştır.
+Vehicle comparison modülü, MHM Rentiva platformundaki **vehicle** süreçlerini yönetmek ve kullanıcılara sunmak için tasarlanmıştır.
 
 ## Kullanım
 

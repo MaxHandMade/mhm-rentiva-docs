@@ -1,12 +1,12 @@
 ---
 slug: rentiva-pro-v6.5.0-release
-title: "Rentiva Pro 6.5.0 — Provision für den richtigen Anbieter, Datenschutzanfragen per E-Mail, ein funktionierender Anbietervertrag und Berichte in der Zeitzone der Website"
+title: "MHM Rentiva Pro 6.5.0 — Provision für den richtigen Anbieter, Datenschutzanfragen per E-Mail, ein funktionierender Anbietervertrag und Berichte in der Zeitzone der Website"
 authors: [maxhandmade]
 tags: [release, rentiva, pro, vendor, privacy, security]
 date: 2026-11-18T22:30
 ---
 
-6.5.0 korrigiert den Umgang mit Anbietergeldern, Stornierungen und personenbezogenen Daten. Die Provision geht jetzt an den Anbieter, dem das gebuchte Fahrzeug gehört; bisher konnte sie an den Kunden gehen, der die Buchung vorgenommen hat. Eine Erstattung macht nur noch eine Provision rückgängig, die tatsächlich gutgeschrieben wurde. Nachrichten, Anbieterdaten und Einwilligungsnachweise erscheinen jetzt in den Datenschutz-Werkzeugen von WordPress, und die Buttons „Datenexport anfordern“ und „Datenlöschung anfordern“ unter „Mein Konto“ starten eine Datenschutzanfrage, die per E-Mail bestätigt wird. Wenn du „Anbietervertrag erforderlich“ aktivierst, wird jetzt immer ein Vertrag angezeigt – mit einer Startvorlage, wenn der Text leer ist. Berichte und Anbieteranalysen richten sich nach der Zeitzone der Website. **Pro 6.5.0 erfordert WordPress 7.0 oder neuer und Rentiva (Lite) 6.4.0 oder neuer: Aktualisiere zuerst Lite, dann Pro.**
+6.5.0 korrigiert den Umgang mit Anbietergeldern, Stornierungen und personenbezogenen Daten. Die Provision geht jetzt an den Anbieter, dem das gebuchte Fahrzeug gehört; bisher konnte sie an den Kunden gehen, der die Buchung vorgenommen hat. Eine Erstattung macht nur noch eine Provision rückgängig, die tatsächlich gutgeschrieben wurde. Nachrichten, Anbieterdaten und Einwilligungsnachweise erscheinen jetzt in den Datenschutz-Werkzeugen von WordPress, und die Buttons „Datenexport anfordern“ und „Datenlöschung anfordern“ unter „Mein Konto“ starten eine Datenschutzanfrage, die per E-Mail bestätigt wird. Wenn du „Anbietervertrag erforderlich“ aktivierst, wird jetzt immer ein Vertrag angezeigt – mit einer Startvorlage, wenn der Text leer ist. Berichte und Anbieteranalysen richten sich nach der Zeitzone der Website. **Pro 6.5.0 erfordert WordPress 7.0 oder neuer und MHM Rentiva (Lite) 6.4.0 oder neuer: Aktualisiere zuerst Lite, dann Pro.**
 
 <!--truncate-->
 
@@ -50,12 +50,12 @@ Buchungsdaten in den Kunden- und Buchungsberichten und im CSV-Export, die gebuch
 - **Bildschirm „Fahrzeug bearbeiten“.** Er zeigt die Pro-Boxen in der Reihenfolge des neuen Designs nach den Seitenboxen von Lite (sofern du die Boxen nicht selbst angeordnet hast), jeweils mit einem „Pro“-Label. Die Box „Lebenszyklus“ zeigt den Status als farbige Pille mit einer Warnung, wenn noch 10 Tage oder weniger verbleiben, und ihre Farben sind auf Weiß gut lesbar. Die Boxen „Dokumente“ und „Transfer“ verwenden dieselben Stile, und „nur Vermietung“ blendet die Transfer-Felder sofort aus, statt sie wegzuschieben.
 - **Die Karte eines reinen Transfer-Fahrzeugs** hat keinen Vergleichen-Button mehr, sodass der Vergleich nur Fahrzeuge enthält, die gemietet werden können.
 - **Funktioniert mit Lite 6.4.0.** Pro funktioniert mit dem neu gestalteten Buchungsformular, „Mein Konto“, Vergleich, Kalender, Kontakt und Bewertungen in Lite 6.4.0. Das Fenster für Transfer-Zusatzleistungen zeigt das Währungssymbol der Website für sich allein, und die Seite mit den Anbieterbuchungen lädt ihre eigenen Stile. Wenn du Standorte änderst oder einen Transfer-Import ausführst, wird die zwischengespeicherte Standortliste aktualisiert.
-- **Lizenzerinnerung.** In den letzten 14 Tagen nennt sie das Ablaufdatum, verlinkt die Lizenzseite und bietet „In 3 Tagen erinnern“ an; sie erscheint auf den Rentiva-Bildschirmen, unter Plugins und im WordPress-Dashboard statt auf jeder Admin-Seite.
+- **Lizenzerinnerung.** In den letzten 14 Tagen nennt sie das Ablaufdatum, verlinkt die Lizenzseite und bietet „In 3 Tagen erinnern“ an; sie erscheint auf den MHM Rentiva-Bildschirmen, unter Plugins und im WordPress-Dashboard statt auf jeder Admin-Seite.
 - **Türkisch:** „Details“ heißt überall „Ayrıntı“, wie in Lite, die Überschrift des Filterbereichs im Anbieterverzeichnis lautet „Filtre“ und der Anwenden-Button im Anbieter-Kontobuch „Filtrele“.
 
 ## Was du nach dem Update prüfen solltest
 
-- **Update-Reihenfolge:** zuerst Rentiva (Lite) 6.4.0, dann Pro 6.5.0. Beide benötigen WordPress 7.0 oder neuer (bisher 6.7).
+- **Update-Reihenfolge:** zuerst MHM Rentiva (Lite) 6.4.0, dann Pro 6.5.0. Beide benötigen WordPress 7.0 oder neuer (bisher 6.7).
 - **Provision:** Zeilen, die vor diesem Update geschrieben wurden, werden nicht korrigiert; berücksichtige das, wenn du frühere Anbietereinnahmen durchsiehst.
 - **Anbietervertrag:** Wenn „Anbietervertrag erforderlich“ aktiviert ist, lies den Text, den Bewerber jetzt sehen – besonders, wenn deiner leer war.
 - **Datenschutzanfragen:** Informiere deine Kunden, dass die Buttons unter „Mein Konto“ jetzt eine Bestätigungs-E-Mail senden.
@@ -63,4 +63,4 @@ Buchungsdaten in den Kunden- und Buchungsberichten und im CSV-Export, die gebuch
 
 ---
 
-**Wo du es bekommst.** Pro 6.5.0 ist für Lizenzinhaber an derselben Stelle wie bisher auf wpalemi.com erhältlich. Aktualisiere zuerst [Rentiva auf 6.4.0](/blog/rentiva-v6.4.0-release). Das vollständige Änderungsprotokoll liegt dem Plugin in beiden Sprachen bei.
+**Wo du es bekommst.** Pro 6.5.0 ist für Lizenzinhaber an derselben Stelle wie bisher auf wpalemi.com erhältlich. Aktualisiere zuerst [MHM Rentiva auf 6.4.0](/blog/rentiva-v6.4.0-release). Das vollständige Änderungsprotokoll liegt dem Plugin in beiden Sprachen bei.

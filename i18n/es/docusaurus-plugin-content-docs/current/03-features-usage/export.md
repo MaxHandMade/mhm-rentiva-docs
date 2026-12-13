@@ -12,7 +12,7 @@ Lite de WordPress.org y requiere tener Pro instalado junto a Lite, además de un
 Consulta [Ediciones — Lite frente a Pro](/docs/) para ver la división completa, o consigue Pro en [wpalemi.com/rentiva](https://wpalemi.com/rentiva/).
 :::
 
-La pantalla de exportación guarda tus datos de alquiler en un archivo para análisis, contabilidad o copia de seguridad. Ábrela desde **Rentiva > Exportar**, o desde el botón **Exportar** situado en la parte superior derecha de la lista de reservas.
+La pantalla de exportación guarda tus datos de alquiler en un archivo para análisis, contabilidad o copia de seguridad. Ábrela desde **MHM Rentiva > Exportar**, o desde el botón **Exportar** situado en la parte superior derecha de la lista de reservas.
 
 :::info Quién puede exportar
 Solo los usuarios con el permiso **manage options** (administradores) pueden abrir la pantalla, descargar un archivo o usar sus rutas REST. Un rol que solo tenga el permiso «export» de WordPress se rechaza con un error 403.

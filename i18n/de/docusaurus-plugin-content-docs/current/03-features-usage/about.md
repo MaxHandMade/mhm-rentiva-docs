@@ -26,7 +26,7 @@ Bietet eine kompakte Übersicht über den aktuellen Status des Plugins und den U
 
 Die Seite „Über“ hat keinen Tab **Merkmale** mehr. Ihre Tabs sind **Allgemeine Informationen**, **Systeminformationen**, **Support** und **Entwickler**.
 
-Lite hat **keine Begrenzungen für Fahrzeuge, Buchungen, Kunden oder Zusatzleistungen**, keine Funktions-Timer und keine gesperrten Bildschirme. Rentiva Pro ist ein separates Add-on-Plugin, das eigene Module hinzufügt (Anbieter-Marktplatz und Auszahlungen, VIP-Transfer, Nachrichten, Berichte, erweiterter Export, DSGVO-Werkzeuge). Eine vollständige Übersicht darüber, was Lite enthält und was Pro hinzufügt, findest du unter [Lizenzverwaltung](../02-core-configuration/license.md).
+Lite hat **keine Begrenzungen für Fahrzeuge, Buchungen, Kunden oder Zusatzleistungen**, keine Funktions-Timer und keine gesperrten Bildschirme. MHM Rentiva Pro ist ein separates Add-on-Plugin, das eigene Module hinzufügt (Anbieter-Marktplatz und Auszahlungen, VIP-Transfer, Nachrichten, Berichte, erweiterter Export, DSGVO-Werkzeuge). Eine vollständige Übersicht darüber, was Lite enthält und was Pro hinzufügt, findest du unter [Lizenzverwaltung](../02-core-configuration/license.md).
 
 ---
 

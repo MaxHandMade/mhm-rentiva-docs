@@ -16,7 +16,7 @@ Diese Seite beschreibt das Modul „Fahrzeugeinreichung durch Anbieter“ als St
 - Funktionen
 - Hinweise für Entwickler
 
-Das Modul „Fahrzeugeinreichung durch Anbieter“ dient dazu, die Prozesse zur Fahrzeugeinreichung durch **Anbieter** auf der Rentiva-Plattform zu verwalten und Besuchern darzustellen.
+Das Modul „Fahrzeugeinreichung durch Anbieter“ dient dazu, die Prozesse zur Fahrzeugeinreichung durch **Anbieter** auf der MHM Rentiva-Plattform zu verwalten und Besuchern darzustellen.
 
 ## Verwendung
 

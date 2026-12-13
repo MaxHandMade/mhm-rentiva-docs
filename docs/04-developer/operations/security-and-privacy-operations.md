@@ -14,12 +14,12 @@ See [Editions — Lite vs Pro](/docs/) for the full split, or get Pro at [wpalem
 :::
 
 :::info Purpose
-This guide covers data protection in the Rentiva infrastructure, GDPR/KVKK compliance, and incident response processes.
+This guide covers data protection in the MHM Rentiva infrastructure, GDPR/KVKK compliance, and incident response processes.
 :::
 
 # 🔒 Security & Privacy Operations
 
-Rentiva operates under the "Security by Design" principle, maintaining strict control over data from the moment it is collected to the moment it is destroyed.
+MHM Rentiva operates under the "Security by Design" principle, maintaining strict control over data from the moment it is collected to the moment it is destroyed.
 
 ---
 

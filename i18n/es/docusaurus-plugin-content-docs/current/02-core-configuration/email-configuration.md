@@ -20,7 +20,7 @@ Cuando WooCommerce está instalado, los correos electrónicos transaccionales pr
 
 Define cómo ven los clientes los correos electrónicos:
 
-- **Nombre del remitente:** el nombre que aparece en el campo «Desde» de los correos electrónicos (p. ej., Rentiva Fleet).
+- **Nombre del remitente:** el nombre que aparece en el campo «Desde» de los correos electrónicos (p. ej., MHM Rentiva Fleet).
 - **Correo electrónico del remitente:** la dirección desde la que se envían los correos electrónicos (p. ej., info@site.com).
 - **Dirección de respuesta (Reply-To):** la dirección a la que llegan las respuestas cuando un cliente contesta a un correo electrónico.
 - **Color base:** establece los colores de los botones, los encabezados y los elementos destacados en las plantillas de correo electrónico.

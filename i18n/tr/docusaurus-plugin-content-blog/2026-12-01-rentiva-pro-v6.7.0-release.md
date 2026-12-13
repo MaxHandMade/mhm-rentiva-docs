@@ -1,12 +1,12 @@
 ---
 slug: rentiva-pro-v6.7.0-release
-title: "Rentiva Pro 6.7.0 — Mesajlaşmalı yeni bayi paneli, yeni Raporlar, Dışa aktar ve Konumlar ekranları ve formül çalıştıramayan tablo dosyaları"
+title: "MHM Rentiva Pro 6.7.0 — Mesajlaşmalı yeni bayi paneli, yeni Raporlar, Dışa aktar ve Konumlar ekranları ve formül çalıştıramayan tablo dosyaları"
 authors: [maxhandmade]
 tags: [release, rentiva, pro, vendor, messages, reports, export, transfer, security]
 date: 2026-12-01T12:30
 ---
 
-6.7.0 bayilerin ve yöneticilerin çalıştığı ekranları yeniden kuruyor. Bayi panelinin genel bakış, ilanlar, rezervasyonlar, kazançlar, güven puanı, profil ve mesajlarla yeni bir kabuğu var; müşteri ve bayi Hesabım ile bayi panelinden birbirine yazıyor, yönetici bir bayiyi uyarabiliyor, askıya alabiliyor ya da engelleyebiliyor. Raporlar, Dışa aktar, Konumlar ve Bayi ödeme talepleri yeni yönetici ekranları; lisans ekranı yeniden tasarlandı. Pro'nun yazdığı her CSV ve XLS dosyası artık tablo formüllerini etkisizleştiriyor ve Dışa aktar ekranı ayarları yönetme yetkisi istiyor. Bayi aracında kalan tutar ücretsiz iptal süresi bitmeden çevrimiçi ödeniyor ve bayi komisyonu her ödenen sipariş için yazılıyor. **Önce Rentiva'yı (Lite) 6.5.0'a, sonra Pro'yu güncelleyin:** Pro 6.7.0 daha eski bir Lite'ın yanında bir uyarıyla kendini kapatır. Pro bu güncellemede veritabanı adımı çalıştırmaz. Lisanslı sitelerde Eklentiler ekranında Rentiva Pro'nun altında "6.7.0 sürümü mevcut." satırı çıkar; ZIP'i wpalemi.com hesabınızdan indirip yükleyin.
+6.7.0 bayilerin ve yöneticilerin çalıştığı ekranları yeniden kuruyor. Bayi panelinin genel bakış, ilanlar, rezervasyonlar, kazançlar, güven puanı, profil ve mesajlarla yeni bir kabuğu var; müşteri ve bayi Hesabım ile bayi panelinden birbirine yazıyor, yönetici bir bayiyi uyarabiliyor, askıya alabiliyor ya da engelleyebiliyor. Raporlar, Dışa aktar, Konumlar ve Bayi ödeme talepleri yeni yönetici ekranları; lisans ekranı yeniden tasarlandı. Pro'nun yazdığı her CSV ve XLS dosyası artık tablo formüllerini etkisizleştiriyor ve Dışa aktar ekranı ayarları yönetme yetkisi istiyor. Bayi aracında kalan tutar ücretsiz iptal süresi bitmeden çevrimiçi ödeniyor ve bayi komisyonu her ödenen sipariş için yazılıyor. **Önce MHM Rentiva'yı (Lite) 6.5.0'a, sonra Pro'yu güncelleyin:** Pro 6.7.0 daha eski bir Lite'ın yanında bir uyarıyla kendini kapatır. Pro bu güncellemede veritabanı adımı çalıştırmaz. Lisanslı sitelerde Eklentiler ekranında MHM Rentiva Pro'nun altında "6.7.0 sürümü mevcut." satırı çıkar; ZIP'i wpalemi.com hesabınızdan indirip yükleyin.
 
 <!--truncate-->
 
@@ -80,7 +80,7 @@ Yalnız "export" yetkisi olan rol artık Dışa aktar ekranında, indirmelerinde
 
 - **Lisans ekranı yeniden tasarlandı:** anahtar maskeli, on açık durum (yok, etkin, bitiyor, ek süre, süresi dolmuş ve diğerleri) ve telefona sığan bir düzen. Süresi dolmuş anahtarı artık "Lite sürüm etkin" diye göstermiyor; ek süre bittikten sonra "0 gün daha" yerine sitenin çok uzun süre çevrimdışı kaldığını söylüyor.
 - **Almanca, İspanyolca, Fransızca, İtalyanca ve Brezilya Portekizcesi çeviriler** Türkçenin yanında Pro ile birlikte geliyor.
-- **Pro yönetici ekranları Rentiva'nın yönetici görünümünü paylaşıyor:** 4 px kartlar, yuvarlak durum rozetleri, tek blok aralığı ve sayfa başlığının altında uyarılar. Telefonda geniş tablolar kendi kutusunda kayıyor ve Raporlar tutarları taşmıyor. İçerik sütunu dar temalarda bayi panelinin Mesajlar ekranı konuşmayı satırda tek kelimeye sıkıştırmak yerine listeyi ya da konuşmayı gösteriyor.
+- **Pro yönetici ekranları MHM Rentiva'nın yönetici görünümünü paylaşıyor:** 4 px kartlar, yuvarlak durum rozetleri, tek blok aralığı ve sayfa başlığının altında uyarılar. Telefonda geniş tablolar kendi kutusunda kayıyor ve Raporlar tutarları taşmıyor. İçerik sütunu dar temalarda bayi panelinin Mesajlar ekranı konuşmayı satırda tek kelimeye sıkıştırmak yerine listeyi ya da konuşmayı gösteriyor.
 - **Ayrıca:** IBAN'lara ve kimlik belgelerine ayrı bir şifreleme anahtarı verme önerisi "Anladım, bunu bir daha gösterme" ile kaldırılabiliyor ve Araçlar > Site Sağlığı'nda duruyor. Kişinin yazdığı metinler (ilan markası, notlar, mesajlar, raporlar, ret gerekçeleri, makbuzlar, Hakkında metni) "%10" ve ters bölüyü koruyor; daha önce kaydedilmiş metin geri gelmez. WordPress içe aktarımından sonra yönetici artık hiç var olmamış bir "Transfer İçe Aktarma" sayfasına yönlendiren uyarı görmüyor; Almanca Lisans ekranı artık "noch" kelimesini iki kez yazmıyor.
 
 ## Geliştiriciler ve site sahipleri için

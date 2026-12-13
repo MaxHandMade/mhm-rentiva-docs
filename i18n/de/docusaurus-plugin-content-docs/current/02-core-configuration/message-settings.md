@@ -14,7 +14,7 @@ Lite-Edition auf WordPress.org und erfordert, dass Pro zusätzlich zu Lite insta
 Siehe [Editionen — Lite vs. Pro](/docs/) für die vollständige Aufteilung, oder hol dir Pro unter [wpalemi.com/rentiva](https://wpalemi.com/rentiva/).
 :::
 
-Im Tab „Nachrichten-Einstellungen“ konfigurierst du das interne Chatsystem zwischen Kunden und Mitarbeitern, die Benachrichtigungseinstellungen und die Workflow-Kategorien. Du erreichst ihn über **Rentiva > Einstellungen > Nachrichten-Einstellungen**. Auf dem Bildschirm **Rentiva > Nachrichten** gibt es außerdem einen Link **Nachrichten-Einstellungen**; dessen Seite hat die Tabs **E-Mail-Adresse**, **Kategorien**, **Status** und **Kundenfragen** und speichert in dieselben Einstellungen.
+Im Tab „Nachrichten-Einstellungen“ konfigurierst du das interne Chatsystem zwischen Kunden und Mitarbeitern, die Benachrichtigungseinstellungen und die Workflow-Kategorien. Du erreichst ihn über **MHM Rentiva > Einstellungen > Nachrichten-Einstellungen**. Auf dem Bildschirm **MHM Rentiva > Nachrichten** gibt es außerdem einen Link **Nachrichten-Einstellungen**; dessen Seite hat die Tabs **E-Mail-Adresse**, **Kategorien**, **Status** und **Kundenfragen** und speichert in dieselben Einstellungen.
 
 :::important Pro-Funktion
 Das Nachrichtensystem ist als Teil des Premium-Pakets verfügbar. Deine Lizenz muss diese Funktion unterstützen, damit die Einstellungen aktiv sind.
@@ -55,14 +55,14 @@ Werden verwendet, um den Lebenszyklus von Nachrichten zu verfolgen:
 - *Die drei Zustände sind fest vorgegeben; du kannst umbenennen, wie jeder angezeigt wird. Die Dringlichkeit wird über die Nachrichtenpriorität (Normal, Hoch, Dringend) festgelegt, nicht über einen Status.*
 
 :::note Nachrichten aus dem Kontaktformular
-Nachrichten, die über das Kontaktformular der Website gesendet werden, bilden eine separate Liste (**Rentiva > Kontaktnachrichten**) mit eigenem Spamschutz; siehe [Kontaktformular](../03-features-usage/shortcodes/contact.md).
+Nachrichten, die über das Kontaktformular der Website gesendet werden, bilden eine separate Liste (**MHM Rentiva > Kontaktnachrichten**) mit eigenem Spamschutz; siehe [Kontaktformular](../03-features-usage/shortcodes/contact.md).
 :::
 
 ---
 
 ## Kundenfragen {#customer-questions}
 
-Diese Einstellung legt fest, wer die Frage eines Kunden zum Fahrzeug oder Profil eines Anbieters erhält. Sie befindet sich im Tab **Kundenfragen** unter **Rentiva > Nachrichten > Nachrichten-Einstellungen**.
+Diese Einstellung legt fest, wer die Frage eines Kunden zum Fahrzeug oder Profil eines Anbieters erhält. Sie befindet sich im Tab **Kundenfragen** unter **MHM Rentiva > Nachrichten > Nachrichten-Einstellungen**.
 
 - **An den Anbieter des Fahrzeugs** (Standard): Die Frage geht an diesen Anbieter; du siehst jede Unterhaltung und kannst darin schreiben. Fragen zu den eigenen Fahrzeugen der Website und allgemeine Fragen kommen weiterhin bei dir an.
 - **An die Website-Verwaltung:** Jede Frage kommt bei dir an. Bereits mit einem Anbieter offene Unterhaltungen laufen weiter.

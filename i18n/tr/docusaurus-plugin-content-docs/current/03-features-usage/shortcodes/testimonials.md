@@ -16,7 +16,7 @@ Bu sayfa, Testimonials modülü konusunu teknik ve operasyonel açıdan standart
 - Özellikler
 - Geliştirici Notları
 
-Testimonials modülü, Rentiva platformundaki **support** süreçlerini yönetmek ve kullanıcılara sunmak için tasarlanmıştır.
+Testimonials modülü, MHM Rentiva platformundaki **support** süreçlerini yönetmek ve kullanıcılara sunmak için tasarlanmıştır.
 
 ## Kullanım
 

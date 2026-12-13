@@ -16,7 +16,7 @@ Diese Seite beschreibt das Modul „Fahrzeugdetails“ als Standardreferenz und 
 - Funktionen
 - Hinweise für Entwickler
 
-Das Modul „Fahrzeugdetails“ dient dazu, Detailinformationen zu **Fahrzeugen** auf der Rentiva-Plattform zu verwalten und Besuchern zu präsentieren.
+Das Modul „Fahrzeugdetails“ dient dazu, Detailinformationen zu **Fahrzeugen** auf der MHM Rentiva-Plattform zu verwalten und Besuchern zu präsentieren.
 
 ## Verwendung
 

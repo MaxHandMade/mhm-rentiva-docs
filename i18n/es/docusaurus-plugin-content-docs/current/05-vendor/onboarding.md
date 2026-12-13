@@ -19,7 +19,7 @@ Esta página ofrece una explicación técnica del proceso de incorporación de v
 
 # 🚀 Proceso de incorporación de vendedores
 
-El módulo de incorporación de Rentiva utiliza un **mecanismo de aprobación en dos fases** para garantizar una estructura de Marketplace controlada.
+El módulo de incorporación de MHM Rentiva utiliza un **mecanismo de aprobación en dos fases** para garantizar una estructura de Marketplace controlada.
 
 ---
 

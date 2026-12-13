@@ -16,7 +16,7 @@ Esta página describe el módulo de búsqueda unificada como referencia estánda
 - Características
 - Notas para desarrolladores
 
-El módulo de búsqueda unificada está diseñado para gestionar y presentar a los visitantes los procesos de búsqueda de **vehículos** en la plataforma Rentiva.
+El módulo de búsqueda unificada está diseñado para gestionar y presentar a los visitantes los procesos de búsqueda de **vehículos** en la plataforma MHM Rentiva.
 
 ## Uso
 

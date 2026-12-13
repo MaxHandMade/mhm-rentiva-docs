@@ -16,7 +16,7 @@ Diese Seite beschreibt das Modul „Fahrzeugvergleich“ als Standardreferenz un
 - Funktionen
 - Hinweise für Entwickler
 
-Das Modul „Fahrzeugvergleich“ dient dazu, **Fahrzeug**-Vergleiche auf der Rentiva-Plattform zu verwalten und Besuchern zu präsentieren.
+Das Modul „Fahrzeugvergleich“ dient dazu, **Fahrzeug**-Vergleiche auf der MHM Rentiva-Plattform zu verwalten und Besuchern zu präsentieren.
 
 ## Verwendung
 

@@ -8,7 +8,7 @@ sidebar_position: 4
 ![Version](https://img.shields.io/github/v/release/MaxHandMade/mhm-rentiva?style=flat-square&label=version&color=blue) ![Docs](https://img.shields.io/badge/docs-premium_standard-0f766e?style=flat-square) ![Updated](https://img.shields.io/github/release-date/MaxHandMade/mhm-rentiva?style=flat-square&label=last%20updated&color=orange)
 
 :::info Amaç
-Bu belge, Rentiva modüllerinin sorumluluk sınırlarını, veri akışını ve servisler arası bağımlılık hiyerarşisini teknik bir referans olarak toplar.
+Bu belge, MHM Rentiva modüllerinin sorumluluk sınırlarını, veri akışını ve servisler arası bağımlılık hiyerarşisini teknik bir referans olarak toplar.
 :::
 
 # 🧱 MHM Rentiva Modül Mimarisi

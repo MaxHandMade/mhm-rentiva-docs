@@ -48,7 +48,7 @@ Templates specific to refund processes:
 - **Customer Refund Email:** The refunded amount, the booking number and how the money reaches the customer.
 - **Admin Refund Email:** Information sent to the administrator for accounting and operational tracking.
 
-When a refund is paid back by hand (bank transfer, cash), the customer receives Rentiva's "the refund will be transferred to you manually" email instead of the WooCommerce "your order has been refunded" email. If Rentiva's email is switched off, or the booking has no valid address, WooCommerce's email is sent as before. For a refund the payment gateway returns itself, the WooCommerce email is unchanged. When you confirm the hand transfer of a refund, the customer gets a second email: "…your refund has been transferred to you", with the transfer reference if you entered one.
+When a refund is paid back by hand (bank transfer, cash), the customer receives MHM Rentiva's "the refund will be transferred to you manually" email instead of the WooCommerce "your order has been refunded" email. If MHM Rentiva's email is switched off, or the booking has no valid address, WooCommerce's email is sent as before. For a refund the payment gateway returns itself, the WooCommerce email is unchanged. When you confirm the hand transfer of a refund, the customer gets a second email: "…your refund has been transferred to you", with the transfer reference if you entered one.
 
 ### 3. Message and Vendor Notifications (Pro)
 > These tabs appear when **MHM Rentiva Pro** is active.
@@ -90,7 +90,7 @@ Add the following codes within `{}` brackets in template content to have data po
 - `{contact_name}` / `{salutation_name}`: Customer name; the second is meant for greetings and prints "valued customer" when there is no name.
 - `{site_name}`: Your site's name.
 
-**Values are printed as text.** What a tag puts into the e-mail body (a customer's name, a vehicle title, a message) is printed as text, not as HTML, so a link or markup typed into a name does not become a link in the e-mail. Tags whose name ends in `url` (for example `{my_account_url}`) are cleaned as a link address. The subject line is unchanged. Rentiva Pro's saved e-mail bodies (vendor, message, payout and vehicle e-mails) work the same from Pro 6.7.2.
+**Values are printed as text.** What a tag puts into the e-mail body (a customer's name, a vehicle title, a message) is printed as text, not as HTML, so a link or markup typed into a name does not become a link in the e-mail. Tags whose name ends in `url` (for example `{my_account_url}`) are cleaned as a link address. The subject line is unchanged. MHM Rentiva Pro's saved e-mail bodies (vendor, message, payout and vehicle e-mails) work the same from Pro 6.7.2.
 
 **Bank transfer deadline.** While auto-cancel is on, the customer's booking e-mail for a bank-transfer order ends with the time to send the transfer by. It is added after the body, so an edited body keeps it (see [Payments](./payments.md)).
 

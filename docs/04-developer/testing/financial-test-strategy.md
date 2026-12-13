@@ -13,7 +13,7 @@ Tests in the financial layer must pass with 100% coverage. Any failure causes th
 
 # 🛡️ Financial Test Strategy
 
-The Rentiva Financial Layer uses a multi-layered test strategy to track money and prevent erroneous transactions. The core principles of this strategy are **Immutability** and **Atomicity**.
+The MHM Rentiva Financial Layer uses a multi-layered test strategy to track money and prevent erroneous transactions. The core principles of this strategy are **Immutability** and **Atomicity**.
 
 ---
 

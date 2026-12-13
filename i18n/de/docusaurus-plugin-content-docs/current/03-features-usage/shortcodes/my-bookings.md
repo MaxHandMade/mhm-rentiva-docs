@@ -16,7 +16,7 @@ Diese Seite beschreibt das Modul „Account Bookings“ als Standardreferenz und
 - Funktionen
 - Hinweise für Entwickler
 
-Das Modul „Account Bookings“ dient dazu, **Konto**-Buchungsprozesse auf der Rentiva-Plattform zu verwalten und Besuchern anzuzeigen.
+Das Modul „Account Bookings“ dient dazu, **Konto**-Buchungsprozesse auf der MHM Rentiva-Plattform zu verwalten und Besuchern anzuzeigen.
 
 ## Verwendung
 
@@ -43,7 +43,7 @@ Folgende Parameter stehen im Shortcode zur Verfügung:
 | `order` | `DESC` | Steuert die **allgemeine** Sortierrichtung des Moduls. |
 | `hide_nav` | `false` | Sichtbarkeitsschalter. `1` (an) oder `0` (aus). |
 
-Die Optionen **Navigation ausblenden** und **Fahrzeugbild anzeigen** werden in den Editoren nicht mehr angeboten. Bei aktivem WooCommerce (Rentiva setzt es voraus) hatten sie nie eine Wirkung, daher sehen Seiten, die sie noch enthalten, unverändert aus.
+Die Optionen **Navigation ausblenden** und **Fahrzeugbild anzeigen** werden in den Editoren nicht mehr angeboten. Bei aktivem WooCommerce (MHM Rentiva setzt es voraus) hatten sie nie eine Wirkung, daher sehen Seiten, die sie noch enthalten, unverändert aus.
 
 
 ## Die Seite „Mein Konto“ {#my-account-page}

@@ -16,7 +16,7 @@ Esta página describe el módulo Favoritos de la cuenta como referencia estánda
 - Características
 - Notas para desarrolladores
 
-El módulo Favoritos de la cuenta está diseñado para gestionar y mostrar a los visitantes los favoritos de la **cuenta** en la plataforma Rentiva.
+El módulo Favoritos de la cuenta está diseñado para gestionar y mostrar a los visitantes los favoritos de la **cuenta** en la plataforma MHM Rentiva.
 
 ## Uso
 

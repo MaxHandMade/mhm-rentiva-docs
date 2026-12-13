@@ -16,7 +16,7 @@ Bu sayfa, Booking form modülü konusunu teknik ve operasyonel açıdan standart
 - Özellikler
 - Geliştirici Notları
 
-Booking form modülü, Rentiva platformundaki **reservation** süreçlerini yönetmek ve kullanıcılara sunmak için tasarlanmıştır.
+Booking form modülü, MHM Rentiva platformundaki **reservation** süreçlerini yönetmek ve kullanıcılara sunmak için tasarlanmıştır.
 
 ## Kullanım
 

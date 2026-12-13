@@ -13,7 +13,7 @@ Kurulum Sihirbazı, yeni bir WordPress kurulumunda MHM Rentiva'yı hazırlamanı
 
 ## Adım 1: Sistem gereksinimleri (Sistem kontrolü)
 
-WordPress ortamınızı tarayarak Rentiva'nın güvenilir şekilde çalışabildiğini doğrular. Her satırda mevcut değer, önerilen değer ve durum görünür. Devam etmeden önce gerekli olarak işaretlenen her şeyi çözün:
+WordPress ortamınızı tarayarak MHM Rentiva'nın güvenilir şekilde çalışabildiğini doğrular. Her satırda mevcut değer, önerilen değer ve durum görünür. Devam etmeden önce gerekli olarak işaretlenen her şeyi çözün:
 
 - **WooCommerce:** Kurulu ve Aktif olup olmadığı denetlenir (zorunlu).
 - **PHP sürümü:** Eklentinin gerektirdiği en düşük sürümle karşılaştırılır (PHP 8.1+).
@@ -31,7 +31,7 @@ En düşük PHP ve WordPress sürümleri eklentinin kendisinden okunur; bu adım
 
 ## Adım 2: Gerekli sayfalar
 
-Rentiva; arama, araç ayrıntıları, rezervasyon ve iletişim için özel WordPress sayfaları (kısa kod sayfaları) kullanır. Bu sayfaları **Eksik sayfaları oluştur** düğmesiyle oluşturabilir ya da mevcut sayfaları bağlamak için **Kısa kod sayfalarını aç** düğmesini kullanabilirsiniz. Sihirbazın yapılandırdığı sayfalar (önerilen adresleriyle):
+MHM Rentiva; arama, araç ayrıntıları, rezervasyon ve iletişim için özel WordPress sayfaları (kısa kod sayfaları) kullanır. Bu sayfaları **Eksik sayfaları oluştur** düğmesiyle oluşturabilir ya da mevcut sayfaları bağlamak için **Kısa kod sayfalarını aç** düğmesini kullanabilirsiniz. Sihirbazın yapılandırdığı sayfalar (önerilen adresleriyle):
 
 1. **Rezervasyon formu** (`[rentiva_booking_form]`) -> `/rezervasyon-formu/`
 2. **Araç arama** (`[rentiva_unified_search]`) -> `/arac-arama/`
