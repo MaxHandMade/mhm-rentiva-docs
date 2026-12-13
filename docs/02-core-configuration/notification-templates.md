@@ -40,6 +40,10 @@ Core messages related to the customer's rental process. Each one has its own **E
   - **Booking Changed: Remaining Payment (Customer):** sent when a change by your team moves the payment deadline; the booking is not cancelled automatically.
   - **Payment Received After Cancellation (Customer):** sent when a payment arrives after the booking was cancelled.
   The payment link itself is sent by **Remaining Payment Link (Customer)** when you press **Send Payment Link** on a booking.
+- **Rental document e-mails** (Since 6.6.0): three customer e-mails that carry a booking document, sent when you give the renter the document from the booking's **Documents** or **Handover and return** box (see [Rental Documents](../03-features-usage/rental-documents.md)):
+  - **Rental Agreement Copy (Customer):** the copy of the agreement the renter accepted.
+  - **Vehicle Handover Record (Customer):** the record of the vehicle's condition at handover.
+  - **Vehicle Return Record (Customer):** the record of the vehicle's condition at return.
 
 The subject and content you see in these fields are exactly what is sent. If you saved the settings screen with an earlier default subject, the new default is shown and used; a subject you wrote yourself is kept.
 
@@ -48,7 +52,7 @@ Templates specific to refund processes:
 - **Customer Refund Email:** The refunded amount, the booking number and how the money reaches the customer.
 - **Admin Refund Email:** Information sent to the administrator for accounting and operational tracking.
 
-When a refund is paid back by hand (bank transfer, cash), the customer receives Rentiva's "the refund will be transferred to you manually" email instead of the WooCommerce "your order has been refunded" email. If Rentiva's email is switched off, or the booking has no valid address, WooCommerce's email is sent as before. For a refund the payment gateway returns itself, the WooCommerce email is unchanged. When you confirm the hand transfer of a refund, the customer gets a second email: "…your refund has been transferred to you", with the transfer reference if you entered one.
+When a refund is paid back by hand (bank transfer, cash), the customer receives MHM Rentiva's "the refund will be transferred to you manually" email instead of the WooCommerce "your order has been refunded" email. If MHM Rentiva's email is switched off, or the booking has no valid address, WooCommerce's email is sent as before. For a refund the payment gateway returns itself, the WooCommerce email is unchanged. When you confirm the hand transfer of a refund, the customer gets a second email: "…your refund has been transferred to you", with the transfer reference if you entered one.
 
 ### 3. Message and Vendor Notifications (Pro)
 > These tabs appear when **MHM Rentiva Pro** is active.
@@ -90,7 +94,7 @@ Add the following codes within `{}` brackets in template content to have data po
 - `{contact_name}` / `{salutation_name}`: Customer name; the second is meant for greetings and prints "valued customer" when there is no name.
 - `{site_name}`: Your site's name.
 
-**Values are printed as text.** What a tag puts into the e-mail body (a customer's name, a vehicle title, a message) is printed as text, not as HTML, so a link or markup typed into a name does not become a link in the e-mail. Tags whose name ends in `url` (for example `{my_account_url}`) are cleaned as a link address. The subject line is unchanged. Rentiva Pro's saved e-mail bodies (vendor, message, payout and vehicle e-mails) work the same from Pro 6.7.2.
+**Values are printed as text.** What a tag puts into the e-mail body (a customer's name, a vehicle title, a message) is printed as text, not as HTML, so a link or markup typed into a name does not become a link in the e-mail. Tags whose name ends in `url` (for example `{my_account_url}`) are cleaned as a link address. The subject line is unchanged. MHM Rentiva Pro's saved e-mail bodies (vendor, message, payout and vehicle e-mails) work the same from Pro 6.7.2.
 
 **Bank transfer deadline.** While auto-cancel is on, the customer's booking e-mail for a bank-transfer order ends with the time to send the transfer by. It is added after the body, so an edited body keeps it (see [Payments](./payments.md)).
 
@@ -120,6 +124,7 @@ On a booking's edit screen, the **Send Email to Customer** box lets you pick a t
 ### Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
+| 14.12.2026 | 6.6.0 | Three rental document e-mails added: Rental Agreement Copy, Vehicle Handover Record and Vehicle Return Record (Customer). |
 | 03.12.2026 | 6.5.2 / Pro 6.7.2 | Tag values printed as text; bank transfer deadline at the end of the booking e-mail. |
 | 02.12.2026 | 6.5.1 | The administrator's copy of the cancellation e-mail has its own text. |
 | 01.12.2026 | 6.5.0 | Four remaining payment e-mails, boxes and buttons in templates, and the vendor placeholder list added. |

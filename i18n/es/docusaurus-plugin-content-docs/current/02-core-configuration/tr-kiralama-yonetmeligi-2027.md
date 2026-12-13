@@ -22,4 +22,4 @@ Qué registra MHM Rentiva 6.6.0 para empresas de alquiler en Turquía. Todo est�
 - **Vehículos de proveedores (Pro):** los documentos nombran el sitio como "Aracı platform" y al proveedor como "Araç sahibi" (declaración del propio proveedor, no verificada).
 - No incluido en 6.6.0: el perfil de país Turquía (previsto como complemento gratuito aparte), la opción de firma manuscrita y los números de permiso de conducir.
 
-La guía completa está disponible en turco: [guía en turco](/tr/core-configuration/tr-rental-regulation-2027).
+La guía completa está disponible en turco: [guía en turco](https://maxhandmade.github.io/mhm-rentiva-docs/tr/docs/core-configuration/tr-rental-regulation-2027).

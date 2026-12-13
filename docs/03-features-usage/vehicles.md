@@ -72,7 +72,7 @@ MHM Rentiva Pro supports VIP Transfer operations in addition to standard rentals
 ## Gallery and Image Management
 
 - **Vehicle Image:** The main profile photo shown in search results.
-- **Vehicle Gallery:** Up to 10 photos showing the interior and exterior details of the vehicle.
+- **Vehicle Gallery:** Up to 50 photos by default, showing the interior and exterior details of the vehicle. The gallery box states the real limit (since 6.6.0; it used to say 10).
 
 ---
 
@@ -126,7 +126,7 @@ You can move a vehicle to the Trash from the row action, the bulk action or the 
 
 ## AssetManager Admin Scope
 
-As of v4.22.0, `AssetManager::enqueue_admin_assets()` runs only on Rentiva admin pages (guarded by `is_rentiva_admin_page()`). In v4.22.1, the `mhmrentiva_vehicle`, `mhmrentiva_booking`, and `mhmrentiva_addon` post types were also added to the guard. This ensures that CSS variables (`css-variables.css`) load correctly and KPI cards are not broken.
+As of v4.22.0, `AssetManager::enqueue_admin_assets()` runs only on MHM Rentiva admin pages (guarded by `is_rentiva_admin_page()`). In v4.22.1, the `mhmrentiva_vehicle`, `mhmrentiva_booking`, and `mhmrentiva_addon` post types were also added to the guard. This ensures that CSS variables (`css-variables.css`) load correctly and KPI cards are not broken.
 
 ---
 
@@ -140,6 +140,7 @@ As of v4.22.0, `AssetManager::enqueue_admin_assets()` runs only on Rentiva admin
 | Date | Version | Note |
 | :--- | :--- | :--- |
 | 02.12.2026 | 6.5.1 | Calendar view lists vehicles by their nearest upcoming pickup. |
+| 14.12.2026 | 6.6.0 | Gallery box states the real limit of 50 images. |
 | 01.12.2026 | 6.5.0 | Blocked Dates calendar shows two months on a desktop; vehicle list column notes. |
 | 18.11.2026 | 6.4.0 | Vehicle list cards and columns, the new vehicle edit screen layout, Blocked Dates box, and trash warning with Restore vehicle documented. |
 | 29.06.2026 | 4.61.0 | "Added by" (vendor/operator) vehicle-list column and quick day block from the Monthly Reservation Calendar documented. |

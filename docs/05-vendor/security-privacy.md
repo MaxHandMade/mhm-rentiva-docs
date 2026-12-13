@@ -27,7 +27,7 @@ Vendor data is protected by four main layers, from the database level to the app
 
 Vendors' IBANs and identity documents are never stored as plain text.
 
-- **Cipher:** modern authenticated encryption (XChaCha20-Poly1305). A value is tied to its owner and field, so it cannot be copied to another record and still open. IBANs stored by Rentiva before 6.3.0 were converted on update; one that could not be converted is listed in a notice, and the vendor enters it again under **My profile** (you approve it).
+- **Cipher:** modern authenticated encryption (XChaCha20-Poly1305). A value is tied to its owner and field, so it cannot be copied to another record and still open. IBANs stored by MHM Rentiva before 6.3.0 were converted on update; one that could not be converted is listed in a notice, and the vendor enters it again under **My profile** (you approve it).
 - **Key:** by default derived from the WordPress keys (salts). You can add a key of your own: define `MHM_RENTIVA_SENSITIVE_KEY` in `wp-config.php` (a base64-encoded 32-byte value). While none is set, the Vendor Management page shows a notice with a ready-made line. Add it once, above "That's all, stop editing!", and do not change the WordPress keys in the same edit. **Got it, do not show this again** hides the notice for you when your salts live in `wp-config.php`; the advice stays under **Tools > Site Health**.
 - **Keep the line.** Data saved with the key cannot be read without it. If the key is missing or different you see an error notice and IBANs and documents cannot be read; putting the previous value back fixes it, defining a new key recovers nothing. Move the line together with the WordPress keys when you move the site.
 - **Viewing is recorded.** The IBAN is masked everywhere; **Show** on the vendor's page or in the approval window reveals it, and every reveal, every document opening, IBAN decision, payout decision and commission change is written to an audit log with the administrator and the time.
@@ -74,6 +74,17 @@ Logs can be monitored from the **System Logs** section of the admin panel and ar
 
 ---
 
+## 🧾 5a. Vendor Details on Booking Documents
+
+Since MHM Rentiva Pro 6.8.0. A booking document handed to a renter (rental agreement, handover and return records) for a vendor's vehicle prints a **Vehicle owner** line. Only these items of the vendor's profile reach it, and only as plain text, one line each, at most 120 characters:
+
+- the account holder name (the display name if there is none) and the city;
+- the tax office and a **10-digit** tax number. An 11-digit number is a personal ID number and is never printed.
+
+The IBAN, e-mail address, phone number and uploaded documents are never printed. The details are the vendor's own declaration and are not verified. They are copied into the document when it is sealed, so the renter's copy, the print and the personal data export carry them as they were then, and the document is kept under the retention period you set like any other. The line is added even when the licence has lapsed. See [Rental documents](../03-features-usage/rental-documents.md).
+
+---
+
 ## ⚙️ 5. Technical Security Summary
 
 | Mechanism | Protection Type | Detail |
@@ -90,6 +101,7 @@ Logs can be monitored from the **System Logs** section of the admin panel and ar
 ## Changelog
 | Date | Version | Note |
 |---|---|---|
+| 13.12.2026 | Pro 6.8.0 | Vendor details printed on the booking documents of a vendor's vehicle documented. |
 | 01.12.2026 | Pro 6.7.0 | Encryption, the optional `MHM_RENTIVA_SENSITIVE_KEY`, the vendor-side IBAN change with an e-mailed code and the audit log documented. |
 | 23.04.2026 | 4.27.2 | English translation added. |
 | 19.03.2026 | 4.21.2 | Data encryption, IBAN approval workflow, and media isolation details added. |

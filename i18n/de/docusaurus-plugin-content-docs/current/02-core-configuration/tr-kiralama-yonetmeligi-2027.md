@@ -22,4 +22,4 @@ Was MHM Rentiva 6.6.0 für türkische Vermietungsbetriebe erfasst. Alles ist sta
 - **Pro, Fahrzeuge von Anbietern:** Dokumente nennen die Website "Aracı platform" und den Anbieter "Araç sahibi" (Eigenangabe des Anbieters, nicht geprüft).
 - Nicht in 6.6.0: das Länderprofil Türkei (als separates kostenloses Add-on geplant), die Option der handschriftlichen Unterschrift und Führerscheinnummern.
 
-Die vollständige Anleitung gibt es auf Türkisch: [Türkische Anleitung](/tr/core-configuration/tr-rental-regulation-2027).
+Die vollständige Anleitung gibt es auf Türkisch: [Türkische Anleitung](https://maxhandmade.github.io/mhm-rentiva-docs/tr/docs/core-configuration/tr-rental-regulation-2027).

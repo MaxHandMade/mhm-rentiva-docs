@@ -19,7 +19,7 @@ The system manages payments through two primary channels:
 ### 1. Frontend (Customer) Payments
 All rental transactions made by customers on your website flow through the **WooCommerce** cart.
 - **Process:** Customer selects a vehicle > sets dates > clicks "Rent Now" > product is added to cart > card details are entered on the payment page.
-- **Critical Note:** When the customer completes payment, the WooCommerce order becomes "Processing" or "Completed"; accordingly, the Rentiva booking is automatically set to "Confirmed".
+- **Critical Note:** When the customer completes payment, the WooCommerce order becomes "Processing" or "Completed"; accordingly, the MHM Rentiva booking is automatically set to "Confirmed".
 - **Guests:** A visitor who is not logged in can book without an account. The booking form asks nothing extra; the name, email and phone from the payment page's billing details are saved on the booking.
 
 ### 2. Cart and Payment Page Look
@@ -36,11 +36,11 @@ When the cart holds a rental together with other products, the payment options o
 
 ### 3. Classic Cart Page
 
-When the cart holds a rental, Rentiva shows WooCommerce's **classic** cart and payment pages even if your pages use the Cart or Checkout block, so that the booking steps, the deposit and the remaining amount are shown. A cart with only shop products keeps the Cart block, and an order without a booking still uses the Checkout block.
+When the cart holds a rental, MHM Rentiva shows WooCommerce's **classic** cart and payment pages even if your pages use the Cart or Checkout block, so that the booking steps, the deposit and the remaining amount are shown. A cart with only shop products keeps the Cart block, and an order without a booking still uses the Checkout block.
 
 - **Setting:** MHM Rentiva > Settings > Payment tab > **Classic cart page** (on by default). Turn it off only if you have customized the Cart block itself.
 - The classic cart stays in place until that cart is emptied.
-- If your cart or checkout page uses a block, an administrator sees a notice on Rentiva screens and the Plugins page explaining this. Click **Got it, do not show this again** to hide it; the choice is saved per administrator.
+- If your cart or checkout page uses a block, an administrator sees a notice on MHM Rentiva screens and the Plugins page explaining this. Click **Got it, do not show this again** to hide it; the choice is saved per administrator.
 - With the setting off, the Checkout block can still list every payment method for a rental, but a method that is not allowed for rentals (see below) is refused when chosen.
 
 ### 4. Cash on Delivery Is Not Offered for Rentals
@@ -66,7 +66,7 @@ When two customers race for the same dates, the one who loses sees a single mess
 Used for bookings created manually from the admin panel.
 - **Cash Collection:** If you collect cash on vehicle handover, you can mark it as "Offline Payment" from the booking details.
 - **Bank Transfer:** Works integrated with the "BACS" (Bank Transfer) method in WooCommerce. After a transfer order, the thank-you page shows a **Your transfer** card with the order number as the reference, the amount to send (the order total as WooCommerce charges it, including tax, coupons and fees) and the amount due at pickup. A logged-in customer uploads the transfer receipt from the booking in My Account (**Upload receipt**); a guest is asked to email the receipt, with the order number, to the shop's email address. The booking is confirmed once you approve the payment.
-  - **Time to pay by:** while **Enable Auto-Cancel** is on (Settings > Booking), the card also shows **Send by** with the time (the booking time plus **Payment Deadline (Minutes)**) and the sentence "If the payment is not approved by then, the booking is cancelled automatically." The customer's booking e-mail ends with the same notice, with date and time ("Send your transfer by: …"); it is added even when you edited the e-mail body, and also when you send the e-mail again from the booking screen. It is not shown for a transfer of the remaining amount, while auto-cancel is off, or for a booking that is not cancelled automatically (for example one you entered by hand as offline, or one waiting for a refund review).
+  - **Time to pay by:** while **Enable Auto Cancel** is on (Settings > Booking), the card also shows **Send by** with the time (the booking time plus **Payment Deadline (Minutes)**) and the sentence "If the payment is not approved by then, the booking is cancelled automatically." The customer's booking e-mail ends with the same notice, with date and time ("Send your transfer by: …"); it is added even when you edited the e-mail body, and also when you send the e-mail again from the booking screen. It is not shown for a transfer of the remaining amount, while auto-cancel is off, or for a booking that is not cancelled automatically (for example one you entered by hand as offline, or one waiting for a refund review).
   - **Receipt file:** JPG, PNG or PDF, up to 5 MB (or the server's upload limit, if that is lower). A larger file is refused with "The receipt is too large. The maximum size is 5 MB."
 - **Unpaid orders:** An order that has no booking behind it (for example a payment page that was halted) cannot be paid, so no money can arrive without a booking.
 
@@ -95,7 +95,7 @@ For a deposit booking, **Remaining payment** decides how the rest is collected. 
 
 | Option | What happens |
 | :--- | :--- |
-| **At pickup** (default) | The customer pays the remaining amount when the vehicle is handed over. This is how Rentiva has always worked. |
+| **At pickup** (default) | The customer pays the remaining amount when the vehicle is handed over. This is how MHM Rentiva has always worked. |
 | **Online, by the end of the free cancellation period** | The customer pays the remaining amount through your site, by a payment link, before free cancellation ends. If it is not paid by then, the booking is cancelled and the deposit is not refunded. |
 
 The free cancellation period is **Cancellation Deadline (Hours)** in the same section. The payment deadline is that many hours before pickup.
@@ -135,7 +135,7 @@ On the booking's edit screen, in the **Payment Management** box:
 - **Cancel without refund** appears once the customer's time has run out and the remaining amount is still unpaid. Enter the reason (it is required and goes to the booking history) and confirm. The customer is not refunded and receives the same e-mail as for the automatic cancellation.
 - **Mark Payment Received**, **Process Remaining Amount** and the customer's receipt upload are not offered on these bookings, because every payment goes through a WooCommerce order. Approving a bank transfer receipt is not offered either.
 
-Rentiva also shows notices on its booking list and dashboard for the cases that need you: an unpaid debt after the vehicle was handed over, a hold that ran out unpaid, a payment that arrived after the cancellation, a bank transfer still waiting after the deadline, and a hand-entered booking nobody has paid. Each links to the matching bookings.
+MHM Rentiva also shows notices on its booking list and dashboard for the cases that need you: an unpaid debt after the vehicle was handed over, a hold that ran out unpaid, a payment that arrived after the cancellation, a bank transfer still waiting after the deadline, and a hand-entered booking nobody has paid. Each links to the matching bookings.
 
 ### What happens at the deadline
 
@@ -156,8 +156,44 @@ A booking whose remaining amount is paid online is paid alone:
 
 Four customer e-mails belong to this flow. Each has its own **Enabled** switch under **MHM Rentiva > Settings > Notification Templates** (their text is not edited there): **Remaining Payment Reminder (Customer)**, **Cancelled: Remaining Payment Not Received (Customer)**, **Booking Changed: Remaining Payment (Customer)** and **Payment Received After Cancellation (Customer)**. The payment link e-mail, **Remaining Payment Link (Customer)**, is sent when you press **Send Payment Link**. See [Notification Templates](./notification-templates.md).
 
-:::info Rentiva Pro
-With Rentiva Pro 6.7.0, a vendor's vehicle always collects the remaining amount online, whatever this setting says. See the vendor pages for what vendors and their customers see.
+:::info MHM Rentiva Pro
+With MHM Rentiva Pro 6.7.0, a vendor's vehicle always collects the remaining amount online, whatever this setting says. See the vendor pages for what vendors and their customers see.
+:::
+
+---
+
+## 🧾 Prepayment Notice at Checkout
+
+Since 6.6.0, you can show the customer the amount they agree to prepay before they place the booking. It is off by default; turn it on, and choose text or a tick box, under **Prepayment notice** in [Booking Settings](./booking-settings.md#-prepayment-notice).
+
+- The notice sits above the button that confirms the booking at checkout, and on the payment page of a booking that is paid later. The amount is what is due now: the deposit for a deposit booking, otherwise the full price.
+- It is not shown when the customer pays the remaining amount.
+- With **The customer ticks a box**, a booking cannot be placed until the box is ticked.
+- Each showing is saved with the booking and appears in its **Documents** box (see [Rental Documents](../03-features-usage/rental-documents.md)). If your theme removes the notice from the page, the record reads "not verified".
+- The checkout stays on the classic page when a rental is in the cart, so the notice appears there. A payment sent straight to the WooCommerce Store API, without the page, has to confirm the prepayment in the request when the box mode is on.
+
+---
+
+## 🔎 Cancelled Paid Orders and Refund Review
+
+When you cancel a paid order in WooCommerce, the booking is cancelled with it, and if the order still holds money that can be refunded, the booking is put up for **refund review**. Since 6.6.0.
+
+- You receive one e-mail, the order gets a note, and the booking history records it. The review is the same one described under **Needs review** on [Bookings](../03-features-usage/bookings.md#cancellation-and-refund): refund the order, or close the review with **No refund is due** and a reason.
+- A review you already closed with "No refund is due" is not reopened; the order gets a note and the log gets a line instead.
+- If the order is reopened while the review is open, the review stays open.
+- **Hourly check.** Once an hour the plugin looks for cancelled orders that still hold paid money, including orders cancelled before this version. It never changes a booking's status. After updating to 6.6.0, the first checks also go through older cancelled orders, so you may receive one review e-mail for each of them.
+- **Notice.** While bookings wait, the booking list and the dashboard show a lasting notice, for example "1 booking is waiting for a refund review: it holds paid money that needs your decision", with a link to the filtered list.
+
+---
+
+## ⏱️ Payment Deadline and Payment Method
+
+- **The payment deadline is counted from the booking time** and is stored with the booking. Automatic cancellation reads that stored time. A customer whose card fails and who then switches to bank transfer gets a longer deadline, never a shorter one. Bank transfers use **Bank transfer payment window (minutes)** when you set it (see [Booking Settings](./booking-settings.md)).
+- **The real payment method is shown.** The **Payment Management** box and the booking list show the payment method of the WooCommerce order, for example the title of your bank transfer gateway, instead of a generic "Online".
+- **The WooCommerce order screen** no longer lists MHM Rentiva's internal keys among the custom fields; a **Booking: #N** link takes you to the booking.
+
+:::note Updating from an earlier version
+Bookings opened before the update may be cancelled a few minutes earlier than expected once, because the deadline is now counted from the booking time.
 :::
 
 ---
@@ -168,7 +204,7 @@ With Rentiva Pro 6.7.0, a vendor's vehicle always collects the remaining amount 
 - **A transfer booked too late for a deposit** (Pro): when the vehicle's remaining amount is paid online, a transfer whose start is closer than the free cancellation hours plus 24 hours is paid in full, like a rental. This includes a vendor's vehicle, which always collects the remaining amount online.
 - **Moving a booking to another vehicle** while its deposit payment is still in progress (for example a bank transfer on hold) keeps the booking's payment terms, and the remaining amount is not lost. A move between your own vehicles and vendor vehicles waits until the payment completes or its order is cancelled.
 - **A remaining-payment order clears the balance only with new money.** A payment through the booking's current link, for the full amount due, closes the balance. A link that is out of date, or an order that is paid again after an earlier payment, leaves the balance as it is and puts a warning on the booking until you click **I have checked it**.
-- **Stores that enter prices without tax:** when a booking is re-priced after its deposit was paid, the remaining amount takes the deposit's tax into account, and refunds are counted without their tax when Rentiva works out how much money it kept.
+- **Stores that enter prices without tax:** when a booking is re-priced after its deposit was paid, the remaining amount takes the deposit's tax into account, and refunds are counted without their tax when MHM Rentiva works out how much money it kept.
 - **A transfer in the cart** shows its route and pickup time, and no return date.
 - **A cancelled or refunded rental's thank-you page** no longer says the booking was received and no longer shows bank details to pay for it.
 
@@ -176,7 +212,7 @@ With Rentiva Pro 6.7.0, a vendor's vehicle always collects the remaining amount 
 
 ## 🛠️ Supported Payment Methods
 
-All WooCommerce-compatible plugins work with Rentiva. The most commonly used:
+All WooCommerce-compatible plugins work with MHM Rentiva. The most commonly used:
 - **Global:** Stripe, PayPal, Square.
 - **Local (Turkey):** iyzico, PayTR, Param.
 
@@ -200,6 +236,7 @@ All WooCommerce-compatible plugins work with Rentiva. The most commonly used:
 ### Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
+| 14.12.2026 | 6.6.0 | Prepayment notice, refund review of cancelled paid orders, hourly check and notice, payment deadline counted from the booking time, real payment method and cleaner WooCommerce order screen. |
 | 03.12.2026 | 6.5.2 | Time to pay by on the bank transfer card and in the booking e-mail; receipt size limit. |
 | 02.12.2026 | 6.5.1 | Payment options of a mixed cart use the deposit card's accent colour. |
 | 01.12.2026 | 6.5.0 | Remaining payment setting (At pickup or Online), what happens at the deadline, paid-alone rule, declined card, vehicle move and tax notes added. |

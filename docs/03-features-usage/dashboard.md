@@ -12,7 +12,7 @@ The Dashboard shows your business at a glance: booking figures, what is still ow
 
 ![MHM Rentiva Dashboard](/img/docs/screens/dashboard.webp)
 
-Admin notices appear under the page title, as on every Rentiva screen. When an online remaining payment needs a decision (an unpaid debt after pickup, a hold that ran out, a payment that arrived after a cancellation and so on), a notice here counts the bookings and links to them; see [Remaining Payment](../02-core-configuration/payments.md#remaining-payment). On a phone, wide tables such as **Recent Bookings** scroll inside their own box instead of widening the page.
+Admin notices appear under the page title, as on every MHM Rentiva screen. WordPress's own update, maintenance and PHP version notices show here too (they were hidden before 6.6.0). When an online remaining payment needs a decision (an unpaid debt after pickup, a hold that ran out, a payment that arrived after a cancellation and so on), a notice here counts the bookings and links to them; see [Remaining Payment](../02-core-configuration/payments.md#remaining-payment). On a phone, wide tables such as **Recent Bookings** scroll inside their own box instead of widening the page.
 
 ---
 
@@ -45,7 +45,7 @@ Cancelled and refunded bookings are no longer counted in **Total Bookings**, thi
 
 ## ⚡ Quick Actions
 
-Shortcuts to **Add New Booking**, **All Bookings**, **Add New Vehicle**, **All Vehicles**, **Settings**, **Customers** and **Additional Services**. Rentiva Pro adds shortcuts to its own screens (Reports, Vendors, Messages, Export); each one appears only when your license includes that feature.
+Shortcuts to **Add New Booking**, **All Bookings**, **Add New Vehicle**, **All Vehicles**, **Settings**, **Customers** and **Additional Services** (since 6.6.0 the last one opens the add-on screen). MHM Rentiva Pro adds shortcuts to its own screens (Reports, Vendors, Messages, Export); each one appears only when your license includes that feature.
 
 ---
 
@@ -63,6 +63,7 @@ Every dashboard box works in Lite. No box is held back for Pro.
 ### Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
+| 14.12.2026 | 6.6.0 | WordPress update, maintenance and PHP notices show on plugin screens; the Additional Services shortcut opens the add-on screen. |
 | 02.12.2026 | 6.5.1 | Chart number axis follows the admin language. |
 | 01.12.2026 | 6.5.0 | Notices under the title, remaining payment notices, phone layout. |
 | 18.11.2026 | 6.4.0 | Dashboard rewritten for the current screen: Bookings Value card, cancelled bookings no longer counted, Pending payment includes deposit balances and unpaid offline bookings, newest created bookings first, "Last 30 days" selector removed. |

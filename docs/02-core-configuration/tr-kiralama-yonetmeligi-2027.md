@@ -19,7 +19,9 @@ What MHM Rentiva 6.6.0 records for Turkish rental businesses. Everything is off 
 - **Agreement seal:** the agreement text the customer accepted is sealed with a fingerprint; a copy goes out by e-mail or as a printed copy; later changes are added as an addendum.
 - **Handover and return records:** issued from the booking screen, by e-mail or printed; corrections open a new version.
 - **Retention lock:** with a retention period above 0 years, documented or paid bookings are kept whole until the period you set ends. An admin can lift the lock with a recorded reason.
-- **Pro vendor vehicles:** documents name the site as "Aracı platform" and list the vendor as "Araç sahibi" (the vendor's own statement, not verified).
+- **Pro vendor vehicles:** documents name the site as "Aracı platform" (Intermediary platform) and list the vendor as "Araç sahibi" (Vehicle owner) (the vendor's own statement, not verified).
 - Not in 6.6.0: the Turkey country profile (planned as a separate free add-on), a wet-signature option, and driver licence numbers.
 
-The full guide is available in Turkish: [Türkçe rehber](/tr/core-configuration/tr-rental-regulation-2027).
+How to work with these documents on the booking screen: [Rental documents](../03-features-usage/rental-documents.md).
+
+The full guide is available in Turkish: [Türkçe rehber](https://maxhandmade.github.io/mhm-rentiva-docs/tr/docs/core-configuration/tr-rental-regulation-2027).

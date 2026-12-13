@@ -29,9 +29,11 @@ Next to the chips, the dropdowns **All payments** and **All payment methods**, p
 - **Paid** does not return deposit bookings that still owe a balance; those are under **Partially paid**.
 - The payment filter narrows together with the status chip and also works in the Trash view.
 
-**List columns:** Customer, Booking ID, Vehicle, Dates, Total, Deposit Amount, Remaining Amount, Payment, Status and Booking Type. A small **M** next to the type marks a booking entered by hand. In the Payment column the badge reads Unpaid or Pending (yellow), Paid (green), Partially paid (blue), or Refunded / Failed / Cancelled (red). The **Booking ID**, **Booking Type** and **Deposit Amount** columns are hidden by default; show them under **Screen Options** at the top of the page. The **Remaining Amount** of a cancelled or refunded booking is shown struck through.
+**List columns:** Customer, Booking ID, Vehicle, Dates, Total, Deposit Amount, Remaining Amount, Payment, Status and Booking Type. A small **M** next to the type marks a booking entered by hand. The **Payment** column also names the real payment method of the order, such as your bank transfer gateway (since 6.6.0). In the Payment column the badge reads Unpaid or Pending (yellow), Paid (green), Partially paid (blue), or Refunded / Failed / Cancelled (red). The **Booking ID**, **Booking Type** and **Deposit Amount** columns are hidden by default; show them under **Screen Options** at the top of the page. The **Remaining Amount** of a cancelled or refunded booking is shown struck through.
 
 On a **Pending** booking the row has an **Approve** link that confirms it without opening the booking.
+
+While a retention period is set, the bulk actions **Move to Trash**, **Delete permanently** and **Empty Trash** skip bookings that are kept, and the list says how many were kept and the earliest date they can go (see [Rental Documents](../03-features-usage/rental-documents.md)).
 
 (Pro) When your license includes export, administrators also see an **Export** button in the list toolbar. It opens the Export screen. Editors, and sites without the export feature, do not see it.
 
@@ -96,6 +98,7 @@ Open a booking from the list to edit it. The header reads "← Bookings · Custo
 **Left column**
 - **Edit Booking Details:** booking reference and type, vehicle, pickup and return date and time, status, additional services with quantities, and special notes. There is no guest count field (a value already stored is kept).
 - **Payment Management:** amounts, payment status, deadlines, payment history, booking history and note entry (below).
+- **Documents** and **Handover and return** (since 6.6.0): the booking's rental agreement, prepayment notice records, handover and return records, and the retention lock. See [Rental Documents](../03-features-usage/rental-documents.md). They are not available on a booking that has not been saved yet.
 
 The boxes can be dragged and the layout is remembered per user; the order above applies until you rearrange them.
 
@@ -110,7 +113,7 @@ If the booking's vehicle was moved to the Trash or is no longer published, the v
 You can move a booking to another vehicle with **Update**. What happens depends on the money:
 
 - **Nothing paid yet:** the booking is treated as made on the new vehicle, and takes that vehicle's remaining-payment terms. On a vehicle whose remaining amount is paid online, it becomes a full-payment booking paid by payment link.
-- **A payment collected, or in progress** (for example a bank transfer on hold, a checkout not yet finished or a card payment that can be retried): the booking keeps the terms it was paid under, and the remaining amount is not lost. You can move it to another vehicle of the same kind: your own vehicles with each other, or vendor vehicles with each other. With Rentiva Pro 6.7.2 a vendor's booking moves only to the same vendor's vehicles; a move to another vendor's vehicle is refused with "A paid booking cannot be moved to another vendor's vehicle. Cancel it and create a new booking." (or, while a payment is in progress, a notice to wait for the payment or cancel its order).
+- **A payment collected, or in progress** (for example a bank transfer on hold, a checkout not yet finished or a card payment that can be retried): the booking keeps the terms it was paid under, and the remaining amount is not lost. You can move it to another vehicle of the same kind: your own vehicles with each other, or vendor vehicles with each other. With MHM Rentiva Pro 6.7.2 a vendor's booking moves only to the same vendor's vehicles; a move to another vendor's vehicle is refused with "A paid booking cannot be moved to another vendor's vehicle. Cancel it and create a new booking." (or, while a payment is in progress, a notice to wait for the payment or cancel its order).
 - **Between your own vehicles and vendor vehicles**, a booking with money collected or on its way is not moved. The vehicle stays as it was, the rest of the form is saved and a notice says to wait for the payment or cancel its order, or, for a paid booking, to cancel it and create a new one.
 
 ### Dates and closed days
@@ -134,7 +137,7 @@ When the price does change:
 
 For a deposit booking that has not been paid at all (no payment collected, no WooCommerce order), a percentage deposit follows the new total at the rate the booking was made with: a 10% deposit stays 10% of the new total, and the remaining amount is written accordingly. Today's deposit rate in the settings is not applied to an existing booking.
 
-**Stores that enter prices without tax.** When such a booking is re-priced after its deposit was paid, the remaining amount takes the deposit's tax into account, and the edit screen accepts every valid new total. When Rentiva works out how much money it kept after a refund, it counts the refund without its tax. A fixed-amount deposit, a booking linked to an order, or a booking with a payment keeps its deposit as it is; only the remaining amount follows the new total.
+**Stores that enter prices without tax.** When such a booking is re-priced after its deposit was paid, the remaining amount takes the deposit's tax into account, and the edit screen accepts every valid new total. When MHM Rentiva works out how much money it kept after a refund, it counts the refund without its tax. A fixed-amount deposit, a booking linked to an order, or a booking with a payment keeps its deposit as it is; only the remaining amount follows the new total.
 
 ---
 
@@ -171,7 +174,7 @@ A remaining-payment link created before upgrading may be refused at checkout bec
 
 The **Payment Management** box ends with the **Booking History**.
 
-- **Add Note:** write a note, choose the **Type** (**Note** or **Customer Contact**) and click **Add Note**. An empty note is refused without blocking **Update**, and the result is shown inside the box. Rentiva writes the status, payment and system rows itself.
+- **Add Note:** write a note, choose the **Type** (**Note** or **Customer Contact**) and click **Add Note**. An empty note is refused without blocking **Update**, and the result is shown inside the box. MHM Rentiva writes the status, payment and system rows itself.
 - **History:** newest first, each row with its type (Note, Status Change, Payment Update, Customer Contact, System), date and "By" name. Rows written by the automatic jobs show **System**. Only the latest five are open; the rest sit behind "+ N more entries".
 - Every payment change is one row, for example "Payment: Pending → Partially paid". Deposit approval, remaining payment, a WooCommerce order, a refund, an automatic cancellation, a re-price on **Update** and a payment type change all write such a row.
 - Other rows: the hand transfer of a refund being closed, the reason when no refund is due, an email sent to the customer, and the remaining-payment link being created or emailed.
@@ -192,9 +195,11 @@ Choosing **Cancelled** in the **Status** list and pressing **Update** does exact
 - A paid WooCommerce booking that is not cancelled shows "It can be refunded from the WooCommerce order screen."
 - For offline money the box lists **Channel**, **Paid**, **Already refunded** and **Remaining refundable**.
 
-**Hand transfer (cash, bank transfer).** When the refund is paid back by hand, the status reads **Awaiting hand transfer**. Once you have handed the money over, type an optional **Payment reference (optional)** and click **Confirm hand transfer**. The booking history records it and, when a reference is entered, the customer receives an email saying the refund has been transferred with that reference. For a refund paid back by hand, the customer receives Rentiva's "refund will be transferred to you manually" email and not WooCommerce's "order refunded" email; when Rentiva's email is off or there is no address, WooCommerce's stays. A refund returned through the payment gateway keeps WooCommerce's email.
+**Hand transfer (cash, bank transfer).** When the refund is paid back by hand, the status reads **Awaiting hand transfer**. Once you have handed the money over, type an optional **Payment reference (optional)** and click **Confirm hand transfer**. The booking history records it and, when a reference is entered, the customer receives an email saying the refund has been transferred with that reference. For a refund paid back by hand, the customer receives MHM Rentiva's "refund will be transferred to you manually" email and not WooCommerce's "order refunded" email; when MHM Rentiva's email is off or there is no address, WooCommerce's stays. A refund returned through the payment gateway keeps WooCommerce's email.
 
 **Needs review.** When an automatic cancellation finds a paid order and no money moved, the status reads **Needs review**. **Cancel and start the refund** cancels and starts the refund. **No refund is due** closes the review; you must write the reason in **Why is no refund due?**, and it is recorded in the history. If the booking is already cancelled, refund the paid order from the WooCommerce order screen first.
+
+Since 6.6.0, a booking also lands in **Needs review** when you cancel its paid order in WooCommerce (see [Cancelled Paid Orders and Refund Review](../02-core-configuration/payments.md#-cancelled-paid-orders-and-refund-review)). While bookings wait, the booking list shows a lasting notice with the number waiting, for example "1 booking is waiting for a refund review: it holds paid money that needs your decision", and a link to the list filtered to them.
 
 **Refund from the WooCommerce order screen.** If an order is refunded in full there:
 - A booking that has not started (Pending, Pending Payment, Confirmed) is cancelled and its dates are freed; the payment status becomes Refunded.
@@ -232,6 +237,7 @@ Booking lists and widgets show the WooCommerce order number when the WooCommerce
 ### Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
+| 14.12.2026 | 6.6.0 | Refund review notice and filtered list, real payment method in the list, Documents and Handover and return boxes, kept bookings skipped by bulk trash and delete. |
 | 03.12.2026 | 6.5.2 / Pro 6.7.2 | Cancel without refund needs a reason on the server too; no Pay Remaining Amount before the deposit is taken; a paid booking stays with its vendor (Pro). |
 | 02.12.2026 | 6.5.1 | Calendar view order by nearest pickup; ID, Type and Deposit columns hidden by default; struck-through remaining amount. |
 | 01.12.2026 | 6.5.0 | Online remaining payment on the edit screen (Cancel without refund, hidden buttons), changing the vehicle while a payment is in progress, tax-exclusive re-pricing, remaining-payment order rule, and the Export button (Pro). |

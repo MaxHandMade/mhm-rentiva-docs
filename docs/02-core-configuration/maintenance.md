@@ -23,7 +23,7 @@ The panel has six buttons you can run with a single click:
 5.  **Optimize Tables:** Reclaims overhead in MySQL tables and refreshes indexes.
 6.  **Purge Old Logs:** Permanently deletes logs and queue entries older than 30 days.
 
-**Invalid meta keys** are cleaned from the report itself: after an analysis, the *Invalid Meta Keys* row shows a **Clean** button when there is something to remove. Since 6.1.5 this cleanup leaves keys under `_mhmcs_` alone — they belong to MHM Currency Switcher (each product's fixed prices and, where orders are stored as posts, the currency and exchange rate recorded on each order), not to Rentiva.
+**Invalid meta keys** are cleaned from the report itself: after an analysis, the *Invalid Meta Keys* row shows a **Clean** button when there is something to remove. Since 6.1.5 this cleanup leaves keys under `_mhmcs_` alone — they belong to MHM Currency Switcher (each product's fixed prices and, where orders are stored as posts, the currency and exchange rate recorded on each order), not to MHM Rentiva.
 
 :::info No backup, no deletion (6.1.5)
 The invalid-meta, orphaned-meta and old-log cleanups copy what they are about to remove into a backup table first. If that backup table cannot be created or filled, the cleanup **deletes nothing**, tells you why, and removes the backup table it could not fill. The backups each run makes are listed under **Incremental Cleanup Backups**.
@@ -83,7 +83,7 @@ The commission ledger, commission policy, vendor reports, background jobs, payou
 :::
 
 :::caution
-The uninstall operation cannot be undone. Vehicle, booking and transfer data is permanently deleted.
+The uninstall operation cannot be undone. Vehicle, booking and transfer data is permanently deleted. The exception is a booking under the retention period you set (see [Rental documents](../03-features-usage/rental-documents.md)): it is kept with its records, and the uninstall report tells you how many were kept.
 
 **Customer accounts survive.** Customers are WordPress users, and the uninstaller does not delete users or their profile data — only the bookings that referenced them.
 :::
