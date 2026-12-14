@@ -72,6 +72,8 @@ Die vollständigen Kundenbildschirme (**Kundendetails**, **Kunde bearbeiten** un
 
 Drücke **Escape** oder klicke außerhalb des Panels, um es zu schließen.
 
+Der Kundenname in einer Zeile öffnet dasselbe Panel auch per Tastatur: Fokussiere ihn mit **Tab** und drücke **Enter** (seit 6.6.1).
+
 ---
 
 ## 🔍 Live-Suche und Spaltensortierung (v4.39.0+)
@@ -114,6 +116,7 @@ Alle Endpunkte erfordern die Berechtigung `manage_options`.
 ### Änderungsprotokoll
 | Datum | Version | Hinweis |
 | :--- | :--- | :--- |
+| 15.12.2026 | 6.6.1 | Kundenzeilen öffnen das Detailpanel per Tastatur. |
 | 01.12.2026 | 6.5.0 | Der Kunden-CSV-Export maskiert Formeln nach Trennzeichen und Zeilenumbrüchen, mit unsichtbaren führenden Zeichen und vollbreiten Zeichen; Buchungen und Gesamtausgaben bleiben Zahlen. Die Detail-, Bearbeiten- und Hinzufügen-Bildschirme haben einen Zurück-Link. Auf dem Smartphone scrollt die Kundentabelle in ihrem Bereich. |
 | 18.11.2026 | 6.4.0 | Sortierung der Kundentabelle über den Spaltenkopf mit Screenreader-Ansage, gemischte Markierung bei „Alle auswählen“ und hinterlegte ausgewählte Zeilen dokumentiert; Karten, Spalten und Filter an den aktuellen Bildschirm angepasst. |
 | 09.11.2026 | 6.3.1 | Korrektur: Der Kasten „Lite-Limit-Hinweis“ wurde entfernt. Lite hat keine Kundenobergrenze und zeigt keinen Limit-Hinweis. |

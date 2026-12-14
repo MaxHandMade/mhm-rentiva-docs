@@ -72,6 +72,8 @@ Tam müşteri ekranları (**Müşteri ayrıntıları**, **Müşteriyi düzenle**
 
 Paneli kapatmak için **Escape**'e basın veya panelin dışına tıklayın.
 
+Satırdaki müşteri adı aynı paneli klavyeyle de açar: **Tab** ile odaklanıp **Enter**'a basın (6.6.1'den beri).
+
 ---
 
 ## 🔍 Canlı Arama ve Sütun Sıralama (v4.39.0+)
@@ -113,6 +115,7 @@ Tüm uç noktalar `manage_options` yetkisi gerektirir.
 ### Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
+| 15.12.2026 | 6.6.1 | Müşteri satırları ayrıntı panelini klavyeyle açar. |
 | 01.12.2026 | 6.5.0 | Müşteri CSV'si formülleri ayırıcılardan ve satır sonlarından sonra, görünmez baştaki karakterlerle ve tam genişlikli işaretlerle de kaçırır; Rezervasyonlar ve Toplam harcama sayı olarak kalır. Ayrıntı, düzenleme ve ekleme ekranlarında geri bağlantısı var. Telefonda Müşteriler tablosu kendi kutusunda kayar. |
 | 18.11.2026 | 6.4.0 | Müşteriler tablosunda sütun başlığından sıralama ve ekran okuyucu duyurusu, karışık tümünü seç işareti ve boyalı seçili satırlar belgelendi; kartlar, sütunlar ve süzgeç güncel ekrana göre düzeltildi. |
 | 09.11.2026 | 6.3.1 | Düzeltme: "Lite sınır bildirimi" kutusu kaldırıldı. Lite'ta müşteri sınırı yok, sınır bildirimi de gösterilmez. |

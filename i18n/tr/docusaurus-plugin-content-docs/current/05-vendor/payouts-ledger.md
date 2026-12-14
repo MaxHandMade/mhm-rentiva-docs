@@ -62,6 +62,8 @@ Kredinin ne zaman yazıldığı ve bildirimin nasıl çalıştığı için bkz. 
 6.5.0 öncesinde komisyon rezervasyonu açan müşteriye yazılabiliyor, sitenin kendi aracındaki iade müşteriye borç yazabiliyordu. Güncellemeden önce yazılmış satırlar düzeltilmez.
 :::
 
+Bayi panelinde her defter satırı durumunu ham İngilizce sözcükle değil, çevrilmiş adı ve tonuyla gösterir: tutulan kayıt **Beklemede** olarak görünür (Pro 6.8.1'den beri).
+
 ---
 
 ## ⚛️ 2. Atomik Ödeme Süreci (`AtomicPayoutService`)
@@ -124,6 +126,7 @@ $balance = Ledger::get_balance($vendor_id);
 ## Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 |---|---|---|
+| 15.12.2026 | Pro 6.8.1 | Bayi defteri her durumu çevrilmiş adıyla gösterir; tutulan kayıt **Beklemede** olarak görünür. |
 | 03.12.2026 | Pro 6.7.2 | Lisans düşmüşken de defter yazılır; İşleniyor'a geri alınan kapıda ödeme siparişi bekletilir. |
 | 01.12.2026 | Pro 6.7.0 | Kredi, ödenen her siparişte İşleniyor aşamasında yazılır; `held` durumu belgelendi. |
 | 18.11.2026 | Pro 6.5.0 | Komisyonun aracın sahibine yazılması, iadelerin özgün krediye karşı işlenmesi ve sitenin kendi filosu için satır yazılmaması belgelendi. |

@@ -17,7 +17,7 @@ Der Tab „Fahrzeugverwaltung“ ist der zentrale Bereich, in dem du die Mietpre
 Optimiere die Preise aller Fahrzeuge im System zentral an einer Stelle mithilfe von Multiplikatoren.
 
 - **Basispreis-Multiplikator:** Dient dazu, alle Fahrzeugpreise global zu erhöhen oder zu senken (z. B. 1.0 = Normalpreis, 1.2 = 20 % Aufschlag).
-- **Wochenendpreis-Multiplikator:** Der Preisaufschlag, der freitags, samstags und sonntags angewendet wird (gib z. B. 1.2 für einen Wochenendzuschlag von 20 % ein).
+- **Wochenendpreis-Multiplikator:** Der Preisaufschlag, der samstags und sonntags angewendet wird (gib z. B. 1.2 für einen Wochenendzuschlag von 20 % ein).
 - **Steuereinstellungen (WooCommerce):** Die Einstellungen „Preise inklusive Steuern“ und „Steuersatz (%)“ sind vollständig in das zentrale Steuersystem von WooCommerce integriert. Änderungen werden aus dem WooCommerce-Panel übernommen.
 
 ---

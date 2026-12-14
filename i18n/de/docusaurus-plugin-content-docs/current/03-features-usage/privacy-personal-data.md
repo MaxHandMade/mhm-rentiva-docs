@@ -51,6 +51,11 @@ Die Löschung folgt diesen Regeln:
 - **Anbieterverwarnungen und -sperre (Pro):** Die Verwarnungen werden gelöscht und der Vertrauenswert des Anbieters wird neu berechnet. Der Sperreintrag wird zur Missbrauchsvermeidung **behalten**, damit sich eine gesperrte Adresse nicht erneut bewerben kann, und das Ergebnis weist darauf hin. Können die Verwarnungen in diesem Moment nicht gelöscht werden, fordert dich das Ergebnis auf, die Löschung erneut auszuführen.
 - **Einwilligungsnachweise (Pro):** werden gelöscht. Das Ergebnis erinnert dich außerdem daran, dass Kopien in Berichts-Caches innerhalb von 24 Stunden aktualisiert werden.
 
+- **Was das Anonymisieren eines Kontos bewirkt (Pro 6.8.1):** Die automatische Konto-Bereinigung ersetzt den Benutzernamen durch `anonymous_<id>`, die E-Mail-Adresse durch `anonymous_<id>@anonymized.invalid` und den Anzeigenamen durch „Anonymous User“. Sie leert das Profil (Vor- und Nachname, Spitzname, Beschreibung, Website), Telefon und Adresse von MHM Rentiva, WooCommerce-Rechnungs- und Lieferfelder und gespeicherte Zahlungskarten, Anwendungspasswörter, Sitzungen und den dauerhaften Warenkorb und ändert das Passwort. An die alte Adresse geht keine Nachricht „Deine E-Mail-Adresse wurde geändert“. Die Wahl „Keine E-Mails senden“ bleibt erhalten. In einer Multisite wird nur ein Konto anonymisiert, das ausschließlich zu dieser Website gehört und kein Super-Admin ist.
+- **Wenn ein Schritt scheitert:** Lehnt WordPress die Aktualisierung ab oder wird ein Schritt nicht abgeschlossen, wird das Konto nicht als anonymisiert markiert, das Fehlerprotokoll nennt „User anonymization failed“, und die nächste Bereinigung versucht es erneut.
+- **Anbieter:** Ein gesperrtes oder ausgeschlossenes Anbieterkonto (auch wenn seine Rolle wieder Kunde ist) wird von der Bereinigung weder gelöscht noch anonymisiert; der Anbieterdatensatz unterliegt der gesetzlichen Aufbewahrung.
+- **Behaltene Konten im Protokoll:** Ein aus gesetzlichen Gründen behaltenes Konto wird auf der Standard-Protokollstufe protokolliert („User retained…“, einmal pro Tag und Benutzer).
+
 ---
 
 ## Text für den Datenschutz-Leitfaden
@@ -102,6 +107,7 @@ Der Export der Buchungsdokumente, die Aufbewahrungssperre bei der Löschung und 
 ### Änderungsprotokoll
 | Datum | Version | Hinweis |
 | :--- | :--- | :--- |
+| 15.12.2026 | Pro 6.8.1 | Die Anonymisierung der automatischen Konto-Bereinigung ersetzt Benutzername, E-Mail und Anzeigenamen und löscht Profil-, MHM-Rentiva-, WooCommerce- und gespeicherte Kartendaten; ein gescheiterter Schritt gilt nicht als erledigt und wird wiederholt; gesperrte oder ausgeschlossene Anbieter werden nicht mehr gelöscht oder anonymisiert; behaltene Konten werden protokolliert. |
 | 14.12.2026 | 6.6.0 / Pro 6.8.0 | Buchungsdokumente im Export; Löschung, Bereinigung des E-Mail-Protokolls, Nachrichtenverläufe und Kontenbereinigung beachten die von dir festgelegte Aufbewahrungsfrist. |
 | 01.12.2026 | Pro 6.7.0 | Verläufe sind nicht in der Datei aus **Werkzeuge > Daten exportieren** enthalten und werden über die letzte Adresse eines gelöschten Kontos gefunden; Export- und Löschfunktionen für Anbieterverwarnungen, den Sperreintrag und Nachrichten an Kunden. |
 | 18.11.2026 | 6.4.0 / Pro 6.5.0 | Seite erstellt: Export und Löschung personenbezogener Daten, Text für den Datenschutz-Leitfaden, Datenschutz-Einstellungen in Mein Konto. |

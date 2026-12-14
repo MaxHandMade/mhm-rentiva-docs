@@ -17,7 +17,7 @@ La pestaña Gestión de vehículos es el área central desde la que gestionas lo
 Optimiza los precios de todos los vehículos del sistema desde un único centro mediante multiplicadores.
 
 - **Multiplicador de precio base:** se usa para aumentar o reducir globalmente todos los precios de los vehículos (p. ej., 1.0 = precio normal, 1.2 = recargo del 20 %).
-- **Multiplicador de precio de fin de semana:** el porcentaje de aumento de precio que se aplica los viernes, sábados y domingos (p. ej., introduce 1.2 para un recargo de fin de semana del 20 %).
+- **Multiplicador de precio de fin de semana:** el porcentaje de aumento de precio que se aplica los sábados y domingos (p. ej., introduce 1.2 para un recargo de fin de semana del 20 %).
 - **Ajustes de impuestos (WooCommerce):** los ajustes «Precios con impuestos incluidos» y «Tipo impositivo (%)» funcionan totalmente integrados con el sistema central de impuestos de WooCommerce. Los cambios se obtienen del panel de WooCommerce.
 
 ---

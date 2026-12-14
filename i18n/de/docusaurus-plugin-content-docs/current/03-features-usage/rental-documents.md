@@ -58,6 +58,10 @@ Der akzeptierte Vertragstext wird beim Anlegen der Buchung automatisch versiegel
 
 Jede Übergabe wird festgehalten: „Per E-Mail gesendet“, „Auf Papier übergeben“ oder dass die E-Mail nicht gesendet werden konnte.
 
+- Haben sich Fahrzeug, Termine oder Gesamtbetrag geändert, nachdem der Mieter zugestimmt hat, und die Liste der Änderungen ist noch nicht gespeichert, speichert **Drucken** sie nicht mehr von selbst. Die Seite warnt „Übergib diese Kopie nicht“ und bietet **Speichern und drucken** an, das die Liste speichert und den Vertrag damit erneut öffnet.
+- Eine Papierkopie wird nur bestätigt (**Gedruckten Vertrag und Protokoll als übergeben markieren** im Feld „Übergabe und Rückgabe“, **Als übergeben markieren** im Feld „Dokumente“), wenn die Liste der Änderungen gespeichert ist und die Kopie nach der letzten Änderung gedruckt wurde. Andernfalls sollst du „Drucken“ öffnen, **Speichern und drucken** wählen, diese Kopie übergeben und dann bestätigen; wurde die Kopie vor der Änderung gedruckt, drucke sie erneut. Eine per E-Mail gesendete Kopie speichert die Liste wie bisher selbst.
+- Für eine Buchung im Papierkorb werden kein Übergabe- oder Rückgabeprotokoll, keine Vertragskopie und kein Übergabenachweis erstellt. Stelle sie zuerst wieder her; danach lässt sie sich wieder bearbeiten.
+
 ### Testmodus
 
 Ist der E-Mail-Testmodus eingeschaltet (siehe [E-Mail-Konfiguration](../02-core-configuration/email-configuration.md)), geht eine aus dem Feld gesendete Kopie nur an deine Testadresse. Das Feld zeigt „Im Testmodus gesendet – hat den Mieter nicht erreicht“. Eine im Testmodus gesendete Kopie gilt nicht als übergeben: Wenn du den Testmodus ausschaltest, erhält der Mieter trotzdem noch eine echte Kopie. Eine Übergabe im Testmodus hinterlässt eine Notiz im Buchungsverlauf.
@@ -79,6 +83,8 @@ Das Feld **Übergabe und Rückgabe** hat die Tabs **Übergabe** und **Rückgabe*
 **Berichtigungen.** Ein Protokoll, das übergeben wurde, kann nicht bearbeitet werden. **Berichtigung erstellen (öffnet Version N)** eröffnet eine neue Version; die Gründe der früheren Version werden übernommen, und die frühere Version bleibt gültig, bis die neue ausgestellt ist. Für eine stornierte oder erstattete Buchung kann kein neues Protokoll erstellt werden.
 
 Die E-Mail-Templates heißen **Fahrzeug-Übergabeprotokoll (Kunde)** und **Fahrzeug-Rückgabeprotokoll (Kunde)**; sie enthalten den Beschwerdekanal, den du als Kontakt bei Panne und Unfall festgelegt hast.
+
+Auf schmalen Bildschirmen rutschen die Kurzwahlen für den Tankstand (Viertel, Hälfte, Dreiviertel und voll) gemeinsam in die nächste Zeile (seit 6.6.1).
 
 ## Fahrzeuge von Anbietern (Pro)
 
@@ -109,6 +115,8 @@ Ein Administrator kann auf **Aufbewahrungssperre aufheben** klicken, den **Grund
 Entfernst du MHM Rentiva mit eingeschaltetem **BEI DER DEINSTALLATION ALLE DATEN LÖSCHEN**, werden die Buchungen, die noch unter der von dir festgelegten Aufbewahrungsfrist stehen, zusammen mit ihren Aufzeichnungen behalten. Der Deinstallationsbericht nennt dir die Anzahl. Die übrigen Daten werden wie gewohnt gelöscht. Siehe [Wartung](../02-core-configuration/maintenance.md).
 :::
 
+Das Öffnen der Druckseite eines Vertrags bringt eine aufgehobene Sperre nicht zurück; das tut nur das Speichern. Würde das Speichern der Änderungsliste die Sperre zurückbringen, steht das über der Schaltfläche **Speichern und drucken** (seit 6.6.1).
+
 ## Buchungen, deren personenbezogene Daten gelöscht wurden
 
 Wurden die personenbezogenen Daten einer Buchung gelöscht, haben ihre Felder keine Schaltflächen und sagen: „Die personenbezogenen Daten dieser Buchung wurden gelöscht; es kann kein neues Dokument ausgestellt werden.“ Wurde in diesem Moment gerade eine Kopie gesendet und kam die Löschung zuerst, wird die E-Mail gesendet, aber keine Zustellung erfasst, und ein Hinweis sagt das. Eine Löschanfrage, die eintrifft, während ein Dokument gesendet wird, hält die Buchung etwa zwei Minuten an („Diese Anfrage wird noch bearbeitet. Versuchen Sie es in ein paar Sekunden erneut.“) und läuft dann erneut.
@@ -122,4 +130,5 @@ Wurden die personenbezogenen Daten einer Buchung gelöscht, haben ihre Felder ke
 ### Änderungsprotokoll
 | Datum | Version | Hinweis |
 | :--- | :--- | :--- |
+| 15.12.2026 | 6.6.1 | Die Druckseite eines Vertrags speichert nichts und bringt keine aufgehobene Aufbewahrungssperre zurück; **Speichern und drucken** speichert die Änderungsliste; eine Papierkopie wird nur mit ihren aktuellen Änderungen bestätigt; für eine Buchung im Papierkorb entstehen keine Dokumente oder Übergabenachweise; Tankstand-Kurzwahlen rutschen auf schmalen Bildschirmen gemeinsam in die nächste Zeile. |
 | 14.12.2026 | 6.6.0 / Pro 6.8.0 | Seite erstellt: Feld „Dokumente“, Übergabe- und Rückgabeprotokolle, Fahrzeuge von Anbietern, Aufbewahrungssperre. |

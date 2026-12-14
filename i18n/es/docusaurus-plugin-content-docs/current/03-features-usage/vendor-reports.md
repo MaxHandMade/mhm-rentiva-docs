@@ -211,6 +211,7 @@ Todos los endpoints requieren la capacidad `manage_options`.
 
 | Fecha | Versión | Nota |
 | :--- | :--- | :--- |
+| 15.12.2026 | Pro 6.8.1 | Los recuentos antes de un sustantivo (días, reservas, vehículos) y el mensaje de longitud mínima usan singular y plural en todos los idiomas incluidos. |
 | 01.12.2026 | Pro 6.7.0 | Parte del vendedor reescrita para el panel del vendedor rediseñado: dónde se inicia cada informe, la ventana de retirada y pausa, los recursos, las decisiones aceptadas y rechazadas. |
 | 06.05.2026 | 4.40.0 | Migración completa a SPA de React. VendorReportsPage, FilterBar, ReportTable, DetailView, ActionForm, StatusBadge. Patrón de indicador flash mediante `window.mhmRentivaVendorReports.flash`. |
 | 23.04.2026 | 4.27.2 | Documentación sincronizada con la versión actual del plugin. |

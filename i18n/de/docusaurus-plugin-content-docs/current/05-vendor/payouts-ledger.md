@@ -62,6 +62,8 @@ Siehe [Anbieterverwaltung](/docs/vendor/vendor-management#commission-and-the-rem
 Vor 6.5.0 konnte die Provision dem Kunden gutgeschrieben werden, der die Buchung vorgenommen hatte, und eine Erstattung für ein Fahrzeug der Website selbst konnte den Kunden belasten. Zeilen, die vor dem Update geschrieben wurden, werden nicht korrigiert.
 :::
 
+Im Anbieterbereich zeigt jeder Hauptbucheintrag seinen Status mit übersetztem Namen und Farbton statt mit dem rohen englischen Wort: Ein gehaltener Eintrag heißt **In Wartestellung** (seit Pro 6.8.1).
+
 ---
 
 ## ⚛️ 2. Atomarer Auszahlungsprozess (`AtomicPayoutService`)
@@ -124,6 +126,7 @@ $balance = Ledger::get_balance($vendor_id);
 ## Änderungsprotokoll
 | Datum | Version | Hinweis |
 |---|---|---|
+| 15.12.2026 | Pro 6.8.1 | Das Anbieter-Hauptbuch zeigt jeden Status mit übersetztem Namen; ein gehaltener Eintrag heißt **In Wartestellung**. |
 | 03.12.2026 | Pro 6.7.2 | Das Hauptbuch wird auch bei abgelaufener Lizenz geschrieben; eine auf In Bearbeitung zurückgesetzte Nachnahme-Bestellung wird zurückgehalten. |
 | 01.12.2026 | Pro 6.7.0 | Gutschrift pro bezahlter Bestellung bei „In Bearbeitung“ geschrieben; Status `held` dokumentiert. |
 | 18.11.2026 | Pro 6.5.0 | Dokumentiert: Provision wird dem Eigentümer des Fahrzeugs gutgeschrieben, Erstattungen werden gegen die ursprüngliche Gutschrift gebucht, keine Zeile für die eigene Flotte der Website. |

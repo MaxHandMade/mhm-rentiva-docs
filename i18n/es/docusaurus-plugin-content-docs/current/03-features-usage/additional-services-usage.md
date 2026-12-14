@@ -71,6 +71,8 @@ Una metabox de botones de opción en el panel lateral con tres opciones:
     - Alquiler: las casillas existentes en el formulario de reserva. En un móvil, un servicio adicional con cantidad (una silla infantil, por ejemplo) mantiene su nombre en una sola línea, y el selector de cantidad pasa a una segunda línea cuando la fila es estrecha.
     - Transferencia: un aviso «+ N servicios adicionales disponibles» sobre el botón «Añadir al carrito» en cada tarjeta de resultados de búsqueda; al hacer clic en el botón se abre un selector modal
 
+La **Nota para el cliente** de la silla infantil conserva las barras invertidas al guardarse; por ejemplo, `Isofix\Grupo 1` queda tal como se escribe (desde Pro 6.8.1).
+
 ### Tipo de precio (post meta `_mhmrentiva_addon_pricing_type`)
 
 Un campo desplegable en la metabox principal con tres opciones:
@@ -131,6 +133,7 @@ Lite **no tiene límite en el número de servicios adicionales**. Publica tantos
 ### Registro de cambios
 | Fecha | Versión | Nota |
 | :--- | :--- | :--- |
+| 15.12.2026 | Pro 6.8.1 | La nota de la silla infantil conserva las barras invertidas al guardarse. |
 | 01.12.2026 | 6.5.0 | Diseño en móvil de un servicio adicional con cantidad. |
 | 09.11.2026 | 6.3.1 | Corrección: se eliminó la nota «Lite limita a 4 servicios adicionales publicados». Lite no tiene límite de servicios adicionales. |
 | 29.04.2026 | 4.36.0 | Se añadieron la taxonomía `mhmrentiva_addon_context` (alquiler / transferencia / ambos) y `_mhmrentiva_addon_pricing_type` (per_booking / per_day / per_passenger). Selector modal de transferencia con total en directo. Migración idempotente de datos. |

@@ -62,6 +62,8 @@ Consulta [Gestión de vendedores](/docs/vendor/vendor-management#commission-and-
 Antes de la 6.5.0, la comisión podía abonarse al cliente que hizo la reserva, y un reembolso de un vehículo propio del sitio podía cargarse al cliente. Las filas registradas antes de la actualización no se corrigen.
 :::
 
+En el panel del vendedor, cada entrada del libro muestra su estado con un nombre traducido y un tono, no con la palabra inglesa en bruto: una entrada retenida aparece como **En espera** (desde Pro 6.8.1).
+
 ---
 
 ## ⚛️ 2. Proceso atómico de pago al proveedor (`AtomicPayoutService`)
@@ -124,6 +126,7 @@ $balance = Ledger::get_balance($vendor_id);
 ## Registro de cambios
 | Fecha | Versión | Nota |
 |---|---|---|
+| 15.12.2026 | Pro 6.8.1 | El libro del vendedor muestra cada estado con su nombre traducido; una entrada retenida aparece como **En espera**. |
 | 03.12.2026 | Pro 6.7.2 | El libro se sigue escribiendo con la licencia caducada; un pedido contra reembolso devuelto a Procesando se retiene. |
 | 01.12.2026 | Pro 6.7.0 | Abono registrado por cada pedido pagado al pasar a Procesando; documentado el estado `held`. |
 | 18.11.2026 | Pro 6.5.0 | Documentado: comisión abonada al propietario del vehículo, reembolsos contra el abono original y ninguna fila para la flota propia del sitio. |

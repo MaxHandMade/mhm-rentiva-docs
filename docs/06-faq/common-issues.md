@@ -20,8 +20,8 @@ The topics below are organized around the scenarios most frequently seen in supp
 ## 📅 1. Booking & Calendar Issues
 
 ### A booking is created but doesn't appear on the calendar?
-- **Reason:** The booking status may be `pending`. The calendar only shows entries with `confirmed` or `completed` status.
-- **Fix:** Check the status in the booking list and confirm it.
+- **Reason:** The calendar shows bookings that are `pending`, `confirmed`, `in_progress` or `completed`. A booking that is cancelled, refunded or a no-show, or that is in the trash, is not shown.
+- **Fix:** Check the status in the booking list. If the booking should occupy the calendar, reopen or restore it.
 
 ### I'm getting a "Selected dates are not available" error?
 - **Reason:** There is another confirmed booking on those dates, or the vehicle is in "Maintenance" mode.

@@ -51,6 +51,11 @@ Silme şu kurallara göre çalışır:
 - **Bayi uyarıları ve engeli (Pro):** uyarılar silinir ve bayinin güven puanı yeniden hesaplanır. Engel kaydı, engellenmiş bir adresin yeniden başvuru yapamaması için kötüye kullanımı önlemek amacıyla **tutulur**; sonuç bunu belirtir. Uyarılar o anda silinemezse sonuç silmeyi yeniden çalıştırmanızı ister.
 - **Onay kayıtları (Pro):** silinir. Sonuç ayrıca rapor önbelleklerindeki kopyaların 24 saat içinde yenilendiğini hatırlatır.
 
+- **Hesabı anonimleştirmek ne yapar (Pro 6.8.1):** otomatik hesap temizliği kullanıcı adını `anonymous_<kimlik>`, e-postayı `anonymous_<kimlik>@anonymized.invalid` ve görünen adı "Anonymous User" ile değiştirir. Profili (ad, soyad, takma ad, açıklama, web sitesi), MHM Rentiva telefon ve adresini, WooCommerce fatura ve teslimat alanlarını ve kayıtlı ödeme kartlarını, uygulama parolalarını, oturumları ve kalıcı sepeti siler, parolayı değiştirir. Eski adrese "e-postanız değişti" postası gitmez. "Bana e-posta gönderme" tercihi korunur. Multisite'ta yalnızca bu siteye üye olan ve süper yönetici olmayan hesap anonimleştirilir.
+- **Bir adım tutmazsa:** WordPress güncellemeyi reddederse ya da bir adım tamamlanmazsa hesap "anonimleştirildi" olarak işaretlenmez, hata günlüğüne "User anonymization failed" yazılır ve sonraki temizlik yeniden dener.
+- **Bayiler:** askıya alınmış ya da engellenmiş bayi hesabı (rolü müşteriye dönmüş olsa bile) temizlikte ne silinir ne anonimleştirilir; bayi kaydı yasal saklamadadır.
+- **Günlükte tutulan hesaplar:** yasal saklama nedeniyle tutulan hesap varsayılan günlük düzeyinde görünür ("User retained…", kullanıcı başına günde bir).
+
 ---
 
 ## Politika rehberi metni
@@ -102,6 +107,7 @@ Rezervasyon belgelerinin dışa aktarımı, silmede saklama kilidi ve tutulan e-
 ### Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
+| 15.12.2026 | Pro 6.8.1 | Otomatik hesap temizliğindeki anonimleştirme kullanıcı adını, e-postayı ve görünen adı değiştirir; profil, MHM Rentiva, WooCommerce ve kayıtlı kart verilerini siler; tutmayan adım tamamlandı sayılmaz ve yeniden denenir; askıya alınmış ya da engellenmiş bayiler artık silinmez ya da anonimleştirilmez; tutulan hesaplar günlüğe yazılır. |
 | 14.12.2026 | 6.6.0 / Pro 6.8.0 | Dışa aktarmada rezervasyon belgeleri; silme, e-posta günlüğü temizliği, mesaj yazışmaları ve hesap temizliği ayarladığınız saklama süresine uyar. |
 | 01.12.2026 | Pro 6.7.0 | Yazışmalar **Araçlar > Dışa aktar** dosyasında yok ve silinmiş hesabın son adresiyle bulunur; bayi uyarıları, engel kaydı ve müşterilere yazılan iletiler için dışa aktarıcı ve silici. |
 | 18.11.2026 | 6.4.0 / Pro 6.5.0 | Sayfa oluşturuldu: kişisel veri dışa aktarma ve silme, politika rehberi metni, Hesabım gizlilik denetimleri. |

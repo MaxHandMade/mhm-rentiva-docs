@@ -32,6 +32,7 @@ Core messages related to the customer's rental process. Each one has its own **E
 - **Auto Cancel Email:** Sent when the payment period expires.
 - **Manual Cancellation Email:** Sent when staff cancel a booking.
 - **Cancellation e-mail to you:** the copy of a cancellation e-mail that goes to the administrator has its own text, written for you instead of the customer's wording.
+- **One notice per cancellation** (since 6.6.1): when a booking is cancelled through MHM Rentiva's cancel flow (a My Account cancellation, the deposit screen or the refund review), you receive only the cancellation notice, not also **Status Change (Admin)**. A status change from the edit screen, an automatic cancellation and a cancelled WooCommerce order still send **Status Change (Admin)**.
 - **Pickup Reminder Email:** Sent shortly before pickup; lists the pickup and the return.
 - **Customer Welcome Email:** Sent after the customer's first booking.
 - **Remaining payment e-mails:** four customer e-mails for the online remaining payment (see [Remaining Payment](./payments.md#remaining-payment)). Each has only an **Enabled** switch; their text is not edited here.
@@ -124,6 +125,7 @@ On a booking's edit screen, the **Send Email to Customer** box lets you pick a t
 ### Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
+| 15.12.2026 | 6.6.1 | A cancellation through MHM Rentiva's cancel flow sends the administrator one notice instead of two. |
 | 14.12.2026 | 6.6.0 | Three rental document e-mails added: Rental Agreement Copy, Vehicle Handover Record and Vehicle Return Record (Customer). |
 | 03.12.2026 | 6.5.2 / Pro 6.7.2 | Tag values printed as text; bank transfer deadline at the end of the booking e-mail. |
 | 02.12.2026 | 6.5.1 | The administrator's copy of the cancellation e-mail has its own text. |

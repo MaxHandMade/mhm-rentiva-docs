@@ -17,7 +17,7 @@ Araç Yönetimi sekmesi, filonuzdaki araçların kiralama fiyatlarını (çarpan
 Sistemdeki tüm araçların fiyatlarını tek bir merkezden çarpanlar kullanarak optimize edebilirsiniz.
 
 - **Temel Fiyat Çarpanı:** Tüm araç fiyatlarını global olarak artırmak veya azaltmak için kullanılır (Örn: 1.0 = Normal fiyat, 1.2 = %20 Zamlı fiyat).
-- **Hafta Sonu Fiyat Çarpanı:** Cuma, Cumartesi ve Pazar günleri için uygulanacak fiyat artış oranı (Örn: Hafta sonu %20 artış için 1.2 girilmelidir).
+- **Hafta Sonu Fiyat Çarpanı:** Cumartesi ve Pazar günleri için uygulanacak fiyat artış oranı (Örn: Hafta sonu %20 artış için 1.2 girilmelidir).
 - **Vergi Ayarları (WooCommerce):** "Vergi Dahil Fiyatlandırma" ve "Vergi Oranı (%)" ayarları tamamen WooCommerce merkezi vergi sistemi ile entegre çalışır. Değişiklikler WooCommerce panelinden çekilir.
 
 ---

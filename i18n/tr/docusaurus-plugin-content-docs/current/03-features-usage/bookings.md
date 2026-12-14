@@ -155,6 +155,12 @@ Kaporası ödenmiş ama bakiyesi kalan bir kapora rezervasyonu hem kutuda hem li
 
 Kalan tutarı çevrimiçi ödenen bir rezervasyonda **Ödeme alındı olarak işaretle** ve **Kalan tutarı işle** gösterilmez ve müşteri dekont yükleyemez: her ödeme bir WooCommerce siparişinden geçer. Araç teslim edildikten sonra hâlâ borç varsa kutuda bir **Ödenmemiş borç** satırı görünür; müşteriye bir ödeme bağlantısı gönderin.
 
+**İptal edilmiş ve kapanmış rezervasyonlar** (6.6.1'den beri)
+
+- **Kalan tutarı işle** ve **Ödeme alındı olarak işaretle** düğmeleri iptal edilmiş, iade edilmiş, gelmedi olarak işaretlenmiş ya da çöpteki rezervasyonda görünmez; yine de gönderilen istek reddedilir. Önce rezervasyonu yeniden açın.
+- **Kalan tutarı işle** kalan tutarı kaydettiğinde, teslim edilmiş (devam eden) ya da tamamlanmış rezervasyonun durumu değişmez; bekleyen ya da onaylı rezervasyon onaylanır, kiralama süresi çoktan bittiyse tamamlandı olur. Bekleyen bir rezervasyon yalnızca araç o tarihlerde hâlâ boşsa onaylanır.
+- **Ödeme alındı olarak işaretle** düğmesi, ödeme bekleyen rezervasyonda ve dekont doğrulaması bekleyen ödemede de görünür. Rezervasyon teslim edilince ya da kapanınca görünmez.
+
 ### Müşteri kalan tutarı öder
 
 Kapora rezervasyonunda müşteri, **Hesabım** içinde rezervasyon ayrıntısındaki **Kalan tutarı öde** düğmesine basabilir. Ödenmemiş tutar için küçük bir WooCommerce siparişi oluşturulur ve müşteri bunu sitenizdeki etkin herhangi bir ödeme yöntemiyle öder. Kapora web sitesi dışında ödendiyse sayfa, bakiyeyi tahsil etmek için sizin müşteriyle iletişime geçeceğinizi söyler. Kalan tutar teslimde ödeniyorsa ve kapora henüz alınmadıysa (ödeme kaydı ve ödenmiş WooCommerce siparişi yoksa) düğme görünmez ve müşteri "Kaporanız henüz alınmadı. Ödeme için sizinle iletişime geçeceğiz." yazısını görür; kapora kutusundan ödeme bağlantısı göndermeye devam edebilirsiniz.
@@ -167,6 +173,14 @@ Kapora rezervasyonunda müşteri, **Hesabım** içinde rezervasyon ayrıntısın
 :::info 6.4.0'da değişti
 Yükseltmeden önce oluşturulmuş bir kalan ödeme bağlantısı, vergi ya da kur farkı nedeniyle ödemede reddedilebilir. Müşteri bu durumda yeni bağlantı ister.
 :::
+
+**Değiştirilen ödeme bağlantısından gelen para** (6.6.1'den beri)
+
+- Kalan tutarı teslimde tahsil edilen bir rezervasyon yeniden fiyatlandığında yeni bir ödeme bağlantısı oluşur, eskisi iptal edilmez. Eski bağlantıdan yapılan ödeme yine reddedilir; ancak daha önce başlamış bir ödeme sonradan tamamlanırsa, o para rezervasyonun ödenen ve iade edilebilir tutarına girer.
+- Personel, siparişi adıyla anan bir uyarı görür ("artık ödeme bağlantısı olmayan #N numaralı sipariş üzerinden bir ödeme geldi; lütfen kontrol edin"). Böyle ödenmiş bir sipariş elle kaydettiğiniz ödemenin yerine geçer; uyarıyı görünce kontrol edin.
+- WooCommerce'te iki siparişi de iade etmek toplamı rezervasyonun iade kaydına yazar.
+- Ödenmemiş, terk edilmiş eski bağlantı artık araç ya da bayi değişikliğini engellemez. Havale bekleyen eski sipariş ise yine engeller: havale gelmeyecekse o siparişi iptal edin.
+- **Hesabım**'da rezervasyon zaman çizelgesi, ilk sipariş ödenmiş olsa bile kalan ödeme siparişlerini **Kalan ödendi** olarak gösterir.
 
 ---
 
@@ -206,6 +220,8 @@ Yükseltmeden önce oluşturulmuş bir kalan ödeme bağlantısı, vergi ya da k
 - Devam eden bir kiralama, araç müşteride olduğu için tarihlerini tutar; kapatmak size kalır.
 - Müşteri tek bir iade e-postası alır, ayrıca "rezervasyon iptal edildi" e-postası gitmez.
 
+**Yalnızca kısmen tamamlanan iade** (6.6.1'den beri). Birden çok siparişli bir iade yalnızca kısmen gerçekleşirse ekran kırmızı hata yerine, dönen tutarı belirten sarı bir uyarı gösterir ve sayfa kendiliğinden yenilenmez. Hâlâ iade edilmesi gereken tutar için iade kutusuna bakın.
+
 ---
 
 ## ✉️ Müşteriye E-posta Gönder {#send-email-to-customer}
@@ -236,6 +252,7 @@ Rezervasyon listeleri ve widget'lar, WooCommerce entegrasyonu etkinse WooCommerc
 ### Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
+| 15.12.2026 | 6.6.1 | Ödeme düğmeleri iptal edilmiş, iade edilmiş, gelmedi ve çöpteki rezervasyonda gizlenir; kalan tutarı işlemek teslim edilmiş ya da tamamlanmış rezervasyonun durumunu değiştirmez; **Ödeme alındı olarak işaretle** ödeme bekleyen rezervasyonda da görünür; kısmi iade uyarı olarak gösterilir; değiştirilen kalan ödeme bağlantısından gelen para sayılır ve iade edilir; Hesabım zaman çizelgesinde **Kalan ödendi**. |
 | 14.12.2026 | 6.6.0 | İade incelemesi uyarısı ve filtrelenmiş liste, listede gerçek ödeme yöntemi, Belgeler ile Teslim ve iade kutuları, toplu çöpe taşıma ve silmede atlanan tutulan rezervasyonlar. |
 | 03.12.2026 | 6.5.2 / Pro 6.7.2 | İadesiz iptal sunucuda da neden ister; kapora alınmadan Kalan tutarı öde yok; ödenmiş rezervasyon bayisinde kalır (Pro). |
 | 02.12.2026 | 6.5.1 | Takvim görünümü en yakın teslim alma tarihine göre sıralanır; kimlik, tür ve kapora sütunları varsayılan olarak gizli; üstü çizili kalan tutar. |

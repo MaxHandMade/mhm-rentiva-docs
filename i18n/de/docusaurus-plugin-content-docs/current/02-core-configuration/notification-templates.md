@@ -32,6 +32,7 @@ Grundlegende Nachrichten rund um den Mietvorgang des Kunden. Jede hat (sofern zu
 - **E-Mail bei automatischer Stornierung:** Wird gesendet, wenn die Zahlungsfrist abläuft.
 - **E-Mail bei manueller Stornierung:** Wird gesendet, wenn Mitarbeiter eine Buchung stornieren.
 - **Stornierungs-E-Mail an dich:** Die Kopie der Stornierungs-E-Mail, die an den Administrator geht, hat einen eigenen Text, der für dich geschrieben ist statt in der Ansprache an den Kunden.
+- **Eine Benachrichtigung pro Stornierung** (seit 6.6.1): Wird eine Buchung über den Stornierungsablauf von MHM Rentiva storniert (Stornierung über Mein Konto, Anzahlungsbildschirm oder Erstattungsprüfung), erhältst du nur die Stornierungsmeldung, nicht zusätzlich **Statusänderung (Admin)**. Eine Statusänderung im Bearbeitungsbildschirm, eine automatische Stornierung und eine stornierte WooCommerce-Bestellung senden weiterhin **Statusänderung (Admin)**.
 - **Erinnerung an die Abholung:** Wird kurz vor der Abholung gesendet; führt Abholung und Rückgabe auf.
 - **Willkommens-E-Mail für Kunden:** Wird nach der ersten Buchung des Kunden gesendet.
 - **E-Mails zur Restzahlung:** vier Kunden-E-Mails für die Online-Restzahlung (siehe [Restzahlung](./payments.md#remaining-payment)). Jede hat nur einen Schalter **Aktiviert**; ihr Text wird hier nicht bearbeitet.
@@ -124,6 +125,7 @@ Auf der Bearbeitungsseite einer Buchung kannst du in der Box **E-Mail an Kunden 
 ### Änderungsprotokoll
 | Datum | Version | Hinweis |
 | :--- | :--- | :--- |
+| 15.12.2026 | 6.6.1 | Eine Stornierung über den Stornierungsablauf von MHM Rentiva sendet dem Administrator eine Benachrichtigung statt zwei. |
 | 14.12.2026 | 6.6.0 | Drei E-Mails zu Mietdokumenten hinzugefügt: Kopie des Mietvertrags, Fahrzeug-Übergabeprotokoll und Fahrzeug-Rückgabeprotokoll (Kunde). |
 | 03.12.2026 | 6.5.2 / Pro 6.7.2 | Tag-Werte werden als Text ausgegeben; Überweisungsfrist am Ende der Buchungs-E-Mail. |
 | 02.12.2026 | 6.5.1 | Die Administrator-Kopie der Stornierungs-E-Mail hat einen eigenen Text. |

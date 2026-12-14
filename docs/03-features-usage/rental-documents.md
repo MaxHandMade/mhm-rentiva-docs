@@ -58,6 +58,10 @@ The accepted agreement text is sealed automatically when the booking is made. If
 
 Every delivery is recorded: "Sent by e-mail", "Handed over on paper", or the e-mail could not be sent.
 
+- If the vehicle, dates or total changed after the renter accepted and the list of changes is not saved yet, opening **Print** no longer saves it by itself. The page warns "Do not hand over this copy" and offers **Save and print**, which saves the list and reopens the agreement with it.
+- A paper copy is confirmed (**Mark the printed agreement and record as handed over** in the **Handover and return** box, **Mark as handed over** in the **Documents** box) only while the list of changes is saved and the copy was printed after the last change. Otherwise you are told to open Print, choose **Save and print**, hand over that copy, then confirm; if the copy was printed before the change, print it again. A copy sent by e-mail saves the list itself, as before.
+- A booking in the trash gets no pickup or return record, agreement copy or delivery record. Restore it first; it can be edited again after that.
+
 ### Test mode
 
 When the e-mail test mode is on (see [E-mail configuration](../02-core-configuration/email-configuration.md)), a copy sent from the box goes to your test address only. The box shows "Sent in test mode — it did not reach the renter". A copy sent in test mode does not count as given: when you switch test mode off, the renter still gets a real copy. A handover made in test mode leaves a note in the booking history.
@@ -79,6 +83,8 @@ The **Handover and return** box has the **Handover** and **Return** tabs. It wor
 **Corrections.** A record that was given cannot be edited. **Make a correction (opens version N)** opens a new version; the reasons of the earlier version carry over, and the earlier version stays valid until the new one is issued. A cancelled or refunded booking cannot get a new record.
 
 The e-mail templates are **Vehicle Handover Record (Customer)** and **Vehicle Return Record (Customer)**; they carry the objection channel you set as the breakdown and accident contact.
+
+On narrow screens the fuel level shortcuts (quarter, half, three-quarter and full) wrap to the next line together (since 6.6.1).
 
 ## Vendor vehicles (Pro)
 
@@ -109,6 +115,8 @@ An administrator can press **Lift the retention lock**, write the **Reason** and
 If you remove MHM Rentiva with **WIPE ALL DATA ON UNINSTALL** switched on, the bookings still under the retention period you set are kept together with their records. The uninstall report tells you how many. The other data is deleted as usual. See [Maintenance](../02-core-configuration/maintenance.md).
 :::
 
+Opening an agreement's print page does not bring a lifted lock back; only saving does. When saving the list of changes would bring the lock back, the text above the **Save and print** button says so (since 6.6.1).
+
 ## Bookings whose personal data was erased
 
 When a booking's personal data has been erased, its boxes have no buttons and say: "This booking's personal data was erased; no new document can be issued." If a copy was being sent at that moment and the erasure came first, the e-mail is sent but no delivery is recorded, and a notice says so. An erasure request that arrives while a document is being sent holds the booking for about two minutes ("This request is still being processed. Try again in a few seconds.") and then runs again.
@@ -122,4 +130,5 @@ When a booking's personal data has been erased, its boxes have no buttons and sa
 ### Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
+| 15.12.2026 | 6.6.1 | The print page of an agreement saves nothing and does not bring back a lifted retention lock; **Save and print** saves the list of changes; a paper copy is confirmed only with its current changes; a booking in the trash gets no document or delivery record; fuel shortcuts wrap together on narrow screens. |
 | 14.12.2026 | 6.6.0 / Pro 6.8.0 | Page created: documents box, handover and return records, vendor vehicles, retention lock. |

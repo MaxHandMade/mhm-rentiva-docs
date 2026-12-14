@@ -106,31 +106,6 @@ No se ofrecen en una reserva cuyo importe restante se paga en línea, porque tod
 ### Se ha rechazado una tarjeta. ¿Se cancela la reserva?
 No. La reserva queda a la espera del pago y el cliente puede volver a pagar desde el enlace **Pagar** de WooCommerce. Solo se cancela automáticamente si no llega ningún pago dentro del **Plazo de pago (minutos)**.
 
-## 🙋 6. Pago restante en línea: preguntas frecuentes
-
-Estas preguntas se aplican cuando **Pago restante** está configurado como **En línea, antes de que termine el periodo de cancelación gratuita**. Consulta [Pago restante](../02-core-configuration/payments.md#remaining-payment).
-
-### ¿Por qué se ha cancelado una reserva sin reembolso?
-El cliente no pagó el importe restante antes del plazo (la recogida menos el **Plazo de cancelación (horas)**). Lo que se pagó se conserva y el cliente recibió el correo electrónico de cancelación. El historial de la reserva indica el motivo. Si quieres cancelar tú mismo una reserva así después de que se haya agotado el plazo del cliente, usa **Cancelar sin reembolso** en el cuadro **Gestión de pagos**.
-
-### El plazo ha vencido y la reserva no se ha cancelado.
-MHM Rentiva no cancela por sí mismo cuando una transferencia bancaria del importe restante está **En espera** en WooCommerce (confírmala o usa **Cancelar sin reembolso**), cuando la reserva ha cambiado sin que el cliente lo haya pedido (el cliente dispone de al menos 24 horas tras el correo electrónico) o cuando no se pueden distinguir sus pagos (un pedido compartido con otros artículos, más de una moneda o registros que no coinciden). Un aviso en la lista de reservas y en el escritorio cuenta estas reservas y enlaza a ellas.
-
-### El cliente pagó después de que se cancelara la reserva.
-El pago no se aplica y la reserva no se reabre. Un aviso en la reserva ofrece **Reembolsar este pago** o **Reabrir la reserva** (si las fechas siguen libres). Se informa al cliente de que el pago se está revisando.
-
-### La opción de anticipo no se ofrece para una reserva.
-Con el pago restante en línea, el anticipo solo se ofrece cuando la recogida está más lejos que las horas de cancelación gratuita más 24 horas. Si está más cerca, el cliente paga el importe completo.
-
-### Un cliente no puede añadir otro artículo ni usar un cupón con una reserva.
-Una reserva cuyo importe restante se paga en línea se paga por separado, y por ahora no se pueden usar cupones con ella. El cliente la completa primero y después sigue comprando.
-
-### Faltan Marcar pago recibido, Procesar importe restante o la subida del comprobante.
-No se ofrecen en una reserva cuyo importe restante se paga en línea, porque todos los pagos pasan por un pedido de WooCommerce. Usa **Enviar enlace de pago** para cobrar el resto.
-
-### Se ha rechazado una tarjeta. ¿Se cancela la reserva?
-No. La reserva queda a la espera del pago y el cliente puede volver a pagar desde el enlace **Pagar** de WooCommerce. Solo se cancela automáticamente si no llega ningún pago dentro del **Plazo de pago (minutos)**.
-
 ## Lista de comprobación
 1. Validez de las claves de la API (prueba frente a real).
 2. Bloqueos del cortafuegos (WAF).

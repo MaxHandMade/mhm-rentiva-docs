@@ -62,6 +62,8 @@ See [Vendor Management](/docs/vendor/vendor-management#commission-and-the-remain
 Before 6.5.0 the commission could be credited to the customer who made the booking, and a refund on the site's own vehicle could debit the customer. Rows written before the update are not corrected.
 :::
 
+In the vendor panel every ledger entry shows its status by a translated name and tone, not the raw English word: a held entry reads **On hold** (since Pro 6.8.1).
+
 ---
 
 ## ⚛️ 2. Atomic Payout Process (`AtomicPayoutService`)
@@ -124,6 +126,7 @@ $balance = Ledger::get_balance($vendor_id);
 ## Changelog
 | Date | Version | Note |
 |---|---|---|
+| 15.12.2026 | Pro 6.8.1 | The vendor ledger shows every status by its translated name; a held entry reads **On hold**. |
 | 03.12.2026 | Pro 6.7.2 | Ledger written while the licence is lapsed; cash on delivery taken back to Processing is held. |
 | 01.12.2026 | Pro 6.7.0 | Credit written per paid order at Processing; the `held` status documented. |
 | 18.11.2026 | Pro 6.5.0 | Commission credited to the vehicle's owner, refunds against the original credit, no row for the site's own fleet documented. |
