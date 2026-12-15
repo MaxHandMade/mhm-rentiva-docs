@@ -51,6 +51,11 @@ El borrado sigue estas reglas:
 - **Advertencias y bloqueo del vendedor (Pro):** las advertencias se eliminan y se recalcula la puntuación de confianza del vendedor. El registro de bloqueo se **conserva** para evitar abusos, de modo que una dirección vetada no pueda volver a solicitarlo, y el resultado lo indica. Si las advertencias no se pueden borrar en ese momento, el resultado te pide que vuelvas a ejecutar el borrado.
 - **Registros de consentimiento (Pro):** se borran. El resultado también te recuerda que las copias en las cachés de informes se actualizan en un plazo de 24 horas.
 
+- **Qué hace anonimizar una cuenta (Pro 6.8.1):** la limpieza automática de cuentas sustituye el nombre de usuario por `anonymous_<id>`, el correo por `anonymous_<id>@anonymized.invalid` y el nombre visible por «Anonymous User». Borra el perfil (nombre, apellidos, apodo, descripción, sitio web), el teléfono y la dirección de MHM Rentiva, los campos de facturación y envío de WooCommerce y las tarjetas de pago guardadas, las contraseñas de aplicación, las sesiones y el carrito persistente, y cambia la contraseña. No se envía ningún mensaje de «tu correo ha cambiado» a la dirección anterior. Se conserva la opción «no me envíes correos». En multisitio, solo se anonimiza una cuenta que pertenece únicamente a este sitio y no es superadministrador.
+- **Si falla un paso:** si WordPress rechaza la actualización o un paso no se completa, la cuenta no se marca como anonimizada, el registro de errores dice «User anonymization failed» y la siguiente limpieza lo intenta de nuevo.
+- **Vendedores:** una cuenta de vendedor suspendida o bloqueada (aunque su rol haya vuelto a cliente) no se elimina ni se anonimiza en la limpieza; el registro del vendedor está bajo conservación legal.
+- **Cuentas conservadas en el registro:** una cuenta conservada por obligación legal se anota en el nivel de registro predeterminado («User retained…», una vez al día por usuario).
+
 ---
 
 ## Texto de la guía de la política
@@ -102,6 +107,7 @@ La exportación de documentos de reserva, el bloqueo de conservación en el borr
 ### Registro de cambios
 | Fecha | Versión | Nota |
 | :--- | :--- | :--- |
+| 15.12.2026 | Pro 6.8.1 | La anonimización de la limpieza automática de cuentas sustituye el nombre de usuario, el correo y el nombre visible y borra el perfil y los datos de MHM Rentiva, WooCommerce y tarjetas guardadas; un paso fallido no se da por hecho y se reintenta; los vendedores suspendidos o bloqueados ya no se eliminan ni se anonimizan; las cuentas conservadas se anotan en el registro. |
 | 14.12.2026 | 6.6.0 / Pro 6.8.0 | Documentos de reserva en la exportación; el borrado, la limpieza del registro de correos, las conversaciones de mensajes y la limpieza de cuentas respetan el plazo de conservación que has fijado. |
 | 01.12.2026 | Pro 6.7.0 | Las conversaciones no están en el archivo de **Herramientas > Exportar** y se localizan por la última dirección de una cuenta eliminada; exportadores y borradores para las advertencias de vendedores, el registro de bloqueo y los mensajes a clientes. |
 | 18.11.2026 | 6.4.0 / Pro 6.5.0 | Página creada: exportación y borrado de datos personales, texto de la guía de la política, controles de privacidad en Mi cuenta. |

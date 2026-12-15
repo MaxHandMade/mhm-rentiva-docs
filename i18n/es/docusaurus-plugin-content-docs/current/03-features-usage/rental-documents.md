@@ -58,6 +58,10 @@ El texto del contrato aceptado se sella automáticamente al hacer la reserva. Si
 
 Cada entrega queda registrada: «Enviada por correo», «Entregada en papel», o que el correo no se pudo enviar.
 
+- Si el vehículo, las fechas o el total cambiaron después de que el arrendatario aceptara y la lista de cambios aún no está guardada, abrir **Imprimir** ya no la guarda por sí solo. La página avisa «No entregues esta copia» y ofrece **Guardar e imprimir**, que guarda la lista y vuelve a abrir el contrato con ella.
+- Una copia en papel se confirma (**Marcar el contrato y el acta impresos como entregados** en la caja **Entrega y devolución**, **Marcar como entregada** en la caja **Documentos**) solo si la lista de cambios está guardada y la copia se imprimió después del último cambio. Si no, se te indica que abras Imprimir, elijas **Guardar e imprimir**, entregues esa copia y luego confirmes; si la copia se imprimió antes del cambio, imprímela de nuevo. Una copia enviada por correo electrónico guarda la lista por sí misma, como antes.
+- Una reserva en la papelera no admite acta de entrega o devolución, copia del contrato ni registro de entrega. Restáurala primero; después se puede volver a editar.
+
 ### Modo de prueba
 
 Cuando el modo de prueba del correo electrónico está activado (consulta [Configuración del correo electrónico](../02-core-configuration/email-configuration.md)), una copia enviada desde la caja va solo a tu dirección de prueba. La caja muestra «Enviado en modo de prueba: no llegó al arrendatario». Una copia enviada en modo de prueba no cuenta como entregada: cuando desactivas el modo de prueba, el arrendatario sigue recibiendo una copia real. Una entrega hecha en modo de prueba deja una nota en el historial de la reserva.
@@ -79,6 +83,8 @@ La caja **Entrega y devolución** tiene las pestañas **Entrega** y **Devolució
 **Correcciones.** Un acta que ya se entregó no se puede editar. **Hacer una corrección (abre la versión N)** abre una versión nueva; los motivos de la versión anterior se trasladan, y la versión anterior sigue siendo válida hasta que se emita la nueva. A una reserva cancelada o reembolsada no se le puede añadir un acta nueva.
 
 Las plantillas de correo son **Acta de entrega del vehículo (Cliente)** y **Acta de devolución del vehículo (Cliente)**; incluyen el canal de reclamaciones que hayas fijado como contacto para averías y accidentes.
+
+En pantallas estrechas, los accesos directos del nivel de combustible (un cuarto, la mitad, tres cuartos y lleno) pasan juntos a la línea siguiente (desde la 6.6.1).
 
 ## Vehículos de vendedores (Pro)
 
@@ -109,6 +115,8 @@ Un administrador puede pulsar **Levantar el bloqueo de conservación**, escribir
 Si eliminas MHM Rentiva con **ELIMINAR TODOS LOS DATOS AL DESINSTALAR** activado, las reservas que aún están dentro del plazo de conservación que has fijado se conservan junto con sus registros. El informe de desinstalación te indica cuántas. El resto de los datos se elimina como de costumbre. Consulta [Mantenimiento](../02-core-configuration/maintenance.md).
 :::
 
+Abrir la página de impresión de un contrato no devuelve un bloqueo levantado; solo lo hace guardar. Cuando guardar la lista de cambios devolvería el bloqueo, el texto sobre el botón **Guardar e imprimir** lo indica (desde la 6.6.1).
+
 ## Reservas cuyos datos personales se han borrado
 
 Cuando se han borrado los datos personales de una reserva, sus cajas no tienen botones y dicen: «Los datos personales de esta reserva se han eliminado; no se puede emitir ningún documento nuevo.» Si se estaba enviando una copia en ese momento y el borrado llegó primero, el correo se envía pero no se registra ninguna entrega, y un aviso lo indica. Una solicitud de borrado que llega mientras se envía un documento retiene la reserva unos dos minutos («Esta solicitud aún se está procesando. Inténtalo de nuevo en unos segundos.») y después se ejecuta de nuevo.
@@ -122,4 +130,5 @@ Cuando se han borrado los datos personales de una reserva, sus cajas no tienen b
 ### Registro de cambios
 | Fecha | Versión | Nota |
 | :--- | :--- | :--- |
+| 15.12.2026 | 6.6.1 | La página de impresión del contrato no guarda nada y no devuelve un bloqueo de conservación levantado; **Guardar e imprimir** guarda la lista de cambios; una copia en papel solo se confirma con sus cambios actuales; una reserva en la papelera no admite documentos ni registros de entrega; los accesos directos de combustible pasan juntos a la línea siguiente en pantallas estrechas. |
 | 14.12.2026 | 6.6.0 / Pro 6.8.0 | Página creada: caja Documentos, actas de entrega y devolución, vehículos de vendedores, bloqueo de conservación. |

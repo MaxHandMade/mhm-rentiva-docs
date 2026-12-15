@@ -71,6 +71,8 @@ A radio metabox in the side panel with three options:
     - Rental: existing checkboxes on the booking form. On a phone, an add-on with a quantity (a child seat, for example) keeps its name on one line, and the quantity selector moves to a second line when the row is narrow.
     - Transfer: a "+ N add-ons available" hint above the "Add to cart" button on each search-result card; clicking the button opens a modal picker
 
+The child-seat **Note for the customer** keeps backslashes when saved, for example `Isofix\Group 1` stays as typed (since Pro 6.8.1).
+
 ### Pricing Type (`_mhmrentiva_addon_pricing_type` post meta)
 
 A select field in the main metabox with three options:
@@ -131,6 +133,7 @@ Lite has **no limit on the number of add-ons**. Publish as many as you need; Pro
 ### Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
+| 15.12.2026 | Pro 6.8.1 | The child-seat note keeps backslashes when saved. |
 | 01.12.2026 | 6.5.0 | Phone layout of an add-on with a quantity. |
 | 09.11.2026 | 6.3.1 | Correction: the "Lite caps at 4 published add-ons" note was removed. Lite has no add-on cap. |
 | 29.04.2026 | 4.36.0 | Added `mhmrentiva_addon_context` taxonomy (rental / transfer / both) and `_mhmrentiva_addon_pricing_type` (per_booking / per_day / per_passenger). Transfer modal picker with live total. Idempotent data-lane migration. |

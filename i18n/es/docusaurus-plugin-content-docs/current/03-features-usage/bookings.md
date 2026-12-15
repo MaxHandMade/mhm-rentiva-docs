@@ -155,6 +155,12 @@ Una reserva con anticipo cuyo anticipo está pagado pero que todavía debe un sa
 
 En una reserva cuyo importe restante se paga en línea, **Marcar como pagado** y **Procesar importe restante** no se muestran, y el cliente no puede subir un comprobante: todos los pagos pasan por un pedido de WooCommerce. Si todavía se debe dinero después de entregar el vehículo, la caja muestra una línea **Deuda pendiente**; envía al cliente un enlace de pago.
 
+**Reservas canceladas y cerradas** (desde la 6.6.1)
+
+- **Procesar importe restante** y **Marcar como pagado** no aparecen en una reserva cancelada, reembolsada, de cliente no presentado o en la papelera, y una petición enviada igualmente se rechaza. Reabre primero la reserva.
+- Cuando **Procesar importe restante** registra el importe restante, una reserva ya entregada (en curso) o completada mantiene su estado; una reserva pendiente o confirmada pasa a confirmada, o a completada si el alquiler ya ha terminado. Una reserva pendiente solo se confirma mientras el vehículo siga libre en esas fechas.
+- **Marcar como pagado** también aparece mientras una reserva espera el pago y mientras un comprobante de pago espera verificación. Deja de aparecer cuando la reserva se entrega o se cierra.
+
 ### El cliente paga el importe restante
 
 En una reserva con anticipo, el cliente puede hacer clic en **Pagar el importe restante** en **Mi cuenta**, en el detalle de la reserva. Se crea un pequeño pedido de WooCommerce por el importe pendiente y el cliente lo paga con cualquier método de pago activo en tu sitio. Si el anticipo se pagó fuera de la web, la página indica que te pondrás en contacto con el cliente para cobrar el saldo. Si el importe restante se paga en la recogida y aún no se ha cobrado el anticipo (no hay pago registrado ni pedido de WooCommerce pagado), el botón no se muestra y el cliente lee «Aún no hemos recibido tu anticipo. Nos pondremos en contacto contigo para el pago.»; puedes seguir enviando un enlace de pago desde la caja del anticipo.
@@ -167,6 +173,14 @@ En una reserva con anticipo, el cliente puede hacer clic en **Pagar el importe r
 :::info Cambiado en la 6.4.0
 Un enlace de pago restante creado antes de la actualización puede rechazarse en el proceso de pago por diferencias de impuestos o de moneda. En ese caso, el cliente pide un enlace nuevo.
 :::
+
+**Dinero de un enlace de pago sustituido** (desde la 6.6.1)
+
+- Cuando se recalcula el precio de una reserva cuyo importe restante se paga en la entrega, se crea un nuevo enlace de pago y el anterior no se cancela. Un pago por el enlace antiguo se sigue rechazando, pero si un pago ya había empezado y se completa después, ese dinero cuenta en el importe pagado y reembolsable de la reserva.
+- El personal ve un aviso que nombra el pedido («ha llegado un pago por el pedido n.º N, que ya no tiene enlace de pago; compruébalo»). Un pedido pagado así sustituye a un pago registrado a mano, así que revísalo cuando veas el aviso.
+- Reembolsar los dos pedidos en WooCommerce registra el total en el registro de reembolso de la reserva.
+- Un enlace antiguo sin pagar y abandonado ya no impide cambiar el vehículo o el vendedor. Un pedido antiguo que espera una transferencia bancaria sí lo impide: cancela ese pedido si la transferencia no va a llegar.
+- En **Mi cuenta**, la cronología de la reserva muestra los pedidos del pago restante como **Importe restante pagado**, también cuando el primero fue el pedido pagado.
 
 ---
 
@@ -207,6 +221,8 @@ Desde la 6.6.0, una reserva también pasa a **Requiere revisión** cuando cancel
 - Un alquiler en curso mantiene sus fechas, porque el vehículo está con el cliente; lo cierras tú mismo.
 - El cliente recibe un único correo electrónico de reembolso, y ningún correo electrónico aparte de «reserva cancelada».
 
+**Un reembolso que solo se completa en parte** (desde la 6.6.1). Cuando un reembolso repartido entre varios pedidos solo se completa en parte, la pantalla muestra un aviso amarillo con el importe devuelto, en lugar de un fallo en rojo, y la página no se recarga sola. Consulta el cuadro de reembolso para ver lo que aún falta.
+
 ---
 
 ## ✉️ Enviar correo electrónico al cliente {#send-email-to-customer}
@@ -237,6 +253,7 @@ Las listas y los widgets de reservas muestran el número de pedido de WooCommerc
 ### Registro de cambios
 | Fecha | Versión | Nota |
 | :--- | :--- | :--- |
+| 15.12.2026 | 6.6.1 | Botones de pago ocultos en reservas canceladas, reembolsadas, de cliente no presentado y en la papelera; registrar el importe restante mantiene el estado de una reserva entregada o completada; **Marcar como pagado** también en reservas que esperan el pago; reembolso parcial mostrado como aviso; el dinero de un enlace de pago restante sustituido se cuenta y se reembolsa; **Importe restante pagado** en la cronología de Mi cuenta. |
 | 14.12.2026 | 6.6.0 | Aviso de revisión de reembolso y lista filtrada, método de pago real en la lista, cuadros Documentos y Entrega y devolución, reservas conservadas omitidas por las acciones en lote de papelera y borrado. |
 | 03.12.2026 | 6.5.2 / Pro 6.7.2 | Cancelar sin reembolso también exige motivo en el servidor; sin Pagar el importe restante antes del anticipo; una reserva pagada se queda con su vendedor (Pro). |
 | 02.12.2026 | 6.5.1 | El calendario ordena por la próxima recogida; las columnas ID, Tipo y Anticipo están ocultas de forma predeterminada; importe restante tachado. |

@@ -20,8 +20,8 @@ Die folgenden Themen sind nach den Szenarien gegliedert, die in Support-Anfragen
 ## 📅 1. Probleme mit Buchungen & Kalender
 
 ### Eine Buchung wurde erstellt, erscheint aber nicht im Kalender?
-- **Grund:** Der Buchungsstatus ist möglicherweise `pending`. Der Kalender zeigt nur Einträge mit dem Status `confirmed` oder `completed` an.
-- **Lösung:** Prüfe den Status in der Buchungsliste und bestätige die Buchung.
+- **Grund:** Der Kalender zeigt Buchungen mit dem Status `pending`, `confirmed`, `in_progress` oder `completed`. Eine stornierte oder erstattete Buchung, ein Nichterscheinen oder eine Buchung im Papierkorb wird nicht angezeigt.
+- **Lösung:** Prüfe den Status in der Buchungsliste. Soll die Buchung den Kalender belegen, öffne sie wieder oder stelle sie wieder her.
 
 ### Du erhältst den Fehler „Ausgewählte Daten sind nicht verfügbar“?
 - **Grund:** Für diese Daten besteht bereits eine andere bestätigte Buchung, oder das Fahrzeug befindet sich im Modus „Wartung“.

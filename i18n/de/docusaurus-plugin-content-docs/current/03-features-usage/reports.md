@@ -119,6 +119,7 @@ Der Bildschirm ist eine React-Seite. Seine Daten stammen von `GET /wp-json/mhm-r
 ### Änderungsprotokoll
 | Datum | Version | Hinweis |
 | :--- | :--- | :--- |
+| 15.12.2026 | Pro 6.8.1 | Zahlen vor einem Substantiv (Tage, Buchungen, Fahrzeuge) und die Meldung zur Mindestlänge nutzen in allen mitgelieferten Sprachen Singular und Plural. |
 | 03.12.2026 | Pro 6.7.2 | Die Werte im Tab „Kunden“ umfassen alle Kunden des Zeitraums. |
 | 01.12.2026 | Pro 6.7.0 | Berichte neu aufgebaut: ein einziges Zeitraum-Steuerelement, Vergleich mit dem vorherigen Zeitraum, Diagramme mit Tabellenform. Die Definition jedes Werts dokumentiert; Tagesdurchschnitt, durchschnittliche Auslastung, letzter Tag, Summe des Fahrzeugumsatzes und Neukunden korrigiert. |
 | 09.11.2026 | 6.3.1 | Korrektur: Der Hinweis zu Lite / Pro gibt jetzt den tatsächlichen Stand wieder: Der Bildschirm „Berichte“ ist ein Pro-Modul; das Umsatzdiagramm und die anstehenden Vorgänge des Dashboards sind in Lite enthalten. |

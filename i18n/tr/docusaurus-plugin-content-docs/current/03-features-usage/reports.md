@@ -119,6 +119,7 @@ Ekran bir React sayfasıdır. Verisi `GET /wp-json/mhm-rentiva/v1/reports` yolun
 ### Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
+| 15.12.2026 | Pro 6.8.1 | Addan önceki sayılar (gün, rezervasyon, araç) ve en az uzunluk iletisi paketteki her dilde tekil/çoğul biçim kullanır. |
 | 03.12.2026 | Pro 6.7.2 | Müşteriler sekmesindeki rakamlar dönemin tüm müşterilerini kapsar. |
 | 01.12.2026 | Pro 6.7.0 | Raporlar yeniden yapıldı: tek dönem denetimi, önceki dönemle karşılaştırma, tablo görünümlü grafikler. Her rakamın tanımı belgelendi; günlük ortalama, ortalama doluluk, son gün, araç geliri toplamı ve yeni müşteriler düzeltildi. |
 | 09.11.2026 | 6.3.1 | Düzeltme: Lite / Pro notu doğru hâline getirildi: Raporlar ekranı bir Pro modülüdür; panodaki gelir grafiği ve yaklaşan operasyonlar Lite'tadır. |

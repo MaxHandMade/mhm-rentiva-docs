@@ -211,6 +211,7 @@ Tüm uç noktalar `manage_options` yetkisi gerektirir.
 
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
+| 15.12.2026 | Pro 6.8.1 | Addan önceki sayılar (gün, rezervasyon, araç) ve en az uzunluk iletisi paketteki her dilde tekil/çoğul biçim kullanır. |
 | 01.12.2026 | Pro 6.7.0 | Bayi tarafı yeniden kurulan bayi paneline göre yeniden yazıldı: her raporun nereden başladığı, geri çekme ve duraklatma penceresi, itirazlar, kabul ve ret kararları. |
 | 06.05.2026 | 4.40.0 | Tam React SPA geçişi. VendorReportsPage, FilterBar, ReportTable, DetailView, ActionForm, StatusBadge. `window.mhmRentivaVendorReports.flash` üzerinden flash flag deseni. |
 | 23.04.2026 | 4.27.2 | Dokümantasyon mevcut eklenti sürümüyle senkronize edildi. |

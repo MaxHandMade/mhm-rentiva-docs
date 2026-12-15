@@ -54,6 +54,8 @@ Die Bildschirme für Buchungen, Favoriten, Zahlungen und Nachrichten befinden si
 
 Öffne eine Buchung, um Fahrzeug, Daten, Beträge und Zeitverlauf zu sehen.
 
+Restzahlungsbestellungen erscheinen in der Zeitleiste als **Restbetrag bezahlt** (seit 6.6.1).
+
 - **Abholung** und **Rückgabe** zeigen Datum und Uhrzeit, jeweils mit dem Standort darunter.
 - Bei einer **Transfer**-Buchung lautet die zweite Zeile **Ankunft**: Die Abholzeile zeigt den Abfahrtsort und die Ankunftszeile das Ziel, und der Zeitverlauf verwendet dieselben beiden Orte. Die druckbare Zusammenfassung zeigt **Strecke** (Start → Ziel). Bei einer Miete wird weiterhin der Standort des Fahrzeugs angezeigt.
 - Wenn für die Buchung ein Restbetrag offen ist, öffnet ein Button **Restbetrag bezahlen** eine Zahlung dafür. Wird der Restbetrag online bezahlt, zeigt die Buchung außerdem, bis wann zu zahlen ist und was passiert, wenn nicht gezahlt wird (siehe [Restzahlung](../../02-core-configuration/payments.md#remaining-payment)). Für eine solche Buchung wird kein Hochladen eines Belegs angeboten.
@@ -86,6 +88,7 @@ Die Bildschirme für Buchungen, Favoriten, Zahlungen und Nachrichten befinden si
 ## Änderungsprotokoll
 | Datum | Version | Hinweis |
 |---|---|---|
+| 15.12.2026 | 6.6.1 | Restzahlungsbestellungen erscheinen in der Buchungszeitleiste als **Restbetrag bezahlt**. |
 | 03.12.2026 | 6.5.2 | Kein Restbetrag bezahlen, bevor die Anzahlung eingegangen ist; Größenlimit für Belege. |
 | 02.12.2026 | 6.5.1 | Navigation ausblenden und Fahrzeugbild anzeigen wurden aus den Editoren entfernt (ohne Wirkung). |
 | 01.12.2026 | 6.5.0 | Menü „Mein Konto“ als Tab-Reihe mit einem Menü „Mehr“; Start und Ziel des Transfers in den Buchungsdetails; Zeilen zur Restzahlung. |

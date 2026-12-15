@@ -20,8 +20,8 @@ Aşağıdaki başlıklar, destek taleplerinde en sık karşılaşılan senaryola
 ## 📅 1. Rezervasyon ve Takvim Sorunları
 
 ### Rezervasyon kaydı oluşuyor ama takvimde görünmüyor?
-- **Neden:** Rezervasyon statüsü `pending` (beklemede) olabilir. Takvim sadece `confirmed` veya `completed` statüsündeki kayıtları gösterir.
-- **Çözüm:** Rezervasyon listesinden statüyü kontrol edin ve onaylayın.
+- **Neden:** Takvim `pending` (beklemede), `confirmed`, `in_progress` ve `completed` statüsündeki rezervasyonları gösterir. İptal edilmiş, iade edilmiş ya da gelmedi olarak işaretlenmiş rezervasyon ile çöpteki rezervasyon gösterilmez.
+- **Çözüm:** Rezervasyon listesinden statüyü kontrol edin. Rezervasyon takvimi doldurmalıysa yeniden açın ya da çöpten geri yükleyin.
 
 ### "Selected dates are not available" hatası alıyorum?
 - **Neden:** İlgili günlerde başka bir onaylı rezervasyon var veya araç "Bakım" modunda.

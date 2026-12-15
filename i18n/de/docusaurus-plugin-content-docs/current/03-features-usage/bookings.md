@@ -155,6 +155,12 @@ Eine Anzahlungsbuchung, deren Anzahlung bezahlt ist, bei der aber noch ein Restb
 
 Bei einer Buchung, deren Restbetrag online bezahlt wird, werden **Zahlung als erhalten markieren** und **Restbetrag verarbeiten** nicht angezeigt, und der Kunde kann keinen Beleg hochladen: Jede Zahlung läuft über eine WooCommerce-Bestellung. Ist nach der Übergabe des Fahrzeugs noch Geld offen, zeigt die Box eine Zeile **Offener Betrag**; sende dem Kunden einen Zahlungslink.
 
+**Stornierte und abgeschlossene Buchungen** (seit 6.6.1)
+
+- **Restbetrag verarbeiten** und **Zahlung als erhalten markieren** werden bei einer stornierten, erstatteten, als Nichterscheinen markierten oder im Papierkorb liegenden Buchung nicht angezeigt; eine trotzdem gesendete Anfrage wird abgelehnt. Öffne die Buchung zuerst wieder.
+- Wenn **Restbetrag verarbeiten** den Restbetrag erfasst, behält eine bereits übergebene (laufende) oder abgeschlossene Buchung ihren Status; eine ausstehende oder bestätigte Buchung wird bestätigt, oder abgeschlossen, wenn die Miete bereits beendet ist. Eine ausstehende Buchung wird nur bestätigt, solange das Fahrzeug für ihre Termine noch frei ist.
+- **Zahlung als erhalten markieren** wird auch angezeigt, solange eine Buchung auf Zahlung wartet und solange ein Zahlungsbeleg auf Prüfung wartet. Nach Übergabe oder Abschluss der Buchung wird es ausgeblendet.
+
 ### Der Kunde bezahlt den Restbetrag
 
 Bei einer Anzahlungsbuchung kann der Kunde unter **Mein Konto** in den Buchungsdetails auf **Restbetrag bezahlen** klicken. Für den offenen Betrag wird eine kleine WooCommerce-Bestellung erstellt, und der Kunde bezahlt sie mit einer beliebigen auf deiner Website aktiven Zahlungsmethode. Wurde die Anzahlung außerhalb der Website bezahlt, teilt die Seite stattdessen mit, dass du den Kunden kontaktierst, um den Restbetrag einzuziehen. Wird der Restbetrag bei der Abholung bezahlt und ist die Anzahlung noch nicht eingegangen (keine erfasste Zahlung und keine bezahlte WooCommerce-Bestellung), wird der Button nicht angezeigt und der Kunde liest „Deine Anzahlung ist noch nicht eingegangen. Wir melden uns wegen der Zahlung bei dir.“; einen Zahlungslink kannst du weiterhin über die Anzahlungsbox senden.
@@ -167,6 +173,14 @@ Bei einer Anzahlungsbuchung kann der Kunde unter **Mein Konto** in den Buchungsd
 :::info Geändert in 6.4.0
 Ein vor dem Update erstellter Link für die Restzahlung kann an der Kasse wegen Steuer- oder Währungsunterschieden abgelehnt werden. Der Kunde fordert dann einen neuen Link an.
 :::
+
+**Geld aus einem ersetzten Zahlungslink** (seit 6.6.1)
+
+- Wird eine Buchung, deren Restbetrag bei der Abholung bezahlt wird, neu berechnet, entsteht ein neuer Zahlungslink; der alte wird nicht storniert. Eine Zahlung über den alten Link wird weiterhin abgelehnt. Hatte eine Zahlung aber schon begonnen und wird später abgeschlossen, zählt dieses Geld zum bezahlten und erstattungsfähigen Betrag der Buchung.
+- Mitarbeiter sehen eine Warnung mit der Bestellung („Über Bestellung #N, die keinen Zahlungslink mehr hat, ist eine Zahlung eingegangen; bitte prüfen“). Eine so bezahlte Bestellung ersetzt eine von Hand erfasste Zahlung; prüfe sie, sobald du die Warnung siehst.
+- Werden beide Bestellungen in WooCommerce erstattet, wird die Summe im Erstattungsdatensatz der Buchung erfasst.
+- Ein unbezahlter, aufgegebener alter Link blockiert einen Fahrzeug- oder Anbieterwechsel nicht mehr. Eine alte Bestellung, die auf eine Überweisung wartet, blockiert ihn weiterhin: Storniere diese Bestellung, wenn die Überweisung nicht kommt.
+- In **Mein Konto** listet die Buchungszeitleiste Restzahlungsbestellungen als **Restbetrag bezahlt**, auch wenn die erste Bestellung die bezahlte war.
 
 ---
 
@@ -207,6 +221,8 @@ Seit 6.6.0 landet eine Buchung auch dann in **Prüfung erforderlich**, wenn du i
 - Eine laufende Miete behält ihre Daten, da sich das Fahrzeug beim Kunden befindet; du schließt sie selbst ab.
 - Der Kunde erhält eine einzige Erstattungs-E-Mail und keine separate E-Mail „Buchung storniert“.
 
+**Eine Erstattung, die nur teilweise gelingt** (seit 6.6.1). Gelingt eine Erstattung über mehrere Bestellungen nur teilweise, zeigt der Bildschirm statt eines roten Fehlers eine gelbe Warnung mit dem erstatteten Betrag, und die Seite lädt sich nicht von selbst neu. Im Erstattungsfeld siehst du, was noch aussteht.
+
 ---
 
 ## ✉️ E-Mail an Kunden senden {#send-email-to-customer}
@@ -237,6 +253,7 @@ Buchungslisten und Widgets zeigen die WooCommerce-Bestellnummer, wenn die WooCom
 ### Änderungsprotokoll
 | Datum | Version | Hinweis |
 | :--- | :--- | :--- |
+| 15.12.2026 | 6.6.1 | Zahlungsschaltflächen bei stornierten, erstatteten, als Nichterscheinen markierten und im Papierkorb liegenden Buchungen ausgeblendet; das Erfassen des Restbetrags lässt den Status einer übergebenen oder abgeschlossenen Buchung unverändert; **Zahlung als erhalten markieren** auch bei Buchungen, die auf Zahlung warten; Teilerstattung als Warnung; Geld aus einem ersetzten Restzahlungslink wird gezählt und erstattet; **Restbetrag bezahlt** in der Zeitleiste von Mein Konto. |
 | 14.12.2026 | 6.6.0 | Hinweis und gefilterte Liste zur Erstattungsprüfung, tatsächliche Zahlungsmethode in der Liste, die Felder Dokumente und Übergabe und Rückgabe, aufbewahrte Buchungen werden bei Sammelaktionen zum Papierkorb und Löschen übersprungen. |
 | 03.12.2026 | 6.5.2 / Pro 6.7.2 | Ohne Erstattung stornieren verlangt auch auf dem Server einen Grund; kein Restbetrag bezahlen vor der Anzahlung; eine bezahlte Buchung bleibt bei ihrem Anbieter (Pro). |
 | 02.12.2026 | 6.5.1 | Der Kalender sortiert nach der nächsten Abholung; die Spalten ID, Typ und Anzahlung sind standardmäßig ausgeblendet; durchgestrichener Restbetrag. |

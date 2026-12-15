@@ -106,31 +106,6 @@ Diese werden bei einer Buchung, deren Restbetrag online bezahlt wird, nicht ange
 ### Eine Karte wurde abgelehnt. Wird die Buchung storniert?
 Nein. Die Buchung wartet auf die Zahlung, und der Kunde kann über den WooCommerce-Link **Bezahlen** erneut zahlen. Sie wird nur dann automatisch storniert, wenn innerhalb der **Zahlungsfrist (Minuten)** keine Zahlung eingeht.
 
-## 🙋 6. Restzahlung online: Häufige Fragen
-
-Diese Fragen gelten, wenn **Restzahlung** auf **Online, bis zum Ende des Zeitraums für die kostenlose Stornierung** eingestellt ist. Siehe [Restzahlung](../02-core-configuration/payments.md#remaining-payment).
-
-### Warum wurde eine Buchung ohne Erstattung storniert?
-Der Kunde hat den Restbetrag nicht bis zur Frist bezahlt (Abholung minus **Stornierungsfrist (Stunden)**). Was bereits bezahlt wurde, wird einbehalten, und der Kunde hat die Stornierungs-E-Mail erhalten. Der Buchungsverlauf nennt den Grund. Wenn du eine solche Buchung selbst stornieren möchtest, nachdem die Frist des Kunden abgelaufen ist, verwende **Ohne Erstattung stornieren** im Feld **Zahlungsverwaltung**.
-
-### Die Frist ist abgelaufen und die Buchung wurde nicht storniert.
-MHM Rentiva storniert nicht von selbst, wenn eine Banküberweisung für den Restbetrag in WooCommerce **In Wartestellung** ist (bestätige sie oder verwende **Ohne Erstattung stornieren**), wenn die Buchung ohne Anfrage des Kunden geändert wurde (der Kunde hat nach der E-Mail mindestens 24 Stunden Zeit) oder wenn ihre Zahlungen nicht auseinandergehalten werden können (eine Bestellung, die mit anderen Artikeln geteilt wird, mehr als eine Währung oder widersprüchliche Datensätze). Ein Hinweis in der Buchungsliste und im Dashboard zählt diese Buchungen und verlinkt darauf.
-
-### Der Kunde hat bezahlt, nachdem die Buchung storniert wurde.
-Die Zahlung wird nicht verbucht und die Buchung wird nicht wieder geöffnet. Eine Warnung in der Buchung bietet **Diese Zahlung erstatten** oder **Buchung wieder öffnen** an (falls die Daten noch frei sind). Der Kunde erhält die Information, dass die Zahlung geprüft wird.
-
-### Die Anzahlungsoption wird für eine Buchung nicht angeboten.
-Bei Online-Restzahlung wird eine Anzahlung nur angeboten, wenn die Abholung weiter entfernt ist als die Stunden der kostenlosen Stornierung plus 24 Stunden. Liegt sie näher, zahlt der Kunde den vollen Betrag.
-
-### Ein Kunde kann zu einer Buchung keinen weiteren Artikel hinzufügen oder keinen Gutschein verwenden.
-Eine Buchung, deren Restbetrag online bezahlt wird, wird separat bezahlt, und Gutscheine können damit vorerst nicht verwendet werden. Der Kunde schließt sie zuerst ab und kauft dann weiter ein.
-
-### Zahlung als erhalten markieren, Restbetrag verarbeiten oder das Hochladen des Belegs fehlt.
-Diese werden bei einer Buchung, deren Restbetrag online bezahlt wird, nicht angeboten, da jede Zahlung über eine WooCommerce-Bestellung läuft. Verwende **Zahlungslink senden**, um den Rest einzuziehen.
-
-### Eine Karte wurde abgelehnt. Wird die Buchung storniert?
-Nein. Die Buchung wartet auf die Zahlung, und der Kunde kann über den WooCommerce-Link **Bezahlen** erneut zahlen. Sie wird nur dann automatisch storniert, wenn innerhalb der **Zahlungsfrist (Minuten)** keine Zahlung eingeht.
-
 ## Checkliste
 1. Gültigkeit der API-Schlüssel (Test vs. Live).
 2. Blockaden durch die Firewall (WAF).

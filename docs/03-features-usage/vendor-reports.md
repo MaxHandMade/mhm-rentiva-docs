@@ -211,6 +211,7 @@ All endpoints require `manage_options` capability.
 
 | Date | Version | Note |
 | :--- | :--- | :--- |
+| 15.12.2026 | Pro 6.8.1 | Counts before a noun (days, bookings, vehicles) and the minimum length message use singular and plural forms in every bundled language. |
 | 01.12.2026 | Pro 6.7.0 | Vendor side rewritten for the rebuilt vendor panel: where each report starts, the withdraw and pause window, appeals, accepted and rejected decisions. |
 | 06.05.2026 | 4.40.0 | Full React SPA migration. VendorReportsPage, FilterBar, ReportTable, DetailView, ActionForm, StatusBadge. Flash flag pattern via `window.mhmRentivaVendorReports.flash`. |
 | 23.04.2026 | 4.27.2 | Documentation synchronized with the current plugin release. |

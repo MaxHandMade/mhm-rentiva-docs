@@ -119,6 +119,7 @@ The screen is a React page. Its data comes from `GET /wp-json/mhm-rentiva/v1/rep
 ### Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
+| 15.12.2026 | Pro 6.8.1 | Counts before a noun (days, bookings, vehicles) and the minimum length message use singular and plural forms in every bundled language. |
 | 03.12.2026 | Pro 6.7.2 | Customers tab figures cover every customer of the period. |
 | 01.12.2026 | Pro 6.7.0 | Reports rebuilt: one period control, comparison with the previous period, charts with a table form. The definition of each figure documented; the daily average, average occupancy, last day, vehicle revenue total and new customers corrected. |
 | 09.11.2026 | 6.3.1 | Correction: the Lite / Pro note now says what is true: the Reports screen is a Pro module; the dashboard's revenue chart and upcoming operations are in Lite. |

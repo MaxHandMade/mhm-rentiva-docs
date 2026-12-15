@@ -106,31 +106,6 @@ They are not offered on a booking whose remaining amount is paid online, because
 ### A card was declined. Is the booking cancelled?
 No. The booking waits for payment, and the customer can pay again from WooCommerce's **Pay** link. It is cancelled automatically only if no payment arrives within **Payment Deadline (Minutes)**.
 
-## 🙋 6. Remaining Payment Online: Common Questions
-
-These questions apply when **Remaining payment** is set to **Online, by the end of the free cancellation period**. See [Remaining Payment](../02-core-configuration/payments.md#remaining-payment).
-
-### Why did a booking get cancelled with no refund?
-The customer did not pay the remaining amount by the deadline (pickup minus **Cancellation Deadline (Hours)**). What was paid is kept, and the customer received the cancellation e-mail. The booking history says why. If you want to cancel such a booking yourself after the customer's time ran out, use **Cancel without refund** in the **Payment Management** box.
-
-### The deadline passed and the booking was not cancelled.
-MHM Rentiva does not cancel by itself when a bank transfer for the remaining amount is **On hold** in WooCommerce (confirm it or use **Cancel without refund**), when the booking changed without the customer asking (the customer has at least 24 hours after the e-mail), or when its payments cannot be told apart (an order shared with other items, more than one currency, or records that disagree). A notice on the booking list and the dashboard counts these bookings and links to them.
-
-### The customer paid after the booking was cancelled.
-The payment is not applied and the booking is not reopened. A warning on the booking offers **Refund this payment** or **Reopen the booking** (if the dates are still free). The customer is told the payment is being reviewed.
-
-### The deposit option is not offered for a booking.
-With Online remaining payment, a deposit is offered only when pickup is further away than the free cancellation hours plus 24 hours. Closer than that, the customer pays in full.
-
-### A customer cannot add another item, or use a coupon, with a booking.
-A booking whose remaining amount is paid online is paid on its own, and coupons cannot be used with it for now. The customer completes it first, then continues shopping.
-
-### Mark Payment Received, Process Remaining Amount or the receipt upload is missing.
-They are not offered on a booking whose remaining amount is paid online, because every payment goes through a WooCommerce order. Use **Send Payment Link** to collect the rest.
-
-### A card was declined. Is the booking cancelled?
-No. The booking waits for payment, and the customer can pay again from WooCommerce's **Pay** link. It is cancelled automatically only if no payment arrives within **Payment Deadline (Minutes)**.
-
 ## Checklist
 1. API key validity (Test vs Live).
 2. Firewall (WAF) blocks.

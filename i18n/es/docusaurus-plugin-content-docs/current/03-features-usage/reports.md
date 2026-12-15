@@ -119,6 +119,7 @@ La pantalla es una página de React. Sus datos proceden de `GET /wp-json/mhm-ren
 ### Registro de cambios
 | Fecha | Versión | Nota |
 | :--- | :--- | :--- |
+| 15.12.2026 | Pro 6.8.1 | Los recuentos antes de un sustantivo (días, reservas, vehículos) y el mensaje de longitud mínima usan singular y plural en todos los idiomas incluidos. |
 | 03.12.2026 | Pro 6.7.2 | Las cifras de la pestaña Clientes abarcan a todos los clientes del periodo. |
 | 01.12.2026 | Pro 6.7.0 | Informes reconstruido: un único control de periodo, comparación con el periodo anterior, gráficos con versión en tabla. Documentada la definición de cada cifra; corregidos el promedio diario, la ocupación media, el último día, el total de ingresos por vehículo y los clientes nuevos. |
 | 09.11.2026 | 6.3.1 | Corrección: la nota Lite / Pro ahora dice lo correcto: la pantalla Informes es un módulo Pro; el gráfico de ingresos y las próximas operaciones del escritorio están en Lite. |

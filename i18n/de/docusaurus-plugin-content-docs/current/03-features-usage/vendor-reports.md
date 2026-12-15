@@ -211,6 +211,7 @@ Alle Endpunkte erfordern die Berechtigung `manage_options`.
 
 | Datum | Version | Hinweis |
 | :--- | :--- | :--- |
+| 15.12.2026 | Pro 6.8.1 | Zahlen vor einem Substantiv (Tage, Buchungen, Fahrzeuge) und die Meldung zur Mindestlänge nutzen in allen mitgelieferten Sprachen Singular und Plural. |
 | 01.12.2026 | Pro 6.7.0 | Anbieterseite für das neu aufgebaute Anbieter-Panel überarbeitet: wo jede Meldung beginnt, das Fenster zum Zurückziehen und Pausieren, Einsprüche, angenommene und abgelehnte Entscheidungen. |
 | 06.05.2026 | 4.40.0 | Vollständige Migration auf React-SPA. VendorReportsPage, FilterBar, ReportTable, DetailView, ActionForm, StatusBadge. Flash-Flag-Muster über `window.mhmRentivaVendorReports.flash`. |
 | 23.04.2026 | 4.27.2 | Dokumentation mit der aktuellen Plugin-Version synchronisiert. |

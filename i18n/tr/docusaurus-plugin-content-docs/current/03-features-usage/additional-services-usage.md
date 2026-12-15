@@ -71,6 +71,8 @@ Yan paneldeki radio metabox üç seçenek sunar:
     - Kiralama: rezervasyon formundaki mevcut onay kutuları. Telefonda adet seçili bir ek hizmet (örneğin bebek koltuğu) adını tek satırda tutar; satır darsa adet seçici ikinci satıra iner.
     - Transfer: arama sonucu kartında "Sepete ekle" butonunun üstünde "+ N ek hizmet mevcut" küçük etiketi; butona tıklanınca modal seçici açılır
 
+Çocuk koltuğu **Müşteri notu** kaydedilirken ters eğik çizgileri korur; örneğin `Isofix\Grup 1` yazıldığı gibi kalır (Pro 6.8.1'den beri).
+
 ### Fiyatlandırma Tipi (`_mhmrentiva_addon_pricing_type` post meta)
 
 Ana metabox'ta üç seçenekli select alanı:
@@ -131,6 +133,7 @@ Lite'ta **ek hizmet sayısında sınır yoktur**. İstediğiniz kadar yayımlaya
 ### Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
+| 15.12.2026 | Pro 6.8.1 | Çocuk koltuğu notu kaydedilirken ters eğik çizgiyi korur. |
 | 01.12.2026 | 6.5.0 | Adet seçili ek hizmetin telefon düzeni. |
 | 09.11.2026 | 6.3.1 | Düzeltme: "Lite en çok 4 yayımlanmış ek hizmetle sınırlı" notu kaldırıldı. Lite'ta ek hizmet sınırı yok. |
 | 29.04.2026 | 4.36.0 | `mhmrentiva_addon_context` taxonomy (kiralama / transfer / her ikisi) ve `_mhmrentiva_addon_pricing_type` (rezervasyon başına / günlük / yolcu başına) eklendi. Canlı toplamlı transfer modal seçici. Idempotent veri-şeritli migration. |

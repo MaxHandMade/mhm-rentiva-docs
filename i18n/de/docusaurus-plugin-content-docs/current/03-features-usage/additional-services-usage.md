@@ -71,6 +71,8 @@ Eine Metabox mit Optionsfeldern in der Seitenleiste mit drei Optionen:
     - Vermietung: die bestehenden Checkboxen im Buchungsformular. Auf dem Smartphone behält eine Zusatzleistung mit Mengenangabe (zum Beispiel ein Kindersitz) ihren Namen in einer Zeile, und die Mengenauswahl rutscht in eine zweite Zeile, wenn die Zeile schmal ist.
     - Transfer: ein Hinweis „+ N Zusatzleistungen verfügbar“ über dem Button „In den Warenkorb“ auf jeder Karte der Suchergebnisse; ein Klick auf den Button öffnet eine Auswahl im Modal
 
+Der **Hinweis für den Kunden** des Kindersitzes behält Backslashes beim Speichern; zum Beispiel bleibt `Isofix\Gruppe 1` wie eingegeben (seit Pro 6.8.1).
+
 ### Preistyp (`_mhmrentiva_addon_pricing_type`-Post-Meta)
 
 Ein Auswahlfeld in der Haupt-Metabox mit drei Optionen:
@@ -131,6 +133,7 @@ Lite hat **keine Begrenzung der Anzahl an Zusatzleistungen**. Veröffentliche so
 ### Änderungsprotokoll
 | Datum | Version | Hinweis |
 | :--- | :--- | :--- |
+| 15.12.2026 | Pro 6.8.1 | Der Hinweis des Kindersitzes behält Backslashes beim Speichern. |
 | 01.12.2026 | 6.5.0 | Smartphone-Layout einer Zusatzleistung mit Mengenangabe. |
 | 09.11.2026 | 6.3.1 | Korrektur: Der Hinweis „Lite ist auf 4 veröffentlichte Zusatzleistungen begrenzt“ wurde entfernt. Lite hat keine Begrenzung der Zusatzleistungen. |
 | 29.04.2026 | 4.36.0 | `mhmrentiva_addon_context`-Taxonomie (Vermietung / Transfer / beide) und `_mhmrentiva_addon_pricing_type` (per_booking / per_day / per_passenger) hinzugefügt. Transfer-Auswahl im Modal mit Live-Summe. Idempotente Datenmigration. |

@@ -17,7 +17,7 @@ The Vehicle Management tab is the central area where you manage the rental prici
 Optimize pricing for all vehicles in the system from a single center using multipliers.
 
 - **Base Price Multiplier:** Used to globally increase or decrease all vehicle prices (e.g., 1.0 = Normal price, 1.2 = 20% markup).
-- **Weekend Price Multiplier:** The price increase rate applied on Fridays, Saturdays, and Sundays (e.g., enter 1.2 for a 20% weekend surcharge).
+- **Weekend Price Multiplier:** The price increase rate applied on Saturdays and Sundays (e.g., enter 1.2 for a 20% weekend surcharge).
 - **Tax Settings (WooCommerce):** The "Tax-Inclusive Pricing" and "Tax Rate (%)" settings work fully integrated with the WooCommerce central tax system. Changes are pulled from the WooCommerce panel.
 
 ---

@@ -72,6 +72,8 @@ Las pantallas completas del cliente (**Datos del cliente**, **Editar cliente** y
 
 Pulsa **Escape** o haz clic fuera del panel para cerrarlo.
 
+El nombre del cliente de una fila abre el mismo panel con el teclado: enfócalo con **Tab** y pulsa **Intro** (desde la 6.6.1).
+
 ---
 
 ## 🔍 Búsqueda en vivo y ordenación de columnas (v4.39.0+)
@@ -114,6 +116,7 @@ Todos los endpoints requieren la capacidad `manage_options`.
 ### Registro de cambios
 | Fecha | Versión | Nota |
 | :--- | :--- | :--- |
+| 15.12.2026 | 6.6.1 | Las filas de clientes abren el panel de detalle con el teclado. |
 | 01.12.2026 | 6.5.0 | El CSV de clientes neutraliza las fórmulas tras separadores y saltos de línea, con caracteres iniciales invisibles y signos de ancho completo; Reservas y Total gastado se mantienen como números. Las pantallas de detalles, edición y añadir tienen un enlace de vuelta. En un móvil, la tabla de clientes se desplaza dentro de su recuadro. |
 | 18.11.2026 | 6.4.0 | Documentada la ordenación de la tabla de clientes desde la cabecera de la columna con anuncio para lectores de pantalla, la marca mixta de seleccionar todo y el resaltado de las filas seleccionadas; tarjetas, columnas y filtro corregidos según la pantalla actual. |
 | 09.11.2026 | 6.3.1 | Corrección: se eliminó el recuadro "Aviso de límite de Lite". La versión Lite no tiene límite de clientes y no muestra ningún aviso de límite. |

@@ -36,7 +36,7 @@ Müşterilerin ek hizmet seçimlerini nasıl yöneteceğinizi belirleyen kuralla
 ---
 
 ### Bölüm Özeti
-- **Onay Modu** ile riskli ek hizmetleri (örn: özel ekipmanlar) denetim altında tutun.
+- **Onay İste** ile riskli ek hizmetleri (örn: özel ekipmanlar) denetim altında tutun.
 - **Sıralama Seçenekleri** ile en çok satılan veya en karlı hizmetlerinizi ön plana çıkarın.
 - **Görsel Takvim** entegrasyonu ile müşteriye anlık fiyat geri bildirimi sağlayın.
 

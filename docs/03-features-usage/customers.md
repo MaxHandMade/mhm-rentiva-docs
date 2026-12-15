@@ -72,6 +72,8 @@ The full customer screens (**Customer Details**, **Edit Customer** and **Add New
 
 Press **Escape** or click outside the panel to close it.
 
+The customer name in a row opens the same panel from the keyboard: focus it with **Tab** and press **Enter** (since 6.6.1).
+
 ---
 
 ## 🔍 Live Search and Column Sorting (v4.39.0+)
@@ -114,6 +116,7 @@ All endpoints require `manage_options` capability.
 ### Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
+| 15.12.2026 | 6.6.1 | Customer rows open the detail panel from the keyboard. |
 | 01.12.2026 | 6.5.0 | Customer CSV escapes formulas after separators and line breaks, with invisible leading characters and full-width signs; Bookings and Total Spent stay numbers. The details, edit and add screens have a back link. On a phone the Customers table scrolls inside its box. |
 | 18.11.2026 | 6.4.0 | Customers table sorting from the column header with screen-reader announcement, mixed select-all mark and tinted selected rows documented; cards, columns and filter corrected to the current screen. |
 | 09.11.2026 | 6.3.1 | Correction: the "Lite limit notice" box was removed. Lite has no customer cap and shows no limit notice. |

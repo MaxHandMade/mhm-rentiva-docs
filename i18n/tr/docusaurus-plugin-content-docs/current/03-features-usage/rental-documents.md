@@ -58,6 +58,10 @@ Kabul edilen sözleşme metni rezervasyon yapılırken otomatik olarak mühürle
 
 Her teslim kaydedilir: "E-postayla verildi", "Basılı olarak elden verildi" ya da e-posta gönderilemedi.
 
+- Kiracı kabul ettikten sonra araç, tarih ya da toplam değiştiyse ve değişiklik listesi henüz kaydedilmediyse, **Yazdır**'ı açmak listeyi artık kendiliğinden kaydetmez. Sayfa "Bu nüshayı vermeyin" uyarısını gösterir ve listeyi kaydedip sözleşmeyi onunla birlikte yeniden açan **Kaydet ve yazdır** düğmesini sunar.
+- Basılı nüsha (**Teslim ve iade** kutusunda **Basılı sözleşmeyi ve tutanağı elden verildi olarak işaretle**, **Belgeler** kutusunda **Elden verildi olarak işaretle**) yalnızca değişiklik listesi kaydedilmişse ve nüsha son değişiklikten sonra basılmışsa onaylanır. Aksi halde Yazdır'ı açıp **Kaydet ve yazdır**'ı seçmeniz, o nüshayı vermeniz, sonra onaylamanız istenir; nüsha değişiklikten önce basıldıysa yeniden basın. E-postayla verilen nüsha listeyi eskisi gibi kendisi kaydeder.
+- Çöpteki rezervasyona teslim/iade tutanağı, sözleşme nüshası ya da teslim kaydı düzenlenmez. Önce geri yükleyin; sonra yeniden düzenlenebilir.
+
 ### Test modu
 
 E-posta test modu açıkken ([E-posta Yapılandırması](../02-core-configuration/email-configuration.md) sayfasına bakın) kutudan gönderilen nüsha yalnızca test adresinize gider. Kutu "Test modunda gönderildi — kiracıya ulaşmadı" yazar. Test modunda gönderilen nüsha verilmiş sayılmaz: test modunu kapattığınızda kiracı yine gerçek bir nüsha alır. Test modunda yapılan bir teslim, rezervasyon geçmişine bir not düşer.
@@ -79,6 +83,8 @@ E-posta test modu açıkken ([E-posta Yapılandırması](../02-core-configuratio
 **Düzeltmeler.** Verilmiş bir tutanak düzenlenemez. **Düzeltme yap (N. sürümü açar)** yeni bir sürüm açar; önceki sürümün gerekçeleri taşınır ve yeni sürüm düzenlenene kadar önceki sürüm geçerli kalır. İptal edilmiş ya da iade edilmiş bir rezervasyona yeni tutanak düzenlenemez.
 
 E-posta şablonları **Araç teslim tutanağı (müşteri)** ve **Araç iade tutanağı (müşteri)**'dir; arıza ve kaza iletişimi olarak belirlediğiniz itiraz kanalını taşırlar.
+
+Dar ekranlarda yakıt düzeyi kısayolları (¼, ½, ¾ ve dolu) birlikte alt satıra iner (6.6.1'den beri).
 
 ## Bayi araçları (Pro)
 
@@ -109,6 +115,8 @@ Bir yönetici **Saklama kilidini kaldır**'a basabilir, **Gerekçe**yi yazıp **
 MHM Rentiva'yı **KALDIRMADA TÜM VERİLERİ SİL** açıkken kaldırırsanız, ayarladığınız saklama süresi içindeki rezervasyonlar kayıtlarıyla birlikte tutulur. Kaldırma raporu kaç tanesinin tutulduğunu söyler. Diğer veriler her zamanki gibi silinir. Bkz. [Bakım ve Veri Tabanı Temizliği](../02-core-configuration/maintenance.md).
 :::
 
+Bir sözleşmenin yazdırma sayfasını açmak kaldırılmış kilidi geri getirmez; yalnızca kaydetmek getirir. Değişiklik listesini kaydetmek kilidi geri getirecekse, **Kaydet ve yazdır** düğmesinin üstündeki metin bunu söyler (6.6.1'den beri).
+
 ## Kişisel verileri silinmiş rezervasyonlar
 
 Bir rezervasyonun kişisel verileri silinmişse kutularında düğme yoktur ve "Bu rezervasyonun kişisel verileri silindi; yeni belge düzenlenemez." yazar. O sırada bir nüsha gönderiliyorsa ve silme önce gerçekleştiyse e-posta gönderilir ancak teslim kaydedilmez ve bir uyarı bunu söyler. Bir belge gönderilirken gelen silme talebi rezervasyonu yaklaşık iki dakika bekletir ("Bu istek hâlâ işleniyor. Birkaç saniye sonra yeniden deneyin.") ve sonra yeniden çalışır.
@@ -122,4 +130,5 @@ Bir rezervasyonun kişisel verileri silinmişse kutularında düğme yoktur ve "
 ### Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
+| 15.12.2026 | 6.6.1 | Sözleşmenin yazdırma sayfası hiçbir şey kaydetmez ve kaldırılmış saklama kilidini geri getirmez; **Kaydet ve yazdır** değişiklik listesini kaydeder; basılı nüsha yalnızca güncel değişiklikleriyle onaylanır; çöpteki rezervasyona belge ya da teslim kaydı düzenlenmez; yakıt kısayolları dar ekranda birlikte alt satıra iner. |
 | 14.12.2026 | 6.6.0 / Pro 6.8.0 | Sayfa oluşturuldu: belgeler kutusu, teslim ve iade tutanakları, bayi araçları, saklama kilidi. |

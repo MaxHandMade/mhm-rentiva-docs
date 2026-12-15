@@ -32,6 +32,7 @@ Mensajes principales relacionados con el proceso de alquiler del cliente. Cada u
 - **Correo de cancelación automática:** se envía cuando vence el plazo de pago.
 - **Correo de cancelación manual:** se envía cuando el personal cancela una reserva.
 - **Correo de cancelación para ti:** la copia del correo de cancelación que recibe el administrador tiene su propio texto, redactado para ti y no con las palabras dirigidas al cliente.
+- **Un solo aviso por cancelación** (desde la 6.6.1): cuando una reserva se cancela por el flujo de cancelación de MHM Rentiva (una cancelación desde Mi cuenta, la pantalla del anticipo o la revisión de reembolsos), recibes solo el aviso de cancelación, no también **Cambio de estado (administrador)**. Un cambio de estado desde la pantalla de edición, una cancelación automática y un pedido de WooCommerce cancelado siguen enviando **Cambio de estado (administrador)**.
 - **Correo de recordatorio de recogida:** se envía poco antes de la recogida; indica la recogida y la devolución.
 - **Correo de bienvenida al cliente:** se envía después de la primera reserva del cliente.
 - **Correos del pago restante:** cuatro correos al cliente para el pago en línea del importe restante (consulta [Pago restante](./payments.md#remaining-payment)). Cada uno solo tiene un interruptor **Activado**; su texto no se edita aquí.
@@ -124,6 +125,7 @@ En la pantalla de edición de una reserva, la caja **Enviar correo electrónico 
 ### Registro de cambios
 | Fecha | Versión | Nota |
 | :--- | :--- | :--- |
+| 15.12.2026 | 6.6.1 | Una cancelación por el flujo de cancelación de MHM Rentiva envía al administrador un aviso en lugar de dos. |
 | 14.12.2026 | 6.6.0 | Se añaden tres correos de documentos de alquiler: Copia del contrato de alquiler, Acta de entrega del vehículo y Acta de devolución del vehículo (Cliente). |
 | 03.12.2026 | 6.5.2 / Pro 6.7.2 | Los valores de las etiquetas se imprimen como texto; plazo de la transferencia al final del correo de la reserva. |
 | 02.12.2026 | 6.5.1 | La copia del correo de cancelación para el administrador tiene su propio texto. |

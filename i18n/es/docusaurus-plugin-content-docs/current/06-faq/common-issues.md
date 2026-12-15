@@ -20,8 +20,8 @@ Los temas siguientes están organizados en torno a los escenarios que aparecen c
 ## 📅 1. Problemas de reservas y calendario
 
 ### ¿Se crea una reserva pero no aparece en el calendario?
-- **Motivo:** Es posible que el estado de la reserva sea `pending`. El calendario solo muestra las entradas con estado `confirmed` o `completed`.
-- **Solución:** Comprueba el estado en la lista de reservas y confírmala.
+- **Motivo:** El calendario muestra las reservas con estado `pending`, `confirmed`, `in_progress` o `completed`. Una reserva cancelada, reembolsada o de cliente no presentado, o que está en la papelera, no se muestra.
+- **Solución:** Comprueba el estado en la lista de reservas. Si la reserva debe ocupar el calendario, reábrela o restáurala.
 
 ### ¿Aparece el error «Las fechas seleccionadas no están disponibles»?
 - **Motivo:** Hay otra reserva confirmada en esas fechas o el vehículo está en modo «Mantenimiento».

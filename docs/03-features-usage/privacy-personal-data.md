@@ -51,6 +51,11 @@ The erasure follows these rules:
 - **Vendor warnings and ban (Pro):** the warnings are deleted and the vendor's trust score is recalculated. The ban record is **kept** to prevent abuse, so that a barred address cannot apply again, and the result says so. If the warnings cannot be erased at that moment, the result asks you to run the erasure again.
 - **Consent records (Pro):** erased. The result also reminds you that copies in report caches are refreshed within 24 hours.
 
+- **What anonymising an account does (Pro 6.8.1):** the automatic account cleanup replaces the login with `anonymous_<id>`, the e-mail with `anonymous_<id>@anonymized.invalid` and the display name with "Anonymous User". It clears the profile (first and last name, nickname, description, website), MHM Rentiva phone and address, WooCommerce billing and shipping fields and saved payment cards, application passwords, sessions and the persistent cart, and changes the password. No "your e-mail changed" message goes to the old address. A "do not e-mail me" choice is kept. On multisite, only an account that belongs to this site alone and is not a super admin is anonymised.
+- **When a step fails:** if WordPress refuses the update or a step does not complete, the account is not marked as anonymised, the error log says "User anonymization failed", and the next cleanup tries again.
+- **Vendors:** a suspended or banned vendor account (even if its role went back to customer) is neither deleted nor anonymised by the cleanup; the vendor record is under legal retention.
+- **Kept accounts in the log:** an account kept for legal retention is logged at the default log level ("User retained…", once a day per user).
+
 ---
 
 ## Policy guide text
@@ -102,6 +107,7 @@ The booking documents export, the retention lock on erasure and the kept e-mail 
 ### Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
+| 15.12.2026 | Pro 6.8.1 | Account anonymisation in the automatic account cleanup replaces the login, e-mail and display name and erases the account's profile, MHM Rentiva, WooCommerce and saved-card data; a failed step is not marked as done and is retried; suspended or banned vendors are no longer deleted or anonymised; kept accounts are logged. |
 | 14.12.2026 | 6.6.0 / Pro 6.8.0 | Booking documents in the export; erasure, e-mail log clean-up, message conversations and account cleanup respect the retention period you set. |
 | 01.12.2026 | Pro 6.7.0 | Conversations are not in the **Tools > Export** file and are found by a deleted account's last address; exporters and erasers for vendor warnings, the ban record and messages to customers. |
 | 18.11.2026 | 6.4.0 / Pro 6.5.0 | Page created: personal data export and erasure, policy guide text, My Account privacy controls. |

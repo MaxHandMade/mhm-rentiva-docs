@@ -155,6 +155,12 @@ A deposit booking whose deposit is paid but which still owes a balance shows **P
 
 On a booking whose remaining amount is paid online, **Mark Payment Received** and **Process Remaining Amount** are not shown, and the customer cannot upload a receipt: every payment goes through a WooCommerce order. If money is still owed after the vehicle was handed over, the box shows an **Unpaid debt** line; send the customer a payment link.
 
+**Cancelled and closed bookings** (since 6.6.1)
+
+- **Process Remaining Amount** and **Mark Payment Received** are hidden on a cancelled, refunded, no-show or trashed booking, and a request sent anyway is refused. Reopen the booking first.
+- When **Process Remaining Amount** records the remainder, a handed-over (in progress) or completed booking keeps its status; a pending or confirmed booking becomes Confirmed, or Completed if its rental has already ended. A pending booking is confirmed only while the vehicle is still free for its dates.
+- **Mark Payment Received** also shows while a booking awaits payment and while a payment receipt waits for verification. It is hidden once the booking is delivered or closed.
+
 ### Customer pays the remaining amount
 
 For a deposit booking, the customer can click **Pay Remaining Amount** in **My Account**, on the booking detail. A small WooCommerce order is created for the outstanding amount and the customer pays it with any payment method active on your site. If the deposit was paid outside the website, the page says you will contact the customer to collect the balance instead. If the remaining amount is paid at pickup and the deposit has not been taken yet (no payment recorded and no paid WooCommerce order), the button is not shown and the customer reads "Your deposit has not been received yet. We will contact you about the payment."; you can still send a payment link from the deposit box.
@@ -167,6 +173,14 @@ For a deposit booking, the customer can click **Pay Remaining Amount** in **My A
 :::info Changed in 6.4.0
 A remaining-payment link created before upgrading may be refused at checkout because of tax or currency differences. The customer then asks for a new link.
 :::
+
+**Money from a replaced payment link** (since 6.6.1)
+
+- When a booking whose remainder is paid at pickup is re-priced, a new payment link is created and the old one is not cancelled. A payment through the old link is still refused, but if a payment had already started and completes later, that money counts toward the booking's paid and refundable amount.
+- Staff see a warning that names the order ("a payment arrived through order #N, which no longer has a payment link; please check it"). A paid order like this stands in for a payment you recorded by hand, so check it when you see the warning.
+- Refunding both orders in WooCommerce records the total in the booking's refund record.
+- An unpaid, abandoned old link no longer blocks changing the vehicle or the vendor. An old order that waits for a bank transfer still does: cancel that order if the transfer will not come.
+- In **My Account**, the booking timeline lists remaining-payment orders as **Balance paid**, also when the first order was the one that was paid.
 
 ---
 
@@ -207,6 +221,8 @@ Since 6.6.0, a booking also lands in **Needs review** when you cancel its paid o
 - A rental in progress keeps its dates, because the vehicle is with the customer; you close it yourself.
 - The customer receives a single refund email, and no separate "booking cancelled" email.
 
+**A refund that only partly goes through** (since 6.6.1). When a refund across several orders only partly succeeds, the screen shows a yellow warning with the amount that was returned, instead of a red failure, and the page does not reload by itself. Check the refund box for what is still due.
+
 ---
 
 ## ✉️ Send Email to Customer {#send-email-to-customer}
@@ -237,6 +253,7 @@ Booking lists and widgets show the WooCommerce order number when the WooCommerce
 ### Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
+| 15.12.2026 | 6.6.1 | Payment buttons hidden on cancelled, refunded, no-show and trashed bookings; recording the remainder keeps the status of a handed-over or completed booking; **Mark Payment Received** also on bookings awaiting payment; partial refund shown as a warning; money from a replaced remaining-payment link counted and refunded; **Balance paid** in the My Account timeline. |
 | 14.12.2026 | 6.6.0 | Refund review notice and filtered list, real payment method in the list, Documents and Handover and return boxes, kept bookings skipped by bulk trash and delete. |
 | 03.12.2026 | 6.5.2 / Pro 6.7.2 | Cancel without refund needs a reason on the server too; no Pay Remaining Amount before the deposit is taken; a paid booking stays with its vendor (Pro). |
 | 02.12.2026 | 6.5.1 | Calendar view order by nearest pickup; ID, Type and Deposit columns hidden by default; struck-through remaining amount. |

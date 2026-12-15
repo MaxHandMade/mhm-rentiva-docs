@@ -32,6 +32,7 @@ Müşterinin kiralama süreciyle ilgili temel mesajlar. Her birinin kendi **Etki
 - **Otomatik iptal e-postası:** Ödeme süresi dolduğunda gider.
 - **Manuel iptal e-postası:** Personel bir rezervasyonu iptal ettiğinde gider.
 - **Size giden iptal e-postası:** yöneticiye giden iptal e-postası kopyasının, müşterinin metni yerine sizin için yazılmış kendi metni vardır.
+- **Her iptalde tek bildirim** (6.6.1'den beri): bir rezervasyon MHM Rentiva'nın iptal akışıyla (Hesabım'dan iptal, kapora ekranı ya da iade incelemesi) iptal edildiğinde yalnızca iptal bildirimini alırsınız, ayrıca **Durum değişikliği (yönetici)** postasını almazsınız. Düzenleme ekranından durum değişikliği, otomatik iptal ve iptal edilen WooCommerce siparişi **Durum değişikliği (yönetici)** postasını göndermeye devam eder.
 - **Teslim alma hatırlatma e-postası:** Teslim almadan kısa süre önce gider; teslim alma ve dönüşü listeler.
 - **Müşteri karşılama e-postası:** Müşterinin ilk rezervasyonundan sonra gider.
 - **Kalan ödeme e-postaları:** çevrimiçi kalan ödeme için dört müşteri e-postası (bkz. [Kalan Ödeme](./payments.md#remaining-payment)). Her birinin yalnızca **Etkin** anahtarı vardır; metinleri burada düzenlenmez.
@@ -124,6 +125,7 @@ Bir rezervasyonun düzenleme ekranındaki **Müşteriye e-posta gönder** kutusu
 ### Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
+| 15.12.2026 | 6.6.1 | MHM Rentiva'nın iptal akışıyla yapılan iptal, yöneticiye iki yerine tek bildirim gönderir. |
 | 14.12.2026 | 6.6.0 | Üç kiralama belgesi e-postası eklendi: Kira sözleşmesi nüshası, Araç teslim tutanağı ve Araç iade tutanağı (müşteri). |
 | 03.12.2026 | 6.5.2 / Pro 6.7.2 | Etiket değerleri düz metin olarak basılır; rezervasyon e-postasının sonunda havale son tarihi. |
 | 02.12.2026 | 6.5.1 | Yöneticiye giden iptal e-postası kopyasının kendi metni var. |
