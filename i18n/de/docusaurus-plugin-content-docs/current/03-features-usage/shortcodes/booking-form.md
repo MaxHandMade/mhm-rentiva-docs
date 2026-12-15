@@ -82,6 +82,7 @@ Sobald ein Fahrzeug gewählt ist, zeigen die Kalender für Abholung und Rückgab
 - **Abholung:** Der Tag, an dem eine andere Miete beginnt, ist nicht wählbar. Der Tag, an dem eine Miete endet („frei ab \<Uhrzeit>“), ist wählbar.
 - **Rückgabe:** Nach der Wahl der Abholung darf der Zeitraum den ersten belegten Tag nicht überschreiten. Freie Tage dahinter sind grau: Sie sind nicht gebucht, mit dieser Abholung aber nicht erreichbar.
 - Der Tag, an dem eine andere Miete beginnt, kann der letzte Rückgabetag sein, wenn die Rückgabezeit nicht später liegt als die Uhrzeit, bis zu der der Kalender diesen Tag als frei zeigt: der Beginn dieser Miete, früher, wenn du einen Puffer zwischen Mieten eingestellt hast.
+- Ein Tag mit nur einer kurzen Belegung darin (einige Stunden, zum Beispiel eine vom Personal eingetragene Buchung) bleibt für eine Rückgabe vor dieser Belegung und eine Abholung danach offen.
 
 Die Konfliktprüfung des Servers bleibt unverändert.
 

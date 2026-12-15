@@ -82,6 +82,7 @@ Una vez elegido el vehículo, los calendarios de recogida y devolución muestran
 - **Recogida:** el día en que empieza otro alquiler no se puede seleccionar. El día en que termina un alquiler («libre desde las \<hora>») sí.
 - **Devolución:** una vez elegida la recogida, el intervalo no puede cruzar el primer día retenido. Los días libres más allá son grises: no están reservados, solo fuera de alcance con esta recogida.
 - El día en que empieza otro alquiler puede ser el último día de devolución si la hora de devolución no es posterior a la hora hasta la que el calendario muestra ese día como libre: el inicio de ese alquiler, o antes si definiste un margen entre alquileres.
+- Un día con solo una retención corta en su interior (unas horas, por ejemplo una reserva introducida por el personal) sigue abierto para una devolución antes de esa retención y una recogida después de ella.
 
 La comprobación de conflictos del servidor no cambia.
 

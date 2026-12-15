@@ -82,6 +82,7 @@ Once a vehicle is chosen, the pickup and return calendars show what the vehicle 
 - **Pickup:** the day another rental starts cannot be selected. The day a rental ends ("free after \<time>") can.
 - **Return:** once the pickup is chosen, the range cannot cross the first held day. Free days beyond it are grey: they are not booked, just out of reach with this pickup.
 - The day another rental starts can be the last return day if the return time is no later than the time the calendar shows that day as free until: that rental's start, or earlier if you set a buffer between rentals.
+- A day with only a short hold inside it (a few hours, for example a booking entered by staff) stays open for a return before that hold and a pickup after it.
 
 The server's conflict check is unchanged.
 

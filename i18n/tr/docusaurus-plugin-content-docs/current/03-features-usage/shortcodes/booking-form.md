@@ -82,6 +82,7 @@ Araç seçildikten sonra teslim alma ve dönüş takvimleri araç sayfasındaki 
 - **Teslim alma:** başka bir kiralamanın başladığı gün seçilemez. Bir kiralamanın bittiği gün ("\<saat> sonrası boş") seçilebilir.
 - **Dönüş:** teslim alma seçildikten sonra aralık, tutulan ilk günü aşamaz. Ondan sonraki boş günler gridir: rezerve değildir, yalnızca bu teslim alma ile erişilemez.
 - Başka bir kiralamanın başladığı gün, dönüş saati takvimin o günü boş gösterdiği saatten geç değilse son dönüş günü olabilir: o kiralamanın başlangıcı, kiralamalar arası tampon tanımladıysanız daha erken.
+- İçinde yalnız kısa bir tutma olan gün (birkaç saatlik, örneğin personelin girdiği bir rezervasyon) o tutmadan önce dönüş ve sonra alış için açık kalır.
 
 Sunucudaki çakışma denetimi değişmedi.
 
