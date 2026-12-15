@@ -76,6 +76,10 @@ El valor de `mhmrentiva_fields_required` se puede cambiar en **MHM Rentiva > Aju
 - **Caché inteligente:** el sistema optimiza y almacena en caché las consultas a la base de datos.
 - **Carga condicional:** los recursos estáticos solo se ponen en cola en las páginas donde se utiliza el módulo.
 
+## Lugares de recogida
+
+La lista de lugares de recogida se agrupa bajo la ciudad de cada lugar. Los lugares sin ciudad van en **Otros**. Si queda un solo grupo, la lista sigue plana.
+
 ## Fechas que no se pueden reservar
 
 Si un visitante elige una fecha de devolución anterior a la de recogida, o una hora de recogida que ya ha pasado, la página de resultados explica el problema y ofrece **Cambiar fechas** en lugar de indicar que no hay vehículos disponibles.
@@ -91,6 +95,7 @@ Si un visitante elige una fecha de devolución anterior a la de recogida, o una 
 ## Registro de cambios
 | Fecha | Versión | Nota |
 |---|---|---|
+| 15.12.2026 | 6.6.2 | Los lugares de recogida se agrupan por ciudad. |
 | 02.12.2026 | 6.5.1 | La barra de búsqueda se abre con los Días de alquiler predeterminados. |
 | 18.11.2026 | 6.4.0 | Añadida una nota sobre las fechas que no se pueden reservar. |
 | 11.10.2026 | 6.2.0 | Eliminados `filter_categories` y `layout`: la versión 6.2.0 ya no los lee. Usa `search_layout="vertical"` en lugar de `layout`. |

@@ -74,7 +74,7 @@ Cuando el modo de prueba del correo electrónico está activado (consulta [Confi
 
 La caja **Entrega y devolución** tiene las pestañas **Entrega** y **Devolución**. Funciona sin volver a guardar la reserva, y cada pestaña muestra cómo recibirá el arrendatario el acta.
 
-**Acta de entrega.** Introduce la hora y el lugar, el kilometraje, el nivel de combustible o de carga, los daños y averías que el vehículo ya tiene, el control del equipamiento (un elemento sin marcar se registra como faltante), los conductores (nombre y si se vio el permiso de conducir y si corresponde al vehículo; los números de permiso no se registran), el miembro del personal y una nota. Una sola acción entrega primero al arrendatario la copia del contrato y después el acta. Si la reserva no tiene registro de aceptación, indicas un motivo para continuar y queda escrito en el acta. También puedes poner la reserva en curso al emitirla.
+**Acta de entrega.** Introduce la hora y el lugar, el kilometraje, el nivel de combustible o de carga, los daños y averías que el vehículo ya tiene, el control del equipamiento (un elemento sin marcar se registra como faltante), los conductores (nombre y si se vio el permiso de conducir y si corresponde al vehículo; los números de permiso no se registran), el miembro del personal y una nota. Una sola acción entrega primero al arrendatario la copia del contrato y después el acta. Si la reserva no tiene registro de aceptación, indicas un motivo para continuar y queda escrito en el acta. También puedes poner la reserva en curso al emitirla. Las notas de daños y averías son de varias líneas: los saltos de línea se conservan en el acta y en la copia impresa («Dónde en el vehículo» sigue siendo una sola línea).
 
 **Acta de devolución.** Muestra los valores de la entrega junto a los valores de la devolución. Los daños de la entrega aparecen como «en la entrega» y se añaden los daños nuevos. Una **Devolución sin contacto (el arrendatario dejó el vehículo)** registra cuándo lo dejó el arrendatario; si el acta no se envía por correo, la caja te avisa. Puedes registrar los objetos encontrados en el vehículo y poner la reserva como completada. Un acta de devolución necesita un acta de entrega que el arrendatario haya recibido; si no la hay, indicas un motivo y queda escrito en el acta.
 
@@ -130,5 +130,6 @@ Cuando se han borrado los datos personales de una reserva, sus cajas no tienen b
 ### Registro de cambios
 | Fecha | Versión | Nota |
 | :--- | :--- | :--- |
+| 15.12.2026 | 6.6.2 | Las notas de daños y averías de las actas de entrega y devolución son de varias líneas. |
 | 15.12.2026 | 6.6.1 | La página de impresión del contrato no guarda nada y no devuelve un bloqueo de conservación levantado; **Guardar e imprimir** guarda la lista de cambios; una copia en papel solo se confirma con sus cambios actuales; una reserva en la papelera no admite documentos ni registros de entrega; los accesos directos de combustible pasan juntos a la línea siguiente en pantallas estrechas. |
 | 14.12.2026 | 6.6.0 / Pro 6.8.0 | Página creada: caja Documentos, actas de entrega y devolución, vehículos de vendedores, bloqueo de conservación. |

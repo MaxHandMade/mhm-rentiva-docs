@@ -76,6 +76,15 @@ If you edit the text while a customer already has the page open (or a cached cop
 - If the return is before (or the same as) the pickup, the form says "Return date must be after pickup date." and keeps **Make Booking** locked until the dates are fixed.
 - A pickup time that has already passed cannot be priced or booked by a customer: "The pickup time has already passed. Please choose a later date or time." An administrator can still enter a past booking manually.
 
+### Days the vehicle holds
+Once a vehicle is chosen, the pickup and return calendars show what the vehicle page's calendar shows. Days held by another booking and days you closed by hand are red, struck through and cannot be selected.
+
+- **Pickup:** the day another rental starts cannot be selected. The day a rental ends ("free after \<time>") can.
+- **Return:** once the pickup is chosen, the range cannot cross the first held day. Free days beyond it are grey: they are not booked, just out of reach with this pickup.
+- The day another rental starts can be the last return day if the return time is no later than the time the calendar shows that day as free until: that rental's start, or earlier if you set a buffer between rentals.
+
+The server's conflict check is unchanged.
+
 ### When the vehicle is taken
 If the chosen vehicle is booked for those dates, the form says "Selected vehicle is not available, but we can suggest similar vehicles:" and lists free vehicles for the same dates, each with a **Select This Vehicle** button that keeps the dates.
 
@@ -94,6 +103,7 @@ Clear your page cache once after updating. See [Performance & Cache](../../06-fa
 ## Changelog
 | Date | Version | Note |
 |---|---|---|
+| 15.12.2026 | 6.6.2 | The pickup and return calendars show days held by another booking and days closed by hand. |
 | 02.12.2026 | 6.5.1 | The agreement message is shown once under the box and takes the focus. |
 | 18.11.2026 | 6.4.0 | Rental agreement, date checks and similar-vehicle suggestions documented. |
 | 01.12.2026 | 6.5.0 | Deposit option wording and rules with online remaining payment. |

@@ -76,6 +76,15 @@ Wenn du den Text bearbeitest, während ein Kunde die Seite bereits geöffnet hat
 - Liegt die Rückgabe vor der Abholung (oder fällt sie auf denselben Zeitpunkt), meldet das Formular „Das Rückgabedatum muss nach dem Abholdatum liegen.“ und hält **Buchung vornehmen** gesperrt, bis die Daten korrigiert sind.
 - Eine bereits verstrichene Abholzeit kann von einem Kunden weder berechnet noch gebucht werden: „Die Abholzeit ist bereits verstrichen. Bitte wähle ein späteres Datum oder eine spätere Uhrzeit.“ Ein Administrator kann eine vergangene Buchung weiterhin manuell eintragen.
 
+### Tage, die das Fahrzeug belegt
+Sobald ein Fahrzeug gewählt ist, zeigen die Kalender für Abholung und Rückgabe, was der Kalender auf der Fahrzeugseite zeigt. Tage, die eine andere Buchung belegt, und Tage, die du von Hand gesperrt hast, sind rot, durchgestrichen und nicht wählbar.
+
+- **Abholung:** Der Tag, an dem eine andere Miete beginnt, ist nicht wählbar. Der Tag, an dem eine Miete endet („frei ab \<Uhrzeit>“), ist wählbar.
+- **Rückgabe:** Nach der Wahl der Abholung darf der Zeitraum den ersten belegten Tag nicht überschreiten. Freie Tage dahinter sind grau: Sie sind nicht gebucht, mit dieser Abholung aber nicht erreichbar.
+- Der Tag, an dem eine andere Miete beginnt, kann der letzte Rückgabetag sein, wenn die Rückgabezeit nicht später liegt als die Uhrzeit, bis zu der der Kalender diesen Tag als frei zeigt: der Beginn dieser Miete, früher, wenn du einen Puffer zwischen Mieten eingestellt hast.
+
+Die Konfliktprüfung des Servers bleibt unverändert.
+
 ### Wenn das Fahrzeug belegt ist
 Ist das gewählte Fahrzeug für diese Daten bereits gebucht, meldet das Formular „Das ausgewählte Fahrzeug ist nicht verfügbar, aber wir können ähnliche Fahrzeuge vorschlagen:“ und listet freie Fahrzeuge für dieselben Daten auf, jeweils mit einem Button **Dieses Fahrzeug auswählen**, der die Daten beibehält.
 
@@ -94,6 +103,7 @@ Leere nach dem Update einmal deinen Seitencache. Siehe [Leistung & Cache](../../
 ## Änderungsprotokoll
 | Datum | Version | Hinweis |
 |---|---|---|
+| 15.12.2026 | 6.6.2 | Die Kalender für Abholung und Rückgabe zeigen Tage, die eine andere Buchung belegt, und von Hand gesperrte Tage. |
 | 02.12.2026 | 6.5.1 | Die Meldung zur Vereinbarung erscheint einmal unter dem Feld und erhält den Fokus. |
 | 18.11.2026 | 6.4.0 | Mietvertrag, Datumsprüfungen und Vorschläge für ähnliche Fahrzeuge dokumentiert. |
 | 01.12.2026 | 6.5.0 | Formulierung und Regeln der Anzahlungsoption bei Online-Restzahlung. |

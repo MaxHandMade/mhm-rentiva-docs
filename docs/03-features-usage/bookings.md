@@ -178,6 +178,7 @@ A remaining-payment link created before upgrading may be refused at checkout bec
 
 - When a booking whose remainder is paid at pickup is re-priced, a new payment link is created and the old one is not cancelled. A payment through the old link is still refused, but if a payment had already started and completes later, that money counts toward the booking's paid and refundable amount.
 - Staff see a warning that names the order ("a payment arrived through order #N, which no longer has a payment link; please check it"). A paid order like this stands in for a payment you recorded by hand, so check it when you see the warning.
+- While that order stays paid, money you recorded on the booking by hand is no longer counted, and a refund made on the order replaces a refund recorded by hand. The warning says so.
 - Refunding both orders in WooCommerce records the total in the booking's refund record.
 - An unpaid, abandoned old link no longer blocks changing the vehicle or the vendor. An old order that waits for a bank transfer still does: cancel that order if the transfer will not come.
 - In **My Account**, the booking timeline lists remaining-payment orders as **Balance paid**, also when the first order was the one that was paid.
@@ -253,6 +254,7 @@ Booking lists and widgets show the WooCommerce order number when the WooCommerce
 ### Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
+| 15.12.2026 | 6.6.2 | The warning for a payment through a replaced remaining-payment link also says that hand-recorded money and refunds are replaced by the paid order. |
 | 15.12.2026 | 6.6.1 | Payment buttons hidden on cancelled, refunded, no-show and trashed bookings; recording the remainder keeps the status of a handed-over or completed booking; **Mark Payment Received** also on bookings awaiting payment; partial refund shown as a warning; money from a replaced remaining-payment link counted and refunded; **Balance paid** in the My Account timeline. |
 | 14.12.2026 | 6.6.0 | Refund review notice and filtered list, real payment method in the list, Documents and Handover and return boxes, kept bookings skipped by bulk trash and delete. |
 | 03.12.2026 | 6.5.2 / Pro 6.7.2 | Cancel without refund needs a reason on the server too; no Pay Remaining Amount before the deposit is taken; a paid booking stays with its vendor (Pro). |

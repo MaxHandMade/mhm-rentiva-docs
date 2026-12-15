@@ -178,6 +178,7 @@ Ein vor dem Update erstellter Link für die Restzahlung kann an der Kasse wegen 
 
 - Wird eine Buchung, deren Restbetrag bei der Abholung bezahlt wird, neu berechnet, entsteht ein neuer Zahlungslink; der alte wird nicht storniert. Eine Zahlung über den alten Link wird weiterhin abgelehnt. Hatte eine Zahlung aber schon begonnen und wird später abgeschlossen, zählt dieses Geld zum bezahlten und erstattungsfähigen Betrag der Buchung.
 - Mitarbeiter sehen eine Warnung mit der Bestellung („Über Bestellung #N, die keinen Zahlungslink mehr hat, ist eine Zahlung eingegangen; bitte prüfen“). Eine so bezahlte Bestellung ersetzt eine von Hand erfasste Zahlung; prüfe sie, sobald du die Warnung siehst.
+- Solange diese Bestellung bezahlt bleibt, wird Geld, das du von Hand in der Buchung erfasst hast, nicht mehr gezählt, und eine Erstattung auf der Bestellung ersetzt eine von Hand erfasste Erstattung. Die Warnung sagt das ebenfalls.
 - Werden beide Bestellungen in WooCommerce erstattet, wird die Summe im Erstattungsdatensatz der Buchung erfasst.
 - Ein unbezahlter, aufgegebener alter Link blockiert einen Fahrzeug- oder Anbieterwechsel nicht mehr. Eine alte Bestellung, die auf eine Überweisung wartet, blockiert ihn weiterhin: Storniere diese Bestellung, wenn die Überweisung nicht kommt.
 - In **Mein Konto** listet die Buchungszeitleiste Restzahlungsbestellungen als **Restbetrag bezahlt**, auch wenn die erste Bestellung die bezahlte war.
@@ -253,6 +254,7 @@ Buchungslisten und Widgets zeigen die WooCommerce-Bestellnummer, wenn die WooCom
 ### Änderungsprotokoll
 | Datum | Version | Hinweis |
 | :--- | :--- | :--- |
+| 15.12.2026 | 6.6.2 | Die Warnung zu einer Zahlung über einen ersetzten Restzahlungslink sagt auch, dass die bezahlte Bestellung von Hand erfasstes Geld und Erstattungen ersetzt. |
 | 15.12.2026 | 6.6.1 | Zahlungsschaltflächen bei stornierten, erstatteten, als Nichterscheinen markierten und im Papierkorb liegenden Buchungen ausgeblendet; das Erfassen des Restbetrags lässt den Status einer übergebenen oder abgeschlossenen Buchung unverändert; **Zahlung als erhalten markieren** auch bei Buchungen, die auf Zahlung warten; Teilerstattung als Warnung; Geld aus einem ersetzten Restzahlungslink wird gezählt und erstattet; **Restbetrag bezahlt** in der Zeitleiste von Mein Konto. |
 | 14.12.2026 | 6.6.0 | Hinweis und gefilterte Liste zur Erstattungsprüfung, tatsächliche Zahlungsmethode in der Liste, die Felder Dokumente und Übergabe und Rückgabe, aufbewahrte Buchungen werden bei Sammelaktionen zum Papierkorb und Löschen übersprungen. |
 | 03.12.2026 | 6.5.2 / Pro 6.7.2 | Ohne Erstattung stornieren verlangt auch auf dem Server einen Grund; kein Restbetrag bezahlen vor der Anzahlung; eine bezahlte Buchung bleibt bei ihrem Anbieter (Pro). |
