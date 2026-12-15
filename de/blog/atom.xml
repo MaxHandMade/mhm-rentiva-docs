@@ -2,11 +2,90 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://MaxHandMade.github.io/mhm-rentiva-docs/de/blog</id>
     <title>MHM Rentiva Documentation Blog</title>
-    <updated>2026-12-14T12:30:00.000Z</updated>
+    <updated>2026-12-15T12:30:00.000Z</updated>
     <generator>https://github.com/jpmonette/feed</generator>
     <link rel="alternate" href="https://MaxHandMade.github.io/mhm-rentiva-docs/de/blog"/>
     <subtitle>MHM Rentiva Documentation Blog</subtitle>
     <icon>https://MaxHandMade.github.io/mhm-rentiva-docs/de/img/favicon.png</icon>
+    <entry>
+        <title type="html"><![CDATA[MHM Rentiva Pro 6.8.1 — Eine vollständige Kontoanonymisierung, Statusnamen im Anbieter-Hauptbuch, der Kindersitz-Hinweis und Singular/Plural bei Berichtszahlen]]></title>
+        <id>https://MaxHandMade.github.io/mhm-rentiva-docs/de/blog/rentiva-pro-v6.8.1-release</id>
+        <link href="https://MaxHandMade.github.io/mhm-rentiva-docs/de/blog/rentiva-pro-v6.8.1-release"/>
+        <updated>2026-12-15T12:30:00.000Z</updated>
+        <summary type="html"><![CDATA[6.8.1 macht die Kontoanonymisierung der automatischen Konto-Bereinigung vollständig und ehrlich, nimmt gesperrte oder ausgeschlossene Anbieter aus dieser Bereinigung heraus, benennt jeden Status im Anbieter-Hauptbuch, behält Backslashes im Kindersitz-Hinweis und verwendet in Berichtszahlen Singular und Plural. Pro führt bei diesem Update keinen Datenbankschritt aus. Aktualisiere MHM Rentiva (Lite) zusammen damit auf 6.6.1: Pro 6.8.1 benötigt MHM Rentiva 6.6.0 oder neuer. Lizenzierte Websites sehen unter MHM Rentiva Pro im Bildschirm „Plugins“ die Zeile „6.8.1 ist verfügbar“; lade die ZIP-Datei aus deinem wpalemi.com-Konto herunter und lade sie hoch.]]></summary>
+        <content type="html"><![CDATA[<p>6.8.1 macht die Kontoanonymisierung der automatischen Konto-Bereinigung vollständig und ehrlich, nimmt gesperrte oder ausgeschlossene Anbieter aus dieser Bereinigung heraus, benennt jeden Status im Anbieter-Hauptbuch, behält Backslashes im Kindersitz-Hinweis und verwendet in Berichtszahlen Singular und Plural. <strong>Pro führt bei diesem Update keinen Datenbankschritt aus.</strong> <strong>Aktualisiere MHM Rentiva (Lite) zusammen damit auf 6.6.1:</strong> Pro 6.8.1 benötigt MHM Rentiva 6.6.0 oder neuer. Lizenzierte Websites sehen unter MHM Rentiva Pro im Bildschirm „Plugins“ die Zeile „6.8.1 ist verfügbar“; lade die ZIP-Datei aus deinem wpalemi.com-Konto herunter und lade sie hoch.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="kontoanonymisierung">Kontoanonymisierung<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-pro-v6.8.1-release#kontoanonymisierung" class="hash-link" aria-label="Direkter Link zur Kontoanonymisierung" title="Direkter Link zur Kontoanonymisierung" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Ehrliches Ergebnis.</strong> Die Bereinigung markiert ein Konto nicht mehr als anonymisiert, wenn WordPress die Aktualisierung abgelehnt hat. Sie protokolliert „User anonymization failed“ und versucht es bei der nächsten Bereinigung erneut.</li>
+<li class=""><strong>Vollständig.</strong> Das Anonymisieren ersetzt Benutzernamen (<code>anonymous_&lt;id&gt;</code>), E-Mail-Adresse (<code>anonymous_&lt;id&gt;@anonymized.invalid</code>) und Anzeigenamen („Anonymous User“). Es leert das Profil (Vor- und Nachname, Spitzname, Beschreibung, Website), Telefon und Adresse von MHM Rentiva, WooCommerce-Rechnungs- und Lieferfelder und gespeicherte Zahlungskarten, Anwendungspasswörter, Sitzungen und den dauerhaften Warenkorb und ändert das Passwort. An die alte Adresse geht keine Nachricht „Deine E-Mail-Adresse wurde geändert“, und die Wahl „Keine E-Mails senden“ bleibt erhalten.</li>
+<li class=""><strong>Multisite.</strong> Nur ein Konto, das ausschließlich zu dieser Website gehört und kein Super-Admin ist, wird anonymisiert.</li>
+<li class=""><strong>Behaltene Konten werden protokolliert.</strong> Ein aus gesetzlichen Gründen behaltenes Konto erscheint auf der Standard-Protokollstufe („User retained…“, einmal pro Tag und Benutzer).</li>
+<li class=""><strong>Anbieter bleiben.</strong> Ein gesperrtes oder ausgeschlossenes Anbieterkonto, auch wenn seine Rolle wieder Kunde ist, wird von der Bereinigung weder gelöscht noch anonymisiert; der Anbieterdatensatz unterliegt der gesetzlichen Aufbewahrung.</li>
+</ul>
+<p>Siehe <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/de/docs/features-usage/privacy-personal-data">Datenschutz und personenbezogene Daten</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="anbieter-zusatzleistungen-und-berichte">Anbieter, Zusatzleistungen und Berichte<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-pro-v6.8.1-release#anbieter-zusatzleistungen-und-berichte" class="hash-link" aria-label="Direkter Link zur Anbieter, Zusatzleistungen und Berichte" title="Direkter Link zur Anbieter, Zusatzleistungen und Berichte" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Anbieter-Hauptbuch.</strong> Jeder Status erscheint mit übersetztem Namen und Farbton; ein gehaltener Eintrag heißt <strong>In Wartestellung</strong>.</li>
+<li class=""><strong>Kindersitz-Hinweis.</strong> Der Hinweis einer Zusatzleistung behält Backslashes beim Speichern.</li>
+<li class=""><strong>Berichtszahlen.</strong> Zahlen vor einem Substantiv (Tage, Buchungen, Fahrzeuge) und die Meldung zur Mindestlänge im Anbieterbericht nutzen in allen mitgelieferten Sprachen Singular und Plural.</li>
+<li class=""><strong>Spanisch.</strong> „Transfer“ (der Fahrzeug-Transferservice) heißt jetzt „Traslado“; die Formulierung zur Banküberweisung bleibt unverändert.</li>
+</ul>
+<hr>
+<p><strong>Wo du es bekommst.</strong> MHM Rentiva Pro ist in deinem <a href="https://wpalemi.com/" target="_blank" rel="noopener noreferrer" class="">wpalemi.com</a>-Konto erhältlich. Das vorherige Update steht in den <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-pro-v6.8.0-release">Versionshinweisen zu Pro 6.8.0</a>.</p>]]></content>
+        <author>
+            <name>MaxHandMade</name>
+            <uri>https://github.com/MaxHandMade</uri>
+        </author>
+        <category label="release" term="release"/>
+        <category label="rentiva" term="rentiva"/>
+        <category label="pro" term="pro"/>
+        <category label="vendor" term="vendor"/>
+        <category label="privacy" term="privacy"/>
+        <category label="reports" term="reports"/>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[MHM Rentiva 6.6.1 — Zahlungsschaltflächen bei abgeschlossenen Buchungen, Geld aus einem ersetzten Restzahlungslink, eine Druckseite, die nichts speichert, und eine einzige Stornierungsmeldung]]></title>
+        <id>https://MaxHandMade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.6.1-release</id>
+        <link href="https://MaxHandMade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.6.1-release"/>
+        <updated>2026-12-15T12:00:00.000Z</updated>
+        <summary type="html"><![CDATA[6.6.1 korrigiert das Erfassen von Zahlungen bei stornierten und abgeschlossenen Buchungen, zählt Geld, das über einen von einer Neuberechnung ersetzten Restzahlungslink bezahlt wurde, sorgt dafür, dass die Druckseite des Mietvertrags nichts mehr speichert, und sendet dir pro Stornierung eine Benachrichtigung. Es gibt nichts zu konfigurieren, und beim Update läuft kein Datenbankschritt. Du nutzt MHM Rentiva Pro? Aktualisiere auch Pro auf 6.8.1: Pro 6.8.1 benötigt MHM Rentiva 6.6.0 oder neuer.]]></summary>
+        <content type="html"><![CDATA[<p>6.6.1 korrigiert das Erfassen von Zahlungen bei stornierten und abgeschlossenen Buchungen, zählt Geld, das über einen von einer Neuberechnung ersetzten Restzahlungslink bezahlt wurde, sorgt dafür, dass die Druckseite des Mietvertrags nichts mehr speichert, und sendet dir pro Stornierung eine Benachrichtigung. Es gibt nichts zu konfigurieren, und <strong>beim Update läuft kein Datenbankschritt</strong>. <strong>Du nutzt MHM Rentiva Pro?</strong> Aktualisiere auch Pro auf 6.8.1: Pro 6.8.1 benötigt MHM Rentiva 6.6.0 oder neuer.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="zahlungen-bei-buchungen">Zahlungen bei Buchungen<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.6.1-release#zahlungen-bei-buchungen" class="hash-link" aria-label="Direkter Link zur Zahlungen bei Buchungen" title="Direkter Link zur Zahlungen bei Buchungen" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Abgeschlossene Buchungen.</strong> <strong>Restbetrag verarbeiten</strong> und <strong>Zahlung als erhalten markieren</strong> werden bei einer stornierten, erstatteten, als Nichterscheinen markierten oder im Papierkorb liegenden Buchung nicht angezeigt; eine trotzdem gesendete Anfrage wird abgelehnt: Öffne die Buchung zuerst wieder.</li>
+<li class=""><strong>Status nach dem Erfassen des Restbetrags.</strong> Wenn <strong>Restbetrag verarbeiten</strong> den Restbetrag erfasst, behält eine bereits übergebene (laufende) oder abgeschlossene Buchung ihren Status. Eine ausstehende oder bestätigte Buchung wird bestätigt, oder abgeschlossen, wenn die Miete bereits beendet ist; eine ausstehende Buchung wird nur bestätigt, solange das Fahrzeug für ihre Termine noch frei ist.</li>
+<li class=""><strong>Zahlung als erhalten markieren</strong> wird auch angezeigt, solange eine Buchung auf Zahlung wartet und solange ein Zahlungsbeleg auf Prüfung wartet. Nach Übergabe oder Abschluss der Buchung wird es ausgeblendet.</li>
+<li class="">Eine Erstattung über mehrere Bestellungen, die <strong>nur teilweise gelingt</strong>, erscheint als gelbe Warnung mit dem erstatteten Betrag statt als roter Fehler, und die Seite lädt sich nicht von selbst neu.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="geld-aus-einem-ersetzten-zahlungslink">Geld aus einem ersetzten Zahlungslink<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.6.1-release#geld-aus-einem-ersetzten-zahlungslink" class="hash-link" aria-label="Direkter Link zur Geld aus einem ersetzten Zahlungslink" title="Direkter Link zur Geld aus einem ersetzten Zahlungslink" translate="no">​</a></h2>
+<p>Ersetzt eine Neuberechnung einen Restzahlungslink, zählt eine Zahlung, die über den alten Link schon begonnen hatte und später abgeschlossen wird, zum bezahlten und erstattungsfähigen Betrag der Buchung, und Mitarbeiter sehen eine Warnung mit der Bestellung. Werden beide Bestellungen in WooCommerce erstattet, wird die Summe erfasst. Ein unbezahlter, aufgegebener alter Link blockiert einen Fahrzeug- oder Anbieterwechsel nicht mehr; eine alte Bestellung, die auf eine Überweisung wartet, blockiert ihn weiterhin. In <strong>Mein Konto</strong> listet die Buchungszeitleiste Restzahlungsbestellungen als <strong>Restbetrag bezahlt</strong>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="druckseite-des-mietvertrags">Druckseite des Mietvertrags<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.6.1-release#druckseite-des-mietvertrags" class="hash-link" aria-label="Direkter Link zur Druckseite des Mietvertrags" title="Direkter Link zur Druckseite des Mietvertrags" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Das Öffnen der Druckseite speichert nichts.</strong> Haben sich Fahrzeug, Termine oder Gesamtbetrag geändert, nachdem der Mieter zugestimmt hat, und die Liste der Änderungen ist noch nicht gespeichert, warnt die Seite „Übergib diese Kopie nicht“ und bietet <strong>Speichern und drucken</strong> an. Das Öffnen der Seite bringt eine aufgehobene Aufbewahrungssperre nicht mehr zurück; die Schaltfläche sagt, wann das Speichern es tun würde.</li>
+<li class=""><strong>Eine Papierkopie wird nur mit ihren aktuellen Änderungen bestätigt.</strong> Die Bestätigung der Übergabe wird abgelehnt, solange die Liste nicht gespeichert ist oder die Kopie vor der Änderung gedruckt wurde. Eine per E-Mail gesendete Kopie speichert die Liste wie bisher selbst.</li>
+<li class=""><strong>Für eine Buchung im Papierkorb</strong> entstehen kein Übergabe- oder Rückgabeprotokoll, keine Vertragskopie und kein Übergabenachweis. Stelle sie zuerst wieder her.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="benachrichtigungen-und-kleine-korrekturen">Benachrichtigungen und kleine Korrekturen<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.6.1-release#benachrichtigungen-und-kleine-korrekturen" class="hash-link" aria-label="Direkter Link zur Benachrichtigungen und kleine Korrekturen" title="Direkter Link zur Benachrichtigungen und kleine Korrekturen" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Eine Benachrichtigung pro Stornierung.</strong> Eine Stornierung über den Stornierungsablauf von MHM Rentiva (Mein Konto, Anzahlungsbildschirm, Erstattungsprüfung) sendet dir nur die Stornierungsmeldung, nicht zusätzlich <strong>Statusänderung (Admin)</strong>. Eine Statusänderung im Bearbeitungsbildschirm, eine automatische Stornierung und eine stornierte WooCommerce-Bestellung senden sie weiterhin.</li>
+<li class="">Die Tankstand-Kurzwahlen des Übergabeformulars rutschen auf schmalen Bildschirmen gemeinsam in die nächste Zeile.</li>
+<li class="">Ein Kundenname in der Liste <strong>Kunden</strong> öffnet das Detailpanel per Tastatur.</li>
+<li class="">Neue Websites in einem Multisite-Netzwerk werden über den aktuellen WordPress-Hook zur Website-Erstellung eingerichtet.</li>
+<li class="">Spanisch: „Transfer“ (der Fahrzeug-Transferservice) heißt jetzt „Traslado“.</li>
+</ul>
+<p>Siehe <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/de/docs/features-usage/bookings">Buchungen</a>, <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/de/docs/features-usage/rental-documents">Mietdokumente</a> und <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/de/docs/core-configuration/notification-templates">Benachrichtigungsvorlagen</a>.</p>
+<hr>
+<p><strong>Wo du es bekommst.</strong> MHM Rentiva gibt es auf <a href="https://wordpress.org/plugins/mhm-rentiva/" target="_blank" rel="noopener noreferrer" class="">WordPress.org</a> und auf GitHub als <a href="https://github.com/MaxHandMade/mhm-rentiva/releases/tag/v6.6.1" target="_blank" rel="noopener noreferrer" class=""><code>v6.6.1</code></a>. WordPress bietet es als gewöhnliches Update an. Das vorherige Update steht in den <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.6.0-release">Versionshinweisen zu 6.6.0</a>; die vollständige Liste der Änderungen steht im Änderungsprotokoll des Plugins.</p>]]></content>
+        <author>
+            <name>MaxHandMade</name>
+            <uri>https://github.com/MaxHandMade</uri>
+        </author>
+        <category label="release" term="release"/>
+        <category label="rentiva" term="rentiva"/>
+        <category label="payments" term="payments"/>
+        <category label="documents" term="documents"/>
+        <category label="emails" term="emails"/>
+    </entry>
     <entry>
         <title type="html"><![CDATA[MHM Rentiva Pro 6.8.0 — Anbieterfahrzeuge in Mietdokumenten und Aufzeichnungen, die für die Aufbewahrungsfrist behalten werden]]></title>
         <id>https://MaxHandMade.github.io/mhm-rentiva-docs/de/blog/rentiva-pro-v6.8.0-release</id>
@@ -983,104 +1062,5 @@
         <category label="maintenance" term="maintenance"/>
         <category label="bookings" term="bookings"/>
         <category label="admin" term="admin"/>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[MHM Rentiva Pro 6.1.0 — Eine Löschschaltfläche, die nur ein Kunde drücken kann]]></title>
-        <id>https://MaxHandMade.github.io/mhm-rentiva-docs/de/blog/rentiva-pro-v6.1.0-release</id>
-        <link href="https://MaxHandMade.github.io/mhm-rentiva-docs/de/blog/rentiva-pro-v6.1.0-release"/>
-        <updated>2026-09-08T02:00:00.000Z</updated>
-        <summary type="html"><![CDATA[In diesem Release geht es vor allem um eine Frage: Was passiert, wenn ein Konto gelöscht wird? Die Antwort war in 6.0.0 an drei verschiedenen Stellen schlechter, als sie hätte sein sollen — und eine davon vernichtete die Nachrichten eines Kunden auf Websites, die die Compliance-Funktion nie gekauft hatten. Aktualisiere zuerst MHM Rentiva auf 6.1.4, dann Pro. Diesmal gibt es keine Datenmigration und keine umbenannten Hooks.]]></summary>
-        <content type="html"><![CDATA[<p>In diesem Release geht es vor allem um eine Frage: Was passiert, wenn ein Konto gelöscht wird? Die Antwort war in 6.0.0 an drei verschiedenen Stellen schlechter, als sie hätte sein sollen — und eine davon vernichtete die Nachrichten eines Kunden auf Websites, die die Compliance-Funktion nie gekauft hatten. <strong>Aktualisiere zuerst MHM Rentiva auf 6.1.4, dann Pro.</strong> Diesmal gibt es keine Datenmigration und keine umbenannten Hooks.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="die-schaltfläche-zur-selbstlöschung-war-für-alle-aktiv">Die Schaltfläche zur Selbstlöschung war für alle aktiv<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-pro-v6.1.0-release#die-schaltfl%C3%A4che-zur-selbstl%C3%B6schung-war-f%C3%BCr-alle-aktiv" class="hash-link" aria-label="Direkter Link zur Die Schaltfläche zur Selbstlöschung war für alle aktiv" title="Direkter Link zur Die Schaltfläche zur Selbstlöschung war für alle aktiv" translate="no">​</a></h2>
-<p>Die DSGVO-Werkzeuge von Pro platzieren im Kundenkontobereich eine Schaltfläche „Meine Daten löschen“. Ihre einzige Voraussetzung war, angemeldet zu sein.</p>
-<p>Jeder angemeldete Benutzer kam an sie heran — ein Redakteur, ein Shop-Manager, <strong>ein Administrator</strong>. Wer DELETE eintippte und bestätigte, löste die Kontolöschung von WordPress für das eigene Konto der aktuellen Sitzung aus. Alles, was dieses Konto verfasst hatte, verschwand mit, und Anhänge landen nicht im Papierkorb, sofern eine Website das nicht ausdrücklich aktiviert — die hochgeladenen Dateien wurden also endgültig vernichtet statt wiederherstellbar zu bleiben. Jeder andere Inhaltstyp, den das Konto verfasst hatte — darunter Elementor-Vorlagen —, wurde auf dieselbe Weise gelöscht.</p>
-<p>Der Handler lehnt jetzt jedes Konto ab, das nicht ausschließlich die Kundenrolle hat. Ein Administrator, der die Schaltfläche drückt, erhält den Hinweis, dass das Konto nicht per Selbstbedienung gelöscht werden kann.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="ein-schutz-vor-datenverlust-hinter-der-falschen-lizenz">Ein Schutz vor Datenverlust hinter der falschen Lizenz<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-pro-v6.1.0-release#ein-schutz-vor-datenverlust-hinter-der-falschen-lizenz" class="hash-link" aria-label="Direkter Link zur Ein Schutz vor Datenverlust hinter der falschen Lizenz" title="Direkter Link zur Ein Schutz vor Datenverlust hinter der falschen Lizenz" translate="no">​</a></h2>
-<p>Pro nimmt Anbieter, Auszahlungen und Nachrichten von einer Kontolöschung aus. Dieser Schutz war innerhalb der Funktion DSGVO-Werkzeuge eingebunden — doch der Inhaltstyp, den er am meisten schützt, die <strong>Nachrichten</strong>, wird von einer anderen Lizenzfunktion registriert.</p>
-<p>Eine Website mit Lizenz für Nachrichten, aber <em>ohne</em> Lizenz für DSGVO-Werkzeuge registrierte also den Inhaltstyp für Nachrichten, band aber überhaupt keinen Schutz ein. Eine Nachricht hat einen Autor und ist weder Beitrag noch Seite, daher löscht WordPress sie endgültig, statt sie in den Papierkorb zu verschieben. Wurde dieser Kunde in der Kundenansicht des kostenlosen Plugins gelöscht, vernichtete das die Hälfte des Kunden in jeder Unterhaltung, an der er beteiligt war, ohne dass im Papierkorb etwas zum Wiederherstellen lag — und die Antworten der Gegenseite blieben in einem Verlauf zurück, der sich nicht mehr als solcher lesen lässt.</p>
-<p>Der Schutz wird jetzt immer eingebunden, sobald Pro lädt, unabhängig von der Lizenz. Er ist ein Schild gegen Datenverlust, keine Funktion — er muss auch Löschungen abdecken, die Pro nicht selbst anstößt.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="die-bereinigung-nach-aufbewahrungsfrist-fragte-nicht-wem-das-konto-gehörte">Die Bereinigung nach Aufbewahrungsfrist fragte nicht, wem das Konto gehörte<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-pro-v6.1.0-release#die-bereinigung-nach-aufbewahrungsfrist-fragte-nicht-wem-das-konto-geh%C3%B6rte" class="hash-link" aria-label="Direkter Link zur Die Bereinigung nach Aufbewahrungsfrist fragte nicht, wem das Konto gehörte" title="Direkter Link zur Die Bereinigung nach Aufbewahrungsfrist fragte nicht, wem das Konto gehörte" translate="no">​</a></h2>
-<p>Pro kann Daten inaktiver Kunden nach einer Aufbewahrungsfrist löschen. In 6.0.0 stellte die Abfrage, die die Konten auswählte, drei Fragen: Ist dieses Konto lange genug inaktiv, wurde es lange genug vorher registriert, und hat es keine Buchungen? Sie fragte nicht, <strong>wessen Konto es war</strong>, und auch in der Schleife gab es nirgends eine Rollenprüfung.</p>
-<p>Ein inaktives Konto ohne Buchung war daher ein Kandidat, ganz gleich, was es war: ein Anbieter, ein Shop-Manager, ein Administrator.</p>
-<p>Die Abfrage schränkt jetzt auf dieselbe Weise ein, und ein zweiter Durchlauf behält nur Konten, deren Rollen ausschließlich die Kundenrolle sind. Im Zweifel wird nicht gelöscht — die richtige Richtung für Code, dessen Aufgabe es ist, Daten zu vernichten.</p>
-<p>Drei weitere Punkte im selben Subsystem:</p>
-<ul>
-<li class=""><strong>Die Aufbewahrungsfrist kann nicht kürzer als ein Jahr sein.</strong> Jeder kleinere Wert, ob konfiguriert oder übergeben, wird auf 365 Tage angehoben, und die Ersetzung wird ins Protokoll geschrieben.</li>
-<li class=""><strong>Geplante Löschung löscht jetzt tatsächlich.</strong> Die Kontolöschfunktion von WordPress liegt in einer reinen Admin-Datei, die ein geplanter Lauf nie lädt; auf dem Cron-Pfad hatte der Löschschritt daher stillschweigend gar nichts getan. In einem echten Cron-Kontext gemessen: Vor der Korrektur fehlte die Funktion, danach war sie vorhanden.</li>
-<li class=""><strong>Die E-Mail-Adresse des gelöschten Kunden ist nicht mehr Teil dessen, was die Bereinigung protokolliert.</strong> Erfasst wird nur die Konto-ID. Außerdem wurden zwei Sicherheitswarnungen — darunter die, die ausgelöst wird, wenn ein Konto nicht gelöscht werden konnte und stattdessen anonymisiert wurde — auf einer Stufe geschrieben, die die Standardkonfiguration verwirft. Sie sind jetzt Fehler und werden daher tatsächlich erfasst.</li>
-</ul>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="in-einem-multisite-netzwerk-schlägt-die-löschung-jetzt-ehrlich-fehl">In einem Multisite-Netzwerk schlägt die Löschung jetzt ehrlich fehl<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-pro-v6.1.0-release#in-einem-multisite-netzwerk-schl%C3%A4gt-die-l%C3%B6schung-jetzt-ehrlich-fehl" class="hash-link" aria-label="Direkter Link zur In einem Multisite-Netzwerk schlägt die Löschung jetzt ehrlich fehl" title="Direkter Link zur In einem Multisite-Netzwerk schlägt die Löschung jetzt ehrlich fehl" translate="no">​</a></h2>
-<p>WordPress kann ein Konto nicht aus einer einzelnen Website heraus aus einem Netzwerk entfernen — sein Löschaufruf entfernt den Benutzer nur von dieser einen Website, und das Konto samt Adresse bleibt netzwerkweit bestehen.</p>
-<p>Die Anfrage wurde beantwortet, als wäre sie ausgeführt worden. Jetzt wird sie mit einer Fehlermeldung abgelehnt, die besagt, dass die Kontolöschung auf dieser Installation nicht verfügbar ist.</p>
-<p>Das ist eine Verhaltensänderung: Wer früher „Datenlöschung abgeschlossen“ sah, sieht jetzt einen Fehler. Der Fehler ist die wahrheitsgemäße Antwort. Gelöscht wurde vorher ebenfalls nichts.</p>
-<p><strong>Eine Sache, die sich nicht geändert hat und die du kennen solltest:</strong> Wenn sich ein Kunde selbst löscht, verschwinden seine eigenen Buchungen mit dem Konto. Er ist Gegenstand der Anfrage, daher werden sie gelöscht statt aufbewahrt — endgültig, nicht in den Papierkorb. Der oben beschriebene Schutz deckt Anbieter, Auszahlungen und Nachrichten ab, nicht die eigenen Buchungen des Anfragenden. In 6.1.0 gibt es dafür keinen Schalter pro Website. Eine Version, die die Buchung anonymisiert, statt sie zu entfernen, ist der nächste Schritt dieser Arbeit.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="eine-einzige-instanz-für-die-währung">Eine einzige Instanz für die Währung<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-pro-v6.1.0-release#eine-einzige-instanz-f%C3%BCr-die-w%C3%A4hrung" class="hash-link" aria-label="Direkter Link zur Eine einzige Instanz für die Währung" title="Direkter Link zur Eine einzige Instanz für die Währung" translate="no">​</a></h2>
-<p>Zehn Stellen in Pro bestimmten die Währung selbst, wenn WooCommerce nicht verfügbar war — und widersprachen einander. Sechs sagten TRY und eine USD; das Symbol wurde zweimal als Lira-Zeichen und einmal als Dollarzeichen geschrieben.</p>
-<p>Das sind Fallbacks, sie laufen also genau dann, wenn die Bedingung zutrifft, gegen die sie absichern: bei einem geplanten Lauf, einem deaktivierten Shop, einem Zahlungs-Callback, der eintrifft, bevor WooCommerce gestartet ist. In diesem Zeitfenster konnte eine einzelne Auszahlung mit USD versehen werden, während der CSV-Export, der Buchungseintrag der Strafe, der Webhook-Callback und die gedruckte Abrechnung über dasselbe Geld alle TRY angaben.</p>
-<p>Alle zehn fragen jetzt denselben Helfer, der WooCommerce heranzieht, wenn es aktiv ist, und andernfalls die Währungseinstellung des Plugins. Die Prüfung vor dem Release fand dann fünf weitere Stellen derselben Art — das Analytics-Panel für Anbieter, den eigenen Fallback der gedruckten Abrechnung bei fehlender Währung, den Buchungseintrag für die Stornierung einer Strafe, die E-Mail „Abrechnung bereit“ und den Preishinweis im Fahrzeugformular für Anbieter —, und auch diese nutzen jetzt den Helfer.</p>
-<p>Nebenbei wurden zwei Geldfehler behoben, und beide erreichten einen Anbieter:</p>
-<ul>
-<li class=""><strong>Eine per E-Mail an einen Anbieter gemeldete Strafe las sich wie eine Gutschrift.</strong> Wo WooCommerce nicht verfügbar war, formatierte die Benachrichtigung den Betrag selbst und nahm dessen Absolutwert. Strafen werden als negative Beträge geführt, daher erhielt der Anbieter die Höhe des Abzugs ohne Vorzeichen — dieselbe Zeichenkette, die eine Zahlung erzeugt.</li>
-<li class=""><strong>Die gedruckte Auszahlungsabrechnung konnte um den Faktor tausend falsch sein.</strong> Ihre Zahlen stammen aus gespeicherten Daten, und ein bereits als <code>1.234.567,89</code> formatierter Wert wurde direkt in eine Zahl umgewandelt, was <code>1.234</code> ergibt — stillschweigend, auf dem Dokument, das ein Anbieter aufbewahrt.</li>
-</ul>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="vier-verknüpfungen-sind-zurück-im-dashboard">Vier Verknüpfungen sind zurück im Dashboard<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-pro-v6.1.0-release#vier-verkn%C3%BCpfungen-sind-zur%C3%BCck-im-dashboard" class="hash-link" aria-label="Direkter Link zur Vier Verknüpfungen sind zurück im Dashboard" title="Direkter Link zur Vier Verknüpfungen sind zurück im Dashboard" translate="no">​</a></h2>
-<p>Berichte, Anbieter, Nachrichten und Export verschwanden am 8. August mit der WordPress.org-Trennung des kostenlosen Plugins aus dem Dashboard, und nichts konnte sie zurückbringen, bis das kostenlose Plugin eine Schnittstelle dafür öffnete. Die Seiten blieben die ganze Zeit im Admin-Menü; sie hatten lediglich ihre Verknüpfungen verloren.</p>
-<p>Jede wird pro Lizenzfunktion beigesteuert, sodass eine Lizenz, die eine Ansicht nicht öffnen kann, auch keinen Link darauf erhält, und eine nicht lizenzierte Installation steuert überhaupt keine bei. Transfer ist bewusst nicht darunter — er führt zu Standorten und Routen, die einmal konfiguriert und dann in Ruhe gelassen werden.</p>
-<p>Deshalb <strong>erfordert Pro jetzt MHM Rentiva 6.1.4 oder neuer</strong>, während der Prüfung vor dem Release von 6.1.3 angehoben: Die Verknüpfungen binden einen Filter, den das kostenlose Plugin erst ab 6.1.4 öffnet. Auf einer Website mit 6.1.3 wäre die Kombination akzeptiert worden, und die Verknüpfungen wären einfach nie erschienen, ohne dass etwas den Grund verraten hätte. Findet Pro ein älteres kostenloses Plugin vor, deaktiviert es sich mit einem Hinweis und rührt keine Daten an.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="außerdem-in-diesem-release">Außerdem in diesem Release<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-pro-v6.1.0-release#au%C3%9Ferdem-in-diesem-release" class="hash-link" aria-label="Direkter Link zur Außerdem in diesem Release" title="Direkter Link zur Außerdem in diesem Release" translate="no">​</a></h2>
-<p>Das Monitoring-Subsystem wurde entfernt — ein Nachrichten-Logger, ein Monitoring-Manager und ein Performance-Monitor, rund 1.400 Zeilen, die kein Codepfad erreichen konnte. Die gemeinsame MHM-Oberflächenbibliothek wurde im Gleichschritt mit dem kostenlosen Plugin von 0.4 auf 0.9.4 angehoben.</p>
-<hr>
-<p>Das vollständige Änderungsprotokoll wird mit dem Plugin in beiden Sprachen ausgeliefert.</p>]]></content>
-        <author>
-            <name>MaxHandMade</name>
-            <uri>https://github.com/MaxHandMade</uri>
-        </author>
-        <category label="release" term="release"/>
-        <category label="rentiva" term="rentiva"/>
-        <category label="pro" term="pro"/>
-        <category label="privacy" term="privacy"/>
-        <category label="gdpr" term="gdpr"/>
-        <category label="security" term="security"/>
-        <category label="money" term="money"/>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[MHM Rentiva 6.1.4 — Eine per ID verknüpfte Buchung verschwindet nicht mehr aus der Kundenübersicht]]></title>
-        <id>https://MaxHandMade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.1.4-release</id>
-        <link href="https://MaxHandMade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.1.4-release"/>
-        <updated>2026-09-07T23:30:00.000Z</updated>
-        <summary type="html"><![CDATA[Wenn ein Gast zuerst bei dir gebucht und erst danach ein Konto angelegt hat, konnte die Kundenübersicht diese Buchung nicht sehen. In der Zeile des Kunden standen 0 Buchungen, sein Umsatz tauchte nie in den Übersichtskarten oben auf, und „Buchungen anzeigen“ zeigte eine leere Liste. 6.1.4 behebt das, und du musst nichts dafür tun: keine Datenbankänderung, kein erneutes Speichern von Einstellungen.]]></summary>
-        <content type="html"><![CDATA[<p>Wenn ein Gast zuerst bei dir gebucht und erst danach ein Konto angelegt hat, konnte die Kundenübersicht diese Buchung nicht sehen. In der Zeile des Kunden standen 0 Buchungen, sein Umsatz tauchte nie in den Übersichtskarten oben auf, und „Buchungen anzeigen“ zeigte eine leere Liste. 6.1.4 behebt das, und du musst nichts dafür tun: keine Datenbankänderung, kein erneutes Speichern von Einstellungen.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="die-kundenübersicht-findet-jetzt-jede-buchung">Die Kundenübersicht findet jetzt jede Buchung<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.1.4-release#die-kunden%C3%BCbersicht-findet-jetzt-jede-buchung" class="hash-link" aria-label="Direkter Link zur Die Kundenübersicht findet jetzt jede Buchung" title="Direkter Link zur Die Kundenübersicht findet jetzt jede Buchung" translate="no">​</a></h2>
-<p>Die Übersicht hat die Buchungen eines Kunden <strong>ausschließlich über seine E-Mail-Adresse</strong> ermittelt. Das funktioniert im Normalfall, wenn Konto und Buchung dieselbe Adresse tragen. Es scheitert in jedem Fall, in dem das nicht so ist:</p>
-<ul>
-<li class="">ein Gast, der gebucht und sich erst später registriert hat — die Buchung ist über ihre interne ID mit dem Konto verknüpft, nicht über eine übereinstimmende E-Mail-Adresse</li>
-<li class="">ein Kunde, der seine E-Mail-Adresse nach der Buchung geändert hat</li>
-<li class="">ein manuell angelegtes Konto, das noch keine Buchung hat, oder eines, das nur über die eigenen Datensätze des Plugins bekannt ist</li>
-</ul>
-<p>In all diesen Fällen war die Buchung für die Übersicht unsichtbar. Die Zeile zeigte 0, das Detailfenster war leer, die Übersichtskarten oben ließen diesen Umsatz weg, und das Konto konnte in der Kundenzahl komplett fehlen.</p>
-<p>Unter der Oberfläche waren vier separate Varianten von „Wer zählt als Kunde“ auseinandergedriftet, weshalb sich die Kunden<em>liste</em> und die Buchungs<em>anzahl</em> bei derselben Person widersprechen konnten. Jetzt gibt es eine einzige Definition, und sie wird überall dort verwendet, wo diese Frage gestellt wird — in sieben Dateien des Plugins, an neunundzwanzig Aufrufstellen, darunter Zugehörigkeit, Zählung, Löschung und Export. Diese können sich nicht mehr gegenseitig widersprechen.</p>
-<p>Ein Hinweis zur Umsetzung, denn genau solche Details entscheiden, ob ein Fix wirklich einer ist: Die Abfrage verwendet ein <code>EXISTS</code>-Prädikat statt eines erweiterten Joins. Ein Join, der auf E-Mail <em>oder</em> ID abgleicht, zählt eine Buchung doppelt, wenn beides passt. Das wurde nicht nur als Risiko angenommen — es wurde nachgewiesen, indem die naive Variante absichtlich geschrieben und die Verdopplung der Zahlen beobachtet wurde.</p>
-<p><strong>Die eigenen Kennzahlen des Dashboards werden separat berechnet und waren nicht Teil dieser Änderung.</strong></p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="das-admin-menü-steht-wieder-über-den-wordpress-eigenen-einträgen">Das Admin-Menü steht wieder über den WordPress-eigenen Einträgen<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.1.4-release#das-admin-men%C3%BC-steht-wieder-%C3%BCber-den-wordpress-eigenen-eintr%C3%A4gen" class="hash-link" aria-label="Direkter Link zur Das Admin-Menü steht wieder über den WordPress-eigenen Einträgen" title="Direkter Link zur Das Admin-Menü steht wieder über den WordPress-eigenen Einträgen" translate="no">​</a></h2>
-<p>MHM Rentiva registriert ein Hauptmenü mit vielen Seiten dahinter, und wenn du eine Vermietung betreibst, bist du den ganzen Tag auf diesen Seiten unterwegs. Das Menü stand unterhalb von Design, Plugins, Benutzer und Werkzeuge, weit unten in der Seitenleiste – um irgendeine seiner Seiten zu erreichen, musstest du also erst an ganz WordPress vorbeiscrollen.</p>
-<p>Es steht jetzt <strong>direkt unter WooCommerce</strong> und über Design. Höher geht es nicht: Diese Position ist die Untergrenze der WordPress.org-Richtlinien, die von Plugins verlangen, nicht mit den eigenen Hauptmenüeinträgen von WordPress zu konkurrieren, und MHM Rentiva hält sich daran, statt sich über den Core zu drängen.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="die-multisite-aktivierung-erreicht-jede-website">Die Multisite-Aktivierung erreicht jede Website<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.1.4-release#die-multisite-aktivierung-erreicht-jede-website" class="hash-link" aria-label="Direkter Link zur Die Multisite-Aktivierung erreicht jede Website" title="Direkter Link zur Die Multisite-Aktivierung erreicht jede Website" translate="no">​</a></h2>
-<p>Die netzwerkweite Aktivierung von MHM Rentiva brach bei der hundertsten Website ab und übersprang private Websites komplett, sodass in einem großen Netzwerk die Websites jenseits dieser Grenze nie ihre Tabellen erhielten. Jetzt erhalten beide sie. Außerdem liest eine Unterwebsite beim Erzeugen ihrer URL-Slugs <strong>ihre eigene</strong> Sprache, statt die des Netzwerks zu übernehmen.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="ein-layout-rollback-kann-nicht-mehr-die-falsche-seite-verändern">Ein Layout-Rollback kann nicht mehr die falsche Seite verändern<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.1.4-release#ein-layout-rollback-kann-nicht-mehr-die-falsche-seite-ver%C3%A4ndern" class="hash-link" aria-label="Direkter Link zur Ein Layout-Rollback kann nicht mehr die falsche Seite verändern" title="Direkter Link zur Ein Layout-Rollback kann nicht mehr die falsche Seite verändern" translate="no">​</a></h2>
-<p>Das Zurücksetzen einer Seite im Layout-Werkzeug konnte Layout-Markup in einen völlig anderen, unbeteiligten Beitrag schreiben, wenn eine veraltete interne ID auf diesen verwies. Es kann jetzt keinen Beitrag mehr verändern, für den es nicht gedacht war.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="hosting-mit-redis-und-memcached">Hosting mit Redis und Memcached<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.1.4-release#hosting-mit-redis-und-memcached" class="hash-link" aria-label="Direkter Link zur Hosting mit Redis und Memcached" title="Direkter Link zur Hosting mit Redis und Memcached" translate="no">​</a></h2>
-<p>Bei Hosting mit externem Objekt-Cache zeigte die jeweilige Liste nach dem Speichern eines Kunden, einer Buchung oder eines Fahrzeugs weiterhin die alten Daten an, bis der Cache-Eintrag von selbst ablief. Die Liste wird jetzt beim Speichern aktualisiert.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="ein-kleinerer-download">Ein kleinerer Download<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.1.4-release#ein-kleinerer-download" class="hash-link" aria-label="Direkter Link zur Ein kleinerer Download" title="Direkter Link zur Ein kleinerer Download" translate="no">​</a></h2>
-<p>Das Paket enthält keine React-Quelldateien mehr, die WordPress nie ausführt.</p>
-<hr>
-<p><strong>Wo du es bekommst.</strong> 6.1.4 ist auf GitHub als <a href="https://github.com/MaxHandMade/mhm-rentiva/releases/tag/v6.1.4" target="_blank" rel="noopener noreferrer" class=""><code>v6.1.4</code></a> veröffentlicht. Das WordPress.org-Pluginverzeichnis liefert noch 6.1.3 aus — ob 6.1.4 dort eingereicht wird, ist eine separate Entscheidung, die noch nicht getroffen wurde. Ein Update aus WordPress heraus wird dir die Version daher derzeit nicht anbieten. Das vollständige Änderungsprotokoll in beiden Sprachen wird mit dem Plugin ausgeliefert.</p>]]></content>
-        <author>
-            <name>MaxHandMade</name>
-            <uri>https://github.com/MaxHandMade</uri>
-        </author>
-        <category label="release" term="release"/>
-        <category label="rentiva" term="rentiva"/>
-        <category label="customers" term="customers"/>
-        <category label="multisite" term="multisite"/>
     </entry>
 </feed>
