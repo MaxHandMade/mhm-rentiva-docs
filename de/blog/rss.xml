@@ -4,10 +4,46 @@
         <title>MHM Rentiva Documentation Blog</title>
         <link>https://MaxHandMade.github.io/mhm-rentiva-docs/de/blog</link>
         <description>MHM Rentiva Documentation Blog</description>
-        <lastBuildDate>Tue, 15 Dec 2026 12:30:00 GMT</lastBuildDate>
+        <lastBuildDate>Tue, 15 Dec 2026 13:00:00 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>de</language>
+        <item>
+            <title><![CDATA[MHM Rentiva 6.6.2 — Belegte Tage in den Datumsfeldern von Buchungsformular und Fahrzeugseite, nach Stadt gruppierte Abholorte und mehrzeilige Schadensnotizen]]></title>
+            <link>https://MaxHandMade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.6.2-release</link>
+            <guid>https://MaxHandMade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.6.2-release</guid>
+            <pubDate>Tue, 15 Dec 2026 13:00:00 GMT</pubDate>
+            <description><![CDATA[6.6.2 lässt die Datumsfelder von Buchungsformular und Fahrzeugseite die Tage zeigen, die eine andere Buchung belegt, gruppiert die Abholorte der Suchleiste nach Stadt, macht Notizen zu Schäden und Mängeln mehrzeilig und entfernt die Option Bestätigung erforderlich, die nie angewendet wurde. Nichts zu konfigurieren, und beim Update läuft kein Datenbankschritt. Du nutzt MHM Rentiva Pro? Ein Pro-Update ist nicht nötig: Pro 6.8.1 funktioniert mit dieser Version.]]></description>
+            <content:encoded><![CDATA[<p>6.6.2 lässt die Datumsfelder von Buchungsformular und Fahrzeugseite die Tage zeigen, die eine andere Buchung belegt, gruppiert die Abholorte der Suchleiste nach Stadt, macht Notizen zu Schäden und Mängeln mehrzeilig und entfernt die Option <strong>Bestätigung erforderlich</strong>, die nie angewendet wurde. Nichts zu konfigurieren, und <strong>beim Update läuft kein Datenbankschritt</strong>. <strong>Du nutzt MHM Rentiva Pro?</strong> Ein Pro-Update ist nicht nötig: Pro 6.8.1 funktioniert mit dieser Version.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="buchungsformular-und-fahrzeugseite-belegte-tage-in-den-datumsfeldern">Buchungsformular und Fahrzeugseite: belegte Tage in den Datumsfeldern<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.6.2-release#buchungsformular-und-fahrzeugseite-belegte-tage-in-den-datumsfeldern" class="hash-link" aria-label="Direkter Link zur Buchungsformular und Fahrzeugseite: belegte Tage in den Datumsfeldern" title="Direkter Link zur Buchungsformular und Fahrzeugseite: belegte Tage in den Datumsfeldern" translate="no">​</a></h2>
+<p>Sobald ein Fahrzeug gewählt ist, zeigen die Kalender für Abholung und Rückgabe, was der Kalender auf der Fahrzeugseite zeigt. Tage, die eine andere Buchung belegt, und Tage, die du von Hand gesperrt hast, sind rot, durchgestrichen und nicht wählbar.</p>
+<ul>
+<li class=""><strong>Abholung.</strong> Der Tag, an dem eine andere Miete beginnt, ist nicht wählbar. Der Tag, an dem eine Miete endet („frei ab &lt;Uhrzeit&gt;“), ist wählbar.</li>
+<li class=""><strong>Rückgabe.</strong> Nach der Wahl der Abholung darf der Zeitraum den ersten belegten Tag nicht überschreiten. Freie Tage dahinter sind grau: Sie sind nicht gebucht, mit dieser Abholung aber nicht erreichbar.</li>
+<li class=""><strong>Der Tag, an dem eine andere Miete beginnt,</strong> kann der letzte Rückgabetag sein, wenn die Rückgabezeit nicht später liegt als die Uhrzeit, bis zu der der Kalender diesen Tag als frei zeigt: der Beginn dieser Miete, früher, wenn du einen Puffer zwischen Mieten eingestellt hast.</li>
+</ul>
+<p>Die Konfliktprüfung des Servers bleibt unverändert.</p>
+<p>Die Buchungskarte auf der Fahrzeugseite folgt denselben Regeln.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="suchleiste-und-protokolle">Suchleiste und Protokolle<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.6.2-release#suchleiste-und-protokolle" class="hash-link" aria-label="Direkter Link zur Suchleiste und Protokolle" title="Direkter Link zur Suchleiste und Protokolle" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Abholorte nach Stadt gruppiert.</strong> Orte ohne Stadt stehen unter <strong>Andere</strong>. Bleibt dadurch nur eine Gruppe, bleibt die Liste flach.</li>
+<li class=""><strong>Mehrzeilige Schadensnotizen.</strong> Notizen zu Schäden und Mängeln im Übergabe- und Rückgabeprotokoll behalten ihre Zeilenumbrüche, im Protokoll und auf der gedruckten Kopie. „Wo am Fahrzeug“ bleibt einzeilig.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="zahlungen-und-einstellungen">Zahlungen und Einstellungen<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.6.2-release#zahlungen-und-einstellungen" class="hash-link" aria-label="Direkter Link zur Zahlungen und Einstellungen" title="Direkter Link zur Zahlungen und Einstellungen" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Ersetzter Zahlungslink.</strong> Die Warnung zu einer Zahlung über einen ersetzten Restzahlungslink sagt jetzt auch: Solange diese Bestellung bezahlt bleibt, wird Geld, das von Hand in der Buchung erfasst wurde, nicht mehr gezählt, und eine Erstattung auf der Bestellung ersetzt eine von Hand erfasste Erstattung.</li>
+<li class=""><strong>Bestätigung erforderlich entfernt.</strong> Die Option unter <strong>Einstellungen für Zusatzleistungen</strong> wurde gespeichert, aber nie angewendet, verlangte also nie eine Bestätigung. Ein von einer älteren Website gespeicherter Wert bleibt in der Datenbank und hat keine Wirkung.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="für-entwickler">Für Entwickler<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.6.2-release#f%C3%BCr-entwickler" class="hash-link" aria-label="Direkter Link zur Für Entwickler" title="Direkter Link zur Für Entwickler" translate="no">​</a></h2>
+<p>Die REST-Route <code>vehicles/{id}/blocked-dates</code> liefert jetzt auch <code>states</code>, die Tageskarte, die der Kalender der Fahrzeugseite zeichnet, von heute bis zum Ende des Vorausbuchungsfensters. Ein belegter Tag mit einer kurzen Belegung darin trägt zusätzlich <code>free_until</code> und <code>free_from</code>. Die ungenutzte Methode <code>VehicleSettings::update_global_vehicle_settings()</code> entfällt. Im Türkischen wird „öğe“ in drei Zeichenketten jetzt „öge“ geschrieben.</p>
+<p>Siehe <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/de/docs/features-usage/shortcodes/booking-form">Buchungsformular</a>, <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/de/docs/features-usage/shortcodes/unified-search">Einheitliche Suche</a>, <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/de/docs/features-usage/rental-documents">Mietdokumente</a> und <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/de/docs/features-usage/bookings">Buchungen</a>.</p>
+<hr>
+<p><strong>Wo du es bekommst.</strong> MHM Rentiva gibt es auf <a href="https://wordpress.org/plugins/mhm-rentiva/" target="_blank" rel="noopener noreferrer" class="">WordPress.org</a> und auf GitHub als <a href="https://github.com/MaxHandMade/mhm-rentiva/releases/tag/v6.6.2" target="_blank" rel="noopener noreferrer" class=""><code>v6.6.2</code></a>. WordPress bietet es als gewöhnliches Update an. Das vorherige Update steht in den <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.6.1-release">Versionshinweisen zu 6.6.1</a>; die vollständige Liste der Änderungen steht im Änderungsprotokoll des Plugins.</p>]]></content:encoded>
+            <category>release</category>
+            <category>rentiva</category>
+            <category>bookings</category>
+            <category>documents</category>
+        </item>
         <item>
             <title><![CDATA[MHM Rentiva Pro 6.8.1 — Eine vollständige Kontoanonymisierung, Statusnamen im Anbieter-Hauptbuch, der Kindersitz-Hinweis und Singular/Plural bei Berichtszahlen]]></title>
             <link>https://MaxHandMade.github.io/mhm-rentiva-docs/de/blog/rentiva-pro-v6.8.1-release</link>
@@ -950,39 +986,6 @@
             <category>payouts</category>
             <category>money</category>
             <category>security</category>
-        </item>
-        <item>
-            <title><![CDATA[MHM Rentiva 6.1.5 — Die Datenbankbereinigung löscht nicht mehr, was ihr nicht gehört]]></title>
-            <link>https://MaxHandMade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.1.5-release</link>
-            <guid>https://MaxHandMade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.1.5-release</guid>
-            <pubDate>Thu, 17 Sep 2026 06:00:00 GMT</pubDate>
-            <description><![CDATA[Wenn du MHM Currency Switcher neben MHM Rentiva betreibst, konnte ein einziger Klick in Rentivas Datenbankbereinigung die Festpreise deiner Produkte löschen. 6.1.5 schließt diese Lücke, sorgt dafür, dass die Bereinigung nichts löscht, was sie nicht zuvor sichern konnte, und behebt einen Filter in der Buchungsliste, der nie fertig geladen wurde. Die Version ist auf WordPress.org veröffentlicht, daher bietet WordPress sie dir als ganz normales Update an — danach musst du nichts erneut speichern.]]></description>
-            <content:encoded><![CDATA[<p>Wenn du MHM Currency Switcher neben MHM Rentiva betreibst, konnte ein einziger Klick in Rentivas Datenbankbereinigung die Festpreise deiner Produkte löschen. 6.1.5 schließt diese Lücke, sorgt dafür, dass die Bereinigung nichts löscht, was sie nicht zuvor sichern konnte, und behebt einen Filter in der Buchungsliste, der nie fertig geladen wurde. Die Version ist auf WordPress.org veröffentlicht, daher bietet WordPress sie dir als ganz normales Update an — danach musst du nichts erneut speichern.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="die-bereinigung-entfernt-nur-was-zu-mhm-rentiva-gehört">Die Bereinigung entfernt nur, was zu MHM Rentiva gehört<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.1.5-release#die-bereinigung-entfernt-nur-was-zu-mhm-rentiva-geh%C3%B6rt" class="hash-link" aria-label="Direkter Link zur Die Bereinigung entfernt nur, was zu MHM Rentiva gehört" title="Direkter Link zur Die Bereinigung entfernt nur, was zu MHM Rentiva gehört" translate="no">​</a></h2>
-<p>Unter <strong>MHM Rentiva &gt; Einstellungen &gt; Datenbankbereinigung</strong> hat die Bereinigung ungültiger Metadaten jeden Datenschlüssel, der mit <code>_mhm</code> beginnt, als Rentivas eigenen behandelt. Die Schlüssel von MHM Currency Switcher beginnen genauso, daher hat die Bereinigung <strong>die Festpreise jedes Produkts</strong> entfernt und in Shops, deren Bestellungen als Beiträge gespeichert werden, <strong>die bei jeder Bestellung erfasste Währung, den Wechselkurs und die Basiswährung</strong>.</p>
-<p>Schlüssel unter <code>_mhmcs_</code> — die von Currency Switcher — bleiben jetzt unangetastet. Ein Schlüssel, der dem Präfix nur ähnelt, wird weiterhin bereinigt.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="keine-sicherung-keine-löschung">Keine Sicherung, keine Löschung<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.1.5-release#keine-sicherung-keine-l%C3%B6schung" class="hash-link" aria-label="Direkter Link zur Keine Sicherung, keine Löschung" title="Direkter Link zur Keine Sicherung, keine Löschung" translate="no">​</a></h2>
-<p>Drei Bereinigungen kopieren das, was sie entfernen wollen, zunächst in eine Sicherungstabelle: ungültige Metadaten, verwaiste Metadaten und alte Protokolle. Keine von ihnen hat je geprüft, ob die Kopie tatsächlich angelegt wurde. Konnte die Sicherungstabelle nicht erstellt oder nicht befüllt werden, wurden die Zeilen trotzdem gelöscht — und die Ergebnisseite nannte dennoch eine Sicherung, die sie gar nicht enthielt.</p>
-<p>Jede der drei <strong>löscht jetzt nichts</strong>, sofern nicht beide Schritte ihrer Sicherung erfolgreich waren. Sie teilt dir mit, warum sie abgebrochen hat, und entfernt eine Sicherungstabelle, die sie zwar erstellt, aber nicht befüllen konnte. Die Bereinigung alter Protokolle entscheidet Tabelle für Tabelle, sodass die anderen Tabellen weiterhin bereinigt werden.</p>
-<p>Auch zwei kleinere Fehler an derselben Stelle sind behoben: Zwei in derselben Sekunde gestartete Bereinigungen teilen sich keine Sicherungstabelle mehr, und ein langes benutzerdefiniertes Tabellenpräfix beschädigt nicht mehr den Namen der Sicherungstabelle. Eine abgebrochene Bereinigung zeigt ihren eigentlichen Grund statt „[object Object]“ an.</p>
-<p>Die <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/de/docs/core-configuration/maintenance">Seite zur Datenbankbereinigung</a> in dieser Dokumentation beschreibt die Werkzeuge jetzt mit den Bezeichnungen, die du auf dem Bildschirm siehst, einschließlich der Stelle, an der sich die Bereinigung ungültiger Metadaten befindet.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="der-filter-ausstehend-öffnet-sich-wieder">Der Filter „Ausstehend“ öffnet sich wieder<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.1.5-release#der-filter-ausstehend-%C3%B6ffnet-sich-wieder" class="hash-link" aria-label="Direkter Link zur Der Filter „Ausstehend“ öffnet sich wieder" title="Direkter Link zur Der Filter „Ausstehend“ öffnet sich wieder" translate="no">​</a></h2>
-<p>In der Buchungsliste konnte ein Klick auf den Chip <strong>Ausstehend</strong> dazu führen, dass die Seite endlos lud. Der Filter war als Datenbankabfrage aufgebaut, die mit jedem bei einer Buchung gespeicherten Detail wuchs; auf einer Testseite mit echten Buchungsdaten arbeitete die Datenbank nach 77 Sekunden immer noch daran. Jeder Status-Chip findet seine Buchungen jetzt in einem Schritt, nach derselben Regel, die auch die Zahl auf dem Chip verwendet — Liste und Zahl stimmen also weiterhin überein. Das Filtern nach Kennzeichen grenzt die Liste eines Chips jetzt ein, statt sie zu ersetzen. Dieser Fehler bestand seit 6.1.0.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="kleinere-dinge-die-dir-im-adminbereich-auffallen-werden">Kleinere Dinge, die dir im Adminbereich auffallen werden<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.1.5-release#kleinere-dinge-die-dir-im-adminbereich-auffallen-werden" class="hash-link" aria-label="Direkter Link zur Kleinere Dinge, die dir im Adminbereich auffallen werden" title="Direkter Link zur Kleinere Dinge, die dir im Adminbereich auffallen werden" translate="no">​</a></h2>
-<ul>
-<li class=""><strong>Hinweise bleiben an ihrem Platz.</strong> Ein Hinweis wie die Lizenzwarnung rutschte bisher auf den meisten Admin-Seiten einen Moment nach dem Erscheinen der Seite unter den Seitentitel und schob die Seite nach unten. Jetzt ist er bereits da, wenn die Seite erstmals angezeigt wird. Unter Einstellungen &gt; Benachrichtigungsvorlagen erscheint er nicht mehr doppelt, und unter Einstellungen wird er nicht mehr zu einem Pop-up, das nach vier Sekunden verschwindet.</li>
-<li class=""><strong>Das Menü steht direkt über WooCommerce</strong> statt unterhalb der WooCommerce-Menüs Produkte, Zahlungen und Analysen, sodass Rentivas lange Liste an Seiten im Blick bleibt. Es steht weiterhin unter den WordPress-eigenen Menüs Beiträge, Medien, Seiten und Kommentare.</li>
-<li class=""><strong>Fahrzeugeinstellungen &gt; Display &amp; Preview</strong> zeigt dein erstes Fahrzeug mit Beitragsbild — sein Foto, seinen Namen und seinen Tagespreis — statt eines grauen Platzhalters und eines Beispielautos.</li>
-</ul>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="außerdem-in-dieser-version">Außerdem in dieser Version<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.1.5-release#au%C3%9Ferdem-in-dieser-version" class="hash-link" aria-label="Direkter Link zur Außerdem in dieser Version" title="Direkter Link zur Außerdem in dieser Version" translate="no">​</a></h2>
-<p>Die Meldung „Keine Fahrzeuge gefunden“ des Suchfilters wird jetzt auch auf ihrem AJAX-Pfad maskiert, die Bearbeitungsseite für Fahrzeuge löst keine PHP-Warnung mehr aus, wenn die Einstellung für Fahrzeugdetails leer ist, und ungenutztes JavaScript der E-Mail-Seite, das vier nicht existierende Admin-Aktionen aufrief, wurde entfernt.</p>
-<hr>
-<p><strong>Wo du sie bekommst.</strong> 6.1.5 ist auf <a href="https://wordpress.org/plugins/mhm-rentiva/" target="_blank" rel="noopener noreferrer" class="">WordPress.org</a> und auf GitHub als <a href="https://github.com/MaxHandMade/mhm-rentiva/releases/tag/v6.1.5" target="_blank" rel="noopener noreferrer" class=""><code>v6.1.5</code></a> verfügbar; beide enthalten dieselben Dateien. WordPress.org hält neue Versionen einige Stunden zurück, bevor Websites das Update angeboten wird. <strong>Du nutzt MHM Rentiva Pro?</strong> Pro 6.2.0 setzt diese Version voraus — aktualisiere zuerst MHM Rentiva. Das vollständige Änderungsprotokoll in beiden Sprachen wird mit dem Plugin ausgeliefert.</p>]]></content:encoded>
-            <category>release</category>
-            <category>rentiva</category>
-            <category>maintenance</category>
-            <category>bookings</category>
-            <category>admin</category>
         </item>
     </channel>
 </rss>

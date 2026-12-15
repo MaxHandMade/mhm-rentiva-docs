@@ -4,10 +4,46 @@
         <title>MHM Rentiva Documentation Blog</title>
         <link>https://MaxHandMade.github.io/mhm-rentiva-docs/blog</link>
         <description>MHM Rentiva Documentation Blog</description>
-        <lastBuildDate>Tue, 15 Dec 2026 12:30:00 GMT</lastBuildDate>
+        <lastBuildDate>Tue, 15 Dec 2026 13:00:00 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>en</language>
+        <item>
+            <title><![CDATA[MHM Rentiva 6.6.2 — Booked days in the booking form's and vehicle page's date pickers, pickup locations grouped by city and multi-line damage notes]]></title>
+            <link>https://MaxHandMade.github.io/mhm-rentiva-docs/blog/rentiva-v6.6.2-release</link>
+            <guid>https://MaxHandMade.github.io/mhm-rentiva-docs/blog/rentiva-v6.6.2-release</guid>
+            <pubDate>Tue, 15 Dec 2026 13:00:00 GMT</pubDate>
+            <description><![CDATA[6.6.2 makes the booking form's and the vehicle page's date pickers show the days another booking holds, groups the search bar's pickup locations under their city, makes damage and fault notes multi-line and removes the Require Confirmation option that was never applied. Nothing to configure, and no database step runs on update. Using MHM Rentiva Pro? No Pro update is needed: Pro 6.8.1 works with this release.]]></description>
+            <content:encoded><![CDATA[<p>6.6.2 makes the booking form's and the vehicle page's date pickers show the days another booking holds, groups the search bar's pickup locations under their city, makes damage and fault notes multi-line and removes the <strong>Require Confirmation</strong> option that was never applied. Nothing to configure, and <strong>no database step runs on update</strong>. <strong>Using MHM Rentiva Pro?</strong> No Pro update is needed: Pro 6.8.1 works with this release.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="booking-form-and-vehicle-page-booked-days-in-the-date-pickers">Booking form and vehicle page: booked days in the date pickers<a href="https://maxhandmade.github.io/mhm-rentiva-docs/blog/rentiva-v6.6.2-release#booking-form-and-vehicle-page-booked-days-in-the-date-pickers" class="hash-link" aria-label="Direct link to Booking form and vehicle page: booked days in the date pickers" title="Direct link to Booking form and vehicle page: booked days in the date pickers" translate="no">​</a></h2>
+<p>Once a vehicle is chosen, the pickup and return calendars show what the vehicle page's calendar shows. Days held by another booking and days you closed by hand are red, struck through and cannot be selected.</p>
+<ul>
+<li class=""><strong>Pickup.</strong> The day another rental starts cannot be selected. The day a rental ends ("free after &lt;time&gt;") can.</li>
+<li class=""><strong>Return.</strong> After the pickup is chosen, the range cannot cross the first held day. Free days beyond it are grey: they are not booked, just out of reach with this pickup.</li>
+<li class=""><strong>The day another rental starts</strong> can be the last return day if the return time is no later than the time the calendar shows that day as free until: that rental's start, or earlier if you set a buffer between rentals.</li>
+</ul>
+<p>The server's conflict check is unchanged.</p>
+<p>The booking card on the vehicle page follows the same rules.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="search-bar-and-records">Search bar and records<a href="https://maxhandmade.github.io/mhm-rentiva-docs/blog/rentiva-v6.6.2-release#search-bar-and-records" class="hash-link" aria-label="Direct link to Search bar and records" title="Direct link to Search bar and records" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Pickup locations grouped by city.</strong> Locations without a city go under <strong>Other</strong>. When that leaves a single group, the list stays flat.</li>
+<li class=""><strong>Multi-line damage notes.</strong> Damage and fault notes in the pickup and return record keep their line breaks, in the record and on the printed copy. "Where on the vehicle" stays one line.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="payments-and-settings">Payments and settings<a href="https://maxhandmade.github.io/mhm-rentiva-docs/blog/rentiva-v6.6.2-release#payments-and-settings" class="hash-link" aria-label="Direct link to Payments and settings" title="Direct link to Payments and settings" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Replaced payment link.</strong> The notice for a payment that arrived through a replaced remaining-payment link now also says that, while that order stays paid, money recorded on the booking by hand is no longer counted, and a refund made on the order replaces a refund recorded by hand.</li>
+<li class=""><strong>Require Confirmation removed.</strong> The option in <strong>Additional Services Settings</strong> was saved but never applied, so it never required any confirmation. A value saved by an older site stays in the database and has no effect.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="for-developers">For developers<a href="https://maxhandmade.github.io/mhm-rentiva-docs/blog/rentiva-v6.6.2-release#for-developers" class="hash-link" aria-label="Direct link to For developers" title="Direct link to For developers" translate="no">​</a></h2>
+<p>The REST route <code>vehicles/{id}/blocked-dates</code> also returns <code>states</code>, the per-day map the vehicle page's calendar paints, from today to the end of the advance-booking window. A booked day with one short hold inside it also carries <code>free_until</code> and <code>free_from</code>. The unused <code>VehicleSettings::update_global_vehicle_settings()</code> is removed. In Turkish, "öğe" is now written "öge" in three strings.</p>
+<p>See <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/docs/features-usage/shortcodes/booking-form">Booking form</a>, <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/docs/features-usage/shortcodes/unified-search">Unified search</a>, <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/docs/features-usage/rental-documents">Rental documents</a> and <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/docs/features-usage/bookings">Bookings</a>.</p>
+<hr>
+<p><strong>Where to get it.</strong> MHM Rentiva is on <a href="https://wordpress.org/plugins/mhm-rentiva/" target="_blank" rel="noopener noreferrer" class="">WordPress.org</a> and on GitHub as <a href="https://github.com/MaxHandMade/mhm-rentiva/releases/tag/v6.6.2" target="_blank" rel="noopener noreferrer" class=""><code>v6.6.2</code></a>. WordPress offers it as an ordinary update. The previous update is in the <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/blog/rentiva-v6.6.1-release">6.6.1 release notes</a>; the full list of changes is in the plugin's changelog.</p>]]></content:encoded>
+            <category>release</category>
+            <category>rentiva</category>
+            <category>bookings</category>
+            <category>documents</category>
+        </item>
         <item>
             <title><![CDATA[MHM Rentiva Pro 6.8.1 — A complete account anonymisation, vendor ledger status names, the child-seat note and plural report counts]]></title>
             <link>https://MaxHandMade.github.io/mhm-rentiva-docs/blog/rentiva-pro-v6.8.1-release</link>
@@ -950,39 +986,6 @@
             <category>payouts</category>
             <category>money</category>
             <category>security</category>
-        </item>
-        <item>
-            <title><![CDATA[MHM Rentiva 6.1.5 — The database cleanup no longer deletes what is not its own]]></title>
-            <link>https://MaxHandMade.github.io/mhm-rentiva-docs/blog/rentiva-v6.1.5-release</link>
-            <guid>https://MaxHandMade.github.io/mhm-rentiva-docs/blog/rentiva-v6.1.5-release</guid>
-            <pubDate>Thu, 17 Sep 2026 06:00:00 GMT</pubDate>
-            <description><![CDATA[If you run MHM Currency Switcher next to MHM Rentiva, one click in MHM Rentiva's database cleanup could wipe your products' fixed prices. 6.1.5 closes that, makes the cleanup refuse to delete anything it could not back up first, and fixes a Bookings filter that never finished loading. It is published on WordPress.org, so WordPress offers it to you as an ordinary update — nothing to re-save afterwards.]]></description>
-            <content:encoded><![CDATA[<p>If you run MHM Currency Switcher next to MHM Rentiva, one click in MHM Rentiva's database cleanup could wipe your products' fixed prices. 6.1.5 closes that, makes the cleanup refuse to delete anything it could not back up first, and fixes a Bookings filter that never finished loading. It is published on WordPress.org, so WordPress offers it to you as an ordinary update — nothing to re-save afterwards.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="the-cleanup-only-removes-what-belongs-to-mhm-rentiva">The cleanup only removes what belongs to MHM Rentiva<a href="https://maxhandmade.github.io/mhm-rentiva-docs/blog/rentiva-v6.1.5-release#the-cleanup-only-removes-what-belongs-to-mhm-rentiva" class="hash-link" aria-label="Direct link to The cleanup only removes what belongs to MHM Rentiva" title="Direct link to The cleanup only removes what belongs to MHM Rentiva" translate="no">​</a></h2>
-<p>Under <strong>MHM Rentiva &gt; Settings &gt; Database Cleanup</strong>, the invalid-meta cleanup treated every data key starting with <code>_mhm</code> as MHM Rentiva's own. MHM Currency Switcher's keys start the same way, so the cleanup removed <strong>each product's fixed prices</strong> and, on stores whose orders are stored as posts, <strong>the currency, exchange rate and base currency recorded on each order</strong>.</p>
-<p>Keys under <code>_mhmcs_</code> — Currency Switcher's — are now left alone. A key that only resembles the prefix is still cleaned.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="no-backup-no-deletion">No backup, no deletion<a href="https://maxhandmade.github.io/mhm-rentiva-docs/blog/rentiva-v6.1.5-release#no-backup-no-deletion" class="hash-link" aria-label="Direct link to No backup, no deletion" title="Direct link to No backup, no deletion" translate="no">​</a></h2>
-<p>Three cleanups copy what they are about to remove into a backup table first: invalid meta, orphaned meta and old logs. None of them ever checked that the copy had actually been made. If the backup table could not be created, or could not be filled, the rows were deleted anyway — and the result screen still named a backup that did not hold them.</p>
-<p>Each of the three now <strong>deletes nothing</strong> unless both steps of its backup succeeded. It tells you why it stopped, and removes a backup table it created but could not fill. The old-log cleanup decides table by table, so the other tables are still cleaned.</p>
-<p>Two smaller faults in the same place are gone too: two cleanups started in the same second no longer share a backup table, and a long custom table prefix no longer breaks the backup table's name. A cancelled cleanup shows its own reason instead of "[object Object]".</p>
-<p>The <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/docs/core-configuration/maintenance">Database Cleanup page</a> in these docs now describes the tools with the labels you see on screen, including where the invalid-meta cleanup lives.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="the-pending-filter-opens-again">The Pending filter opens again<a href="https://maxhandmade.github.io/mhm-rentiva-docs/blog/rentiva-v6.1.5-release#the-pending-filter-opens-again" class="hash-link" aria-label="Direct link to The Pending filter opens again" title="Direct link to The Pending filter opens again" translate="no">​</a></h2>
-<p>On the Bookings list, clicking the <strong>Pending</strong> chip could leave the page loading forever. The filter was built as a database query that grew with every detail stored on a booking; on a test site with real booking data the database was still working on it after 77 seconds. Every status chip now finds its bookings in one step, using the same rule the number on the chip uses — so the list and the number still agree. Filtering by licence plate now narrows a chip's list instead of replacing it. This had been there since 6.1.0.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="smaller-things-you-will-notice-in-the-admin">Smaller things you will notice in the admin<a href="https://maxhandmade.github.io/mhm-rentiva-docs/blog/rentiva-v6.1.5-release#smaller-things-you-will-notice-in-the-admin" class="hash-link" aria-label="Direct link to Smaller things you will notice in the admin" title="Direct link to Smaller things you will notice in the admin" translate="no">​</a></h2>
-<ul>
-<li class=""><strong>Notices stay put.</strong> A notice such as the licence warning used to slide in under the page title a moment after most admin screens appeared, pushing the page down. It is now in place when the screen first shows. On Settings &gt; Notification Templates it no longer appears twice, and on Settings it no longer turns into a pop-up that disappears after four seconds.</li>
-<li class=""><strong>The menu sits directly above WooCommerce</strong>, instead of below WooCommerce's Products, Payments and Analytics menus, so MHM Rentiva's long list of screens stays in view. It is still below WordPress's own Posts, Media, Pages and Comments.</li>
-<li class=""><strong>Vehicle Settings &gt; Display &amp; Preview</strong> shows your first vehicle that has a featured image — its photo, name and daily price — instead of a grey placeholder and a sample car.</li>
-</ul>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="also-in-this-release">Also in this release<a href="https://maxhandmade.github.io/mhm-rentiva-docs/blog/rentiva-v6.1.5-release#also-in-this-release" class="hash-link" aria-label="Direct link to Also in this release" title="Direct link to Also in this release" translate="no">​</a></h2>
-<p>The search filter's "No vehicles found" message is now escaped on its AJAX path too, the vehicle edit screen no longer raises a PHP warning when the vehicle-details setting is empty, and unused e-mail screen JavaScript that called four admin actions that do not exist was removed.</p>
-<hr>
-<p><strong>Where to get it.</strong> 6.1.5 is on <a href="https://wordpress.org/plugins/mhm-rentiva/" target="_blank" rel="noopener noreferrer" class="">WordPress.org</a> and on GitHub as <a href="https://github.com/MaxHandMade/mhm-rentiva/releases/tag/v6.1.5" target="_blank" rel="noopener noreferrer" class=""><code>v6.1.5</code></a>; both carry the same files. WordPress.org holds new versions for a few hours before sites are offered the update. <strong>Using MHM Rentiva Pro?</strong> Pro 6.2.0 requires this version — update MHM Rentiva first. The full changelog in both languages ships with the plugin.</p>]]></content:encoded>
-            <category>release</category>
-            <category>rentiva</category>
-            <category>maintenance</category>
-            <category>bookings</category>
-            <category>admin</category>
         </item>
     </channel>
 </rss>

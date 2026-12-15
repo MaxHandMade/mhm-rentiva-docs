@@ -2,11 +2,51 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://MaxHandMade.github.io/mhm-rentiva-docs/tr/blog</id>
     <title>MHM Rentiva Documentation Blog</title>
-    <updated>2026-12-15T12:30:00.000Z</updated>
+    <updated>2026-12-15T13:00:00.000Z</updated>
     <generator>https://github.com/jpmonette/feed</generator>
     <link rel="alternate" href="https://MaxHandMade.github.io/mhm-rentiva-docs/tr/blog"/>
     <subtitle>MHM Rentiva Documentation Blog</subtitle>
     <icon>https://MaxHandMade.github.io/mhm-rentiva-docs/tr/img/favicon.png</icon>
+    <entry>
+        <title type="html"><![CDATA[MHM Rentiva 6.6.2 — Rezervasyon formunun ve araç sayfasının tarih seçicilerinde dolu günler, şehre göre gruplanan teslim alma yerleri ve çok satırlı hasar notları]]></title>
+        <id>https://MaxHandMade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.6.2-release</id>
+        <link href="https://MaxHandMade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.6.2-release"/>
+        <updated>2026-12-15T13:00:00.000Z</updated>
+        <summary type="html"><![CDATA[6.6.2, rezervasyon formunun ve araç sayfasının tarih seçicilerinin başka bir rezervasyonun tuttuğu günleri göstermesini sağlar, arama çubuğundaki teslim alma yerlerini şehirlerine göre gruplar, hasar ve arıza notlarını çok satırlı yapar ve hiç uygulanmayan Onay gerekli seçeneğini kaldırır. Ayarlanacak bir şey yok ve güncellemede veritabanı adımı çalışmaz. MHM Rentiva Pro kullanıyor musunuz? Pro güncellemesi gerekmez: Pro 6.8.1 bu sürümle çalışır.]]></summary>
+        <content type="html"><![CDATA[<p>6.6.2, rezervasyon formunun ve araç sayfasının tarih seçicilerinin başka bir rezervasyonun tuttuğu günleri göstermesini sağlar, arama çubuğundaki teslim alma yerlerini şehirlerine göre gruplar, hasar ve arıza notlarını çok satırlı yapar ve hiç uygulanmayan <strong>Onay gerekli</strong> seçeneğini kaldırır. Ayarlanacak bir şey yok ve <strong>güncellemede veritabanı adımı çalışmaz</strong>. <strong>MHM Rentiva Pro kullanıyor musunuz?</strong> Pro güncellemesi gerekmez: Pro 6.8.1 bu sürümle çalışır.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="rezervasyon-formu-ve-araç-sayfası-tarih-seçicilerde-dolu-günler">Rezervasyon formu ve araç sayfası: tarih seçicilerde dolu günler<a href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.6.2-release#rezervasyon-formu-ve-ara%C3%A7-sayfas%C4%B1-tarih-se%C3%A7icilerde-dolu-g%C3%BCnler" class="hash-link" aria-label="Rezervasyon formu ve araç sayfası: tarih seçicilerde dolu günler doğrudan bağlantı" title="Rezervasyon formu ve araç sayfası: tarih seçicilerde dolu günler doğrudan bağlantı" translate="no">​</a></h2>
+<p>Araç seçildikten sonra teslim alma ve dönüş takvimleri, araç sayfasındaki takvimin gösterdiğini gösterir. Başka bir rezervasyonun tuttuğu günler ve elle kapattığınız günler kırmızıdır, üstü çizilidir ve seçilemez.</p>
+<ul>
+<li class=""><strong>Teslim alma.</strong> Başka bir kiralamanın başladığı gün seçilemez. Bir kiralamanın bittiği gün ("&lt;saat&gt; sonrası boş") seçilebilir.</li>
+<li class=""><strong>Dönüş.</strong> Teslim alma seçildikten sonra aralık, tutulan ilk günü aşamaz. Ondan sonraki boş günler gridir: rezerve değildir, yalnızca bu teslim alma ile erişilemez.</li>
+<li class=""><strong>Başka bir kiralamanın başladığı gün</strong>, dönüş saati takvimin o günü boş gösterdiği saatten geç değilse son dönüş günü olabilir: o kiralamanın başlangıcı, kiralamalar arası tampon tanımladıysanız daha erken.</li>
+</ul>
+<p>Sunucudaki çakışma denetimi değişmedi.</p>
+<p>Araç sayfasındaki rezervasyon kartı aynı kurallara uyar.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="arama-çubuğu-ve-tutanaklar">Arama çubuğu ve tutanaklar<a href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.6.2-release#arama-%C3%A7ubu%C4%9Fu-ve-tutanaklar" class="hash-link" aria-label="Arama çubuğu ve tutanaklar doğrudan bağlantı" title="Arama çubuğu ve tutanaklar doğrudan bağlantı" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Teslim alma yerleri şehre göre gruplanır.</strong> Şehri olmayan yerler <strong>Diğer</strong> altında yer alır. Tek grup kalırsa liste düz kalır.</li>
+<li class=""><strong>Çok satırlı hasar notları.</strong> Teslim ve iade tutanağındaki hasar ve arıza notları, tutanakta ve basılı nüshada satır sonlarını korur. "Araçta nerede" tek satır kalır.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="ödemeler-ve-ayarlar">Ödemeler ve ayarlar<a href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.6.2-release#%C3%B6demeler-ve-ayarlar" class="hash-link" aria-label="Ödemeler ve ayarlar doğrudan bağlantı" title="Ödemeler ve ayarlar doğrudan bağlantı" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Değiştirilen ödeme bağlantısı.</strong> Değiştirilen bir kalan ödeme bağlantısından gelen ödemenin uyarısı artık şunu da söyler: o sipariş ödenmiş kaldığı sürece rezervasyona elle kaydedilen para sayılmaz ve siparişte yapılan iade, elle kaydedilmiş iadenin yerine geçer.</li>
+<li class=""><strong>Onay gerekli kaldırıldı.</strong> <strong>Ek hizmet ayarları</strong> bölümündeki seçenek kaydediliyordu ama hiç uygulanmıyordu, yani hiçbir şeyi onaya bağlamıyordu. Eski bir sitenin kaydettiği değer veritabanında kalır ve etkisizdir.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="geliştiriciler-için">Geliştiriciler için<a href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.6.2-release#geli%C5%9Ftiriciler-i%C3%A7in" class="hash-link" aria-label="Geliştiriciler için doğrudan bağlantı" title="Geliştiriciler için doğrudan bağlantı" translate="no">​</a></h2>
+<p><code>vehicles/{id}/blocked-dates</code> REST rotası artık <code>states</code> de döndürür: araç sayfasının takviminin boyadığı, bugünden önceden rezervasyon penceresinin sonuna kadar gün gün harita. İçinde tek kısa tutma olan dolu gün ayrıca <code>free_until</code> ve <code>free_from</code> taşır. Kullanılmayan <code>VehicleSettings::update_global_vehicle_settings()</code> kaldırıldı. Türkçede "öğe" üç dizede "öge" olarak yazılıyor.</p>
+<p>Bkz. <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/docs/features-usage/shortcodes/booking-form">Rezervasyon formu</a>, <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/docs/features-usage/shortcodes/unified-search">Birleşik arama</a>, <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/docs/features-usage/rental-documents">Kiralama belgeleri</a> ve <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/docs/features-usage/bookings">Rezervasyonlar</a>.</p>
+<hr>
+<p><strong>Nereden alınır.</strong> MHM Rentiva <a href="https://wordpress.org/plugins/mhm-rentiva/" target="_blank" rel="noopener noreferrer" class="">WordPress.org</a>'da ve GitHub'da <a href="https://github.com/MaxHandMade/mhm-rentiva/releases/tag/v6.6.2" target="_blank" rel="noopener noreferrer" class=""><code>v6.6.2</code></a> olarak. WordPress bunu sıradan bir güncelleme olarak sunar. Bir önceki güncelleme <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.6.1-release">6.6.1 sürüm notlarında</a>; değişikliklerin tam listesi eklentinin değişiklik günlüğünde.</p>]]></content>
+        <author>
+            <name>MaxHandMade</name>
+            <uri>https://github.com/MaxHandMade</uri>
+        </author>
+        <category label="release" term="release"/>
+        <category label="rentiva" term="rentiva"/>
+        <category label="bookings" term="bookings"/>
+        <category label="documents" term="documents"/>
+    </entry>
     <entry>
         <title type="html"><![CDATA[MHM Rentiva Pro 6.8.1 — Eksiksiz hesap anonimleştirmesi, bayi defterinde durum adları, çocuk koltuğu notu ve raporlarda tekil/çoğul sayılar]]></title>
         <id>https://MaxHandMade.github.io/mhm-rentiva-docs/tr/blog/rentiva-pro-v6.8.1-release</id>
@@ -1025,42 +1065,5 @@
         <category label="payouts" term="payouts"/>
         <category label="money" term="money"/>
         <category label="security" term="security"/>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[MHM Rentiva 6.1.5 — Veritabanı temizliği artık kendisine ait olmayanı silmiyor]]></title>
-        <id>https://MaxHandMade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.1.5-release</id>
-        <link href="https://MaxHandMade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.1.5-release"/>
-        <updated>2026-09-17T06:00:00.000Z</updated>
-        <summary type="html"><![CDATA[MHM Rentiva'nın yanında MHM Currency Switcher kullanıyorsanız, MHM Rentiva'nın veritabanı temizliğinde tek bir tıklama ürünlerinizin sabit fiyatlarını silebiliyordu. 6.1.5 bunu kapatıyor, temizliğin önce yedekleyemediği hiçbir şeyi silmemesini sağlıyor ve Rezervasyonlar listesinde hiç yüklenmeyen bir filtreyi düzeltiyor. Sürüm WordPress.org'da yayında; WordPress size sıradan bir güncelleme olarak sunar, sonrasında yeniden kaydetmeniz gereken bir şey yok.]]></summary>
-        <content type="html"><![CDATA[<p>MHM Rentiva'nın yanında MHM Currency Switcher kullanıyorsanız, MHM Rentiva'nın veritabanı temizliğinde tek bir tıklama ürünlerinizin sabit fiyatlarını silebiliyordu. 6.1.5 bunu kapatıyor, temizliğin önce yedekleyemediği hiçbir şeyi silmemesini sağlıyor ve Rezervasyonlar listesinde hiç yüklenmeyen bir filtreyi düzeltiyor. Sürüm WordPress.org'da yayında; WordPress size sıradan bir güncelleme olarak sunar, sonrasında yeniden kaydetmeniz gereken bir şey yok.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="temizlik-yalnızca-mhm-rentivaya-ait-olanı-siliyor">Temizlik yalnızca MHM Rentiva'ya ait olanı siliyor<a href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.1.5-release#temizlik-yaln%C4%B1zca-mhm-rentivaya-ait-olan%C4%B1-siliyor" class="hash-link" aria-label="Temizlik yalnızca MHM Rentiva'ya ait olanı siliyor doğrudan bağlantı" title="Temizlik yalnızca MHM Rentiva'ya ait olanı siliyor doğrudan bağlantı" translate="no">​</a></h2>
-<p><strong>MHM Rentiva &gt; Ayarlar &gt; Veri tabanı temizleme</strong> altındaki geçersiz meta temizliği, <code>_mhm</code> ile başlayan her veri anahtarını MHM Rentiva'nın kendi anahtarı sayıyordu. MHM Currency Switcher'ın anahtarları da aynı şekilde başladığı için temizlik <strong>her ürünün sabit fiyatlarını</strong> ve siparişleri yazı olarak saklayan mağazalarda <strong>her siparişe kaydedilen para birimini, döviz kurunu ve ana para birimini</strong> siliyordu.</p>
-<p><code>_mhmcs_</code> altındaki anahtarlara — Currency Switcher'ınkilere — artık dokunulmuyor. Öneke yalnızca benzeyen bir anahtar yine temizleniyor.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="yedek-yoksa-silme-yok">Yedek yoksa silme yok<a href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.1.5-release#yedek-yoksa-silme-yok" class="hash-link" aria-label="Yedek yoksa silme yok doğrudan bağlantı" title="Yedek yoksa silme yok doğrudan bağlantı" translate="no">​</a></h2>
-<p>Üç temizlik, sileceği kayıtları önce bir yedek tabloya kopyalar: geçersiz meta, sahipsiz meta ve eski günlükler. Hiçbiri kopyanın gerçekten alınıp alınmadığını kontrol etmiyordu. Yedek tablo oluşturulamaz ya da doldurulamazsa kayıtlar yine de siliniyordu — ve sonuç ekranı onları içermeyen bir yedeği adıyla anmaya devam ediyordu.</p>
-<p>Üçü de artık yedeğinin iki adımı da başarılı olmadıkça <strong>hiçbir şey silmiyor</strong>. Neden durduğunu söylüyor ve oluşturup dolduramadığı yedek tabloyu kaldırıyor. Eski günlük temizliği tablo tablo karar veriyor; yani diğer tablolar yine temizleniyor.</p>
-<p>Aynı yerdeki iki küçük kusur da kapandı: aynı saniyede başlatılan iki temizlik artık aynı yedek tabloyu paylaşmıyor ve uzun bir özel tablo öneki yedek tablonun adını bozmuyor. İptal edilen bir temizlik "[object Object]" yerine kendi nedenini gösteriyor.</p>
-<p>Bu belgelerdeki <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/docs/core-configuration/maintenance">Veri tabanı temizleme sayfası</a> artık araçları ekranda gördüğünüz etiketlerle anlatıyor; geçersiz meta temizliğinin nerede olduğu da dahil.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="beklemede-filtresi-yeniden-açılıyor">Beklemede filtresi yeniden açılıyor<a href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.1.5-release#beklemede-filtresi-yeniden-a%C3%A7%C4%B1l%C4%B1yor" class="hash-link" aria-label="Beklemede filtresi yeniden açılıyor doğrudan bağlantı" title="Beklemede filtresi yeniden açılıyor doğrudan bağlantı" translate="no">​</a></h2>
-<p>Rezervasyonlar listesinde <strong>Beklemede</strong> çipine tıklamak sayfayı sonsuza kadar yükleniyor bırakabiliyordu. Filtre, rezervasyona kaydedilen her ayrıntıyla büyüyen bir veritabanı sorgusu olarak kuruluyordu; gerçek rezervasyon verisi olan bir test sitesinde veritabanı 77 saniye sonra hâlâ sorguyla uğraşıyordu. Her durum çipi artık rezervasyonlarını tek adımda, çipin üstündeki sayının kullandığı kuralla buluyor — liste ile sayı yine aynı. Plakaya göre filtrelemek de artık bir çipin listesini değiştirmek yerine daraltıyor. Bu kusur 6.1.0'dan beri vardı.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="yönetim-panelinde-fark-edeceğiniz-küçük-şeyler">Yönetim panelinde fark edeceğiniz küçük şeyler<a href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.1.5-release#y%C3%B6netim-panelinde-fark-edece%C4%9Finiz-k%C3%BC%C3%A7%C3%BCk-%C5%9Feyler" class="hash-link" aria-label="Yönetim panelinde fark edeceğiniz küçük şeyler doğrudan bağlantı" title="Yönetim panelinde fark edeceğiniz küçük şeyler doğrudan bağlantı" translate="no">​</a></h2>
-<ul>
-<li class=""><strong>Bildirimler yerinde duruyor.</strong> Lisans uyarısı gibi bir bildirim, çoğu yönetim ekranı açıldıktan bir an sonra sayfa başlığının altına kayıyor ve sayfayı aşağı itiyordu. Artık ekran ilk göründüğünde yerinde. Ayarlar &gt; Bildirim Şablonları'nda iki kez görünmüyor, Ayarlar'da da dört saniye sonra kaybolan bir açılır mesaja dönüşmüyor.</li>
-<li class=""><strong>Menü doğrudan WooCommerce'in üstünde duruyor</strong>; WooCommerce'in Ürünler, Ödemeler ve Analiz menülerinin altında değil. Böylece MHM Rentiva'nın uzun ekran listesi görünür alanda kalıyor. WordPress'in kendi Yazılar, Ortamlar, Sayfalar ve Yorumlar menülerinin altında kalmaya devam ediyor.</li>
-<li class=""><strong>Araç Ayarları &gt; Görünüm ve Önizleme</strong>, gri bir yer tutucu ve örnek bir araç yerine öne çıkan görseli olan ilk aracınızı — fotoğrafını, adını ve günlük fiyatını — gösteriyor.</li>
-</ul>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="bu-sürümde-ayrıca">Bu sürümde ayrıca<a href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.1.5-release#bu-s%C3%BCr%C3%BCmde-ayr%C4%B1ca" class="hash-link" aria-label="Bu sürümde ayrıca doğrudan bağlantı" title="Bu sürümde ayrıca doğrudan bağlantı" translate="no">​</a></h2>
-<p>Arama filtresinin "araç bulunamadı" mesajı artık AJAX yolunda da kaçışlanıyor, araç ayrıntıları ayarı boş olduğunda araç düzenleme ekranı PHP uyarısı vermiyor ve var olmayan dört yönetici eylemini çağıran kullanılmayan e-posta ekranı JavaScript'i kaldırıldı.</p>
-<hr>
-<p><strong>Nereden alınır.</strong> 6.1.5 <a href="https://wordpress.org/plugins/mhm-rentiva/" target="_blank" rel="noopener noreferrer" class="">WordPress.org</a>'da ve GitHub'da <a href="https://github.com/MaxHandMade/mhm-rentiva/releases/tag/v6.1.5" target="_blank" rel="noopener noreferrer" class=""><code>v6.1.5</code></a> olarak yayında; ikisi de aynı dosyaları taşıyor. WordPress.org yeni sürümleri sitelere sunmadan önce birkaç saat bekletiyor. <strong>MHM Rentiva Pro kullanıyor musunuz?</strong> Pro 6.2.0 bu sürümü gerektiriyor — önce MHM Rentiva'yı güncelleyin. Tam sürüm notu eklentiyle birlikte iki dilde geliyor.</p>]]></content>
-        <author>
-            <name>MaxHandMade</name>
-            <uri>https://github.com/MaxHandMade</uri>
-        </author>
-        <category label="release" term="release"/>
-        <category label="rentiva" term="rentiva"/>
-        <category label="maintenance" term="maintenance"/>
-        <category label="bookings" term="bookings"/>
-        <category label="admin" term="admin"/>
     </entry>
 </feed>
