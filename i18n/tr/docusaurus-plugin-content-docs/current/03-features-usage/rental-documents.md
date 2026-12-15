@@ -74,7 +74,7 @@ E-posta test modu açıkken ([E-posta Yapılandırması](../02-core-configuratio
 
 **Teslim ve iade** kutusunun **Teslim** ve **İade** sekmeleri vardır. Rezervasyonu yeniden kaydetmeden çalışır ve her sekme kiracının tutanağı nasıl alacağını gösterir.
 
-**Teslim tutanağı.** Zamanı ve yeri, kilometreyi, yakıt ya da şarj düzeyini, aracın üzerinde önceden bulunan hasar ve arızaları, ekipman kontrolünü (işaretsiz bir öğe eksik olarak kaydedilir), sürücüleri (ad ve ehliyetin görülüp görülmediği ve araca uygun olup olmadığı; ehliyet numaraları kaydedilmez), personeli ve bir notu girin. Tek bir eylem önce kiracıya sözleşme nüshasını, sonra tutanağı verir. Rezervasyonun kabul kaydı yoksa devam etmek için bir gerekçe yazarsınız ve gerekçe tutanağa işlenir. Tutanağı düzenlerken rezervasyon durumunu devam ediyor olarak da ayarlayabilirsiniz.
+**Teslim tutanağı.** Zamanı ve yeri, kilometreyi, yakıt ya da şarj düzeyini, aracın üzerinde önceden bulunan hasar ve arızaları, ekipman kontrolünü (işaretsiz bir öğe eksik olarak kaydedilir), sürücüleri (ad ve ehliyetin görülüp görülmediği ve araca uygun olup olmadığı; ehliyet numaraları kaydedilmez), personeli ve bir notu girin. Tek bir eylem önce kiracıya sözleşme nüshasını, sonra tutanağı verir. Rezervasyonun kabul kaydı yoksa devam etmek için bir gerekçe yazarsınız ve gerekçe tutanağa işlenir. Tutanağı düzenlerken rezervasyon durumunu devam ediyor olarak da ayarlayabilirsiniz. Hasar ve arıza notları çok satırlıdır: satır sonları tutanakta ve basılı nüshada korunur ("Araçta nerede" tek satır kalır).
 
 **İade tutanağı.** Teslimdeki değerleri iadedeki değerlerin yanında gösterir. Teslimdeki hasar "teslimde" olarak gelir, yeni hasar eklenir. **Temassız iade (kiracı aracı bırakıp gitti)**, kiracının aracı ne zaman bıraktığını kaydeder; tutanak e-postayla gönderilmiyorsa kutu sizi uyarır. Araçta bulunan eşyaları kaydedebilir ve rezervasyonu tamamlandı olarak ayarlayabilirsiniz. İade tutanağı, kiracının aldığı bir teslim tutanağı ister; yoksa bir gerekçe yazarsınız ve gerekçe tutanağa işlenir.
 
@@ -130,5 +130,6 @@ Bir rezervasyonun kişisel verileri silinmişse kutularında düğme yoktur ve "
 ### Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
+| 15.12.2026 | 6.6.2 | Teslim ve iade tutanaklarındaki hasar ve arıza notları çok satırlıdır. |
 | 15.12.2026 | 6.6.1 | Sözleşmenin yazdırma sayfası hiçbir şey kaydetmez ve kaldırılmış saklama kilidini geri getirmez; **Kaydet ve yazdır** değişiklik listesini kaydeder; basılı nüsha yalnızca güncel değişiklikleriyle onaylanır; çöpteki rezervasyona belge ya da teslim kaydı düzenlenmez; yakıt kısayolları dar ekranda birlikte alt satıra iner. |
 | 14.12.2026 | 6.6.0 / Pro 6.8.0 | Sayfa oluşturuldu: belgeler kutusu, teslim ve iade tutanakları, bayi araçları, saklama kilidi. |

@@ -21,7 +21,7 @@ This page explains how MHM Rentiva's "Additional Services" (Add-ons) settings ar
 
 The class integrates with `SettingsCore` and `SettingsHelper` using a modular structure:
 - **Namespace:** `MHMRentiva\Admin\Settings\Groups`
-- **Methods:** Registration (`register`), default value definition (`get_default_settings`), and access (`require_confirmation`) are all handled through static methods.
+- **Methods:** Registration (`register`), default value definition (`get_default_settings`), and access (`show_prices_in_calendar`, `get_display_order`) are all handled through static methods.
 
 ---
 
@@ -41,7 +41,7 @@ public static function register(): void {
     );
 
     // Field registration via SettingsHelper
-    SettingsHelper::checkbox_field($page_slug, 'mhmrentiva_addon_require_confirmation', ...);
+    SettingsHelper::checkbox_field($page_slug, 'mhmrentiva_addon_show_prices_in_calendar', ...);
     SettingsHelper::select_field($page_slug, 'mhmrentiva_addon_display_order', ...);
 }
 ```
@@ -52,7 +52,6 @@ public static function register(): void {
 
 | Option Key | UI Type | Default | Description |
 | :--- | :--- | :--- | :--- |
-| `require_confirmation` | **Checkbox** | `0` (False) | Whether manual confirmation is required for add-ons. |
 | `show_prices_in_calendar` | **Checkbox** | `1` (True) | Whether add-on prices are shown in the calendar. |
 | `display_order` | **Select** | `menu_order` | Sorting criterion for add-ons (Title, Price, Date). |
 
@@ -63,8 +62,8 @@ public static function register(): void {
 Developers should use the type-safe accessor methods instead of raw `get_option`:
 
 ```php
-// Check confirmation requirement
-if ( AddonSettings::require_confirmation() ) {
+// Show add-on prices in the calendar?
+if ( AddonSettings::show_prices_in_calendar() ) {
     // Logic
 }
 ```

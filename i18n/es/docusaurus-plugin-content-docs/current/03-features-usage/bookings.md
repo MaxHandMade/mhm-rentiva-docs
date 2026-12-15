@@ -178,6 +178,7 @@ Un enlace de pago restante creado antes de la actualización puede rechazarse en
 
 - Cuando se recalcula el precio de una reserva cuyo importe restante se paga en la entrega, se crea un nuevo enlace de pago y el anterior no se cancela. Un pago por el enlace antiguo se sigue rechazando, pero si un pago ya había empezado y se completa después, ese dinero cuenta en el importe pagado y reembolsable de la reserva.
 - El personal ve un aviso que nombra el pedido («ha llegado un pago por el pedido n.º N, que ya no tiene enlace de pago; compruébalo»). Un pedido pagado así sustituye a un pago registrado a mano, así que revísalo cuando veas el aviso.
+- Mientras ese pedido siga pagado, el dinero que registraste a mano en la reserva ya no se cuenta, y un reembolso hecho en el pedido sustituye a un reembolso registrado a mano. El aviso lo indica.
 - Reembolsar los dos pedidos en WooCommerce registra el total en el registro de reembolso de la reserva.
 - Un enlace antiguo sin pagar y abandonado ya no impide cambiar el vehículo o el vendedor. Un pedido antiguo que espera una transferencia bancaria sí lo impide: cancela ese pedido si la transferencia no va a llegar.
 - En **Mi cuenta**, la cronología de la reserva muestra los pedidos del pago restante como **Importe restante pagado**, también cuando el primero fue el pedido pagado.
@@ -253,6 +254,7 @@ Las listas y los widgets de reservas muestran el número de pedido de WooCommerc
 ### Registro de cambios
 | Fecha | Versión | Nota |
 | :--- | :--- | :--- |
+| 15.12.2026 | 6.6.2 | El aviso de un pago por un enlace de pago restante sustituido indica también que el pedido pagado sustituye al dinero y a los reembolsos registrados a mano. |
 | 15.12.2026 | 6.6.1 | Botones de pago ocultos en reservas canceladas, reembolsadas, de cliente no presentado y en la papelera; registrar el importe restante mantiene el estado de una reserva entregada o completada; **Marcar como pagado** también en reservas que esperan el pago; reembolso parcial mostrado como aviso; el dinero de un enlace de pago restante sustituido se cuenta y se reembolsa; **Importe restante pagado** en la cronología de Mi cuenta. |
 | 14.12.2026 | 6.6.0 | Aviso de revisión de reembolso y lista filtrada, método de pago real en la lista, cuadros Documentos y Entrega y devolución, reservas conservadas omitidas por las acciones en lote de papelera y borrado. |
 | 03.12.2026 | 6.5.2 / Pro 6.7.2 | Cancelar sin reembolso también exige motivo en el servidor; sin Pagar el importe restante antes del anticipo; una reserva pagada se queda con su vendedor (Pro). |

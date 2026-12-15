@@ -74,7 +74,7 @@ When the e-mail test mode is on (see [E-mail configuration](../02-core-configura
 
 The **Handover and return** box has the **Handover** and **Return** tabs. It works without saving the booking again, and each tab shows how the renter will receive the record.
 
-**Handover record.** Enter the time and place, the mileage, the fuel or charge level, damage and faults the vehicle already has, the equipment check (an unticked item is recorded as missing), the drivers (name and whether the licence was seen and fits the vehicle; licence numbers are not recorded), the staff member and a note. One action gives the renter the agreement copy first, then the record. If the booking has no acceptance record, you give a reason to continue and it is written on the record. You can also set the booking status to in progress when you issue it.
+**Handover record.** Enter the time and place, the mileage, the fuel or charge level, damage and faults the vehicle already has, the equipment check (an unticked item is recorded as missing), the drivers (name and whether the licence was seen and fits the vehicle; licence numbers are not recorded), the staff member and a note. One action gives the renter the agreement copy first, then the record. If the booking has no acceptance record, you give a reason to continue and it is written on the record. You can also set the booking status to in progress when you issue it. Damage and fault notes are multi-line: line breaks are kept in the record and on the printed copy ("Where on the vehicle" stays one line).
 
 **Return record.** It shows the values from handover next to the values at return. Damage from handover comes in as "at handover", and new damage is added. A **Contactless return (the renter left the vehicle)** records when the renter left it; if the record is not e-mailed, the box warns you. You can record items found in the vehicle and set the booking to completed. A return record needs a handover record that the renter received; without one, you give a reason and it is written on the record.
 
@@ -130,5 +130,6 @@ When a booking's personal data has been erased, its boxes have no buttons and sa
 ### Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
+| 15.12.2026 | 6.6.2 | Damage and fault notes in the handover and return records are multi-line. |
 | 15.12.2026 | 6.6.1 | The print page of an agreement saves nothing and does not bring back a lifted retention lock; **Save and print** saves the list of changes; a paper copy is confirmed only with its current changes; a booking in the trash gets no document or delivery record; fuel shortcuts wrap together on narrow screens. |
 | 14.12.2026 | 6.6.0 / Pro 6.8.0 | Page created: documents box, handover and return records, vendor vehicles, retention lock. |

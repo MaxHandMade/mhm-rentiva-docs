@@ -76,6 +76,16 @@ Müşterinin sayfası açıkken (ya da sayfanın önbellekteki bir kopyası vark
 - Dönüş, teslim almadan önce ya da aynı anda ise form "Dönüş tarihi teslim alma tarihinden sonra olmalıdır." der ve tarihler düzelene kadar **Rezervasyon yap** düğmesini kilitler.
 - Geçmişte kalmış bir teslim alma saati için müşteri fiyat alamaz, rezervasyon yapamaz: "Teslim alma zamanı geçti. Lütfen daha ileri bir tarih veya saat seçin." Yönetici geriye dönük bir kaydı yine elle girebilir.
 
+### Aracın tuttuğu günler
+Araç seçildikten sonra teslim alma ve dönüş takvimleri araç sayfasındaki takvimin gösterdiğini gösterir. Başka bir rezervasyonun tuttuğu günler ve elle kapattığınız günler kırmızıdır, üstü çizilidir ve seçilemez.
+
+- **Teslim alma:** başka bir kiralamanın başladığı gün seçilemez. Bir kiralamanın bittiği gün ("\<saat> sonrası boş") seçilebilir.
+- **Dönüş:** teslim alma seçildikten sonra aralık, tutulan ilk günü aşamaz. Ondan sonraki boş günler gridir: rezerve değildir, yalnızca bu teslim alma ile erişilemez.
+- Başka bir kiralamanın başladığı gün, dönüş saati takvimin o günü boş gösterdiği saatten geç değilse son dönüş günü olabilir: o kiralamanın başlangıcı, kiralamalar arası tampon tanımladıysanız daha erken.
+- İçinde yalnız kısa bir tutma olan gün (birkaç saatlik, örneğin personelin girdiği bir rezervasyon) o tutmadan önce dönüş ve sonra alış için açık kalır.
+
+Sunucudaki çakışma denetimi değişmedi.
+
 ### Araç doluysa
 Seçilen araç o tarihlerde doluysa form "Seçilen araç müsait değil, ancak benzer araçlar önerebiliriz:" der ve aynı tarihlerde boş araçları listeler; her birinde tarihleri koruyan **Bu aracı seç** düğmesi bulunur.
 
@@ -94,6 +104,7 @@ Güncellemeden sonra sayfa önbelleğinizi bir kez temizleyin. Bkz. [Performans 
 ## Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 |---|---|---|
+| 15.12.2026 | 6.6.2 | Teslim alma ve dönüş takvimleri başka rezervasyonun tuttuğu ve elle kapatılan günleri gösterir. |
 | 02.12.2026 | 6.5.1 | Sözleşme iletisi kutunun altında bir kez görünür ve odağı alır. |
 | 18.11.2026 | 6.4.0 | Kiralama sözleşmesi, tarih denetimleri ve benzer araç önerileri eklendi. |
 | 01.12.2026 | 6.5.0 | Çevrimiçi kalan ödemede kapora seçeneği ifadesi ve kuralları. |

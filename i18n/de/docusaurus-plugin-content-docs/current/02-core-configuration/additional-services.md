@@ -20,7 +20,6 @@ Diese Seite enthält nur **allgemeine Einstellungen**. Um die Zusatzleistungen s
 
 Regeln, die festlegen, wie Kunden ihre Auswahl an Zusatzleistungen verwalten:
 
-- **Bestätigung erforderlich:** Legt fest, ob eine manuelle Genehmigung durch einen Administrator erforderlich ist, bevor die Auswahl einer Zusatzleistung durch einen Kunden (z. B. zusätzlicher Fahrer) bestätigt wird.
 - **Preise im Kalender anzeigen:** Zeigt die Kosten der ausgewählten Zusatzleistungen in Echtzeit im Buchungskalender an.
 - **Anzeigereihenfolge (Sortierreihenfolge):** Legt fest, nach welchen Kriterien die Zusatzleistungen im Buchungsformular sortiert werden:
     - **Menüreihenfolge (Standard):** Die manuelle Reihenfolge, die du festlegst.
@@ -31,12 +30,11 @@ Regeln, die festlegen, wie Kunden ihre Auswahl an Zusatzleistungen verwalten:
 ---
 
 ### 🖼️ BILD: EINSTELLUNGSBEREICH FÜR ZUSATZLEISTUNGEN
-*(Einstellungen > Tab „Einstellungen für Zusatzleistungen“, Bereich für Genehmigungs- und Sortiereinstellungen)*
+*(Einstellungen > Tab „Einstellungen für Zusatzleistungen“, Bereich für Sortiereinstellungen)*
 
 ---
 
 ### Zusammenfassung des Abschnitts
-- Nutze den **Bestätigung erforderlich**, um riskante Zusatzleistungen (z. B. Spezialausrüstung) unter Kontrolle zu behalten.
 - Nutze die **Sortieroptionen**, um deine meistverkauften oder profitabelsten Leistungen hervorzuheben.
 - Nutze die Integration des **visuellen Kalenders**, um Kunden sofortiges Preis-Feedback zu geben.
 

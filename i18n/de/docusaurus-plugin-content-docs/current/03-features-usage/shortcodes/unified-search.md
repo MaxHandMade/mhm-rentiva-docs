@@ -76,6 +76,10 @@ Der Wert `mhmrentiva_fields_required` kann unter **MHM Rentiva > Einstellungen**
 - **Intelligentes Caching:** Datenbankabfragen werden vom System optimiert und zwischengespeichert.
 - **Bedingtes Laden:** Statische Assets werden nur auf Seiten eingebunden, auf denen das Modul verwendet wird.
 
+## Abholorte
+
+Die Liste der Abholorte ist nach der Stadt des jeweiligen Orts gruppiert. Orte ohne Stadt stehen unter **Andere**. Bleibt dadurch nur eine Gruppe, bleibt die Liste flach.
+
 ## Nicht buchbare Termine
 
 Wählt ein Besucher ein Rückgabedatum vor der Abholung oder eine bereits vergangene Abholzeit, erklärt die Ergebnisseite das Problem und bietet **Termine ändern** an, statt zu melden, dass keine Fahrzeuge verfügbar sind.
@@ -91,6 +95,7 @@ Wählt ein Besucher ein Rückgabedatum vor der Abholung oder eine bereits vergan
 ## Änderungsprotokoll
 | Datum | Version | Hinweis |
 |---|---|---|
+| 15.12.2026 | 6.6.2 | Abholorte sind nach Stadt gruppiert. |
 | 02.12.2026 | 6.5.1 | Die Suchleiste startet mit den Standard-Miettagen. |
 | 18.11.2026 | 6.4.0 | Hinweis zu nicht buchbaren Terminen hinzugefügt. |
 | 11.10.2026 | 6.2.0 | `filter_categories` und `layout` entfernt: 6.2.0 liest sie nicht mehr aus. Verwende `search_layout="vertical"` statt `layout`. |

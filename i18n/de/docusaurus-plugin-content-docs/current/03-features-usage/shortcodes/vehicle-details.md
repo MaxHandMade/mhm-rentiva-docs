@@ -65,6 +65,7 @@ Folgende Parameter stehen im Shortcode zur Verfügung:
 - **Galerie:** Die Fotos liegen in einem Raster aus zwei Reihen. Bei fünf oder mehr Fotos ist das erste groß und vier kleine liegen daneben; sind es mehr als fünf, zeigt das letzte Quadrat „Alle Fotos (N)“. Bei einem bis vier Fotos behält das Raster dieselben zwei Reihen bei (ein Foto füllt die Breite; vier ergeben ein großes Foto, zwei Quadrate daneben und ein breites Foto darunter), sodass die Buchungsbox nicht nach unten verschoben wird. Ein Klick öffnet die Vollbildansicht. Auf dem Smartphone scrollen die Fotos seitlich, mit einem Zähler wie „1 / 4“.
 - **Browsertitel:** Der Browser-Tab, ein Suchergebnis und ein geteilter Link zeigen den Namen des Fahrzeugs gefolgt vom Namen der Website. Wenn die Adresse kein Fahrzeug nennt, behält die Seite ihren eigenen Titel, und ein SEO-Plugin, das den Titel selbst festlegt, behält die Kontrolle darüber.
 - **Belegte Daten:** Wird die Seite mit bereits gebuchten Daten geöffnet (zum Beispiel aus einer Suche), zeigt die Buchungskarte den Tagespreis statt eines Gesamtbetrags oder einer Anzahlung und schlägt unter „Alternative Fahrzeuge“ bis zu zwei ähnliche Fahrzeuge vor, die an diesen Daten frei sind. Jedes hat einen Button **Dieses Fahrzeug auswählen**, der die Seite dieses Fahrzeugs mit denselben Daten öffnet. Wenn der Kunde die Daten ändert, werden Verfügbarkeit und Preis sofort aktualisiert.
+- **Belegte Tage in den Kalendern:** Die Kalender für Abholung und Rückgabe der Karte markieren Tage, die eine andere Buchung belegt, und von Hand gesperrte Tage wie das [Buchungsformular](./booking-form.md): rot, durchgestrichen, nicht wählbar; der Rückgabezeitraum darf einen belegten Tag nicht überschreiten; der Tag, an dem eine andere Miete beginnt, ist der letzte mögliche Rückgabetag, bis zum Beginn dieser Miete; ein Tag mit nur einer kurzen Belegung bleibt davor und danach offen.
 - **Miettage:** Die Buchungskarte folgt wie die Suchleiste den **Standard-Miettagen** aus den Buchungseinstellungen (nie unter der Mindestmietdauer).
 - **Vergangene oder ungültige Daten:** Eine bereits verstrichene Abholzeit oder eine Rückgabe vor der Abholung wird nicht berechnet; die Karte zeigt den Grund an („Die Abholzeit ist bereits verstrichen. Bitte wähle ein späteres Datum oder eine spätere Uhrzeit.“ / „Das Rückgabedatum muss nach dem Abholdatum liegen.“).
 - **Smartphone:** Die Verfügbarkeitslegende (Ausgewählt, Teilweise verfügbar, Gebucht, Geschlossen) wird in eine zweite Zeile umbrochen, statt überzulaufen.
@@ -83,6 +84,7 @@ Folgende Parameter stehen im Shortcode zur Verfügung:
 ## Änderungsprotokoll
 | Datum | Version | Hinweis |
 |---|---|---|
+| 15.12.2026 | 6.6.2 | Die Kalender der Karte markieren Tage, die eine andere Buchung belegt, und von Hand gesperrte Tage. |
 | 02.12.2026 | 6.5.1 | Die Buchungskarte folgt den Standard-Miettagen. |
 | 01.12.2026 | 6.5.0 / Pro 6.7.0 | Galerie mit einem bis vier Fotos, Fahrzeugname im Browsertitel, „Frage zu diesem Fahrzeug stellen“ unter der Buchungsbox. |
 | 18.11.2026 | 6.4.0 | Vorschläge bei belegten Daten, Datumsmeldungen, Zahlenformat und mehrsprachige Verfügbarkeitsmeldung. |

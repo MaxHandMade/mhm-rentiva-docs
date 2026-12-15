@@ -21,7 +21,7 @@ Diese Seite erklärt, wie die Einstellungen für die „Zusatzleistungen“ (Add
 
 Die Klasse ist über eine modulare Struktur mit `SettingsCore` und `SettingsHelper` integriert:
 - **Namespace:** `MHMRentiva\Admin\Settings\Groups`
-- **Methoden:** Registrierung (`register`), Festlegung der Standardwerte (`get_default_settings`) und Zugriff (`require_confirmation`) erfolgen jeweils über statische Methoden.
+- **Methoden:** Registrierung (`register`), Festlegung der Standardwerte (`get_default_settings`) und Zugriff (`show_prices_in_calendar`, `get_display_order`) erfolgen jeweils über statische Methoden.
 
 ---
 
@@ -41,7 +41,7 @@ public static function register(): void {
     );
 
     // Field registration via SettingsHelper
-    SettingsHelper::checkbox_field($page_slug, 'mhmrentiva_addon_require_confirmation', ...);
+    SettingsHelper::checkbox_field($page_slug, 'mhmrentiva_addon_show_prices_in_calendar', ...);
     SettingsHelper::select_field($page_slug, 'mhmrentiva_addon_display_order', ...);
 }
 ```
@@ -52,7 +52,6 @@ public static function register(): void {
 
 | Optionsschlüssel | UI-Typ | Standard | Beschreibung |
 | :--- | :--- | :--- | :--- |
-| `require_confirmation` | **Checkbox** | `0` (False) | Legt fest, ob für Zusatzleistungen eine manuelle Bestätigung erforderlich ist. |
 | `show_prices_in_calendar` | **Checkbox** | `1` (True) | Legt fest, ob die Preise der Zusatzleistungen im Kalender angezeigt werden. |
 | `display_order` | **Auswählen** | `menu_order` | Sortierkriterium für Zusatzleistungen (Titel, Preis, Datum). |
 
@@ -63,8 +62,8 @@ public static function register(): void {
 Entwickler sollten statt des direkten `get_option` die typsicheren Accessor-Methoden verwenden:
 
 ```php
-// Check confirmation requirement
-if ( AddonSettings::require_confirmation() ) {
+// Preise der Zusatzleistungen im Kalender anzeigen?
+if ( AddonSettings::show_prices_in_calendar() ) {
     // Logic
 }
 ```

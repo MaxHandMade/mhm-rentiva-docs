@@ -20,7 +20,6 @@ Bu sayfa sadece **genel ayarları** içerir. Ek hizmetlerin kendisini (isim, fiy
 
 Müşterilerin ek hizmet seçimlerini nasıl yöneteceğinizi belirleyen kurallar:
 
-- **Onay İste:** Müşteriler bir ek hizmet (örn: ek şoför) seçtiğinde, bu seçimin kesinleşmesi için yöneticinin manuel onayı gerekip gerekmediğini belirler.
 - **Takvimde Fiyatları Göster:** Rezervasyon takvimi üzerinde, seçilen ek hizmetlerin bedellerinin canlı olarak gösterilmesini sağlar.
 - **Siparişi Görüntüle (Görünüm Sırası):** Ek hizmetlerin rezervasyon formunda hangi kriterle sıralanacağını belirler:
     - **Menü Siparişi (Varsayılan):** Sizin belirlediğiniz manuel sıra.
@@ -31,12 +30,11 @@ Müşterilerin ek hizmet seçimlerini nasıl yöneteceğinizi belirleyen kuralla
 ---
 
 ### 🖼️ GÖRSEL: EK HİZMET AYARLARI PANELİ
-*(Ayarlar > Ek Hizmet Ayarları sekmesi, onay ve sıralama tercihleri alanı)*
+*(Ayarlar > Ek Hizmet Ayarları sekmesi, sıralama tercihleri alanı)*
 
 ---
 
 ### Bölüm Özeti
-- **Onay İste** ile riskli ek hizmetleri (örn: özel ekipmanlar) denetim altında tutun.
 - **Sıralama Seçenekleri** ile en çok satılan veya en karlı hizmetlerinizi ön plana çıkarın.
 - **Görsel Takvim** entegrasyonu ile müşteriye anlık fiyat geri bildirimi sağlayın.
 

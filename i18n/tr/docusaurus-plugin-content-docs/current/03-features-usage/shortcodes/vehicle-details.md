@@ -65,6 +65,7 @@ Aşağıdaki parametreler kısa kod içerisinde kullanılabilir:
 - **Galeri:** fotoğraflar iki satırlık bir ızgarada durur. Beş ya da daha çok fotoğrafta ilki büyüktür, yanında dört küçük fotoğraf yer alır; beşten fazla fotoğraf varsa son kare "Tüm fotoğraflar (N)" yazar. Bir ila dört fotoğrafta ızgara aynı iki satırı korur (tek fotoğraf genişliği doldurur; dört fotoğrafta büyük bir fotoğraf, yanında iki kare ve altında geniş bir fotoğraf olur); böylece rezervasyon kutusu aşağı itilmez. Tıklayınca tam ekran görüntüleyici açılır. Telefonda fotoğraflar "1 / 4" gibi bir sayaçla yana kayar.
 - **Tarayıcı başlığı:** tarayıcı sekmesi, arama sonucu ve paylaşılan bağlantı aracın adını, ardından site adını gösterir. Adres bir araç belirtmiyorsa sayfa kendi başlığını korur; başlığı kendisi belirleyen bir SEO eklentisi bu başlığı yönetmeye devam eder.
 - **Dolu tarihler:** sayfa, zaten rezerve edilmiş tarihlerle açılırsa (örneğin bir aramadan) rezervasyon kartı toplam ya da kapora yerine günlük fiyatı gösterir ve "Alternatif araçlar" başlığı altında o tarihlerde boş, en fazla iki benzer araç önerir. Her birinde, aynı tarihlerle o aracın sayfasını açan **Bu aracı seç** düğmesi vardır. Müşteri tarihleri değiştirince müsaitlik ve fiyat hemen yenilenir.
+- **Takvimlerde tutulan günler:** kartın teslim alma ve dönüş takvimleri, başka bir rezervasyonun tuttuğu ve elle kapatılan günleri [rezervasyon formu](./booking-form.md) gibi işaretler: kırmızı, üstü çizili, seçilemez; dönüş aralığı tutulan günü aşamaz; başka bir kiralamanın başladığı gün, o kiralamanın başlangıç saatine kadar son dönüş günüdür; yalnız kısa bir tutma olan gün tutmadan önce ve sonra açık kalır.
 - **Kiralama günü:** rezervasyon kartı, arama çubuğu gibi rezervasyon ayarlarındaki **Varsayılan kiralama günleri** değerini izler (en az kiralama süresinin altına inmez).
 - **Geçmiş ya da geçersiz tarihler:** geçmişte kalmış teslim alma saati ya da teslimden önceki dönüş fiyatlanmaz; kart nedenini söyler ("Teslim alma zamanı geçti. Lütfen daha ileri bir tarih veya saat seçin." / "Dönüş tarihi teslim alma tarihinden sonra olmalıdır.").
 - **Telefon:** müsaitlik açıklaması (Seçili, Kısmen müsait, Rezerve, Kapalı) taşmaz, ikinci satıra geçer.
@@ -83,6 +84,7 @@ Aşağıdaki parametreler kısa kod içerisinde kullanılabilir:
 ## Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 |---|---|---|
+| 15.12.2026 | 6.6.2 | Kartın takvimleri başka rezervasyonun tuttuğu ve elle kapatılan günleri işaretler. |
 | 02.12.2026 | 6.5.1 | Rezervasyon kartı Varsayılan kiralama günlerini izler. |
 | 01.12.2026 | 6.5.0 / Pro 6.7.0 | Bir ila dört fotoğraflı galeri, tarayıcı başlığında aracın adı, rezervasyon kutusunun altında "Bu araç hakkında soru sor". |
 | 18.11.2026 | 6.4.0 | Dolu tarih önerileri, tarih mesajları, sayı biçimi ve çok dilli müsaitlik mesajı. |

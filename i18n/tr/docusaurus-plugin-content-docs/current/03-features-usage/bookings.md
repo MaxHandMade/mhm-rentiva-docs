@@ -178,6 +178,7 @@ Yükseltmeden önce oluşturulmuş bir kalan ödeme bağlantısı, vergi ya da k
 
 - Kalan tutarı teslimde tahsil edilen bir rezervasyon yeniden fiyatlandığında yeni bir ödeme bağlantısı oluşur, eskisi iptal edilmez. Eski bağlantıdan yapılan ödeme yine reddedilir; ancak daha önce başlamış bir ödeme sonradan tamamlanırsa, o para rezervasyonun ödenen ve iade edilebilir tutarına girer.
 - Personel, siparişi adıyla anan bir uyarı görür ("artık ödeme bağlantısı olmayan #N numaralı sipariş üzerinden bir ödeme geldi; lütfen kontrol edin"). Böyle ödenmiş bir sipariş elle kaydettiğiniz ödemenin yerine geçer; uyarıyı görünce kontrol edin.
+- O sipariş ödenmiş kaldığı sürece rezervasyona elle kaydettiğiniz para artık sayılmaz ve siparişte yapılan iade, elle kaydedilmiş iadenin yerine geçer. Uyarı bunu da söyler.
 - WooCommerce'te iki siparişi de iade etmek toplamı rezervasyonun iade kaydına yazar.
 - Ödenmemiş, terk edilmiş eski bağlantı artık araç ya da bayi değişikliğini engellemez. Havale bekleyen eski sipariş ise yine engeller: havale gelmeyecekse o siparişi iptal edin.
 - **Hesabım**'da rezervasyon zaman çizelgesi, ilk sipariş ödenmiş olsa bile kalan ödeme siparişlerini **Kalan ödendi** olarak gösterir.
@@ -252,6 +253,7 @@ Rezervasyon listeleri ve widget'lar, WooCommerce entegrasyonu etkinse WooCommerc
 ### Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
+| 15.12.2026 | 6.6.2 | Değiştirilen kalan ödeme bağlantısından gelen ödemenin uyarısı, elle kaydedilen para ve iadenin ödenmiş siparişle değiştiğini de söyler. |
 | 15.12.2026 | 6.6.1 | Ödeme düğmeleri iptal edilmiş, iade edilmiş, gelmedi ve çöpteki rezervasyonda gizlenir; kalan tutarı işlemek teslim edilmiş ya da tamamlanmış rezervasyonun durumunu değiştirmez; **Ödeme alındı olarak işaretle** ödeme bekleyen rezervasyonda da görünür; kısmi iade uyarı olarak gösterilir; değiştirilen kalan ödeme bağlantısından gelen para sayılır ve iade edilir; Hesabım zaman çizelgesinde **Kalan ödendi**. |
 | 14.12.2026 | 6.6.0 | İade incelemesi uyarısı ve filtrelenmiş liste, listede gerçek ödeme yöntemi, Belgeler ile Teslim ve iade kutuları, toplu çöpe taşıma ve silmede atlanan tutulan rezervasyonlar. |
 | 03.12.2026 | 6.5.2 / Pro 6.7.2 | İadesiz iptal sunucuda da neden ister; kapora alınmadan Kalan tutarı öde yok; ödenmiş rezervasyon bayisinde kalır (Pro). |

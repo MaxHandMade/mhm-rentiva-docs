@@ -76,6 +76,10 @@ The `mhmrentiva_fields_required` value can be changed via **MHM Rentiva > Settin
 - **Smart Caching:** Database queries are optimized and cached by the system.
 - **Conditional Loading:** Static assets are only enqueued on pages where the module is used.
 
+## Pickup locations
+
+The pickup location list is grouped under each location's city. Locations without a city go under **Other**. If that leaves a single group, the list stays flat.
+
 ## Dates that cannot be booked
 
 If a visitor picks a return date before the pickup, or a pickup time that has already passed, the results page explains the problem and offers **Change dates** instead of saying no vehicles are available.
@@ -91,6 +95,7 @@ If a visitor picks a return date before the pickup, or a pickup time that has al
 ## Changelog
 | Date | Version | Note |
 |---|---|---|
+| 15.12.2026 | 6.6.2 | Pickup locations are grouped by city. |
 | 02.12.2026 | 6.5.1 | The search bar opens on Default Rental Days. |
 | 18.11.2026 | 6.4.0 | Note on unbookable dates added. |
 | 11.10.2026 | 6.2.0 | `filter_categories` and `layout` removed: 6.2.0 no longer reads them. Use `search_layout="vertical"` instead of `layout`. |

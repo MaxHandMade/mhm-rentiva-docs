@@ -76,6 +76,10 @@ Arama formundaki alanların zorunluluk davranışı sekmeye göre farklılık g�
 - **Akıllı Önbellek:** Veritabanı sorguları sistem tarafından optimize edilerek önbelleğe alınır.
 - **Koşullu Yükleme:** Statik dosyalar sadece modülün kullanıldığı sayfalarda yüklenir.
 
+## Teslim alma yerleri
+
+Teslim alma yeri listesi, her yerin şehrine göre gruplanır. Şehri olmayan yerler **Diğer** altında yer alır. Tek grup kalırsa liste düz kalır.
+
 ## Rezerve edilemeyen tarihler
 
 Ziyaretçi teslimden önce bir dönüş tarihi ya da geçmişte kalmış bir teslim alma saati seçerse sonuç sayfası "müsait araç yok" demek yerine sorunu açıklar ve **Tarihleri değiştir** bağlantısı sunar.
@@ -91,6 +95,7 @@ Ziyaretçi teslimden önce bir dönüş tarihi ya da geçmişte kalmış bir tes
 ## Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 |---|---|---|
+| 15.12.2026 | 6.6.2 | Teslim alma yerleri şehre göre gruplanır. |
 | 02.12.2026 | 6.5.1 | Arama çubuğu Varsayılan kiralama günleri ile açılır. |
 | 18.11.2026 | 6.4.0 | Rezerve edilemeyen tarihler notu eklendi. |
 | 11.10.2026 | 6.2.0 | `filter_categories` ve `layout` kaldırıldı: 6.2.0 bunları artık okumuyor. `layout` yerine `search_layout="vertical"` kullanın. |

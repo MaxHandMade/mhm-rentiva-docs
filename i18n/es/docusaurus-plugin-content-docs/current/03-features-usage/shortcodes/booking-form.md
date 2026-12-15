@@ -76,6 +76,16 @@ Si editas el texto mientras un cliente ya tiene la página abierta (o una copia 
 - Si la devolución es anterior (o igual) a la recogida, el formulario indica "La fecha de devolución debe ser posterior a la fecha de recogida." y mantiene bloqueado **Realizar reserva** hasta que se corrijan las fechas.
 - Un cliente no puede obtener precio ni reservar con una hora de recogida que ya ha pasado: "La hora de recogida ya ha pasado. Elige una fecha u hora posterior." Un administrador sigue pudiendo introducir manualmente una reserva pasada.
 
+### Días que retiene el vehículo
+Una vez elegido el vehículo, los calendarios de recogida y devolución muestran lo mismo que el calendario de la página del vehículo. Los días retenidos por otra reserva y los días que cerraste a mano aparecen en rojo, tachados y no se pueden seleccionar.
+
+- **Recogida:** el día en que empieza otro alquiler no se puede seleccionar. El día en que termina un alquiler («libre desde las \<hora>») sí.
+- **Devolución:** una vez elegida la recogida, el intervalo no puede cruzar el primer día retenido. Los días libres más allá son grises: no están reservados, solo fuera de alcance con esta recogida.
+- El día en que empieza otro alquiler puede ser el último día de devolución si la hora de devolución no es posterior a la hora hasta la que el calendario muestra ese día como libre: el inicio de ese alquiler, o antes si definiste un margen entre alquileres.
+- Un día con solo una retención corta en su interior (unas horas, por ejemplo una reserva introducida por el personal) sigue abierto para una devolución antes de esa retención y una recogida después de ella.
+
+La comprobación de conflictos del servidor no cambia.
+
 ### Cuando el vehículo está ocupado
 Si el vehículo elegido está reservado para esas fechas, el formulario indica "El vehículo seleccionado no está disponible, pero podemos sugerirte vehículos similares:" y muestra los vehículos libres para las mismas fechas, cada uno con un botón **Seleccionar este vehículo** que conserva las fechas.
 
@@ -94,6 +104,7 @@ Vacía la caché de página una vez después de actualizar. Consulta [Rendimient
 ## Registro de cambios
 | Fecha | Versión | Nota |
 |---|---|---|
+| 15.12.2026 | 6.6.2 | Los calendarios de recogida y devolución muestran los días retenidos por otra reserva y los cerrados a mano. |
 | 02.12.2026 | 6.5.1 | El mensaje del contrato aparece una vez bajo el cuadro y recibe el foco. |
 | 18.11.2026 | 6.4.0 | Se documentan el contrato de alquiler, las comprobaciones de fechas y las sugerencias de vehículos similares. |
 | 01.12.2026 | 6.5.0 | Texto y reglas de la opción de anticipo con pago restante en línea. |
