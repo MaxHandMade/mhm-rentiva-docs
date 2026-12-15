@@ -21,7 +21,7 @@ Esta página explica cómo se configuran en el panel de administración los ajus
 
 La clase se integra con `SettingsCore` y `SettingsHelper` mediante una estructura modular:
 - **Espacio de nombres:** `MHMRentiva\Admin\Settings\Groups`
-- **Métodos:** el registro (`register`), la definición de valores predeterminados (`get_default_settings`) y el acceso (`require_confirmation`) se gestionan mediante métodos estáticos.
+- **Métodos:** el registro (`register`), la definición de valores predeterminados (`get_default_settings`) y el acceso (`show_prices_in_calendar`, `get_display_order`) se gestionan mediante métodos estáticos.
 
 ---
 
@@ -41,7 +41,7 @@ public static function register(): void {
     );
 
     // Field registration via SettingsHelper
-    SettingsHelper::checkbox_field($page_slug, 'mhmrentiva_addon_require_confirmation', ...);
+    SettingsHelper::checkbox_field($page_slug, 'mhmrentiva_addon_show_prices_in_calendar', ...);
     SettingsHelper::select_field($page_slug, 'mhmrentiva_addon_display_order', ...);
 }
 ```
@@ -52,7 +52,6 @@ public static function register(): void {
 
 | Clave de opción | Tipo de UI | Predeterminado | Descripción |
 | :--- | :--- | :--- | :--- |
-| `require_confirmation` | **Casilla de verificación** | `0` (False) | Si se requiere confirmación manual para los servicios adicionales. |
 | `show_prices_in_calendar` | **Casilla de verificación** | `1` (True) | Si los precios de los servicios adicionales se muestran en el calendario. |
 | `display_order` | **Seleccionar** | `menu_order` | Criterio de ordenación de los servicios adicionales (título, precio, fecha). |
 
@@ -63,8 +62,8 @@ public static function register(): void {
 Los desarrolladores deben usar los métodos de acceso con seguridad de tipos en lugar de `get_option` directamente:
 
 ```php
-// Check confirmation requirement
-if ( AddonSettings::require_confirmation() ) {
+// ¿Mostrar los precios de los servicios adicionales en el calendario?
+if ( AddonSettings::show_prices_in_calendar() ) {
     // Logic
 }
 ```

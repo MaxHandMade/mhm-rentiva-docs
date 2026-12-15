@@ -21,7 +21,7 @@ Bu sayfa, MHM Rentiva "Ek Hizmetler" (Addons) ayarlarının yönetim panelinde n
 
 Sınıf, modular bir yapı kullanarak `SettingsCore` ve `SettingsHelper` bileşenleriyle entegre çalışır:
 - **Namespace:** `MHMRentiva\Admin\Settings\Groups`
-- **Methodlar:** Statik metodlar üzerinden kayıt (`register`), varsayılan değer tanımlama (`get_default_settings`) ve erişim (`require_confirmation`) sağlar.
+- **Methodlar:** Statik metodlar üzerinden kayıt (`register`), varsayılan değer tanımlama (`get_default_settings`) ve erişim (`show_prices_in_calendar`, `get_display_order`) sağlar.
 
 ---
 
@@ -41,7 +41,7 @@ public static function register(): void {
     );
 
     // SettingsHelper kullanımı ile alan kaydı
-    SettingsHelper::checkbox_field($page_slug, 'mhmrentiva_addon_require_confirmation', ...);
+    SettingsHelper::checkbox_field($page_slug, 'mhmrentiva_addon_show_prices_in_calendar', ...);
     SettingsHelper::select_field($page_slug, 'mhmrentiva_addon_display_order', ...);
 }
 ```
@@ -52,7 +52,6 @@ public static function register(): void {
 
 | Ayar Anahtarı (Option) | UI Tipi | Varsayılan | Açıklama |
 | :--- | :--- | :--- | :--- |
-| `require_confirmation` | **Checkbox** | `0` (False) | Ek hizmetler için manuel onay gerekip gerekmediği. |
 | `show_prices_in_calendar` | **Checkbox** | `1` (True) | Takvimde ek hizmet fiyatlarının gösterilip gösterilmeyeceği. |
 | `display_order` | **Select** | `menu_order` | Ek hizmetlerin sıralama kriteri (Başlık, Fiyat, Tarih). |
 
@@ -63,8 +62,8 @@ public static function register(): void {
 Geliştiriciler, ham `get_option` yerine tip güvenli (type-safe) accessor metodlarını kullanmalıdır:
 
 ```php
-// Onay gereksinimi kontrolü
-if ( AddonSettings::require_confirmation() ) {
+// Ek hizmet fiyatları takvimde gösterilsin mi?
+if ( AddonSettings::show_prices_in_calendar() ) {
     // Mantık
 }
 ```

@@ -20,7 +20,6 @@ Esta página contiene solo **ajustes generales**. Para crear y editar los propio
 
 Reglas que determinan cómo gestionan los clientes sus selecciones de servicios adicionales:
 
-- **Exigir confirmación:** determina si se necesita la aprobación manual de un administrador antes de confirmar la selección de un servicio adicional por parte de un cliente (p. ej., conductor adicional).
 - **Mostrar precios en el calendario:** muestra en tiempo real el coste de los servicios adicionales seleccionados en el calendario de reservas.
 - **Orden de visualización (Sort Order):** determina el criterio con el que se ordenan los servicios adicionales en el formulario de reserva:
     - **Orden del menú (predeterminado):** el orden manual que tú definas.
@@ -31,12 +30,11 @@ Reglas que determinan cómo gestionan los clientes sus selecciones de servicios 
 ---
 
 ### 🖼️ IMAGEN: PANEL DE AJUSTES DE SERVICIOS ADICIONALES
-*(Pestaña Ajustes > Ajustes de servicios adicionales, zona de preferencias de aprobación y orden)*
+*(Pestaña Ajustes > Ajustes de servicios adicionales, zona de preferencias de orden)*
 
 ---
 
 ### Resumen de la sección
-- Usa el **Exigir confirmación** para mantener en revisión los servicios adicionales de riesgo (p. ej., equipamiento especializado).
 - Usa las **opciones de ordenación** para destacar tus servicios más vendidos o más rentables.
 - Usa la integración con el **calendario visual** para ofrecer a los clientes información de precios al instante.
 
