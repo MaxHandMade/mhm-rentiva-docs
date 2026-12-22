@@ -4,10 +4,33 @@
         <title>MHM Rentiva Documentation Blog</title>
         <link>https://MaxHandMade.github.io/mhm-rentiva-docs/de/blog</link>
         <description>MHM Rentiva Documentation Blog</description>
-        <lastBuildDate>Tue, 15 Dec 2026 13:00:00 GMT</lastBuildDate>
+        <lastBuildDate>Tue, 22 Dec 2026 13:00:00 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>de</language>
+        <item>
+            <title><![CDATA[MHM Rentiva 6.6.3 — „Aktualisieren“ speichert Buchungen ohne Vertragskopie wieder]]></title>
+            <link>https://MaxHandMade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.6.3-release</link>
+            <guid>https://MaxHandMade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.6.3-release</guid>
+            <pubDate>Tue, 22 Dec 2026 13:00:00 GMT</pubDate>
+            <description><![CDATA[6.6.3 behebt einen Fehler an einer Schaltfläche Pro 6.8.1 funktioniert mit dieser Version.]]></description>
+            <content:encoded><![CDATA[<p>6.6.3 behebt einen Fehler an einer Schaltfläche: <strong>Aktualisieren</strong> auf der Buchungsseite speicherte eine Buchung ohne Vertragskopie nicht. Wenn du 6.6.0, 6.6.1 oder 6.6.2 nutzt, installiere diese Version. Nichts zu konfigurieren, und <strong>beim Update läuft kein Datenbankschritt</strong>. <strong>Du nutzt MHM Rentiva Pro?</strong> Ein Pro-Update ist nicht nötig: Pro 6.8.1 funktioniert mit dieser Version.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="was-nicht-funktionierte">Was nicht funktionierte<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.6.3-release#was-nicht-funktionierte" class="hash-link" aria-label="Direkter Link zur Was nicht funktionierte" title="Direkter Link zur Was nicht funktionierte" translate="no">​</a></h2>
+<p>Seit 6.6.0 speicherte <strong>Aktualisieren</strong> eine Buchung ohne Vertragskopie nicht, zum Beispiel eine vom Personal erfasste. Der Browser verlangte die Begründungsfelder der Box <strong>Übergabe und Rückgabe</strong>, obwohl sie nur beim Ausstellen eines Protokolls nötig sind. War das sichtbare Feld ausgefüllt, stoppte das andere im verborgenen Reiter <strong>Rückgabe</strong> das Speichern ohne Meldung.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="was-sich-geändert-hat">Was sich geändert hat<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.6.3-release#was-sich-ge%C3%A4ndert-hat" class="hash-link" aria-label="Direkter Link zur Was sich geändert hat" title="Direkter Link zur Was sich geändert hat" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Aktualisieren speichert die Buchung.</strong> Die Felder der Box <strong>Übergabe und Rückgabe</strong> sind daran nicht mehr beteiligt.</li>
+<li class=""><strong>Protokolle verlangen die Begründung weiterhin.</strong> Wer ein Übergabe- oder Rückgabeprotokoll ohne die fehlende Kopie ausstellt, muss einen Grund angeben.</li>
+<li class=""><strong>Die Eingabetaste verwirft nichts mehr.</strong> Wer in einem Feld der Box die Eingabetaste drückte, speicherte die Buchung und verlor das in der Box Eingegebene. Das passiert nicht mehr.</li>
+</ul>
+<p>Fehlt eine Änderung, die du seit 6.6.0 an einer solchen Buchung vorgenommen hast, gib sie nach dem Update erneut ein: Sie wurde nie gespeichert.</p>
+<p>Siehe <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/de/docs/features-usage/rental-documents">Mietdokumente</a> und <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/de/docs/features-usage/bookings">Buchungen</a>.</p>
+<hr>
+<p><strong>Wo du es bekommst.</strong> MHM Rentiva gibt es auf <a href="https://wordpress.org/plugins/mhm-rentiva/" target="_blank" rel="noopener noreferrer" class="">WordPress.org</a> und auf GitHub als <a href="https://github.com/MaxHandMade/mhm-rentiva/releases/tag/v6.6.3" target="_blank" rel="noopener noreferrer" class=""><code>v6.6.3</code></a>. WordPress bietet es als gewöhnliches Update an. Das vorherige Update steht in den <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.6.2-release">Versionshinweisen zu 6.6.2</a>; die vollständige Liste der Änderungen steht im Änderungsprotokoll des Plugins.</p>]]></content:encoded>
+            <category>release</category>
+            <category>rentiva</category>
+            <category>bookings</category>
+        </item>
         <item>
             <title><![CDATA[MHM Rentiva 6.6.2 — Belegte Tage in den Datumsfeldern von Buchungsformular und Fahrzeugseite, nach Stadt gruppierte Abholorte und mehrzeilige Schadensnotizen]]></title>
             <link>https://MaxHandMade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.6.2-release</link>
@@ -946,46 +969,6 @@
             <category>blocks</category>
             <category>security</category>
             <category>admin</category>
-        </item>
-        <item>
-            <title><![CDATA[MHM Rentiva Pro 6.2.0 — ein eigener Bereich für Anbieter, eine Währung im Hauptbuch und Erstattungen, die die Provision exakt zurückbuchen]]></title>
-            <link>https://MaxHandMade.github.io/mhm-rentiva-docs/de/blog/rentiva-pro-v6.2.0-release</link>
-            <guid>https://MaxHandMade.github.io/mhm-rentiva-docs/de/blog/rentiva-pro-v6.2.0-release</guid>
-            <pubDate>Thu, 17 Sep 2026 06:30:00 GMT</pubDate>
-            <description><![CDATA[Anbieter erhalten einen eigenen Bereich, und das Geld dahinter steht auf einer einheitlichen Grundlage: eine Währung im Hauptbuch und Erstattungen, die genau die gutgeschriebene Provision zurücknehmen. Aktualisiere zuerst MHM Rentiva auf 6.1.5, dann Pro. Findet Pro eine ältere MHM Rentiva-Version, deaktiviert es sich mit einem Hinweis und legt nichts an.]]></description>
-            <content:encoded><![CDATA[<p>Anbieter erhalten einen eigenen Bereich, und das Geld dahinter steht auf einer einheitlichen Grundlage: eine Währung im Hauptbuch und Erstattungen, die genau die gutgeschriebene Provision zurücknehmen. <strong>Aktualisiere zuerst MHM Rentiva auf 6.1.5, dann Pro.</strong> Findet Pro eine ältere MHM Rentiva-Version, deaktiviert es sich mit einem Hinweis und legt nichts an.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="ein-bereich-mit-dem-anbieter-arbeiten-können">Ein Bereich, mit dem Anbieter arbeiten können<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-pro-v6.2.0-release#ein-bereich-mit-dem-anbieter-arbeiten-k%C3%B6nnen" class="hash-link" aria-label="Direkter Link zur Ein Bereich, mit dem Anbieter arbeiten können" title="Direkter Link zur Ein Bereich, mit dem Anbieter arbeiten können" translate="no">​</a></h2>
-<p>Pro legt automatisch eine Seite <strong>Anbieterbereich</strong> unter der Adresse <code>satici-panel</code> an, mit fünf Abschnitten: Übersicht, Meine Inserate, Buchungen, Einnahmen &amp; Auszahlungen und Bewertungen. Der alte Anbieterbereich unter Mein Konto leitet jetzt dauerhaft dorthin weiter.</p>
-<ul>
-<li class="">Unter <strong>Meine Inserate</strong> kann ein Anbieter ein Inserat pausieren, fortsetzen, zurückziehen, verlängern und erneut einstellen. Angezeigt werden nur die Aktionen, die der aktuelle Status des Inserats zulässt; ein nie freigegebenes Inserat zeigt keine, und eines, das auf seine Inseratsgebühr wartet, zeigt <em>Zahlung abschließen</em>. Ein abgelehntes Inserat zeigt den Ablehnungshinweis, und ein zurückgezogenes Inserat behält seinen Buchungsverlauf.</li>
-<li class="">Unter <strong>Einnahmen &amp; Auszahlungen</strong> fordert ein Anbieter eine Auszahlung an. Solange eine Anforderung aussteht, zeigt der Bereich diese Anforderung statt des Formulars.</li>
-<li class="">Ein Administrator kann den Bereich öffnen, um zu sehen, was Anbieter sehen. Ein gesperrter Anbieter sieht, warum sein Zugang beendet wurde, und ein Bewerber, dessen Bewerbung noch aussteht, sieht deren Status, statt zum Bewerbungsformular zurückgeschickt zu werden.</li>
-</ul>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="eine-währung-im-hauptbuch">Eine Währung im Hauptbuch<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-pro-v6.2.0-release#eine-w%C3%A4hrung-im-hauptbuch" class="hash-link" aria-label="Direkter Link zur Eine Währung im Hauptbuch" title="Direkter Link zur Eine Währung im Hauptbuch" translate="no">​</a></h2>
-<p>Das Anbieter-Hauptbuch erfasst jetzt jeden Betrag in <strong>der Basiswährung des Shops</strong>, mit der eigenen Dezimalgenauigkeit des Shops — auch wenn ein Besucher über Currency Switcher in einer anderen Währung bezahlt hat. Die Provision aus einer solchen Bestellung wird mit <strong>dem in dieser Bestellung gespeicherten Wechselkurs</strong> umgerechnet. Deshalb benötigt diese Version MHM Rentiva 6.1.5: 6.1.5 verhindert, dass die Datenbankbereinigung von MHM Rentiva genau diesen gespeicherten Kurs löscht.</p>
-<p>Guthaben und Summen berücksichtigen nur Beträge in der Basiswährung. Ein Guthaben, das ein Anbieter noch in einer anderen Währung hat, wird auf der Karte „Verfügbares Guthaben“ gesondert aufgeführt, statt stillschweigend hinzugerechnet zu werden. Die Geldspalten des Hauptbuchs werden durch ein einmaliges Datenbank-Update auf vier Dezimalstellen erweitert; der Prüf-Hash jeder bestehenden Hauptbuchzeile bleibt unverändert.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="erstattungen-nehmen-genau-das-zurück-was-gutgeschrieben-wurde">Erstattungen nehmen genau das zurück, was gutgeschrieben wurde<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-pro-v6.2.0-release#erstattungen-nehmen-genau-das-zur%C3%BCck-was-gutgeschrieben-wurde" class="hash-link" aria-label="Direkter Link zur Erstattungen nehmen genau das zurück, was gutgeschrieben wurde" title="Direkter Link zur Erstattungen nehmen genau das zurück, was gutgeschrieben wurde" translate="no">​</a></h2>
-<p>Eine Erstattung bucht die Provision jetzt <strong>kumulativ</strong> zurück, verknüpft mit der Provision, zu der sie gehört. Jede Folge von Teilerstattungen — auch eine, die vor der Provision selbst erfasst wurde — nimmt genau das zurück, was gutgeschrieben wurde, in der Währung dieser Provision. Erstattungen für dieselbe Bestellung werden nacheinander verarbeitet, sodass zwei gleichzeitig eingehende nicht mehr beide die volle Provision zurückbuchen können.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="insgesamt-ausgezahlt-zeigte-nach-einer-echten-auszahlung-0">„Insgesamt ausgezahlt“ zeigte nach einer echten Auszahlung 0<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-pro-v6.2.0-release#insgesamt-ausgezahlt-zeigte-nach-einer-echten-auszahlung-0" class="hash-link" aria-label="Direkter Link zur „Insgesamt ausgezahlt“ zeigte nach einer echten Auszahlung 0" title="Direkter Link zur „Insgesamt ausgezahlt“ zeigte nach einer echten Auszahlung 0" translate="no">​</a></h2>
-<p>Auszahlungen, die auf der Seite „Auszahlungen“ freigegeben wurden, wurden unter einem Typ erfasst, den die Summen nicht erkannten, und als <em>reserviert</em> statt als bezahlt — ein Status, aus dem sie nie herausgeholt wurden. „Insgesamt ausgezahlt“ zeigte beim Anbieter 0, und die Einnahmen zählten die Auszahlung als negativ. Auszahlungen werden jetzt als bezahlt erfasst, und auf diese Weise vor dieser Version freigegebene werden beim nächsten Laden einer Admin-Seite korrigiert.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="lies-das-vor-dem-update">Lies das vor dem Update<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-pro-v6.2.0-release#lies-das-vor-dem-update" class="hash-link" aria-label="Direkter Link zur Lies das vor dem Update" title="Direkter Link zur Lies das vor dem Update" translate="no">​</a></h2>
-<ul>
-<li class=""><strong>Sicherheit.</strong> Bei aktivierten Inseratsgebühren legte eine Anfrage zum Verlängern oder erneuten Einstellen das Inserat in den Warenkorb des anfragenden Anbieters, <strong>bevor geprüft wurde, ob das Inserat ihm gehört</strong> — ein aktiver Anbieter konnte so das Inserat eines anderen Anbieters verlängern oder erneut einstellen. Die Eigentümerschaft wird jetzt zuerst geprüft.</li>
-<li class="">Bei aktivierten Inseratsgebühren wurde bei einer kostenpflichtigen Verlängerung oder Neueinstellung außerdem die Gebühr erhoben, <strong>bevor</strong> geprüft wurde, ob das Inserat verlängert oder erneut eingestellt werden konnte: Eine Verlängerung nach Ablauf der Kulanzfrist wurde bezahlt und blieb abgelaufen, und eine Neueinstellung übersprang ihre Wartezeit. Die Regeln werden jetzt vor dem Checkout und erneut beim Abschluss der Zahlung geprüft.</li>
-<li class="">Auf einer Website, auf der MHM Rentiva vor Pro aktiviert wurde — die einzige Reihenfolge, die Pro zulässt —, wurden die eigenen Tabellen von Pro (Anbieter-Hauptbuch, Auszahlungsprotokoll, Schlüsselregister, Provisionsrichtlinie, Anbieterberichte und die Transfer-Tabellen) nie angelegt, sodass <strong>keine Provision erfasst wurde und nichts den Grund nannte</strong>. Pro legt jetzt beim nächsten Laden einer Admin-Seite jede fehlende Tabelle an und versucht es weiter, bis alle vorhanden sind.</li>
-<li class="">Die Integritätsprüfung des Hauptbuchs schrieb ihr Ergebnis innerhalb ihrer eigenen schreibgeschützten Transaktion, sodass eine festgestellte Abweichung nie gespeichert wurde. Jetzt wird sie gespeichert.</li>
-</ul>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="außerdem-in-diesem-release">Außerdem in diesem Release<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-pro-v6.2.0-release#au%C3%9Ferdem-in-diesem-release" class="hash-link" aria-label="Direkter Link zur Außerdem in diesem Release" title="Direkter Link zur Außerdem in diesem Release" translate="no">​</a></h2>
-<p>Daten im Hauptbuch werden in der Zeitzone deiner Website statt in UTC angezeigt. Der Anbieterbereich schlägt nicht mehr fehl, wenn WooCommerce außerhalb der Plugin-Seite deaktiviert wird, und zwei gleichzeitige Aufrufe beim ersten Laden können nicht mehr zwei Anbieterbereich-Seiten anlegen. Auf „Anbieterverwaltung“ und „Anbieterberichte“ sind Admin-Hinweise bereits vorhanden, wenn die Seite zum ersten Mal erscheint. Der Anbieterbereich und die Meldungen zu Inseratsgebühren sind ins Türkische übersetzt.</p>
-<hr>
-<p><strong>Wo du es bekommst.</strong> Pro 6.2.0 ist auf GitHub als <code>v6.2.0</code> veröffentlicht und wird über den MHM Rentiva-Pro-Download auf wpalemi.com bereitgestellt. Aktualisiere zuerst <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.1.5-release">MHM Rentiva auf 6.1.5</a>. Das vollständige Änderungsprotokoll wird in beiden Sprachen mit dem Plugin ausgeliefert.</p>]]></content:encoded>
-            <category>release</category>
-            <category>rentiva</category>
-            <category>pro</category>
-            <category>vendor</category>
-            <category>payouts</category>
-            <category>money</category>
-            <category>security</category>
         </item>
     </channel>
 </rss>

@@ -2,11 +2,38 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://MaxHandMade.github.io/mhm-rentiva-docs/blog</id>
     <title>MHM Rentiva Documentation Blog</title>
-    <updated>2026-12-15T13:00:00.000Z</updated>
+    <updated>2026-12-22T13:00:00.000Z</updated>
     <generator>https://github.com/jpmonette/feed</generator>
     <link rel="alternate" href="https://MaxHandMade.github.io/mhm-rentiva-docs/blog"/>
     <subtitle>MHM Rentiva Documentation Blog</subtitle>
     <icon>https://MaxHandMade.github.io/mhm-rentiva-docs/img/favicon.png</icon>
+    <entry>
+        <title type="html"><![CDATA[MHM Rentiva 6.6.3 — “Update” saves bookings without an agreement copy again]]></title>
+        <id>https://MaxHandMade.github.io/mhm-rentiva-docs/blog/rentiva-v6.6.3-release</id>
+        <link href="https://MaxHandMade.github.io/mhm-rentiva-docs/blog/rentiva-v6.6.3-release"/>
+        <updated>2026-12-22T13:00:00.000Z</updated>
+        <summary type="html"><![CDATA[6.6.3 fixes one button Pro 6.8.1 works with this release.]]></summary>
+        <content type="html"><![CDATA[<p>6.6.3 fixes one button: <strong>Update</strong> on the booking screen did not save a booking without an agreement copy. If you use 6.6.0, 6.6.1 or 6.6.2, install it. Nothing to configure, and <strong>no database step runs on update</strong>. <strong>Using MHM Rentiva Pro?</strong> No Pro update is needed: Pro 6.8.1 works with this release.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-went-wrong">What went wrong<a href="https://maxhandmade.github.io/mhm-rentiva-docs/blog/rentiva-v6.6.3-release#what-went-wrong" class="hash-link" aria-label="Direct link to What went wrong" title="Direct link to What went wrong" translate="no">​</a></h2>
+<p>Since 6.6.0, pressing <strong>Update</strong> on a booking without an agreement copy, for example one entered by staff, did not save it. The browser asked for the reason fields of the <strong>Handover and return</strong> box, although those are only needed when you issue a record. Once the visible one was filled in, the other, in the hidden <strong>Return</strong> tab, stopped the save without a message.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-changed">What changed<a href="https://maxhandmade.github.io/mhm-rentiva-docs/blog/rentiva-v6.6.3-release#what-changed" class="hash-link" aria-label="Direct link to What changed" title="Direct link to What changed" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Update saves the booking.</strong> The fields of the <strong>Handover and return</strong> box no longer take part in it.</li>
+<li class=""><strong>Records still ask for the reason.</strong> Issuing a handover or return record without the missing copy still needs one.</li>
+<li class=""><strong>Enter no longer loses your typing.</strong> Pressing Enter in a field of the box used to save the booking and drop what was typed in the box. It no longer does.</li>
+</ul>
+<p>If a change you made to such a booking since 6.6.0 is missing, enter it again after updating: it was never saved.</p>
+<p>See <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/docs/features-usage/rental-documents">Rental documents</a> and <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/docs/features-usage/bookings">Bookings</a>.</p>
+<hr>
+<p><strong>Where to get it.</strong> MHM Rentiva is on <a href="https://wordpress.org/plugins/mhm-rentiva/" target="_blank" rel="noopener noreferrer" class="">WordPress.org</a> and on GitHub as <a href="https://github.com/MaxHandMade/mhm-rentiva/releases/tag/v6.6.3" target="_blank" rel="noopener noreferrer" class=""><code>v6.6.3</code></a>. WordPress offers it as an ordinary update. The previous update is in the <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/blog/rentiva-v6.6.2-release">6.6.2 release notes</a>; the full list of changes is in the plugin's changelog.</p>]]></content>
+        <author>
+            <name>MaxHandMade</name>
+            <uri>https://github.com/MaxHandMade</uri>
+        </author>
+        <category label="release" term="release"/>
+        <category label="rentiva" term="rentiva"/>
+        <category label="bookings" term="bookings"/>
+    </entry>
     <entry>
         <title type="html"><![CDATA[MHM Rentiva 6.6.2 — Booked days in the booking form's and vehicle page's date pickers, pickup locations grouped by city and multi-line damage notes]]></title>
         <id>https://MaxHandMade.github.io/mhm-rentiva-docs/blog/rentiva-v6.6.2-release</id>
@@ -1021,49 +1048,5 @@
         <category label="blocks" term="blocks"/>
         <category label="security" term="security"/>
         <category label="admin" term="admin"/>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[MHM Rentiva Pro 6.2.0 — A vendor panel of its own, one ledger currency, and refunds that reverse commission exactly]]></title>
-        <id>https://MaxHandMade.github.io/mhm-rentiva-docs/blog/rentiva-pro-v6.2.0-release</id>
-        <link href="https://MaxHandMade.github.io/mhm-rentiva-docs/blog/rentiva-pro-v6.2.0-release"/>
-        <updated>2026-09-17T06:30:00.000Z</updated>
-        <summary type="html"><![CDATA[Vendors get a panel of their own, and the money behind it is put on one footing: one currency in the ledger, and refunds that take back exactly the commission that was credited. Update MHM Rentiva to 6.1.5 first, then Pro. If Pro finds an older MHM Rentiva it switches itself off with a notice and creates nothing.]]></summary>
-        <content type="html"><![CDATA[<p>Vendors get a panel of their own, and the money behind it is put on one footing: one currency in the ledger, and refunds that take back exactly the commission that was credited. <strong>Update MHM Rentiva to 6.1.5 first, then Pro.</strong> If Pro finds an older MHM Rentiva it switches itself off with a notice and creates nothing.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="a-panel-vendors-can-work-from">A panel vendors can work from<a href="https://maxhandmade.github.io/mhm-rentiva-docs/blog/rentiva-pro-v6.2.0-release#a-panel-vendors-can-work-from" class="hash-link" aria-label="Direct link to A panel vendors can work from" title="Direct link to A panel vendors can work from" translate="no">​</a></h2>
-<p>Pro creates a <strong>Vendor Panel</strong> page automatically, at the address <code>satici-panel</code>, with five sections: Panel, My listings, Bookings, Earnings &amp; payouts and Reviews. The old vendor area under My Account now redirects there permanently.</p>
-<ul>
-<li class="">From <strong>My listings</strong> a vendor pauses, resumes, withdraws, renews and relists a listing. Only the actions the listing's current state allows are shown; a listing that was never approved shows none, and one waiting for its listing fee shows <em>Complete payment</em>. A rejected listing shows the rejection note, and a withdrawn listing keeps its booking history.</li>
-<li class="">From <strong>Earnings &amp; payouts</strong> a vendor requests a payout. While a request is pending, the panel shows that request instead of the form.</li>
-<li class="">An administrator can open the panel to see what vendors see. A suspended vendor sees why their access stopped, and an applicant whose application is still pending sees its status instead of being sent back to the application form.</li>
-</ul>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="one-currency-in-the-ledger">One currency in the ledger<a href="https://maxhandmade.github.io/mhm-rentiva-docs/blog/rentiva-pro-v6.2.0-release#one-currency-in-the-ledger" class="hash-link" aria-label="Direct link to One currency in the ledger" title="Direct link to One currency in the ledger" translate="no">​</a></h2>
-<p>The vendor ledger now records every amount in <strong>the store's base currency</strong>, at the store's own decimal precision — even when a visitor paid in another currency through Currency Switcher. Commission from such an order is converted with <strong>the exchange rate recorded on that order</strong>, which is why this version needs MHM Rentiva 6.1.5: 6.1.5 stops MHM Rentiva's database cleanup from deleting exactly that recorded rate.</p>
-<p>Balances and totals count base-currency amounts only. A balance a vendor still holds in another currency is named separately on the Available balance card rather than silently added in. The ledger's money columns are widened to four decimals by a one-time database update; the audit hash of every existing ledger row is unchanged.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="refunds-take-back-exactly-what-was-credited">Refunds take back exactly what was credited<a href="https://maxhandmade.github.io/mhm-rentiva-docs/blog/rentiva-pro-v6.2.0-release#refunds-take-back-exactly-what-was-credited" class="hash-link" aria-label="Direct link to Refunds take back exactly what was credited" title="Direct link to Refunds take back exactly what was credited" translate="no">​</a></h2>
-<p>A refund now reverses commission <strong>cumulatively</strong>, tied to the commission it belongs to. Any series of partial refunds — including one recorded before the commission itself — takes back exactly what was credited, in that commission's currency. Refunds for the same order are handled one at a time, so two arriving together can no longer both reverse the full commission.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="total-paid-out-showed-0-after-a-real-payout">"Total paid out" showed 0 after a real payout<a href="https://maxhandmade.github.io/mhm-rentiva-docs/blog/rentiva-pro-v6.2.0-release#total-paid-out-showed-0-after-a-real-payout" class="hash-link" aria-label="Direct link to &quot;Total paid out&quot; showed 0 after a real payout" title="Direct link to &quot;Total paid out&quot; showed 0 after a real payout" translate="no">​</a></h2>
-<p>Payouts approved from the Payouts screen were recorded under a type the totals did not recognise, and as <em>reserved</em> rather than paid — a state nothing ever moved them out of. The vendor's "Total paid out" read 0 and earnings counted the payout as negative. Payouts are now recorded as paid, and ones approved that way before this version are corrected on the next admin page load.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="read-this-before-updating">Read this before updating<a href="https://maxhandmade.github.io/mhm-rentiva-docs/blog/rentiva-pro-v6.2.0-release#read-this-before-updating" class="hash-link" aria-label="Direct link to Read this before updating" title="Direct link to Read this before updating" translate="no">​</a></h2>
-<ul>
-<li class=""><strong>Security.</strong> With listing fees enabled, a renew or relist request put the listing in the requesting vendor's cart <strong>before checking the listing was theirs</strong> — an active vendor could renew or relist another vendor's listing. Ownership is now checked first.</li>
-<li class="">With listing fees enabled, a paid renew or relist also took the fee <strong>before</strong> asking whether the listing could be renewed or relisted: a renewal past its grace period was paid for and stayed expired, and a relist skipped its cooldown. The rules are now checked before checkout and again when the payment completes.</li>
-<li class="">On a site where MHM Rentiva was activated before Pro — the only order Pro allows — Pro's own tables (vendor ledger, payout audit, key registry, commission policy, vendor reports and the transfer tables) were never created, so <strong>commission was not recorded and nothing said why</strong>. Pro now creates any missing table on its next admin page load and keeps retrying until all of them exist.</li>
-<li class="">The ledger integrity check wrote its verdict inside its own read-only transaction, so a detected mismatch was never stored. It is stored now.</li>
-</ul>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="also-in-this-release">Also in this release<a href="https://maxhandmade.github.io/mhm-rentiva-docs/blog/rentiva-pro-v6.2.0-release#also-in-this-release" class="hash-link" aria-label="Direct link to Also in this release" title="Direct link to Also in this release" translate="no">​</a></h2>
-<p>Ledger dates show in your site's timezone instead of UTC. The vendor panel no longer fails when WooCommerce is switched off outside the plugin screen, and two visits arriving together on first load can no longer create two Vendor Panel pages. On Vendor Management and Vendor Reports, admin notices are in place when the screen first appears. The vendor panel and the listing-fee messages are translated into Turkish.</p>
-<hr>
-<p><strong>Where to get it.</strong> Pro 6.2.0 is published on GitHub as <code>v6.2.0</code> and served through the MHM Rentiva Pro download on wpalemi.com. Update <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/blog/rentiva-v6.1.5-release">MHM Rentiva to 6.1.5</a> first. The full changelog ships with the plugin in both languages.</p>]]></content>
-        <author>
-            <name>MaxHandMade</name>
-            <uri>https://github.com/MaxHandMade</uri>
-        </author>
-        <category label="release" term="release"/>
-        <category label="rentiva" term="rentiva"/>
-        <category label="pro" term="pro"/>
-        <category label="vendor" term="vendor"/>
-        <category label="payouts" term="payouts"/>
-        <category label="money" term="money"/>
-        <category label="security" term="security"/>
     </entry>
 </feed>

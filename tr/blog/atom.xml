@@ -2,11 +2,38 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://MaxHandMade.github.io/mhm-rentiva-docs/tr/blog</id>
     <title>MHM Rentiva Documentation Blog</title>
-    <updated>2026-12-15T13:00:00.000Z</updated>
+    <updated>2026-12-22T13:00:00.000Z</updated>
     <generator>https://github.com/jpmonette/feed</generator>
     <link rel="alternate" href="https://MaxHandMade.github.io/mhm-rentiva-docs/tr/blog"/>
     <subtitle>MHM Rentiva Documentation Blog</subtitle>
     <icon>https://MaxHandMade.github.io/mhm-rentiva-docs/tr/img/favicon.png</icon>
+    <entry>
+        <title type="html"><![CDATA[MHM Rentiva 6.6.3 — “Güncelle” sözleşme nüshası olmayan rezervasyonları yeniden kaydediyor]]></title>
+        <id>https://MaxHandMade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.6.3-release</id>
+        <link href="https://MaxHandMade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.6.3-release"/>
+        <updated>2026-12-22T13:00:00.000Z</updated>
+        <summary type="html"><![CDATA[6.6.3 tek bir düğmeyi düzeltir Pro 6.8.1 bu sürümle çalışır.]]></summary>
+        <content type="html"><![CDATA[<p>6.6.3 tek bir düğmeyi düzeltir: rezervasyon ekranındaki <strong>Güncelle</strong>, sözleşme nüshası olmayan rezervasyonu kaydetmiyordu. 6.6.0, 6.6.1 ya da 6.6.2 kullanıyorsanız bu sürümü kurun. Ayarlanacak bir şey yok ve <strong>güncellemede veritabanı adımı çalışmaz</strong>. <strong>MHM Rentiva Pro kullanıyor musunuz?</strong> Pro güncellemesi gerekmez: Pro 6.8.1 bu sürümle çalışır.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="sorun-neydi">Sorun neydi<a href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.6.3-release#sorun-neydi" class="hash-link" aria-label="Sorun neydi doğrudan bağlantı" title="Sorun neydi doğrudan bağlantı" translate="no">​</a></h2>
+<p>6.6.0'dan beri, sözleşme nüshası olmayan bir rezervasyonda (örneğin personelin girdiğinde) <strong>Güncelle</strong>'ye basmak rezervasyonu kaydetmiyordu. Tarayıcı, yalnızca tutanak düzenlerken gereken gerekçe alanlarını <strong>Teslim ve iade</strong> kutusunda istiyordu. Görünen alan doldurulunca, gizli <strong>İade</strong> sekmesindeki öteki alan kaydı ileti göstermeden durduruyordu.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="ne-değişti">Ne değişti<a href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.6.3-release#ne-de%C4%9Fi%C5%9Fti" class="hash-link" aria-label="Ne değişti doğrudan bağlantı" title="Ne değişti doğrudan bağlantı" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Güncelle rezervasyonu kaydeder.</strong> <strong>Teslim ve iade</strong> kutusunun alanları artık bu kayda karışmaz.</li>
+<li class=""><strong>Tutanaklar gerekçeyi yine ister.</strong> Eksik nüsha olmadan teslim ya da iade tutanağı düzenlemek için gerekçe yazmanız gerekir.</li>
+<li class=""><strong>Enter yazdıklarınızı silmez.</strong> Kutudaki bir alanda Enter'a basmak rezervasyonu kaydedip kutuya yazılanları siliyordu. Artık silmez.</li>
+</ul>
+<p>6.6.0'dan bu yana böyle bir rezervasyonda yaptığınız bir değişiklik görünmüyorsa güncellemeden sonra yeniden girin: hiç kaydedilmemişti.</p>
+<p>Bkz. <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/docs/features-usage/rental-documents">Kiralama belgeleri</a> ve <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/docs/features-usage/bookings">Rezervasyonlar</a>.</p>
+<hr>
+<p><strong>Nereden alınır.</strong> MHM Rentiva <a href="https://wordpress.org/plugins/mhm-rentiva/" target="_blank" rel="noopener noreferrer" class="">WordPress.org</a>'da ve GitHub'da <a href="https://github.com/MaxHandMade/mhm-rentiva/releases/tag/v6.6.3" target="_blank" rel="noopener noreferrer" class=""><code>v6.6.3</code></a> olarak. WordPress bunu sıradan bir güncelleme olarak sunar. Bir önceki güncelleme <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.6.2-release">6.6.2 sürüm notlarında</a>; değişikliklerin tam listesi eklentinin değişiklik günlüğünde.</p>]]></content>
+        <author>
+            <name>MaxHandMade</name>
+            <uri>https://github.com/MaxHandMade</uri>
+        </author>
+        <category label="release" term="release"/>
+        <category label="rentiva" term="rentiva"/>
+        <category label="bookings" term="bookings"/>
+    </entry>
     <entry>
         <title type="html"><![CDATA[MHM Rentiva 6.6.2 — Rezervasyon formunun ve araç sayfasının tarih seçicilerinde dolu günler, şehre göre gruplanan teslim alma yerleri ve çok satırlı hasar notları]]></title>
         <id>https://MaxHandMade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.6.2-release</id>
@@ -1021,49 +1048,5 @@
         <category label="blocks" term="blocks"/>
         <category label="security" term="security"/>
         <category label="admin" term="admin"/>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[MHM Rentiva Pro 6.2.0 — Bayilere ait bir panel, tek para birimli defter ve komisyonu birebir geri alan iadeler]]></title>
-        <id>https://MaxHandMade.github.io/mhm-rentiva-docs/tr/blog/rentiva-pro-v6.2.0-release</id>
-        <link href="https://MaxHandMade.github.io/mhm-rentiva-docs/tr/blog/rentiva-pro-v6.2.0-release"/>
-        <updated>2026-09-17T06:30:00.000Z</updated>
-        <summary type="html"><![CDATA[Bayiler kendilerine ait bir panele kavuşuyor ve arkasındaki para tek bir zemine oturuyor: defterde tek para birimi ve alacak yazılan komisyonu birebir geri alan iadeler. Önce MHM Rentiva'yı 6.1.5'e, sonra Pro'yu güncelleyin. Pro daha eski bir MHM Rentiva bulursa bir bildirimle kendini kapatır ve hiçbir şey oluşturmaz.]]></summary>
-        <content type="html"><![CDATA[<p>Bayiler kendilerine ait bir panele kavuşuyor ve arkasındaki para tek bir zemine oturuyor: defterde tek para birimi ve alacak yazılan komisyonu birebir geri alan iadeler. <strong>Önce MHM Rentiva'yı 6.1.5'e, sonra Pro'yu güncelleyin.</strong> Pro daha eski bir MHM Rentiva bulursa bir bildirimle kendini kapatır ve hiçbir şey oluşturmaz.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="bayilerin-çalışabileceği-bir-panel">Bayilerin çalışabileceği bir panel<a href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-pro-v6.2.0-release#bayilerin-%C3%A7al%C4%B1%C5%9Fabilece%C4%9Fi-bir-panel" class="hash-link" aria-label="Bayilerin çalışabileceği bir panel doğrudan bağlantı" title="Bayilerin çalışabileceği bir panel doğrudan bağlantı" translate="no">​</a></h2>
-<p>Pro, <code>satici-panel</code> adresinde bir <strong>Bayi Paneli</strong> sayfasını kendiliğinden oluşturuyor. Sayfada beş bölüm var: Panel, İlanlarım, Rezervasyonlar, Kazanç ve ödemeler, Değerlendirmeler. Hesabım altındaki eski bayi alanı artık kalıcı olarak buraya yönlendiriyor.</p>
-<ul>
-<li class=""><strong>İlanlarım</strong>'dan bayi bir ilanı duraklatıyor, sürdürüyor, geri çekiyor, yeniliyor ve yeniden yayınlıyor. Yalnızca ilanın o anki durumunun izin verdiği eylemler gösteriliyor; hiç onaylanmamış bir ilan hiçbirini göstermiyor, ilan ücretini bekleyen ilan <em>Ödemeyi tamamla</em> gösteriyor. Reddedilen ilan ret notunu gösteriyor, geri çekilen ilan rezervasyon geçmişini koruyor.</li>
-<li class=""><strong>Kazanç ve ödemeler</strong>'den bayi ödeme talep ediyor. Bir talep beklerken panel formun yerine o talebi gösteriyor.</li>
-<li class="">Yönetici, bayilerin ne gördüğünü görmek için paneli açabiliyor. Askıya alınmış bir bayi erişiminin neden durduğunu görüyor; başvurusu hâlâ bekleyen bir aday da başvuru formuna geri gönderilmek yerine başvurusunun durumunu görüyor.</li>
-</ul>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="defterde-tek-para-birimi">Defterde tek para birimi<a href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-pro-v6.2.0-release#defterde-tek-para-birimi" class="hash-link" aria-label="Defterde tek para birimi doğrudan bağlantı" title="Defterde tek para birimi doğrudan bağlantı" translate="no">​</a></h2>
-<p>Bayi defteri artık her tutarı <strong>mağazanın ana para biriminde</strong>, mağazanın kendi ondalık hassasiyetiyle kaydediyor — ziyaretçi Currency Switcher üzerinden başka bir para biriminde ödemiş olsa bile. Böyle bir siparişin komisyonu <strong>o siparişe kaydedilen döviz kuruyla</strong> çevriliyor. Bu sürümün MHM Rentiva 6.1.5 gerektirmesinin sebebi de bu: 6.1.5, MHM Rentiva'nın veritabanı temizliğinin tam da o kayıtlı kuru silmesini durduruyor.</p>
-<p>Bakiyeler ve toplamlar yalnızca ana para birimindeki tutarları sayıyor. Bir bayinin başka bir para biriminde tuttuğu bakiye, sessizce eklenmek yerine Kullanılabilir bakiye kartında ayrıca adıyla gösteriliyor. Defterin para sütunları tek seferlik bir veritabanı güncellemesiyle dört ondalığa genişletiliyor; mevcut her defter satırının denetim özeti (hash) değişmiyor.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="i̇adeler-alacak-yazılanı-birebir-geri-alıyor">İadeler, alacak yazılanı birebir geri alıyor<a href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-pro-v6.2.0-release#i%CC%87adeler-alacak-yaz%C4%B1lan%C4%B1-birebir-geri-al%C4%B1yor" class="hash-link" aria-label="İadeler, alacak yazılanı birebir geri alıyor doğrudan bağlantı" title="İadeler, alacak yazılanı birebir geri alıyor doğrudan bağlantı" translate="no">​</a></h2>
-<p>Bir iade artık komisyonu, ait olduğu komisyon satırına bağlı olarak <strong>kümülatif</strong> biçimde geri alıyor. Herhangi bir kısmi iade dizisi — komisyonun kendisinden önce kaydedilmiş bir iade dahil — alacak yazılanı birebir, o komisyonun para biriminde geri alıyor. Aynı siparişin iadeleri sırayla işleniyor; birlikte gelen iki iade artık komisyonun tamamını iki kez geri alamıyor.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="gerçek-bir-ödemeden-sonra-toplam-ödenen-0-görünüyordu">Gerçek bir ödemeden sonra "Toplam ödenen" 0 görünüyordu<a href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-pro-v6.2.0-release#ger%C3%A7ek-bir-%C3%B6demeden-sonra-toplam-%C3%B6denen-0-g%C3%B6r%C3%BCn%C3%BCyordu" class="hash-link" aria-label="Gerçek bir ödemeden sonra &quot;Toplam ödenen&quot; 0 görünüyordu doğrudan bağlantı" title="Gerçek bir ödemeden sonra &quot;Toplam ödenen&quot; 0 görünüyordu doğrudan bağlantı" translate="no">​</a></h2>
-<p>Ödemeler ekranından onaylanan ödemeler, toplamların tanımadığı bir türle ve ödendi yerine <em>ayrılmış</em> olarak kaydediliyordu — hiçbir şeyin onları çıkarmadığı bir durum. Bayinin "Toplam ödenen" değeri 0 okunuyor, kazanç ödemeyi eksi olarak sayıyordu. Ödemeler artık ödendi olarak kaydediliyor; bu sürümden önce o yoldan onaylananlar da bir sonraki yönetim sayfası yüklemesinde düzeltiliyor.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="güncellemeden-önce-okuyun">Güncellemeden önce okuyun<a href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-pro-v6.2.0-release#g%C3%BCncellemeden-%C3%B6nce-okuyun" class="hash-link" aria-label="Güncellemeden önce okuyun doğrudan bağlantı" title="Güncellemeden önce okuyun doğrudan bağlantı" translate="no">​</a></h2>
-<ul>
-<li class=""><strong>Güvenlik.</strong> İlan ücreti açıkken, yenileme ya da yeniden yayınlama isteği ilanı <strong>ilanın talep eden bayiye ait olup olmadığını kontrol etmeden önce</strong> onun sepetine koyuyordu — etkin bir bayi başka bir bayinin ilanını yenileyebiliyor ya da yeniden yayınlayabiliyordu. Artık önce sahiplik kontrol ediliyor.</li>
-<li class="">İlan ücreti açıkken, ücretli bir yenileme ya da yeniden yayınlama ücreti, ilanın yenilenip yenilenemeyeceğini sormadan <strong>önce</strong> alıyordu: süre aşımını geçmiş bir yenilemenin ücreti ödeniyor ve ilan süresi dolmuş olarak kalıyordu, yeniden yayınlama da bekleme süresini atlıyordu. Kurallar artık ödeme adımından önce ve ödeme tamamlanınca yeniden kontrol ediliyor.</li>
-<li class="">MHM Rentiva'nın Pro'dan önce etkinleştirildiği bir sitede — Pro'nun izin verdiği tek sıra budur — Pro'nun kendi tabloları (bayi defteri, ödeme denetimi, anahtar kaydı, komisyon politikası, bayi raporları ve transfer tabloları) hiç oluşturulmuyordu; yani <strong>komisyon kaydedilmiyor ve hiçbir şey nedenini söylemiyordu</strong>. Pro artık eksik her tabloyu bir sonraki yönetim sayfası yüklemesinde oluşturuyor ve hepsi var olana kadar denemeye devam ediyor.</li>
-<li class="">Defter bütünlük kontrolü kararını kendi salt okunur veritabanı işleminin içine yazıyordu; tespit edilen bir uyuşmazlık bu yüzden hiç saklanmıyordu. Artık saklanıyor.</li>
-</ul>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="bu-sürümde-ayrıca">Bu sürümde ayrıca<a href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-pro-v6.2.0-release#bu-s%C3%BCr%C3%BCmde-ayr%C4%B1ca" class="hash-link" aria-label="Bu sürümde ayrıca doğrudan bağlantı" title="Bu sürümde ayrıca doğrudan bağlantı" translate="no">​</a></h2>
-<p>Defter tarihleri UTC yerine sitenizin saat diliminde gösteriliyor. WooCommerce eklenti ekranının dışında kapatıldığında bayi paneli artık hata vermiyor, ilk yüklemede birlikte gelen iki ziyaret de artık iki ayrı Bayi Paneli sayfası oluşturamıyor. Bayi Yönetimi ve Bayi Raporları ekranlarında yönetici bildirimleri ekran ilk göründüğünde yerinde. Bayi paneli ve ilan ücreti mesajları Türkçeye çevrildi.</p>
-<hr>
-<p><strong>Nereden alınır.</strong> Pro 6.2.0, GitHub'da <code>v6.2.0</code> olarak yayınlandı ve wpalemi.com üzerindeki MHM Rentiva Pro indirmesiyle sunuluyor. Önce <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.1.5-release">MHM Rentiva'yı 6.1.5'e</a> güncelleyin. Tam sürüm notu eklentiyle birlikte iki dilde geliyor.</p>]]></content>
-        <author>
-            <name>MaxHandMade</name>
-            <uri>https://github.com/MaxHandMade</uri>
-        </author>
-        <category label="release" term="release"/>
-        <category label="rentiva" term="rentiva"/>
-        <category label="pro" term="pro"/>
-        <category label="vendor" term="vendor"/>
-        <category label="payouts" term="payouts"/>
-        <category label="money" term="money"/>
-        <category label="security" term="security"/>
     </entry>
 </feed>
