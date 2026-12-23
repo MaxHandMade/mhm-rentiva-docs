@@ -4,10 +4,73 @@
         <title>MHM Rentiva Documentation Blog</title>
         <link>https://MaxHandMade.github.io/mhm-rentiva-docs/tr/blog</link>
         <description>MHM Rentiva Documentation Blog</description>
-        <lastBuildDate>Tue, 22 Dec 2026 13:00:00 GMT</lastBuildDate>
+        <lastBuildDate>Wed, 23 Dec 2026 12:30:00 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>tr</language>
+        <item>
+            <title><![CDATA[MHM Rentiva Pro 6.9.0 — Araca özel dönem fiyatı ve dönem için en az gün]]></title>
+            <link>https://MaxHandMade.github.io/mhm-rentiva-docs/tr/blog/rentiva-pro-v6.9.0-release</link>
+            <guid>https://MaxHandMade.github.io/mhm-rentiva-docs/tr/blog/rentiva-pro-v6.9.0-release</guid>
+            <pubDate>Wed, 23 Dec 2026 12:30:00 GMT</pubDate>
+            <description><![CDATA[6.9.0, MHM Rentiva 6.7.0'ın fiyat takvimi üzerine kurulur daha eski bir Lite'ın yanında Pro 6.9.0 bir bildirimle kendini kapatır. Pro bu güncellemede veritabanı adımı çalıştırmaz. Lisanslı siteler Eklentiler ekranında MHM Rentiva Pro'nun altında 6.9.0'ın hazır olduğunu görür; ZIP'i wpalemi.com hesabınızdan indirip yükleyin.]]></description>
+            <content:encoded><![CDATA[<p>6.9.0, MHM Rentiva 6.7.0'ın fiyat takvimi üzerine kurulur: tek bir aracın bir sezonda ya da özel dönemde kendi fiyatı olabilir, bir dönem en az kiralama günü isteyebilir. <strong>Önce MHM Rentiva'yı (Lite) 6.7.0'a, sonra Pro'yu güncelleyin:</strong> daha eski bir Lite'ın yanında Pro 6.9.0 bir bildirimle kendini kapatır. Pro bu güncellemede veritabanı adımı çalıştırmaz. Lisanslı siteler Eklentiler ekranında MHM Rentiva Pro'nun altında 6.9.0'ın hazır olduğunu görür; ZIP'i wpalemi.com hesabınızdan indirip yükleyin.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="araca-özel-dönem-fiyatı">Araca özel dönem fiyatı<a href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-pro-v6.9.0-release#araca-%C3%B6zel-d%C3%B6nem-fiyat%C4%B1" class="hash-link" aria-label="Araca özel dönem fiyatı doğrudan bağlantı" title="Araca özel dönem fiyatı doğrudan bağlantı" translate="no">​</a></h2>
+<p>Araç düzenleme ekranında yeni bir <strong>Dönem fiyatları</strong> kutusu var. Araç her sezon ve yaklaşan özel dönem için genel kuralı izler, kendi çarpanını (0,1–100) ya da sabit bir günlük fiyat alır. Siz yazarken bir günün sonucu gösterilir.</p>
+<p>Örnek: günlüğü 1.950 ₺ olan bir aracın Yaz için sabit fiyatı 2.800 ₺ ise Temmuz'da beş gün 14.000 ₺ tutar. Sabit fiyatta haftanın günü çarpanı uygulanmaz; aracın kendi günlük fiyatı girilmiş olmalıdır.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="dönem-için-en-az-gün">Dönem için en az gün<a href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-pro-v6.9.0-release#d%C3%B6nem-i%C3%A7in-en-az-g%C3%BCn" class="hash-link" aria-label="Dönem için en az gün doğrudan bağlantı" title="Dönem için en az gün doğrudan bağlantı" translate="no">​</a></h2>
+<p>Sezon ve özel dönem formlarında <strong>En az gün</strong> alanı var. Ücretli en az bir günü döneme düşen kiralama o kadar gün olmalıdır; birden çok döneme değiyorsa en yükseği geçerlidir. Yaz için 3 gün girildiyse Temmuz'da iki günlük kiralama reddedilir.</p>
+<p>İkisi de yalnızca takvimde sezon fiyatları açıkken uygulanır. Bkz. <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/docs/features-usage/pricing-calendar#pro">Pro: dönemde en az gün ve araca özel dönem fiyatı</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="araç-değişimi">Araç değişimi<a href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-pro-v6.9.0-release#ara%C3%A7-de%C4%9Fi%C5%9Fimi" class="hash-link" aria-label="Araç değişimi doğrudan bağlantı" title="Araç değişimi doğrudan bağlantı" translate="no">​</a></h2>
+<p>Yeni araç, eskisinin karşıladığı minimum ya da maksimum kiralama gününü bozuyorsa değişim reddedilir. İleti, personelin kural dışı kaydedebildiği rezervasyon düzenleme ekranını gösterir. Transferler muaftır.</p>
+<hr>
+<p><strong>Nereden alınır?</strong> MHM Rentiva Pro'yu <a href="https://wpalemi.com/" target="_blank" rel="noopener noreferrer" class="">wpalemi.com</a> hesabınızdan indirebilirsiniz. Önceki güncelleme <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-pro-v6.8.1-release">Pro 6.8.1 sürüm notlarındadır</a>.</p>]]></content:encoded>
+            <category>release</category>
+            <category>rentiva</category>
+            <category>pro</category>
+            <category>pricing</category>
+        </item>
+        <item>
+            <title><![CDATA[MHM Rentiva 6.7.0 — Sezonlar, özel tarihler ve haftanın günleri tek fiyat takviminde]]></title>
+            <link>https://MaxHandMade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.7.0-release</link>
+            <guid>https://MaxHandMade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.7.0-release</guid>
+            <pubDate>Wed, 23 Dec 2026 12:00:00 GMT</pubDate>
+            <description><![CDATA[6.7.0 fiyatlarınızı tek ekranda toplar sezon ve hafta sonu ayarlarınız takvime taşınır, fiyatlarınız değişmez. MHM Rentiva Pro kullanıyorsanız önce MHM Rentiva'yı, sonra Pro'yu 6.9.0'a güncelleyin.]]></description>
+            <content:encoded><![CDATA[<p>6.7.0 fiyatlarınızı tek ekranda toplar: <strong>MHM Rentiva &gt; Fiyat takvimi</strong>. İstediğiniz gün başlayıp biten sezonlar, tek seferlik özel dönemler ve haftanın her günü için bir çarpan; kaydetmeden önce de ön izleme. Minimum ve maksimum kiralama günü artık her rezervasyon yolunda geçerli, açık sepet de güncel fiyatı izliyor. <strong>Güncelleme bir veritabanı adımı çalıştırır:</strong> sezon ve hafta sonu ayarlarınız takvime taşınır, fiyatlarınız değişmez. <strong>MHM Rentiva Pro kullanıyorsanız</strong> önce MHM Rentiva'yı, sonra Pro'yu 6.9.0'a güncelleyin.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="fiyat-takvimi">Fiyat takvimi<a href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.7.0-release#fiyat-takvimi" class="hash-link" aria-label="Fiyat takvimi doğrudan bağlantı" title="Fiyat takvimi doğrudan bağlantı" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Sezonlar</strong> her yıl tekrarlanır ve yalnızca ay başında değil, istediğiniz gün başlayıp biter.</li>
+<li class=""><strong>Özel dönemler</strong> bayram, fuar ya da yılbaşı içindir. O günlerde sezonun yerine geçer.</li>
+<li class=""><strong>Haftanın günleri:</strong> hafta sonu için tek çarpan yerine her güne ayrı çarpan.</li>
+<li class=""><strong>Ön izleme</strong> on iki ayı gösterir; <strong>Bir güne bak</strong> bir tarihin fiyatının nasıl oluştuğunu, kaydetmediğiniz değişiklikler dahil gösterir.</li>
+</ul>
+<p>Siz çalışırken takvimi başka biri kaydettiyse kaydınız reddedilir ve onun sürümünü yükleyebilirsiniz. Bkz. <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/docs/features-usage/pricing-calendar">Fiyat takvimi</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="kiralama-günleri-ve-sepet">Kiralama günleri ve sepet<a href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.7.0-release#kiralama-g%C3%BCnleri-ve-sepet" class="hash-link" aria-label="Kiralama günleri ve sepet doğrudan bağlantı" title="Kiralama günleri ve sepet doğrudan bağlantı" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Minimum ve maksimum kiralama günü</strong> rezervasyon formunda, sepette, ödemede ve personelin girdiği ya da değiştirdiği rezervasyonlarda denetlenir. Personel <strong>Kiralama kuralları dışında kaydet</strong> kutusunu işaretleyebilir; bu, rezervasyon geçmişine yazılır.</li>
+<li class=""><strong>Açık sepet güncel fiyatı izler.</strong> Toplam değiştiyse müşteri ödemeden önce yeni toplamı görür.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="ödemeler">Ödemeler<a href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.7.0-release#%C3%B6demeler" class="hash-link" aria-label="Ödemeler doğrudan bağlantı" title="Ödemeler doğrudan bağlantı" translate="no">​</a></h2>
+<ul>
+<li class="">Ödemesi reddedilen müşteri aynı kaporayla yeniden deneyebilir ya da kapora ile tam ödeme arasında geçiş yapabilir.</li>
+<li class="">Sipariş düğmesi, yeni toplam sayfaya gelene kadar bekler.</li>
+<li class="">Başarısız ya da beklemedeki bir sipariş, başlamış kiralamayı ve elle kaydettiğiniz ödemeyi artık değiştirmez.</li>
+</ul>
+<p>Bkz. <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/docs/core-configuration/payments">Ödemeler</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="güncellemeden-önce-bilin">Güncellemeden önce bilin<a href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.7.0-release#g%C3%BCncellemeden-%C3%B6nce-bilin" class="hash-link" aria-label="Güncellemeden önce bilin doğrudan bağlantı" title="Güncellemeden önce bilin doğrudan bağlantı" translate="no">​</a></h2>
+<ul>
+<li class="">Başka bir kodun 0,1–100 aralığı dışında kaydettiği temel fiyat çarpanı en yakın sınıra çekilir.</li>
+<li class="">Başka bir eklenti PHP'nin saat dilimini değiştiriyorsa ayın ilk ya da son günü komşu ayın sezonuyla ücretlenebiliyordu. Artık takvim tarihi esas alınır ve bir bildirim bunu size bir kez söyler.</li>
+<li class="">6.6'ya geri dönüp sezon ayarlarını orada değiştirir ve yeniden güncellerseniz ilk güncellemedeki takvim korunur.</li>
+</ul>
+<hr>
+<p><strong>Nereden alınır?</strong> MHM Rentiva <a href="https://wordpress.org/plugins/mhm-rentiva/" target="_blank" rel="noopener noreferrer" class="">WordPress.org</a>'da ve GitHub'da <a href="https://github.com/MaxHandMade/mhm-rentiva/releases/tag/v6.7.0" target="_blank" rel="noopener noreferrer" class=""><code>v6.7.0</code></a> olarak yayındadır. WordPress bunu olağan bir güncelleme olarak sunar. Önceki güncelleme <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.6.3-release">6.6.3 sürüm notlarındadır</a>; değişikliklerin tam listesi eklentinin değişiklik günlüğündedir.</p>]]></content:encoded>
+            <category>release</category>
+            <category>rentiva</category>
+            <category>pricing</category>
+            <category>bookings</category>
+            <category>payments</category>
+        </item>
         <item>
             <title><![CDATA[MHM Rentiva 6.6.3 — “Güncelle” sözleşme nüshası olmayan rezervasyonları yeniden kaydediyor]]></title>
             <link>https://MaxHandMade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.6.3-release</link>
@@ -873,102 +936,6 @@
             <category>elementor</category>
             <category>privacy</category>
             <category>security</category>
-        </item>
-        <item>
-            <title><![CDATA[MHM Rentiva Pro 6.3.0 — Bayi IBAN'ları ve belgeleri şifreli saklanıyor, mesajlar konuşma olarak yeniden kuruldu, bayi ayarları tek yerde]]></title>
-            <link>https://MaxHandMade.github.io/mhm-rentiva-docs/tr/blog/rentiva-pro-v6.3.0-release</link>
-            <guid>https://MaxHandMade.github.io/mhm-rentiva-docs/tr/blog/rentiva-pro-v6.3.0-release</guid>
-            <pubDate>Sun, 11 Oct 2026 06:30:00 GMT</pubDate>
-            <description><![CDATA[6.3.0 bayilerin teslim ettiklerini koruyor: IBAN'lar, kimlik belgeleri ve araç belgeleri şifreleniyor ve medya kütüphanesinin dışında tutuluyor. Mesajlar konuşma olarak yeniden kuruldu; Bayi Yönetimi bir bayi ayrıntı sayfası ve bütün bayi ayarları için tek bir yer kazandı. Önce MHM Rentiva'yı (Lite) 6.2.0'a, sonra Pro'yu güncelleyin. MHM Rentiva Pro 6.1.0 ve öncesi MHM Rentiva 6.2.0 ile birlikte bayi panelinde hatayla duruyor; iki güncellemeyi art arda yapın.]]></description>
-            <content:encoded><![CDATA[<p>6.3.0 bayilerin teslim ettiklerini koruyor: IBAN'lar, kimlik belgeleri ve araç belgeleri şifreleniyor ve medya kütüphanesinin dışında tutuluyor. Mesajlar konuşma olarak yeniden kuruldu; Bayi Yönetimi bir bayi ayrıntı sayfası ve bütün bayi ayarları için tek bir yer kazandı. <strong>Önce MHM Rentiva'yı (Lite) 6.2.0'a, sonra Pro'yu güncelleyin.</strong> MHM Rentiva Pro 6.1.0 ve öncesi MHM Rentiva 6.2.0 ile birlikte bayi panelinde hatayla duruyor; iki güncellemeyi art arda yapın.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="bayi-ibanları-ve-belgeleri-şifreli-saklanıyor">Bayi IBAN'ları ve belgeleri şifreli saklanıyor<a href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-pro-v6.3.0-release#bayi-ibanlar%C4%B1-ve-belgeleri-%C5%9Fifreli-saklan%C4%B1yor" class="hash-link" aria-label="Bayi IBAN'ları ve belgeleri şifreli saklanıyor doğrudan bağlantı" title="Bayi IBAN'ları ve belgeleri şifreli saklanıyor doğrudan bağlantı" translate="no">​</a></h2>
-<ul>
-<li class=""><strong>IBAN'lar ve kimlik belgeleri</strong> (kimlik, ehliyet, adres belgesi) şifreleniyor ve medya kütüphanesinin dışında saklanıyor. Belgeler yalnızca JPG, PNG ya da PDF olarak kabul ediliyor, türü ve boyutu denetleniyor. Yöneticiler IBAN'ı Göster / Kopyala / Gizle ile açıyor, belgeleri kimin baktığını kaydeden yollardan görüyor; ödeme dökümleri IBAN'ı maskeli gösteriyor.</li>
-<li class=""><strong>Araç ruhsatı ve sigorta belgeleri</strong> de herkese açık medya kütüphanesinden çıkıyor. Araç düzenleme ekranında, kimin baktığını kaydeden bir Araç Belgeleri kutusu var; bir bayi belgesini yenileyince yönetici e-posta alıyor.</li>
-<li class=""><strong>Güncellemede mevcut IBAN'lar ve belgeler dönüştürülüyor; eski belge ekleri şifreli depoya kopyalandıktan sonra medya kütüphanesinden siliniyor.</strong> Böyle bir dosyayı gösteren galeri ya da kapak girdileri kaldırılıyor.</li>
-</ul>
-<p><strong>Önerilen:</strong> ek bir ayar yapılmazsa şifreleme anahtarları <code>wp-config.php</code>'deki WordPress anahtarlarından türetiliyor; bu anahtarlar değişirse saklanan IBAN'lar ve belgeler okunamıyor. Verinin kendine ait bir anahtarı olsun diye <code>wp-config.php</code>'ye <code>MHM_RENTIVA_SENSITIVE_KEY</code> tanımlayın — yönetici uyarısı bunu öneriyor, nereye yazılacağını anlatıyor ve yeni bir anahtarla hazır bir <code>define()</code> satırı basıyor.</p>
-<div class="theme-admonition theme-admonition-caution admonition_xJq3 alert alert--warning"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8.893 1.5c-.183-.31-.52-.5-.887-.5s-.703.19-.886.5L.138 13.499a.98.98 0 0 0 0 1.001c.193.31.53.501.886.501h13.964c.367 0 .704-.19.877-.5a1.03 1.03 0 0 0 .01-1.002L8.893 1.5zm.133 11.497H6.987v-2.003h2.039v2.003zm0-3.004H6.987V5.987h2.039v4.006z"></path></svg></span>Bilinen sınır</div><div class="admonitionContent_BuS1"><p>Güncellemeden sonra IBAN'ı okunamayan bir bayi — örneğin bayi onaylandıktan sonra <code>wp-config.php</code>'deki WordPress anahtarları değiştirildiyse — <strong>IBAN yeniden girilene kadar ödeme talep edemiyor ve 6.3.0'da IBAN'ı yeniden girmek için bir form yok.</strong> Yönetici uyarısı bu bayilerin her birini adıyla ve bağlantısıyla gösteriyor.</p></div></div>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="mesajlar-konuşma-olarak-yeniden-kuruldu">Mesajlar konuşma olarak yeniden kuruldu<a href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-pro-v6.3.0-release#mesajlar-konu%C5%9Fma-olarak-yeniden-kuruldu" class="hash-link" aria-label="Mesajlar konuşma olarak yeniden kuruldu doğrudan bağlantı" title="Mesajlar konuşma olarak yeniden kuruldu doğrudan bağlantı" translate="no">​</a></h2>
-<p>Bir konuşma, bir ilk mesaj ve onun yanıtlarından oluşuyor. Yeni bir yönetici gelen kutusu ve konuşma görünümü var — öncelik, son etkinlik, müşteri, durum ve ilgili rezervasyon — katlanıp durumunu hatırlayan yan kartlarla. Müşteriler yalnızca kendi konuşmalarını, düz metin olarak görüyor. E-posta kuralları açık: durum e-postası yalnızca yöneticinin tek bir değişikliği için, her yönetici yanıtı için tam bir e-posta, toplu işlemlerde ve güncellemede hiç e-posta yok, otomatik yanıt yalnızca yeni bir konuşma için. Mesajların kendi yetkileri var. Mevcut mesajlar güncellemede, e-posta gönderilmeden bir kez dönüştürülüyor. Mesajlar e-posta bildirimleri artık gerçekten kapatılabiliyor.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="bayi-yönetimi">Bayi yönetimi<a href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-pro-v6.3.0-release#bayi-y%C3%B6netimi" class="hash-link" aria-label="Bayi yönetimi doğrudan bağlantı" title="Bayi yönetimi doğrudan bağlantı" translate="no">​</a></h2>
-<ul>
-<li class=""><strong>Bir bayi ayrıntı sayfası:</strong> rakamlar, iletişim (şehir düzenlenebilir), denetlenen IBAN gösterimiyle ödeme ve vergi bilgileri, onaylanmış başvuru ve belgeleri, güvenilirlik ve rozet, geçerli komisyon ve kaynağı, bayinin araçlarındaki rezervasyonlar ve yorumlar, askıya alma / yeniden etkinleştirme.</li>
-<li class=""><strong>Bayi Yönetimi Aktif Bayiler ile açılıyor</strong>; her bayi için e-posta, şehir, araç sayısı, geçerli komisyon ve puan, bir sayaç şeridi ve bir "Şehre göre gelir" kartı var. Onaylama, reddetme, IBAN ve askıya alma işlemleri tarayıcı açılır penceresi yerine sayfa içinde onay istiyor. Üç belgesi eklenmemiş bir başvuru reddediliyor.</li>
-<li class=""><strong>Bütün bayi ayarları Eklenti Ayarları &gt; Bayi Pazaryeri altına taşındı</strong>; Bayi Yönetimi'nin Ayarlar sekmesi kalktı. Yeni "Yeni bayi başvurularını kabul et" anahtarı varsayılan olarak açık. İlan ücreti ayarları artık gerçekten kaydediliyor. Sekiz ayrı bayi seçeneği güncellemede oraya taşınıyor.</li>
-<li class="">MHM Rentiva'nın <strong>Müşteriler</strong> ekranında bayiler "Bayi" ya da "Askıdaki bayi" rozeti taşıyor; <strong>Rezervasyonlar</strong> ekranına Bayi süzgeci ve sütunu eklendi.</li>
-</ul>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="düzeltmeler">Düzeltmeler<a href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-pro-v6.3.0-release#d%C3%BCzeltmeler" class="hash-link" aria-label="Düzeltmeler doğrudan bağlantı" title="Düzeltmeler doğrudan bağlantı" translate="no">​</a></h2>
-<ul>
-<li class=""><strong>Komisyon oranı kaydedilmemiş yeni bir kurulum artık WooCommerce ödemelerini, tamamlamalarını ve iadelerini bozmuyor.</strong> Komisyon bir sipariş notuyla bekletiliyor ve sonradan kaydedilen oranla yazılıyor; bir yönetici uyarısı kaç komisyonun beklediğini gösteriyor.</li>
-<li class="">Tek bir bekleyen bayi başvurusu artık giriş yapmış diğer bütün müşterilerin panelini boşaltmıyor.</li>
-<li class="">Bayi e-postaları (13 şablon ve ödeme dökümü), bayileri Hesabım'a geri göndermek yerine Bayi Paneli'nin ilgili bölümüne bağlanıyor.</li>
-<li class="">Müşteri, araç ve gelir raporları yalnızca tamamlanmış ve onaylanmış rezervasyonları sayıyor; aynı anda yapılan genel oran değişiklikleri artık birbirini ezmiyor.</li>
-<li class="">Altı Pro Elementor bileşeninin hepsi içinde kaydedilen ayarları uyguluyor; kaydedilip yok sayılan ayarlar artık uygulanıyor — örneğin Transfer Arama'nın "Dikey" yerleşimi ve artık kayıtlı konum türlerinizi listeleyen Popüler Rotalar kalkış türü süzgeci. Hiçbir işe yaramayan ayarlar Mesajlar bloğundan, Transfer Sonuçları'ndan, Transfer Arama'dan ve Popüler Rotalar'dan kaldırıldı.</li>
-</ul>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="geliştiriciler-için">Geliştiriciler için<a href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-pro-v6.3.0-release#geli%C5%9Ftiriciler-i%C3%A7in" class="hash-link" aria-label="Geliştiriciler için doğrudan bağlantı" title="Geliştiriciler için doğrudan bağlantı" translate="no">​</a></h2>
-<p>Kaldırılanlar: <code>mhmrentiva_message_read</code> eylemi, <code>mhmrentiva_account_vendor_panel</code> filtresi, eski mesaj formu işleyicileri ve <code>Message::mark_as_read()</code>, <code>VendorApplicationManager::encrypt_iban()</code> / <code>decrypt_iban()</code> gibi yöntemler, <code>GET/POST /vendors/settings</code> REST yolları. <code>mhmrentiva_message_status_changed</code> artık konuşmanın ilk mesajının kimliğini ve <code>array( 'actor' =&gt; … )</code> geçiriyor. <strong>Saklanan IBAN'ların biçimi değişti:</strong> IBAN meta'sını doğrudan okuyan kod çalışmıyor. Güncellemede beş veritabanı adımı bir kez çalışıyor.</p>
-<hr>
-<p><strong>Nereden alınır.</strong> Pro 6.3.0, GitHub'da <code>v6.3.0</code> olarak yayınlandı ve wpalemi.com üzerindeki MHM Rentiva Pro indirmesiyle sunuluyor. Önce <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.2.0-release">MHM Rentiva'yı 6.2.0'a</a> güncelleyin. Tam sürüm notu eklentiyle birlikte iki dilde geliyor.</p>]]></content:encoded>
-            <category>release</category>
-            <category>rentiva</category>
-            <category>pro</category>
-            <category>vendor</category>
-            <category>security</category>
-            <category>messages</category>
-            <category>admin</category>
-        </item>
-        <item>
-            <title><![CDATA[MHM Rentiva 6.2.0 — İletişim mesajları kendi ekranında, müşteri paneli emekliye ayrıldı, yok sayılan blok ve Elementor ayarları artık uygulanıyor]]></title>
-            <link>https://MaxHandMade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.2.0-release</link>
-            <guid>https://MaxHandMade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.2.0-release</guid>
-            <pubDate>Sun, 11 Oct 2026 06:00:00 GMT</pubDate>
-            <description><![CDATA[6.2.0 dört haftalık çalışmayı bir araya getiriyor. İletişim mesajları kendi ekranına, ekleri özel bir klasöre taşınıyor; ayrı müşteri paneli Hesabım lehine emekliye ayrılıyor ve kaydedildiği hâlde sayfaya hiç ulaşmayan blok ve Elementor ayarları artık etkili. Sürüm WordPress.org'da yayında; WordPress size sıradan bir güncelleme olarak sunar. MHM Rentiva Pro kullanıyor musunuz? Pro 6.1.0 ve öncesi bu sürümle birlikte bayi panelinde hatayla duruyor — hemen ardından Pro'yu 6.3.0'a güncelleyin.]]></description>
-            <content:encoded><![CDATA[<p>6.2.0 dört haftalık çalışmayı bir araya getiriyor. İletişim mesajları kendi ekranına, ekleri özel bir klasöre taşınıyor; ayrı müşteri paneli Hesabım lehine emekliye ayrılıyor ve kaydedildiği hâlde sayfaya hiç ulaşmayan blok ve Elementor ayarları artık etkili. Sürüm WordPress.org'da yayında; WordPress size sıradan bir güncelleme olarak sunar. <strong>MHM Rentiva Pro kullanıyor musunuz?</strong> Pro 6.1.0 ve öncesi bu sürümle birlikte bayi panelinde hatayla duruyor — hemen ardından Pro'yu 6.3.0'a güncelleyin.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="i̇letişim-mesajları-kendi-ekranında">İletişim mesajları kendi ekranında<a href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.2.0-release#i%CC%87leti%C5%9Fim-mesajlar%C4%B1-kendi-ekran%C4%B1nda" class="hash-link" aria-label="İletişim mesajları kendi ekranında doğrudan bağlantı" title="İletişim mesajları kendi ekranında doğrudan bağlantı" translate="no">​</a></h2>
-<p><strong>MHM Rentiva &gt; İletişim Mesajları</strong> yeni bir ekran: istatistikler, Yeni / Okundu / Yanıtlandı sekmeleri, ay süzgeci, arama, toplu işlemler ve gönderenin kartını ve diğer mesajlarını gösteren bir ayrıntı görünümü. E-postayla yanıt verebiliyor, bir mesajı yanıtlandı olarak işaretleyebiliyorsunuz; menü de kaç mesajın okunmadığını gösteriyor. Eski liste ve düzenleme ekranlarının bağlantıları yeni ekranı açıyor; mevcut mesajlar güncellemede bir kez okundu olarak işaretleniyor.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="ekler-özel-bir-klasöre-taşınıyor">Ekler özel bir klasöre taşınıyor<a href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.2.0-release#ekler-%C3%B6zel-bir-klas%C3%B6re-ta%C5%9F%C4%B1n%C4%B1yor" class="hash-link" aria-label="Ekler özel bir klasöre taşınıyor doğrudan bağlantı" title="Ekler özel bir klasöre taşınıyor doğrudan bağlantı" translate="no">​</a></h2>
-<p>İletişim formu ekleri artık <code>uploads/mhm-rentiva-private/contact/</code> adlı özel bir klasörde, rastgele adlarla saklanıyor. Yalnızca yöneticinin <strong>İndir</strong> düğmesiyle indirilebiliyor; mesaj silinince dosyası da siliniyor. Güncellemede mevcut ekler oraya taşınıyor ve <strong>eski herkese açık adresleri artık çalışmıyor</strong>; taşınamayan dosyalar bir kez yönetici uyarısında listeleniyor. Ekler 5 MB ile sınırlı.</p>
-<ul>
-<li class=""><strong>nginx kullanıyorsanız</strong> eklentinin readme dosyasındaki gizlilik bölümünde yer alan engelleme kuralını ekleyin: <code>location ^~ /wp-content/uploads/mhm-rentiva-private/ { deny all; }</code>. Apache'de klasör, doğrudan erişimi engelleyen bir <code>.htaccess</code> ile geliyor.</li>
-<li class=""><strong>Bir medya aktarma (offload) eklentisi mi kullanıyorsunuz?</strong> Bu klasörü onun dışında bırakın.</li>
-</ul>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="müşteri-paneli-emekliye-ayrıldı">Müşteri paneli emekliye ayrıldı<a href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.2.0-release#m%C3%BC%C5%9Fteri-paneli-emekliye-ayr%C4%B1ld%C4%B1" class="hash-link" aria-label="Müşteri paneli emekliye ayrıldı doğrudan bağlantı" title="Müşteri paneli emekliye ayrıldı doğrudan bağlantı" translate="no">​</a></h2>
-<p><code>[rentiva_user_dashboard]</code>, bloğu ve Elementor bileşeni artık bir panel çizmiyor. Giriş yapmış müşteri tek bir satır ve <strong>Hesabım</strong> bağlantısı görüyor; ziyaretçi hiçbir şey görmüyor; yöneticiler ayrıca bunu sayfadan kaldırmalarını isteyen bir uyarı görüyor. Blok ve bileşen düzenleyicilerde gizlendi; Kısa Kod Sayfaları artık bu sayfayı oluşturmayı önermiyor. Müşteriler rezervasyonlarını, favorilerini ve ödemelerini Hesabım'da buluyor. Ayrıntı: <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/docs/features-usage/shortcodes/user-dashboard">Master account dashboard (emekli)</a>.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="yok-sayılan-blok-ve-elementor-ayarları-artık-uygulanıyor">Yok sayılan blok ve Elementor ayarları artık uygulanıyor<a href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.2.0-release#yok-say%C4%B1lan-blok-ve-elementor-ayarlar%C4%B1-art%C4%B1k-uygulan%C4%B1yor" class="hash-link" aria-label="Yok sayılan blok ve Elementor ayarları artık uygulanıyor doğrudan bağlantı" title="Yok sayılan blok ve Elementor ayarları artık uygulanıyor doğrudan bağlantı" translate="no">​</a></h2>
-<ul>
-<li class=""><strong>Kaydedilen ayarlar sayfaya ulaşıyor.</strong> Bunlardan bazıları: iletişim formunun türü, telefon, şirket, araç, öncelik ve ek dosya alanları, teması ve otomatik yanıtı (her form "genel" olarak çıkıyordu); araç listesinin Sütunlar ayarı; artık "İncelemeleri Göster" ayarına bağlı olan araç detayındaki "Derecelendirmeler ve Yorumlar" bölümü; müsaitlik takviminin yüksekliği. Varsayılanlar eski görünümü koruyor; sayfa yalnızca bu ayarlardan biri değiştirilmişse değişiyor.</li>
-<li class=""><strong>Elementor stil denetimleri</strong> araç kartlarını, listeleri, ızgaraları, öne çıkan araçları ve rezervasyon düğmesini artık gerçekten biçimlendiriyor — çoğu önceden hiçbir şeyi hedeflemiyordu. Önceden kaydedip hiç görmediğiniz renk ve boşluk değerleri artık görünebilir.</li>
-<li class=""><strong>Blok ayarları kalıcı.</strong> Blok düzenleyicide değiştirilip kaydedilen bir ayar artık her çizimde ezilmiyor.</li>
-<li class=""><strong>Hiçbir işe yaramayan ayarlar kaldırıldı</strong>: bloklardan, bileşenlerden ve kısa kodlardan. Kayıtlı bir değer yalnızca yok sayılıyor, sayfa eskisi gibi görünüyor. Bu belgelerdeki kısa kod sayfaları artık bunları listelemiyor.</li>
-<li class=""><strong>Kısa kod metninde iki öznitelik değişti:</strong> Öne Çıkan Araçlar artık <code>show_book_button</code> okumuyor — <code>show_booking_button="0"</code> kullanın — ve Birleşik Arama artık <code>layout</code> okumuyor — <code>search_layout="vertical"</code> kullanın. Arama Sonuçları'nda Sıralama Ölçütü ve Sıralama Düzeni yerine tek bir <strong>Varsayılan Sıralama Düzeni</strong> (<code>default_sort</code>) var.</li>
-</ul>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="fark-edeceğiniz-küçük-şeyler">Fark edeceğiniz küçük şeyler<a href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.2.0-release#fark-edece%C4%9Finiz-k%C3%BC%C3%A7%C3%BCk-%C5%9Feyler" class="hash-link" aria-label="Fark edeceğiniz küçük şeyler doğrudan bağlantı" title="Fark edeceğiniz küçük şeyler doğrudan bağlantı" translate="no">​</a></h2>
-<ul>
-<li class=""><strong>Araç kartları</strong> 3:2 oranlı görsel ve aracın gerçek puanını gösteriyor; puanı olmayan araçta puan görünmüyor, "★ 4.8 (120 yorum)" yer tutucusu kalktı. Rezervasyon düğmesi araç hizmet dışıysa "Kullanım dışı" yazıyor, değilse bileşenin metnini, o yoksa genel "Şimdi Rezervasyon Yap Düğmesi" metninizi kullanıyor. Rezervasyon formu da aynı görünümü aldı ve araç detay sayfasının düzenine uyuyor.</li>
-<li class=""><strong>Müşteriler ekranı:</strong> Toplam Harcama, Aktif, VIP ve Ort. Harcama yalnızca tamamlanmış ya da onaylanmış rezervasyonları sayıyor; WooCommerce üzerinden ödeme yapmış müşterilerin telefonu ve adresi görünüyor; iki telefon kaydı olan bir müşteri artık iki kez görünmüyor.</li>
-<li class=""><strong>Hesabım listeleri:</strong> Ödeme Geçmişi'nin 2. sayfasına yeniden ulaşılabiliyor; Rezervasyonlarım ve Ödeme Geçmişi sayfalamadan önce süzüyor, böylece süzülen sayfa dolu geliyor.</li>
-<li class=""><strong>Müşteri yorumlarının "Daha Fazla Yükle"</strong> düğmesi sıralamayı, süzgeçleri ve görünüm seçeneklerini koruyor.</li>
-<li class=""><strong>Ön yüz artık ziyaretçinin işletim sistemi karanlık modda diye koyulaşmıyor</strong>; buna temanız ve eklentinin kendi Karanlık Mod ayarı karar veriyor.</li>
-</ul>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="güvenlik-ve-gizlilik">Güvenlik ve gizlilik<a href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.2.0-release#g%C3%BCvenlik-ve-gizlilik" class="hash-link" aria-label="Güvenlik ve gizlilik doğrudan bağlantı" title="Güvenlik ve gizlilik doğrudan bağlantı" translate="no">​</a></h2>
-<ul>
-<li class="">Bir aracın galerisi ve öne çıkan görseli yalnızca düzenleyen kullanıcının yüklediği ya da kullanabileceği görselleri kabul ediyor, hassas bir belgeyi asla kabul etmiyor. Daha önce kaydedilmiş galeri girdileri yalnızca kaynağı güvenilirse gösteriliyor. Bir görseli araca eklemek o aracı düzenleme yetkisi gerektiriyor.</li>
-<li class="">İletişim formunun özel alıcısı (<code>email_to</code>) yalnızca bu adres formu barındıran sayfada hâlâ ayarlıyken kullanılıyor; aksi hâlde mesaj genel alıcıya gidiyor.</li>
-<li class="">Ziyaretçinin IP adresi artık yönetici e-postasında yer almıyor; iletişim formunun türü ve önceliği izin verilen değerlere göre denetleniyor.</li>
-<li class="">Veritabanı temizliği artık MHM Rentiva Pro'nun mesaj konuşması, bekletilen komisyon ve bayi IBAN kayıtlarını silmiyor.</li>
-</ul>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="geliştiriciler-için">Geliştiriciler için<a href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.2.0-release#geli%C5%9Ftiriciler-i%C3%A7in" class="hash-link" aria-label="Geliştiriciler için doğrudan bağlantı" title="Geliştiriciler için doğrudan bağlantı" translate="no">​</a></h2>
-<p>On hook ve müşteri paneli sınıfları kaldırıldı; aralarında <code>mhmrentiva_dashboard_*</code> filtreleri ve üç <code>mhmrentiva_availability_calendar_*</code> filtresi var. <code>render_shortcode()</code> ve <code>output_shortcode()</code> kullanımdan kalkmış ara yöntem olarak duruyor — <code>render_canonical()</code> kullanın. Yeni hook'lar arasında <code>mhmrentiva_contact_recipient_fallback</code>, <code>mhmrentiva_gallery_attachment_allowed</code> ve <code>mhmrentiva_retired_dashboard_notice</code> var; ayrıca <code>mhm-rentiva/v1/contact-messages</code> altında REST yolları (yalnızca yöneticiler). Güncellemede üç veritabanı adımı bir kez çalışıyor: iletişim durumları, iletişim ekleri ve Elementor stil kimlikleri.</p>
-<hr>
-<p><strong>Nereden alınır.</strong> 6.2.0 <a href="https://wordpress.org/plugins/mhm-rentiva/" target="_blank" rel="noopener noreferrer" class="">WordPress.org</a>'da ve GitHub'da <a href="https://github.com/MaxHandMade/mhm-rentiva/releases/tag/v6.2.0" target="_blank" rel="noopener noreferrer" class=""><code>v6.2.0</code></a> olarak yayında; ikisi de aynı dosyaları taşıyor. WordPress.org yeni sürümleri sitelere sunmadan önce birkaç saat bekletiyor. <strong>MHM Rentiva Pro kullanıyor musunuz?</strong> Önce MHM Rentiva'yı, ardından <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-pro-v6.3.0-release">Pro'yu 6.3.0'a</a> güncelleyin — Pro 6.1.0 ve öncesi bu sürümle birlikte bayi panelinde hatayla duruyor. Tam sürüm notu eklentiyle birlikte iki dilde geliyor.</p>]]></content:encoded>
-            <category>release</category>
-            <category>rentiva</category>
-            <category>contact</category>
-            <category>elementor</category>
-            <category>blocks</category>
-            <category>security</category>
-            <category>admin</category>
         </item>
     </channel>
 </rss>

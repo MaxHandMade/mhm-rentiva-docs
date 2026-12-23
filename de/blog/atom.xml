@@ -2,11 +2,82 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://MaxHandMade.github.io/mhm-rentiva-docs/de/blog</id>
     <title>MHM Rentiva Documentation Blog</title>
-    <updated>2026-12-22T13:00:00.000Z</updated>
+    <updated>2026-12-23T12:30:00.000Z</updated>
     <generator>https://github.com/jpmonette/feed</generator>
     <link rel="alternate" href="https://MaxHandMade.github.io/mhm-rentiva-docs/de/blog"/>
     <subtitle>MHM Rentiva Documentation Blog</subtitle>
     <icon>https://MaxHandMade.github.io/mhm-rentiva-docs/de/img/favicon.png</icon>
+    <entry>
+        <title type="html"><![CDATA[MHM Rentiva Pro 6.9.0 — Zeitraumpreise für ein Fahrzeug und Mindesttage pro Zeitraum]]></title>
+        <id>https://MaxHandMade.github.io/mhm-rentiva-docs/de/blog/rentiva-pro-v6.9.0-release</id>
+        <link href="https://MaxHandMade.github.io/mhm-rentiva-docs/de/blog/rentiva-pro-v6.9.0-release"/>
+        <updated>2026-12-23T12:30:00.000Z</updated>
+        <summary type="html"><![CDATA[6.9.0 baut auf dem Preiskalender von MHM Rentiva 6.7.0 auf Neben einem älteren Lite schaltet sich Pro 6.9.0 mit einem Hinweis selbst ab. Pro führt bei dieser Aktualisierung keinen Datenbankschritt aus. Websites mit Lizenz sehen auf der Plugin-Seite unter MHM Rentiva Pro, dass 6.9.0 verfügbar ist; lade das ZIP aus deinem wpalemi.com-Konto herunter und lade es hoch.]]></summary>
+        <content type="html"><![CDATA[<p>6.9.0 baut auf dem Preiskalender von MHM Rentiva 6.7.0 auf: Ein einzelnes Fahrzeug kann in einer Saison oder einem Sonderzeitraum einen eigenen Preis haben, und ein Zeitraum kann eine Mindestzahl an Miettagen verlangen. <strong>Aktualisiere zuerst MHM Rentiva (Lite) auf 6.7.0, dann Pro:</strong> Neben einem älteren Lite schaltet sich Pro 6.9.0 mit einem Hinweis selbst ab. Pro führt bei dieser Aktualisierung keinen Datenbankschritt aus. Websites mit Lizenz sehen auf der Plugin-Seite unter MHM Rentiva Pro, dass 6.9.0 verfügbar ist; lade das ZIP aus deinem wpalemi.com-Konto herunter und lade es hoch.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="zeitraumpreise-für-ein-fahrzeug">Zeitraumpreise für ein Fahrzeug<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-pro-v6.9.0-release#zeitraumpreise-f%C3%BCr-ein-fahrzeug" class="hash-link" aria-label="Direkter Link zur Zeitraumpreise für ein Fahrzeug" title="Direkter Link zur Zeitraumpreise für ein Fahrzeug" translate="no">​</a></h2>
+<p>Die Bearbeitungsansicht des Fahrzeugs hat ein neues Feld <strong>Zeitraumpreise</strong>. In jeder Saison und jedem kommenden Sonderzeitraum folgt das Fahrzeug der allgemeinen Regel, hat einen eigenen Multiplikator (0,1 bis 100) oder einen festen Tagespreis. Das Ergebnis für einen Tag siehst du schon beim Tippen.</p>
+<p>Beispiel: Ein Fahrzeug kostet 1.950 pro Tag und hat für den Sommer einen festen Preis von 2.800. Fünf Tage im Juli kosten 14.000. Auf einen festen Preis wird der Wochentagsmultiplikator nicht angewendet, und das Fahrzeug braucht einen eigenen Tagespreis.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="mindesttage-eines-zeitraums">Mindesttage eines Zeitraums<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-pro-v6.9.0-release#mindesttage-eines-zeitraums" class="hash-link" aria-label="Direkter Link zur Mindesttage eines Zeitraums" title="Direkter Link zur Mindesttage eines Zeitraums" translate="no">​</a></h2>
+<p>Die Formulare für Saisons und Sonderzeiträume haben das Feld <strong>Mindesttage</strong>. Eine Miete mit mindestens einem berechneten Tag im Zeitraum braucht so viele Tage; berührt sie mehrere Zeiträume, gilt der höchste Wert. Bei 3 Tagen für den Sommer wird eine zweitägige Miete im Juli abgelehnt.</p>
+<p>Beides gilt nur, solange die Saisonpreise im Kalender eingeschaltet sind. Siehe <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/de/docs/features-usage/pricing-calendar#pro">Pro: Mindesttage und Zeitraumpreise je Fahrzeug</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="fahrzeugtausch">Fahrzeugtausch<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-pro-v6.9.0-release#fahrzeugtausch" class="hash-link" aria-label="Direkter Link zur Fahrzeugtausch" title="Direkter Link zur Fahrzeugtausch" translate="no">​</a></h2>
+<p>Ein Tausch wird abgelehnt, wenn das neue Fahrzeug die Mindest- oder Höchstmietdauer verletzt, die das alte eingehalten hat. Die Meldung verweist auf die Bearbeitungsansicht der Buchung, in der Mitarbeitende außerhalb der Regeln speichern können. Transfers sind ausgenommen.</p>
+<hr>
+<p><strong>Wo du es bekommst.</strong> MHM Rentiva Pro erhältst du über dein Konto auf <a href="https://wpalemi.com/" target="_blank" rel="noopener noreferrer" class="">wpalemi.com</a>. Die vorherige Aktualisierung steht in den <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-pro-v6.8.1-release">Versionshinweisen zu Pro 6.8.1</a>.</p>]]></content>
+        <author>
+            <name>MaxHandMade</name>
+            <uri>https://github.com/MaxHandMade</uri>
+        </author>
+        <category label="release" term="release"/>
+        <category label="rentiva" term="rentiva"/>
+        <category label="pro" term="pro"/>
+        <category label="pricing" term="pricing"/>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[MHM Rentiva 6.7.0 — Saisons, besondere Termine und Wochentage in einem Preiskalender]]></title>
+        <id>https://MaxHandMade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.7.0-release</id>
+        <link href="https://MaxHandMade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.7.0-release"/>
+        <updated>2026-12-23T12:00:00.000Z</updated>
+        <summary type="html"><![CDATA[6.7.0 bringt deine Preise auf eine Seite, MHM Rentiva > Preiskalender: Saisons, die an jedem beliebigen Tag beginnen und enden, einmalige Sonderzeiträume und ein Multiplikator für jeden Wochentag, mit einer Vorschau vor dem Speichern. Die Mindest- und Höchstmietdauer gilt jetzt auf jedem Buchungsweg, und ein offener Warenkorb folgt dem aktuellen Preis. Die Aktualisierung führt einen Datenbankschritt aus, der deine Saison- und Wochenendeinstellungen in den Kalender überträgt; deine Preise bleiben gleich. Du nutzt MHM Rentiva Pro? Aktualisiere zuerst MHM Rentiva, dann Pro auf 6.9.0.]]></summary>
+        <content type="html"><![CDATA[<p>6.7.0 bringt deine Preise auf eine Seite, <strong>MHM Rentiva &gt; Preiskalender</strong>: Saisons, die an jedem beliebigen Tag beginnen und enden, einmalige Sonderzeiträume und ein Multiplikator für jeden Wochentag, mit einer Vorschau vor dem Speichern. Die Mindest- und Höchstmietdauer gilt jetzt auf jedem Buchungsweg, und ein offener Warenkorb folgt dem aktuellen Preis. <strong>Die Aktualisierung führt einen Datenbankschritt aus,</strong> der deine Saison- und Wochenendeinstellungen in den Kalender überträgt; deine Preise bleiben gleich. <strong>Du nutzt MHM Rentiva Pro?</strong> Aktualisiere zuerst MHM Rentiva, dann Pro auf 6.9.0.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="der-preiskalender">Der Preiskalender<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.7.0-release#der-preiskalender" class="hash-link" aria-label="Direkter Link zur Der Preiskalender" title="Direkter Link zur Der Preiskalender" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Saisons</strong> wiederholen sich jedes Jahr und beginnen und enden an jedem beliebigen Tag, nicht nur am Monatsanfang.</li>
+<li class=""><strong>Sonderzeiträume</strong> sind für einen Feiertag, eine Messe oder Neujahr gedacht. An diesen Tagen ersetzen sie die Saison.</li>
+<li class=""><strong>Wochentage:</strong> ein Multiplikator für jeden Tag der Woche statt eines einzigen für das Wochenende.</li>
+<li class=""><strong>Die Vorschau</strong> zeigt zwölf Monate, und die Tagesabfrage zeigt, wie sich der Preis eines Datums zusammensetzt, auch mit noch nicht gespeicherten Änderungen.</li>
+</ul>
+<p>Hat jemand anderes den Kalender gespeichert, während du daran gearbeitet hast, wird dein Speichern abgelehnt und du kannst die andere Version laden. Siehe <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/de/docs/features-usage/pricing-calendar">Preiskalender</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="miettage-und-warenkörbe">Miettage und Warenkörbe<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.7.0-release#miettage-und-warenk%C3%B6rbe" class="hash-link" aria-label="Direkter Link zur Miettage und Warenkörbe" title="Direkter Link zur Miettage und Warenkörbe" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Mindest- und Höchstmietdauer</strong> werden im Buchungsformular, im Warenkorb, im Checkout und bei Buchungen geprüft, die Mitarbeitende eintragen oder ändern. Mitarbeitende können <strong>Außerhalb der Mietregeln speichern</strong> wählen; der Buchungsverlauf hält das fest.</li>
+<li class=""><strong>Ein offener Warenkorb folgt dem aktuellen Preis.</strong> Hat sich die Summe geändert, sieht der Kunde die neue Summe vor dem Bezahlen.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="zahlungen">Zahlungen<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.7.0-release#zahlungen" class="hash-link" aria-label="Direkter Link zur Zahlungen" title="Direkter Link zur Zahlungen" translate="no">​</a></h2>
+<ul>
+<li class="">Nach einer abgelehnten Zahlung kann der Kunde es mit derselben Anzahlung erneut versuchen oder zwischen Anzahlung und vollständiger Zahlung wechseln.</li>
+<li class="">Die Bestellschaltfläche wartet, bis die neue Summe auf der Seite steht.</li>
+<li class="">Eine fehlgeschlagene oder zurückgestellte Bestellung verändert eine laufende Miete oder eine von Hand erfasste Zahlung nicht mehr.</li>
+</ul>
+<p>Siehe <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/de/docs/core-configuration/payments">Zahlungen</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="gut-zu-wissen-vor-der-aktualisierung">Gut zu wissen vor der Aktualisierung<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.7.0-release#gut-zu-wissen-vor-der-aktualisierung" class="hash-link" aria-label="Direkter Link zur Gut zu wissen vor der Aktualisierung" title="Direkter Link zur Gut zu wissen vor der Aktualisierung" translate="no">​</a></h2>
+<ul>
+<li class="">Ein Grundpreis-Multiplikator, den anderer Code außerhalb von 0,1 bis 100 gespeichert hatte, wird auf die nächste Grenze gesetzt.</li>
+<li class="">Ändert ein anderes Plugin die Zeitzone von PHP, konnte der erste oder letzte Tag eines Monats mit der Saison des Nachbarmonats berechnet werden. Jetzt zählt das Kalenderdatum, und ein Hinweis weist dich einmal darauf hin.</li>
+<li class="">Gehst du auf 6.6 zurück, änderst dort die Saisoneinstellungen und aktualisierst erneut, bleibt der Kalender der ersten Aktualisierung erhalten.</li>
+</ul>
+<hr>
+<p><strong>Wo du es bekommst.</strong> MHM Rentiva gibt es auf <a href="https://wordpress.org/plugins/mhm-rentiva/" target="_blank" rel="noopener noreferrer" class="">WordPress.org</a> und auf GitHub als <a href="https://github.com/MaxHandMade/mhm-rentiva/releases/tag/v6.7.0" target="_blank" rel="noopener noreferrer" class=""><code>v6.7.0</code></a>. WordPress bietet es als gewöhnliche Aktualisierung an. Die vorherige Aktualisierung steht in den <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.6.3-release">Versionshinweisen zu 6.6.3</a>; die vollständige Liste der Änderungen findest du im Changelog des Plugins.</p>]]></content>
+        <author>
+            <name>MaxHandMade</name>
+            <uri>https://github.com/MaxHandMade</uri>
+        </author>
+        <category label="release" term="release"/>
+        <category label="rentiva" term="rentiva"/>
+        <category label="pricing" term="pricing"/>
+        <category label="bookings" term="bookings"/>
+        <category label="payments" term="payments"/>
+    </entry>
     <entry>
         <title type="html"><![CDATA[MHM Rentiva 6.6.3 — „Aktualisieren“ speichert Buchungen ohne Vertragskopie wieder]]></title>
         <id>https://MaxHandMade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.6.3-release</id>
@@ -944,109 +1015,5 @@
         <category label="elementor" term="elementor"/>
         <category label="privacy" term="privacy"/>
         <category label="security" term="security"/>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[MHM Rentiva Pro 6.3.0 – IBANs und Dokumente der Anbieter verschlüsselt gespeichert, Nachrichten als Unterhaltungen neu aufgebaut und alle Anbieter-Einstellungen an einem Ort]]></title>
-        <id>https://MaxHandMade.github.io/mhm-rentiva-docs/de/blog/rentiva-pro-v6.3.0-release</id>
-        <link href="https://MaxHandMade.github.io/mhm-rentiva-docs/de/blog/rentiva-pro-v6.3.0-release"/>
-        <updated>2026-10-11T06:30:00.000Z</updated>
-        <summary type="html"><![CDATA[6.3.0 schützt, was Anbieter übermitteln: IBANs, Ausweisdokumente und Fahrzeugdokumente werden verschlüsselt und von der Mediathek ferngehalten. Nachrichten werden als Unterhaltungen neu aufgebaut, und die Anbieterverwaltung erhält eine Detailseite für Anbieter sowie einen zentralen Ort für alle Anbieter-Einstellungen. Aktualisiere zuerst MHM Rentiva (Lite) auf 6.2.0, danach Pro. MHM Rentiva Pro 6.1.0 oder älter bricht neben MHM Rentiva 6.2.0 im Anbieter-Panel mit einem Fehler ab, führe die beiden Updates also direkt nacheinander durch.]]></summary>
-        <content type="html"><![CDATA[<p>6.3.0 schützt, was Anbieter übermitteln: IBANs, Ausweisdokumente und Fahrzeugdokumente werden verschlüsselt und von der Mediathek ferngehalten. Nachrichten werden als Unterhaltungen neu aufgebaut, und die Anbieterverwaltung erhält eine Detailseite für Anbieter sowie einen zentralen Ort für alle Anbieter-Einstellungen. <strong>Aktualisiere zuerst MHM Rentiva (Lite) auf 6.2.0, danach Pro.</strong> MHM Rentiva Pro 6.1.0 oder älter bricht neben MHM Rentiva 6.2.0 im Anbieter-Panel mit einem Fehler ab, führe die beiden Updates also direkt nacheinander durch.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="ibans-und-dokumente-der-anbieter-werden-verschlüsselt-gespeichert">IBANs und Dokumente der Anbieter werden verschlüsselt gespeichert<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-pro-v6.3.0-release#ibans-und-dokumente-der-anbieter-werden-verschl%C3%BCsselt-gespeichert" class="hash-link" aria-label="Direkter Link zur IBANs und Dokumente der Anbieter werden verschlüsselt gespeichert" title="Direkter Link zur IBANs und Dokumente der Anbieter werden verschlüsselt gespeichert" translate="no">​</a></h2>
-<ul>
-<li class=""><strong>IBANs und Ausweisdokumente</strong> (Ausweis, Führerschein, Adressnachweis) werden verschlüsselt und außerhalb der Mediathek gespeichert. Dokumente werden nur als JPG, PNG oder PDF akzeptiert und auf Typ und Größe geprüft. Administratoren zeigen eine IBAN über „Anzeigen / Kopieren / Ausblenden“ an und öffnen Dokumente über Routen, die protokollieren, wer sie angesehen hat; Auszahlungsabrechnungen zeigen eine maskierte IBAN.</li>
-<li class=""><strong>Fahrzeugschein und Versicherungsdokumente</strong> verlassen ebenfalls die öffentliche Mediathek. Der Bearbeitungsbildschirm des Fahrzeugs enthält eine Box „Fahrzeugdokumente“ mit protokolliertem Betrachter, und der Administrator erhält eine E-Mail, wenn ein Anbieter ein Dokument erneuert.</li>
-<li class=""><strong>Beim Update werden vorhandene IBANs und Dokumente umgewandelt, und die alten Dokument-Anhänge werden aus der Mediathek gelöscht, sobald sie</strong> in den verschlüsselten Speicher <strong>kopiert wurden</strong>. Galerie- oder Titelbild-Einträge, die auf eine solche Datei verwiesen, werden entfernt.</li>
-</ul>
-<p><strong>Empfohlen:</strong> Ohne weitere Einrichtung stammen die Verschlüsselungsschlüssel aus den WordPress-Schlüsseln in <code>wp-config.php</code>, sodass eine Änderung dieser Schlüssel gespeicherte IBANs und Dokumente unlesbar macht. Definiere <code>MHM_RENTIVA_SENSITIVE_KEY</code> in <code>wp-config.php</code>, um den Daten einen eigenen Schlüssel zu geben – ein Admin-Hinweis empfiehlt dies, erklärt, wo die Zeile hingehört, und gibt eine fertige <code>define()</code>-Zeile mit einem neuen Schlüssel aus.</p>
-<div class="theme-admonition theme-admonition-caution admonition_xJq3 alert alert--warning"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8.893 1.5c-.183-.31-.52-.5-.887-.5s-.703.19-.886.5L.138 13.499a.98.98 0 0 0 0 1.001c.193.31.53.501.886.501h13.964c.367 0 .704-.19.877-.5a1.03 1.03 0 0 0 .01-1.002L8.893 1.5zm.133 11.497H6.987v-2.003h2.039v2.003zm0-3.004H6.987V5.987h2.039v4.006z"></path></svg></span>Bekannte Einschränkung</div><div class="admonitionContent_BuS1"><p>Ein Anbieter, dessen IBAN nach dem Update nicht gelesen werden konnte – zum Beispiel, weil die WordPress-Schlüssel in <code>wp-config.php</code> nach der Freigabe des Anbieters geändert wurden –, <strong>kann keine Auszahlung anfordern, bis die IBAN erneut eingegeben wird, und 6.3.0 hat kein Formular, um sie einzugeben.</strong> Der Admin-Hinweis nennt und verlinkt jeden betroffenen Anbieter.</p></div></div>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="nachrichten-als-unterhaltungen-neu-aufgebaut">Nachrichten, als Unterhaltungen neu aufgebaut<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-pro-v6.3.0-release#nachrichten-als-unterhaltungen-neu-aufgebaut" class="hash-link" aria-label="Direkter Link zur Nachrichten, als Unterhaltungen neu aufgebaut" title="Direkter Link zur Nachrichten, als Unterhaltungen neu aufgebaut" translate="no">​</a></h2>
-<p>Eine Unterhaltung besteht aus einer ersten Nachricht und ihren Antworten. Es gibt einen neuen Admin-Posteingang und eine Verlaufsansicht – Priorität, letzte Aktivität, Kunde, Status und zugehörige Buchung – mit seitlichen Karten, die sich einklappen lassen und ihren Zustand speichern. Kunden sehen nur ihre eigenen Unterhaltungen, als reinen Text. Die E-Mail-Regeln sind eindeutig: eine Status-E-Mail nur bei einer einzelnen Änderung durch einen Administrator, genau eine E-Mail pro Antwort eines Administrators, keine bei Massenaktionen oder beim Update und eine automatische Antwort nur bei einer neuen Unterhaltung. Nachrichten haben eigene Berechtigungen. Vorhandene Nachrichten werden einmalig beim Update umgewandelt, ohne dass E-Mails versendet werden. E-Mail-Benachrichtigungen für Nachrichten lassen sich jetzt tatsächlich abschalten.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="anbieterverwaltung">Anbieterverwaltung<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-pro-v6.3.0-release#anbieterverwaltung" class="hash-link" aria-label="Direkter Link zur Anbieterverwaltung" title="Direkter Link zur Anbieterverwaltung" translate="no">​</a></h2>
-<ul>
-<li class=""><strong>Eine Detailseite für Anbieter:</strong> Kennzahlen, Kontakt (Stadt bearbeitbar), Zahlung und Steuern mit protokollierter IBAN-Anzeige, die genehmigte Bewerbung und ihre Dokumente, Zuverlässigkeit und Abzeichen, die effektive Provision und ihre Herkunft, Buchungen und Bewertungen zu den Fahrzeugen des Anbieters sowie Sperren / Reaktivieren.</li>
-<li class=""><strong>Die Anbieterverwaltung öffnet sich mit „Aktive Anbieter“</strong>, mit E-Mail, Stadt, Fahrzeuganzahl, effektiver Provision und Bewertung pro Anbieter, einer Zählerleiste und einer Karte „Umsatz nach Stadt“. Die Aktionen Genehmigen, Ablehnen, IBAN und Sperren werden innerhalb der Seite bestätigt statt in einem Browser-Pop-up. Eine Bewerbung wird abgelehnt, wenn ihre drei Dokumente nicht angehängt sind.</li>
-<li class=""><strong>Alle Anbieter-Einstellungen wandern nach Plugin-Einstellungen &gt; Anbieter-Marktplatz</strong>, und die Anbieterverwaltung verliert ihren Tab „Einstellungen“. Ein neuer Schalter „Neue Anbieter-Bewerbungen annehmen“ ist standardmäßig aktiviert. Die Einstellungen für Listungsgebühren werden jetzt tatsächlich gespeichert. Die acht verstreuten Anbieter-Optionen werden beim Update dorthin verschoben.</li>
-<li class="">Im MHM Rentiva-Bildschirm <strong>Kunden</strong> tragen Anbieter das Abzeichen „Anbieter“ oder „Gesperrter Anbieter“, und der Bildschirm <strong>Buchungen</strong> erhält einen Anbieter-Filter und eine Anbieter-Spalte.</li>
-</ul>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="fehlerbehebungen">Fehlerbehebungen<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-pro-v6.3.0-release#fehlerbehebungen" class="hash-link" aria-label="Direkter Link zur Fehlerbehebungen" title="Direkter Link zur Fehlerbehebungen" translate="no">​</a></h2>
-<ul>
-<li class=""><strong>Eine Neuinstallation ohne gespeicherten Provisionssatz legt WooCommerce-Zahlungen, -Abschlüsse und -Erstattungen nicht mehr lahm.</strong> Die Provision wird mit einer Bestellnotiz zurückgehalten und mit dem später gespeicherten Satz erfasst; ein Admin-Hinweis zeigt, wie viele zurückgehalten werden.</li>
-<li class="">Eine einzelne ausstehende Anbieter-Bewerbung leert nicht mehr das Dashboard aller anderen angemeldeten Kunden.</li>
-<li class="">Anbieter-E-Mails (13 Vorlagen und die Auszahlungsabrechnung) verlinken auf den passenden Bereich des Anbieter-Panels, statt Anbieter zurück zu „Mein Konto“ zu schicken.</li>
-<li class="">Kunden-, Fahrzeug- und Umsatzberichte zählen nur abgeschlossene und bestätigte Buchungen, und gleichzeitige Änderungen des globalen Satzes überschreiben sich nicht mehr gegenseitig.</li>
-<li class="">Alle sechs Pro-Elementor-Widgets wenden die in ihnen gespeicherten Einstellungen an, und Einstellungen, die gespeichert, aber ignoriert wurden, greifen jetzt – zum Beispiel das Layout „Vertikal“ der Transfer-Suche und der Filter nach Herkunftstyp bei „Beliebte Routen“, der jetzt deine gespeicherten Standorttypen auflistet. Einstellungen, die nie eine Wirkung hatten, wurden aus dem Nachrichten-Block, den Transfer-Ergebnissen, der Transfer-Suche und „Beliebte Routen“ entfernt.</li>
-</ul>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="für-entwickler">Für Entwickler<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-pro-v6.3.0-release#f%C3%BCr-entwickler" class="hash-link" aria-label="Direkter Link zur Für Entwickler" title="Direkter Link zur Für Entwickler" translate="no">​</a></h2>
-<p>Entfernt: die Action <code>mhmrentiva_message_read</code>, der Filter <code>mhmrentiva_account_vendor_panel</code>, die alten Handler des Nachrichtenformulars und Methoden wie <code>Message::mark_as_read()</code>, <code>VendorApplicationManager::encrypt_iban()</code> / <code>decrypt_iban()</code> sowie die REST-Routen <code>GET/POST /vendors/settings</code>. <code>mhmrentiva_message_status_changed</code> übergibt jetzt die ID der ersten Nachricht der Unterhaltung und <code>array( 'actor' =&gt; … )</code>. <strong>Gespeicherte IBANs ändern ihr Format:</strong> Code, der die IBAN-Meta direkt ausliest, funktioniert nicht mehr. Fünf Datenbankschritte laufen einmalig beim Update.</p>
-<hr>
-<p><strong>Bezugsquelle.</strong> Pro 6.3.0 ist auf GitHub als <code>v6.3.0</code> veröffentlicht und wird über den MHM Rentiva-Pro-Download auf wpalemi.com bereitgestellt. Aktualisiere zuerst <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.2.0-release">MHM Rentiva auf 6.2.0</a>. Das vollständige Changelog wird mit dem Plugin in beiden Sprachen ausgeliefert.</p>]]></content>
-        <author>
-            <name>MaxHandMade</name>
-            <uri>https://github.com/MaxHandMade</uri>
-        </author>
-        <category label="release" term="release"/>
-        <category label="rentiva" term="rentiva"/>
-        <category label="pro" term="pro"/>
-        <category label="vendor" term="vendor"/>
-        <category label="security" term="security"/>
-        <category label="messages" term="messages"/>
-        <category label="admin" term="admin"/>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[MHM Rentiva 6.2.0 — Kontaktnachrichten erhalten einen eigenen Bildschirm, das Kunden-Dashboard wird eingestellt, und ignorierte Block- und Elementor-Einstellungen greifen jetzt]]></title>
-        <id>https://MaxHandMade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.2.0-release</id>
-        <link href="https://MaxHandMade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.2.0-release"/>
-        <updated>2026-10-11T06:00:00.000Z</updated>
-        <summary type="html"><![CDATA[6.2.0 bündelt vier Wochen Arbeit. Kontaktnachrichten ziehen auf einen eigenen Bildschirm um und ihre Anhänge in einen privaten Ordner, das separate Kunden-Dashboard wird zugunsten von „Mein Konto“ eingestellt, und Block- und Elementor-Einstellungen, die gespeichert wurden, aber nie auf der Seite ankamen, greifen jetzt. Die Version ist auf WordPress.org veröffentlicht, daher bietet WordPress sie dir als ganz normales Update an. Nutzt du MHM Rentiva Pro? Pro 6.1.0 oder älter bricht neben diesem Release im Anbieter-Panel mit einem Fehler ab – aktualisiere Pro direkt danach auf 6.3.0.]]></summary>
-        <content type="html"><![CDATA[<p>6.2.0 bündelt vier Wochen Arbeit. Kontaktnachrichten ziehen auf einen eigenen Bildschirm um und ihre Anhänge in einen privaten Ordner, das separate Kunden-Dashboard wird zugunsten von „Mein Konto“ eingestellt, und Block- und Elementor-Einstellungen, die gespeichert wurden, aber nie auf der Seite ankamen, greifen jetzt. Die Version ist auf WordPress.org veröffentlicht, daher bietet WordPress sie dir als ganz normales Update an. <strong>Nutzt du MHM Rentiva Pro?</strong> Pro 6.1.0 oder älter bricht neben diesem Release im Anbieter-Panel mit einem Fehler ab – aktualisiere Pro direkt danach auf 6.3.0.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="kontaktnachrichten-erhalten-einen-eigenen-bildschirm">Kontaktnachrichten erhalten einen eigenen Bildschirm<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.2.0-release#kontaktnachrichten-erhalten-einen-eigenen-bildschirm" class="hash-link" aria-label="Direkter Link zur Kontaktnachrichten erhalten einen eigenen Bildschirm" title="Direkter Link zur Kontaktnachrichten erhalten einen eigenen Bildschirm" translate="no">​</a></h2>
-<p><strong>MHM Rentiva &gt; Kontaktnachrichten</strong> ist ein neuer Bildschirm: Statistiken, Tabs für Neu / Gelesen / Beantwortet, ein Monatsfilter, eine Suche, Massenaktionen und eine Detailansicht mit der Karte des Absenders und seinen weiteren Nachrichten. Du kannst per E-Mail antworten und eine Nachricht als beantwortet markieren, und das Menü zeigt an, wie viele ungelesen sind. Links zur alten Liste und zu den alten Bearbeitungsbildschirmen öffnen den neuen Bildschirm, und bestehende Nachrichten werden beim Update einmalig als gelesen markiert.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="anhänge-ziehen-in-einen-privaten-ordner-um">Anhänge ziehen in einen privaten Ordner um<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.2.0-release#anh%C3%A4nge-ziehen-in-einen-privaten-ordner-um" class="hash-link" aria-label="Direkter Link zur Anhänge ziehen in einen privaten Ordner um" title="Direkter Link zur Anhänge ziehen in einen privaten Ordner um" translate="no">​</a></h2>
-<p>Anhänge aus dem Kontaktformular werden jetzt in einem privaten Ordner, <code>uploads/mhm-rentiva-private/contact/</code>, unter zufälligen Namen gespeichert. Sie lassen sich nur über den Button <strong>Herunterladen</strong> des Administrators herunterladen, und wenn du eine Nachricht löschst, wird auch ihre Datei gelöscht. Beim Update werden bestehende Anhänge dorthin verschoben und <strong>ihre alten öffentlichen Adressen funktionieren nicht mehr</strong>; jede Datei, die nicht verschoben werden kann, wird einmalig in einem Admin-Hinweis aufgeführt. Anhänge sind auf 5 MB begrenzt.</p>
-<ul>
-<li class=""><strong>Unter nginx</strong> fügst du die Deny-Regel aus dem Datenschutzabschnitt der Readme des Plugins hinzu: <code>location ^~ /wp-content/uploads/mhm-rentiva-private/ { deny all; }</code>. Unter Apache wird der Ordner mit einer <code>.htaccess</code> ausgeliefert, die den direkten Zugriff verweigert.</li>
-<li class=""><strong>Nutzt du ein Media-Offload-Plugin?</strong> Schließe den Ordner davon aus.</li>
-</ul>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="das-kunden-dashboard-wird-eingestellt">Das Kunden-Dashboard wird eingestellt<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.2.0-release#das-kunden-dashboard-wird-eingestellt" class="hash-link" aria-label="Direkter Link zur Das Kunden-Dashboard wird eingestellt" title="Direkter Link zur Das Kunden-Dashboard wird eingestellt" translate="no">​</a></h2>
-<p><code>[rentiva_user_dashboard]</code>, der zugehörige Block und das Elementor-Widget rendern kein Dashboard mehr. Ein angemeldeter Kunde sieht eine Zeile und einen Link zu <strong>Mein Konto</strong>; Besucher sehen nichts; Administratoren sehen zusätzlich einen Hinweis, der sie bittet, es von der Seite zu entfernen. Der Block und das Widget sind in den Editoren ausgeblendet, und „Shortcode Pages“ bietet nicht mehr an, die Seite zu erstellen. Kunden finden ihre Buchungen, Favoriten und Zahlungen unter „Mein Konto“. Siehe <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/de/docs/features-usage/shortcodes/user-dashboard">Master-Konto-Dashboard (eingestellt)</a>.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="ignorierte-block--und-elementor-einstellungen-greifen-jetzt">Ignorierte Block- und Elementor-Einstellungen greifen jetzt<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.2.0-release#ignorierte-block--und-elementor-einstellungen-greifen-jetzt" class="hash-link" aria-label="Direkter Link zur Ignorierte Block- und Elementor-Einstellungen greifen jetzt" title="Direkter Link zur Ignorierte Block- und Elementor-Einstellungen greifen jetzt" translate="no">​</a></h2>
-<ul>
-<li class=""><strong>Gespeicherte Einstellungen kommen auf der Seite an.</strong> Dazu gehören: Typ, Telefon-, Firmen-, Fahrzeug-, Prioritäts- und Anhangfelder, Theme und automatische Antwort des Kontaktformulars (bisher wurde jedes Formular als „general“ gerendert); die Spalten der Fahrzeugliste; der Abschnitt „Ratings &amp; Reviews“ der Fahrzeugdetails, der jetzt „Bewertungen anzeigen“ folgt; die Höhe des Verfügbarkeitskalenders. Die Standardwerte behalten das alte Aussehen bei, sodass sich eine Seite nur dort ändert, wo eine dieser Einstellungen geändert worden war.</li>
-<li class=""><strong>Elementor-Stil-Steuerelemente</strong> für Fahrzeugkarten, Listen, Raster, hervorgehobene Fahrzeuge und den Buchungsbutton gestalten jetzt die Seite – die meisten davon griffen vorher ins Leere. Farben oder Abstände, die du früher gespeichert, aber nie gesehen hast, können jetzt erscheinen.</li>
-<li class=""><strong>Block-Einstellungen bleiben erhalten.</strong> Eine im Block-Editor geänderte und gespeicherte Einstellung wird nicht mehr bei jedem Rendern überschrieben.</li>
-<li class=""><strong>Einstellungen, die nie etwas bewirkt haben, wurden entfernt</strong> – aus Blöcken, Widgets und Shortcodes. Ein gespeicherter Wert wird einfach ignoriert, und die Seite wird wie bisher gerendert. Die Shortcode-Seiten dieser Dokumentation führen sie nicht mehr auf.</li>
-<li class=""><strong>Zwei Shortcode-Attribute wurden in der Praxis umbenannt:</strong> Featured Vehicles liest <code>show_book_button</code> nicht mehr – verwende <code>show_booking_button="0"</code> – und Unified Search liest <code>layout</code> nicht mehr – verwende <code>search_layout="vertical"</code>. Search Results hat eine einzige <strong>Standard-Sortierreihenfolge</strong> (<code>default_sort</code>) statt „Sort By“ und „Sort Order“.</li>
-</ul>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="kleinere-änderungen-die-dir-auffallen-werden">Kleinere Änderungen, die dir auffallen werden<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.2.0-release#kleinere-%C3%A4nderungen-die-dir-auffallen-werden" class="hash-link" aria-label="Direkter Link zur Kleinere Änderungen, die dir auffallen werden" title="Direkter Link zur Kleinere Änderungen, die dir auffallen werden" translate="no">​</a></h2>
-<ul>
-<li class=""><strong>Fahrzeugkarten</strong> zeigen ein Bild im Format 3:2 und die tatsächliche Bewertung des Fahrzeugs; ein Fahrzeug ohne Bewertungen zeigt keine an, und der Platzhalter „★ 4.8 (120 reviews)“ ist verschwunden. Der Buchungsbutton zeigt „Nicht verfügbar“, wenn das Fahrzeug außer Betrieb ist, und folgt ansonsten dem Text des Widgets, danach deinem globalen Text für den Button „Jetzt buchen“. Das Buchungsformular übernimmt dasselbe Aussehen und passt zum Layout der Fahrzeugdetails.</li>
-<li class=""><strong>Kundenbildschirm:</strong> Total Spent, Active, VIP und Avg. Spend zählen nur abgeschlossene oder bestätigte Buchungen, Kunden, die über WooCommerce bezahlt haben, zeigen ihre Telefonnummer und Adresse, und ein Kunde mit zwei Telefoneinträgen erscheint nicht mehr doppelt.</li>
-<li class=""><strong>Listen unter „Mein Konto“:</strong> Seite 2 der Zahlungshistorie ist wieder erreichbar, und „Meine Buchungen“ sowie die Zahlungshistorie filtern vor dem Seitenumbruch, sodass eine gefilterte Seite vollständig gefüllt ist.</li>
-<li class=""><strong>„Load More“ bei den Testimonials</strong> behält Reihenfolge, Filter und Anzeigeoptionen bei.</li>
-<li class=""><strong>Das Frontend wird nicht mehr dunkel</strong>, nur weil das Betriebssystem des Besuchers im Dunkelmodus ist; darüber entscheiden dein Theme und die plugineigene Einstellung „Dark Mode“.</li>
-</ul>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="sicherheit-und-datenschutz">Sicherheit und Datenschutz<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.2.0-release#sicherheit-und-datenschutz" class="hash-link" aria-label="Direkter Link zur Sicherheit und Datenschutz" title="Direkter Link zur Sicherheit und Datenschutz" translate="no">​</a></h2>
-<ul>
-<li class="">Die Galerie und das Beitragsbild eines Fahrzeugs akzeptieren nur Bilder, die der bearbeitende Benutzer hochgeladen hat oder verwenden darf, und niemals ein sensibles Dokument. Früher gespeicherte Galerieeinträge werden nur angezeigt, wenn ihre Herkunft vertrauenswürdig ist. Um ein Bild an ein Fahrzeug anzuhängen, ist die Berechtigung zum Bearbeiten dieses Fahrzeugs erforderlich.</li>
-<li class="">Der benutzerdefinierte Empfänger eines Kontaktformulars (<code>email_to</code>) wird nur verwendet, solange diese Adresse auf der Seite, die das Formular enthält, noch eingetragen ist; andernfalls geht die Nachricht an den globalen Empfänger.</li>
-<li class="">Die IP-Adresse des Besuchers ist nicht mehr in der Admin-E-Mail enthalten, und Typ und Priorität des Kontaktformulars werden gegen die zulässigen Werte geprüft.</li>
-<li class="">Die Datenbankbereinigung löscht keine Nachrichten-Thread-, Provisionsrückbehalt- und Anbieter-IBAN-Einträge von MHM Rentiva Pro mehr.</li>
-</ul>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="für-entwickler">Für Entwickler<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.2.0-release#f%C3%BCr-entwickler" class="hash-link" aria-label="Direkter Link zur Für Entwickler" title="Direkter Link zur Für Entwickler" translate="no">​</a></h2>
-<p>Zehn Hooks und die Klassen des Kunden-Dashboards wurden entfernt, darunter die <code>mhmrentiva_dashboard_*</code>-Filter und drei <code>mhmrentiva_availability_calendar_*</code>-Filter; <code>render_shortcode()</code> und <code>output_shortcode()</code> bleiben als veraltete Shims erhalten – verwende <code>render_canonical()</code>. Zu den neuen Hooks gehören <code>mhmrentiva_contact_recipient_fallback</code>, <code>mhmrentiva_gallery_attachment_allowed</code> und <code>mhmrentiva_retired_dashboard_notice</code>, dazu REST-Routen unter <code>mhm-rentiva/v1/contact-messages</code> (nur für Administratoren). Beim Update laufen einmalig drei Datenbankschritte: Kontaktstatus, Kontaktanhänge und Elementor-Stil-IDs.</p>
-<hr>
-<p><strong>Wo du sie bekommst.</strong> 6.2.0 ist auf <a href="https://wordpress.org/plugins/mhm-rentiva/" target="_blank" rel="noopener noreferrer" class="">WordPress.org</a> und auf GitHub als <a href="https://github.com/MaxHandMade/mhm-rentiva/releases/tag/v6.2.0" target="_blank" rel="noopener noreferrer" class=""><code>v6.2.0</code></a> verfügbar; beide enthalten dieselben Dateien. WordPress.org hält neue Versionen einige Stunden zurück, bevor Websites das Update angeboten wird. <strong>Nutzt du MHM Rentiva Pro?</strong> Aktualisiere zuerst MHM Rentiva, dann <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-pro-v6.3.0-release">Pro auf 6.3.0</a> – Pro 6.1.0 oder älter bricht neben diesem Release im Anbieter-Panel mit einem Fehler ab. Das vollständige Changelog in beiden Sprachen wird mit dem Plugin ausgeliefert.</p>]]></content>
-        <author>
-            <name>MaxHandMade</name>
-            <uri>https://github.com/MaxHandMade</uri>
-        </author>
-        <category label="release" term="release"/>
-        <category label="rentiva" term="rentiva"/>
-        <category label="contact" term="contact"/>
-        <category label="elementor" term="elementor"/>
-        <category label="blocks" term="blocks"/>
-        <category label="security" term="security"/>
-        <category label="admin" term="admin"/>
     </entry>
 </feed>
