@@ -12,6 +12,10 @@ The pricing calendar decides what a vehicle costs on each day. Seasons, one-time
 
 It is part of MHM Rentiva from version 6.7.0. Two of its options, minimum days per period and period prices per vehicle, need [MHM Rentiva Pro](#pro).
 
+The screen with four seasons and two special periods. The preview shows which rule prices each day (click the image to enlarge):
+
+[![Pricing calendar screen: twelve-month preview, day lookup, seasons, special periods and weekday multipliers](/img/docs/screens/pricing-calendar-en.webp)](/img/docs/screens/pricing-calendar-en.webp)
+
 ---
 
 ## How the price of a day is calculated
@@ -36,6 +40,14 @@ Seasons repeat every year and start and end on any day you choose. Click **Add s
 - Seasons cannot overlap.
 - On days without a season, vehicles are rented at their daily price.
 
+The list of seasons:
+
+![Seasons table: Spring, Summer, Autumn and Winter with dates, multiplier, effect and minimum days](/img/docs/screens/pricing-calendar-seasons-en.webp)
+
+The form for a season. **Minimum days** needs Pro:
+
+![Season form for Summer: name, start, end, multiplier and minimum days](/img/docs/screens/pricing-calendar-season-form-en.webp)
+
 ## Special periods
 
 A special period has one-time dates: a holiday, a trade fair, New Year. On those days it replaces the season; the weekday multiplier still comes on top. Special periods cannot overlap each other. A past period stays in the list as **Past** and no longer affects any price.
@@ -58,6 +70,10 @@ A special period has one-time dates: a holiday, a trade fair, New Year. On those
 - Nothing reaches your customers until you click **Save Changes**. If a period form is still open, apply or cancel it first.
 - If someone else saved the calendar while you were working, your save is refused, so neither of you overwrites the other. **Discard and reload** loads their version.
 
+Here 17 July 2027, a Saturday, is looked up: 1,000 × Summer 1.30 × Saturday 1.20 = 1,560.
+
+![Preview of twelve months with a colour per season, and Look up a day: 17 July 2027 costs 1,560](/img/docs/screens/pricing-calendar-preview-en.webp)
+
 ---
 
 ## What customers see
@@ -67,6 +83,10 @@ A special period has one-time dates: a holiday, a trade fair, New Year. On those
 - Pages can show an old price for up to five minutes after you save, because of the plugin's cache. A page cache of your own can hold it longer; clear it after a price change.
 - **Existing bookings keep their price.** A booking is priced again only when you change its vehicle, dates or services.
 
+Example: a vehicle that costs 1,950 per day, rented from Thursday 15 to Monday 19 July. Four days at the Summer price (× 1.30) make 10,140; Saturday and Sunday (× 1.20) add the **Day difference** of 1,014:
+
+![Booking form summary: rental for 4 days, day difference, total and deposit](/img/docs/screens/pricing-calendar-customer-price-en.webp)
+
 ---
 
 ## Pro: minimum days and period prices per vehicle {#pro}
@@ -74,6 +94,10 @@ A special period has one-time dates: a holiday, a trade fair, New Year. On those
 These two need MHM Rentiva Pro 6.9.0 with MHM Rentiva 6.7.0.
 
 **Minimum days of a period.** The season and special period forms have a **Minimum days** field. It applies when even one charged day of the rental falls in the period. When a rental touches more than one period, the highest minimum applies. Leave it empty to use the general minimum from the settings. Example: with 3 days for Summer, a two-day rental in July is refused.
+
+What the customer sees with a minimum of 3 days in Summer and a two-day rental:
+
+![Booking form refusing a two-day rental in July: minimum rental period is 3 days](/img/docs/screens/pricing-calendar-min-days-en.webp)
 
 **Period prices of one vehicle.** Edit a vehicle and find the **Period prices** box. For each period choose:
 
@@ -84,6 +108,10 @@ These two need MHM Rentiva Pro 6.9.0 with MHM Rentiva 6.7.0.
 | **Fixed daily price** | This price per day. The weekday multiplier is not applied. The vehicle needs a daily price of its own. |
 
 Example: a vehicle costs 1,950 per day and has a fixed Summer price of 2,800. Five days in July cost 14,000.
+
+The box with a fixed price for Summer and a different multiplier for Christmas. **One day** shows the result while you type:
+
+![Period prices box of a vehicle: fixed daily price in Summer and its own multiplier at Christmas](/img/docs/screens/pricing-calendar-vehicle-periods-en.webp)
 
 When you delete a period, its rows on the vehicles are removed too. While season prices are switched off, neither option applies.
 

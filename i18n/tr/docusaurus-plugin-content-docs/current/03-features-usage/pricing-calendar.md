@@ -12,6 +12,10 @@ Fiyat takvimi, bir aracın her gün kaça kiralanacağını belirler. Sezonlar, 
 
 MHM Rentiva'ya 6.7.0 sürümüyle geldi. İki seçeneği, dönem başına en az gün ve araca özel dönem fiyatı, [MHM Rentiva Pro](#pro) ister.
 
+Dört sezon ve iki özel dönemle ekranın görünümü. Ön izleme, her günü hangi kuralın fiyatladığını gösterir (büyütmek için görsele tıklayın):
+
+[![Fiyat takvimi ekranı: on iki aylık ön izleme, bir güne bakma, sezonlar, özel dönemler ve haftanın günü çarpanları](/img/docs/screens/pricing-calendar-tr.webp)](/img/docs/screens/pricing-calendar-tr.webp)
+
 ---
 
 ## Bir günün fiyatı nasıl hesaplanır
@@ -36,6 +40,14 @@ Sezonlar her yıl tekrarlanır ve istediğiniz günde başlayıp biter. **Sezon 
 - Sezonlar birbiriyle çakışamaz.
 - Hiçbir sezona girmeyen günlerde araçlar günlük fiyatından kiralanır.
 
+Sezonların listesi:
+
+![Sezon tablosu: tarihleri, çarpanı, etkisi ve en az günüyle İlkbahar, Yaz, Sonbahar ve Kış](/img/docs/screens/pricing-calendar-seasons-tr.webp)
+
+Bir sezonun formu. **En az gün** alanı Pro ister:
+
+![Yaz sezonunun formu: ad, başlangıç, bitiş, çarpan ve en az gün](/img/docs/screens/pricing-calendar-season-form-tr.webp)
+
 ## Özel dönemler
 
 Özel dönemin tarihleri tek seferliktir: bayram, fuar, yılbaşı. O günlerde sezonun yerine geçer; haftanın günü çarpanı yine üstüne biner. Özel dönemler birbiriyle çakışamaz. Tarihi geçen dönem listede **Geçti** olarak kalır ve artık hiçbir fiyatı etkilemez.
@@ -58,6 +70,10 @@ Sezonlar her yıl tekrarlanır ve istediğiniz günde başlayıp biter. **Sezon 
 - **Değişiklikleri kaydet**'e tıklayana kadar müşterileriniz hiçbir şey görmez. Açık bir dönem formu varsa önce uygulayın ya da iptal edin.
 - Siz çalışırken takvimi başkası kaydettiyse kaydınız reddedilir; böylece kimse ötekinin değişikliğini ezmez. **Değişiklikleri at ve yeniden yükle** onun sürümünü açar.
 
+Burada 17 Temmuz 2027 Cumartesi gününe bakılıyor: 1.000 × Yaz 1,30 × Cumartesi 1,20 = 1.560.
+
+![Her sezonu ayrı renkle gösteren on iki aylık ön izleme ve Bir güne bak: 17 Temmuz 2027 günü 1.560 ₺](/img/docs/screens/pricing-calendar-preview-tr.webp)
+
 ---
 
 ## Müşteri ne görür
@@ -67,6 +83,10 @@ Sezonlar her yıl tekrarlanır ve istediğiniz günde başlayıp biter. **Sezon 
 - Eklentinin önbelleği yüzünden sayfalar kayıttan sonra en çok beş dakika eski fiyatı gösterebilir. Kendi sayfa önbelleğiniz daha uzun tutabilir; fiyat değişikliğinden sonra temizleyin.
 - **Mevcut rezervasyonların fiyatı değişmez.** Bir rezervasyon ancak aracını, tarihlerini ya da hizmetlerini değiştirdiğinizde yeniden fiyatlanır.
 
+Örnek: günlüğü 1.950 ₺ olan araç, 15 Temmuz Perşembe'den 19 Temmuz Pazartesi'ye kiralanıyor. Yaz fiyatıyla (× 1,30) dört gün 10.140 ₺ tutar; Cumartesi ve Pazar (× 1,20) için **Gün farkı** satırına 1.014 ₺ eklenir:
+
+![Rezervasyon formunun özeti: 4 günlük kiralama, gün farkı, toplam ve kapora](/img/docs/screens/pricing-calendar-customer-price-tr.webp)
+
 ---
 
 ## Pro: dönemde en az gün ve araca özel dönem fiyatı {#pro}
@@ -74,6 +94,10 @@ Sezonlar her yıl tekrarlanır ve istediğiniz günde başlayıp biter. **Sezon 
 Bu ikisi MHM Rentiva Pro 6.9.0 ve MHM Rentiva 6.7.0 ister.
 
 **Dönemin en az günü.** Sezon ve özel dönem formlarında **En az gün** alanı vardır. Kiralamanın ücretli bir günü bile döneme düşerse uygulanır. Kiralama birden çok döneme değiyorsa en büyüğü geçerlidir. Boş bırakırsanız ayarlardaki genel en az gün kullanılır. Örnek: Yaz için 3 gün girildiyse Temmuz'da iki günlük kiralama reddedilir.
+
+Yaz için en az 3 gün istenirken iki gün seçen müşterinin gördüğü ileti:
+
+![Rezervasyon formu Temmuz'da iki günlük kiralamayı reddediyor: minimum kiralama süresi 3 gün](/img/docs/screens/pricing-calendar-min-days-tr.webp)
 
 **Tek aracın dönem fiyatları.** Aracı düzenleyin ve **Dönem fiyatları** kutusunu bulun. Her dönem için seçin:
 
@@ -84,6 +108,10 @@ Bu ikisi MHM Rentiva Pro 6.9.0 ve MHM Rentiva 6.7.0 ister.
 | **Sabit günlük fiyat** | Günlük bu fiyat. Haftanın günü çarpanı uygulanmaz. Aracın kendi günlük fiyatı girilmiş olmalıdır. |
 
 Örnek: araç günlük 1.950 ₺ ve Yaz için sabit fiyatı 2.800 ₺. Temmuz'da beş gün 14.000 ₺ tutar.
+
+Yaz için sabit fiyat, Yılbaşı için farklı çarpan girilmiş kutu. **Bir günü** sütunu, siz yazarken sonucu gösterir:
+
+![Bir aracın Dönem fiyatları kutusu: Yaz için sabit günlük fiyat, Yılbaşı için farklı çarpan](/img/docs/screens/pricing-calendar-vehicle-periods-tr.webp)
 
 Bir dönemi sildiğinizde araçlardaki satırları da kalkar. Sezon fiyatları kapalıyken iki seçenek de uygulanmaz.
 

@@ -14,6 +14,8 @@ La versión 6.9.0 se apoya en el calendario de precios de MHM Rentiva 6.7.0: un 
 
 La pantalla de edición del vehículo tiene una nueva caja **Precios por periodo**. En cada temporada y cada periodo especial próximo, el vehículo sigue la regla general, tiene su propio multiplicador (de 0,1 a 100) o un precio diario fijo. El resultado de un día se muestra mientras escribes.
 
+![Cuadro Precios por periodo de un vehículo: precio diario fijo en verano y otro multiplicador en Navidad](/img/docs/screens/pricing-calendar-vehicle-periods-es.webp)
+
 Ejemplo: un vehículo cuesta 1950 al día y tiene un precio fijo de verano de 2800. Cinco días en julio cuestan 14 000. Al precio fijo no se le aplica el multiplicador del día de la semana, y el vehículo necesita su propio precio diario.
 
 ## Días mínimos de un periodo

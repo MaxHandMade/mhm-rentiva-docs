@@ -14,6 +14,8 @@ date: 2026-12-23T12:30
 
 Die Bearbeitungsansicht des Fahrzeugs hat ein neues Feld **Zeitraumpreise**. In jeder Saison und jedem kommenden Sonderzeitraum folgt das Fahrzeug der allgemeinen Regel, hat einen eigenen Multiplikator (0,1 bis 100) oder einen festen Tagespreis. Das Ergebnis für einen Tag siehst du schon beim Tippen.
 
+![Box Zeitraumpreise eines Fahrzeugs: fester Tagespreis im Sommer und eigener Multiplikator an Weihnachten](/img/docs/screens/pricing-calendar-vehicle-periods-de.webp)
+
 Beispiel: Ein Fahrzeug kostet 1.950 pro Tag und hat für den Sommer einen festen Preis von 2.800. Fünf Tage im Juli kosten 14.000. Auf einen festen Preis wird der Wochentagsmultiplikator nicht angewendet, und das Fahrzeug braucht einen eigenen Tagespreis.
 
 ## Mindesttage eines Zeitraums

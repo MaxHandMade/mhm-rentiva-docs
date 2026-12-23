@@ -12,6 +12,10 @@ Der Preiskalender legt fest, was ein Fahrzeug an jedem Tag kostet. Saisons, einm
 
 Er gehört ab Version 6.7.0 zu MHM Rentiva. Zwei seiner Optionen, Mindesttage je Zeitraum und Zeitraumpreise je Fahrzeug, brauchen [MHM Rentiva Pro](#pro).
 
+Die Seite mit vier Saisons und zwei Sonderzeiträumen. Die Vorschau zeigt, welche Regel den Preis jedes Tages bestimmt (zum Vergrößern auf das Bild klicken):
+
+[![Preiskalender: Vorschau über zwölf Monate, Tag nachschlagen, Saisons, Sonderzeiträume und Multiplikatoren für Wochentage](/img/docs/screens/pricing-calendar-de.webp)](/img/docs/screens/pricing-calendar-de.webp)
+
 ---
 
 ## So wird der Preis eines Tages berechnet
@@ -36,6 +40,14 @@ Saisons wiederholen sich jedes Jahr und beginnen und enden an einem beliebigen T
 - Saisons dürfen sich nicht überschneiden.
 - An Tagen ohne Saison gilt der Tagespreis des Fahrzeugs.
 
+Die Liste der Saisons:
+
+![Tabelle der Saisons: Frühling, Sommer, Herbst und Winter mit Daten, Multiplikator, Wirkung und Mindesttagen](/img/docs/screens/pricing-calendar-seasons-de.webp)
+
+Das Formular einer Saison. **Mindesttage** braucht Pro:
+
+![Formular der Saison Sommer: Name, Beginn, Ende, Multiplikator und Mindesttage](/img/docs/screens/pricing-calendar-season-form-de.webp)
+
 ## Sonderzeiträume
 
 Ein Sonderzeitraum hat einmalige Termine: ein Feiertag, eine Messe, Silvester. An diesen Tagen ersetzt er die Saison; der Multiplikator des Wochentags kommt weiterhin dazu. Sonderzeiträume dürfen sich nicht untereinander überschneiden. Ein abgelaufener Zeitraum bleibt als **Vergangen** in der Liste und wirkt auf keinen Preis mehr.
@@ -58,6 +70,10 @@ Ein Sonderzeitraum hat einmalige Termine: ein Feiertag, eine Messe, Silvester. A
 - Deine Kunden sehen nichts davon, bis du auf **Änderungen speichern** klickst. Ist noch ein Formular für einen Zeitraum offen, übernimm es zuerst oder brich es ab.
 - Hat jemand anderes den Kalender inzwischen gespeichert, wird dein Speichern abgelehnt. So überschreibt niemand die Änderungen des anderen. **Verwerfen und neu laden** öffnet die andere Fassung.
 
+Hier wird Samstag, der 17. Juli 2027, nachgeschlagen: 1.000 × Sommer 1,30 × Samstag 1,20 = 1.560.
+
+![Vorschau über zwölf Monate mit einer Farbe je Saison und Tag nachschlagen: Der 17. Juli 2027 kostet 1.560](/img/docs/screens/pricing-calendar-preview-de.webp)
+
 ---
 
 ## Was Kunden sehen
@@ -67,6 +83,10 @@ Ein Sonderzeitraum hat einmalige Termine: ein Feiertag, eine Messe, Silvester. A
 - Wegen des Plugin-Caches können Seiten nach dem Speichern bis zu fünf Minuten lang einen alten Preis zeigen. Ein eigener Seiten-Cache kann ihn länger behalten; leere ihn nach einer Preisänderung.
 - **Bestehende Buchungen behalten ihren Preis.** Eine Buchung wird nur neu berechnet, wenn du Fahrzeug, Zeitraum oder Leistungen änderst.
 
+Beispiel: Ein Fahrzeug für 1.950 ₺ pro Tag wird von Donnerstag, 15. Juli, bis Montag, 19. Juli, gemietet. Vier Tage zum Sommerpreis (× 1,30) ergeben 10.140 ₺; für Samstag und Sonntag (× 1,20) kommen in der Zeile **Tagesdifferenz** 1.014 ₺ dazu. Das Bild verwendet türkische Lira; deine Website zeigt deine eigene Währung:
+
+![Zusammenfassung im Buchungsformular: Miete für 4 Tage, Tagesdifferenz, Gesamtsumme und Anzahlung](/img/docs/screens/pricing-calendar-customer-price-de.webp)
+
 ---
 
 ## Pro: Mindesttage und Zeitraumpreise je Fahrzeug {#pro}
@@ -74,6 +94,10 @@ Ein Sonderzeitraum hat einmalige Termine: ein Feiertag, eine Messe, Silvester. A
 Beides braucht MHM Rentiva Pro 6.9.0 mit MHM Rentiva 6.7.0.
 
 **Mindesttage eines Zeitraums.** Die Formulare für Saisons und Sonderzeiträume haben das Feld **Mindesttage**. Es gilt, sobald auch nur ein berechneter Miettag in den Zeitraum fällt. Berührt eine Miete mehrere Zeiträume, gilt der höchste Wert. Lass das Feld leer, um die allgemeine Mindestmietdauer aus den Einstellungen zu verwenden. Beispiel: Bei 3 Tagen für den Sommer wird eine zweitägige Miete im Juli abgelehnt.
+
+Das sieht der Kunde, wenn der Sommer mindestens 3 Tage verlangt und er zwei wählt:
+
+![Das Buchungsformular lehnt eine zweitägige Miete im Juli ab: Die Mindestmietdauer beträgt 3 Tage](/img/docs/screens/pricing-calendar-min-days-de.webp)
 
 **Zeitraumpreise eines Fahrzeugs.** Bearbeite ein Fahrzeug und öffne die Box **Zeitraumpreise**. Wähle für jeden Zeitraum:
 
@@ -84,6 +108,10 @@ Beides braucht MHM Rentiva Pro 6.9.0 mit MHM Rentiva 6.7.0.
 | **Fester Tagespreis** | Dieser Preis pro Tag. Der Multiplikator des Wochentags gilt dann nicht. Das Fahrzeug braucht einen eigenen Tagespreis. |
 
 Beispiel: Ein Fahrzeug kostet 95 € pro Tag und hat einen festen Sommerpreis von 140 €. Fünf Tage im Juli kosten 700 €.
+
+Die Box mit einem festen Preis für den Sommer und einem anderen Multiplikator für Weihnachten. **Ein Tag** zeigt das Ergebnis, während du tippst:
+
+![Box Zeitraumpreise eines Fahrzeugs: fester Tagespreis im Sommer und eigener Multiplikator an Weihnachten](/img/docs/screens/pricing-calendar-vehicle-periods-de.webp)
 
 Löschst du einen Zeitraum, verschwinden auch seine Zeilen bei den Fahrzeugen. Solange die Saisonpreise ausgeschaltet sind, gilt keine der beiden Optionen.
 
