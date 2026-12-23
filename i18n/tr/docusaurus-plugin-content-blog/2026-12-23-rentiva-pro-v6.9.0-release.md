@@ -3,7 +3,7 @@ slug: rentiva-pro-v6.9.0-release
 title: "MHM Rentiva Pro 6.9.0 — Araca özel dönem fiyatı ve dönem için en az gün"
 authors: [maxhandmade]
 tags: [release, rentiva, pro, pricing]
-date: 2026-12-24T12:30
+date: 2026-12-23T12:30
 ---
 
 6.9.0, MHM Rentiva 6.7.0'ın fiyat takvimi üzerine kurulur: tek bir aracın bir sezonda ya da özel dönemde kendi fiyatı olabilir, bir dönem en az kiralama günü isteyebilir. **Önce MHM Rentiva'yı (Lite) 6.7.0'a, sonra Pro'yu güncelleyin:** daha eski bir Lite'ın yanında Pro 6.9.0 bir bildirimle kendini kapatır. Pro bu güncellemede veritabanı adımı çalıştırmaz. Lisanslı siteler Eklentiler ekranında MHM Rentiva Pro'nun altında 6.9.0'ın hazır olduğunu görür; ZIP'i wpalemi.com hesabınızdan indirip yükleyin.

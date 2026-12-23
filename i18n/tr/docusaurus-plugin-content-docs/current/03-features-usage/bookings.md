@@ -263,7 +263,7 @@ Rezervasyon listeleri ve widget'lar, WooCommerce entegrasyonu etkinse WooCommerc
 ### Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
-| 24.12.2026 | 6.7.0 | Personelin girdiği ya da değiştirdiği rezervasyonlarda kiralama günü sınırları, **Kiralama kuralları dışında kaydet** ve Gün farkı satırı. |
+| 23.12.2026 | 6.7.0 | Personelin girdiği ya da değiştirdiği rezervasyonlarda kiralama günü sınırları, **Kiralama kuralları dışında kaydet** ve Gün farkı satırı. |
 | 15.12.2026 | 6.6.2 | Değiştirilen kalan ödeme bağlantısından gelen ödemenin uyarısı, elle kaydedilen para ve iadenin ödenmiş siparişle değiştiğini de söyler. |
 | 15.12.2026 | 6.6.1 | Ödeme düğmeleri iptal edilmiş, iade edilmiş, gelmedi ve çöpteki rezervasyonda gizlenir; kalan tutarı işlemek teslim edilmiş ya da tamamlanmış rezervasyonun durumunu değiştirmez; **Ödeme alındı olarak işaretle** ödeme bekleyen rezervasyonda da görünür; kısmi iade uyarı olarak gösterilir; değiştirilen kalan ödeme bağlantısından gelen para sayılır ve iade edilir; Hesabım zaman çizelgesinde **Kalan ödendi**. |
 | 14.12.2026 | 6.6.0 | İade incelemesi uyarısı ve filtrelenmiş liste, listede gerçek ödeme yöntemi, Belgeler ile Teslim ve iade kutuları, toplu çöpe taşıma ve silmede atlanan tutulan rezervasyonlar. |

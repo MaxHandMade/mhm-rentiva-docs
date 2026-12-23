@@ -145,7 +145,7 @@ v4.22.0 itibarıyla `AssetManager::enqueue_admin_assets()` yalnızca MHM Rentiva
 ### Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
-| 24.12.2026 | 6.7.0 / Pro 6.9.0 | **Dönem fiyatları** kutusu (Pro). |
+| 23.12.2026 | 6.7.0 / Pro 6.9.0 | **Dönem fiyatları** kutusu (Pro). |
 | 02.12.2026 | 6.5.1 | Takvim görünümü araçları en yakın yaklaşan teslim alma tarihine göre sıralar. |
 | 14.12.2026 | 6.6.0 | Galeri kutusu 50 görsellik gerçek sınırı belirtir. |
 | 01.12.2026 | 6.5.0 | Kapalı tarihler takvimi masaüstünde iki ay gösterir; araç listesi sütun notları. |

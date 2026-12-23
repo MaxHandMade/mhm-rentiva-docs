@@ -250,7 +250,7 @@ Todos los plugins compatibles con WooCommerce funcionan con MHM Rentiva. Los má
 ### Registro de cambios
 | Fecha | Versión | Nota |
 | :--- | :--- | :--- |
-| 24.12.2026 | 6.7.0 | Cambios de precio en un carrito abierto, límites de días de alquiler en el pago, repetir un pago rechazado, anticipos tardíos y pedidos fallidos o en espera. |
+| 23.12.2026 | 6.7.0 | Cambios de precio en un carrito abierto, límites de días de alquiler en el pago, repetir un pago rechazado, anticipos tardíos y pedidos fallidos o en espera. |
 | 14.12.2026 | 6.6.0 | Aviso de pago anticipado, revisión de reembolso de pedidos pagados cancelados, comprobación cada hora y aviso, plazo de pago contado desde la hora de la reserva, método de pago real y pantalla de pedido de WooCommerce más limpia. |
 | 03.12.2026 | 6.5.2 | Hora límite de pago en la tarjeta de transferencia y en el correo de la reserva; límite de tamaño del comprobante. |
 | 02.12.2026 | 6.5.1 | En un carrito mixto, las opciones de pago usan el color de acento de la tarjeta del anticipo. |

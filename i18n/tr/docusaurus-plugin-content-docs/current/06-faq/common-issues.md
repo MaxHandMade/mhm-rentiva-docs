@@ -95,7 +95,7 @@ Sorun devam ederse şu adımları izleyin:
 ## Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 |---|---|---|
-| 24.12.2026 | 6.7.0 | Hesaplanamayan fiyat ve gün sayısı yüzünden reddedilen rezervasyon. |
+| 23.12.2026 | 6.7.0 | Hesaplanamayan fiyat ve gün sayısı yüzünden reddedilen rezervasyon. |
 | 01.12.2026 | 6.5.0 | Kalan ödeme sorusu eklendi. |
 | 18.11.2026 | 6.4.0 | Çok dilli (Polylang/WPML) notu eklendi. |
 | 19.03.2026 | 4.21.2 | Rezervasyon, ödeme ve tedarikçi bazlı detaylı sorun giderme maddeleri eklendi. |

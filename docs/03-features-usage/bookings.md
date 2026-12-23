@@ -264,7 +264,7 @@ Booking lists and widgets show the WooCommerce order number when the WooCommerce
 ### Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
-| 24.12.2026 | 6.7.0 | Rental day limits for bookings entered or changed by staff, **Save outside the rental rules**, and the Day difference line. |
+| 23.12.2026 | 6.7.0 | Rental day limits for bookings entered or changed by staff, **Save outside the rental rules**, and the Day difference line. |
 | 15.12.2026 | 6.6.2 | The warning for a payment through a replaced remaining-payment link also says that hand-recorded money and refunds are replaced by the paid order. |
 | 15.12.2026 | 6.6.1 | Payment buttons hidden on cancelled, refunded, no-show and trashed bookings; recording the remainder keeps the status of a handed-over or completed booking; **Mark Payment Received** also on bookings awaiting payment; partial refund shown as a warning; money from a replaced remaining-payment link counted and refunded; **Balance paid** in the My Account timeline. |
 | 14.12.2026 | 6.6.0 | Refund review notice and filtered list, real payment method in the list, Documents and Handover and return boxes, kept bookings skipped by bulk trash and delete. |

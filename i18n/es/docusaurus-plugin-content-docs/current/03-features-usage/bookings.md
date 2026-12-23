@@ -264,7 +264,7 @@ Las listas y los widgets de reservas muestran el número de pedido de WooCommerc
 ### Registro de cambios
 | Fecha | Versión | Nota |
 | :--- | :--- | :--- |
-| 24.12.2026 | 6.7.0 | Límites de días de alquiler en las reservas que introduce o cambia el personal, **Guardar fuera de las reglas de alquiler** y la línea Diferencia por día. |
+| 23.12.2026 | 6.7.0 | Límites de días de alquiler en las reservas que introduce o cambia el personal, **Guardar fuera de las reglas de alquiler** y la línea Diferencia por día. |
 | 15.12.2026 | 6.6.2 | El aviso de un pago por un enlace de pago restante sustituido indica también que el pedido pagado sustituye al dinero y a los reembolsos registrados a mano. |
 | 15.12.2026 | 6.6.1 | Botones de pago ocultos en reservas canceladas, reembolsadas, de cliente no presentado y en la papelera; registrar el importe restante mantiene el estado de una reserva entregada o completada; **Marcar como pagado** también en reservas que esperan el pago; reembolso parcial mostrado como aviso; el dinero de un enlace de pago restante sustituido se cuenta y se reembolsa; **Importe restante pagado** en la cronología de Mi cuenta. |
 | 14.12.2026 | 6.6.0 | Aviso de revisión de reembolso y lista filtrada, método de pago real en la lista, cuadros Documentos y Entrega y devolución, reservas conservadas omitidas por las acciones en lote de papelera y borrado. |

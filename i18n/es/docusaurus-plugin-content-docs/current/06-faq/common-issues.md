@@ -95,7 +95,7 @@ Si el problema continúa, sigue estos pasos:
 ## Registro de cambios
 | Fecha | Versión | Nota |
 |---|---|---|
-| 24.12.2026 | 6.7.0 | Precios que no se pueden calcular y reservas rechazadas por el número de días. |
+| 23.12.2026 | 6.7.0 | Precios que no se pueden calcular y reservas rechazadas por el número de días. |
 | 01.12.2026 | 6.5.0 | Se ha añadido la pregunta sobre el pago restante. |
 | 18.11.2026 | 6.4.0 | Se ha añadido la nota sobre multilingüismo (Polylang/WPML). |
 | 23.04.2026 | 4.27.2 | Se ha añadido la traducción al inglés. |

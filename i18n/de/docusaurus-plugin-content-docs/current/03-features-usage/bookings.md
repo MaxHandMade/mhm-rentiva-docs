@@ -264,7 +264,7 @@ Buchungslisten und Widgets zeigen die WooCommerce-Bestellnummer, wenn die WooCom
 ### Änderungsprotokoll
 | Datum | Version | Hinweis |
 | :--- | :--- | :--- |
-| 24.12.2026 | 6.7.0 | Grenzen für Miettage bei Buchungen, die Mitarbeitende eintragen oder ändern, **Außerhalb der Mietregeln speichern** und die Zeile Tagesdifferenz. |
+| 23.12.2026 | 6.7.0 | Grenzen für Miettage bei Buchungen, die Mitarbeitende eintragen oder ändern, **Außerhalb der Mietregeln speichern** und die Zeile Tagesdifferenz. |
 | 15.12.2026 | 6.6.2 | Die Warnung zu einer Zahlung über einen ersetzten Restzahlungslink sagt auch, dass die bezahlte Bestellung von Hand erfasstes Geld und Erstattungen ersetzt. |
 | 15.12.2026 | 6.6.1 | Zahlungsschaltflächen bei stornierten, erstatteten, als Nichterscheinen markierten und im Papierkorb liegenden Buchungen ausgeblendet; das Erfassen des Restbetrags lässt den Status einer übergebenen oder abgeschlossenen Buchung unverändert; **Zahlung als erhalten markieren** auch bei Buchungen, die auf Zahlung warten; Teilerstattung als Warnung; Geld aus einem ersetzten Restzahlungslink wird gezählt und erstattet; **Restbetrag bezahlt** in der Zeitleiste von Mein Konto. |
 | 14.12.2026 | 6.6.0 | Hinweis und gefilterte Liste zur Erstattungsprüfung, tatsächliche Zahlungsmethode in der Liste, die Felder Dokumente und Übergabe und Rückgabe, aufbewahrte Buchungen werden bei Sammelaktionen zum Papierkorb und Löschen übersprungen. |

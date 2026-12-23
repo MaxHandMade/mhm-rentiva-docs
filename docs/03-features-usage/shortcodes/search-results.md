@@ -105,7 +105,7 @@ As of v4.22.1, the location filter uses **checkboxes** instead of radio buttons.
 ## Changelog
 | Date | Version | Note |
 |---|---|---|
-| 24.12.2026 | 6.7.0 | Vehicles that are equal in the chosen sort keep one order (newest first) across result pages. |
+| 23.12.2026 | 6.7.0 | Vehicles that are equal in the chosen sort keep one order (newest first) across result pages. |
 | 03.12.2026 | 6.5.2 | Location filter grouped by city; long names wrap. |
 | 02.12.2026 | 6.5.1 | Daily price with dates uses the same calculation as the total; Dealer line (Pro). |
 | 18.11.2026 | 6.4.0 | Required service line, card layout, date problem notice and multilingual filter names. |

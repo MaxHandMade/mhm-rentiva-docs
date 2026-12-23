@@ -250,7 +250,7 @@ All WooCommerce-compatible plugins work with MHM Rentiva. The most commonly used
 ### Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
-| 24.12.2026 | 6.7.0 | Price changes in an open cart, rental day limits at checkout, retrying a declined payment, late deposits, and failed or on-hold orders. |
+| 23.12.2026 | 6.7.0 | Price changes in an open cart, rental day limits at checkout, retrying a declined payment, late deposits, and failed or on-hold orders. |
 | 14.12.2026 | 6.6.0 | Prepayment notice, refund review of cancelled paid orders, hourly check and notice, payment deadline counted from the booking time, real payment method and cleaner WooCommerce order screen. |
 | 03.12.2026 | 6.5.2 | Time to pay by on the bank transfer card and in the booking e-mail; receipt size limit. |
 | 02.12.2026 | 6.5.1 | Payment options of a mixed cart use the deposit card's accent colour. |

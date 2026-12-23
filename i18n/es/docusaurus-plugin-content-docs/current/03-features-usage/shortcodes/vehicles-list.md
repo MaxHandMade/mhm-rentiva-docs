@@ -95,7 +95,7 @@ Dentro del shortcode están disponibles los siguientes parámetros:
 ## Registro de cambios
 | Fecha | Versión | Nota |
 |---|---|---|
-| 24.12.2026 | 6.7.0 | `orderby="price"` y `"featured"` ordenan como se documenta; los vehículos iguales conservan un mismo orden. |
+| 23.12.2026 | 6.7.0 | `orderby="price"` y `"featured"` ordenan como se documenta; los vehículos iguales conservan un mismo orden. |
 | 02.12.2026 | 6.5.1 | El precio por día con fechas usa el mismo cálculo que el total; línea del vendedor (Pro). |
 | 18.11.2026 | 6.4.0 | Detalles de la tarjeta de vehículo: línea de servicios obligatorios, disposición del precio y el botón, formato numérico. |
 | 11.10.2026 | 6.2.0 | Se han eliminado `show_badges`, `show_availability` y `price_format`: la versión 6.2.0 ya no los lee. |

@@ -147,7 +147,7 @@ Desde la v4.22.0, `AssetManager::enqueue_admin_assets()` solo se ejecuta en las 
 ### Registro de cambios
 | Fecha | Versión | Nota |
 | :--- | :--- | :--- |
-| 24.12.2026 | 6.7.0 / Pro 6.9.0 | Caja **Precios por periodo** (Pro). |
+| 23.12.2026 | 6.7.0 / Pro 6.9.0 | Caja **Precios por periodo** (Pro). |
 | 02.12.2026 | 6.5.1 | La vista de calendario ordena los vehículos por su próxima recogida. |
 | 14.12.2026 | 6.6.0 | La caja de la galería indica el límite real de 50 imágenes. |
 | 01.12.2026 | 6.5.0 | El calendario de Fechas bloqueadas muestra dos meses en un ordenador; notas sobre las columnas de la lista de vehículos. |

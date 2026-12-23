@@ -147,7 +147,7 @@ Seit v4.22.0 läuft `AssetManager::enqueue_admin_assets()` nur noch auf MHM-Rent
 ### Änderungsprotokoll
 | Datum | Version | Hinweis |
 | :--- | :--- | :--- |
-| 24.12.2026 | 6.7.0 / Pro 6.9.0 | Feld **Zeitraumpreise** (Pro). |
+| 23.12.2026 | 6.7.0 / Pro 6.9.0 | Feld **Zeitraumpreise** (Pro). |
 | 14.12.2026 | 6.6.0 | Das Galerie-Feld nennt das tatsächliche Limit von 50 Bildern. |
 | 02.12.2026 | 6.5.1 | Die Kalenderansicht sortiert die Fahrzeuge nach ihrer nächsten bevorstehenden Abholung. |
 | 01.12.2026 | 6.5.0 | Kalender für blockierte Termine zeigt auf einem Desktop zwei Monate; Hinweise zu den Spalten der Fahrzeugliste. |

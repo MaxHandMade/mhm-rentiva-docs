@@ -250,7 +250,7 @@ Alle WooCommerce-kompatiblen Plugins funktionieren mit MHM Rentiva. Die am häuf
 ### Änderungsprotokoll
 | Datum | Version | Hinweis |
 | :--- | :--- | :--- |
-| 24.12.2026 | 6.7.0 | Preisänderungen im offenen Warenkorb, Grenzen für Miettage im Checkout, Wiederholen einer abgelehnten Zahlung, späte Anzahlungen und fehlgeschlagene oder zurückgestellte Bestellungen. |
+| 23.12.2026 | 6.7.0 | Preisänderungen im offenen Warenkorb, Grenzen für Miettage im Checkout, Wiederholen einer abgelehnten Zahlung, späte Anzahlungen und fehlgeschlagene oder zurückgestellte Bestellungen. |
 | 14.12.2026 | 6.6.0 | Hinweis zur Vorauszahlung, Erstattungsprüfung stornierter bezahlter Bestellungen, stündliche Kontrolle und Hinweis, Zahlungsfrist ab dem Buchungszeitpunkt, tatsächliche Zahlungsmethode und aufgeräumterer WooCommerce-Bestellbildschirm. |
 | 03.12.2026 | 6.5.2 | Zahlungsfrist auf der Überweisungskarte und in der Buchungs-E-Mail; Größenlimit für Belege. |
 | 02.12.2026 | 6.5.1 | Bei einem gemischten Warenkorb nutzen die Zahlungsoptionen die Akzentfarbe der Anzahlungskarte. |

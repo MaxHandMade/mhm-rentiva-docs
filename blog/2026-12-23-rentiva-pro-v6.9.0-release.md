@@ -3,7 +3,7 @@ slug: rentiva-pro-v6.9.0-release
 title: "MHM Rentiva Pro 6.9.0 — Period prices for one vehicle and minimum days per period"
 authors: [maxhandmade]
 tags: [release, rentiva, pro, pricing]
-date: 2026-12-24T12:30
+date: 2026-12-23T12:30
 ---
 
 6.9.0 builds on the pricing calendar of MHM Rentiva 6.7.0: one vehicle can have its own price in a season or special period, and a period can ask for a minimum number of rental days. **Update MHM Rentiva (Lite) to 6.7.0 first, then Pro:** beside an older Lite, Pro 6.9.0 switches itself off with a notice. Pro runs no database step on this update. Licensed sites see a "6.9.0 is available" line under MHM Rentiva Pro on the Plugins screen; download the ZIP from your wpalemi.com account and upload it.

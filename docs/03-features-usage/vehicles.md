@@ -147,7 +147,7 @@ As of v4.22.0, `AssetManager::enqueue_admin_assets()` runs only on MHM Rentiva a
 ### Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
-| 24.12.2026 | 6.7.0 / Pro 6.9.0 | **Period prices** box (Pro). |
+| 23.12.2026 | 6.7.0 / Pro 6.9.0 | **Period prices** box (Pro). |
 | 02.12.2026 | 6.5.1 | Calendar view lists vehicles by their nearest upcoming pickup. |
 | 14.12.2026 | 6.6.0 | Gallery box states the real limit of 50 images. |
 | 01.12.2026 | 6.5.0 | Blocked Dates calendar shows two months on a desktop; vehicle list column notes. |

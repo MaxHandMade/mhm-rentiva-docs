@@ -95,7 +95,7 @@ Wenn das Problem weiterhin besteht, gehe wie folgt vor:
 ## Änderungsprotokoll
 | Datum | Version | Hinweis |
 |---|---|---|
-| 24.12.2026 | 6.7.0 | Nicht berechenbare Preise und wegen der Tagesanzahl abgelehnte Buchungen. |
+| 23.12.2026 | 6.7.0 | Nicht berechenbare Preise und wegen der Tagesanzahl abgelehnte Buchungen. |
 | 01.12.2026 | 6.5.0 | Frage zur Restzahlung hinzugefügt. |
 | 18.11.2026 | 6.4.0 | Hinweis zur Mehrsprachigkeit (Polylang/WPML) hinzugefügt. |
 | 23.04.2026 | 4.27.2 | Englische Übersetzung hinzugefügt. |

@@ -95,7 +95,7 @@ If the issue persists, follow these steps:
 ## Changelog
 | Date | Version | Note |
 |---|---|---|
-| 24.12.2026 | 6.7.0 | Prices that cannot be calculated and bookings refused for the number of days. |
+| 23.12.2026 | 6.7.0 | Prices that cannot be calculated and bookings refused for the number of days. |
 | 01.12.2026 | 6.5.0 | Remaining payment question added. |
 | 18.11.2026 | 6.4.0 | Multilingual (Polylang/WPML) note added. |
 | 23.04.2026 | 4.27.2 | English translation added. |

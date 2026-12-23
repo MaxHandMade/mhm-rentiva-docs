@@ -95,7 +95,7 @@ Die folgenden Parameter stehen im Shortcode zur Verfügung:
 ## Änderungsprotokoll
 | Datum | Version | Hinweis |
 |---|---|---|
-| 24.12.2026 | 6.7.0 | `orderby="price"` und `"featured"` sortieren wie dokumentiert; gleichrangige Fahrzeuge behalten eine feste Reihenfolge. |
+| 23.12.2026 | 6.7.0 | `orderby="price"` und `"featured"` sortieren wie dokumentiert; gleichrangige Fahrzeuge behalten eine feste Reihenfolge. |
 | 02.12.2026 | 6.5.1 | Der Tagespreis mit Daten nutzt dieselbe Berechnung wie der Gesamtpreis; Anbieterzeile (Pro). |
 | 18.11.2026 | 6.4.0 | Details der Fahrzeugkarte: Zeile für Pflichtleistungen, Anordnung von Preis/Button, Zahlenformat. |
 | 11.10.2026 | 6.2.0 | `show_badges`, `show_availability` und `price_format` entfernt: 6.2.0 liest sie nicht mehr aus. |

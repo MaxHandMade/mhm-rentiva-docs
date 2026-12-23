@@ -93,7 +93,7 @@ Aşağıdaki parametreler kısa kod içerisinde kullanılabilir:
 ## Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 |---|---|---|
-| 24.12.2026 | 6.7.0 | `orderby="price"` ve `"featured"` belgelendiği gibi sıralar; eşit araçların sırası sabittir. |
+| 23.12.2026 | 6.7.0 | `orderby="price"` ve `"featured"` belgelendiği gibi sıralar; eşit araçların sırası sabittir. |
 | 02.12.2026 | 6.5.1 | Tarihlerle günlük fiyat toplamla aynı hesabı kullanır; Bayi satırı (Pro). |
 | 18.11.2026 | 6.4.0 | Araç kartı ayrıntıları: zorunlu hizmet satırı, fiyat/düğme düzeni, sayı biçimi. |
 | 11.10.2026 | 6.2.0 | `show_badges`, `show_description` ve `show_availability` kaldırıldı: 6.2.0 bunları artık okumuyor. |
