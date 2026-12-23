@@ -105,6 +105,7 @@ Seit v4.22.1 verwendet der Standortfilter **Checkboxen** statt Radiobuttons. Dad
 ## Änderungsprotokoll
 | Datum | Version | Hinweis |
 |---|---|---|
+| 24.12.2026 | 6.7.0 | In der gewählten Sortierung gleichrangige Fahrzeuge behalten über alle Ergebnisseiten dieselbe Reihenfolge (neueste zuerst). |
 | 03.12.2026 | 6.5.2 | Standortfilter nach Stadt gruppiert; lange Namen brechen um. |
 | 02.12.2026 | 6.5.1 | Der Tagespreis mit Daten nutzt dieselbe Berechnung wie der Gesamtpreis; Anbieterzeile (Pro). |
 | 18.11.2026 | 6.4.0 | Zeile für Pflichtleistungen, Kartenlayout, Hinweis bei Datumsproblemen und mehrsprachige Filternamen. |

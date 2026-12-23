@@ -27,6 +27,14 @@ Die folgenden Themen sind nach den Szenarien gegliedert, die in Support-Anfragen
 - **Grund:** Für diese Daten besteht bereits eine andere bestätigte Buchung, oder das Fahrzeug befindet sich im Modus „Wartung“.
 - **Lösung:** Prüfe individuelle Einschränkungen unter `Vehicle Settings > Availability` oder untersuche `Util::has_overlap()`-Konflikte.
 
+### Besucher sehen „Die Preise können gerade nicht berechnet werden. Bitte versuche es erneut.“?
+- **Ursache:** Der Preiskalender konnte nicht gelesen werden. Statt eines falschen Preises wird kein Preis angezeigt und nichts gebucht.
+- **Lösung:** Meist ist es ein kurzes Datenbankproblem, das von selbst vergeht. Bleibt es bestehen, öffne **MHM Rentiva > Preiskalender**, prüfe die Werte und speichere die Änderungen; das Speichern repariert den Kalender. Siehe [Preiskalender](../03-features-usage/pricing-calendar.md).
+
+### Eine Buchung wird wegen der Anzahl der Tage abgelehnt?
+- **Ursache:** Die Miete ist kürzer oder länger als die Grenzen unter **Einstellungen > Fahrzeugverwaltung** oder kürzer als die Mindesttage eines Zeitraums im Preiskalender (Pro).
+- **Lösung:** Ändere die Grenzen oder trage die Buchung selbst ein und setze das Häkchen bei **Außerhalb der Mietregeln speichern**. Siehe [Grenzen für Miettage](../03-features-usage/bookings.md#rental-day-limits).
+
 ---
 
 ## 💳 2. Zahlung & WooCommerce-Integration
@@ -87,6 +95,7 @@ Wenn das Problem weiterhin besteht, gehe wie folgt vor:
 ## Änderungsprotokoll
 | Datum | Version | Hinweis |
 |---|---|---|
+| 24.12.2026 | 6.7.0 | Nicht berechenbare Preise und wegen der Tagesanzahl abgelehnte Buchungen. |
 | 01.12.2026 | 6.5.0 | Frage zur Restzahlung hinzugefügt. |
 | 18.11.2026 | 6.4.0 | Hinweis zur Mehrsprachigkeit (Polylang/WPML) hinzugefügt. |
 | 23.04.2026 | 4.27.2 | Englische Übersetzung hinzugefügt. |

@@ -38,7 +38,7 @@ The following parameters are available inside the shortcode:
 | :--- | :--- | :--- |
 | `limit` | `12` | Maximum number of items to display. |
 | `columns` | `1` | Controls the module's **general** layout behavior. |
-| `orderby` | `title` | Controls the module's **general** sorting behavior. |
+| `orderby` | `title` | Sort order: `title`, `date`, `price`, `featured`, or a rating order. `price` leaves out vehicles without a price; `featured` hides none (use `order="DESC"` to put featured vehicles first). Vehicles that are equal are listed newest first. |
 | `order` | `ASC` | Controls the module's **general** sorting direction. |
 | `category` | `(empty)` | Controls the module's **feature** filter behavior. |
 | `featured` | `0` | Visibility toggle. `1` (on) or `0` (off). |
@@ -95,6 +95,7 @@ The following parameters are available inside the shortcode:
 ## Changelog
 | Date | Version | Note |
 |---|---|---|
+| 24.12.2026 | 6.7.0 | `orderby="price"` and `"featured"` sort as documented; equal vehicles keep one order. |
 | 02.12.2026 | 6.5.1 | Daily price with dates uses the same calculation as the total; Dealer line (Pro). |
 | 18.11.2026 | 6.4.0 | Vehicle card details: required service line, price/button layout, number format. |
 | 11.10.2026 | 6.2.0 | `show_badges`, `show_availability` and `price_format` removed: 6.2.0 no longer reads them. |

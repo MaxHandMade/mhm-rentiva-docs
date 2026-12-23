@@ -105,6 +105,7 @@ v4.22.1 itibariyla lokasyon filtresi **radio buton** yerine **checkbox** kullani
 ## Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 |---|---|---|
+| 24.12.2026 | 6.7.0 | Seçilen sıralamada eşit araçlar sonuç sayfaları boyunca aynı sırada kalır (yeniden eskiye). |
 | 03.12.2026 | 6.5.2 | Konum filtresi illere göre gruplanır; uzun adlar satır kırar. |
 | 02.12.2026 | 6.5.1 | Tarihlerle günlük fiyat toplamla aynı hesabı kullanır; Bayi satırı (Pro). |
 | 18.11.2026 | 6.4.0 | Zorunlu hizmet satırı, kart düzeni, tarih sorunu bildirimi ve çok dilli filtre adları. |

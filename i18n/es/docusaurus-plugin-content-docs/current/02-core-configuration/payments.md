@@ -198,6 +198,20 @@ Las reservas abiertas antes de la actualización pueden cancelarse una vez unos 
 
 ---
 
+## 🔄 Cambios de precio y pagos repetidos {#price-changes-and-retries}
+
+Desde la versión 6.7.0:
+
+- **Un carrito abierto sigue el precio actual.** Si cambias el [calendario de precios](../03-features-usage/pricing-calendar.md) mientras un alquiler espera en un carrito, el carrito pasa al precio nuevo. Si el total ha cambiado, o ya no es posible el anticipo, el pedido se rechaza una vez con «El precio de tu alquiler ha cambiado. Revisa el nuevo total.» y el cliente ve el nuevo total antes de pagar. Si no se puede calcular el precio de un vehículo, se indica su nombre.
+- **Los límites de días de alquiler también se aplican en el carrito y en el pago.** Si aumentas el mínimo después de que se haya añadido un alquiler, su línea se elimina del carrito con un mensaje. Un pedido pagado nunca se rechaza y los traslados están exentos.
+- **Tras un pago rechazado,** el cliente puede volver a intentarlo con el mismo anticipo o cambiar entre **Anticipo** y **Pago completo**. El nuevo pedido recibe su propia reserva. La primera reserva, sin pagar, se cancela, su historial anota el número del nuevo pedido y el cliente no recibe un correo de cancelación.
+- **Ya no se cobra un anticipo** cuando falta menos de una hora para la fecha en que vence el importe restante, tampoco en la página de pago del pedido. En ese caso el cliente paga el importe completo.
+- **El botón del pedido espera** después de que el cliente cambie entre anticipo y pago completo, hasta que el nuevo total aparece en la página. En un carrito con otros productos, **Anticipo** sigue seleccionado.
+- **Un alquiler pagado por completo** se registra sin un resto de anticipo, en la pantalla de la reserva y en el contrato de alquiler.
+- **Cuando un pedido falla o queda en espera,** un alquiler en curso conserva su estado, una reserva cancelada sigue cancelada y se conserva el pago que registraste a mano. El pedido recibe una nota.
+
+---
+
 ## 🔁 Detalles de pago que conviene conocer
 
 - **Una tarjeta rechazada no cancela la reserva.** La reserva queda a la espera del pago y el cliente puede volver a pagar con el enlace **Pagar** de WooCommerce. Solo se cancela automáticamente si no llega ningún pago dentro del **Plazo de pago (minutos)** (consulta [Ajustes de reservas](./booking-settings.md)).
@@ -236,6 +250,7 @@ Todos los plugins compatibles con WooCommerce funcionan con MHM Rentiva. Los má
 ### Registro de cambios
 | Fecha | Versión | Nota |
 | :--- | :--- | :--- |
+| 24.12.2026 | 6.7.0 | Cambios de precio en un carrito abierto, límites de días de alquiler en el pago, repetir un pago rechazado, anticipos tardíos y pedidos fallidos o en espera. |
 | 14.12.2026 | 6.6.0 | Aviso de pago anticipado, revisión de reembolso de pedidos pagados cancelados, comprobación cada hora y aviso, plazo de pago contado desde la hora de la reserva, método de pago real y pantalla de pedido de WooCommerce más limpia. |
 | 03.12.2026 | 6.5.2 | Hora límite de pago en la tarjeta de transferencia y en el correo de la reserva; límite de tamaño del comprobante. |
 | 02.12.2026 | 6.5.1 | En un carrito mixto, las opciones de pago usan el color de acento de la tarjeta del anticipo. |

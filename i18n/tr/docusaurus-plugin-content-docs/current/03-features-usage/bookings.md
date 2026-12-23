@@ -82,6 +82,16 @@ Ofisinizden veya telefonla gelen talepleri sisteme işlemek için **Yeni Ekle** 
 Elle girilen çevrim dışı rezervasyonlar eskiden otomatik tarama ile iptal ediliyordu. Yükseltmede, bu yolla iptal edilmiş eski kayıtlar aracı yeniden tutar. Tarihler arada başka bir müşteriye geçtiyse kayıt olduğu gibi kalır ve **Günlükler**'de o rezervasyona bağlı bir uyarı çıkar.
 :::
 
+### Kiralama günü sınırları ve fiyat paneli {#rental-day-limits}
+
+6.7.0'dan itibaren minimum ve maksimum kiralama günü (**Ayarlar › Araç yönetimi**, MHM Rentiva Pro ile ayrıca [fiyat takvimindeki](./pricing-calendar.md) dönemin **En az gün** alanı) personelin elle girdiği rezervasyonlarda da geçerlidir:
+
+- Tarihler sınırın dışındaysa **Fiyatı hesapla** uyarı gösterir, **Rezervasyon oluştur** ise kaydı reddeder.
+- Müşteriyle anlaştıysanız tarihlerin altındaki **Kiralama kuralları dışında kaydet** kutusunu işaretleyip yeniden kaydedin. Kimin kaydettiği ve hangi kuralın karşılanmadığı rezervasyon geçmişine yazılır.
+- Var olan bir rezervasyonda aynı denetim araç, tarih ya da saat değiştiğinde çalışır. Yalnızca notu veya durumu değiştiren bir güncelleme etkilenmez.
+
+Bir sezon, özel dönem ya da haftanın günü çarpanı günlük fiyatı değiştirdiğinde fiyat panelinde **Gün farkı** satırı görünür. Eski hafta sonu satırının yerini almıştır.
+
 ---
 
 ## 📝 Rezervasyon Düzenle (Ekran Düzeni)
@@ -253,6 +263,7 @@ Rezervasyon listeleri ve widget'lar, WooCommerce entegrasyonu etkinse WooCommerc
 ### Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
+| 24.12.2026 | 6.7.0 | Personelin girdiği ya da değiştirdiği rezervasyonlarda kiralama günü sınırları, **Kiralama kuralları dışında kaydet** ve Gün farkı satırı. |
 | 15.12.2026 | 6.6.2 | Değiştirilen kalan ödeme bağlantısından gelen ödemenin uyarısı, elle kaydedilen para ve iadenin ödenmiş siparişle değiştiğini de söyler. |
 | 15.12.2026 | 6.6.1 | Ödeme düğmeleri iptal edilmiş, iade edilmiş, gelmedi ve çöpteki rezervasyonda gizlenir; kalan tutarı işlemek teslim edilmiş ya da tamamlanmış rezervasyonun durumunu değiştirmez; **Ödeme alındı olarak işaretle** ödeme bekleyen rezervasyonda da görünür; kısmi iade uyarı olarak gösterilir; değiştirilen kalan ödeme bağlantısından gelen para sayılır ve iade edilir; Hesabım zaman çizelgesinde **Kalan ödendi**. |
 | 14.12.2026 | 6.6.0 | İade incelemesi uyarısı ve filtrelenmiş liste, listede gerçek ödeme yöntemi, Belgeler ile Teslim ve iade kutuları, toplu çöpe taşıma ve silmede atlanan tutulan rezervasyonlar. |

@@ -105,6 +105,7 @@ A partir de la versión 4.22.1, el filtro de ubicación usa **casillas de verifi
 ## Registro de cambios
 | Fecha | Versión | Nota |
 |---|---|---|
+| 24.12.2026 | 6.7.0 | Los vehículos iguales en el orden elegido conservan un mismo orden (primero los más recientes) en todas las páginas de resultados. |
 | 03.12.2026 | 6.5.2 | Filtro de ubicación agrupado por ciudad; los nombres largos se ajustan. |
 | 02.12.2026 | 6.5.1 | El precio por día con fechas usa el mismo cálculo que el total; línea del vendedor (Pro). |
 | 18.11.2026 | 6.4.0 | Línea de servicios obligatorios, disposición de las tarjetas, aviso de problemas con las fechas y nombres de filtros multilingües. |

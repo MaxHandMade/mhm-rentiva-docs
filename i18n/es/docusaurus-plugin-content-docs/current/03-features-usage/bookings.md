@@ -82,6 +82,16 @@ Una reserva que introduces a mano con el método de pago **Fuera de línea** (ef
 Las reservas fuera de línea introducidas a mano solían cancelarse con la limpieza automática. Al actualizar, las antiguas que se habían cancelado de esa forma vuelven a reservar su vehículo. Si otro cliente ha ocupado esas fechas mientras tanto, la reserva se deja como está y aparece en **Registros** un aviso vinculado a esa reserva.
 :::
 
+### Límites de días de alquiler y panel de precio {#rental-day-limits}
+
+Desde la versión 6.7.0, la duración mínima y máxima del alquiler (**Ajustes › Gestión de vehículos** y, con MHM Rentiva Pro, los **Días mínimos** de un periodo del [calendario de precios](./pricing-calendar.md)) también se aplican a las reservas que introduce el personal:
+
+- **Calcular precio** muestra un aviso cuando las fechas están fuera de los límites, y **Crear reserva** se rechaza.
+- Si lo has acordado con el cliente, marca **Guardar fuera de las reglas de alquiler** debajo de las fechas y guarda de nuevo. El historial de la reserva anota quién la guardó y qué regla no se cumplía.
+- En una reserva existente, la misma comprobación se hace al cambiar el vehículo, las fechas o las horas. Una actualización que solo cambia una nota o el estado no se ve afectada.
+
+El panel de precio muestra la línea **Diferencia por día** cuando una temporada, un periodo especial o el multiplicador de un día de la semana cambia el precio diario. Sustituye a la antigua línea de fin de semana.
+
 ---
 
 ## 📝 Editar reserva (estructura de la pantalla)
@@ -254,6 +264,7 @@ Las listas y los widgets de reservas muestran el número de pedido de WooCommerc
 ### Registro de cambios
 | Fecha | Versión | Nota |
 | :--- | :--- | :--- |
+| 24.12.2026 | 6.7.0 | Límites de días de alquiler en las reservas que introduce o cambia el personal, **Guardar fuera de las reglas de alquiler** y la línea Diferencia por día. |
 | 15.12.2026 | 6.6.2 | El aviso de un pago por un enlace de pago restante sustituido indica también que el pedido pagado sustituye al dinero y a los reembolsos registrados a mano. |
 | 15.12.2026 | 6.6.1 | Botones de pago ocultos en reservas canceladas, reembolsadas, de cliente no presentado y en la papelera; registrar el importe restante mantiene el estado de una reserva entregada o completada; **Marcar como pagado** también en reservas que esperan el pago; reembolso parcial mostrado como aviso; el dinero de un enlace de pago restante sustituido se cuenta y se reembolsa; **Importe restante pagado** en la cronología de Mi cuenta. |
 | 14.12.2026 | 6.6.0 | Aviso de revisión de reembolso y lista filtrada, método de pago real en la lista, cuadros Documentos y Entrega y devolución, reservas conservadas omitidas por las acciones en lote de papelera y borrado. |

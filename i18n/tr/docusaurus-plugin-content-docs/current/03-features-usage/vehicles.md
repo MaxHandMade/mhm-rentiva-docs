@@ -114,6 +114,14 @@ Halihazırda rezervasyonu olan günler değişmez — açılır penceresini koru
 
 ---
 
+## Dönem Fiyatları (Pro) {#period-prices}
+
+MHM Rentiva Pro 6.9.0 ile araç düzenleme ekranında **Dönem fiyatları** kutusu bulunur. Kutu, [fiyat takvimindeki](./pricing-calendar.md) sezonları ve özel dönemleri listeler. Her biri için bu araca özel olarak **Genel kuralı kullan**, **Farklı çarpan** ya da **Sabit günlük fiyat** seçin ve **Güncelle** ile kaydedin. Sabit fiyatta haftanın günü çarpanı uygulanmaz; aracın kendi günlük fiyatı girilmiş olmalıdır.
+
+Örnek: günlüğü 1.950 ₺ olan bir aracın Yaz için sabit fiyatı 2.800 ₺ ise Temmuz'da beş gün 14.000 ₺ tutar. Bkz. [Pro: dönemde en az gün ve araca özel dönem fiyatı](./pricing-calendar.md#pro).
+
+---
+
 ## Aracı Çöpe Atma ve Geri Yükleme
 
 Aracı satır eyleminden, toplu işlemden ya da düzenleme ekranından çöpe atabilirsiniz. Yaklaşan rezervasyonu olan bir araç reddedilmez: rezervasyonlar aracı korur, ancak müşteriler aracın sayfasını artık açamaz. Bu yüzden böyle bir aracı çöpe attığınızda Araçlar listesinde bir uyarı çıkar: yaklaşan rezervasyon sayısı, her rezervasyona bir bağlantı (ilk beşi, sonra "ve N tane daha") ve **Aracı geri yükle** düğmesi.
@@ -137,6 +145,7 @@ v4.22.0 itibarıyla `AssetManager::enqueue_admin_assets()` yalnızca MHM Rentiva
 ### Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
+| 24.12.2026 | 6.7.0 / Pro 6.9.0 | **Dönem fiyatları** kutusu (Pro). |
 | 02.12.2026 | 6.5.1 | Takvim görünümü araçları en yakın yaklaşan teslim alma tarihine göre sıralar. |
 | 14.12.2026 | 6.6.0 | Galeri kutusu 50 görsellik gerçek sınırı belirtir. |
 | 01.12.2026 | 6.5.0 | Kapalı tarihler takvimi masaüstünde iki ay gösterir; araç listesi sütun notları. |

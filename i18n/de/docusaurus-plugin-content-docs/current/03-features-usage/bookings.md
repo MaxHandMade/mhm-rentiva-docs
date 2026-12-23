@@ -82,6 +82,16 @@ Eine Buchung, die du manuell mit der Zahlungsart **Offline** eingibst (Bar- oder
 Manuell eingegebene Offline-Buchungen wurden früher durch den automatischen Durchlauf storniert. Beim Update blockieren ältere Buchungen, die auf diese Weise storniert wurden, ihr Fahrzeug wieder. Hat in der Zwischenzeit ein anderer Kunde diese Daten gebucht, bleibt die Buchung unverändert und unter **Protokolle** erscheint eine Warnung mit Link zu dieser Buchung.
 :::
 
+### Grenzen für Miettage und das Preisfeld {#rental-day-limits}
+
+Seit 6.7.0 gelten die Mindest- und Höchstmietdauer (**Einstellungen › Fahrzeugverwaltung** und mit MHM Rentiva Pro die **Mindesttage** eines Zeitraums im [Preiskalender](./pricing-calendar.md)) auch für Buchungen, die Mitarbeitende eintragen:
+
+- **Preis berechnen** zeigt einen Hinweis, wenn die Daten außerhalb der Grenzen liegen, und **Buchung erstellen** wird abgelehnt.
+- Hast du es mit dem Kunden so vereinbart, setze unter den Daten das Häkchen bei **Außerhalb der Mietregeln speichern** und speichere erneut. Der Buchungsverlauf hält fest, wer gespeichert hat und welche Regel nicht erfüllt war.
+- Bei einer bestehenden Buchung läuft dieselbe Prüfung, wenn du Fahrzeug, Daten oder Uhrzeiten änderst. Eine Aktualisierung, die nur eine Notiz oder den Status ändert, ist nicht betroffen.
+
+Das Preisfeld zeigt die Zeile **Tagesdifferenz**, wenn eine Saison, ein Sonderzeitraum oder ein Wochentagsmultiplikator den Tagespreis verändert. Sie ersetzt die frühere Wochenendzeile.
+
 ---
 
 ## 📝 Buchung bearbeiten (Aufbau der Ansicht)
@@ -254,6 +264,7 @@ Buchungslisten und Widgets zeigen die WooCommerce-Bestellnummer, wenn die WooCom
 ### Änderungsprotokoll
 | Datum | Version | Hinweis |
 | :--- | :--- | :--- |
+| 24.12.2026 | 6.7.0 | Grenzen für Miettage bei Buchungen, die Mitarbeitende eintragen oder ändern, **Außerhalb der Mietregeln speichern** und die Zeile Tagesdifferenz. |
 | 15.12.2026 | 6.6.2 | Die Warnung zu einer Zahlung über einen ersetzten Restzahlungslink sagt auch, dass die bezahlte Bestellung von Hand erfasstes Geld und Erstattungen ersetzt. |
 | 15.12.2026 | 6.6.1 | Zahlungsschaltflächen bei stornierten, erstatteten, als Nichterscheinen markierten und im Papierkorb liegenden Buchungen ausgeblendet; das Erfassen des Restbetrags lässt den Status einer übergebenen oder abgeschlossenen Buchung unverändert; **Zahlung als erhalten markieren** auch bei Buchungen, die auf Zahlung warten; Teilerstattung als Warnung; Geld aus einem ersetzten Restzahlungslink wird gezählt und erstattet; **Restbetrag bezahlt** in der Zeitleiste von Mein Konto. |
 | 14.12.2026 | 6.6.0 | Hinweis und gefilterte Liste zur Erstattungsprüfung, tatsächliche Zahlungsmethode in der Liste, die Felder Dokumente und Übergabe und Rückgabe, aufbewahrte Buchungen werden bei Sammelaktionen zum Papierkorb und Löschen übersprungen. |
