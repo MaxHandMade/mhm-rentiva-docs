@@ -140,6 +140,13 @@ Rezervasyon, oluşturulduğu politikayı kaydeder; bu yüzden ayarın (ya da bu 
 
 Kilit zamanında alınamazsa rezervasyon meşgul olarak bildirilir.
 
+### Fiyat ve kiralama günü
+
+| Süzgeç | Değer ve bağımsız değişkenler | Ne zaman çalışır |
+| :--- | :--- | :--- |
+| `mhmrentiva_pricing_rule_for_date` | `array $rule`, `int $vehicle_id`, `string $date`, `array $context`. 6.7.0'dan itibaren. | Fiyat takviminden bir günün kuralı seçilirken. Bkz. [Fiyat takvimi](../../03-features-usage/pricing-calendar.md). |
+| `mhmrentiva_min_rental_days` | `int $min`, `int $vehicle_id`, `int $start_ts`, `int $end_ts`, `array $context`. 6.7.0'dan itibaren. | En az kiralama günü denetlenirken, her rezervasyon yolunda. 1'in altına inmez. |
+
 ### Araç kartları
 
 | Süzgeç | Değer ve bağımsız değişkenler | Ne zaman çalışır |
@@ -198,6 +205,7 @@ Belge türleri `rental_agreement`, `agreement_addendum`, `handover_pickup` ve `h
 ### Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
+| 23.12.2026 | 6.7.0 | Yeni süzgeçler: `mhmrentiva_pricing_rule_for_date` ve `mhmrentiva_min_rental_days`. |
 | 14.12.2026 | 6.6.0 | Yeni eylemler `mhmrentiva_legal_doc_sealed`, `mhmrentiva_agreement_frozen`, `mhmrentiva_handover_sealed` ve `mhmrentiva_handover_delivered`; yeni süzgeçler `mhmrentiva_business_identity`, `mhmrentiva_country_profiles`, `mhmrentiva_legal_doc_render`, `mhmrentiva_legal_doc_type_labels`, `mhmrentiva_legal_doc_export_payload`, `mhmrentiva_handover_validate`, `mhmrentiva_handover_notice`, `mhmrentiva_legal_lock_allows_delete`, `mhmrentiva_prepayment_notice_text` ve `mhmrentiva_transfer_payment_methods`. |
 | 03.12.2026 | 6.5.2 / Pro 6.7.2 | Yeni süzgeçler `mhmrentiva_booking_vehicle_move_refusal`, `mhmrentiva_receipt_max_bytes` ve `mhmrentiva_pro_unpaid_processing_methods`. |
 | 02.12.2026 | 6.5.1 | Yeni süzgeç `mhmrentiva_vehicle_card_dealer_line`. |

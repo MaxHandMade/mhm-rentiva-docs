@@ -140,6 +140,13 @@ Una reserva registra la política con la que se creó, de modo que un cambio pos
 
 Si no se puede obtener el bloqueo a tiempo, la reserva se notifica como ocupada.
 
+### Precios y días de alquiler
+
+| Filtro | Valor y argumentos | Cuándo se ejecuta |
+| :--- | :--- | :--- |
+| `mhmrentiva_pricing_rule_for_date` | `array $rule`, `int $vehicle_id`, `string $date`, `array $context`. Desde 6.7.0. | Cuando se elige la regla de un día en el calendario de precios. Consulta [Calendario de precios](../../03-features-usage/pricing-calendar.md). |
+| `mhmrentiva_min_rental_days` | `int $min`, `int $vehicle_id`, `int $start_ts`, `int $end_ts`, `array $context`. Desde 6.7.0. | Cuando se comprueban los días mínimos de alquiler, en todas las vías de reserva. Nunca menos de 1. |
+
 ### Tarjetas de vehículo
 
 | Filtro | Valor y argumentos | Cuándo se ejecuta |
@@ -198,6 +205,7 @@ Los tipos de documento son `rental_agreement`, `agreement_addendum`, `handover_p
 ### Registro de cambios
 | Fecha | Versión | Nota |
 | :--- | :--- | :--- |
+| 23.12.2026 | 6.7.0 | Nuevos filtros `mhmrentiva_pricing_rule_for_date` y `mhmrentiva_min_rental_days`. |
 | 14.12.2026 | 6.6.0 | Nuevas acciones `mhmrentiva_legal_doc_sealed`, `mhmrentiva_agreement_frozen`, `mhmrentiva_handover_sealed` y `mhmrentiva_handover_delivered`; nuevos filtros `mhmrentiva_business_identity`, `mhmrentiva_country_profiles`, `mhmrentiva_legal_doc_render`, `mhmrentiva_legal_doc_type_labels`, `mhmrentiva_legal_doc_export_payload`, `mhmrentiva_handover_validate`, `mhmrentiva_handover_notice`, `mhmrentiva_legal_lock_allows_delete`, `mhmrentiva_prepayment_notice_text` y `mhmrentiva_transfer_payment_methods`. |
 | 03.12.2026 | 6.5.2 / Pro 6.7.2 | Nuevos filtros `mhmrentiva_booking_vehicle_move_refusal`, `mhmrentiva_receipt_max_bytes` y `mhmrentiva_pro_unpaid_processing_methods`. |
 | 02.12.2026 | 6.5.1 | Nuevo filtro `mhmrentiva_vehicle_card_dealer_line`. |

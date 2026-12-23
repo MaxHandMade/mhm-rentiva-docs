@@ -198,6 +198,20 @@ Bookings opened before the update may be cancelled a few minutes earlier than ex
 
 ---
 
+## 🔄 Price Changes and Retried Payments {#price-changes-and-retries}
+
+Since 6.7.0:
+
+- **An open cart follows the current price.** If you change the [pricing calendar](../03-features-usage/pricing-calendar.md) while a rental waits in a cart, the cart moves to the new price. If the total changed, or a deposit is no longer possible, the order is refused once with "The price of your rental changed. Please check the new total.", and the customer sees the new total before paying. A vehicle whose price cannot be calculated is named.
+- **Rental day limits apply in the cart and at checkout too.** If you raise the minimum after a rental was added, its line is removed from the cart with a message. A paid order is never refused, and transfers are exempt.
+- **After a declined payment** the customer can try again with the same deposit, or switch between **Deposit** and **Full Payment**. The new order gets its own booking. The unpaid first booking is cancelled, its history notes the number of the new order, and the customer gets no cancellation e-mail.
+- **A deposit is no longer taken** when less than an hour is left before the date the remaining amount is due, also on the order's payment page. The customer then pays the full amount.
+- **The order button waits** after the customer switches between deposit and full payment, until the new total is on the page. In a cart with other products **Deposit** stays selected.
+- **A rental paid in full** is recorded without a leftover deposit, on the booking screen and in the rental agreement.
+- **When an order fails or goes on hold,** a rental under way keeps its status, a cancelled booking stays cancelled and a payment you recorded by hand is kept. The order gets a note.
+
+---
+
 ## 🔁 Payment Details Worth Knowing
 
 - **A declined card does not cancel the booking.** The booking waits for payment and the customer can pay again with WooCommerce's **Pay** link. It is cancelled automatically only if no payment arrives within the **Payment Deadline (Minutes)** (see [Booking Settings](./booking-settings.md)).
@@ -236,6 +250,7 @@ All WooCommerce-compatible plugins work with MHM Rentiva. The most commonly used
 ### Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
+| 23.12.2026 | 6.7.0 | Price changes in an open cart, rental day limits at checkout, retrying a declined payment, late deposits, and failed or on-hold orders. |
 | 14.12.2026 | 6.6.0 | Prepayment notice, refund review of cancelled paid orders, hourly check and notice, payment deadline counted from the booking time, real payment method and cleaner WooCommerce order screen. |
 | 03.12.2026 | 6.5.2 | Time to pay by on the bank transfer card and in the booking e-mail; receipt size limit. |
 | 02.12.2026 | 6.5.1 | Payment options of a mixed cart use the deposit card's accent colour. |

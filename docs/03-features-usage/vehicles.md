@@ -116,6 +116,14 @@ Days that already have a booking are unchanged — they keep their reservation p
 
 ---
 
+## Period Prices (Pro) {#period-prices}
+
+With MHM Rentiva Pro 6.9.0 the vehicle edit screen has a **Period prices** box. It lists the seasons and special periods of the [pricing calendar](./pricing-calendar.md). For each one choose **Use the general rule**, a **Different multiplier** or a **Fixed daily price** for this vehicle, then save with **Update**. A fixed price is used without the weekday multiplier, and the vehicle needs a daily price of its own.
+
+Example: a vehicle costs 1,950 per day and has a fixed Summer price of 2,800. Five days in July cost 14,000. See [Pro: minimum days and period prices per vehicle](./pricing-calendar.md#pro).
+
+---
+
 ## Trashing and Restoring a Vehicle
 
 You can move a vehicle to the Trash from the row action, the bulk action or the edit screen. A vehicle that still has upcoming bookings is not refused: the bookings keep the vehicle, but customers can no longer open the vehicle's page. So when you trash such a vehicle, the Vehicles list shows a warning with the number of upcoming bookings, a link to each booking (the first five, then "and N more") and a **Restore vehicle** button.
@@ -139,6 +147,7 @@ As of v4.22.0, `AssetManager::enqueue_admin_assets()` runs only on MHM Rentiva a
 ### Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
+| 23.12.2026 | 6.7.0 / Pro 6.9.0 | **Period prices** box (Pro). |
 | 02.12.2026 | 6.5.1 | Calendar view lists vehicles by their nearest upcoming pickup. |
 | 14.12.2026 | 6.6.0 | Gallery box states the real limit of 50 images. |
 | 01.12.2026 | 6.5.0 | Blocked Dates calendar shows two months on a desktop; vehicle list column notes. |

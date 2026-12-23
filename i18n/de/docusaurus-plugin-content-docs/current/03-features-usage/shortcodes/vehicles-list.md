@@ -38,7 +38,7 @@ Die folgenden Parameter stehen im Shortcode zur Verfügung:
 | :--- | :--- | :--- |
 | `limit` | `12` | Maximale Anzahl der angezeigten Elemente. |
 | `columns` | `1` | Steuert das **allgemeine** Layoutverhalten des Moduls. |
-| `orderby` | `title` | Steuert das **allgemeine** Sortierverhalten des Moduls. |
+| `orderby` | `title` | Sortierung: `title`, `date`, `price`, `featured` oder eine Bewertungssortierung. `price` lässt Fahrzeuge ohne Preis weg; `featured` blendet keines aus (mit `order="DESC"` stehen empfohlene Fahrzeuge zuerst). Gleichrangige Fahrzeuge stehen vom neuesten zum ältesten. |
 | `order` | `ASC` | Steuert die **allgemeine** Sortierrichtung des Moduls. |
 | `category` | `(empty)` | Steuert das Filterverhalten des Moduls nach **Ausstattungsmerkmalen**. |
 | `featured` | `0` | Sichtbarkeitsschalter. `1` (an) oder `0` (aus). |
@@ -95,6 +95,7 @@ Die folgenden Parameter stehen im Shortcode zur Verfügung:
 ## Änderungsprotokoll
 | Datum | Version | Hinweis |
 |---|---|---|
+| 23.12.2026 | 6.7.0 | `orderby="price"` und `"featured"` sortieren wie dokumentiert; gleichrangige Fahrzeuge behalten eine feste Reihenfolge. |
 | 02.12.2026 | 6.5.1 | Der Tagespreis mit Daten nutzt dieselbe Berechnung wie der Gesamtpreis; Anbieterzeile (Pro). |
 | 18.11.2026 | 6.4.0 | Details der Fahrzeugkarte: Zeile für Pflichtleistungen, Anordnung von Preis/Button, Zahlenformat. |
 | 11.10.2026 | 6.2.0 | `show_badges`, `show_availability` und `price_format` entfernt: 6.2.0 liest sie nicht mehr aus. |

@@ -82,6 +82,16 @@ A booking you enter by hand with the **Offline** payment method (cash or card at
 Offline bookings entered by hand used to be cancelled by the automatic sweep. On upgrade, older ones that had been cancelled that way hold their vehicle again. If another customer took those dates in the meantime, the booking is left as it is and a warning linked to that booking appears in **Logs**.
 :::
 
+### Rental day limits and the price panel {#rental-day-limits}
+
+Since 6.7.0 the minimum and maximum rental days (**Settings › Vehicle Management**, and with MHM Rentiva Pro the **Minimum days** of a period in the [pricing calendar](./pricing-calendar.md)) also apply to bookings entered by staff:
+
+- **Calculate Price** shows a warning when the dates are outside the limits, and **Create Booking** is refused.
+- If you agreed to it with the customer, tick **Save outside the rental rules** under the dates and save again. The booking history notes who saved it and which rule was not met.
+- On an existing booking the same check runs when you change the vehicle, the dates or the times. An update that changes only a note or the status is not affected.
+
+The price panel shows a **Day difference** line when a season, a special period or a weekday multiplier changes the daily price. It replaces the former weekend line.
+
 ---
 
 ## 📝 Edit Booking (Screen Layout)
@@ -254,6 +264,7 @@ Booking lists and widgets show the WooCommerce order number when the WooCommerce
 ### Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
+| 23.12.2026 | 6.7.0 | Rental day limits for bookings entered or changed by staff, **Save outside the rental rules**, and the Day difference line. |
 | 15.12.2026 | 6.6.2 | The warning for a payment through a replaced remaining-payment link also says that hand-recorded money and refunds are replaced by the paid order. |
 | 15.12.2026 | 6.6.1 | Payment buttons hidden on cancelled, refunded, no-show and trashed bookings; recording the remainder keeps the status of a handed-over or completed booking; **Mark Payment Received** also on bookings awaiting payment; partial refund shown as a warning; money from a replaced remaining-payment link counted and refunded; **Balance paid** in the My Account timeline. |
 | 14.12.2026 | 6.6.0 | Refund review notice and filtered list, real payment method in the list, Documents and Handover and return boxes, kept bookings skipped by bulk trash and delete. |

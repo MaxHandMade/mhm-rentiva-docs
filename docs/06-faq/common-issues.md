@@ -27,6 +27,14 @@ The topics below are organized around the scenarios most frequently seen in supp
 - **Reason:** There is another confirmed booking on those dates, or the vehicle is in "Maintenance" mode.
 - **Fix:** Check custom restrictions under `Vehicle Settings > Availability` or inspect `Util::has_overlap()` conflicts.
 
+### Visitors see "Prices cannot be calculated right now. Please try again."?
+- **Reason:** The pricing calendar could not be read. No price is shown and nothing is booked, instead of a wrong price.
+- **Fix:** Usually it is a short database problem and passes by itself. If it stays, open **MHM Rentiva > Pricing calendar**, check the values and click **Save Changes**; saving repairs the calendar. See [If prices cannot be calculated](../03-features-usage/pricing-calendar.md#if-prices-cannot-be-calculated).
+
+### A booking is refused because of the number of days?
+- **Reason:** The rental is shorter or longer than the limits under **Settings > Vehicle Management**, or shorter than the minimum days of a period in the pricing calendar (Pro).
+- **Fix:** Change the limits, or enter the booking yourself and tick **Save outside the rental rules**. See [Rental day limits](../03-features-usage/bookings.md#rental-day-limits).
+
 ---
 
 ## 💳 2. Payment & WooCommerce Integration
@@ -87,6 +95,7 @@ If the issue persists, follow these steps:
 ## Changelog
 | Date | Version | Note |
 |---|---|---|
+| 23.12.2026 | 6.7.0 | Prices that cannot be calculated and bookings refused for the number of days. |
 | 01.12.2026 | 6.5.0 | Remaining payment question added. |
 | 18.11.2026 | 6.4.0 | Multilingual (Polylang/WPML) note added. |
 | 23.04.2026 | 4.27.2 | English translation added. |

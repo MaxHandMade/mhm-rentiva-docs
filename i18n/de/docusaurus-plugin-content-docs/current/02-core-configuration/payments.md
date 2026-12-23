@@ -198,6 +198,20 @@ Buchungen, die vor dem Update eröffnet wurden, werden nach dem Update einmalig 
 
 ---
 
+## 🔄 Preisänderungen und wiederholte Zahlungen {#price-changes-and-retries}
+
+Seit 6.7.0:
+
+- **Ein offener Warenkorb folgt dem aktuellen Preis.** Änderst du den [Preiskalender](../03-features-usage/pricing-calendar.md), während eine Miete im Warenkorb wartet, übernimmt der Warenkorb den neuen Preis. Hat sich die Summe geändert oder ist keine Anzahlung mehr möglich, wird die Bestellung einmal mit „Der Preis deiner Miete hat sich geändert. Bitte prüfe die neue Summe.“ abgelehnt, und der Kunde sieht die neue Summe vor dem Bezahlen. Ein Fahrzeug, dessen Preis nicht berechnet werden kann, wird beim Namen genannt.
+- **Die Grenzen für Miettage gelten auch im Warenkorb und im Checkout.** Erhöhst du das Minimum, nachdem eine Miete hinzugefügt wurde, wird ihre Zeile mit einer Meldung aus dem Warenkorb entfernt. Eine bezahlte Bestellung wird nie abgelehnt, Transfers sind ausgenommen.
+- **Nach einer abgelehnten Zahlung** kann der Kunde es mit derselben Anzahlung erneut versuchen oder zwischen **Anzahlung** und **Vollständige Zahlung** wechseln. Die neue Bestellung erhält eine eigene Buchung. Die unbezahlte erste Buchung wird storniert, ihr Verlauf nennt die Nummer der neuen Bestellung, und der Kunde bekommt keine Storno-E-Mail.
+- **Eine Anzahlung wird nicht mehr angenommen,** wenn bis zur Fälligkeit des Restbetrags weniger als eine Stunde bleibt, auch nicht auf der Zahlungsseite der Bestellung. Der Kunde zahlt dann den vollen Betrag.
+- **Die Bestellschaltfläche wartet,** nachdem der Kunde zwischen Anzahlung und vollständiger Zahlung gewechselt hat, bis die neue Summe auf der Seite steht. In einem Warenkorb mit anderen Produkten bleibt **Anzahlung** ausgewählt.
+- **Eine vollständig bezahlte Miete** wird ohne übrig gebliebene Anzahlung erfasst, in der Buchungsansicht und im Mietvertrag.
+- **Schlägt eine Bestellung fehl oder wird sie zurückgestellt,** behält eine laufende Miete ihren Status, eine stornierte Buchung bleibt storniert und eine von dir von Hand erfasste Zahlung bleibt erhalten. Die Bestellung erhält eine Notiz.
+
+---
+
 ## 🔁 Wissenswerte Details zur Zahlung
 
 - **Eine abgelehnte Karte storniert die Buchung nicht.** Die Buchung wartet auf die Zahlung, und der Kunde kann über den WooCommerce-Link **Bezahlen** erneut bezahlen. Sie wird nur dann automatisch storniert, wenn innerhalb der **Zahlungsfrist (Minuten)** keine Zahlung eingeht (siehe [Buchungseinstellungen](./booking-settings.md)).
@@ -236,6 +250,7 @@ Alle WooCommerce-kompatiblen Plugins funktionieren mit MHM Rentiva. Die am häuf
 ### Änderungsprotokoll
 | Datum | Version | Hinweis |
 | :--- | :--- | :--- |
+| 23.12.2026 | 6.7.0 | Preisänderungen im offenen Warenkorb, Grenzen für Miettage im Checkout, Wiederholen einer abgelehnten Zahlung, späte Anzahlungen und fehlgeschlagene oder zurückgestellte Bestellungen. |
 | 14.12.2026 | 6.6.0 | Hinweis zur Vorauszahlung, Erstattungsprüfung stornierter bezahlter Bestellungen, stündliche Kontrolle und Hinweis, Zahlungsfrist ab dem Buchungszeitpunkt, tatsächliche Zahlungsmethode und aufgeräumterer WooCommerce-Bestellbildschirm. |
 | 03.12.2026 | 6.5.2 | Zahlungsfrist auf der Überweisungskarte und in der Buchungs-E-Mail; Größenlimit für Belege. |
 | 02.12.2026 | 6.5.1 | Bei einem gemischten Warenkorb nutzen die Zahlungsoptionen die Akzentfarbe der Anzahlungskarte. |

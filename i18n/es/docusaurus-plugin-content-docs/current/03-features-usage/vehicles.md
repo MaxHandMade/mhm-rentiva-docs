@@ -116,6 +116,14 @@ Los días que ya tienen una reserva no cambian: conservan su ventana emergente d
 
 ---
 
+## Precios por periodo (Pro) {#period-prices}
+
+Con MHM Rentiva Pro 6.9.0, la pantalla de edición del vehículo tiene la caja **Precios por periodo**. Muestra las temporadas y los periodos especiales del [calendario de precios](./pricing-calendar.md). Para cada uno elige **Usar la regla general**, **Otro multiplicador** o **Precio diario fijo** para este vehículo y guarda con **Actualizar**. Al precio fijo no se le aplica el multiplicador del día de la semana, y el vehículo necesita su propio precio diario.
+
+Ejemplo: un vehículo cuesta 1950 al día y tiene un precio fijo de verano de 2800. Cinco días en julio cuestan 14 000. Consulta [Pro: días mínimos y precios por periodo de cada vehículo](./pricing-calendar.md#pro).
+
+---
+
 ## Mover un vehículo a la papelera y restaurarlo
 
 Puedes mover un vehículo a la papelera desde la acción de fila, la acción en lote o la pantalla de edición. Un vehículo que aún tiene reservas próximas no se rechaza: las reservas conservan el vehículo, pero los clientes ya no pueden abrir la página del vehículo. Por eso, cuando mueves un vehículo así a la papelera, la lista de vehículos muestra un aviso con el número de reservas próximas, un enlace a cada reserva (las cinco primeras y después «y N más») y un botón **Restaurar vehículo**.
@@ -139,6 +147,7 @@ Desde la v4.22.0, `AssetManager::enqueue_admin_assets()` solo se ejecuta en las 
 ### Registro de cambios
 | Fecha | Versión | Nota |
 | :--- | :--- | :--- |
+| 23.12.2026 | 6.7.0 / Pro 6.9.0 | Caja **Precios por periodo** (Pro). |
 | 02.12.2026 | 6.5.1 | La vista de calendario ordena los vehículos por su próxima recogida. |
 | 14.12.2026 | 6.6.0 | La caja de la galería indica el límite real de 50 imágenes. |
 | 01.12.2026 | 6.5.0 | El calendario de Fechas bloqueadas muestra dos meses en un ordenador; notas sobre las columnas de la lista de vehículos. |

@@ -198,6 +198,20 @@ Güncellemeden önce açılmış rezervasyonlar, son tarih artık rezervasyon an
 
 ---
 
+## 🔄 Fiyat Değişikliği ve Yeniden Denenen Ödeme {#price-changes-and-retries}
+
+6.7.0'dan itibaren:
+
+- **Açık sepet güncel fiyatı izler.** Bir kiralama sepette beklerken [fiyat takvimini](../03-features-usage/pricing-calendar.md) değiştirirseniz sepet yeni fiyata geçer. Toplam değiştiyse ya da kapora artık mümkün değilse sipariş bir kez "Kiralamanızın fiyatı değişti. Lütfen yeni toplamı kontrol edin." iletisiyle reddedilir; müşteri ödemeden önce yeni toplamı görür. Fiyatı hesaplanamayan araç adıyla söylenir.
+- **Kiralama günü sınırları sepette ve ödemede de geçerlidir.** Kiralama sepete eklendikten sonra minimumu yükseltirseniz satır bir iletiyle sepetten çıkar. Ödenmiş sipariş asla reddedilmez, transferler muaftır.
+- **Ödemesi reddedilen müşteri** aynı kaporayla yeniden deneyebilir ya da **Kapora** ile **Tam ödeme** arasında geçiş yapabilir. Yeni sipariş kendi rezervasyonunu alır. Ödenmemiş ilk rezervasyon iptal edilir, geçmişine yeni siparişin numarası yazılır ve müşteriye iptal e-postası gitmez.
+- **Kalan ödemenin son tarihine bir saatten az kaldıysa kapora alınmaz;** bu, siparişin ödeme sayfasında da geçerlidir. Müşteri tutarın tamamını öder.
+- **Sipariş düğmesi bekler:** müşteri kapora ile tam ödeme arasında geçiş yapınca düğme, yeni toplam sayfaya gelene kadar beklemede kalır. Başka ürünler de olan sepette **Kapora** seçili kalır.
+- **Tamamı ödenen kiralama** artık rezervasyon ekranında ve kiralama sözleşmesinde kapora artığı olmadan kaydedilir.
+- **Sipariş başarısız olur ya da beklemeye alınırsa** başlamış kiralama durumunu korur, iptal edilmiş rezervasyon iptal kalır ve elle kaydettiğiniz ödeme silinmez. Siparişe bir not düşer.
+
+---
+
 ## 🔁 Bilmeye Değer Ödeme Ayrıntıları
 
 - **Reddedilen kart rezervasyonu iptal etmez.** Rezervasyon ödemeyi bekler ve müşteri WooCommerce'in **Öde** bağlantısıyla yeniden ödeyebilir. Yalnızca **Ödeme son tarihi (dakika)** içinde ödeme gelmezse otomatik iptal edilir (bkz. [Rezervasyon Ayarları](./booking-settings.md)).
@@ -236,6 +250,7 @@ WooCommerce ile uyumlu tüm eklentiler MHM Rentiva ile çalışır. En sık kull
 ### Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
+| 23.12.2026 | 6.7.0 | Açık sepette fiyat değişikliği, ödemede kiralama günü sınırları, reddedilen ödemeyi yeniden deneme, geç kalan kapora, başarısız ya da beklemedeki siparişler. |
 | 14.12.2026 | 6.6.0 | Ön ödeme bildirimi, iptal edilen ödenmiş siparişlerin iade incelemesi, saatlik denetim ve uyarı, rezervasyon anından sayılan ödeme son tarihi, gerçek ödeme yöntemi ve daha temiz WooCommerce sipariş ekranı. |
 | 03.12.2026 | 6.5.2 | Havale kartında ve rezervasyon e-postasında son ödeme saati; dekont boyut sınırı. |
 | 02.12.2026 | 6.5.1 | Karışık sepette ödeme seçenekleri kapora kartının vurgu rengini kullanır. |

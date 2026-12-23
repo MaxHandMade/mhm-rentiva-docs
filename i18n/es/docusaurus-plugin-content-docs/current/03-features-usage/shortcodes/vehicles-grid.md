@@ -38,7 +38,7 @@ Los siguientes parámetros están disponibles dentro del shortcode:
 | :--- | :--- | :--- |
 | `limit` | `12` | Número máximo de elementos que se muestran. |
 | `columns` | `2` | Controla el comportamiento **general** del diseño del módulo. |
-| `orderby` | `title` | Controla el comportamiento **general** de ordenación del módulo. |
+| `orderby` | `title` | Orden: `title`, `date`, `price`, `featured` o un orden por valoración. `price` deja fuera los vehículos sin precio; `featured` no oculta ninguno (usa `order="DESC"` para poner primero los destacados). Los vehículos iguales se muestran del más reciente al más antiguo. |
 | `order` | `ASC` | Controla la dirección **general** de ordenación del módulo. |
 | `category` | `(empty)` | Controla el comportamiento del filtro de **características** del módulo. |
 | `featured` | `0` | Interruptor de visibilidad. `1` (activado) o `0` (desactivado). |
@@ -93,6 +93,7 @@ Los siguientes parámetros están disponibles dentro del shortcode:
 ## Registro de cambios
 | Fecha | Versión | Nota |
 |---|---|---|
+| 23.12.2026 | 6.7.0 | `orderby="price"` y `"featured"` ordenan como se documenta; los vehículos iguales conservan un mismo orden. |
 | 02.12.2026 | 6.5.1 | El precio por día con fechas usa el mismo cálculo que el total; línea del vendedor (Pro). |
 | 18.11.2026 | 6.4.0 | Detalles de la tarjeta de vehículo: línea de servicios obligatorios, disposición del precio y del botón, formato de números. |
 | 11.10.2026 | 6.2.0 | Se han eliminado `show_badges`, `show_description` y `show_availability`: la versión 6.2.0 ya no los lee. |

@@ -116,6 +116,14 @@ Tage, für die bereits eine Buchung besteht, bleiben unverändert – sie behalt
 
 ---
 
+## Zeitraumpreise (Pro) {#period-prices}
+
+Mit MHM Rentiva Pro 6.9.0 enthält die Bearbeitungsansicht des Fahrzeugs das Feld **Zeitraumpreise**. Es listet die Saisons und Sonderzeiträume des [Preiskalenders](./pricing-calendar.md) auf. Wähle für jeden Zeitraum **Allgemeine Regel verwenden**, **Anderer Multiplikator** oder **Fester Tagespreis** für dieses Fahrzeug und speichere mit **Aktualisieren**. Auf einen festen Preis wird der Wochentagsmultiplikator nicht angewendet, und das Fahrzeug braucht einen eigenen Tagespreis.
+
+Beispiel: Ein Fahrzeug kostet 1.950 pro Tag und hat für den Sommer einen festen Preis von 2.800. Fünf Tage im Juli kosten 14.000. Siehe [Pro: Mindesttage und Zeitraumpreise je Fahrzeug](./pricing-calendar.md#pro).
+
+---
+
 ## Fahrzeug in den Papierkorb verschieben und wiederherstellen
 
 Du kannst ein Fahrzeug über die Zeilenaktion, die Mehrfachaktion oder die Bearbeitungsseite in den Papierkorb verschieben. Ein Fahrzeug mit noch anstehenden Buchungen wird dabei nicht abgelehnt: Die Buchungen behalten das Fahrzeug, aber Kunden können die Seite des Fahrzeugs nicht mehr öffnen. Wenn du ein solches Fahrzeug in den Papierkorb verschiebst, zeigt die Fahrzeugliste daher eine Warnung mit der Anzahl der anstehenden Buchungen, einem Link zu jeder Buchung (die ersten fünf, dann „und N weitere“) und einem Button **Fahrzeug wiederherstellen**.
@@ -139,6 +147,7 @@ Seit v4.22.0 läuft `AssetManager::enqueue_admin_assets()` nur noch auf MHM-Rent
 ### Änderungsprotokoll
 | Datum | Version | Hinweis |
 | :--- | :--- | :--- |
+| 23.12.2026 | 6.7.0 / Pro 6.9.0 | Feld **Zeitraumpreise** (Pro). |
 | 14.12.2026 | 6.6.0 | Das Galerie-Feld nennt das tatsächliche Limit von 50 Bildern. |
 | 02.12.2026 | 6.5.1 | Die Kalenderansicht sortiert die Fahrzeuge nach ihrer nächsten bevorstehenden Abholung. |
 | 01.12.2026 | 6.5.0 | Kalender für blockierte Termine zeigt auf einem Desktop zwei Monate; Hinweise zu den Spalten der Fahrzeugliste. |

@@ -27,6 +27,14 @@ Aşağıdaki başlıklar, destek taleplerinde en sık karşılaşılan senaryola
 - **Neden:** İlgili günlerde başka bir onaylı rezervasyon var veya araç "Bakım" modunda.
 - **Çözüm:** `Vehicle Settings > Availability` sekmesinden özel kısıtlamaları veya `Util::has_overlap()` çakışmalarını kontrol edin.
 
+### Ziyaretçiler "Fiyatlar şu anda hesaplanamıyor. Lütfen tekrar deneyin." iletisini görüyor?
+- **Neden:** Fiyat takvimi okunamadı. Yanlış fiyat göstermek yerine fiyat gösterilmez ve rezervasyon alınmaz.
+- **Çözüm:** Çoğunlukla kısa süreli bir veritabanı sorunudur ve kendiliğinden geçer. Sürerse **MHM Rentiva > Fiyat takvimi** ekranını açın, değerleri kontrol edip **Değişiklikleri kaydet**'e basın; kaydetmek takvimi onarır. Bkz. [Fiyat takvimi](../03-features-usage/pricing-calendar.md).
+
+### Rezervasyon gün sayısı yüzünden reddediliyor?
+- **Neden:** Kiralama, **Ayarlar > Araç yönetimi** altındaki sınırlardan kısa ya da uzun; veya fiyat takvimindeki bir dönemin en az gününden kısa (Pro).
+- **Çözüm:** Sınırları değiştirin ya da rezervasyonu kendiniz girip **Kiralama kuralları dışında kaydet** kutusunu işaretleyin. Bkz. [Kiralama günü sınırları](../03-features-usage/bookings.md#rental-day-limits).
+
 ---
 
 ## 💳 2. Ödeme ve WooCommerce Entegrasyonu
@@ -87,6 +95,7 @@ Sorun devam ederse şu adımları izleyin:
 ## Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 |---|---|---|
+| 23.12.2026 | 6.7.0 | Hesaplanamayan fiyat ve gün sayısı yüzünden reddedilen rezervasyon. |
 | 01.12.2026 | 6.5.0 | Kalan ödeme sorusu eklendi. |
 | 18.11.2026 | 6.4.0 | Çok dilli (Polylang/WPML) notu eklendi. |
 | 19.03.2026 | 4.21.2 | Rezervasyon, ödeme ve tedarikçi bazlı detaylı sorun giderme maddeleri eklendi. |

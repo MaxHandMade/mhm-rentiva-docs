@@ -27,6 +27,14 @@ Los temas siguientes están organizados en torno a los escenarios que aparecen c
 - **Motivo:** Hay otra reserva confirmada en esas fechas o el vehículo está en modo «Mantenimiento».
 - **Solución:** Revisa las restricciones personalizadas en `Vehicle Settings > Availability` o examina los conflictos de `Util::has_overlap()`.
 
+### ¿Los visitantes ven «Ahora mismo no se pueden calcular los precios. Inténtalo de nuevo.»?
+- **Motivo:** No se ha podido leer el calendario de precios. En lugar de un precio incorrecto, no se muestra ningún precio y no se reserva nada.
+- **Solución:** Suele ser un problema breve de la base de datos que se resuelve solo. Si continúa, abre **MHM Rentiva > Calendario de precios**, revisa los valores y guarda los cambios; al guardar se repara el calendario. Consulta [Calendario de precios](../03-features-usage/pricing-calendar.md).
+
+### ¿Se rechaza una reserva por el número de días?
+- **Motivo:** El alquiler es más corto o más largo que los límites de **Ajustes > Gestión de vehículos**, o más corto que los días mínimos de un periodo del calendario de precios (Pro).
+- **Solución:** Cambia los límites, o introduce tú la reserva y marca **Guardar fuera de las reglas de alquiler**. Consulta [Límites de días de alquiler](../03-features-usage/bookings.md#rental-day-limits).
+
 ---
 
 ## 💳 2. Pagos e integración con WooCommerce
@@ -87,6 +95,7 @@ Si el problema continúa, sigue estos pasos:
 ## Registro de cambios
 | Fecha | Versión | Nota |
 |---|---|---|
+| 23.12.2026 | 6.7.0 | Precios que no se pueden calcular y reservas rechazadas por el número de días. |
 | 01.12.2026 | 6.5.0 | Se ha añadido la pregunta sobre el pago restante. |
 | 18.11.2026 | 6.4.0 | Se ha añadido la nota sobre multilingüismo (Polylang/WPML). |
 | 23.04.2026 | 4.27.2 | Se ha añadido la traducción al inglés. |
