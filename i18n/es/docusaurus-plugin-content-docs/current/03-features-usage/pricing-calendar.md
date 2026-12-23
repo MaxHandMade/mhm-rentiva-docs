@@ -12,6 +12,10 @@ El calendario de precios decide cuánto cuesta un vehículo cada día. Las tempo
 
 Forma parte de MHM Rentiva desde la versión 6.7.0. Dos de sus opciones, los días mínimos por periodo y los precios por periodo de cada vehículo, necesitan [MHM Rentiva Pro](#pro).
 
+La pantalla con cuatro temporadas y dos periodos especiales. La vista previa muestra qué regla fija el precio de cada día (haz clic en la imagen para ampliarla):
+
+[![Pantalla del calendario de precios: vista previa de doce meses, consulta de un día, temporadas, periodos especiales y multiplicadores por día de la semana](/img/docs/screens/pricing-calendar-es.webp)](/img/docs/screens/pricing-calendar-es.webp)
+
 ---
 
 ## Cómo se calcula el precio de un día
@@ -36,6 +40,14 @@ Las temporadas se repiten cada año y empiezan y terminan el día que elijas. Ha
 - Las temporadas no pueden solaparse.
 - Los días sin temporada, los vehículos se alquilan a su precio diario.
 
+La lista de temporadas:
+
+![Tabla de temporadas: primavera, verano, otoño e invierno con fechas, multiplicador, efecto y días mínimos](/img/docs/screens/pricing-calendar-seasons-es.webp)
+
+El formulario de una temporada. **Días mínimos** necesita Pro:
+
+![Formulario de la temporada Verano: nombre, inicio, fin, multiplicador y días mínimos](/img/docs/screens/pricing-calendar-season-form-es.webp)
+
 ## Periodos especiales
 
 Un periodo especial tiene fechas únicas: un festivo, una feria, Nochevieja. Esos días sustituye a la temporada; el multiplicador del día de la semana se sigue aplicando encima. Los periodos especiales no pueden solaparse entre sí. Un periodo ya terminado queda en la lista como **Pasado** y no afecta a ningún precio.
@@ -58,6 +70,10 @@ Un periodo especial tiene fechas únicas: un festivo, una feria, Nochevieja. Eso
 - Tus clientes no ven nada hasta que pulses **Guardar cambios**. Si hay un formulario de periodo abierto, aplícalo o cancélalo antes.
 - Si otra persona ha guardado el calendario mientras trabajabas, tu guardado se rechaza, de modo que nadie pisa los cambios del otro. **Descartar y volver a cargar** abre su versión.
 
+Aquí se consulta el 17 de julio de 2027, sábado: 1.000 × verano 1,30 × sábado 1,20 = 1.560.
+
+![Vista previa de doce meses con un color por temporada y Consultar un día: el 17 de julio de 2027 cuesta 1.560](/img/docs/screens/pricing-calendar-preview-es.webp)
+
 ---
 
 ## Qué ven los clientes
@@ -67,6 +83,10 @@ Un periodo especial tiene fechas únicas: un festivo, una feria, Nochevieja. Eso
 - Por la caché del plugin, las páginas pueden mostrar un precio antiguo hasta cinco minutos después de guardar. Una caché de página propia puede conservarlo más tiempo; vacíala tras un cambio de precios.
 - **Las reservas existentes conservan su precio.** Una reserva solo se recalcula si cambias su vehículo, sus fechas o sus servicios.
 
+Ejemplo: un vehículo que cuesta 1.950 ₺ al día, alquilado del jueves 15 al lunes 19 de julio. Cuatro días al precio de verano (× 1,30) suman 10.140 ₺; el sábado y el domingo (× 1,20) añaden 1.014 ₺ en la línea **Diferencia por día**. La captura usa liras turcas; tu web muestra tu propia moneda:
+
+![Resumen del formulario de reserva: alquiler de 4 días, diferencia por día, total y anticipo](/img/docs/screens/pricing-calendar-customer-price-es.webp)
+
 ---
 
 ## Pro: días mínimos y precios por periodo de cada vehículo {#pro}
@@ -74,6 +94,10 @@ Un periodo especial tiene fechas únicas: un festivo, una feria, Nochevieja. Eso
 Estas dos opciones necesitan MHM Rentiva Pro 6.9.0 con MHM Rentiva 6.7.0.
 
 **Días mínimos de un periodo.** Los formularios de temporada y de periodo especial tienen el campo **Días mínimos**. Se aplica en cuanto un solo día facturado del alquiler cae en el periodo. Si el alquiler toca varios periodos, vale el mínimo más alto. Déjalo vacío para usar el mínimo general de los ajustes. Ejemplo: con 3 días para el verano, un alquiler de dos días en julio se rechaza.
+
+Lo que ve el cliente si el verano exige 3 días como mínimo y elige dos:
+
+![El formulario de reserva rechaza un alquiler de dos días en julio: el periodo mínimo es de 3 días](/img/docs/screens/pricing-calendar-min-days-es.webp)
 
 **Precios por periodo de un vehículo.** Edita un vehículo y busca el cuadro **Precios por periodo**. Para cada periodo elige:
 
@@ -84,6 +108,10 @@ Estas dos opciones necesitan MHM Rentiva Pro 6.9.0 con MHM Rentiva 6.7.0.
 | **Precio diario fijo** | Este precio por día. No se aplica el multiplicador del día de la semana. El vehículo debe tener su propio precio diario. |
 
 Ejemplo: un vehículo cuesta 95 € al día y tiene un precio fijo de verano de 140 €. Cinco días de julio cuestan 700 €.
+
+El cuadro con un precio fijo para el verano y otro multiplicador para Navidad. **Un día** muestra el resultado mientras escribes:
+
+![Cuadro Precios por periodo de un vehículo: precio diario fijo en verano y otro multiplicador en Navidad](/img/docs/screens/pricing-calendar-vehicle-periods-es.webp)
 
 Al borrar un periodo se eliminan también sus filas en los vehículos. Mientras los precios de temporada están desactivados, no se aplica ninguna de las dos opciones.
 

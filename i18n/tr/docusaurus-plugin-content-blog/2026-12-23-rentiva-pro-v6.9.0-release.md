@@ -14,6 +14,8 @@ date: 2026-12-23T12:30
 
 Araç düzenleme ekranında yeni bir **Dönem fiyatları** kutusu var. Araç her sezon ve yaklaşan özel dönem için genel kuralı izler, kendi çarpanını (0,1–100) ya da sabit bir günlük fiyat alır. Siz yazarken bir günün sonucu gösterilir.
 
+![Bir aracın Dönem fiyatları kutusu: Yaz için sabit günlük fiyat, Yılbaşı için farklı çarpan](/img/docs/screens/pricing-calendar-vehicle-periods-tr.webp)
+
 Örnek: günlüğü 1.950 ₺ olan bir aracın Yaz için sabit fiyatı 2.800 ₺ ise Temmuz'da beş gün 14.000 ₺ tutar. Sabit fiyatta haftanın günü çarpanı uygulanmaz; aracın kendi günlük fiyatı girilmiş olmalıdır.
 
 ## Dönem için en az gün

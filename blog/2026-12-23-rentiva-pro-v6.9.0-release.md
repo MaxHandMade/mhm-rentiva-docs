@@ -14,6 +14,8 @@ date: 2026-12-23T12:30
 
 The vehicle edit screen has a new **Period prices** box. For each season and upcoming special period, the vehicle follows the general rule, has its own multiplier (0.1 to 100) or a fixed daily price. **One day** shows the result while you type.
 
+![Period prices box of a vehicle: fixed daily price in Summer and its own multiplier at Christmas](/img/docs/screens/pricing-calendar-vehicle-periods-en.webp)
+
 Example: a vehicle costs 1,950 per day and has a fixed Summer price of 2,800. Five days in July cost 14,000. The weekday multiplier does not apply to a fixed price, and the vehicle needs a daily price of its own.
 
 ## Minimum days of a period
