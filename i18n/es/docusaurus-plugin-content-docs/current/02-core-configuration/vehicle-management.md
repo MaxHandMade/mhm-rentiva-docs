@@ -8,22 +8,15 @@ slug: /core-configuration/vehicle-management
 
 ![Version](https://img.shields.io/github/v/release/MaxHandMade/mhm-rentiva?style=flat-square&label=version&color=blue) ![Docs](https://img.shields.io/badge/docs-premium_standard-0f766e?style=flat-square) ![Updated](https://img.shields.io/github/release-date/MaxHandMade/mhm-rentiva?style=flat-square&label=last%20updated&color=orange)
 
-La pestaña Gestión de vehículos es el área central desde la que gestionas los precios de alquiler (basados en multiplicadores) y las restricciones de reserva de los vehículos de tu flota. Accede a ella desde **MHM Rentiva > Ajustes > Gestión de vehículos**.
+La pestaña Gestión de vehículos reúne las reglas de reserva de tu flota: durante cuánto tiempo, con cuánta antelación y dónde se puede alquilar un vehículo. Accede a ella desde **MHM Rentiva > Ajustes > Gestión de vehículos**.
 
 ---
 
-## 💰 Ajustes de precios de vehículos
+## 💰 Los precios están en el calendario de precios
 
-Optimiza los precios de todos los vehículos del sistema desde un único centro mediante multiplicadores.
+Desde la versión 6.7.0 esta pestaña no tiene campos de precio. El multiplicador del precio base, los multiplicadores de los días de la semana (el antiguo multiplicador de fin de semana), las temporadas y los periodos especiales están en una sola página: [Calendario de precios](../03-features-usage/pricing-calendar.md). La actualización trasladó allí tus valores anteriores; los precios no han cambiado.
 
-- **Multiplicador de precio base:** se usa para aumentar o reducir globalmente todos los precios de los vehículos (p. ej., 1.0 = precio normal, 1.2 = recargo del 20 %).
-- **Multiplicador de precio de fin de semana:** el porcentaje de aumento de precio que se aplica los sábados y domingos (p. ej., introduce 1.2 para un recargo de fin de semana del 20 %).
-- **Ajustes de impuestos (WooCommerce):** los ajustes «Precios con impuestos incluidos» y «Tipo impositivo (%)» funcionan totalmente integrados con el sistema central de impuestos de WooCommerce. Los cambios se obtienen del panel de WooCommerce.
-
----
-
-### 🖼️ IMAGEN: PANEL DE PRECIOS DE VEHÍCULOS
-*(Pestaña Ajustes > Gestión de vehículos, multiplicadores de precio y campos de impuestos)*
+Los impuestos vienen de WooCommerce (**WooCommerce > Ajustes > Impuestos**).
 
 ---
 
@@ -31,29 +24,20 @@ Optimiza los precios de todos los vehículos del sistema desde un único centro 
 
 Aquí se definen las reglas que determinan durante cuánto tiempo y en qué condiciones los clientes pueden alquilar vehículos.
 
-- **Duración mínima / máxima del alquiler:** el número mínimo y máximo de días que se pueden alquilar los vehículos (por defecto: 1 – 30 días).
+- **Duración mínima / máxima del alquiler:** el número mínimo y máximo de días que se pueden alquilar los vehículos (por defecto: 1 – 30 días). La regla se comprueba en el formulario de reserva, en el carrito y en el pago, en las reservas manuales y al editar una reserva. El personal puede hacer una excepción, consulta [Reservas](../03-features-usage/bookings.md).
 - **Días de reserva anticipada:** con cuánta antelación respecto a hoy pueden hacer una reserva los clientes (p. ej., 365 días).
 - **Permitir reservas para el mismo día:** si se marca, los clientes pueden crear una solicitud de reserva para el día en curso (alquiler urgente).
 - **Ubicación de alquiler predeterminada (alternativa):** si no se ha definido una ubicación específica para un vehículo o para el propietario del vehículo (vendedor), el sistema usa esta ubicación «alternativa».
 
 ---
 
-## 💡 Notas técnicas
-
-:::tip Lógica de cálculo del precio
-El sistema calcula el precio con esta fórmula:
-`Daily Rate × Number of Days × Base Multiplier × [Weekend Multiplier if applicable]`
-:::
-
----
-
 ### Resumen de la sección
-- Usa los **multiplicadores de precio** para aplicar un descuento o un recargo a toda la flota a la vez.
+- Define los precios en el [Calendario de precios](../03-features-usage/pricing-calendar.md).
 - Usa los **límites de disponibilidad** para definir tus límites operativos (días mín./máx.).
-- La **integración con WooCommerce** garantiza que los cálculos de impuestos y céntimos no tengan errores.
 
 ### Registro de cambios
 | Fecha | Versión | Nota |
 | :--- | :--- | :--- |
+| 23.12.2026 | 6.7.0 | Los campos de precio pasan al calendario de precios; los límites de días se comprueban en todas las vías. |
 | 23.04.2026 | 4.27.2 | Se ha añadido la traducción al inglés. |
 | 19.03.2026 | 4.21.2 | Se ha creado la documentación de Gestión de vehículos (Ajustes) a partir de una captura de pantalla del panel y del análisis del código. |
