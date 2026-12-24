@@ -120,7 +120,7 @@ MHM Rentiva now requires WordPress 7.0 or newer (it was 6.7). After updating, **
 :::
 
 :::info Updating to 6.7.1
-MHM Rentiva now requires PHP 8.2 or newer (it was 8.1). On a server with PHP 8.1, WordPress does not offer the update and the site keeps its current version; ask your host to switch to a newer PHP (8.3 is a good choice). No database step runs on this update, and Pro 6.9.0 works with it.
+MHM Rentiva now requires PHP 8.2 or newer (it was 8.1). On a server with PHP 8.1, WordPress lists the update but does not install it, and the site keeps its current version; ask your host to switch to a newer PHP (8.3 is a good choice). No database step runs on this update, and Pro 6.9.0 works with it.
 :::
 
 :::info Updating to 6.7.0

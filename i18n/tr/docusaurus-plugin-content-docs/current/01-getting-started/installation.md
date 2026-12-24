@@ -120,7 +120,7 @@ MHM Rentiva artık WordPress 7.0 veya üstünü gerektirir (önceden 6.7). Günc
 :::
 
 :::info 6.7.1'e güncelleme
-MHM Rentiva artık PHP 8.2 veya üstünü gerektirir (önceden 8.1). PHP 8.1 kullanan bir sunucuda WordPress bu güncellemeyi sunmaz ve site mevcut sürümünde kalır; barındırma firmanızdan daha yeni bir PHP sürümüne geçmesini isteyin (8.3 iyi bir seçimdir). Bu güncellemede veritabanı adımı çalışmaz ve Pro 6.9.0 bu sürümle çalışır.
+MHM Rentiva artık PHP 8.2 veya üstünü gerektirir (önceden 8.1). PHP 8.1 kullanan bir sunucuda WordPress bu güncellemeyi gösterir ama kurmaz ve site mevcut sürümünde kalır; barındırma firmanızdan daha yeni bir PHP sürümüne geçmesini isteyin (8.3 iyi bir seçimdir). Bu güncellemede veritabanı adımı çalışmaz ve Pro 6.9.0 bu sürümle çalışır.
 :::
 
 :::info 6.7.0'a güncelleme
