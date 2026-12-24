@@ -20,6 +20,7 @@ Was MHM Rentiva 6.6.0 für türkische Vermietungsbetriebe erfasst. Alles ist sta
 - **Übergabe- und Rückgabeprotokolle:** werden in der Buchung ausgestellt, per E-Mail oder gedruckt; Korrekturen eröffnen eine neue Version.
 - **Aufbewahrungssperre:** bei einer Aufbewahrungsdauer über 0 Jahren bleiben Buchungen mit Dokumenten oder bezahlte Buchungen bis zum Ende der von Ihnen eingestellten Dauer vollständig erhalten. Ein Administrator kann die Sperre mit einer protokollierten Begründung aufheben.
 - **Pro, Fahrzeuge von Anbietern:** Dokumente nennen die Website "Aracı platform" und den Anbieter "Araç sahibi" (Eigenangabe des Anbieters, nicht geprüft).
-- Nicht in 6.6.0: das Länderprofil Türkei (als separates kostenloses Add-on geplant), die Option der handschriftlichen Unterschrift und Führerscheinnummern.
+- **Länderprofil Türkiye (separates kostenloses Add-on, MHM Türkiye Rental Pack):** ergänzt einen Tab „Türkiye“ mit Zulassungs- und Registerangaben für die Dokumente, vergleicht sechs Einstellungen mit vorgeschlagenen Werten und übernimmt nur die, die Sie ankreuzen, und listet fehlende Angaben in Übergabe- und Rückgabeprotokollen auf, ohne sie zu sperren. Benötigt MHM Rentiva 6.6.0 oder neuer. Download auf der [GitHub-Release-Seite](https://github.com/MaxHandMade/mhm-turkiye-rental-pack/releases/latest).
+- Nicht enthalten: die Option der handschriftlichen Unterschrift und Führerscheinnummern.
 
 Die vollständige Anleitung gibt es auf Türkisch: [Türkische Anleitung](https://maxhandmade.github.io/mhm-rentiva-docs/tr/docs/core-configuration/tr-rental-regulation-2027).

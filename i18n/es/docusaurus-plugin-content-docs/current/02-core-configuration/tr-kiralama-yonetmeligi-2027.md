@@ -20,6 +20,7 @@ Qué registra MHM Rentiva 6.6.0 para empresas de alquiler en Turquía. Todo est�
 - **Actas de entrega y devolución:** se emiten desde la reserva, por correo o impresas; las correcciones abren una nueva versión.
 - **Bloqueo de conservación:** con un periodo superior a 0 años, las reservas con documentos o pagadas se conservan íntegras hasta que termine el periodo que usted fijó. Un administrador puede levantar el bloqueo indicando un motivo, que queda registrado.
 - **Vehículos de proveedores (Pro):** los documentos nombran el sitio como "Aracı platform" y al proveedor como "Araç sahibi" (declaración del propio proveedor, no verificada).
-- No incluido en 6.6.0: el perfil de país Turquía (previsto como complemento gratuito aparte), la opción de firma manuscrita y los números de permiso de conducir.
+- **Perfil de país Türkiye (complemento gratuito aparte, MHM Türkiye Rental Pack):** añade una pestaña Türkiye con los datos del certificado y del registro para los documentos, compara seis ajustes con los valores sugeridos y aplica solo los que usted marque, y enumera los datos que faltan en las actas de entrega y devolución sin bloquearlas. Requiere MHM Rentiva 6.6.0 o posterior. Descárguelo en su [página de versiones de GitHub](https://github.com/MaxHandMade/mhm-turkiye-rental-pack/releases/latest).
+- No incluido: la opción de firma manuscrita y los números de permiso de conducir.
 
 La guía completa está disponible en turco: [guía en turco](https://maxhandmade.github.io/mhm-rentiva-docs/tr/docs/core-configuration/tr-rental-regulation-2027).
