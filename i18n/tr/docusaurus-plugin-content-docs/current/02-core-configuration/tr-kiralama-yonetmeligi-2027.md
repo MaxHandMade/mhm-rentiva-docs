@@ -49,7 +49,7 @@ Bölüm 3-8 kendi araçlarını kiralayan bir site için, bölüm 9 bayilerin ar
 | md.12/5 | Araçta kalan eşyanın bildirilmesi | İade tutanağında "araçta bulunan eşya" alanı |
 | md.4/1-a, 10/4, 11/1 | Aracı platformun işletmeyle müşterek sorumluluğu | Bayi aracında belgeler siteyi "Aracı platform" diye anar **(Pro)** (bölüm 9) |
 
-MHM Rentiva'nın bu sürümde hiç kaydetmediği ya da sunmadığı şeyler bölüm 10'da listelenir.
+MHM Rentiva'nın bu sürümde hiç kaydetmediği ya da sunmadığı şeyler bölüm 11'de listelenir.
 
 ---
 
@@ -89,7 +89,7 @@ MHM Rentiva'da şu an:
 - **İşletme telefonu**, **İşletme e-postası**
 - **Arıza ve kaza iletişimi** (örneğin her saat ulaşılabilen bir telefon numarası)
 
-Alanlar boş başlar. **Ülke profili** seçicisi, yalnızca bir eklenti profil kaydettiğinde görünür.
+Alanlar boş başlar. **Ülke profili** seçicisi, yalnızca bir eklenti profil kaydettiğinde görünür (bölüm 10).
 
 ### Sözleşmenin kabul anında mühürlenmesi
 
@@ -195,11 +195,39 @@ Aracı platform ile işletme arasındaki ticari ilişkiyi düzenleyen md.19 hük
 
 ---
 
-## 🚧 10. Bu sürümde olmayanlar ve MHM Rentiva'nın kapsamadığı yükümlülükler
+## 🇹🇷 10. Türkiye profili: MHM Türkiye Kiralama Paketi (ayrı, ücretsiz eklenti)
+
+**MHM Türkiye Kiralama Paketi**, MHM Rentiva'ya "Türkiye" ülke profilini ekleyen ayrı ve ücretsiz bir eklentidir. MHM Rentiva 6.6.0 veya üstünü ister. Kurup etkinleştirmek tek başına bir şey değiştirmez; profili siz seçersiniz.
+
+**Nasıl açılır:** **MHM Rentiva > Ayarlar > Rezervasyon yönetimi** altındaki **İşletme bilgileri ve rezervasyon kayıtları** bölümünde **Ülke profili** seçicisinden **Türkiye**'yi seçip kaydedin. Profil seçiliyken:
+
+- **Türkiye sekmesi** ayarlara eklenir (Rezervasyon yönetimi'nin altında). Burada **Yetki belgesi numarası**, **İşletmenin kayıtlı olduğu sistem** (MERSİS ya da ESBİS) ve **İşletme sahibinin adı soyadı** alanları vardır. Bu bilgiler bundan sonra mühürlenen sözleşmelere, teslim ve iade tutanaklarına yazılır; vergi ve sicil numaralarının önüne de adları gelir. Mühürlenmiş belgeler değişmez.
+- **Önerilen ayarlar tablosu** aynı sekmededir. Altı ayarın şu anki değerini, profilin önerdiği değeri ve önerinin dayandığı maddenin metnini yan yana gösterir. Tablo ayarlarınızı kendiliğinden değiştirmez: yalnız işaretlediğiniz satırlar, **İşaretli ayarları uygula** düğmesine bastığınızda yazılır.
+- **Rezervasyon yönetimi sekmesindeki rozetler** aynı ayarların yanında "Önerilen değerde" ya da "Farklı" yazar.
+- **Teslim ve iade kutusu** boş kalan bilgileri sayar: kilometre, yakıt ya da şarj düzeyi, işletme unvanı ve vergi numarası, teslimde ayrıca sürücü belgesi görülmüş bir sürücü. Tutanak engellenmez; bilgileri doldurursunuz ya da boş bırakma nedenini yazarsınız ve neden tutanakta kalır.
+
+| Ayar | Profilin önerdiği değer | Dayandığı madde |
+|---|---|---|
+| Ödeme adımında ön ödeme bildirimi | Açık | md.11/3 |
+| Müşterinin bildirimi onaylama biçimi | Müşteri bir kutuyu işaretler | md.11/3 |
+| Rezervasyondan önce kiralama sözleşmesi | Açık | md.10/3 |
+| Rezervasyon belgelerini saklama | 5 yıl | md.21/1-c |
+| Arıza ve kaza iletişimi | Dolu | md.16/3 |
+| İptal son tarihi | En çok 24 saat | md.11/7-a |
+
+Son iki satır yalnız karşılaştırma gösterir; değerlerini Rezervasyon yönetimi sekmesinde siz girersiniz. md.11/7-a'nın iptal koşullarınıza nasıl uygulanacağı yoruma açıktır.
+
+Profili kapatmak için **Ülke profili** seçicisinden **Yok** seçeneğine dönün: sekme, rozetler ve ek kontroller kalkar. Uyguladığınız ayarlar ve mühürlenmiş belgeler olduğu gibi kalır. Eklentiyi silmek yalnız onun kendi alanlarını siler.
+
+Ekranlardaki yönetmelik alıntıları her dilde Türkçe kalır.
+
+---
+
+## 🚧 11. Bu sürümde olmayanlar ve MHM Rentiva'nın kapsamadığı yükümlülükler
 
 **6.6.0'da olmayanlar:**
 
-- **Türkiye profili** (önerilen ayarları ve Türkiye'ye özgü belge alanlarını getiren ülke profili) 6.6.0'ın parçası değildir. Ayrı, ücretsiz bir eklenti olarak planlanıyor.
+- **Türkiye profili** MHM Rentiva'nın parçası değildir; ayrı ve ücretsiz bir eklentiyle gelir (bölüm 10).
 - **Kâğıt üzerinde imzalı bir nüsha alındı** (ıslak imza) seçeneği bu sürümde kullanılamaz. Belgeler yalnızca çevrim içi kabul ya da basılı nüshanın elden verildiği kaydıyla yürür.
 - **Ehliyet numarası** bu sürümde kaydedilmez; teslim tutanağı yalnızca "ehliyet görüldü / sınıfı araca uygun" bilgisini tutar.
 
