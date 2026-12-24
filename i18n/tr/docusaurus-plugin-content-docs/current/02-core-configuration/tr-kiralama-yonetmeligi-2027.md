@@ -197,7 +197,7 @@ Aracı platform ile işletme arasındaki ticari ilişkiyi düzenleyen md.19 hük
 
 ## 🇹🇷 10. Türkiye profili: MHM Türkiye Kiralama Paketi (ayrı, ücretsiz eklenti)
 
-**MHM Türkiye Kiralama Paketi**, MHM Rentiva'ya "Türkiye" ülke profilini ekleyen ayrı ve ücretsiz bir eklentidir. MHM Rentiva 6.6.0 veya üstünü ister. Kurup etkinleştirmek tek başına bir şey değiştirmez; profili siz seçersiniz.
+**MHM Türkiye Kiralama Paketi**, MHM Rentiva'ya "Türkiye" ülke profilini ekleyen ayrı ve ücretsiz bir eklentidir. MHM Rentiva 6.6.0 veya üstünü ister. Kurup etkinleştirmek tek başına bir şey değiştirmez; profili siz seçersiniz. Eklentiyi [GitHub sürüm sayfasından](https://github.com/MaxHandMade/mhm-turkiye-rental-pack/releases/latest) indirip **Eklentiler > Yeni ekle** ekranından yükleyin; bu sayfadan kurulan kopya kendini güncellemez.
 
 **Nasıl açılır:** **MHM Rentiva > Ayarlar > Rezervasyon yönetimi** altındaki **İşletme bilgileri ve rezervasyon kayıtları** bölümünde **Ülke profili** seçicisinden **Türkiye**'yi seçip kaydedin. Profil seçiliyken:
 
