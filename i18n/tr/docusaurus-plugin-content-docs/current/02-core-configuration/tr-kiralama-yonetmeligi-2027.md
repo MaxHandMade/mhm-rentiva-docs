@@ -213,9 +213,9 @@ Aracı platform ile işletme arasındaki ticari ilişkiyi düzenleyen md.19 hük
 | Rezervasyondan önce kiralama sözleşmesi | Açık | md.10/3 |
 | Rezervasyon belgelerini saklama | 5 yıl | md.21/1-c |
 | Arıza ve kaza iletişimi | Dolu | md.16/3 |
-| İptal son tarihi | En çok 24 saat | md.11/7-a |
+| İptal son tarihi | En çok 24 saat | md.11/7 |
 
-Son iki satır yalnız karşılaştırma gösterir; değerlerini Rezervasyon yönetimi sekmesinde siz girersiniz. md.11/7-a'nın iptal koşullarınıza nasıl uygulanacağı yoruma açıktır.
+Son iki satır yalnız karşılaştırma gösterir; değerlerini Rezervasyon yönetimi sekmesinde siz girersiniz. md.11/7'nin iptal koşullarınıza nasıl uygulanacağı yoruma açıktır.
 
 Profili kapatmak için **Ülke profili** seçicisinden **Yok** seçeneğine dönün: sekme, rozetler ve ek kontroller kalkar. Uyguladığınız ayarlar ve mühürlenmiş belgeler olduğu gibi kalır. Eklentiyi silmek yalnız onun kendi alanlarını siler.
 
