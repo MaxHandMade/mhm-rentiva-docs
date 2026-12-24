@@ -58,14 +58,15 @@ MHM Rentiva verwendet eine für WordPress angepasste **PHPUnit 9.6**-Infrastrukt
 
 Die CI-Pipeline läuft auf folgender Matrix:
 
-| | PHP 8.1 | PHP 8.2 | PHP 8.3 |
-|---|---|---|---|
-| **WP 6.7** | PHPUnit | PHPUnit | PHPUnit |
-| **WP latest** | PHPUnit | PHPUnit + PHPCS | PHPUnit |
+| | PHP 8.2 | PHP 8.3 | PHP 8.4 | PHP 8.5 |
+|---|---|---|---|---|
+| **WP 7.0 + WooCommerce 11.1** | PHPUnit | | | |
+| **WP latest + WooCommerce 11.4** | PHPUnit | PHPUnit + PHPCS | PHPUnit | PHPUnit |
 
-- **Gesamt:** 6 parallele Jobs (PHP 8.1/8.2/8.3 x WP 6.7/latest)
-- **PHPCS-Gate:** Läuft über `composer phpcs` unter PHP 8.2 und ist ein verpflichtendes Gate
+- **Gesamt:** 10 parallele PHPUnit-Jobs; jede Zelle läuft einmal als Einzelinstallation und einmal als Multisite
+- **PHPCS-Gate:** Läuft über `composer phpcs` unter PHP 8.3 und ist ein verpflichtendes Gate
 - Ein Merge ist erst möglich, wenn alle Jobs erfolgreich sind
+- Zwei wöchentliche Jobs außerhalb der Matrix testen die Entwicklungsversion von WordPress und melden, wenn es von WooCommerce oder Elementor eine neuere Version als die festgelegte gibt
 
 ---
 
@@ -117,13 +118,14 @@ Testdaten werden im Verzeichnis `tests/fixtures` abgelegt.
 ## Zusammenfassung des Abschnitts
 - Die Testinfrastruktur basiert auf **PHPUnit 9.6**.
 - **1.366 Tests, 4.060 Assertions, 26 übersprungen** (Baseline v4.63.0; die übersprungenen Tests sind eine bekannte Lücke der Umgebung bei WooCommerce in PHPUnit, keine Fehler).
-- CI-Matrix: **6 Jobs** (PHP 8.1/8.2/8.3 x WP 6.7/latest) + PHPCS-Gate.
+- CI-Matrix: **10 PHPUnit-Jobs** (PHP 8.2/8.3/8.4/8.5 mit dem neuesten WordPress, PHP 8.2 mit den ältesten unterstützten Versionen; Einzelinstallation und Multisite) + PHPCS-Gate.
 - Eine Verunreinigung der Datenbank wird durch die **Hybrid Reset**-Strategie verhindert.
 - Während der Entwicklung ist `npm run test` der primäre Validierungsbefehl.
 
 ## Änderungsprotokoll
 | Datum | Version | Hinweis |
 |---|---|---|
+| 24.12.2026 | 6.7.1 | CI-Matrix aktualisiert: PHP 8.2 bis 8.5, älteste unterstützte Versionen von WordPress und WooCommerce. |
 | 02.07.2026 | 4.63.0 | Baseline-Tabelle aktualisiert (aktuelle Zeile v4.63.0 – 1.366 / 4.060 / 26). Veralteten `saas_block`-Hinweis entfernt (diese Orchestrierungsschicht wurde in v4.60.0 entfernt); ersetzt durch einen zutreffenden Hinweis, warum die 26 übersprungenen Tests auftreten (Lücke der Umgebung bei WooCommerce in PHPUnit). Meilensteinzeile v4.60.0 hinzugefügt. |
 | 22.05.2026 | 4.58.2 | Baseline-Tabelle aktualisiert (aktuelle Zeile v4.58.2 – 1.237 / 3.736 / 15). 7 dokumentierte `saas_block`-Baseline-Fehler aufgrund von Umgebungskontingenten vermerkt (außerhalb des Umfangs). Aktuelle Meilensteine zwischen v4.23.0 und v4.58.2 hinzugefügt. |
 | 23.04.2026 | 4.27.2 | Englische Übersetzung hinzugefügt. |

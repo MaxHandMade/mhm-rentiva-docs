@@ -27,9 +27,9 @@ Eklentinin stabil çalışması için sunucunuzun ve WordPress kurulumunuzun aş
 | Gereksinim | Minimum Versiyon | Notlar |
 | :-- | :-- | :-- |
 | **WordPress** | 7.0+ | WordPress 7.2'ye kadar test edildi. En güncel kararlı sürüm önerilir. |
-| **PHP** | 8.1+ | Güvenlik ve performans için zorunludur. |
+| **PHP** | 8.2+ | Güvenlik ve performans için zorunludur. |
 | **WooCommerce** | Aktif, güncel sürüm | Tüm frontend ödeme akışları için **zorunludur**. O olmadan eklenti etkinleşmez. |
-| **MHM Rentiva Pro** (isteğe bağlı) | MHM Rentiva 6.6.0+ | Pro 6.8.1, MHM Rentiva 6.6.0 veya üstünü gerektirir; daha eski MHM Rentiva ile Pro kendini kapatır ve yönetici bildirimi gösterir. |
+| **MHM Rentiva Pro** (isteğe bağlı) | MHM Rentiva 6.7.0+ | Pro 6.9.0, MHM Rentiva 6.7.0 veya üstünü gerektirir; daha eski MHM Rentiva ile Pro kendini kapatır ve yönetici bildirimi gösterir. |
 | **SSL Sertifikası** | HTTPS | Ödeme ağ geçitlerinin (Stripe, iyzico vb.) çalışması için gereklidir. |
 | **Permalink Yapısı** | Yazı İsmi | `%postname%` yapısı SEO ve rotalar için önerilir. |
 
@@ -119,6 +119,14 @@ WordPress, MHM Rentiva'yı dizindeki diğer eklentiler gibi günceller. **MHM Re
 MHM Rentiva artık WordPress 7.0 veya üstünü gerektirir (önceden 6.7). Güncellemeden sonra **sayfa önbelleğinizi temizleyin** (barındırma firmanız, LiteSpeed Cache, WP Rocket vb.): 6.3.x'in önbelleğe aldığı bir sayfa eski rezervasyon formu ve takvim işaretlemesini tutar, yeni betikler onun üzerinde çalışmaz. MHM Rentiva'nın kendi kısa süreli önbelleği kendiliğinden yenilenir.
 :::
 
+:::info 6.7.1'e güncelleme
+MHM Rentiva artık PHP 8.2 veya üstünü gerektirir (önceden 8.1). PHP 8.1 kullanan bir sunucuda WordPress bu güncellemeyi gösterir ama kurmaz ve site mevcut sürümünde kalır; barındırma firmanızdan daha yeni bir PHP sürümüne geçmesini isteyin (8.3 iyi bir seçimdir). 6.7.0'dan güncelliyorsanız veritabanı adımı çalışmaz ve Pro 6.9.0 bu sürümle olduğu gibi çalışır. 6.6.x veya daha eski bir sürümden güncelliyorsanız aşağıdaki 6.7.0 notu da geçerlidir.
+:::
+
+:::info 6.7.0'a güncelleme
+Bu güncellemede bir veritabanı adımı çalışır: sezon ve hafta sonu ayarlarınızı yeni [fiyat takvimine](../03-features-usage/pricing-calendar.md) taşır. MHM Rentiva Pro kullanıyorsanız önce MHM Rentiva'yı 6.7.0 veya üstüne, sonra Pro'yu 6.9.0'a güncelleyin: Pro 6.9.0, MHM Rentiva 6.7.0 veya üstünü gerektirir; daha eski sürümde özelliklerini kapatır ve yönetici bildirimi gösterir.
+:::
+
 :::info 6.6.1'e güncelleme
 Bu güncellemede veritabanı adımı çalışmaz. MHM Rentiva Pro kullanıyorsanız Pro'yu da 6.8.1'e güncelleyin: Pro 6.8.1, MHM Rentiva 6.6.0 ya da daha yenisini ister ve ikisinin birlikte güncellenmesi önerilir.
 :::
@@ -142,13 +150,14 @@ Bu güncellemede veritabanı adımı çalışmaz. Sonrasında **sayfa önbelleğ
 ---
 
 ### Bölüm Özeti
-- En az **WordPress 7.0**, **PHP 8.1** ve **WooCommerce** gereklidir.
+- En az **WordPress 7.0**, **PHP 8.2** ve **WooCommerce** gereklidir.
 - Kurulum sonrası **Setup Wizard** takip edilmelidir.
 - Veritabanı tabloları aktivasyonda otomatik kurulur.
 
 ### Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
+| 24.12.2026 | 6.7.1 | En düşük PHP sürümü 8.2 oldu; 6.7.1 ve 6.7.0 güncelleme notları; MHM Rentiva Pro 6.9.0, MHM Rentiva 6.7.0 veya üstünü gerektirir. |
 | 15.12.2026 | 6.6.1 | 6.6.1 güncelleme notu; MHM Rentiva Pro 6.8.1, MHM Rentiva 6.6.0 ya da daha yenisini ister ve onunla birlikte güncellenmesi önerilir. |
 | 14.12.2026 | 6.6.0 | WordPress 7.2'ye kadar test edildi; 6.6.0 güncelleme notu; MHM Rentiva Pro 6.8.0, MHM Rentiva 6.6.0 veya daha yenisini gerektirir. |
 | 03.12.2026 | 6.5.2 | 6.5.2 güncelleme notu; Pro 6.7.2, MHM Rentiva 6.5.2 veya daha yenisini gerektirir. |

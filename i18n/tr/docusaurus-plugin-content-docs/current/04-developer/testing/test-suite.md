@@ -56,16 +56,17 @@ MHM Rentiva, WordPress için özelleştirilmiş bir **PHPUnit 9.6** altyapısı 
 
 ## CI Matrisi
 
-CI pipeline'i asagidaki matris uzerinde çalışır:
+CI pipeline'ı aşağıdaki matris üzerinde çalışır:
 
-| | PHP 8.1 | PHP 8.2 | PHP 8.3 |
-|---|---|---|---|
-| **WP 6.7** | PHPUnit | PHPUnit | PHPUnit |
-| **WP latest** | PHPUnit | PHPUnit + PHPCS | PHPUnit |
+| | PHP 8.2 | PHP 8.3 | PHP 8.4 | PHP 8.5 |
+|---|---|---|---|---|
+| **WP 7.0 + WooCommerce 11.1** | PHPUnit | | | |
+| **WP latest + WooCommerce 11.4** | PHPUnit | PHPUnit + PHPCS | PHPUnit | PHPUnit |
 
-- **Toplam:** 6 paralel job (PHP 8.1/8.2/8.3 x WP 6.7/latest)
-- **PHPCS gate:** PHP 8.2 uzerinde `composer phpcs` komutuyla çalışır ve zorunlu gecit noktasidir
-- Tum job'lar başarılı olmadan merge yapilamaz
+- **Toplam:** 10 paralel PHPUnit işi; her hücre bir kez tek site, bir kez çoklu site olarak çalışır
+- **PHPCS gate:** PHP 8.3 üzerinde `composer phpcs` komutuyla çalışır ve zorunlu geçit noktasıdır
+- Tüm job'lar başarılı olmadan merge yapılamaz
+- Matris dışındaki iki haftalık iş, WordPress'in geliştirme sürümünü dener ve WooCommerce ya da Elementor'un sabitlenenden yeni sürümü çıktığında uyarır
 
 ---
 
@@ -117,13 +118,14 @@ Test verileri `tests/fixtures` dizininde tutulur.
 ## Bölüm Sonu Özeti
 - Test altyapısı **PHPUnit 9.6** üzerine kuruludur.
 - **1.366 test, 4.060 assertion, 26 atlanmış** (v4.63.0 baseline; atlamalar bilinen bir WooCommerce-PHPUnit ortam sınırlaması, kusur değil).
-- CI matrisi **6 job** (PHP 8.1/8.2/8.3 x WP 6.7/latest) + PHPCS gate.
+- CI matrisi: **10 PHPUnit işi** (en yeni WordPress'te PHP 8.2/8.3/8.4/8.5, desteklenen en eski sürümlerde PHP 8.2; tek site ve çoklu site) + PHPCS gate.
 - **Hybrid Reset** stratejisi ile veritabanı kirliligi onlenir.
 - Gelistirme sürecinde `npm run test` komutu ana doğrulama noktasidir.
 
 ## Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 |---|---|---|
+| 24.12.2026 | 6.7.1 | CI matrisi güncellendi: PHP 8.2-8.5, desteklenen en eski WordPress ve WooCommerce. |
 | 02.07.2026 | 4.63.0 | Baseline tablosu yenilendi (güncel satır v4.63.0 — 1.366 / 4.060 / 26). Bayat `saas_block` notu kaldırıldı (o orchestration katmanı v4.60.0'da kaldırılmıştı); 26 atlamanın gerçek nedenini açıklayan doğru bir not eklendi (WooCommerce-PHPUnit ortam sınırlaması). v4.60.0 milestone satırı eklendi. |
 | 22.05.2026 | 4.58.2 | Baseline tablosu yenilendi (güncel satır v4.58.2 — 1.237 / 3.736 / 15). 7 dokümante `saas_block` env-quota baseline başarısızlığı not edildi (kapsam dışı). v4.23.0 ile v4.58.2 arası ara milestone'lar eklendi. |
 | 27.03.2026 | 4.23.0 | Test baseline v4.23.0 (567/2036/4), CI matrisi (6 job + PHPCS), test kategorileri (shortcode render, sanitizer, allowlist, key normalizer) eklendi. |

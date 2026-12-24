@@ -58,14 +58,15 @@ MHM Rentiva uses a **PHPUnit 9.6** infrastructure customized for WordPress. This
 
 The CI pipeline runs on the following matrix:
 
-| | PHP 8.1 | PHP 8.2 | PHP 8.3 |
-|---|---|---|---|
-| **WP 6.7** | PHPUnit | PHPUnit | PHPUnit |
-| **WP latest** | PHPUnit | PHPUnit + PHPCS | PHPUnit |
+| | PHP 8.2 | PHP 8.3 | PHP 8.4 | PHP 8.5 |
+|---|---|---|---|---|
+| **WP 7.0 + WooCommerce 11.1** | PHPUnit | | | |
+| **WP latest + WooCommerce 11.4** | PHPUnit | PHPUnit + PHPCS | PHPUnit | PHPUnit |
 
-- **Total:** 6 parallel jobs (PHP 8.1/8.2/8.3 x WP 6.7/latest)
-- **PHPCS gate:** Runs via `composer phpcs` on PHP 8.2 and is a mandatory gate
+- **Total:** 10 parallel PHPUnit jobs; every cell runs once as a single site and once as multisite
+- **PHPCS gate:** Runs via `composer phpcs` on PHP 8.3 and is a mandatory gate
 - Merging is not allowed until all jobs pass
+- Two weekly jobs outside the matrix test the development version of WordPress and warn when WooCommerce or Elementor has a newer release than the pinned one
 
 ---
 
@@ -117,13 +118,14 @@ Test data is kept in the `tests/fixtures` directory.
 ## Section Summary
 - The test infrastructure is built on **PHPUnit 9.6**.
 - **1,366 tests, 4,060 assertions, 26 skipped** (v4.63.0 baseline; skips are a known WooCommerce-in-PHPUnit environment gap, not defects).
-- CI matrix: **6 jobs** (PHP 8.1/8.2/8.3 x WP 6.7/latest) + PHPCS gate.
+- CI matrix: **10 PHPUnit jobs** (PHP 8.2/8.3/8.4/8.5 on the latest WordPress, PHP 8.2 on the oldest supported versions; single site and multisite) + PHPCS gate.
 - Database pollution is prevented with the **Hybrid Reset** strategy.
 - During development, `npm run test` is the primary validation command.
 
 ## Changelog
 | Date | Version | Note |
 |---|---|---|
+| 24.12.2026 | 6.7.1 | CI matrix updated: PHP 8.2 to 8.5, oldest supported WordPress and WooCommerce. |
 | 02.07.2026 | 4.63.0 | Baseline table refreshed (current row v4.63.0 — 1,366 / 4,060 / 26). Stale `saas_block` note removed (that orchestration layer was removed in v4.60.0); replaced with an accurate note on why the 26 skips occur (WooCommerce-in-PHPUnit environment gap). v4.60.0 milestone row added. |
 | 22.05.2026 | 4.58.2 | Baseline table refreshed (current row v4.58.2 — 1,237 / 3,736 / 15). 7 documented `saas_block` env-quota baseline failures noted (out of scope). Recent milestones added between v4.23.0 and v4.58.2. |
 | 23.04.2026 | 4.27.2 | English translation added. |

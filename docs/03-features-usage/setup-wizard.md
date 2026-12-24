@@ -16,7 +16,7 @@ The Setup Wizard guides you through preparing MHM Rentiva on a new WordPress ins
 Scans your WordPress environment to confirm that MHM Rentiva can run reliably. Each row shows the current value, the recommended value and a status. Resolve everything marked as required before continuing:
 
 - **WooCommerce:** Installed and Active status is checked (required).
-- **PHP Version:** Compared with the minimum the plugin requires (PHP 8.1+).
+- **PHP Version:** Compared with the minimum the plugin requires (PHP 8.2+).
 - **WordPress Version:** Compared with the minimum the plugin requires (WordPress 7.0+).
 - **Database Version:** MySQL 5.7+ or MariaDB 10.3+ is recommended.
 - **PHP Memory Limit:** 256 MB is recommended. Below that the step shows a note with the line to add to `wp-config.php`.
@@ -96,6 +96,7 @@ Lists every step with its status. If your permalink structure is "Plain" a warni
 ### Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
+| 24.12.2026 | 6.7.1 | Minimum PHP is 8.2. |
 | 02.12.2026 | 6.5.1 | Recommended page addresses are the real ones; created pages use the wide layout. |
 | 18.11.2026 | 6.4.0 | Wizard reflects the real five steps (the licence step is not part of the wizard); accent color added; email and display steps updated; minimums read from the plugin. |
 | 23.04.2026 | 4.27.2 | Documentation synchronized with the current plugin release. |
