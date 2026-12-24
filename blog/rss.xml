@@ -4,10 +4,36 @@
         <title>MHM Rentiva Documentation Blog</title>
         <link>https://MaxHandMade.github.io/mhm-rentiva-docs/blog</link>
         <description>MHM Rentiva Documentation Blog</description>
-        <lastBuildDate>Wed, 23 Dec 2026 12:30:00 GMT</lastBuildDate>
+        <lastBuildDate>Thu, 24 Dec 2026 12:00:00 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>en</language>
+        <item>
+            <title><![CDATA[MHM Rentiva 6.7.1 — ready for WooCommerce 11.4, and vehicle lists that sort as chosen]]></title>
+            <link>https://MaxHandMade.github.io/mhm-rentiva-docs/blog/rentiva-v6.7.1-release</link>
+            <guid>https://MaxHandMade.github.io/mhm-rentiva-docs/blog/rentiva-v6.7.1-release</guid>
+            <pubDate>Thu, 24 Dec 2026 12:00:00 GMT</pubDate>
+            <description><![CDATA[6.7.1 fixes a rare payment problem with WooCommerce 11.4 and the sorting of your vehicle lists. MHM Rentiva now requires PHP 8.2 or newer. Nothing to configure. Updating from 6.7.0? No database step runs, and MHM Rentiva Pro 6.9.0 works with this release as it is. Updating from 6.6.x or older? You also get the changes of 6.7.0: one database step moves your season and weekend settings into the pricing calendar, and if you use MHM Rentiva Pro, update it to 6.9.0 right after. See the 6.7.0 release notes.]]></description>
+            <content:encoded><![CDATA[<p>6.7.1 fixes a rare payment problem with WooCommerce 11.4 and the sorting of your vehicle lists. MHM Rentiva now <strong>requires PHP 8.2 or newer</strong>. Nothing to configure. <strong>Updating from 6.7.0?</strong> No database step runs, and MHM Rentiva Pro 6.9.0 works with this release as it is. <strong>Updating from 6.6.x or older?</strong> You also get the changes of 6.7.0: one database step moves your season and weekend settings into the pricing calendar, and if you use MHM Rentiva Pro, update it to 6.9.0 right after. See the <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/blog/rentiva-v6.7.0-release">6.7.0 release notes</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="before-you-update-php-82">Before you update: PHP 8.2<a href="https://maxhandmade.github.io/mhm-rentiva-docs/blog/rentiva-v6.7.1-release#before-you-update-php-82" class="hash-link" aria-label="Direct link to Before you update: PHP 8.2" title="Direct link to Before you update: PHP 8.2" translate="no">​</a></h2>
+<p>The minimum used to be PHP 8.1, which has had no security updates since the end of 2025. On a server with PHP 8.1, WordPress lists this update but does not install it, and your site keeps its current version. Ask your host to switch to a newer PHP; 8.3 is a good choice. MHM Rentiva is tested on PHP 8.2, 8.3, 8.4 and 8.5.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="a-retried-payment-with-woocommerce-114">A retried payment with WooCommerce 11.4<a href="https://maxhandmade.github.io/mhm-rentiva-docs/blog/rentiva-v6.7.1-release#a-retried-payment-with-woocommerce-114" class="hash-link" aria-label="Direct link to A retried payment with WooCommerce 11.4" title="Direct link to A retried payment with WooCommerce 11.4" translate="no">​</a></h2>
+<p>A customer who tried a payment again could land on <strong>Order received</strong> with nothing paid and nothing booked. It took a rare chain: the order had reached the payment provider once, and then lost its booking when a second attempt was refused. The checkout now books the vehicle or tells the customer why it cannot. If you use WooCommerce 11.4, install this version.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="vehicle-lists-sort-as-chosen">Vehicle lists sort as chosen<a href="https://maxhandmade.github.io/mhm-rentiva-docs/blog/rentiva-v6.7.1-release#vehicle-lists-sort-as-chosen" class="hash-link" aria-label="Direct link to Vehicle lists sort as chosen" title="Direct link to Vehicle lists sort as chosen" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Newest</strong> in the vehicle list showed the oldest vehicle first. It now starts with the newest.</li>
+<li class=""><strong>Rating</strong> left out every vehicle without a review and treated 4.8 and 4.1 as equal. Vehicles without a review now stay in the list and count as 0.</li>
+<li class=""><strong>Featured vehicles</strong> always came in date order. They now follow the order you chose: price, rating, popularity or newest. If you had chosen one of these, the order on your page changes after the update.</li>
+<li class=""><strong>Sorting by featured</strong> was slow: about three seconds for 14 vehicles on our test site, now under a tenth of a second.</li>
+</ul>
+<p>See <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/docs/getting-started/installation">Installation</a> and <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/docs/features-usage/shortcodes/vehicles-list">Vehicles list</a>.</p>
+<hr>
+<p><strong>Where to get it.</strong> MHM Rentiva is on <a href="https://wordpress.org/plugins/mhm-rentiva/" target="_blank" rel="noopener noreferrer" class="">WordPress.org</a> and on GitHub as <a href="https://github.com/MaxHandMade/mhm-rentiva/releases/tag/v6.7.1" target="_blank" rel="noopener noreferrer" class=""><code>v6.7.1</code></a>. WordPress offers it as an ordinary update. The previous update is in the <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/blog/rentiva-v6.7.0-release">6.7.0 release notes</a>; the full list of changes is in the plugin's changelog.</p>]]></content:encoded>
+            <category>release</category>
+            <category>rentiva</category>
+            <category>vehicles</category>
+            <category>payments</category>
+        </item>
         <item>
             <title><![CDATA[MHM Rentiva Pro 6.9.0 — Period prices for one vehicle and minimum days per period]]></title>
             <link>https://MaxHandMade.github.io/mhm-rentiva-docs/blog/rentiva-pro-v6.9.0-release</link>
@@ -905,38 +931,6 @@
             <category>elementor</category>
             <category>blocks</category>
             <category>email</category>
-            <category>security</category>
-        </item>
-        <item>
-            <title><![CDATA[MHM Rentiva 6.2.1 — Elementor widgets no longer write the saving user's account data into a page's stored text]]></title>
-            <link>https://MaxHandMade.github.io/mhm-rentiva-docs/blog/rentiva-v6.2.1-release</link>
-            <guid>https://MaxHandMade.github.io/mhm-rentiva-docs/blog/rentiva-v6.2.1-release</guid>
-            <pubDate>Tue, 13 Oct 2026 06:00:00 GMT</pubDate>
-            <description><![CDATA[6.2.1 is a privacy fix for sites that build pages with Elementor. MHM Rentiva's Elementor widgets could leave the account data of the person who saved a page inside that page's stored text, where the site search could find it. This release stops that and cleans up the pages already affected. It is published on WordPress.org, so WordPress offers it to you as an ordinary update. If you use Elementor, update now and do the two steps under "After updating".]]></description>
-            <content:encoded><![CDATA[<p>6.2.1 is a privacy fix for sites that build pages with Elementor. MHM Rentiva's Elementor widgets could leave the account data of the person who saved a page inside that page's stored text, where the site search could find it. This release stops that and cleans up the pages already affected. It is published on WordPress.org, so WordPress offers it to you as an ordinary update. <strong>If you use Elementor, update now and do the two steps under "After updating".</strong></p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-was-wrong">What was wrong<a href="https://maxhandmade.github.io/mhm-rentiva-docs/blog/rentiva-v6.2.1-release#what-was-wrong" class="hash-link" aria-label="Direct link to What was wrong" title="Direct link to What was wrong" translate="no">​</a></h2>
-<p>When a page, post or template holding a MHM Rentiva Elementor widget was saved, Elementor also stored a plain-text copy of it in the post content. The MHM Rentiva widgets wrote into that copy what the person saving it saw: their bookings, payment history, favourites, e-mail address and security tokens. The site search reads that copy, so on a published page anyone could find this data.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-changes">What changes<a href="https://maxhandmade.github.io/mhm-rentiva-docs/blog/rentiva-v6.2.1-release#what-changes" class="hash-link" aria-label="Direct link to What changes" title="Direct link to What changes" translate="no">​</a></h2>
-<ul>
-<li class=""><strong>MHM Rentiva widgets write nothing into the plain-text copy</strong> Elementor stores when a page is saved.</li>
-<li class=""><strong>They also leave Elementor's markdown copy empty</strong> and are never stored in Elementor's shared element cache, even when a widget's Cache Settings is set to Active.</li>
-<li class=""><strong>Visitors see no change.</strong> The page itself still shows each visitor their own data.</li>
-</ul>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="affected-pages-are-cleaned-up-for-you">Affected pages are cleaned up for you<a href="https://maxhandmade.github.io/mhm-rentiva-docs/blog/rentiva-v6.2.1-release#affected-pages-are-cleaned-up-for-you" class="hash-link" aria-label="Direct link to Affected pages are cleaned up for you" title="Direct link to Affected pages are cleaned up for you" translate="no">​</a></h2>
-<p>After the update, a one-time background job rebuilds the stored plain text of every Elementor page, post and template that holds a MHM Rentiva widget, drafts included, and drops its cached markdown copy. It runs through WP-Cron in batches of 50, retries pages that fail and waits longer between tries while it cannot make progress. It does not change a page's modified date or create a revision, so your pages keep their dates and history.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="after-updating">After updating<a href="https://maxhandmade.github.io/mhm-rentiva-docs/blog/rentiva-v6.2.1-release#after-updating" class="hash-link" aria-label="Direct link to After updating" title="Direct link to After updating" translate="no">​</a></h2>
-<ol>
-<li class=""><strong>Purge your page cache</strong>, so cached copies of an affected page are replaced.</li>
-<li class=""><strong>Using a search plugin?</strong> Rebuild its index, so it forgets the old text.</li>
-<li class="">Optionally, clear Elementor's own cache under <strong>Elementor &gt; Tools &gt; Clear Files &amp; Data</strong>.</li>
-</ol>
-<div class="theme-admonition theme-admonition-note admonition_xJq3 alert alert--secondary"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M6.3 5.69a.942.942 0 0 1-.28-.7c0-.28.09-.52.28-.7.19-.18.42-.28.7-.28.28 0 .52.09.7.28.18.19.28.42.28.7 0 .28-.09.52-.28.7a1 1 0 0 1-.7.3c-.28 0-.52-.11-.7-.3zM8 7.99c-.02-.25-.11-.48-.31-.69-.2-.19-.42-.3-.69-.31H6c-.27.02-.48.13-.69.31-.2.2-.3.44-.31.69h1v3c.02.27.11.5.31.69.2.2.42.31.69.31h1c.27 0 .48-.11.69-.31.2-.19.3-.42.31-.69H8V7.98v.01zM7 2.3c-3.14 0-5.7 2.54-5.7 5.68 0 3.14 2.56 5.7 5.7 5.7s5.7-2.55 5.7-5.7c0-3.15-2.56-5.69-5.7-5.69v.01zM7 .98c3.86 0 7 3.14 7 7s-3.14 7-7 7-7-3.12-7-7 3.14-7 7-7z"></path></svg></span>Older revisions</div><div class="admonitionContent_BuS1"><p>Older revisions of an affected page still contain the old text. Only users who can edit that page can see them.</p></div></div>
-<hr>
-<p><strong>Where to get it.</strong> 6.2.1 is on <a href="https://wordpress.org/plugins/mhm-rentiva/" target="_blank" rel="noopener noreferrer" class="">WordPress.org</a> and on GitHub as <a href="https://github.com/MaxHandMade/mhm-rentiva/releases/tag/v6.2.1" target="_blank" rel="noopener noreferrer" class=""><code>v6.2.1</code></a>; both carry the same files. WordPress.org holds new versions for a few hours before sites are offered the update. The full changelog in both languages ships with the plugin.</p>]]></content:encoded>
-            <category>release</category>
-            <category>rentiva</category>
-            <category>elementor</category>
-            <category>privacy</category>
             <category>security</category>
         </item>
     </channel>

@@ -4,10 +4,36 @@
         <title>MHM Rentiva Documentation Blog</title>
         <link>https://MaxHandMade.github.io/mhm-rentiva-docs/tr/blog</link>
         <description>MHM Rentiva Documentation Blog</description>
-        <lastBuildDate>Wed, 23 Dec 2026 12:30:00 GMT</lastBuildDate>
+        <lastBuildDate>Thu, 24 Dec 2026 12:00:00 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>tr</language>
+        <item>
+            <title><![CDATA[MHM Rentiva 6.7.1 — WooCommerce 11.4'e hazır ve seçildiği gibi sıralanan araç listeleri]]></title>
+            <link>https://MaxHandMade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.7.1-release</link>
+            <guid>https://MaxHandMade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.7.1-release</guid>
+            <pubDate>Thu, 24 Dec 2026 12:00:00 GMT</pubDate>
+            <description><![CDATA[6.7.1, WooCommerce 11.4 ile ender görülen bir ödeme sorununu ve araç listelerinizin sıralamasını düzeltir. MHM Rentiva artık PHP 8.2 veya üstünü gerektirir. Ayarlanacak bir şey yok. 6.7.0'dan mı güncelliyorsunuz? Veritabanı adımı çalışmaz ve MHM Rentiva Pro 6.9.0 bu sürümle olduğu gibi çalışır. 6.6.x veya daha eski bir sürümden mi güncelliyorsunuz? 6.7.0'ın değişikliklerini de alırsınız: bir veritabanı adımı, sezon ve hafta sonu ayarlarınızı fiyat takvimine taşır; MHM Rentiva Pro kullanıyorsanız hemen ardından onu 6.9.0'a güncelleyin. Ayrıntılar 6.7.0 sürüm notlarında.]]></description>
+            <content:encoded><![CDATA[<p>6.7.1, WooCommerce 11.4 ile ender görülen bir ödeme sorununu ve araç listelerinizin sıralamasını düzeltir. MHM Rentiva artık <strong>PHP 8.2 veya üstünü gerektirir</strong>. Ayarlanacak bir şey yok. <strong>6.7.0'dan mı güncelliyorsunuz?</strong> Veritabanı adımı çalışmaz ve MHM Rentiva Pro 6.9.0 bu sürümle olduğu gibi çalışır. <strong>6.6.x veya daha eski bir sürümden mi güncelliyorsunuz?</strong> 6.7.0'ın değişikliklerini de alırsınız: bir veritabanı adımı, sezon ve hafta sonu ayarlarınızı fiyat takvimine taşır; MHM Rentiva Pro kullanıyorsanız hemen ardından onu 6.9.0'a güncelleyin. Ayrıntılar <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.7.0-release">6.7.0 sürüm notlarında</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="güncellemeden-önce-php-82">Güncellemeden önce: PHP 8.2<a href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.7.1-release#g%C3%BCncellemeden-%C3%B6nce-php-82" class="hash-link" aria-label="Güncellemeden önce: PHP 8.2 doğrudan bağlantı" title="Güncellemeden önce: PHP 8.2 doğrudan bağlantı" translate="no">​</a></h2>
+<p>En düşük sürüm önceden PHP 8.1'di; 8.1 2025 sonundan beri güvenlik güncellemesi almıyor. PHP 8.1 kullanan bir sunucuda WordPress bu güncellemeyi gösterir ama kurmaz, siteniz mevcut sürümünde kalır. Barındırma firmanızdan daha yeni bir PHP isteyin; 8.3 iyi bir seçimdir. MHM Rentiva PHP 8.2, 8.3, 8.4 ve 8.5'te sınanır.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="woocommerce-114te-yeniden-denenen-ödeme">WooCommerce 11.4'te yeniden denenen ödeme<a href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.7.1-release#woocommerce-114te-yeniden-denenen-%C3%B6deme" class="hash-link" aria-label="WooCommerce 11.4'te yeniden denenen ödeme doğrudan bağlantı" title="WooCommerce 11.4'te yeniden denenen ödeme doğrudan bağlantı" translate="no">​</a></h2>
+<p>Ödemeyi yeniden deneyen müşteri, hiçbir şey ödenmeden ve rezervasyon oluşmadan <strong>Sipariş alındı</strong> sayfasına düşebiliyordu. Bunun için ender bir zincir gerekiyordu: sipariş ödeme sağlayıcısına bir kez ulaşmış, sonra reddedilen ikinci denemede rezervasyonunu kaybetmiş olmalıydı. Ödeme sayfası artık ya aracı ayırır ya da neden ayıramadığını müşteriye söyler. WooCommerce 11.4 kullanıyorsanız bu sürümü kurun.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="araç-listeleri-seçildiği-gibi-sıralanır">Araç listeleri seçildiği gibi sıralanır<a href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.7.1-release#ara%C3%A7-listeleri-se%C3%A7ildi%C4%9Fi-gibi-s%C4%B1ralan%C4%B1r" class="hash-link" aria-label="Araç listeleri seçildiği gibi sıralanır doğrudan bağlantı" title="Araç listeleri seçildiği gibi sıralanır doğrudan bağlantı" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>En yeni</strong>, araç listesinde en eski aracı başa koyuyordu. Artık en yeniden başlar.</li>
+<li class=""><strong>Puan</strong>, yorumu olmayan bütün araçları listeden çıkarıyor ve 4,8 ile 4,1'i eşit sayıyordu. Yorumu olmayan araçlar artık listede kalır ve 0 sayılır.</li>
+<li class=""><strong>Öne çıkan araçlar</strong> hep tarih sırasıyla geliyordu. Artık seçtiğiniz sıraya uyar: fiyat, puan, popülerlik ya da en yeni. Bunlardan birini seçmiştiyseniz sayfanızdaki sıra güncellemeden sonra değişir.</li>
+<li class=""><strong>Öne çıkanlara göre sıralama</strong> yavaştı: test sitemizde 14 araçta yaklaşık üç saniye, şimdi saniyenin onda birinden az.</li>
+</ul>
+<p>Bkz. <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/docs/getting-started/installation">Kurulum</a> ve <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/docs/features-usage/shortcodes/vehicles-list">Araç listesi</a>.</p>
+<hr>
+<p><strong>Nereden alınır.</strong> MHM Rentiva <a href="https://wordpress.org/plugins/mhm-rentiva/" target="_blank" rel="noopener noreferrer" class="">WordPress.org</a>'da ve GitHub'da <a href="https://github.com/MaxHandMade/mhm-rentiva/releases/tag/v6.7.1" target="_blank" rel="noopener noreferrer" class=""><code>v6.7.1</code></a> olarak. WordPress bunu sıradan bir güncelleme olarak sunar. Bir önceki güncelleme <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.7.0-release">6.7.0 sürüm notlarında</a>; değişikliklerin tam listesi eklentinin değişiklik günlüğünde.</p>]]></content:encoded>
+            <category>release</category>
+            <category>rentiva</category>
+            <category>vehicles</category>
+            <category>payments</category>
+        </item>
         <item>
             <title><![CDATA[MHM Rentiva Pro 6.9.0 — Araca özel dönem fiyatı ve dönem için en az gün]]></title>
             <link>https://MaxHandMade.github.io/mhm-rentiva-docs/tr/blog/rentiva-pro-v6.9.0-release</link>
@@ -905,38 +931,6 @@
             <category>elementor</category>
             <category>blocks</category>
             <category>email</category>
-            <category>security</category>
-        </item>
-        <item>
-            <title><![CDATA[MHM Rentiva 6.2.1 — Elementor bileşenleri sayfayı kaydeden kullanıcının hesap verisini artık sayfanın saklanan metnine yazmıyor]]></title>
-            <link>https://MaxHandMade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.2.1-release</link>
-            <guid>https://MaxHandMade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.2.1-release</guid>
-            <pubDate>Tue, 13 Oct 2026 06:00:00 GMT</pubDate>
-            <description><![CDATA[6.2.1, sayfalarını Elementor ile oluşturan siteler için bir gizlilik düzeltmesi. MHM Rentiva'nın Elementor bileşenleri, bir sayfayı kaydeden kişinin hesap verisini o sayfanın saklanan metninde bırakabiliyordu; site araması da bu veriyi bulabiliyordu. Bu sürüm bunu durduruyor ve hâlihazırda etkilenmiş sayfaları temizliyor. Sürüm WordPress.org'da yayında; WordPress size sıradan bir güncelleme olarak sunar. Elementor kullanıyorsanız şimdi güncelleyin ve "Güncellemeden sonra" bölümündeki iki adımı yapın.]]></description>
-            <content:encoded><![CDATA[<p>6.2.1, sayfalarını Elementor ile oluşturan siteler için bir gizlilik düzeltmesi. MHM Rentiva'nın Elementor bileşenleri, bir sayfayı kaydeden kişinin hesap verisini o sayfanın saklanan metninde bırakabiliyordu; site araması da bu veriyi bulabiliyordu. Bu sürüm bunu durduruyor ve hâlihazırda etkilenmiş sayfaları temizliyor. Sürüm WordPress.org'da yayında; WordPress size sıradan bir güncelleme olarak sunar. <strong>Elementor kullanıyorsanız şimdi güncelleyin ve "Güncellemeden sonra" bölümündeki iki adımı yapın.</strong></p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="sorun-neydi">Sorun neydi<a href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.2.1-release#sorun-neydi" class="hash-link" aria-label="Sorun neydi doğrudan bağlantı" title="Sorun neydi doğrudan bağlantı" translate="no">​</a></h2>
-<p>MHM Rentiva Elementor bileşeni içeren bir sayfa, yazı ya da şablon kaydedildiğinde Elementor yazı içeriğine sayfanın düz metin bir kopyasını da kaydediyordu. MHM Rentiva bileşenleri bu kopyaya kaydeden kişinin gördüklerini yazıyordu: rezervasyonlarını, ödeme geçmişini, favorilerini, e-posta adresini ve güvenlik belirteçlerini. Site araması bu kopyayı okuduğu için yayımlanmış bir sayfada bu veriyi herkes bulabiliyordu.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="ne-değişiyor">Ne değişiyor<a href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.2.1-release#ne-de%C4%9Fi%C5%9Fiyor" class="hash-link" aria-label="Ne değişiyor doğrudan bağlantı" title="Ne değişiyor doğrudan bağlantı" translate="no">​</a></h2>
-<ul>
-<li class=""><strong>MHM Rentiva bileşenleri, bir sayfa kaydedilirken Elementor'un sakladığı düz metin kopyaya hiçbir şey yazmıyor.</strong></li>
-<li class=""><strong>Elementor'un markdown kopyasını da boş bırakıyorlar</strong> ve bir bileşenin Önbellek Ayarları Etkin olsa bile Elementor'un ortak öğe önbelleğine hiç alınmıyorlar.</li>
-<li class=""><strong>Ziyaretçiler bir fark görmüyor.</strong> Sayfanın kendisi her ziyaretçiye yine kendi verisini gösteriyor.</li>
-</ul>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="etkilenen-sayfalar-sizin-yerinize-temizleniyor">Etkilenen sayfalar sizin yerinize temizleniyor<a href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.2.1-release#etkilenen-sayfalar-sizin-yerinize-temizleniyor" class="hash-link" aria-label="Etkilenen sayfalar sizin yerinize temizleniyor doğrudan bağlantı" title="Etkilenen sayfalar sizin yerinize temizleniyor doğrudan bağlantı" translate="no">​</a></h2>
-<p>Güncellemeden sonra tek seferlik bir arka plan işi, MHM Rentiva bileşeni içeren her Elementor sayfasının, yazısının ve şablonunun (taslaklar dahil) saklanan düz metnini yeniden üretiyor ve önbelleğe alınmış markdown kopyasını siliyor. İş WP-Cron ile 50'şerlik partiler hâlinde çalışıyor, başarısız olan sayfaları yeniden deniyor ve ilerleyemediği sürece denemeler arasında giderek daha uzun bekliyor. Sayfanın değiştirilme tarihini değiştirmiyor ve revizyon oluşturmuyor; sayfalarınızın tarihleri ve geçmişi olduğu gibi kalıyor.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="güncellemeden-sonra">Güncellemeden sonra<a href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.2.1-release#g%C3%BCncellemeden-sonra" class="hash-link" aria-label="Güncellemeden sonra doğrudan bağlantı" title="Güncellemeden sonra doğrudan bağlantı" translate="no">​</a></h2>
-<ol>
-<li class=""><strong>Sayfa önbelleğinizi temizleyin</strong>; etkilenen sayfaların önbellekteki kopyaları yenilensin.</li>
-<li class=""><strong>Bir arama eklentisi mi kullanıyorsunuz?</strong> Dizinini yeniden oluşturun; eski metni unutsun.</li>
-<li class="">İsterseniz Elementor'un kendi önbelleğini <strong>Elementor &gt; Araçlar &gt; Dosyaları ve verileri temizle</strong> altından temizleyin.</li>
-</ol>
-<div class="theme-admonition theme-admonition-note admonition_xJq3 alert alert--secondary"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M6.3 5.69a.942.942 0 0 1-.28-.7c0-.28.09-.52.28-.7.19-.18.42-.28.7-.28.28 0 .52.09.7.28.18.19.28.42.28.7 0 .28-.09.52-.28.7a1 1 0 0 1-.7.3c-.28 0-.52-.11-.7-.3zM8 7.99c-.02-.25-.11-.48-.31-.69-.2-.19-.42-.3-.69-.31H6c-.27.02-.48.13-.69.31-.2.2-.3.44-.31.69h1v3c.02.27.11.5.31.69.2.2.42.31.69.31h1c.27 0 .48-.11.69-.31.2-.19.3-.42.31-.69H8V7.98v.01zM7 2.3c-3.14 0-5.7 2.54-5.7 5.68 0 3.14 2.56 5.7 5.7 5.7s5.7-2.55 5.7-5.7c0-3.15-2.56-5.69-5.7-5.69v.01zM7 .98c3.86 0 7 3.14 7 7s-3.14 7-7 7-7-3.12-7-7 3.14-7 7-7z"></path></svg></span>Eski revizyonlar</div><div class="admonitionContent_BuS1"><p>Etkilenen bir sayfanın eski revizyonları eski metni hâlâ içeriyor. Bunları yalnız o sayfayı düzenleyebilen kullanıcılar görebiliyor.</p></div></div>
-<hr>
-<p><strong>Nereden alınır.</strong> 6.2.1 <a href="https://wordpress.org/plugins/mhm-rentiva/" target="_blank" rel="noopener noreferrer" class="">WordPress.org</a>'da ve GitHub'da <a href="https://github.com/MaxHandMade/mhm-rentiva/releases/tag/v6.2.1" target="_blank" rel="noopener noreferrer" class=""><code>v6.2.1</code></a> olarak yayında; ikisi de aynı dosyaları taşıyor. WordPress.org yeni sürümleri sitelere sunmadan önce birkaç saat bekletiyor. Tam sürüm notu eklentiyle birlikte iki dilde geliyor.</p>]]></content:encoded>
-            <category>release</category>
-            <category>rentiva</category>
-            <category>elementor</category>
-            <category>privacy</category>
             <category>security</category>
         </item>
     </channel>

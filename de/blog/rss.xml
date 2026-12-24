@@ -4,10 +4,36 @@
         <title>MHM Rentiva Documentation Blog</title>
         <link>https://MaxHandMade.github.io/mhm-rentiva-docs/de/blog</link>
         <description>MHM Rentiva Documentation Blog</description>
-        <lastBuildDate>Wed, 23 Dec 2026 12:30:00 GMT</lastBuildDate>
+        <lastBuildDate>Thu, 24 Dec 2026 12:00:00 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>de</language>
+        <item>
+            <title><![CDATA[MHM Rentiva 6.7.1 — bereit für WooCommerce 11.4, und Fahrzeuglisten in der gewählten Reihenfolge]]></title>
+            <link>https://MaxHandMade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.7.1-release</link>
+            <guid>https://MaxHandMade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.7.1-release</guid>
+            <pubDate>Thu, 24 Dec 2026 12:00:00 GMT</pubDate>
+            <description><![CDATA[6.7.1 behebt ein seltenes Zahlungsproblem mit WooCommerce 11.4 und die Sortierung deiner Fahrzeuglisten. MHM Rentiva erfordert jetzt PHP 8.2 oder neuer. Nichts zu konfigurieren. Update von 6.7.0? Es läuft kein Datenbankschritt, und MHM Rentiva Pro 6.9.0 funktioniert unverändert mit dieser Version. Update von 6.6.x oder älter? Dann erhältst du auch die Änderungen von 6.7.0: Ein Datenbankschritt übernimmt deine Saison- und Wochenendeinstellungen in den Preiskalender; wenn du MHM Rentiva Pro nutzt, aktualisiere es direkt danach auf 6.9.0. Siehe die Versionshinweise zu 6.7.0.]]></description>
+            <content:encoded><![CDATA[<p>6.7.1 behebt ein seltenes Zahlungsproblem mit WooCommerce 11.4 und die Sortierung deiner Fahrzeuglisten. MHM Rentiva <strong>erfordert jetzt PHP 8.2 oder neuer</strong>. Nichts zu konfigurieren. <strong>Update von 6.7.0?</strong> Es läuft kein Datenbankschritt, und MHM Rentiva Pro 6.9.0 funktioniert unverändert mit dieser Version. <strong>Update von 6.6.x oder älter?</strong> Dann erhältst du auch die Änderungen von 6.7.0: Ein Datenbankschritt übernimmt deine Saison- und Wochenendeinstellungen in den Preiskalender; wenn du MHM Rentiva Pro nutzt, aktualisiere es direkt danach auf 6.9.0. Siehe die <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.7.0-release">Versionshinweise zu 6.7.0</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="vor-dem-update-php-82">Vor dem Update: PHP 8.2<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.7.1-release#vor-dem-update-php-82" class="hash-link" aria-label="Direkter Link zur Vor dem Update: PHP 8.2" title="Direkter Link zur Vor dem Update: PHP 8.2" translate="no">​</a></h2>
+<p>Bisher genügte PHP 8.1, das seit Ende 2025 keine Sicherheitsupdates mehr erhält. Auf einem Server mit PHP 8.1 zeigt WordPress dieses Update an, installiert es aber nicht, und deine Website behält ihre aktuelle Version. Bitte deinen Hoster um ein neueres PHP; 8.3 ist eine gute Wahl. MHM Rentiva wird mit PHP 8.2, 8.3, 8.4 und 8.5 getestet.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="erneut-versuchte-zahlung-mit-woocommerce-114">Erneut versuchte Zahlung mit WooCommerce 11.4<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.7.1-release#erneut-versuchte-zahlung-mit-woocommerce-114" class="hash-link" aria-label="Direkter Link zur Erneut versuchte Zahlung mit WooCommerce 11.4" title="Direkter Link zur Erneut versuchte Zahlung mit WooCommerce 11.4" translate="no">​</a></h2>
+<p>Wer eine Zahlung noch einmal versuchte, konnte auf der Seite <strong>Bestellung erhalten</strong> landen, ohne dass etwas bezahlt oder gebucht war. Dafür brauchte es eine seltene Abfolge: Die Bestellung war schon einmal beim Zahlungsanbieter und verlor dann ihre Buchung, als ein zweiter Versuch abgelehnt wurde. Die Kasse bucht das Fahrzeug jetzt oder sagt dem Kunden, warum es nicht geht. Wenn du WooCommerce 11.4 nutzt, installiere diese Version.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="fahrzeuglisten-in-der-gewählten-reihenfolge">Fahrzeuglisten in der gewählten Reihenfolge<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.7.1-release#fahrzeuglisten-in-der-gew%C3%A4hlten-reihenfolge" class="hash-link" aria-label="Direkter Link zur Fahrzeuglisten in der gewählten Reihenfolge" title="Direkter Link zur Fahrzeuglisten in der gewählten Reihenfolge" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Neueste</strong> zeigte in der Fahrzeugliste das älteste Fahrzeug zuerst. Jetzt beginnt die Liste mit dem neuesten.</li>
+<li class=""><strong>Bewertung</strong> ließ alle Fahrzeuge ohne Bewertung weg und behandelte 4,8 und 4,1 als gleich. Fahrzeuge ohne Bewertung bleiben jetzt in der Liste und zählen als 0.</li>
+<li class=""><strong>Empfohlene Fahrzeuge</strong> kamen immer nach Datum sortiert. Jetzt folgen sie der gewählten Reihenfolge: Preis, Bewertung, Beliebtheit oder Neueste. Hattest du eine davon gewählt, ändert sich die Reihenfolge auf deiner Seite nach dem Update.</li>
+<li class=""><strong>Die Sortierung nach empfohlenen Fahrzeugen</strong> war langsam: rund drei Sekunden für 14 Fahrzeuge auf unserer Testseite, jetzt unter einer Zehntelsekunde.</li>
+</ul>
+<p>Siehe <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/de/docs/getting-started/installation">Installation</a> und <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/de/docs/features-usage/shortcodes/vehicles-list">Fahrzeugliste</a>.</p>
+<hr>
+<p><strong>Wo du es bekommst.</strong> MHM Rentiva gibt es auf <a href="https://wordpress.org/plugins/mhm-rentiva/" target="_blank" rel="noopener noreferrer" class="">WordPress.org</a> und auf GitHub als <a href="https://github.com/MaxHandMade/mhm-rentiva/releases/tag/v6.7.1" target="_blank" rel="noopener noreferrer" class=""><code>v6.7.1</code></a>. WordPress bietet es als gewöhnliches Update an. Das vorherige Update steht in den <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.7.0-release">Versionshinweisen zu 6.7.0</a>; die vollständige Liste der Änderungen steht im Änderungsprotokoll des Plugins.</p>]]></content:encoded>
+            <category>release</category>
+            <category>rentiva</category>
+            <category>vehicles</category>
+            <category>payments</category>
+        </item>
         <item>
             <title><![CDATA[MHM Rentiva Pro 6.9.0 — Zeitraumpreise für ein Fahrzeug und Mindesttage pro Zeitraum]]></title>
             <link>https://MaxHandMade.github.io/mhm-rentiva-docs/de/blog/rentiva-pro-v6.9.0-release</link>
@@ -905,38 +931,6 @@
             <category>elementor</category>
             <category>blocks</category>
             <category>email</category>
-            <category>security</category>
-        </item>
-        <item>
-            <title><![CDATA[MHM Rentiva 6.2.1 — Elementor-Widgets schreiben die Kontodaten der speichernden Person nicht mehr in den gespeicherten Text einer Seite]]></title>
-            <link>https://MaxHandMade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.2.1-release</link>
-            <guid>https://MaxHandMade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.2.1-release</guid>
-            <pubDate>Tue, 13 Oct 2026 06:00:00 GMT</pubDate>
-            <description><![CDATA[6.2.1 ist eine Datenschutzkorrektur für Websites, die Seiten mit Elementor erstellen. Die Elementor-Widgets von MHM Rentiva konnten die Kontodaten der Person, die eine Seite gespeichert hat, im gespeicherten Text dieser Seite hinterlassen, wo die Website-Suche sie finden konnte. Diese Version unterbindet das und bereinigt die bereits betroffenen Seiten. Sie ist auf WordPress.org veröffentlicht, daher bietet WordPress sie dir als normales Update an. Wenn du Elementor verwendest, aktualisiere jetzt und führe die beiden Schritte unter „Nach dem Update“ aus.]]></description>
-            <content:encoded><![CDATA[<p>6.2.1 ist eine Datenschutzkorrektur für Websites, die Seiten mit Elementor erstellen. Die Elementor-Widgets von MHM Rentiva konnten die Kontodaten der Person, die eine Seite gespeichert hat, im gespeicherten Text dieser Seite hinterlassen, wo die Website-Suche sie finden konnte. Diese Version unterbindet das und bereinigt die bereits betroffenen Seiten. Sie ist auf WordPress.org veröffentlicht, daher bietet WordPress sie dir als normales Update an. <strong>Wenn du Elementor verwendest, aktualisiere jetzt und führe die beiden Schritte unter „Nach dem Update“ aus.</strong></p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="was-war-das-problem">Was war das Problem<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.2.1-release#was-war-das-problem" class="hash-link" aria-label="Direkter Link zur Was war das Problem" title="Direkter Link zur Was war das Problem" translate="no">​</a></h2>
-<p>Wenn eine Seite, ein Beitrag oder ein Template mit einem MHM Rentiva-Elementor-Widget gespeichert wurde, hat Elementor zusätzlich eine Klartextkopie davon im Beitragsinhalt gespeichert. Die MHM Rentiva-Widgets haben in diese Kopie geschrieben, was die speichernde Person gesehen hat: ihre Buchungen, ihren Zahlungsverlauf, ihre Favoriten, ihre E-Mail-Adresse und Sicherheitstoken. Die Website-Suche liest diese Kopie, daher konnte auf einer veröffentlichten Seite jeder diese Daten finden.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="was-sich-ändert">Was sich ändert<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.2.1-release#was-sich-%C3%A4ndert" class="hash-link" aria-label="Direkter Link zur Was sich ändert" title="Direkter Link zur Was sich ändert" translate="no">​</a></h2>
-<ul>
-<li class=""><strong>MHM Rentiva-Widgets schreiben nichts mehr in die Klartextkopie</strong>, die Elementor beim Speichern einer Seite ablegt.</li>
-<li class=""><strong>Sie lassen auch die Markdown-Kopie von Elementor leer</strong> und werden nie im gemeinsamen Element-Cache von Elementor gespeichert, selbst wenn die Cache-Einstellungen eines Widgets auf „Aktiv“ stehen.</li>
-<li class=""><strong>Für Besucher ändert sich nichts.</strong> Die Seite selbst zeigt jedem Besucher weiterhin seine eigenen Daten.</li>
-</ul>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="betroffene-seiten-werden-für-dich-bereinigt">Betroffene Seiten werden für dich bereinigt<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.2.1-release#betroffene-seiten-werden-f%C3%BCr-dich-bereinigt" class="hash-link" aria-label="Direkter Link zur Betroffene Seiten werden für dich bereinigt" title="Direkter Link zur Betroffene Seiten werden für dich bereinigt" translate="no">​</a></h2>
-<p>Nach dem Update baut ein einmaliger Hintergrundjob den gespeicherten Klartext jeder Elementor-Seite, jedes Beitrags und jedes Templates mit einem MHM Rentiva-Widget neu auf, Entwürfe eingeschlossen, und verwirft die zwischengespeicherte Markdown-Kopie. Er läuft über WP-Cron in Stapeln von 50, wiederholt fehlgeschlagene Seiten und wartet zwischen den Versuchen länger, solange er keine Fortschritte macht. Er ändert weder das Änderungsdatum einer Seite noch erstellt er eine Revision, sodass deine Seiten ihre Daten und ihren Verlauf behalten.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="nach-dem-update">Nach dem Update<a href="https://maxhandmade.github.io/mhm-rentiva-docs/de/blog/rentiva-v6.2.1-release#nach-dem-update" class="hash-link" aria-label="Direkter Link zur Nach dem Update" title="Direkter Link zur Nach dem Update" translate="no">​</a></h2>
-<ol>
-<li class=""><strong>Leere deinen Seiten-Cache</strong>, damit zwischengespeicherte Kopien einer betroffenen Seite ersetzt werden.</li>
-<li class=""><strong>Du verwendest ein Such-Plugin?</strong> Baue dessen Index neu auf, damit es den alten Text vergisst.</li>
-<li class="">Optional kannst du den eigenen Cache von Elementor unter <strong>Elementor &gt; Tools &gt; Clear Files &amp; Data</strong> leeren.</li>
-</ol>
-<div class="theme-admonition theme-admonition-note admonition_xJq3 alert alert--secondary"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M6.3 5.69a.942.942 0 0 1-.28-.7c0-.28.09-.52.28-.7.19-.18.42-.28.7-.28.28 0 .52.09.7.28.18.19.28.42.28.7 0 .28-.09.52-.28.7a1 1 0 0 1-.7.3c-.28 0-.52-.11-.7-.3zM8 7.99c-.02-.25-.11-.48-.31-.69-.2-.19-.42-.3-.69-.31H6c-.27.02-.48.13-.69.31-.2.2-.3.44-.31.69h1v3c.02.27.11.5.31.69.2.2.42.31.69.31h1c.27 0 .48-.11.69-.31.2-.19.3-.42.31-.69H8V7.98v.01zM7 2.3c-3.14 0-5.7 2.54-5.7 5.68 0 3.14 2.56 5.7 5.7 5.7s5.7-2.55 5.7-5.7c0-3.15-2.56-5.69-5.7-5.69v.01zM7 .98c3.86 0 7 3.14 7 7s-3.14 7-7 7-7-3.12-7-7 3.14-7 7-7z"></path></svg></span>Ältere Revisionen</div><div class="admonitionContent_BuS1"><p>Ältere Revisionen einer betroffenen Seite enthalten noch den alten Text. Nur Benutzer, die diese Seite bearbeiten dürfen, können sie sehen.</p></div></div>
-<hr>
-<p><strong>Wo du es bekommst.</strong> 6.2.1 ist auf <a href="https://wordpress.org/plugins/mhm-rentiva/" target="_blank" rel="noopener noreferrer" class="">WordPress.org</a> und auf GitHub als <a href="https://github.com/MaxHandMade/mhm-rentiva/releases/tag/v6.2.1" target="_blank" rel="noopener noreferrer" class=""><code>v6.2.1</code></a> verfügbar; beide enthalten dieselben Dateien. WordPress.org hält neue Versionen einige Stunden zurück, bevor Websites das Update angeboten wird. Das vollständige Änderungsprotokoll in beiden Sprachen wird mit dem Plugin ausgeliefert.</p>]]></content:encoded>
-            <category>release</category>
-            <category>rentiva</category>
-            <category>elementor</category>
-            <category>privacy</category>
             <category>security</category>
         </item>
     </channel>
