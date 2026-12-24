@@ -16,7 +16,7 @@ Kurulum Sihirbazı, yeni bir WordPress kurulumunda MHM Rentiva'yı hazırlamanı
 WordPress ortamınızı tarayarak MHM Rentiva'nın güvenilir şekilde çalışabildiğini doğrular. Her satırda mevcut değer, önerilen değer ve durum görünür. Devam etmeden önce gerekli olarak işaretlenen her şeyi çözün:
 
 - **WooCommerce:** Kurulu ve Aktif olup olmadığı denetlenir (zorunlu).
-- **PHP sürümü:** Eklentinin gerektirdiği en düşük sürümle karşılaştırılır (PHP 8.1+).
+- **PHP sürümü:** Eklentinin gerektirdiği en düşük sürümle karşılaştırılır (PHP 8.2+).
 - **WordPress sürümü:** Eklentinin gerektirdiği en düşük sürümle karşılaştırılır (WordPress 7.0+).
 - **Veritabanı sürümü:** MySQL 5.7+ veya MariaDB 10.3+ önerilir.
 - **PHP bellek sınırı:** 256 MB önerilir. Altındaysa adım, `wp-config.php` dosyasına eklenecek satırı gösteren bir not çıkarır.
@@ -96,6 +96,7 @@ Her adımı durumuyla listeler. Kalıcı bağlantı yapınız "Düz" ise, ön y�
 ### Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
+| 24.12.2026 | 6.7.1 | En düşük PHP sürümü 8.2. |
 | 02.12.2026 | 6.5.1 | Önerilen sayfa adresleri gerçek adreslerdir; oluşturulan sayfalar geniş düzeni kullanır. |
 | 18.11.2026 | 6.4.0 | Sihirbaz gerçek beş adımını yansıtır (lisans adımı sihirbazın parçası değildir); ana renk eklendi; e-posta ve görünüm adımları güncellendi; en düşük sürümler eklentiden okunur. |
 | 27.03.2026 | 4.22.1 | Zorunlu sayfa listesi güncellendi: `rentiva_vehicle_details` eklendi, `rentiva_vehicles_grid` ve `rentiva_vehicle_comparison` kaldırıldı (opsiyonel). 7 -> 6 sayfa. |

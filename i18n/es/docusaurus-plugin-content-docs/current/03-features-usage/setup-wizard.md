@@ -16,7 +16,7 @@ El asistente de configuración te guía para preparar MHM Rentiva en una nueva i
 Analiza tu entorno de WordPress para confirmar que MHM Rentiva puede funcionar de forma fiable. Cada fila muestra el valor actual, el valor recomendado y un estado. Resuelve todo lo que esté marcado como obligatorio antes de continuar:
 
 - **WooCommerce:** Se comprueba que esté instalado y activo (obligatorio).
-- **Versión de PHP:** Se compara con la mínima que requiere el plugin (PHP 8.1+).
+- **Versión de PHP:** Se compara con la mínima que requiere el plugin (PHP 8.2+).
 - **Versión de WordPress:** Se compara con la mínima que requiere el plugin (WordPress 7.0+).
 - **Versión de la base de datos:** Se recomienda MySQL 5.7+ o MariaDB 10.3+.
 - **Límite de memoria de PHP:** Se recomiendan 256 MB. Por debajo de ese valor, el paso muestra una nota con la línea que debes añadir a `wp-config.php`.
@@ -96,6 +96,7 @@ Muestra cada paso con su estado. Si tu estructura de enlaces permanentes es «Si
 ### Registro de cambios
 | Fecha | Versión | Nota |
 | :--- | :--- | :--- |
+| 24.12.2026 | 6.7.1 | La versión mínima de PHP es la 8.2. |
 | 02.12.2026 | 6.5.1 | Las direcciones recomendadas son las reales; las páginas creadas usan el diseño ancho. |
 | 18.11.2026 | 6.4.0 | El asistente refleja los cinco pasos reales (el paso de la licencia no forma parte del asistente); se añade el color de acento; se actualizan los pasos de correo electrónico y visualización; los mínimos se leen del plugin. |
 | 23.04.2026 | 4.27.2 | Documentación sincronizada con la versión actual del plugin. |

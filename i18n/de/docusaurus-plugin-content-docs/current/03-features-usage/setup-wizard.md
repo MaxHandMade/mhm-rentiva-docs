@@ -16,7 +16,7 @@ Der Einrichtungsassistent führt dich durch die Vorbereitung von MHM Rentiva auf
 Prüft deine WordPress-Umgebung, um sicherzustellen, dass MHM Rentiva zuverlässig läuft. Jede Zeile zeigt den aktuellen Wert, den empfohlenen Wert und einen Status. Behebe alle als erforderlich markierten Punkte, bevor du fortfährst:
 
 - **WooCommerce:** Der Status „Installiert“ und „Aktiv“ wird geprüft (erforderlich).
-- **PHP-Version:** Wird mit der vom Plugin geforderten Mindestversion verglichen (PHP 8.1+).
+- **PHP-Version:** Wird mit der vom Plugin geforderten Mindestversion verglichen (PHP 8.2+).
 - **WordPress-Version:** Wird mit der vom Plugin geforderten Mindestversion verglichen (WordPress 7.0+).
 - **Datenbankversion:** MySQL 5.7+ oder MariaDB 10.3+ wird empfohlen.
 - **PHP-Speicherlimit:** 256 MB werden empfohlen. Liegt der Wert darunter, zeigt der Schritt einen Hinweis mit der Zeile, die du in `wp-config.php` einfügen musst.
@@ -96,6 +96,7 @@ Listet jeden Schritt mit seinem Status auf. Wenn deine Permalink-Struktur auf �
 ### Änderungsprotokoll
 | Datum | Version | Hinweis |
 | :--- | :--- | :--- |
+| 24.12.2026 | 6.7.1 | Die Mindestversion von PHP ist 8.2. |
 | 02.12.2026 | 6.5.1 | Die empfohlenen Seitenadressen sind die tatsächlichen; angelegte Seiten verwenden das breite Layout. |
 | 18.11.2026 | 6.4.0 | Assistent bildet die tatsächlichen fünf Schritte ab (der Lizenzschritt ist nicht Teil des Assistenten); Akzentfarbe hinzugefügt; E-Mail- und Darstellungsschritte aktualisiert; Mindestversionen werden aus dem Plugin ausgelesen. |
 | 23.04.2026 | 4.27.2 | Dokumentation mit der aktuellen Plugin-Version synchronisiert. |

@@ -27,9 +27,9 @@ For stable operation, your server and WordPress installation must meet the follo
 | Requirement | Minimum Version | Notes |
 | :-- | :-- | :-- |
 | **WordPress** | 7.0+ | Tested up to WordPress 7.2. The latest stable release is recommended. |
-| **PHP** | 8.1+ | Required for security and performance. |
+| **PHP** | 8.2+ | Required for security and performance. |
 | **WooCommerce** | Active, current release | **Required** for all frontend payment flows. The plugin will not activate without it. |
-| **MHM Rentiva Pro** (optional) | MHM Rentiva 6.6.0+ | Pro 6.8.1 needs MHM Rentiva 6.6.0 or newer; with an older MHM Rentiva, Pro switches itself off and shows an admin notice. |
+| **MHM Rentiva Pro** (optional) | MHM Rentiva 6.7.0+ | Pro 6.9.0 needs MHM Rentiva 6.7.0 or newer; with an older MHM Rentiva, Pro switches itself off and shows an admin notice. |
 | **SSL Certificate** | HTTPS | Required for payment gateways (Stripe, iyzico, etc.) to work. |
 | **Permalink Structure** | Post Name | `%postname%` is recommended for SEO and routing. |
 
@@ -119,6 +119,14 @@ WordPress updates MHM Rentiva like any directory plugin. If you also use **MHM R
 MHM Rentiva now requires WordPress 7.0 or newer (it was 6.7). After updating, **clear your page cache** (your host, LiteSpeed Cache, WP Rocket and so on): a page cached by 6.3.x keeps the old booking form and calendar markup, and the new scripts will not run on it. MHM Rentiva's own short-lived cache refreshes by itself.
 :::
 
+:::info Updating to 6.7.1
+MHM Rentiva now requires PHP 8.2 or newer (it was 8.1). On a server with PHP 8.1, WordPress does not offer the update and the site keeps its current version; ask your host to switch to a newer PHP (8.3 is a good choice). No database step runs on this update, and Pro 6.9.0 works with it.
+:::
+
+:::info Updating to 6.7.0
+This update runs one database step: it moves your season and weekend settings into the new [pricing calendar](../03-features-usage/pricing-calendar.md). If you use MHM Rentiva Pro, update MHM Rentiva to 6.7.0 first, then Pro to 6.9.0: Pro 6.9.0 requires MHM Rentiva 6.7.0 or newer, and beside an older MHM Rentiva it switches its features off and shows an admin notice.
+:::
+
 :::info Updating to 6.6.1
 No database step runs on this update. If you use MHM Rentiva Pro, update Pro to 6.8.1 as well: Pro 6.8.1 needs MHM Rentiva 6.6.0 or newer, and the two are meant to be updated together.
 :::
@@ -142,13 +150,14 @@ No database step runs on this update. **Clear your page cache** afterwards, so p
 ---
 
 ### Section Summary
-- **WordPress 7.0+**, **PHP 8.1+** and **WooCommerce** are required.
+- **WordPress 7.0+**, **PHP 8.2+** and **WooCommerce** are required.
 - The **Setup Wizard** must be completed after installation.
 - Database tables are created automatically on activation.
 
 ### Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
+| 24.12.2026 | 6.7.1 | Minimum PHP raised to 8.2; update notes for 6.7.1 and 6.7.0; MHM Rentiva Pro 6.9.0 needs MHM Rentiva 6.7.0 or newer. |
 | 15.12.2026 | 6.6.1 | Update note for 6.6.1; MHM Rentiva Pro 6.8.1 needs MHM Rentiva 6.6.0 or newer and is meant to be updated together with it. |
 | 14.12.2026 | 6.6.0 | Tested up to WordPress 7.2; update note for 6.6.0; MHM Rentiva Pro 6.8.0 needs MHM Rentiva 6.6.0 or newer. |
 | 03.12.2026 | 6.5.2 | Update note for 6.5.2; Pro 6.7.2 needs MHM Rentiva 6.5.2 or newer. |

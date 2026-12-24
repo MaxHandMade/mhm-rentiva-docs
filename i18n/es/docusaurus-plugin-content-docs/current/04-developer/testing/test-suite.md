@@ -58,14 +58,15 @@ Se verifican 199 claves de atributo únicas, 19 entradas de TAG_MAPPING y la coh
 
 El pipeline de CI se ejecuta con la siguiente matriz:
 
-| | PHP 8.1 | PHP 8.2 | PHP 8.3 |
-|---|---|---|---|
-| **WP 6.7** | PHPUnit | PHPUnit | PHPUnit |
-| **WP latest** | PHPUnit | PHPUnit + PHPCS | PHPUnit |
+| | PHP 8.2 | PHP 8.3 | PHP 8.4 | PHP 8.5 |
+|---|---|---|---|---|
+| **WP 7.0 + WooCommerce 11.1** | PHPUnit | | | |
+| **WP latest + WooCommerce 11.4** | PHPUnit | PHPUnit + PHPCS | PHPUnit | PHPUnit |
 
-- **Total:** 6 trabajos en paralelo (PHP 8.1/8.2/8.3 x WP 6.7/latest)
-- **Control de PHPCS:** se ejecuta mediante `composer phpcs` en PHP 8.2 y es un control obligatorio
+- **Total:** 10 trabajos de PHPUnit en paralelo; cada celda se ejecuta una vez como sitio único y otra como multisitio
+- **Control de PHPCS:** se ejecuta mediante `composer phpcs` en PHP 8.3 y es un control obligatorio
 - No se permite fusionar hasta que todos los trabajos se superen
+- Dos trabajos semanales fuera de la matriz prueban la versión de desarrollo de WordPress y avisan cuando WooCommerce o Elementor tienen una versión más reciente que la fijada
 
 ---
 
@@ -117,13 +118,14 @@ Los datos de prueba se guardan en el directorio `tests/fixtures`.
 ## Resumen de la sección
 - La infraestructura de pruebas se basa en **PHPUnit 9.6**.
 - **1.366 pruebas, 4.060 aserciones, 26 omitidas** (línea base de la v4.63.0; las omisiones se deben a una carencia conocida del entorno de WooCommerce en PHPUnit, no a defectos).
-- Matriz de CI: **6 trabajos** (PHP 8.1/8.2/8.3 x WP 6.7/latest) + control de PHPCS.
+- Matriz de CI: **10 trabajos de PHPUnit** (PHP 8.2/8.3/8.4/8.5 con el WordPress más reciente, PHP 8.2 con las versiones compatibles más antiguas; sitio único y multisitio) + control de PHPCS.
 - La contaminación de la base de datos se evita con la estrategia de **Reinicio híbrido**.
 - Durante el desarrollo, `npm run test` es el comando de validación principal.
 
 ## Registro de cambios
 | Fecha | Versión | Nota |
 |---|---|---|
+| 24.12.2026 | 6.7.1 | Matriz de CI actualizada: PHP 8.2 a 8.5 y las versiones compatibles más antiguas de WordPress y WooCommerce. |
 | 02.07.2026 | 4.63.0 | Tabla de línea base actualizada (fila actual v4.63.0 — 1.366 / 4.060 / 26). Eliminada la nota obsoleta sobre `saas_block` (esa capa de orquestación se eliminó en la v4.60.0); sustituida por una nota precisa sobre el motivo de las 26 omisiones (carencia del entorno de WooCommerce en PHPUnit). Añadida la fila del hito v4.60.0. |
 | 22.05.2026 | 4.58.2 | Tabla de línea base actualizada (fila actual v4.58.2 — 1.237 / 3.736 / 15). Se indican 7 fallos de línea base por cuota de entorno de `saas_block` documentados (fuera del alcance). Añadidos los hitos recientes entre la v4.23.0 y la v4.58.2. |
 | 23.04.2026 | 4.27.2 | Añadida la traducción al inglés. |
