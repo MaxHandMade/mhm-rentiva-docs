@@ -120,11 +120,11 @@ MHM Rentiva ahora requiere WordPress 7.0 o posterior (antes era la 6.7). Despué
 :::
 
 :::info Actualización a la 6.7.1
-MHM Rentiva ahora requiere PHP 8.2 o posterior (antes era la 8.1). En un servidor con PHP 8.1, WordPress muestra la actualización, pero no la instala, y el sitio conserva su versión actual; pide a tu proveedor de alojamiento que cambie a una versión más reciente de PHP (la 8.3 es una buena opción). Esta actualización no ejecuta ningún paso de base de datos y Pro 6.9.0 funciona con ella.
+MHM Rentiva ahora requiere PHP 8.2 o posterior (antes era la 8.1). En un servidor con PHP 8.1, WordPress muestra la actualización, pero no la instala, y el sitio conserva su versión actual; pide a tu proveedor de alojamiento que cambie a una versión más reciente de PHP (la 8.3 es una buena opción). Si actualizas desde la 6.7.0, no se ejecuta ningún paso de base de datos y Pro 6.9.0 funciona tal cual con esta versión. Si actualizas desde la 6.6.x o una anterior, también se aplica la nota de la 6.7.0 que aparece más abajo.
 :::
 
 :::info Actualización a la 6.7.0
-Esta actualización ejecuta un paso de base de datos: traslada tus ajustes de temporadas y fines de semana al nuevo [calendario de precios](../03-features-usage/pricing-calendar.md). Si usas MHM Rentiva Pro, actualiza primero MHM Rentiva a la 6.7.0 y después Pro a la 6.9.0: Pro 6.9.0 requiere MHM Rentiva 6.7.0 o posterior y, con una versión anterior, desactiva sus funciones y muestra un aviso en la administración.
+Esta actualización ejecuta un paso de base de datos: traslada tus ajustes de temporadas y fines de semana al nuevo [calendario de precios](../03-features-usage/pricing-calendar.md). Si usas MHM Rentiva Pro, actualiza primero MHM Rentiva a la 6.7.0 o posterior y después Pro a la 6.9.0: Pro 6.9.0 requiere MHM Rentiva 6.7.0 o posterior y, con una versión anterior, desactiva sus funciones y muestra un aviso en la administración.
 :::
 
 :::info Actualización a la 6.6.1

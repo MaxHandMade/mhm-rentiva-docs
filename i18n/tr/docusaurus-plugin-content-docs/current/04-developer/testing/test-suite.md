@@ -56,7 +56,7 @@ MHM Rentiva, WordPress için özelleştirilmiş bir **PHPUnit 9.6** altyapısı 
 
 ## CI Matrisi
 
-CI pipeline'i asagidaki matris uzerinde çalışır:
+CI pipeline'ı aşağıdaki matris üzerinde çalışır:
 
 | | PHP 8.2 | PHP 8.3 | PHP 8.4 | PHP 8.5 |
 |---|---|---|---|---|
@@ -64,8 +64,8 @@ CI pipeline'i asagidaki matris uzerinde çalışır:
 | **WP latest + WooCommerce 11.4** | PHPUnit | PHPUnit + PHPCS | PHPUnit | PHPUnit |
 
 - **Toplam:** 10 paralel PHPUnit işi; her hücre bir kez tek site, bir kez çoklu site olarak çalışır
-- **PHPCS gate:** PHP 8.3 üzerinde `composer phpcs` komutuyla çalışır ve zorunlu gecit noktasidir
-- Tum job'lar başarılı olmadan merge yapilamaz
+- **PHPCS gate:** PHP 8.3 üzerinde `composer phpcs` komutuyla çalışır ve zorunlu geçit noktasıdır
+- Tüm job'lar başarılı olmadan merge yapılamaz
 - Matris dışındaki iki haftalık iş, WordPress'in geliştirme sürümünü dener ve WooCommerce ya da Elementor'un sabitlenenden yeni sürümü çıktığında uyarır
 
 ---

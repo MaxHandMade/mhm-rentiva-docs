@@ -120,11 +120,11 @@ MHM Rentiva artık WordPress 7.0 veya üstünü gerektirir (önceden 6.7). Günc
 :::
 
 :::info 6.7.1'e güncelleme
-MHM Rentiva artık PHP 8.2 veya üstünü gerektirir (önceden 8.1). PHP 8.1 kullanan bir sunucuda WordPress bu güncellemeyi gösterir ama kurmaz ve site mevcut sürümünde kalır; barındırma firmanızdan daha yeni bir PHP sürümüne geçmesini isteyin (8.3 iyi bir seçimdir). Bu güncellemede veritabanı adımı çalışmaz ve Pro 6.9.0 bu sürümle çalışır.
+MHM Rentiva artık PHP 8.2 veya üstünü gerektirir (önceden 8.1). PHP 8.1 kullanan bir sunucuda WordPress bu güncellemeyi gösterir ama kurmaz ve site mevcut sürümünde kalır; barındırma firmanızdan daha yeni bir PHP sürümüne geçmesini isteyin (8.3 iyi bir seçimdir). 6.7.0'dan güncelliyorsanız veritabanı adımı çalışmaz ve Pro 6.9.0 bu sürümle olduğu gibi çalışır. 6.6.x veya daha eski bir sürümden güncelliyorsanız aşağıdaki 6.7.0 notu da geçerlidir.
 :::
 
 :::info 6.7.0'a güncelleme
-Bu güncellemede bir veritabanı adımı çalışır: sezon ve hafta sonu ayarlarınızı yeni [fiyat takvimine](../03-features-usage/pricing-calendar.md) taşır. MHM Rentiva Pro kullanıyorsanız önce MHM Rentiva'yı 6.7.0'a, sonra Pro'yu 6.9.0'a güncelleyin: Pro 6.9.0, MHM Rentiva 6.7.0 veya üstünü gerektirir; daha eski sürümde özelliklerini kapatır ve yönetici bildirimi gösterir.
+Bu güncellemede bir veritabanı adımı çalışır: sezon ve hafta sonu ayarlarınızı yeni [fiyat takvimine](../03-features-usage/pricing-calendar.md) taşır. MHM Rentiva Pro kullanıyorsanız önce MHM Rentiva'yı 6.7.0 veya üstüne, sonra Pro'yu 6.9.0'a güncelleyin: Pro 6.9.0, MHM Rentiva 6.7.0 veya üstünü gerektirir; daha eski sürümde özelliklerini kapatır ve yönetici bildirimi gösterir.
 :::
 
 :::info 6.6.1'e güncelleme
