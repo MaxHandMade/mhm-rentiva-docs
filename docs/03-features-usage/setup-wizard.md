@@ -9,6 +9,8 @@ slug: /features-usage/setup-wizard
 
 The Setup Wizard guides you through preparing MHM Rentiva on a new WordPress installation and configuring its settings. You can reopen this wizard at any time via **MHM Rentiva > Setup Wizard**. It has five numbered steps, each shown as a card: System Check, Required Pages, Email Settings, Frontend & Display, and Summary & Tests.
 
+On a narrow screen (a phone, or a small window) the step bar is replaced by one line, for example **Step 2 of 5: Required Pages**.
+
 ---
 
 ## Step 1: System Requirements (System Check)
@@ -26,6 +28,8 @@ Scans your WordPress environment to confirm that MHM Rentiva can run reliably. E
 - **Email Delivery:** *Warning* if no SMTP provider is detected.
 
 The minimum PHP and WordPress versions are read from the plugin itself, so this step always matches the plugin's real requirements.
+
+**While a check marked Required fails, you cannot continue.** The button is greyed out and the line beside it reads "Resolve the items marked "Required" to continue." Fix those rows and reload the page. **Skip wizard** still works.
 
 ---
 
@@ -87,6 +91,34 @@ The "Show feature badges" and "Show availability badge" switches for vehicle car
 
 Lists every step with its status. If your permalink structure is "Plain" a warning asks you to change it (for example to "Post name") for the frontend pages to work. Use **Open Settings**, **Review Shortcode Pages** or **Send Test Email** to check things, then press **Complete Setup**.
 
+## Sample vehicles {#sample-vehicles}
+
+Since 6.8.0 a theme package can add sample vehicles, so that a new site does not look empty. MHM Rentiva itself adds none.
+
+**What visitors see.** Samples appear in your vehicle lists and have their own pages, but visitors cannot rent them. On the vehicle page the booking card is replaced by the sentence **This is a sample vehicle and cannot be rented.** Cards have no booking button and the comparison has no choose link for them.
+
+**Your test booking.** A site administrator can still book a sample, to try the site out. A sample with a booking or an order cannot be deleted until you delete that booking.
+
+**Changing a sample does not make it yours.** It stays a sample and visitors still cannot rent it. To rent out your own car, add a new vehicle.
+
+### Delete the sample vehicles
+
+While samples are on the site, a notice above **MHM Rentiva > Vehicles** says how many there are. Click **Delete the samples** in it. The screen **Delete the sample vehicles** sorts them into three groups:
+
+| Group | What happens |
+| :--- | :--- |
+| **… sample vehicles will be deleted** | Samples you have not touched. **Show the list** names them. |
+| **You changed … vehicles** | You changed the name, price, photos or details. They stay, unless you tick **Delete this one too** beside a vehicle. |
+| **… vehicles cannot be deleted** | They have a booking or are in an order. The screen links to it. If it is your own test booking, delete it first (also from the Trash), then come back. |
+
+Press the delete button and confirm with **Yes, delete**. **This cannot be undone:** the vehicles and their photos are deleted for good.
+
+What is kept:
+- the vehicles you added, your pages and your menu,
+- a sample with a booking or an order,
+- a photo that something else uses, or whose text you changed,
+- a vehicle category that still holds a vehicle or another category, or that you changed.
+
 ---
 
 ### Section Summary
@@ -96,6 +128,7 @@ Lists every step with its status. If your permalink structure is "Plain" a warni
 ### Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
+| 27.12.2026 | 6.8.0 | Continue is locked while a required check fails; one-line step label on narrow screens; sample vehicles and how to delete them. |
 | 24.12.2026 | 6.7.1 | Minimum PHP is 8.2. |
 | 02.12.2026 | 6.5.1 | Recommended page addresses are the real ones; created pages use the wide layout. |
 | 18.11.2026 | 6.4.0 | Wizard reflects the real five steps (the licence step is not part of the wizard); accent color added; email and display steps updated; minimums read from the plugin. |

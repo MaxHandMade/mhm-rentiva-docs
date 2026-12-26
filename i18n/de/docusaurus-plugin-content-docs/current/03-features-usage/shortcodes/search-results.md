@@ -91,6 +91,7 @@ Seit v4.22.1 verwendet der Standortfilter **Checkboxen** statt Radiobuttons. Dad
 
 - **Datumsprobleme:** Wenn die Daten nicht gebucht werden können (Rückgabe vor der Abholung oder ein bereits verstrichener Abholzeitpunkt), weist die Seite in einem Hinweis über der Liste darauf hin („Das Rückgabedatum muss nach dem Abholdatum liegen.“ oder „Der Abholzeitpunkt ist bereits verstrichen. Bitte wähle ein späteres Datum oder eine spätere Uhrzeit.“) und zeigt einen Link **Termine ändern**. Es wird nicht „keine Fahrzeuge verfügbar“ angezeigt; bei einem vergangenen Datum werden die Fahrzeuge stattdessen ohne Daten aufgelistet.
 - **Mehrere Sprachen:** Auf einer Polylang- oder WPML-Website zeigt die Filter-Seitenleiste Kraftstoff-, Getriebe- und Kategorienamen in der jeweiligen Sprache des Besuchers. Siehe [Häufige Probleme](../../06-faq/common-issues.md).
+- **Daten, die deine Einstellungen nicht erlauben (seit 6.8.0):** Derselbe Hinweis erscheint bei einer Suche für heute, wenn Buchungen am selben Tag abgeschaltet sind, und bei einer Abholung jenseits der **Vorausbuchungstage**. Die Fahrzeuge zeigen ihren Tagespreis ohne Gesamtbetrag, und ihre Links enthalten keine Daten.
 
 ## Hinweise für Entwickler
 
@@ -105,6 +106,7 @@ Seit v4.22.1 verwendet der Standortfilter **Checkboxen** statt Radiobuttons. Dad
 ## Änderungsprotokoll
 | Datum | Version | Hinweis |
 |---|---|---|
+| 27.12.2026 | 6.8.0 | Suchen mit nicht buchbaren Daten nennen den Grund und zeigen Tagespreise. |
 | 23.12.2026 | 6.7.0 | In der gewählten Sortierung gleichrangige Fahrzeuge behalten über alle Ergebnisseiten dieselbe Reihenfolge (neueste zuerst). |
 | 03.12.2026 | 6.5.2 | Standortfilter nach Stadt gruppiert; lange Namen brechen um. |
 | 02.12.2026 | 6.5.1 | Der Tagespreis mit Daten nutzt dieselbe Berechnung wie der Gesamtpreis; Anbieterzeile (Pro). |

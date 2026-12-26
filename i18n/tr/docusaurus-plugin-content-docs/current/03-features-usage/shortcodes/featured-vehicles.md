@@ -77,6 +77,7 @@ Aşağıdaki parametreler kısa kod içerisinde kullanılabilir:
 - **Bayi satırı (Pro):** bir bayiye ait kiralık aracın kartında, başlığın altında **Bayi** etiketi, bayinin adı (bayi profiline bağlantı) ve varsa puanı görünür. Geliştiriciler `mhmrentiva_vehicle_card_dealer_line` süzgeciyle oraya kendi satırlarını yazdırabilir ([Kancalar ve Süzgeçler](../../04-developer/core/hooks-and-filters.md) sayfasına bakın).
 - **Fiyat ve düğme düzeni:** düzeni kartın kendi genişliği belirler. Dar kartta (örneğin ana sayfadaki öne çıkan araçlar ya da üç sütunlu araçlar sayfası) fiyat, **Rezervasyon yap** düğmesinin üstünde durur; geniş kartta (örneğin tarihli arama sonuçları) yan yana durur. Aynı satırdaki kartlar her zaman aynı görünür.
 - **Sayı biçimi:** kilometre ve motor hacmi sayfanın diline göre yazılır: İngilizce "18,500 km" ve "1.6 L", Türkçe "18.500 km" ve "1,6 L".
+- **Sütunlar:** `columns`, kaydırıcının aynı anda gösterdiği en fazla sayıdır. Kaydırıcı kendi genişliğini ölçer; dar bir içerik alanında daha az kart görünür (her biri en az 240 px).
 
 ## Geliştirici Notları
 
@@ -89,6 +90,7 @@ Aşağıdaki parametreler kısa kod içerisinde kullanılabilir:
 ## Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 |---|---|---|
+| 27.12.2026 | 6.8.0 | Kart sayısı kaydırıcının genişliğine göre belirlenir; `columns` en fazla sayıdır. |
 | 02.12.2026 | 6.5.1 | Tarihlerle günlük fiyat toplamla aynı hesabı kullanır; Bayi satırı (Pro). |
 | 18.11.2026 | 6.4.0 | Araç kartı ayrıntıları: zorunlu hizmet satırı, fiyat/düğme düzeni, sayı biçimi. |
 | 11.10.2026 | 6.2.0 | `title`, `show_book_button`, `show_availability`, `show_badges` ve `price_format` kaldırıldı: 6.2.0 bunları artık okumuyor. `show_booking_button` belgelendi (`show_book_button` yerine). |

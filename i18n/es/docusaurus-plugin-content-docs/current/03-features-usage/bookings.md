@@ -99,7 +99,7 @@ El panel de precio muestra la línea **Diferencia por día** cuando una temporad
 Abre una reserva desde la lista para editarla. El encabezado indica «← Reservas · Datos del cliente, del vehículo y del pago». La disposición predeterminada es:
 
 **Columna derecha**
-- **Estado de la reserva:** un breve resumen (vehículo, días, total), el botón **Cancelar reserva** con la nota «Al cancelar se inicia el reembolso del importe pagado y se envía una notificación al cliente.», y los habituales botones **Actualizar** y **Mover a la papelera**.
+- **Estado de la reserva:** un breve resumen (vehículo, días, total), el botón **Cancelar reserva** con la nota «Al cancelar se inicia el reembolso del importe pagado y se envía una notificación al cliente.», y los habituales botones **Actualizar** y **Mover a la papelera**. Si el pedido también contiene otras reservas o productos, no se inicia ningún reembolso por sí solo (consulta [más abajo](#shared-orders)).
 - **Cuenta del cliente:** el nombre del cliente, el correo electrónico, un enlace **Ver perfil del cliente** y una línea **País / provincia** (el país y la provincia de facturación de WooCommerce del cliente). Si no hay ninguna cuenta vinculada y la reserva tiene un correo electrónico, **Crear cuenta de cliente** crea una y el cliente recibe un correo electrónico para establecer su contraseña. La caja también muestra la línea **Contrato de alquiler**: **Aceptado** con la fecha y la versión del texto, o «Sin aceptación (reserva del administrador)» para una reserva que introdujiste a mano.
 - **Recibo de pago:** solo se muestra cuando el cliente ha subido un comprobante de transferencia bancaria. Consulta [Comprobante del cliente](#customer-receipt).
 - **Reembolso:** el estado del reembolso y las acciones de reembolso. Consulta [Cancelación y reembolso](#cancellation-and-refund).
@@ -209,11 +209,11 @@ La caja **Gestión de pagos** termina con el **Historial de la reserva**.
 
 ## ❌ Cancelación y reembolso {#cancellation-and-refund}
 
-**Cancelar reserva** en la caja **Estado de la reserva** cancela una reserva Pendiente o Confirmada. Inicia el reembolso de lo pagado y envía una notificación al cliente y al administrador. Un alquiler que ya ha comenzado no se puede cancelar aquí.
+**Cancelar reserva** en la caja **Estado de la reserva** cancela una reserva Pendiente o Confirmada. Inicia el reembolso de lo pagado (salvo en un [pedido compartido](#shared-orders)) y envía una notificación al cliente y al administrador. Un alquiler que ya ha comenzado no se puede cancelar aquí.
 
 Elegir **Cancelado** en la lista **Estado** y pulsar **Actualizar** hace exactamente lo mismo. Los demás cambios realizados en el formulario al mismo tiempo no se guardan, y la pantalla lo indica («edita primero la reserva y después cancélala»). Un usuario sin permisos sobre el dinero no ve **Cancelado** en la lista de estados.
 
-**Plazo de cancelación.** El plazo se cuenta hacia atrás desde la recogida (**Ajustes › Reserva › Plazo de cancelación (horas)**). Un cliente no puede cancelar una vez vencido. La cancelación del administrador ignora el plazo y reembolsa todo el saldo reembolsable. En la caja Gestión de pagos, las frases «Esta reserva se puede cancelar.» y «El plazo de cancelación ha vencido.» solo aparecen en las reservas abiertas; las canceladas, completadas y reembolsadas solo conservan las líneas del plazo.
+**Plazo de cancelación.** El plazo se cuenta hacia atrás desde la recogida (**Ajustes › Reserva › Plazo de cancelación (horas)**). Un cliente no puede cancelar una vez vencido. La cancelación del administrador ignora el plazo y reembolsa todo el saldo reembolsable, salvo en un [pedido compartido](#shared-orders). En la caja Gestión de pagos, las frases «Esta reserva se puede cancelar.» y «El plazo de cancelación ha vencido.» solo aparecen en las reservas abiertas; las canceladas, completadas y reembolsadas solo conservan las líneas del plazo.
 
 **Caja de reembolso.** Su primera línea es **Estado del reembolso:** (por ejemplo, Reembolso en curso, Pendiente de transferencia manual, Transferencia manual confirmada, Reembolsado a través de la pasarela de pago, No correspondía ningún reembolso).
 - **Tramitar reembolso** aparece en una reserva cancelada con saldo reembolsable; completa el reembolso o lo reintenta. Si parte del dinero ya se ha devuelto, ofrece el resto.
@@ -222,9 +222,21 @@ Elegir **Cancelado** en la lista **Estado** y pulsar **Actualizar** hace exactam
 
 **Transferencia manual (efectivo, transferencia bancaria).** Cuando el reembolso se devuelve a mano, el estado indica **Pendiente de transferencia manual**. Una vez que hayas entregado el dinero, escribe, si quieres, una **Referencia del pago (opcional)** y haz clic en **Confirmar transferencia manual**. El historial de la reserva lo registra y, cuando se introduce una referencia, el cliente recibe un correo electrónico que indica que el reembolso se ha transferido con esa referencia. En un reembolso devuelto a mano, el cliente recibe el correo electrónico de MHM Rentiva «el reembolso se te transferirá manualmente» y no el correo electrónico «pedido reembolsado» de WooCommerce; cuando el correo electrónico de MHM Rentiva está desactivado o no hay dirección, se mantiene el de WooCommerce. Un reembolso devuelto a través de la pasarela de pago mantiene el correo electrónico de WooCommerce.
 
-**Requiere revisión.** Cuando una cancelación automática encuentra un pedido pagado y no se ha movido dinero, el estado indica **Requiere revisión**. **Cancelar e iniciar el reembolso** cancela e inicia el reembolso. **No corresponde ningún reembolso** cierra la revisión; debes escribir el motivo en **¿Por qué no corresponde ningún reembolso?**, y se registra en el historial. Si la reserva ya está cancelada, reembolsa primero el pedido pagado desde la pantalla del pedido de WooCommerce.
+**Requiere revisión.** Cuando una cancelación automática encuentra un pedido pagado y no se ha movido dinero, el estado indica **Requiere revisión**. **Cancelar e iniciar el reembolso** cancela e inicia el reembolso. **No corresponde ningún reembolso** cierra la revisión; debes escribir el motivo en **¿Por qué no corresponde ningún reembolso?**, y se registra en el historial. Si la reserva ya está cancelada, reembolsa primero el pedido pagado desde la pantalla del pedido de WooCommerce. En un [pedido compartido](#shared-orders), reembolsa solo la línea de esta reserva.
 
 Desde la 6.6.0, una reserva también pasa a **Requiere revisión** cuando cancelas su pedido pagado en WooCommerce (consulta [Pedidos pagados cancelados y revisión de reembolso](../02-core-configuration/payments.md#-cancelled-paid-orders-and-refund-review)). Mientras hay reservas en espera, la lista de reservas muestra un aviso permanente con el número de reservas pendientes, por ejemplo «1 reserva espera una revisión de reembolso: tiene dinero pagado que necesita tu decisión», y un enlace a la lista filtrada.
+
+### Un pedido con varias reservas o productos {#shared-orders}
+
+Un cliente puede pagar dos alquileres, o un alquiler y un producto de la tienda, en un solo pedido. Desde la 6.8.0, **cancelar una de esas reservas nunca reembolsa el pedido** ni toca las demás reservas. La reserva cancelada te espera en **Requiere revisión**:
+
+1. Abre la reserva. La caja **Reembolso** nombra cada pedido y el importe que corresponde a esta reserva, por ejemplo «Pedido n.º 123, solo la línea de esta reserva: …».
+2. Sigue el enlace a la pantalla del pedido de WooCommerce y reembolsa **la línea de esta reserva** con ese importe. No reembolses el pedido entero.
+3. Vuelve a la reserva. La caja indica ahora **Requiere revisión: el pago de esta reserva se ha reembolsado**. Escribe una nota breve y pulsa **Cerrar la revisión**. El historial de la reserva lo registra.
+
+**Reembolsa siempre una línea.** Un importe introducido sin elegir una línea no se anota en ninguna reserva, y las reservas de ese pedido pasan a revisión de reembolso. El pedido recibe una nota. Si el dinero era para una sola reserva, borra ese reembolso y vuelve a introducirlo en la línea de esa reserva con el botón de reembolso manual: no envía dinero por segunda vez.
+
+Mi cuenta, los correos y las pantallas de reserva muestran lo pagado y reembolsado de esa reserva, no del pedido entero.
 
 **Reembolso desde la pantalla del pedido de WooCommerce.** Si allí se reembolsa un pedido por completo:
 - Una reserva que no ha comenzado (Pendiente, Pendiente de pago, Confirmado) se cancela y sus fechas quedan libres; el estado del pago pasa a Reembolsado.
@@ -258,12 +270,13 @@ Las listas y los widgets de reservas muestran el número de pedido de WooCommerc
 - **Nueva reserva** registra las solicitudes por teléfono y presenciales; las reservas fuera de línea que introduces nunca se cancelan automáticamente.
 - **Actualizar** recalcula el precio solo cuando cambia un dato que afecta al precio y nunca reduce el importe cobrado.
 - Controla los anticipos y saldos en **Gestión de pagos**; usa **Procesar importe restante** o **Enviar enlace de pago**.
-- **Cancelar reserva** y **Cancelado + Actualizar** hacen lo mismo e inician el reembolso.
+- **Cancelar reserva** y **Cancelado + Actualizar** hacen lo mismo e inician el reembolso, salvo en un pedido compartido con otras reservas o productos.
 - El **Historial de la reserva** registra cada cambio de pago, de estado y de correo electrónico.
 
 ### Registro de cambios
 | Fecha | Versión | Nota |
 | :--- | :--- | :--- |
+| 27.12.2026 | 6.8.0 | Cancelar una reserva de un pedido compartido ya no reembolsa el pedido: reembolsa su línea y cierra la revisión. |
 | 23.12.2026 | 6.7.0 | Límites de días de alquiler en las reservas que introduce o cambia el personal, **Guardar fuera de las reglas de alquiler** y la línea Diferencia por día. |
 | 15.12.2026 | 6.6.2 | El aviso de un pago por un enlace de pago restante sustituido indica también que el pedido pagado sustituye al dinero y a los reembolsos registrados a mano. |
 | 15.12.2026 | 6.6.1 | Botones de pago ocultos en reservas canceladas, reembolsadas, de cliente no presentado y en la papelera; registrar el importe restante mantiene el estado de una reserva entregada o completada; **Marcar como pagado** también en reservas que esperan el pago; reembolso parcial mostrado como aviso; el dinero de un enlace de pago restante sustituido se cuenta y se reembolsa; **Importe restante pagado** en la cronología de Mi cuenta. |

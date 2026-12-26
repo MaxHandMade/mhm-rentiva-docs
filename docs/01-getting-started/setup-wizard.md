@@ -8,7 +8,7 @@ slug: /getting-started/setup-wizard
 
 ![Version](https://img.shields.io/github/v/release/MaxHandMade/mhm-rentiva?style=flat-square&label=version&color=blue) ![Docs](https://img.shields.io/badge/docs-premium_standard-0f766e?style=flat-square) ![Updated](https://img.shields.io/github/release-date/MaxHandMade/mhm-rentiva?style=flat-square&label=last%20updated&color=orange)
 
-When you activate MHM Rentiva for the first time, an interactive **Setup Wizard** guides you through the essential configuration steps. The wizard lets you complete the critical settings needed for the plugin to work seamlessly with your site — all in a matter of minutes. Each step is a numbered card; the steps are listed across the top of the screen.
+When you activate MHM Rentiva for the first time, an interactive **Setup Wizard** guides you through the essential configuration steps. The wizard lets you complete the critical settings needed for the plugin to work seamlessly with your site — all in a matter of minutes. Each step is a numbered card; the steps are listed across the top of the screen. On a narrow screen the list of steps is replaced by one line, for example "Step 2 of 5: Required Pages".
 
 ---
 ![Setup Wizard, System Check step](/img/docs/screens/setup-wizard.webp)
@@ -24,7 +24,7 @@ The Setup Wizard consists of 5 steps:
 ### 1. System Check
 The first step verifies that your server is ready to run MHM Rentiva.
 - WooCommerce status, **PHP version**, **WordPress version**, database version, PHP memory limit, `max_execution_time`, HTTPS, WP-Cron and email delivery are all checked.
-- The minimum PHP and WordPress versions shown are the ones the plugin itself requires. If a requirement is not met you get a warning before proceeding.
+- The minimum PHP and WordPress versions shown are the ones the plugin itself requires. While a check marked **Required** fails, the Continue button is locked and the screen says why.
 - You can leave the wizard at any time with **Skip wizard**.
 
 ### 2. Required Pages
@@ -54,6 +54,10 @@ A final checklist is presented showing the status of every step.
 
 :::info License
 The wizard has no licence step. If you use MHM Rentiva Pro, activate your key from the **License** page.
+:::
+
+:::tip Sample vehicles
+If your theme added sample vehicles, visitors see them but cannot rent them. See [Sample vehicles](../03-features-usage/setup-wizard.md#sample-vehicles) for how to delete them.
 :::
 
 ---
@@ -90,6 +94,7 @@ $is_completed = get_option('mhmrentiva_setup_completed'); // '1' means completed
 ### Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
+| 27.12.2026 | 6.8.0 | Continue is locked while a required check fails; step line on narrow screens; pointer to sample vehicles. |
 | 02.12.2026 | 6.5.1 | Recommended page addresses are the real ones; created pages use the wide layout. |
 | 18.11.2026 | 6.4.0 | New look with numbered steps; accent color added to the Frontend & Display step; vehicle card switches removed; steps listed as in the plugin (no licence step). |
 | 23.04.2026 | 4.27.2 | English translation added. |

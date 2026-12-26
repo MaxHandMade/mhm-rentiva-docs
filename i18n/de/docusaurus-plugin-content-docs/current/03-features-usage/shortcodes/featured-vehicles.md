@@ -77,6 +77,7 @@ Folgende Parameter stehen im Shortcode zur Verfügung:
 - **Anbieterzeile (Pro):** Unter dem Titel eines Mietfahrzeugs, das einem Anbieter gehört, zeigt die Karte das Etikett **Händler**, den Namen des Anbieters (ein Link zu seinem Profil) und die Bewertung, sofern vorhanden. Entwickler können dort mit dem Filter `mhmrentiva_vehicle_card_dealer_line` eine eigene Zeile ausgeben (siehe [Hooks und Filter](../../04-developer/core/hooks-and-filters.md)).
 - **Anordnung von Preis und Button:** Die Breite der Karte selbst bestimmt das Layout. In einer schmalen Karte (zum Beispiel hervorgehobene Fahrzeuge auf der Startseite oder eine dreispaltige Fahrzeugseite) steht der Preis über dem Button **Buchung vornehmen**; in einer breiten Karte (zum Beispiel Suchergebnisse mit Daten) stehen sie nebeneinander. Karten in derselben Reihe sehen immer gleich aus.
 - **Zahlenformat:** Kilometerstand und Hubraum richten sich nach der Sprache der Seite: Englisch „18,500 km“ und „1.6 L“, Türkisch „18.500 km“ und „1,6 L“.
+- **Spalten:** `columns` ist die höchste Zahl, die der Slider gleichzeitig zeigt. Er misst seine eigene Breite; in einem schmalen Inhaltsbereich sind weniger Karten zu sehen (jede mindestens 240 px breit).
 
 ## Hinweise für Entwickler
 
@@ -89,6 +90,7 @@ Folgende Parameter stehen im Shortcode zur Verfügung:
 ## Änderungsprotokoll
 | Datum | Version | Hinweis |
 |---|---|---|
+| 27.12.2026 | 6.8.0 | Die Zahl der Karten richtet sich nach der Breite des Sliders; `columns` ist das Maximum. |
 | 02.12.2026 | 6.5.1 | Der Tagespreis mit Daten nutzt dieselbe Berechnung wie der Gesamtpreis; Anbieterzeile (Pro). |
 | 18.11.2026 | 6.4.0 | Details der Fahrzeugkarte: Zeile für Pflichtleistungen, Anordnung von Preis/Button, Zahlenformat. |
 | 11.10.2026 | 6.2.0 | `title`, `show_book_button`, `show_availability`, `show_badges` und `price_format` entfernt: 6.2.0 liest sie nicht mehr aus. `show_booking_button` dokumentiert (ersetzt `show_book_button`). |

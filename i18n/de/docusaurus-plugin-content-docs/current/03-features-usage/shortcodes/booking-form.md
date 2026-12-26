@@ -76,6 +76,12 @@ Wenn du den Text bearbeitest, während ein Kunde die Seite bereits geöffnet hat
 - Liegt die Rückgabe vor der Abholung (oder fällt sie auf denselben Zeitpunkt), meldet das Formular „Das Rückgabedatum muss nach dem Abholdatum liegen.“ und hält **Buchung vornehmen** gesperrt, bis die Daten korrigiert sind.
 - Eine bereits verstrichene Abholzeit kann von einem Kunden weder berechnet noch gebucht werden: „Die Abholzeit ist bereits verstrichen. Bitte wähle ein späteres Datum oder eine spätere Uhrzeit.“ Ein Administrator kann eine vergangene Buchung weiterhin manuell eintragen.
 
+### Zeiten und Daten, die das Formular annimmt
+- Abhol- und Rückgabezeiten stehen in halben Stunden zur Wahl; eine auf der Fahrzeugseite gewählte Abholung um 10:30 bleibt erhalten.
+- Wird das Formular mit einem Abholdatum geöffnet, das nicht buchbar ist (vergangen, derselbe Tag bei abgeschalteter Option oder zu weit im Voraus), nennt es den Grund und beginnt mit leeren Datumsfeldern.
+- Das Rückgabedatum darf um bis zu die maximale Mietdauer hinter der Grenze für Vorausbuchungen liegen. Eine lange Miete, die innerhalb der Grenze beginnt, wird nicht gekürzt.
+- Besucher können kein [Beispielfahrzeug](../setup-wizard.md#sample-vehicles) wählen.
+
 ### Tage, die das Fahrzeug belegt
 Sobald ein Fahrzeug gewählt ist, zeigen die Kalender für Abholung und Rückgabe, was der Kalender auf der Fahrzeugseite zeigt. Tage, die eine andere Buchung belegt, und Tage, die du von Hand gesperrt hast, sind rot, durchgestrichen und nicht wählbar.
 
@@ -104,6 +110,7 @@ Leere nach dem Update einmal deinen Seitencache. Siehe [Leistung & Cache](../../
 ## Änderungsprotokoll
 | Datum | Version | Hinweis |
 |---|---|---|
+| 27.12.2026 | 6.8.0 | Halbe Stunden; nicht buchbares Abholdatum öffnet ein leeres Formular mit Grund; Rückgabe hinter der Vorausbuchungsgrenze; Beispielfahrzeuge. |
 | 15.12.2026 | 6.6.2 | Die Kalender für Abholung und Rückgabe zeigen Tage, die eine andere Buchung belegt, und von Hand gesperrte Tage. |
 | 02.12.2026 | 6.5.1 | Die Meldung zur Vereinbarung erscheint einmal unter dem Feld und erhält den Fokus. |
 | 18.11.2026 | 6.4.0 | Mietvertrag, Datumsprüfungen und Vorschläge für ähnliche Fahrzeuge dokumentiert. |

@@ -72,6 +72,9 @@ Folgende Parameter stehen im Shortcode zur Verfügung:
 - **Zahlenformat:** Kilometerstand und Hubraum richten sich nach der Sprache der Seite („18,500 km“ und „1.6 L“ auf Englisch, „18.500 km“ und „1,6 L“ auf Türkisch).
 - **Frage zu diesem Fahrzeug stellen (Pro):** Unter der Buchungsbox steht eine Zeile, die angibt, wer antwortet: der Anbieter (Name, Bewertung und „Antwortet in der Regel innerhalb von 2 Stunden“, sobald der Anbieter mindestens dreimal geantwortet hat) oder „Hast du eine Frage? Die Website-Verwaltung antwortet.“ Der Button **Frage zu diesem Fahrzeug stellen** öffnet das Frageformular unter Mein Konto > Nachrichten; ein nicht angemeldeter Besucher meldet sich zuerst an und kehrt dann zum Formular zurück. Die Zeile wird bei deinem eigenen Inserat sowie bei einem Anbieter, dem nicht geschrieben werden kann, nicht angezeigt. Siehe [Nachrichtensystem](../messages.md).
 - **Mehrere Sprachen:** Auf einer Website mit Polylang oder WPML erscheint die Verfügbarkeitsmeldung in der jeweiligen Sprache des Besuchers.
+- **Ohne Daten geöffnet:** Die Buchungskarte beginnt mit Daten, an denen das Fahrzeug frei ist.
+- **Unbekanntes Fahrzeug:** Die Adresse eines Fahrzeugs, das es nicht gibt oder das nicht veröffentlicht ist, zeigt die „Seite nicht gefunden“ deiner Website (404).
+- **Beispielfahrzeug:** Besucher sehen statt der Buchungskarte **Dies ist ein Beispielfahrzeug und kann nicht gemietet werden.** Siehe [Beispielfahrzeuge](../setup-wizard.md#sample-vehicles).
 
 ## Hinweise für Entwickler
 
@@ -84,6 +87,7 @@ Folgende Parameter stehen im Shortcode zur Verfügung:
 ## Änderungsprotokoll
 | Datum | Version | Hinweis |
 |---|---|---|
+| 27.12.2026 | 6.8.0 | Öffnet mit freien Daten; unbekanntes Fahrzeug liefert 404; Hinweis beim Beispielfahrzeug. |
 | 15.12.2026 | 6.6.2 | Die Kalender der Karte markieren Tage, die eine andere Buchung belegt, und von Hand gesperrte Tage. |
 | 02.12.2026 | 6.5.1 | Die Buchungskarte folgt den Standard-Miettagen. |
 | 01.12.2026 | 6.5.0 / Pro 6.7.0 | Galerie mit einem bis vier Fotos, Fahrzeugname im Browsertitel, „Frage zu diesem Fahrzeug stellen“ unter der Buchungsbox. |

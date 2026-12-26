@@ -77,6 +77,15 @@ Availability checking is the first and most critical step in the booking process
 | **409** | `VEHICLE_NOT_AVAILABLE` | Vehicle is already booked for the specified dates. |
 | **429** | `TOO_MANY_REQUESTS` | Rate limit exceeded. |
 
+## 📅 Date rules (since 6.8.0)
+
+`/availability` and `/availability/with-alternatives` apply the same-day and advance booking settings. A refused request answers with HTTP **400**, `"ok": false`, a `message` for the customer and one of these values in `code`:
+
+| `code` | Reason |
+|---|---|
+| `past_pickup` | The pickup time has passed. `/availability` refuses this since 6.8.0 too. |
+| `pickup_date_refused` | The pickup date is not offered: same day while that is off, or beyond the advance booking days. |
+
 ## Section Summary
 - The `availability` endpoint provides both availability and pricing information.
 - `Util::has_overlap()` detects conflicts within seconds.
@@ -85,5 +94,6 @@ Availability checking is the first and most critical step in the booking process
 ## Changelog
 | Date | Version | Note |
 |---|---|---|
+| 27.12.2026 | 6.8.0 | New refusal `pickup_date_refused`; `/availability` also refuses a pickup in the past (`past_pickup`). |
 | 23.04.2026 | 4.27.2 | English translation added. |
 | 19.03.2026 | 4.21.2 | JSON request/response schema and error codes detailed. |

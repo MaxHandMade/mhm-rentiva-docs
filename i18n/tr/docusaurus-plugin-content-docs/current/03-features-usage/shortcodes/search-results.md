@@ -91,6 +91,7 @@ v4.22.1 itibariyla lokasyon filtresi **radio buton** yerine **checkbox** kullani
 
 - **Tarih sorunları:** tarihler rezerve edilemiyorsa (dönüş teslimden önce ya da geçmişte kalmış bir teslim alma saati) sayfa bunu listenin üstündeki bildirimle söyler ("Dönüş tarihi teslim alma tarihinden sonra olmalıdır." ya da "Teslim alma zamanı geçti. Lütfen daha ileri bir tarih veya saat seçin.") ve **Tarihleri değiştir** bağlantısı sunar. "Müsait araç yok" denmez; geçmiş bir tarihte araçlar tarihsiz listelenir.
 - **Çok dilli siteler:** Polylang ya da WPML kullanan sitede filtre kenar çubuğundaki yakıt, vites ve kategori adları her ziyaretçiye kendi dilinde gösterilir. Bkz. [Yaygın sorunlar](../../06-faq/common-issues.md).
+- **Ayarlarınızın izin vermediği tarihler (6.8.0'dan itibaren):** aynı gün rezervasyon kapalıyken bugün için yapılan aramada ve **Önceden rezervasyon gün sayısı** sınırını aşan teslim tarihinde de aynı bildirim çıkar. Araçlar toplam olmadan günlük fiyatlarıyla listelenir ve bağlantıları tarih taşımaz.
 
 ## Geliştirici Notları
 
@@ -105,6 +106,7 @@ v4.22.1 itibariyla lokasyon filtresi **radio buton** yerine **checkbox** kullani
 ## Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 |---|---|---|
+| 27.12.2026 | 6.8.0 | Alınamayacak tarihlerle yapılan arama nedenini yazar ve günlük fiyat gösterir. |
 | 23.12.2026 | 6.7.0 | Seçilen sıralamada eşit araçlar sonuç sayfaları boyunca aynı sırada kalır (yeniden eskiye). |
 | 03.12.2026 | 6.5.2 | Konum filtresi illere göre gruplanır; uzun adlar satır kırar. |
 | 02.12.2026 | 6.5.1 | Tarihlerle günlük fiyat toplamla aynı hesabı kullanır; Bayi satırı (Pro). |

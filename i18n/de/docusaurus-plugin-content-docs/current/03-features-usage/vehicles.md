@@ -24,6 +24,11 @@ Die Fahrzeugliste bietet dir einen allgemeinen Überblick über deine Flotte. Da
 
 ![Fahrzeugliste mit Übersichtskarten und Kategorie-Chips](/img/docs/screens/vehicles-list.webp)
 
+## Status- und Beispiel-Kennzeichen
+
+- **Status:** Ein nicht veröffentlichtes Fahrzeug zeigt in der Liste seinen Status neben dem Namen, zum Beispiel **Entwurf**.
+- **Beispiel:** Ein Fahrzeug, das ein Theme-Paket als Beispiel angelegt hat, trägt das Kennzeichen **Beispiel**. Solange Beispiele auf der Website sind, sagt ein Hinweis über der Liste, wie viele es sind und dass Besucher sie nicht mieten können. Sein Link **Beispiele löschen** öffnet die Löschansicht: siehe [Beispielfahrzeuge](./setup-wizard.md#sample-vehicles).
+
 ---
 
 ## Fahrzeuge hinzufügen und bearbeiten
@@ -147,6 +152,7 @@ Seit v4.22.0 läuft `AssetManager::enqueue_admin_assets()` nur noch auf MHM-Rent
 ### Änderungsprotokoll
 | Datum | Version | Hinweis |
 | :--- | :--- | :--- |
+| 27.12.2026 | 6.8.0 | Status neben dem Fahrzeugnamen; Kennzeichen und Hinweis für Beispiele. |
 | 23.12.2026 | 6.7.0 / Pro 6.9.0 | Feld **Zeitraumpreise** (Pro). |
 | 14.12.2026 | 6.6.0 | Das Galerie-Feld nennt das tatsächliche Limit von 50 Bildern. |
 | 02.12.2026 | 6.5.1 | Die Kalenderansicht sortiert die Fahrzeuge nach ihrer nächsten bevorstehenden Abholung. |

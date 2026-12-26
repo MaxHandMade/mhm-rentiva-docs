@@ -25,9 +25,13 @@ Steuern kommen aus WooCommerce (**WooCommerce > Einstellungen > Steuer**).
 Hier legst du die Regeln fest, wie lange und unter welchen Bedingungen Kunden Fahrzeuge mieten können.
 
 - **Minimale / maximale Mietdauer:** Die minimale und maximale Anzahl an Tagen, für die Fahrzeuge gemietet werden können (Standard: 1 – 30 Tage). Die Regel wird im Buchungsformular, im Warenkorb und an der Kasse, bei manuellen Buchungen und beim Bearbeiten einer Buchung geprüft. Mitarbeitende können eine Ausnahme machen, siehe [Buchungen](../03-features-usage/bookings.md).
-- **Tage für Vorausbuchung:** Wie weit im Voraus (ab heute) Kunden eine Buchung vornehmen können (z. B. 365 Tage).
+- **Vorausbuchungstage:** Wie weit im Voraus (ab heute) Kunden eine Buchung vornehmen können (z. B. 365 Tage).
 - **Buchung am selben Tag erlauben:** Ist diese Option aktiviert, können Kunden eine Buchungsanfrage für den aktuellen Tag erstellen (Notfallmiete).
 - **Standard-Mietstandort (Fallback):** Ist für ein Fahrzeug oder dessen Eigentümer (Anbieter) kein bestimmter Standort festgelegt, verwendet das System diesen „Fallback“-Standort.
+
+**Vorausbuchungstage** und **Buchung am selben Tag erlauben** prüft seit 6.8.0 auch der Server, nicht nur der Kalender: im Buchungsformular, beim Preis, in den Verfügbarkeitsantworten (auch REST), in der Suche, im Warenkorb und an der Kasse. Eine Miete, die im Warenkorb gewartet hat, bis ihr Datum nicht mehr erlaubt ist, wird mit einer Meldung entfernt. Eine rechtzeitig angelegte Buchung, die ihre Daten noch belegt, kann weiterhin bezahlt werden. Transfers sind nicht betroffen.
+
+Eine Buchung, die dein Personal in der Buchungsansicht anlegt, wird **nicht** eingeschränkt. Ein Administrator, der das öffentliche Buchungsformular nutzt, wird wie jeder Besucher eingeschränkt.
 
 ---
 
@@ -38,6 +42,7 @@ Hier legst du die Regeln fest, wie lange und unter welchen Bedingungen Kunden Fa
 ### Änderungsprotokoll
 | Datum | Version | Hinweis |
 | :--- | :--- | :--- |
+| 27.12.2026 | 6.8.0 | Die Regeln zur Buchung am selben Tag und im Voraus prüft der Server auf jedem Kundenweg. |
 | 23.12.2026 | 6.7.0 | Preisfelder in den Preiskalender verschoben; die Grenzen für Miettage werden auf jedem Weg geprüft. |
 | 23.04.2026 | 4.27.2 | Englische Übersetzung hinzugefügt. |
 | 19.03.2026 | 4.21.2 | Dokumentation zur Fahrzeugverwaltung (Einstellungen) auf Grundlage eines Panel-Screenshots und einer Codeanalyse erstellt. |

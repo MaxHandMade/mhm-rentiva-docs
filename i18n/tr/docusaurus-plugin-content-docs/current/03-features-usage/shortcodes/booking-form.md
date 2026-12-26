@@ -76,6 +76,12 @@ Müşterinin sayfası açıkken (ya da sayfanın önbellekteki bir kopyası vark
 - Dönüş, teslim almadan önce ya da aynı anda ise form "Dönüş tarihi teslim alma tarihinden sonra olmalıdır." der ve tarihler düzelene kadar **Rezervasyon yap** düğmesini kilitler.
 - Geçmişte kalmış bir teslim alma saati için müşteri fiyat alamaz, rezervasyon yapamaz: "Teslim alma zamanı geçti. Lütfen daha ileri bir tarih veya saat seçin." Yönetici geriye dönük bir kaydı yine elle girebilir.
 
+### Formun kabul ettiği saat ve tarihler
+- Teslim alma ve dönüş saatleri yarım saat aralıklarla listelenir; araç sayfasında seçilen 10:30 teslim saati kaybolmaz.
+- Form, alınamayacak bir teslim tarihiyle (geçmiş, kapalıyken aynı gün ya da fazla ileri) açılırsa nedenini yazar ve tarih alanları boş başlar.
+- Dönüş tarihi, ileri rezervasyon sınırını en uzun kiralama gün sayısı kadar aşabilir. Sınırın içinde başlayan uzun bir kiralama kısaltılmaz.
+- Ziyaretçiler [örnek aracı](../setup-wizard.md#sample-vehicles) seçemez.
+
 ### Aracın tuttuğu günler
 Araç seçildikten sonra teslim alma ve dönüş takvimleri araç sayfasındaki takvimin gösterdiğini gösterir. Başka bir rezervasyonun tuttuğu günler ve elle kapattığınız günler kırmızıdır, üstü çizilidir ve seçilemez.
 
@@ -104,6 +110,7 @@ Güncellemeden sonra sayfa önbelleğinizi bir kez temizleyin. Bkz. [Performans 
 ## Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 |---|---|---|
+| 27.12.2026 | 6.8.0 | Yarım saatlik saatler; alınamayacak tarihle açılan form nedenini yazıp boş başlar; dönüş ileri sınırı aşabilir; örnek araçlar. |
 | 15.12.2026 | 6.6.2 | Teslim alma ve dönüş takvimleri başka rezervasyonun tuttuğu ve elle kapatılan günleri gösterir. |
 | 02.12.2026 | 6.5.1 | Sözleşme iletisi kutunun altında bir kez görünür ve odağı alır. |
 | 18.11.2026 | 6.4.0 | Kiralama sözleşmesi, tarih denetimleri ve benzer araç önerileri eklendi. |

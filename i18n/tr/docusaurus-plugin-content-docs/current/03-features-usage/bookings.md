@@ -99,7 +99,7 @@ Bir sezon, özel dönem ya da haftanın günü çarpanı günlük fiyatı deği�
 Düzenlemek için listeden bir rezervasyon açın. Başlık "← Rezervasyonlar · Müşteri, araç ve ödeme bilgileri" biçimindedir. Varsayılan düzen:
 
 **Sağ sütun**
-- **Rezervasyon durumu:** kısa bir özet (araç, gün sayısı, toplam), "İptal, ödenmiş tutarın iadesini başlatır ve müşteriye bildirim gönderir." notuyla **Rezervasyonu iptal et** düğmesi ve her zamanki **Güncelle** ile **Çöpe taşı** düğmeleri.
+- **Rezervasyon durumu:** kısa bir özet (araç, gün sayısı, toplam), "İptal, ödenmiş tutarın iadesini başlatır ve müşteriye bildirim gönderir." notuyla **Rezervasyonu iptal et** düğmesi ve her zamanki **Güncelle** ile **Çöpe taşı** düğmeleri. Siparişte başka rezervasyon ya da ürün de varsa iade kendiliğinden başlamaz (bkz. [aşağıda](#shared-orders)).
 - **Müşteri hesabı:** müşterinin adı, e-postası, **Müşteri profilini görüntüle** bağlantısı ve **Ülke / il** satırı (müşterinin WooCommerce fatura ülkesi ve ili). Bağlı hesap yoksa ve rezervasyonda e-posta varsa **Müşteri hesabı oluştur** düğmesi hesap açar; müşteriye parolasını belirleyeceği bir e-posta gider. Kutuda ayrıca **Kiralama sözleşmesi** satırı görünür: tarih ve metin sürümüyle **Kabul edildi**, ya da elle girdiğiniz rezervasyonda "Kabul kaydı yok (yönetici rezervasyonu)".
 - **Ödeme dekontu:** yalnızca müşteri havale dekontu yüklediyse görünür. Bkz. [Müşteri dekontu](#müşteri-dekontu).
 - **İade:** iade durumu ve iade işlemleri. Bkz. [İptal ve İade](#cancellation-and-refund).
@@ -209,11 +209,11 @@ Yükseltmeden önce oluşturulmuş bir kalan ödeme bağlantısı, vergi ya da k
 
 ## ❌ İptal ve İade {#cancellation-and-refund}
 
-**Rezervasyon durumu** kutusundaki **Rezervasyonu iptal et** düğmesi, Bekleyen ya da Onaylandı durumundaki bir rezervasyonu iptal eder. Ödenen tutarın iadesini başlatır ve müşteriye ile yöneticiye bildirim gönderir. Başlamış bir kiralama buradan iptal edilemez.
+**Rezervasyon durumu** kutusundaki **Rezervasyonu iptal et** düğmesi, Bekleyen ya da Onaylandı durumundaki bir rezervasyonu iptal eder. Ödenen tutarın iadesini başlatır ([ortak siparişte](#shared-orders) başlatmaz) ve müşteriye ile yöneticiye bildirim gönderir. Başlamış bir kiralama buradan iptal edilemez.
 
 **Durum** listesinde **İptal edildi**yi seçip **Güncelle**'ye basmak tam olarak aynı işi yapar. Formdaki diğer değişiklikler kaydedilmez ve ekran bunu söyler ("önce rezervasyonu düzenleyin, sonra iptal edin"). Para yetkisi olmayan bir kullanıcı durum listesinde **İptal edildi**yi görmez.
 
-**İptal son tarihi.** Süre, teslim almadan geriye sayılır (**Ayarlar › Rezervasyon › İptal son tarihi (saat)**). Müşteri bu tarihten sonra iptal edemez. Yöneticinin iptali süreyi atlar ve iade edilebilir bakiyenin tamamını iade eder. Ödeme yönetimi kutusunda "Bu rezervasyon iptal edilebilir." ve "İptal süresi doldu." cümleleri yalnızca açık rezervasyonlarda görünür; iptal edilmiş, tamamlanmış ve iade edilmiş rezervasyonda yalnızca son tarih satırları kalır.
+**İptal son tarihi.** Süre, teslim almadan geriye sayılır (**Ayarlar › Rezervasyon › İptal son tarihi (saat)**). Müşteri bu tarihten sonra iptal edemez. Yöneticinin iptali süreyi atlar ve iade edilebilir bakiyenin tamamını iade eder; [ortak sipariş](#shared-orders) bunun dışındadır. Ödeme yönetimi kutusunda "Bu rezervasyon iptal edilebilir." ve "İptal süresi doldu." cümleleri yalnızca açık rezervasyonlarda görünür; iptal edilmiş, tamamlanmış ve iade edilmiş rezervasyonda yalnızca son tarih satırları kalır.
 
 **İade kutusu.** İlk satır **İade durumu:** satırıdır (örneğin İade devam ediyor, Elden transfer bekleniyor, Elden transfer onaylandı, Ödeme ağ geçidi üzerinden iade edildi, İade yapılması gerekmiyordu).
 - **İadeyi işle**, iade edilebilir bakiyesi olan iptal edilmiş bir rezervasyonda görünür; iadeyi tamamlar ya da yeniden dener. Paranın bir kısmı zaten geri gittiyse kalanını sunar.
@@ -222,9 +222,22 @@ Yükseltmeden önce oluşturulmuş bir kalan ödeme bağlantısı, vergi ya da k
 
 **Elden iade (nakit, havale).** İade elle geri ödenecekse durum **Elden transfer bekleniyor** olur. Parayı teslim ettiğinizde isteğe bağlı bir **Ödeme referansı (isteğe bağlı)** yazın ve **Elden transferi onayla** düğmesine basın. Rezervasyon geçmişine yazılır; referans girildiyse müşteriye, iadesinin o referansla aktarıldığını söyleyen bir e-posta gider. Elle geri ödenen iadede müşteri WooCommerce'in "siparişiniz iade edildi" e-postasını almaz; yalnızca MHM Rentiva'nın "iade size manuel olarak aktarılacaktır" e-postası gider (MHM Rentiva e-postası kapalıysa ya da adres yoksa WooCommerce'inki kalır). Ödeme ağ geçidinin geri verdiği iadede WooCommerce e-postası değişmez.
 
-**İnceleme gerekiyor.** Otomatik iptal ödenmiş bir sipariş bulup para hareket ettirmediyse durum **İnceleme gerekiyor — ödenmiş bir sipariş bulundu, para hareket etmedi** olur. **İptal et ve iadeyi başlat** iptal eder ve iadeyi başlatır. **İade yapılmayacak** incelemeyi kapatır; **İade neden yapılmıyor?** alanına gerekçeyi yazmalısınız ve geçmişe kaydedilir. Rezervasyon zaten iptal edilmişse ödenmiş siparişi önce WooCommerce sipariş ekranından iade edin.
+**İnceleme gerekiyor.** Otomatik iptal ödenmiş bir sipariş bulup para hareket ettirmediyse durum **İnceleme gerekiyor — ödenmiş bir sipariş bulundu, para hareket etmedi** olur. **İptal et ve iadeyi başlat** iptal eder ve iadeyi başlatır. **İade yapılmayacak** incelemeyi kapatır; **İade neden yapılmıyor?** alanına gerekçeyi yazmalısınız ve geçmişe kaydedilir. Rezervasyon zaten iptal edilmişse ödenmiş siparişi önce WooCommerce sipariş ekranından iade edin. [Ortak siparişte](#shared-orders) yalnız bu rezervasyonun satırını iade edin.
 
 6.6.0'dan beri, WooCommerce'te ödenmiş bir siparişi iptal ettiğinizde de rezervasyon **İnceleme gerekiyor** durumuna düşer (bkz. [İptal Edilen Ödenmiş Siparişler ve İade İncelemesi](../02-core-configuration/payments.md#-cancelled-paid-orders-and-refund-review)). Bekleyen rezervasyonlar varken rezervasyon listesi, bekleyenlerin sayısını gösteren kalıcı bir uyarı ve onlara filtrelenmiş listeye bir bağlantı gösterir; örneğin "1 rezervasyon iade incelemesi bekliyor: kararınızı bekleyen ödenmiş para tutuyor".
+
+### Birkaç rezervasyon ya da ürün içeren sipariş {#shared-orders}
+
+Müşteri iki kiralamayı ya da bir kiralama ile bir mağaza ürününü tek siparişte ödeyebilir. 6.8.0'dan itibaren **bu rezervasyonlardan birini iptal etmek siparişi hiçbir zaman iade etmez** ve öteki rezervasyonlara dokunmaz. İptal edilen rezervasyon **İnceleme gerekiyor** durumunda sizi bekler:
+
+1. Rezervasyonu açın. **İade** kutusu her siparişi ve bu rezervasyona ait tutarı yazar, örneğin "Sipariş #123, yalnız bu rezervasyonun satırı: …".
+2. Bağlantıyla WooCommerce sipariş ekranına gidin ve **bu rezervasyonun satırını** o tutarla iade edin. Siparişin tamamını iade etmeyin.
+3. Rezervasyona dönün. Kutuda artık **İnceleme gerekiyor — bu rezervasyonun ödemesi iade edildi** yazar. Kısa bir not yazıp **İncelemeyi kapat** düğmesine basın. Rezervasyon geçmişine kaydedilir.
+
+**Her zaman bir satırı iade edin.** Satır seçmeden girilen tutar hiçbir rezervasyona yazılmaz ve o siparişin rezervasyonları iade incelemesine düşer. Siparişe bir not eklenir. Para tek bir rezervasyon içinse o iadeyi silin ve aynı rezervasyonun satırına, elle iade düğmesiyle yeniden girin: bu düğme ikinci kez para göndermez.
+
+Hesabım, e-postalar ve rezervasyon ekranları siparişin bütününü değil, o rezervasyon için ödenen ve iade edilen tutarı gösterir.
+
 **WooCommerce sipariş ekranından iade.** Bir sipariş orada tamamen iade edilirse:
 - Başlamamış bir rezervasyon (Bekleyen, Bekleyen ödeme, Onaylandı) iptal edilir ve tarihleri serbest kalır; ödeme durumu İade edilen olur.
 - Tamamlanmış bir kiralama **İade edilen** olarak kalır.
@@ -257,12 +270,13 @@ Rezervasyon listeleri ve widget'lar, WooCommerce entegrasyonu etkinse WooCommerc
 - **Yeni Ekle** telefonla ve yüz yüze gelen talepleri işler; elle girdiğiniz çevrim dışı rezervasyonlar kendiliğinden iptal edilmez.
 - **Güncelle** fiyatı yalnızca bir fiyat girdisi değişirse yeniden hesaplar ve tahsil edilen tutarı asla düşürmez.
 - Kapora ve bakiyeleri **Ödeme yönetimi** kutusunda izleyin; **Kalan tutarı işle** ya da **Ödeme bağlantısı gönder** düğmesini kullanın.
-- **Rezervasyonu iptal et** ile **İptal edildi + Güncelle** aynı işi yapar ve iadeyi başlatır.
+- **Rezervasyonu iptal et** ile **İptal edildi + Güncelle** aynı işi yapar ve iadeyi başlatır; başka rezervasyon ya da ürünle ortak siparişte iade başlamaz.
 - **Rezervasyon geçmişi** her ödeme, durum ve e-posta değişikliğini kaydeder.
 
 ### Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
+| 27.12.2026 | 6.8.0 | Ortak siparişte bir rezervasyonu iptal etmek artık siparişi iade etmiyor: satırını iade edip incelemeyi kapatın. |
 | 23.12.2026 | 6.7.0 | Personelin girdiği ya da değiştirdiği rezervasyonlarda kiralama günü sınırları, **Kiralama kuralları dışında kaydet** ve Gün farkı satırı. |
 | 15.12.2026 | 6.6.2 | Değiştirilen kalan ödeme bağlantısından gelen ödemenin uyarısı, elle kaydedilen para ve iadenin ödenmiş siparişle değiştiğini de söyler. |
 | 15.12.2026 | 6.6.1 | Ödeme düğmeleri iptal edilmiş, iade edilmiş, gelmedi ve çöpteki rezervasyonda gizlenir; kalan tutarı işlemek teslim edilmiş ya da tamamlanmış rezervasyonun durumunu değiştirmez; **Ödeme alındı olarak işaretle** ödeme bekleyen rezervasyonda da görünür; kısmi iade uyarı olarak gösterilir; değiştirilen kalan ödeme bağlantısından gelen para sayılır ve iade edilir; Hesabım zaman çizelgesinde **Kalan ödendi**. |

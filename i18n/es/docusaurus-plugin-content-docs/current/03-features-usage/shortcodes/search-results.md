@@ -91,6 +91,7 @@ A partir de la versión 4.22.1, el filtro de ubicación usa **casillas de verifi
 
 - **Problemas con las fechas:** si las fechas no se pueden reservar (devolución anterior a la recogida, o una hora de recogida que ya ha pasado), la página lo indica en un aviso encima de la lista ("La fecha de devolución debe ser posterior a la fecha de recogida." o "La hora de recogida ya ha pasado. Elige una fecha u hora posterior.") con un enlace **Cambiar fechas**. No indica "no hay vehículos disponibles"; en el caso de una fecha pasada, los vehículos se muestran sin fechas.
 - **Varios idiomas:** en un sitio con Polylang o WPML, la barra lateral de filtros muestra los nombres de combustible, transmisión y categoría en el idioma de cada visitante. Consulta [Problemas frecuentes](../../06-faq/common-issues.md).
+- **Fechas que tus ajustes no permiten (desde la 6.8.0):** el mismo aviso aparece en una búsqueda para hoy si las reservas del mismo día están desactivadas, y en una recogida más allá de la **Antelación máxima de reserva (días)**. Los vehículos muestran su precio diario, sin total, y sus enlaces no llevan fechas.
 
 ## Notas para desarrolladores
 
@@ -105,6 +106,7 @@ A partir de la versión 4.22.1, el filtro de ubicación usa **casillas de verifi
 ## Registro de cambios
 | Fecha | Versión | Nota |
 |---|---|---|
+| 27.12.2026 | 6.8.0 | Las búsquedas con fechas no admitidas dicen el motivo y muestran precios diarios. |
 | 23.12.2026 | 6.7.0 | Los vehículos iguales en el orden elegido conservan un mismo orden (primero los más recientes) en todas las páginas de resultados. |
 | 03.12.2026 | 6.5.2 | Filtro de ubicación agrupado por ciudad; los nombres largos se ajustan. |
 | 02.12.2026 | 6.5.1 | El precio por día con fechas usa el mismo cálculo que el total; línea del vendedor (Pro). |

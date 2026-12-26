@@ -77,6 +77,7 @@ The following parameters are available inside the shortcode:
 - **Dealer line (Pro):** under the title of a rental vehicle that belongs to a vendor, the card shows a **Dealer** tag, the vendor's name (a link to the vendor's profile) and the rating when there is one. Developers can print their own line there with the `mhmrentiva_vehicle_card_dealer_line` filter (see [Hooks and Filters](../../04-developer/core/hooks-and-filters.md)).
 - **Price and button layout:** the card's own width decides the layout. In a narrow card (for example featured vehicles on the home page, or a three-column vehicles page) the price sits above the **Make Booking** button; in a wide card (for example dated search results) they sit side by side. Cards in the same row always look the same.
 - **Number format:** mileage and engine size follow the page language: English "18,500 km" and "1.6 L", Turkish "18.500 km" and "1,6 L".
+- **Columns:** `columns` is the most the slider shows at once. It measures its own width, so a narrow content area shows fewer cards (each at least 240 px wide).
 
 ## Developer Notes
 
@@ -89,6 +90,7 @@ The following parameters are available inside the shortcode:
 ## Changelog
 | Date | Version | Note |
 |---|---|---|
+| 27.12.2026 | 6.8.0 | The number of cards follows the width of the slider; `columns` is the maximum. |
 | 02.12.2026 | 6.5.1 | Daily price with dates uses the same calculation as the total; Dealer line (Pro). |
 | 18.11.2026 | 6.4.0 | Vehicle card details: required service line, price/button layout, number format. |
 | 11.10.2026 | 6.2.0 | `title`, `show_book_button`, `show_availability`, `show_badges` and `price_format` removed: 6.2.0 no longer reads them. `show_booking_button` documented (replaces `show_book_button`). |

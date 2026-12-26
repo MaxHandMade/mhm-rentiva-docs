@@ -72,6 +72,9 @@ Aşağıdaki parametreler kısa kod içerisinde kullanılabilir:
 - **Sayı biçimi:** kilometre ve motor hacmi sayfanın diline göre yazılır (İngilizce "18,500 km" ve "1.6 L", Türkçe "18.500 km" ve "1,6 L").
 - **Bu araç hakkında soru sor (Pro):** rezervasyon kutusunun altında bir satır kimin yanıtladığını söyler: bayi (ad, puan ve bayi en az üç kez yanıt verdikten sonra "Genelde 2 saat içinde yanıtlar") ya da "Sorunuz mu var? Site yönetimi yanıtlar." **Bu araç hakkında soru sor** düğmesi soru formunu Hesabım > Mesajlar'da açar; giriş yapmamış ziyaretçi önce giriş yapar ve forma döner. Satır, kendi ilanınızda ve yazılamayan bir bayide görünmez. Bkz. [Mesajlaşma Sistemi](../messages.md).
 - **Çok dilli siteler:** Polylang ya da WPML kullanan sitede müsaitlik mesajı her ziyaretçiye kendi dilinde gösterilir.
+- **Tarih seçmeden açılış:** rezervasyon kartı, aracın boş olduğu tarihlerle başlar.
+- **Olmayan araç:** var olmayan ya da yayında olmayan bir aracın adresi sitenizin "sayfa bulunamadı" (404) sayfasını gösterir.
+- **Örnek araç:** ziyaretçi rezervasyon kartının yerinde **Bu örnek araçtır, kiralanamaz.** yazısını görür. Bkz. [Örnek araçlar](../setup-wizard.md#sample-vehicles).
 
 ## Geliştirici Notları
 
@@ -84,6 +87,7 @@ Aşağıdaki parametreler kısa kod içerisinde kullanılabilir:
 ## Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 |---|---|---|
+| 27.12.2026 | 6.8.0 | Boş tarihlerle açılır; olmayan araç 404 verir; örnek araç uyarısı. |
 | 15.12.2026 | 6.6.2 | Kartın takvimleri başka rezervasyonun tuttuğu ve elle kapatılan günleri işaretler. |
 | 02.12.2026 | 6.5.1 | Rezervasyon kartı Varsayılan kiralama günlerini izler. |
 | 01.12.2026 | 6.5.0 / Pro 6.7.0 | Bir ila dört fotoğraflı galeri, tarayıcı başlığında aracın adı, rezervasyon kutusunun altında "Bu araç hakkında soru sor". |

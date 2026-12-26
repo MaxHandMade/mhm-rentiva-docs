@@ -76,6 +76,12 @@ Si editas el texto mientras un cliente ya tiene la página abierta (o una copia 
 - Si la devolución es anterior (o igual) a la recogida, el formulario indica "La fecha de devolución debe ser posterior a la fecha de recogida." y mantiene bloqueado **Realizar reserva** hasta que se corrijan las fechas.
 - Un cliente no puede obtener precio ni reservar con una hora de recogida que ya ha pasado: "La hora de recogida ya ha pasado. Elige una fecha u hora posterior." Un administrador sigue pudiendo introducir manualmente una reserva pasada.
 
+### Horas y fechas que admite el formulario
+- Las horas de recogida y devolución se ofrecen de media en media hora; una recogida a las 10:30 elegida en la página del vehículo se conserva.
+- Si el formulario se abre con una fecha de recogida que no se puede reservar (pasada, el mismo día cuando está desactivado o demasiado lejana), dice el motivo y empieza con las fechas vacías.
+- La fecha de devolución puede superar el límite de antelación hasta en el máximo de días de alquiler. Un alquiler largo que empieza dentro del límite no se acorta.
+- Los visitantes no pueden elegir un [vehículo de ejemplo](../setup-wizard.md#sample-vehicles).
+
 ### Días que retiene el vehículo
 Una vez elegido el vehículo, los calendarios de recogida y devolución muestran lo mismo que el calendario de la página del vehículo. Los días retenidos por otra reserva y los días que cerraste a mano aparecen en rojo, tachados y no se pueden seleccionar.
 
@@ -104,6 +110,7 @@ Vacía la caché de página una vez después de actualizar. Consulta [Rendimient
 ## Registro de cambios
 | Fecha | Versión | Nota |
 |---|---|---|
+| 27.12.2026 | 6.8.0 | Medias horas; una fecha no admitida abre el formulario vacío con el motivo; devolución más allá del límite de antelación; vehículos de ejemplo. |
 | 15.12.2026 | 6.6.2 | Los calendarios de recogida y devolución muestran los días retenidos por otra reserva y los cerrados a mano. |
 | 02.12.2026 | 6.5.1 | El mensaje del contrato aparece una vez bajo el cuadro y recibe el foco. |
 | 18.11.2026 | 6.4.0 | Se documentan el contrato de alquiler, las comprobaciones de fechas y las sugerencias de vehículos similares. |

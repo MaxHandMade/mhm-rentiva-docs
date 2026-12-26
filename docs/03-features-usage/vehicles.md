@@ -24,6 +24,11 @@ The vehicle list provides a general overview of your fleet. Four cards sit above
 
 ![Vehicles list with summary cards and category chips](/img/docs/screens/vehicles-list.webp)
 
+## State and Sample labels
+
+- **State:** a vehicle that is not published shows its state beside its name in the list, for example **Draft** or **Pending**.
+- **Sample:** a vehicle added by a theme package as an example carries a **Sample** label. While samples are on the site, a notice above the list says how many there are and that visitors cannot rent them. Its link, **Delete the samples**, opens the delete screen: see [Sample vehicles](./setup-wizard.md#sample-vehicles).
+
 ---
 
 ## Adding and Editing Vehicles
@@ -147,6 +152,7 @@ As of v4.22.0, `AssetManager::enqueue_admin_assets()` runs only on MHM Rentiva a
 ### Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
+| 27.12.2026 | 6.8.0 | State shown beside the vehicle name; Sample label and notice. |
 | 23.12.2026 | 6.7.0 / Pro 6.9.0 | **Period prices** box (Pro). |
 | 02.12.2026 | 6.5.1 | Calendar view lists vehicles by their nearest upcoming pickup. |
 | 14.12.2026 | 6.6.0 | Gallery box states the real limit of 50 images. |

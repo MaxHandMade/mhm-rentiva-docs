@@ -178,11 +178,15 @@ Desde la 6.6.0 puedes mostrar al cliente el importe que acepta pagar por adelant
 
 Cuando cancelas un pedido pagado en WooCommerce, la reserva se cancela con él y, si el pedido aún contiene dinero que se puede reembolsar, la reserva pasa a **revisión de reembolso**. Desde la 6.6.0.
 
-- Recibes un correo electrónico, el pedido recibe una nota y el historial de la reserva lo registra. La revisión es la misma que se describe en **Requiere revisión** en [Reservas](../03-features-usage/bookings.md#cancellation-and-refund): reembolsa el pedido o cierra la revisión con **No corresponde ningún reembolso** y un motivo.
+- Recibes un correo electrónico, el pedido recibe una nota y el historial de la reserva lo registra. La revisión es la misma que se describe en **Requiere revisión** en [Reservas](../03-features-usage/bookings.md#cancellation-and-refund): reembolsa el pedido (en un pedido compartido, solo la línea de esta reserva) o cierra la revisión con **No corresponde ningún reembolso** y un motivo.
 - Una revisión que ya cerraste con «No corresponde ningún reembolso» no se reabre; en su lugar, el pedido recibe una nota y el registro una línea.
 - Si el pedido se reabre mientras la revisión está abierta, la revisión sigue abierta.
 - **Comprobación cada hora.** Una vez por hora, el plugin busca pedidos cancelados que aún contienen dinero pagado, incluidos los pedidos cancelados antes de esta versión. Nunca cambia el estado de una reserva. Tras actualizar a la 6.6.0, las primeras comprobaciones también recorren los pedidos cancelados más antiguos, por lo que puedes recibir un correo de revisión por cada uno.
 - **Aviso.** Mientras hay reservas en espera, la lista de reservas y el escritorio muestran un aviso permanente, por ejemplo «1 reserva espera una revisión de reembolso: tiene dinero pagado que necesita tu decisión», con un enlace a la lista filtrada.
+
+### Un pedido con varias reservas o productos
+
+Desde la 6.8.0, cancelar una reserva de un pedido así **nunca reembolsa el pedido**. La reserva espera en **Requiere revisión** y su caja **Reembolso** indica el importe que le corresponde. En la pantalla del pedido de WooCommerce, reembolsa solo **esa línea**. Un importe sin línea no se anota en ninguna reserva y manda a revisión las reservas del pedido. Después escribe una nota breve en la reserva y pulsa **Cerrar la revisión**. Los pasos están en [Reservas](../03-features-usage/bookings.md#shared-orders).
 
 ---
 
@@ -250,6 +254,7 @@ Todos los plugins compatibles con WooCommerce funcionan con MHM Rentiva. Los má
 ### Registro de cambios
 | Fecha | Versión | Nota |
 | :--- | :--- | :--- |
+| 27.12.2026 | 6.8.0 | Varias reservas o productos en un pedido: cancelar una nunca reembolsa el pedido; reembolsa la línea de la reserva. |
 | 23.12.2026 | 6.7.0 | Cambios de precio en un carrito abierto, límites de días de alquiler en el pago, repetir un pago rechazado, anticipos tardíos y pedidos fallidos o en espera. |
 | 14.12.2026 | 6.6.0 | Aviso de pago anticipado, revisión de reembolso de pedidos pagados cancelados, comprobación cada hora y aviso, plazo de pago contado desde la hora de la reserva, método de pago real y pantalla de pedido de WooCommerce más limpia. |
 | 03.12.2026 | 6.5.2 | Hora límite de pago en la tarjeta de transferencia y en el correo de la reserva; límite de tamaño del comprobante. |

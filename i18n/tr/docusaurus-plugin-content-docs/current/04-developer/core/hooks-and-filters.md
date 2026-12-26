@@ -84,6 +84,14 @@ do_action( 'mhmrentiva_handover_delivered', int $booking_id, string $type, array
 
 `$row` teslimin kendisidir: `method`, `at`, `to`, `delivered_to_renter`, `test_mode`, `mail_ok` ve `handed_by`.
 
+### `mhmrentiva_setup_finished`
+
+Kurulum sihirbazında **Kurulumu tamamla** düğmesinden sonra, tarayıcı panoya gönderilmeden önce çalışır. 6.8.0'dan itibaren. Parametresi yoktur.
+
+### `mhmrentiva_setup_skipped`
+
+**Sihirbazı atla** seçildikten sonra, tarayıcı panoya gönderilmeden önce çalışır. 6.8.0'dan itibaren. Parametresi yoktur.
+
 ---
 
 ## 🎚️ Süzgeçler (Filters)
@@ -187,6 +195,35 @@ Belge türleri `rental_agreement`, `agreement_addendum`, `handover_pickup` ve `h
 | `mhmrentiva_prepayment_notice_text` | `string $text` (düz metin, tutar doldurulmuş), `array $context`: `surface` (`'checkout'` ya da `'order_pay'`), `amount`, `currency` ve order-pay'de `order_id`. 6.6.0'dan beri. | Ön ödeme bildirimi metni oluşturulurken. |
 | `mhmrentiva_transfer_payment_methods` | `string[] $methods`, WooCommerce ağ geçidi kimlikleri, varsayılan `array( 'bacs' )`. 6.6.0'dan beri. | **Banka havalesi ödeme süresi (dakika)** değerini hangi ödeme yöntemlerinin alacağına karar verilirken. |
 
+### Kurulum sihirbazı
+
+| Süzgeç | Değer ve parametreler | Ne zaman çalışır |
+| :--- | :--- | :--- |
+| `mhmrentiva_setup_steps` | `array $steps` (anahtar adım kimliği), `int $api_version` (`SetupSteps::API_VERSION`, 1). 6.8.0'dan itibaren. | Kurulum sihirbazının adımları okunurken. Bir tema, eklentinin adımlarının yerine kendininkileri koyabilir. |
+
+Her adım `label`, `render` (çağrılabilir), `is_complete` (çağrılabilir), `capability` ve isteğe bağlı `save` (adım formunun `admin_post_*` işleyicisi) ile `enqueue` (yalnız adım açıkken dosya yükler) alanlarını taşır. Kimlik, `sanitize_key()` sonucunda değişmeyen ve sayı olmayan bir metin olmalıdır. Etiketi, yetkisi, çağrılabilir `render` ya da `is_complete` alanı eksik adım atlanır. Geçerli adım kalmazsa eklentinin kendi adımları kullanılır.
+
+---
+
+## 🚙 Örnek araçlar (tema paketleri için) {#sample-vehicles-api}
+
+6.8.0'dan itibaren. Sınıflar `MHMRentiva\Admin\Vehicle\Samples` ad alanındadır.
+
+**`SampleVehicles::create( array $record, array $image_ids )`** yayında bir örnek araç oluşturur; kimliğini ya da `WP_Error` döndürür. `$record` anahtarları: `token` (çalıştırma kimliği), `key` ve `title` (ikisi zorunlu), `content`, `excerpt`, `category`, `brand`, `model`, `year`, `price`, `seats`, `transmission`, `fuel`, `features`, `featured`. İlk görsel kapak, kalanları galeridir.
+
+- Aynı `key` ile ikinci çağrı var olan aracı döndürür ve **verdiğiniz fotoğrafları almaz**. Fotoğraf yüklemeden önce aracın var olup olmadığına bakın.
+- Araç `SampleVehicles::META` (`_mhmrentiva_sample`) meta anahtarıyla işaretlenir. Araçları başka yolla işaretlemeyin.
+- `SampleVehicles::is_sample( $vehicle_id )` ve `SampleVehicles::count()` sitede ne olduğunu söyler.
+
+**`SampleGate::refuses( $vehicle_id )`**, araç örnek olduğu için geçerli kullanıcı onu kiralayamıyorsa doğru döner. Yalnız `manage_options` yetkisi olanlar kiralayabilir. **`SampleGate::message()`** ziyaretçiye gösterilen cümleyi döndürür. Kendi kodunuzun ziyaretçiye kiralama yaptırdığı her yerde bunu sorun.
+
+**REST** (yöneticiler, `manage_options`):
+
+| Yöntem ve yol | Ne yapar |
+| :--- | :--- |
+| `GET /wp-json/mhm-rentiva/v1/sample-vehicles` | `groups` (`deletable`, `changed`, `booked`), `count` ve `own` (sizin eklediğiniz araçlar) döndürür. |
+| `DELETE /wp-json/mhm-rentiva/v1/sample-vehicles` | Dokunulmamış örnekleri ve `also` dizisinde kimliği verilen değiştirilmiş örnekleri siler. İstek başına en çok 5; `remaining` 0'dan büyükse yeniden çağırın. Ayrıca `deleted`, `kept`, `failed`, `kept_media` ve yeni listeyi döndürür. |
+
 ---
 
 ## 📐 Bilinmesi Gereken Değişiklikler
@@ -205,6 +242,7 @@ Belge türleri `rental_agreement`, `agreement_addendum`, `handover_pickup` ve `h
 ### Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
+| 27.12.2026 | 6.8.0 | Kurulum sihirbazı süzgeci ve eylemleri; örnek araç sınıfları ve REST yolu. |
 | 23.12.2026 | 6.7.0 | Yeni süzgeçler: `mhmrentiva_pricing_rule_for_date` ve `mhmrentiva_min_rental_days`. |
 | 14.12.2026 | 6.6.0 | Yeni eylemler `mhmrentiva_legal_doc_sealed`, `mhmrentiva_agreement_frozen`, `mhmrentiva_handover_sealed` ve `mhmrentiva_handover_delivered`; yeni süzgeçler `mhmrentiva_business_identity`, `mhmrentiva_country_profiles`, `mhmrentiva_legal_doc_render`, `mhmrentiva_legal_doc_type_labels`, `mhmrentiva_legal_doc_export_payload`, `mhmrentiva_handover_validate`, `mhmrentiva_handover_notice`, `mhmrentiva_legal_lock_allows_delete`, `mhmrentiva_prepayment_notice_text` ve `mhmrentiva_transfer_payment_methods`. |
 | 03.12.2026 | 6.5.2 / Pro 6.7.2 | Yeni süzgeçler `mhmrentiva_booking_vehicle_move_refusal`, `mhmrentiva_receipt_max_bytes` ve `mhmrentiva_pro_unpaid_processing_methods`. |

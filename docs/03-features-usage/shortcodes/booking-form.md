@@ -76,6 +76,12 @@ If you edit the text while a customer already has the page open (or a cached cop
 - If the return is before (or the same as) the pickup, the form says "Return date must be after pickup date." and keeps **Make Booking** locked until the dates are fixed.
 - A pickup time that has already passed cannot be priced or booked by a customer: "The pickup time has already passed. Please choose a later date or time." An administrator can still enter a past booking manually.
 
+### Times and dates the form accepts
+- Pickup and return times are listed in half hours, so a 10:30 pickup chosen on the vehicle page is kept.
+- If the form is opened with a pickup date that cannot be booked (past, same day while that is off, or too far ahead), it says why and starts with empty dates.
+- The return date may be later than the advance booking limit, by up to the maximum rental days. A long rental that starts inside the limit is not shortened.
+- Visitors cannot choose a [sample vehicle](../setup-wizard.md#sample-vehicles).
+
 ### Days the vehicle holds
 Once a vehicle is chosen, the pickup and return calendars show what the vehicle page's calendar shows. Days held by another booking and days you closed by hand are red, struck through and cannot be selected.
 
@@ -104,6 +110,7 @@ Clear your page cache once after updating. See [Performance & Cache](../../06-fa
 ## Changelog
 | Date | Version | Note |
 |---|---|---|
+| 27.12.2026 | 6.8.0 | Half-hour times; refused pickup date opens an empty form with the reason; return date past the advance limit; sample vehicles. |
 | 15.12.2026 | 6.6.2 | The pickup and return calendars show days held by another booking and days closed by hand. |
 | 02.12.2026 | 6.5.1 | The agreement message is shown once under the box and takes the focus. |
 | 18.11.2026 | 6.4.0 | Rental agreement, date checks and similar-vehicle suggestions documented. |
