@@ -232,7 +232,10 @@ A customer can pay for two rentals, or a rental and a shop product, in one order
 
 1. Open the booking. The **Refund** box names each order and the amount that belongs to this booking, for example "Order #123, only the line of this booking: …".
 2. Follow that link to the WooCommerce order screen and refund **the line of this booking**, with that amount. Do not refund the whole order.
-3. Go back to the booking. The box now reads **Needs review — the payment of this booking was refunded**. Write a short note and press **Close the review**. The booking history records it.
+3. Go back to the booking. What the box reads now depends on who sent the money:
+   - The payment method sent it back: **Needs review — the payment of this booking was refunded**. Nothing is left to pay.
+   - WooCommerce only recorded it (the manual refund button, a bank transfer): **Needs review — the refund is recorded; check that the money was sent**. Check that the amount has reached the customer; if it has not, transfer it by hand. Do not record the refund again.
+4. Write a short note and press **Close the review**. The booking history records it.
 
 **Always refund a line.** An amount entered without choosing a line is written to no booking, and the bookings of that order are put up for refund review. The order gets a note. If the money was meant for one booking, delete that refund and enter it again on the line of that booking with the manual refund button: it sends no money a second time.
 

@@ -232,7 +232,10 @@ Ein Kunde kann zwei Mieten oder eine Miete und ein Shop-Produkt in einer Bestell
 
 1. Öffne die Buchung. Die Box **Erstattung** nennt jede Bestellung und den Betrag dieser Buchung, zum Beispiel „Bestellung #123, nur die Position dieser Buchung: …“.
 2. Folge dem Link zur WooCommerce-Bestellansicht und erstatte **die Position dieser Buchung** mit diesem Betrag. Erstatte nicht die ganze Bestellung.
-3. Gehe zurück zur Buchung. In der Box steht jetzt **Prüfung erforderlich – die Zahlung dieser Buchung wurde erstattet**. Schreibe eine kurze Notiz und klicke auf **Prüfung abschließen**. Der Buchungsverlauf hält das fest.
+3. Gehe zurück zur Buchung. Was in der Box steht, hängt davon ab, wer das Geld gesendet hat:
+   - Die Zahlungsmethode hat es zurückgesendet: **Prüfung erforderlich – die Zahlung dieser Buchung wurde erstattet**. Es ist nichts mehr zu zahlen.
+   - WooCommerce hat die Erstattung nur erfasst (Schaltfläche für manuelle Erstattung, Banküberweisung): **Prüfung erforderlich – die Erstattung ist erfasst; prüfe, ob das Geld gesendet wurde**. Prüfe, ob der Betrag beim Kunden angekommen ist; falls nicht, überweise ihn von Hand. Erfasse die Erstattung nicht noch einmal.
+4. Schreibe eine kurze Notiz und klicke auf **Prüfung abschließen**. Der Buchungsverlauf hält das fest.
 
 **Erstatte immer eine Position.** Ein Betrag, den du ohne Auswahl einer Position eingibst, wird bei keiner Buchung erfasst, und die Buchungen dieser Bestellung kommen zur Erstattungsprüfung. Die Bestellung bekommt eine Notiz. War das Geld für eine bestimmte Buchung, lösche diese Erstattung und gib sie mit dem Button für die manuelle Erstattung auf der Position dieser Buchung neu ein: Er sendet kein zweites Mal Geld.
 

@@ -232,7 +232,10 @@ Un cliente puede pagar dos alquileres, o un alquiler y un producto de la tienda,
 
 1. Abre la reserva. La caja **Reembolso** nombra cada pedido y el importe que corresponde a esta reserva, por ejemplo «Pedido n.º 123, solo la línea de esta reserva: …».
 2. Sigue el enlace a la pantalla del pedido de WooCommerce y reembolsa **la línea de esta reserva** con ese importe. No reembolses el pedido entero.
-3. Vuelve a la reserva. La caja indica ahora **Requiere revisión: el pago de esta reserva se ha reembolsado**. Escribe una nota breve y pulsa **Cerrar la revisión**. El historial de la reserva lo registra.
+3. Vuelve a la reserva. Lo que indica la caja depende de quién envió el dinero:
+   - Lo devolvió el método de pago: **Requiere revisión: el pago de esta reserva se ha reembolsado**. No queda nada por pagar.
+   - WooCommerce solo registró el reembolso (botón de reembolso manual, transferencia bancaria): **Requiere revisión: el reembolso está registrado; comprueba que el dinero se haya enviado**. Comprueba que el importe haya llegado al cliente; si no ha llegado, transfiérelo manualmente. No registres el reembolso otra vez.
+4. Escribe una nota breve y pulsa **Cerrar la revisión**. El historial de la reserva lo registra.
 
 **Reembolsa siempre una línea.** Un importe introducido sin elegir una línea no se anota en ninguna reserva, y las reservas de ese pedido pasan a revisión de reembolso. El pedido recibe una nota. Si el dinero era para una sola reserva, borra ese reembolso y vuelve a introducirlo en la línea de esa reserva con el botón de reembolso manual: no envía dinero por segunda vez.
 

@@ -232,7 +232,10 @@ Müşteri iki kiralamayı ya da bir kiralama ile bir mağaza ürününü tek sip
 
 1. Rezervasyonu açın. **İade** kutusu her siparişi ve bu rezervasyona ait tutarı yazar, örneğin "Sipariş #123, yalnız bu rezervasyonun satırı: …".
 2. Bağlantıyla WooCommerce sipariş ekranına gidin ve **bu rezervasyonun satırını** o tutarla iade edin. Siparişin tamamını iade etmeyin.
-3. Rezervasyona dönün. Kutuda artık **İnceleme gerekiyor — bu rezervasyonun ödemesi iade edildi** yazar. Kısa bir not yazıp **İncelemeyi kapat** düğmesine basın. Rezervasyon geçmişine kaydedilir.
+3. Rezervasyona dönün. Kutuda ne yazdığı, parayı kimin gönderdiğine bağlıdır:
+   - Parayı ödeme yöntemi geri gönderdiyse: **İnceleme gerekiyor — bu rezervasyonun ödemesi iade edildi**. Ödenecek bir şey kalmamıştır.
+   - WooCommerce iadeyi yalnız kaydettiyse (elle iade düğmesi, banka havalesi): **İnceleme gerekiyor — iade kaydedildi; paranın gönderildiğini denetleyin**. Tutarın müşteriye ulaştığını denetleyin; ulaşmadıysa elle aktarın. İadeyi yeniden kaydetmeyin.
+4. Kısa bir not yazıp **İncelemeyi kapat** düğmesine basın. Rezervasyon geçmişine kaydedilir.
 
 **Her zaman bir satırı iade edin.** Satır seçmeden girilen tutar hiçbir rezervasyona yazılmaz ve o siparişin rezervasyonları iade incelemesine düşer. Siparişe bir not eklenir. Para tek bir rezervasyon içinse o iadeyi silin ve aynı rezervasyonun satırına, elle iade düğmesiyle yeniden girin: bu düğme ikinci kez para göndermez.
 
