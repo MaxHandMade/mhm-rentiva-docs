@@ -4,10 +4,51 @@
         <title>MHM Rentiva Documentation Blog</title>
         <link>https://MaxHandMade.github.io/mhm-rentiva-docs/blog</link>
         <description>MHM Rentiva Documentation Blog</description>
-        <lastBuildDate>Thu, 24 Dec 2026 12:00:00 GMT</lastBuildDate>
+        <lastBuildDate>Sun, 27 Dec 2026 12:00:00 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>en</language>
+        <item>
+            <title><![CDATA[MHM Rentiva 6.8.0 — Refunds that stay with their booking, date rules on the server and sample vehicles]]></title>
+            <link>https://MaxHandMade.github.io/mhm-rentiva-docs/blog/rentiva-v6.8.0-release</link>
+            <guid>https://MaxHandMade.github.io/mhm-rentiva-docs/blog/rentiva-v6.8.0-release</guid>
+            <pubDate>Sun, 27 Dec 2026 12:00:00 GMT</pubDate>
+            <description><![CDATA[6.8.0 fixes what happens when you cancel one of several bookings paid in the same order Pro 6.9.0 works with this release.]]></description>
+            <content:encoded><![CDATA[<p>6.8.0 fixes what happens when you cancel one of several bookings paid in the same order: the other bookings and their money are no longer touched. The same-day and advance booking rules are now checked by the server, the booking form offers half hours, and a theme package can add sample vehicles that visitors see but cannot rent. <strong>No database step runs</strong> when you update from 6.7.x. <strong>Using MHM Rentiva Pro?</strong> Nothing to do: Pro 6.9.0 works with this release.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="cancelling-one-booking-of-an-order">Cancelling one booking of an order<a href="https://maxhandmade.github.io/mhm-rentiva-docs/blog/rentiva-v6.8.0-release#cancelling-one-booking-of-an-order" class="hash-link" aria-label="Direct link to Cancelling one booking of an order" title="Direct link to Cancelling one booking of an order" translate="no">​</a></h2>
+<ul>
+<li class="">The order is <strong>never refunded by the cancellation</strong> when it also holds other bookings or products. The cancelled booking waits in <strong>Needs review</strong>.</li>
+<li class="">The <strong>Refund</strong> box names the amount of this booking. Refund <strong>its line</strong> on the WooCommerce order screen, write a short note and press <strong>Close the review</strong>.</li>
+<li class="">An amount entered without a line is written to no booking and puts the order's bookings up for review.</li>
+<li class="">My Account, e-mails and booking screens show what was paid and refunded for each booking.</li>
+</ul>
+<p>See <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/docs/features-usage/bookings#shared-orders">Bookings</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="dates-and-times">Dates and times<a href="https://maxhandmade.github.io/mhm-rentiva-docs/blog/rentiva-v6.8.0-release#dates-and-times" class="hash-link" aria-label="Direct link to Dates and times" title="Direct link to Dates and times" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Same-day and advance booking rules</strong> now apply to the form, the price, the availability answers, the search and a rental waiting in the cart. Bookings your staff enter are not limited.</li>
+<li class=""><strong>The booking form lists half hours</strong>, so a 10:30 pickup is no longer lost.</li>
+<li class="">A vehicle page opened without dates starts on free dates, and a form or search with dates that cannot be booked says why.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="sample-vehicles-and-the-setup-wizard">Sample vehicles and the setup wizard<a href="https://maxhandmade.github.io/mhm-rentiva-docs/blog/rentiva-v6.8.0-release#sample-vehicles-and-the-setup-wizard" class="hash-link" aria-label="Direct link to Sample vehicles and the setup wizard" title="Direct link to Sample vehicles and the setup wizard" translate="no">​</a></h2>
+<ul>
+<li class="">A theme package can add <strong>sample vehicles</strong>. Visitors see them but cannot rent them. <strong>Delete the samples</strong> removes the ones you have not touched.</li>
+<li class="">The setup wizard waits on its first step until every check marked <strong>Required</strong> passes. You can still skip it.</li>
+</ul>
+<p>See <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/docs/features-usage/setup-wizard#sample-vehicles">Setup Wizard</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="good-to-know-before-you-update">Good to know before you update<a href="https://maxhandmade.github.io/mhm-rentiva-docs/blog/rentiva-v6.8.0-release#good-to-know-before-you-update" class="hash-link" aria-label="Direct link to Good to know before you update" title="Direct link to Good to know before you update" translate="no">​</a></h2>
+<ul>
+<li class="">If you closed the same day or set a short advance booking limit, visitors can no longer get around it, and a rental waiting in a cart can be removed.</li>
+<li class="">A vehicle address that does not exist or is not published now answers "page not found".</li>
+<li class="">The vehicle list shows a vehicle's state (for example Draft) beside its name.</li>
+</ul>
+<hr>
+<p><strong>Where to get it.</strong> MHM Rentiva is on <a href="https://wordpress.org/plugins/mhm-rentiva/" target="_blank" rel="noopener noreferrer" class="">WordPress.org</a> and on GitHub as <a href="https://github.com/MaxHandMade/mhm-rentiva/releases/tag/v6.8.0" target="_blank" rel="noopener noreferrer" class=""><code>v6.8.0</code></a>. WordPress offers it as an ordinary update. The previous update is in the <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/blog/rentiva-v6.7.1-release">6.7.1 release notes</a>; the full list of changes is in the plugin's changelog.</p>]]></content:encoded>
+            <category>release</category>
+            <category>rentiva</category>
+            <category>bookings</category>
+            <category>payments</category>
+            <category>vehicles</category>
+        </item>
         <item>
             <title><![CDATA[MHM Rentiva 6.7.1 — ready for WooCommerce 11.4, and vehicle lists that sort as chosen]]></title>
             <link>https://MaxHandMade.github.io/mhm-rentiva-docs/blog/rentiva-v6.7.1-release</link>
@@ -854,83 +895,6 @@
             <category>transfer</category>
             <category>payments</category>
             <category>elementor</category>
-            <category>security</category>
-        </item>
-        <item>
-            <title><![CDATA[MHM Rentiva 6.3.0 — A site-wide rental deposit, safe editor previews, e-mail settings that apply, and a booking form the server checks]]></title>
-            <link>https://MaxHandMade.github.io/mhm-rentiva-docs/blog/rentiva-v6.3.0-release</link>
-            <guid>https://MaxHandMade.github.io/mhm-rentiva-docs/blog/rentiva-v6.3.0-release</guid>
-            <pubDate>Sat, 24 Oct 2026 06:00:00 GMT</pubDate>
-            <description><![CDATA[6.3.0 gathers the work since 6.2.1. Rentals get a site-wide deposit setting, a vehicle set to transfer only can no longer be rented, and MHM Rentiva widgets show safe previews in the Elementor and block editors. E-mail settings that were saved but ignored now apply, and the booking form checks on the server what it used to take from the browser. No database step runs on update. 6.3.1 followed the same day with a fix for Elementor sites — see the end of this post. It is published on WordPress.org, so WordPress offers it to you as an ordinary update. Using MHM Rentiva Pro? Update Pro to 6.4.0 right after.]]></description>
-            <content:encoded><![CDATA[<p>6.3.0 gathers the work since 6.2.1. Rentals get a site-wide deposit setting, a vehicle set to transfer only can no longer be rented, and MHM Rentiva widgets show safe previews in the Elementor and block editors. E-mail settings that were saved but ignored now apply, and the booking form checks on the server what it used to take from the browser. No database step runs on update. 6.3.1 followed the same day with a fix for Elementor sites — see the end of this post. It is published on WordPress.org, so WordPress offers it to you as an ordinary update. <strong>Using MHM Rentiva Pro?</strong> Update Pro to 6.4.0 right after.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="a-site-wide-rental-deposit">A site-wide rental deposit<a href="https://maxhandmade.github.io/mhm-rentiva-docs/blog/rentiva-v6.3.0-release#a-site-wide-rental-deposit" class="hash-link" aria-label="Direct link to A site-wide rental deposit" title="Direct link to A site-wide rental deposit" translate="no">​</a></h2>
-<p><strong>Settings &gt; Payment</strong> has two new fields: <strong>Rental Payment Type</strong> (full payment or percentage deposit, default percentage) and <strong>Deposit Rate (%)</strong> (1–100, default 10). The defaults keep today's behaviour. The Payment tab is now always shown; it used to appear only without WooCommerce. Every price screen reads the same rate.</p>
-<ul>
-<li class=""><strong>A vehicle's own deposit rate still wins</strong> over the site-wide setting.</li>
-<li class=""><strong>An empty deposit field now follows the site-wide setting.</strong> It no longer means a fixed 10%, and the booking form no longer charges in full because of it.</li>
-<li class="">The vehicle field accepts 1–100 (it was capped at 50), and the edit screen names the site-wide value it falls back to.</li>
-</ul>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="transfer-only-vehicles-can-no-longer-be-rented">Transfer-only vehicles can no longer be rented<a href="https://maxhandmade.github.io/mhm-rentiva-docs/blog/rentiva-v6.3.0-release#transfer-only-vehicles-can-no-longer-be-rented" class="hash-link" aria-label="Direct link to Transfer-only vehicles can no longer be rented" title="Direct link to Transfer-only vehicles can no longer be rented" translate="no">​</a></h2>
-<p>A vehicle whose service type is "transfer only" no longer appears in the vehicle grid and list, search results, featured vehicles, the booking form, alternatives, the calendar's vehicle switcher or the manual booking list, and its page has no booking button. The server refuses a rental booking, quote or payment for it. Transfer bookings for that vehicle are not affected, and a vehicle with no service type stays rentable.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="safe-previews-in-elementor-and-the-block-editor">Safe previews in Elementor and the block editor<a href="https://maxhandmade.github.io/mhm-rentiva-docs/blog/rentiva-v6.3.0-release#safe-previews-in-elementor-and-the-block-editor" class="hash-link" aria-label="Direct link to Safe previews in Elementor and the block editor" title="Direct link to Safe previews in Elementor and the block editor" translate="no">​</a></h2>
-<ul>
-<li class=""><strong>MHM Rentiva widgets render inside a preview frame.</strong> Account widgets (My bookings, Favourites, Payment history, Vehicle comparison, User dashboard) always show sample rows with a "Preview: sample data" note — never your own account data. Vehicle details and the rating form show a sample vehicle when the page has none, and a clear note when the vehicle ID is wrong. Catalog widgets show your real public data. Forms in the editor are inert.</li>
-<li class=""><strong>One "MHM Rentiva" category.</strong> All MHM Rentiva blocks sit in a "MHM Rentiva" category in the block inserter, and the Elementor widget category is renamed "MHM Rentiva"; saved pages are not affected. The "MHM " prefix was removed from widget and block names.</li>
-<li class=""><strong>Elementor's "Parity Controls" section is now "Additional Settings"</strong>, with translatable labels and options. Saved widget settings are unchanged.</li>
-<li class=""><strong>Block settings panels are translated.</strong> If a WordPress.org language pack is installed, its newer translations win, and strings the pack does not have yet come from the plugin's own translations instead of showing in English.</li>
-</ul>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="e-mail-settings-that-were-ignored-now-apply">E-mail settings that were ignored now apply<a href="https://maxhandmade.github.io/mhm-rentiva-docs/blog/rentiva-v6.3.0-release#e-mail-settings-that-were-ignored-now-apply" class="hash-link" aria-label="Direct link to E-mail settings that were ignored now apply" title="Direct link to E-mail settings that were ignored now apply" translate="no">​</a></h2>
-<ul>
-<li class=""><strong>A template is sent only while its "Enabled" box is ticked.</strong> A template that was never saved counts as enabled, as the screen shows it. Previews and test sends ignore the box. The global booking and welcome e-mail switches now match the templates they name; before, they matched none.</li>
-<li class=""><strong>One cancellation e-mail.</strong> When a booking is cancelled, the customer gets the "Booking Cancelled" template (or the automatic-cancellation template when that one applies) instead of the generic status e-mail plus a second cancellation e-mail. If that template is disabled, nothing is sent. It now follows "Enable Outgoing Emails" and test mode like every other e-mail. The admin copy and admin alerts still go out, in test mode to the test address.</li>
-<li class=""><strong>The "Admin Email" fields are used.</strong> Booking alerts go to the address under Booking Notifications, refund alerts to the one under Refund Emails. An empty or invalid field still falls back to the site admin e-mail. Admin alerts that were sent directly now also respect test mode.</li>
-<li class=""><strong>Customer e-mails use the site language</strong>, even when the admin who triggers them uses another profile language.</li>
-<li class="">The "Booking Cancelled" e-mail's enabled box, subject and body are now saved, and the e-mail preview lists every template by its translated name and fills it with sample data.</li>
-<li class="">Booking e-mails show one booking number in the subject and the body (the order number when there is one), and the cancellation e-mail's account button opens the booking.</li>
-</ul>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="bookings-the-server-checks">Bookings the server checks<a href="https://maxhandmade.github.io/mhm-rentiva-docs/blog/rentiva-v6.3.0-release#bookings-the-server-checks" class="hash-link" aria-label="Direct link to Bookings the server checks" title="Direct link to Bookings the server checks" translate="no">​</a></h2>
-<ul>
-<li class=""><strong>The booking form checks on the server</strong> what the browser sends for the return time, required add-ons and the payment type. The return time is set to the pickup time on the server, so the priced period is the one blocked. Required add-ons are enforced and shown checked and locked. Only "deposit" or "full" is accepted as the payment type.</li>
-<li class=""><strong>Saving a booking in the admin uses the booking form's calculation.</strong> It no longer drops add-ons from the total, charges a fixed 20% deposit, ignores the weekend rate, or re-prices transfer bookings at the vehicle's daily rate.</li>
-<li class=""><strong>Editing a booking in the admin checks availability.</strong> Moving a booking onto taken dates, or re-confirming a cancelled booking whose dates were sold, is refused with a notice. A moved booking frees its old dates and holds its new ones.</li>
-<li class="">When the chosen vehicle is not free, the booking form shows the notice and suggested alternatives, and the booking button stays disabled until an available vehicle or dates are chosen.</li>
-</ul>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="what-to-check-after-updating">What to check after updating<a href="https://maxhandmade.github.io/mhm-rentiva-docs/blog/rentiva-v6.3.0-release#what-to-check-after-updating" class="hash-link" aria-label="Direct link to What to check after updating" title="Direct link to What to check after updating" translate="no">​</a></h2>
-<ul>
-<li class=""><strong>Vehicle deposit fields:</strong> a vehicle with an empty field now follows the site-wide rate under Settings &gt; Payment; one with its own rate keeps it.</li>
-<li class=""><strong>E-mail templates:</strong> a template whose "Enabled" box is unticked is no longer sent. Look over the boxes on the e-mail settings screen.</li>
-<li class=""><strong>"Admin Email" fields</strong> under Booking Notifications and Refund Emails: they are now used, so make sure they hold the right address.</li>
-<li class=""><strong>Drop-off location in the search form:</strong> it is hidden by default now; it only mirrored the pick-up location and nothing used it. Add <code>show_dropoff_location="true"</code> to the shortcode, block or Elementor widget to show it.</li>
-<li class=""><strong>Transfer-only vehicles</strong> disappear from rental listings and the booking form.</li>
-</ul>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="smaller-things-you-will-notice">Smaller things you will notice<a href="https://maxhandmade.github.io/mhm-rentiva-docs/blog/rentiva-v6.3.0-release#smaller-things-you-will-notice" class="hash-link" aria-label="Direct link to Smaller things you will notice" title="Direct link to Smaller things you will notice" translate="no">​</a></h2>
-<ul>
-<li class=""><strong>The customer's booking page matches the booking.</strong> Pending, cancelled and completed bookings get their own heading; the deposit shows as paid only after the payment arrives; "Pay Remaining Amount" waits for the deposit; pickup instructions appear only for confirmed bookings. The booking number is the same in the list, the dashboard and the detail, and it can be searched.</li>
-<li class=""><strong>Cart and order:</strong> each booking shows as the vehicle's name plus "rental" with the vehicle's image, each add-on is listed once with its price, transfers have no return-date row, and order dates use the site's date format. Booking form prices follow the store's currency position and thousand separator.</li>
-<li class=""><strong>Vehicle pages:</strong> the rating summary shows a bar for every star value (1 and 2 stars were missing); "Similar vehicles" is hidden when empty and no longer lists the vehicle itself; visitors no longer see raw <code>[rentiva_login_form]</code> text under reviews, and Register appears only when the site allows registration.</li>
-<li class=""><strong>Vehicle comparison</strong> shows default rows until you choose your own, and your first selection is saved. "Reset to defaults" on the Display tab restores the default fields instead of hiding them.</li>
-<li class=""><strong>Availability calendar:</strong> picking the same day for pickup and return opens the booking form with the pickup date filled instead of an error. Two calendars on one page no longer drive each other, and the vehicle dropdown works again.</li>
-<li class=""><strong>Settings that now stick:</strong> the default rental location on the Vehicle tab is saved, search uses its minimum rental days, the contact form uses the support e-mail from the General tab, and the e-mail header image field is visible.</li>
-<li class=""><strong>Translations:</strong> the Turkish translation was reviewed end to end, Turkish sites write percentages as "%20", and admin screens no longer show recently added strings in English when a WordPress.org language pack is installed.</li>
-</ul>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="security">Security<a href="https://maxhandmade.github.io/mhm-rentiva-docs/blog/rentiva-v6.3.0-release#security" class="hash-link" aria-label="Direct link to Security" title="Direct link to Security" translate="no">​</a></h2>
-<p>Besides the booking form checks above: a vehicle title with an apostrophe no longer breaks the calendar's "Choose another vehicle" button, vehicle data in the availability calendar and the booking edit screen is always handled as text, and the lazy loader no longer loads remote content or scripts from <code>data-lazy</code> attributes.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="for-developers">For developers<a href="https://maxhandmade.github.io/mhm-rentiva-docs/blog/rentiva-v6.3.0-release#for-developers" class="hash-link" aria-label="Direct link to For developers" title="Direct link to For developers" translate="no">​</a></h2>
-<p>New filters: <code>mhmrentiva_cart_item_name</code>, <code>mhmrentiva_email_template_labels</code>, <code>mhmrentiva_email_preview_context</code>, <code>mhmrentiva_parity_labels</code>, <code>mhmrentiva_translation_dirs</code>, <code>mhmrentiva_render_context</code> and <code>mhmrentiva_settings_programmatic_keys</code>. Add-ons can rely on <code>DepositCalculator::resolve_rate()</code>, <code>VehicleDataHelper::get_service_type()</code> / <code>allows_service()</code> / <code>service_meta_query()</code>, <code>RenderContext</code>, <code>BlockRegistry::register_block()</code> and <code>CurrencyHelper::format_percentage()</code> from 6.3.0. <code>Util::has_overlap_locked()</code> takes an optional booking to exclude. The <code>content</code> and <code>script</code> types of the <code>data-lazy</code> loader were removed, as was the unused <code>mhmrentiva_booking_validation</code> hook-up.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="631-follow-up">6.3.1 follow-up<a href="https://maxhandmade.github.io/mhm-rentiva-docs/blog/rentiva-v6.3.0-release#631-follow-up" class="hash-link" aria-label="Direct link to 6.3.1 follow-up" title="Direct link to 6.3.1 follow-up" translate="no">​</a></h2>
-<p>6.3.1 followed on the same day with two fixes:</p>
-<ul>
-<li class=""><strong>Elementor-built pages are found.</strong> A MHM Rentiva widget, or a <code>[rentiva_*]</code> shortcode inside an Elementor widget, lives in Elementor's data rather than the page content, so MHM Rentiva's page finder missed it: "Book now" buttons and other links fell back to the home page, and Shortcode Pages listed the page as missing. A page with the shortcode or block in its content still wins. On Elementor sites whose vehicle-details page is now found, vehicle pages move under that page, with a 301 redirect from <code>/vehicle/...</code>, as on block and shortcode sites.</li>
-<li class=""><strong>Translation tokens in notices</strong> now use a format WordPress.org's translation tool can check, and the Turkish catalogue uses the plural formula translate.wordpress.org uses.</li>
-</ul>
-<hr>
-<p><strong>Where to get it.</strong> MHM Rentiva is on <a href="https://wordpress.org/plugins/mhm-rentiva/" target="_blank" rel="noopener noreferrer" class="">WordPress.org</a> and on GitHub as <a href="https://github.com/MaxHandMade/mhm-rentiva/releases/tag/v6.3.0" target="_blank" rel="noopener noreferrer" class=""><code>v6.3.0</code></a>; both carry the same files. WordPress.org holds new versions for a few hours before sites are offered the update. <strong>Using MHM Rentiva Pro?</strong> Update MHM Rentiva first, then <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/blog/rentiva-pro-v6.4.0-release">Pro to 6.4.0</a>. The full changelog in both languages ships with the plugin.</p>]]></content:encoded>
-            <category>release</category>
-            <category>rentiva</category>
-            <category>payments</category>
-            <category>elementor</category>
-            <category>blocks</category>
-            <category>email</category>
             <category>security</category>
         </item>
     </channel>
