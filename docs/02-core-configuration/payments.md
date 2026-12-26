@@ -178,11 +178,15 @@ Since 6.6.0, you can show the customer the amount they agree to prepay before th
 
 When you cancel a paid order in WooCommerce, the booking is cancelled with it, and if the order still holds money that can be refunded, the booking is put up for **refund review**. Since 6.6.0.
 
-- You receive one e-mail, the order gets a note, and the booking history records it. The review is the same one described under **Needs review** on [Bookings](../03-features-usage/bookings.md#cancellation-and-refund): refund the order, or close the review with **No refund is due** and a reason.
+- You receive one e-mail, the order gets a note, and the booking history records it. The review is the same one described under **Needs review** on [Bookings](../03-features-usage/bookings.md#cancellation-and-refund): refund the order (in a shared order, only the line of this booking), or close the review with **No refund is due** and a reason.
 - A review you already closed with "No refund is due" is not reopened; the order gets a note and the log gets a line instead.
 - If the order is reopened while the review is open, the review stays open.
 - **Hourly check.** Once an hour the plugin looks for cancelled orders that still hold paid money, including orders cancelled before this version. It never changes a booking's status. After updating to 6.6.0, the first checks also go through older cancelled orders, so you may receive one review e-mail for each of them.
 - **Notice.** While bookings wait, the booking list and the dashboard show a lasting notice, for example "1 booking is waiting for a refund review: it holds paid money that needs your decision", with a link to the filtered list.
+
+### One order with several bookings or products
+
+Since 6.8.0, cancelling one booking of such an order **never refunds the order**. The booking waits in **Needs review**, and its **Refund** box names the amount that belongs to it. On the WooCommerce order screen, refund **that line** only. An amount entered without a line is written to no booking and puts the order's bookings up for review. Then write a short note in the booking and press **Close the review**. The steps are on [Bookings](../03-features-usage/bookings.md#shared-orders).
 
 ---
 
@@ -250,6 +254,7 @@ All WooCommerce-compatible plugins work with MHM Rentiva. The most commonly used
 ### Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
+| 27.12.2026 | 6.8.0 | Several bookings or products in one order: cancelling one never refunds the order; refund the line of the booking. |
 | 23.12.2026 | 6.7.0 | Price changes in an open cart, rental day limits at checkout, retrying a declined payment, late deposits, and failed or on-hold orders. |
 | 14.12.2026 | 6.6.0 | Prepayment notice, refund review of cancelled paid orders, hourly check and notice, payment deadline counted from the booking time, real payment method and cleaner WooCommerce order screen. |
 | 03.12.2026 | 6.5.2 | Time to pay by on the bank transfer card and in the booking e-mail; receipt size limit. |

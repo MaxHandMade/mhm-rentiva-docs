@@ -84,6 +84,14 @@ do_action( 'mhmrentiva_handover_delivered', int $booking_id, string $type, array
 
 `$row` is the delivery: `method`, `at`, `to`, `delivered_to_renter`, `test_mode`, `mail_ok` and `handed_by`.
 
+### `mhmrentiva_setup_finished`
+
+Fires after **Complete Setup** in the setup wizard, before the browser is sent to the dashboard. Since 6.8.0. No arguments.
+
+### `mhmrentiva_setup_skipped`
+
+Fires after **Skip wizard**, before the browser is sent to the dashboard. Since 6.8.0. No arguments.
+
 ---
 
 ## 🎚️ Filters
@@ -187,6 +195,35 @@ Document types are `rental_agreement`, `agreement_addendum`, `handover_pickup` a
 | `mhmrentiva_prepayment_notice_text` | `string $text` (plain text, the amount filled in), `array $context`: `surface` (`'checkout'` or `'order_pay'`), `amount`, `currency` and, on order-pay, `order_id`. Since 6.6.0. | When the prepayment notice text is built. |
 | `mhmrentiva_transfer_payment_methods` | `string[] $methods`, WooCommerce gateway IDs, default `array( 'bacs' )`. Since 6.6.0. | When the payment methods that get the **Bank transfer payment window (minutes)** are decided. |
 
+### Setup wizard
+
+| Filter | Value and arguments | When it runs |
+| :--- | :--- | :--- |
+| `mhmrentiva_setup_steps` | `array $steps`, keyed by step id, `int $api_version` (`SetupSteps::API_VERSION`, 1). Since 6.8.0. | When the steps of the setup wizard are read. A theme can put its own steps in place of the plugin's. |
+
+Each step holds `label`, `render` (callable), `is_complete` (callable), `capability`, and optionally `save` (the `admin_post_*` handler of the step's form) and `enqueue` (assets, only while the step is open). The id must be what `sanitize_key()` leaves and not a number. A step without a label, capability, callable `render` or callable `is_complete` is left out. If nothing valid remains, the plugin's own steps are used.
+
+---
+
+## 🚙 Sample vehicles (for theme packages) {#sample-vehicles-api}
+
+Since 6.8.0. The classes are in `MHMRentiva\Admin\Vehicle\Samples`.
+
+**`SampleVehicles::create( array $record, array $image_ids )`** makes one published sample vehicle and returns its ID or a `WP_Error`. `$record` keys: `token` (ID of the run), `key` and `title` (both required), `content`, `excerpt`, `category`, `brand`, `model`, `year`, `price`, `seats`, `transmission`, `fuel`, `features`, `featured`. The first image is the cover, the rest the gallery.
+
+- A second call with the same `key` returns the existing vehicle and **does not take the pictures you pass**. Check that the vehicle exists before you upload pictures.
+- The vehicle is marked with the meta key in `SampleVehicles::META` (`_mhmrentiva_sample`). Do not mark vehicles any other way.
+- `SampleVehicles::is_sample( $vehicle_id )` and `SampleVehicles::count()` answer what is on the site.
+
+**`SampleGate::refuses( $vehicle_id )`** is true when the current user may not rent the vehicle because it is a sample. Only users with `manage_options` may. **`SampleGate::message()`** returns the sentence shown to visitors. Ask it wherever your own code lets a visitor rent.
+
+**REST** (administrators, `manage_options`):
+
+| Method and route | What it does |
+| :--- | :--- |
+| `GET /wp-json/mhm-rentiva/v1/sample-vehicles` | Returns `groups` (`deletable`, `changed`, `booked`), `count` and `own` (vehicles you added). |
+| `DELETE /wp-json/mhm-rentiva/v1/sample-vehicles` | Deletes untouched samples, plus the changed ones listed in `also` (array of IDs). At most 5 per request; call again while `remaining` is above 0. Also returns `deleted`, `kept`, `failed`, `kept_media` and the new list. |
+
 ---
 
 ## 📐 Changes to Know About
@@ -205,6 +242,7 @@ Document types are `rental_agreement`, `agreement_addendum`, `handover_pickup` a
 ### Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
+| 27.12.2026 | 6.8.0 | Setup wizard filter and actions; sample vehicle classes and REST route. |
 | 23.12.2026 | 6.7.0 | New filters `mhmrentiva_pricing_rule_for_date` and `mhmrentiva_min_rental_days`. |
 | 14.12.2026 | 6.6.0 | New actions `mhmrentiva_legal_doc_sealed`, `mhmrentiva_agreement_frozen`, `mhmrentiva_handover_sealed` and `mhmrentiva_handover_delivered`; new filters `mhmrentiva_business_identity`, `mhmrentiva_country_profiles`, `mhmrentiva_legal_doc_render`, `mhmrentiva_legal_doc_type_labels`, `mhmrentiva_legal_doc_export_payload`, `mhmrentiva_handover_validate`, `mhmrentiva_handover_notice`, `mhmrentiva_legal_lock_allows_delete`, `mhmrentiva_prepayment_notice_text` and `mhmrentiva_transfer_payment_methods`. |
 | 03.12.2026 | 6.5.2 / Pro 6.7.2 | New filters `mhmrentiva_booking_vehicle_move_refusal`, `mhmrentiva_receipt_max_bytes` and `mhmrentiva_pro_unpaid_processing_methods`. |

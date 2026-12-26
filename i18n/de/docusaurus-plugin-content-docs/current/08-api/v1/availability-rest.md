@@ -77,6 +77,15 @@ Die Verfügbarkeitsprüfung ist der erste und wichtigste Schritt im Buchungsproz
 | **409** | `VEHICLE_NOT_AVAILABLE` | Das Fahrzeug ist für die angegebenen Daten bereits gebucht. |
 | **429** | `TOO_MANY_REQUESTS` | Rate-Limit überschritten. |
 
+## 📅 Datumsregeln (seit 6.8.0)
+
+`/availability` und `/availability/with-alternatives` wenden die Einstellungen für Buchungen am selben Tag und im Voraus an. Eine abgelehnte Anfrage wird mit HTTP **400**, `"ok": false`, einer `message` für den Kunden und einem dieser Werte in `code` beantwortet:
+
+| `code` | Grund |
+|---|---|
+| `past_pickup` | Die Abholzeit ist vergangen. Auch `/availability` lehnt das seit 6.8.0 ab. |
+| `pickup_date_refused` | Das Abholdatum wird nicht angeboten: derselbe Tag bei abgeschalteter Option oder jenseits der Vorausbuchungstage. |
+
 ## Zusammenfassung des Abschnitts
 - Der Endpunkt `availability` liefert sowohl Verfügbarkeits- als auch Preisinformationen.
 - `Util::has_overlap()` erkennt Konflikte innerhalb von Sekunden.
@@ -85,5 +94,6 @@ Die Verfügbarkeitsprüfung ist der erste und wichtigste Schritt im Buchungsproz
 ## Änderungsprotokoll
 | Datum | Version | Hinweis |
 |---|---|---|
+| 27.12.2026 | 6.8.0 | Neue Ablehnung `pickup_date_refused`; `/availability` lehnt auch eine Abholung in der Vergangenheit ab (`past_pickup`). |
 | 23.04.2026 | 4.27.2 | Englische Übersetzung hinzugefügt. |
 | 19.03.2026 | 4.21.2 | JSON-Anfrage-/Antwortschema und Fehlercodes detailliert beschrieben. |

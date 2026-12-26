@@ -99,7 +99,7 @@ The price panel shows a **Day difference** line when a season, a special period 
 Open a booking from the list to edit it. The header reads "← Bookings · Customer, vehicle and payment details". The default layout is:
 
 **Right column**
-- **Booking Status:** a short summary (vehicle, days, total), the **Cancel Booking** button with the note "Cancelling starts the refund of the amount paid and sends the customer a notification.", and the usual **Update** and **Move to Trash** buttons.
+- **Booking Status:** a short summary (vehicle, days, total), the **Cancel Booking** button with the note "Cancelling starts the refund of the amount paid and sends the customer a notification.", and the usual **Update** and **Move to Trash** buttons. For an order that also holds other bookings or products, no refund starts by itself (see [below](#shared-orders)).
 - **Customer Account:** the customer's name, email, a **View customer profile** link and a **Country / state** line (the customer's WooCommerce billing country and state). If no account is linked and the booking has an email, **Create Customer Account** creates one and the customer receives an email to set their password. The box also shows the **Rental agreement** line: **Accepted** with the date and version of the text, or "No acceptance (admin booking)" for a booking you entered by hand.
 - **Payment Receipt:** shown only when the customer has uploaded a bank transfer receipt. See [Customer receipt](#customer-receipt).
 - **Refund:** the refund state and refund actions. See [Cancellation and Refund](#cancellation-and-refund).
@@ -209,11 +209,11 @@ The **Payment Management** box ends with the **Booking History**.
 
 ## ❌ Cancellation and Refund {#cancellation-and-refund}
 
-**Cancel Booking** in the **Booking Status** box cancels a Pending or Confirmed booking. It starts the refund of what was paid and sends a notification to the customer and to the administrator. A rental that has started cannot be cancelled here.
+**Cancel Booking** in the **Booking Status** box cancels a Pending or Confirmed booking. It starts the refund of what was paid (except in a [shared order](#shared-orders)) and sends a notification to the customer and to the administrator. A rental that has started cannot be cancelled here.
 
 Choosing **Cancelled** in the **Status** list and pressing **Update** does exactly the same. Other changes made in the form at the same time are not saved, and the screen says so ("edit the booking first, then cancel"). A user without money rights does not see **Cancelled** in the status list.
 
-**Cancellation deadline.** The deadline counts back from pickup (**Settings › Booking › Cancellation Deadline (Hours)**). A customer cannot cancel after it. The administrator's cancellation ignores the deadline and refunds the whole refundable balance. In the Payment Management box the sentences "This booking can be cancelled." and "Cancellation period expired." appear only on open bookings; cancelled, completed and refunded ones keep only the deadline lines.
+**Cancellation deadline.** The deadline counts back from pickup (**Settings › Booking › Cancellation Deadline (Hours)**). A customer cannot cancel after it. The administrator's cancellation ignores the deadline and refunds the whole refundable balance, except in a [shared order](#shared-orders). In the Payment Management box the sentences "This booking can be cancelled." and "Cancellation period expired." appear only on open bookings; cancelled, completed and refunded ones keep only the deadline lines.
 
 **Refund box.** Its first line is **Refund status:** (for example Refund in progress, Awaiting hand transfer, Hand transfer confirmed, Refunded through the payment gateway, No refund was due).
 - **Process Refund** appears for a cancelled booking with a refundable balance; it completes the refund or retries it. If part of the money already went back, it offers the rest.
@@ -222,9 +222,24 @@ Choosing **Cancelled** in the **Status** list and pressing **Update** does exact
 
 **Hand transfer (cash, bank transfer).** When the refund is paid back by hand, the status reads **Awaiting hand transfer**. Once you have handed the money over, type an optional **Payment reference (optional)** and click **Confirm hand transfer**. The booking history records it and, when a reference is entered, the customer receives an email saying the refund has been transferred with that reference. For a refund paid back by hand, the customer receives MHM Rentiva's "refund will be transferred to you manually" email and not WooCommerce's "order refunded" email; when MHM Rentiva's email is off or there is no address, WooCommerce's stays. A refund returned through the payment gateway keeps WooCommerce's email.
 
-**Needs review.** When an automatic cancellation finds a paid order and no money moved, the status reads **Needs review**. **Cancel and start the refund** cancels and starts the refund. **No refund is due** closes the review; you must write the reason in **Why is no refund due?**, and it is recorded in the history. If the booking is already cancelled, refund the paid order from the WooCommerce order screen first.
+**Needs review.** When an automatic cancellation finds a paid order and no money moved, the status reads **Needs review**. **Cancel and start the refund** cancels and starts the refund. **No refund is due** closes the review; you must write the reason in **Why is no refund due?**, and it is recorded in the history. If the booking is already cancelled, refund the paid order from the WooCommerce order screen first. In a [shared order](#shared-orders), refund only the line of this booking.
 
 Since 6.6.0, a booking also lands in **Needs review** when you cancel its paid order in WooCommerce (see [Cancelled Paid Orders and Refund Review](../02-core-configuration/payments.md#-cancelled-paid-orders-and-refund-review)). While bookings wait, the booking list shows a lasting notice with the number waiting, for example "1 booking is waiting for a refund review: it holds paid money that needs your decision", and a link to the list filtered to them.
+
+### One order with several bookings or products {#shared-orders}
+
+A customer can pay for two rentals, or a rental and a shop product, in one order. Since 6.8.0, **cancelling one of those bookings never refunds the order** and does not touch the other bookings. The cancelled booking waits in **Needs review** for you:
+
+1. Open the booking. The **Refund** box names each order and the amount that belongs to this booking, for example "Order #123, only the line of this booking: …".
+2. Follow that link to the WooCommerce order screen and refund **the line of this booking**, with that amount. Do not refund the whole order.
+3. Go back to the booking. What the box reads now depends on who sent the money:
+   - The payment method sent it back: **Needs review — the payment of this booking was refunded**. Nothing is left to pay.
+   - WooCommerce only recorded it (the manual refund button, a bank transfer): **Needs review — the refund is recorded; check that the money was sent**. Check that the amount has reached the customer; if it has not, transfer it by hand. Do not record the refund again.
+4. Write a short note and press **Close the review**. The booking history records it.
+
+**Always refund a line.** An amount entered without choosing a line is written to no booking, and the bookings of that order are put up for refund review. The order gets a note. If the money was meant for one booking, delete that refund and enter it again on the line of that booking with the manual refund button: it sends no money a second time.
+
+My Account, the e-mails and the booking screens show what was paid and refunded for that booking, not for the whole order.
 
 **Refund from the WooCommerce order screen.** If an order is refunded in full there:
 - A booking that has not started (Pending, Pending Payment, Confirmed) is cancelled and its dates are freed; the payment status becomes Refunded.
@@ -258,12 +273,13 @@ Booking lists and widgets show the WooCommerce order number when the WooCommerce
 - **New Booking** enters phone and walk-in requests; offline bookings you enter are never auto-cancelled.
 - **Update** re-prices only when a price input changes and never lowers the amount collected.
 - Track deposits and balances in **Payment Management**; use **Process Remaining Amount** or **Send Payment Link**.
-- **Cancel Booking** and **Cancelled + Update** do the same thing and start the refund.
+- **Cancel Booking** and **Cancelled + Update** do the same thing and start the refund, except in an order shared with other bookings or products.
 - The **Booking History** records every payment, status and email change.
 
 ### Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
+| 27.12.2026 | 6.8.0 | Cancelling one booking of a shared order no longer refunds the order: refund its line, then close the review. |
 | 23.12.2026 | 6.7.0 | Rental day limits for bookings entered or changed by staff, **Save outside the rental rules**, and the Day difference line. |
 | 15.12.2026 | 6.6.2 | The warning for a payment through a replaced remaining-payment link also says that hand-recorded money and refunds are replaced by the paid order. |
 | 15.12.2026 | 6.6.1 | Payment buttons hidden on cancelled, refunded, no-show and trashed bookings; recording the remainder keeps the status of a handed-over or completed booking; **Mark Payment Received** also on bookings awaiting payment; partial refund shown as a warning; money from a replaced remaining-payment link counted and refunded; **Balance paid** in the My Account timeline. |

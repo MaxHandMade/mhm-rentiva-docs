@@ -4,11 +4,12 @@ title: Kurulum Sihirbazı
 sidebar_label: Kurulum Sihirbazı
 sidebar_position: 3
 slug: /getting-started/setup-wizard
+
 ---
 
 ![Version](https://img.shields.io/github/v/release/MaxHandMade/mhm-rentiva?style=flat-square&label=version&color=blue) ![Docs](https://img.shields.io/badge/docs-premium_standard-0f766e?style=flat-square) ![Updated](https://img.shields.io/github/release-date/MaxHandMade/mhm-rentiva?style=flat-square&label=last%20updated&color=orange)
 
-MHM Rentiva'yı ilk kez etkinleştirdiğinizde, etkileşimli bir **Kurulum Sihirbazı** sizi temel yapılandırma adımlarında yönlendirir. Sihirbaz, eklentinin sitenizle sorunsuz çalışması için gereken kritik ayarları birkaç dakika içinde tamamlamanızı sağlar. Her adım numaralı bir karttır; adımlar ekranın üstünde sıralanır.
+MHM Rentiva'yı ilk kez etkinleştirdiğinizde, etkileşimli bir **Kurulum Sihirbazı** sizi temel yapılandırma adımlarında yönlendirir. Sihirbaz, eklentinin sitenizle sorunsuz çalışması için gereken kritik ayarları birkaç dakika içinde tamamlamanızı sağlar. Her adım numaralı bir karttır; adımlar ekranın üstünde sıralanır. Dar ekranda adım listesinin yerine tek bir satır görünür, örneğin "Adım 2 / 5: Gerekli sayfalar".
 
 ---
 ![Kurulum sihirbazı, Sistem kontrolü adımı](/img/docs/screens/setup-wizard.webp)
@@ -24,7 +25,7 @@ Kurulum Sihirbazı 5 adımdan oluşur:
 ### 1. Sistem kontrolü
 İlk adım, sunucunuzun MHM Rentiva'yı çalıştırmaya hazır olup olmadığını denetler.
 - WooCommerce durumu, **PHP sürümü**, **WordPress sürümü**, veritabanı sürümü, PHP bellek sınırı, `max_execution_time`, HTTPS, WP-Cron ve e-posta teslimatı kontrol edilir.
-- Gösterilen en düşük PHP ve WordPress sürümleri eklentinin kendi gerektirdiği sürümlerdir. Bir gereksinim karşılanmıyorsa devam etmeden önce uyarı alırsınız.
+- Gösterilen en düşük PHP ve WordPress sürümleri eklentinin kendi gerektirdiği sürümlerdir. **Gerekli** yazan bir denetim başarısızken devam düğmesi kilitlidir ve ekran nedenini yazar.
 - **Sihirbazı atla** ile istediğiniz an sihirbazdan çıkabilirsiniz.
 
 ### 2. Gerekli sayfalar
@@ -54,6 +55,10 @@ Her adımın durumunu gösteren son bir kontrol listesi sunulur.
 
 :::info Lisans
 Sihirbazda lisans adımı yoktur. MHM Rentiva Pro kullanıyorsanız anahtarınızı **Lisans** sayfasından etkinleştirin.
+:::
+
+:::tip Örnek araçlar
+Temanız örnek araç eklediyse ziyaretçiler onları görür ama kiralayamaz. Nasıl silineceği için [Örnek araçlar](../03-features-usage/setup-wizard.md#sample-vehicles) bölümüne bakın.
 :::
 
 ---
@@ -90,6 +95,7 @@ $is_completed = get_option('mhmrentiva_setup_completed'); // '1' ise tamamlanmı
 ### Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
+| 27.12.2026 | 6.8.0 | Gerekli bir denetim başarısızken devam düğmesi kilitli; dar ekranda adım satırı; örnek araçlar için yönlendirme. |
 | 02.12.2026 | 6.5.1 | Önerilen sayfa adresleri gerçek adreslerdir; oluşturulan sayfalar geniş düzeni kullanır. |
 | 18.11.2026 | 6.4.0 | Numaralı adımlarla yeni görünüm; Ön yüz ve görünüm adımına ana renk eklendi; araç kartı kutuları kaldırıldı; adımlar eklentideki haliyle listelendi (lisans adımı yok). |
 | 27.03.2026 | 4.22.1 | Zorunlu sayfa listesi güncellendi: `rentiva_vehicle_details` eklendi, `rentiva_vehicles_grid` ve `rentiva_vehicle_comparison` kaldırıldı (opsiyonel). 7 -> 6 sayfa. |

@@ -9,6 +9,8 @@ slug: /features-usage/setup-wizard
 
 Der Einrichtungsassistent führt dich durch die Vorbereitung von MHM Rentiva auf einer neuen WordPress-Installation und die Konfiguration der Einstellungen. Du kannst den Assistenten jederzeit über **MHM Rentiva > Einrichtungsassistent** erneut öffnen. Er umfasst fünf nummerierte Schritte, die jeweils als Karte angezeigt werden: Systemprüfung, Erforderliche Seiten, E-Mail-Einstellungen, Frontend & Darstellung sowie Zusammenfassung & Tests.
 
+Auf einem schmalen Bildschirm (Telefon oder kleines Fenster) ersetzt eine einzelne Zeile die Schrittleiste, zum Beispiel **Schritt 2 von 5: Erforderliche Seiten**.
+
 ---
 
 ## Schritt 1: Systemanforderungen (Systemprüfung)
@@ -26,6 +28,8 @@ Prüft deine WordPress-Umgebung, um sicherzustellen, dass MHM Rentiva zuverläss
 - **E-Mail-Zustellung:** *Warnung*, wenn kein SMTP-Anbieter erkannt wird.
 
 Die Mindestversionen für PHP und WordPress werden direkt aus dem Plugin ausgelesen, sodass dieser Schritt immer den tatsächlichen Anforderungen des Plugins entspricht.
+
+**Solange eine als Erforderlich markierte Prüfung fehlschlägt, kommst du nicht weiter.** Der Button ist ausgegraut, und daneben steht „Beheben Sie die mit "Erforderlich" markierten Punkte, um fortzufahren.“ Behebe diese Zeilen und lade die Seite neu. **Assistent überspringen** funktioniert weiterhin.
 
 ---
 
@@ -87,6 +91,34 @@ Die Schalter „Merkmal-Badges anzeigen“ und „Verfügbarkeits-Badge anzeigen
 
 Listet jeden Schritt mit seinem Status auf. Wenn deine Permalink-Struktur auf „Einfach“ steht, fordert dich eine Warnung auf, sie zu ändern (zum Beispiel auf „Beitragsname“), damit die Frontend-Seiten funktionieren. Nutze **Einstellungen öffnen**, **Shortcode-Seiten prüfen** oder **Test-E-Mail senden**, um alles zu überprüfen, und klicke dann auf **Einrichtung abschließen**.
 
+## Beispielfahrzeuge {#sample-vehicles}
+
+Seit 6.8.0 kann ein Theme-Paket Beispielfahrzeuge hinzufügen, damit eine neue Website nicht leer aussieht. MHM Rentiva selbst fügt keine hinzu.
+
+**Was Besucher sehen.** Beispiele erscheinen in deinen Fahrzeuglisten und haben eigene Seiten, aber Besucher können sie nicht mieten. Auf der Fahrzeugseite steht statt der Buchungskarte **Dies ist ein Beispielfahrzeug und kann nicht gemietet werden.** Karten haben keinen Buchungsbutton, der Vergleich hat keinen Auswahllink für sie.
+
+**Deine Testbuchung.** Ein Administrator kann ein Beispiel trotzdem buchen, um die Website auszuprobieren. Ein Beispiel mit einer Buchung oder Bestellung lässt sich erst löschen, wenn diese Buchung gelöscht ist.
+
+**Ein geändertes Beispiel wird nicht zu deinem Fahrzeug.** Es bleibt ein Beispiel, und Besucher können es weiterhin nicht mieten. Um dein eigenes Auto zu vermieten, lege ein neues Fahrzeug an.
+
+### Beispielfahrzeuge löschen
+
+Solange Beispiele auf der Website sind, nennt ein Hinweis über **MHM Rentiva > Fahrzeuge** ihre Anzahl. Klicke darin auf **Beispiele löschen**. Die Ansicht **Beispielfahrzeuge löschen** teilt sie in drei Gruppen:
+
+| Gruppe | Was passiert |
+| :--- | :--- |
+| **… Beispielfahrzeuge werden gelöscht** | Beispiele, die du nicht angefasst hast. **Liste anzeigen** nennt sie. |
+| **Sie haben … Fahrzeuge geändert** | Du hast Name, Preis, Fotos oder Angaben geändert. Sie bleiben, außer du hakst beim Fahrzeug **Auch dieses löschen** an. |
+| **… Fahrzeuge können nicht gelöscht werden** | Sie haben eine Buchung oder stehen in einer Bestellung. Die Ansicht verlinkt dorthin. Ist es deine eigene Testbuchung, lösche sie zuerst (auch aus dem Papierkorb) und komm dann zurück. |
+
+Drücke den Löschbutton und bestätige mit **Ja, löschen**. **Das lässt sich nicht rückgängig machen:** Die Fahrzeuge und ihre Fotos werden endgültig gelöscht.
+
+Erhalten bleiben:
+- die von dir angelegten Fahrzeuge, deine Seiten und dein Menü,
+- ein Beispiel mit Buchung oder Bestellung,
+- ein Foto, das auch anderswo verwendet wird oder dessen Texte du geändert hast,
+- eine Fahrzeugkategorie, die noch ein Fahrzeug oder eine Unterkategorie enthält oder die du geändert hast.
+
 ---
 
 ### Zusammenfassung des Abschnitts
@@ -96,6 +128,7 @@ Listet jeden Schritt mit seinem Status auf. Wenn deine Permalink-Struktur auf �
 ### Änderungsprotokoll
 | Datum | Version | Hinweis |
 | :--- | :--- | :--- |
+| 27.12.2026 | 6.8.0 | Weiter ist gesperrt, solange eine erforderliche Prüfung fehlschlägt; Schrittzeile auf schmalen Bildschirmen; Beispielfahrzeuge und ihr Löschen. |
 | 24.12.2026 | 6.7.1 | Die Mindestversion von PHP ist 8.2. |
 | 02.12.2026 | 6.5.1 | Die empfohlenen Seitenadressen sind die tatsächlichen; angelegte Seiten verwenden das breite Layout. |
 | 18.11.2026 | 6.4.0 | Assistent bildet die tatsächlichen fünf Schritte ab (der Lizenzschritt ist nicht Teil des Assistenten); Akzentfarbe hinzugefügt; E-Mail- und Darstellungsschritte aktualisiert; Mindestversionen werden aus dem Plugin ausgelesen. |

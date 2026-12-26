@@ -9,6 +9,8 @@ slug: /features-usage/setup-wizard
 
 Kurulum Sihirbazı, yeni bir WordPress kurulumunda MHM Rentiva'yı hazırlamanızda ve ayarlarını yapılandırmanızda size yol gösterir. Sihirbazı istediğiniz zaman **MHM Rentiva > Kurulum sihirbazı** yolundan yeniden açabilirsiniz. Her biri kart olarak gösterilen beş numaralı adımı vardır: Sistem kontrolü, Gerekli sayfalar, E-posta ayarları, Ön yüz ve görünüm, Özet ve testler.
 
+Dar ekranda (telefon ya da küçük pencere) adım çubuğunun yerine tek bir satır görünür, örneğin **Adım 2 / 5: Gerekli sayfalar**.
+
 ---
 
 ## Adım 1: Sistem gereksinimleri (Sistem kontrolü)
@@ -26,6 +28,8 @@ WordPress ortamınızı tarayarak MHM Rentiva'nın güvenilir şekilde çalışa
 - **E-posta teslimatı:** SMTP sağlayıcısı algılanmazsa *Uyarı*.
 
 En düşük PHP ve WordPress sürümleri eklentinin kendisinden okunur; bu adım her zaman eklentinin gerçek gereksinimleriyle uyumludur.
+
+**"Gerekli" yazan bir denetim başarısızken devam edemezsiniz.** Düğme soluk görünür ve yanında "Devam etmek için "Gerekli" yazan satırları düzeltin." yazar. Bu satırları düzeltip sayfayı yenileyin. **Sihirbazı atla** yine çalışır.
 
 ---
 
@@ -87,6 +91,34 @@ Araç kartları için "Özellik rozetlerini göster" ve "Uygunluk rozetini göst
 
 Her adımı durumuyla listeler. Kalıcı bağlantı yapınız "Düz" ise, ön yüz sayfalarının çalışması için bunu (örneğin "Yazı adı" olarak) değiştirmenizi isteyen bir uyarı çıkar. Kontrol için **Ayarları aç**, **Kısa kod sayfalarını incele** veya **Test e-postası gönder** düğmelerini kullanın, ardından **Kurulumu tamamla** düğmesine basın.
 
+## Örnek araçlar {#sample-vehicles}
+
+6.8.0'dan itibaren bir tema paketi, yeni site boş görünmesin diye örnek araçlar ekleyebilir. MHM Rentiva kendisi örnek araç eklemez.
+
+**Ziyaretçi ne görür?** Örnekler araç listelerinizde çıkar ve kendi sayfaları vardır, ama ziyaretçi onları kiralayamaz. Araç sayfasında rezervasyon kartının yerinde **Bu örnek araçtır, kiralanamaz.** yazar. Kartlarda rezervasyon düğmesi, karşılaştırmada seçme bağlantısı yoktur.
+
+**Deneme rezervasyonunuz.** Site yöneticisi, siteyi denemek için örnek bir aracı yine de rezerve edebilir. Rezervasyonu ya da siparişi olan bir örnek, o rezervasyon silinene kadar silinemez.
+
+**Örneği değiştirmek onu sizin aracınız yapmaz.** Örnek olarak kalır ve ziyaretçi yine kiralayamaz. Kendi aracınızı kiralamak için yeni bir araç ekleyin.
+
+### Örnek araçları silme
+
+Sitede örnek varken **MHM Rentiva > Araçlar** listesinin üstündeki bildirim kaç tane olduğunu söyler. İçindeki **Örnekleri sil** bağlantısına tıklayın. **Örnek araçları sil** ekranı onları üç gruba ayırır:
+
+| Grup | Ne olur? |
+| :--- | :--- |
+| **… örnek araç silinecek** | Hiç dokunmadığınız örnekler. **Listeyi göster** adlarını yazar. |
+| **… aracı siz değiştirdiniz** | Adını, fiyatını, fotoğraflarını ya da ayrıntılarını değiştirmişsiniz. Aracın yanındaki **Bunu da sil** kutusunu işaretlemezseniz sitede kalır. |
+| **… araç silinemez** | Rezervasyonu var ya da bir siparişte geçiyor. Ekran oraya bağlantı verir. Kendi deneme rezervasyonunuzsa önce onu silin (çöp kutusundan da), sonra bu ekrana dönün. |
+
+Silme düğmesine basın ve **Evet, sil** ile onaylayın. **Bu işlem geri alınamaz:** araçlar ve fotoğrafları kalıcı olarak silinir.
+
+Silinmeyenler:
+- sizin eklediğiniz araçlar, sayfalarınız ve menünüz,
+- rezervasyonu ya da siparişi olan örnek,
+- başka bir yerde de kullanılan ya da metnini değiştirdiğiniz fotoğraf,
+- içinde hâlâ araç ya da alt kategori bulunan veya sizin değiştirdiğiniz araç kategorisi.
+
 ---
 
 ### Bölüm Özeti
@@ -96,6 +128,7 @@ Her adımı durumuyla listeler. Kalıcı bağlantı yapınız "Düz" ise, ön y�
 ### Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
+| 27.12.2026 | 6.8.0 | Gerekli bir denetim başarısızken devam düğmesi kilitli; dar ekranda adım satırı; örnek araçlar ve silinmeleri. |
 | 24.12.2026 | 6.7.1 | En düşük PHP sürümü 8.2. |
 | 02.12.2026 | 6.5.1 | Önerilen sayfa adresleri gerçek adreslerdir; oluşturulan sayfalar geniş düzeni kullanır. |
 | 18.11.2026 | 6.4.0 | Sihirbaz gerçek beş adımını yansıtır (lisans adımı sihirbazın parçası değildir); ana renk eklendi; e-posta ve görünüm adımları güncellendi; en düşük sürümler eklentiden okunur. |

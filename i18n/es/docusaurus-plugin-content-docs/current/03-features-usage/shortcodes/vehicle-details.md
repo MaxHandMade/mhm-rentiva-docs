@@ -72,6 +72,9 @@ Dentro del shortcode están disponibles los siguientes parámetros:
 - **Formato de números:** el kilometraje y la cilindrada siguen el idioma de la página ("18,500 km" y "1.6 L" en inglés, "18.500 km" y "1,6 L" en turco).
 - **Preguntar por este vehículo (Pro):** debajo del cuadro de reserva, una línea indica quién responde: el vendedor (nombre, valoración y "Suele responder en 2 horas" una vez que el vendedor ha respondido al menos tres veces) o "¿Tienes una pregunta? Responde la administración del sitio.". El botón **Preguntar por este vehículo** abre el formulario de pregunta en Mi cuenta > Mensajes; un visitante que no ha iniciado sesión primero inicia sesión y después vuelve al formulario. La línea no se muestra en tu propio anuncio ni para un vendedor al que no se le puede escribir. Consulta [Sistema de mensajería](../messages.md).
 - **Varios idiomas:** en un sitio con Polylang o WPML, el mensaje de disponibilidad aparece en el idioma de cada visitante.
+- **Sin fechas:** la tarjeta de reserva empieza en fechas en las que el vehículo está libre.
+- **Vehículo desconocido:** la dirección de un vehículo que no existe o no está publicado muestra la página «no encontrada» de tu sitio (404).
+- **Vehículo de ejemplo:** los visitantes ven **Este es un vehículo de ejemplo y no se puede alquilar.** en lugar de la tarjeta de reserva. Consulta [Vehículos de ejemplo](../setup-wizard.md#sample-vehicles).
 
 ## Notas para desarrolladores
 
@@ -84,6 +87,7 @@ Dentro del shortcode están disponibles los siguientes parámetros:
 ## Registro de cambios
 | Fecha | Versión | Nota |
 |---|---|---|
+| 27.12.2026 | 6.8.0 | Se abre en fechas libres; un vehículo desconocido responde 404; aviso en el vehículo de ejemplo. |
 | 15.12.2026 | 6.6.2 | Los calendarios de la tarjeta marcan los días retenidos por otra reserva y los cerrados a mano. |
 | 02.12.2026 | 6.5.1 | La tarjeta de reserva sigue los Días de alquiler predeterminados. |
 | 01.12.2026 | 6.5.0 / Pro 6.7.0 | Galería con entre una y cuatro fotos, nombre del vehículo en el título del navegador, "Preguntar por este vehículo" debajo del cuadro de reserva. |

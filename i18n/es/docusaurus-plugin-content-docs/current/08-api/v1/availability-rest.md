@@ -77,6 +77,15 @@ La comprobación de disponibilidad es el primer paso, y el más crítico, del pr
 | **409** | `VEHICLE_NOT_AVAILABLE` | El vehículo ya está reservado para las fechas indicadas. |
 | **429** | `TOO_MANY_REQUESTS` | Se ha superado el límite de peticiones. |
 
+## 📅 Reglas de fechas (desde la 6.8.0)
+
+`/availability` y `/availability/with-alternatives` aplican los ajustes de reserva el mismo día y con antelación. Una petición rechazada responde con HTTP **400**, `"ok": false`, un `message` para el cliente y uno de estos valores en `code`:
+
+| `code` | Motivo |
+|---|---|
+| `past_pickup` | La hora de recogida ya ha pasado. `/availability` también lo rechaza desde la 6.8.0. |
+| `pickup_date_refused` | La fecha de recogida no se ofrece: el mismo día cuando está desactivado o más allá de la antelación máxima. |
+
 ## Resumen de la sección
 - El endpoint `availability` proporciona información tanto de disponibilidad como de precios.
 - `Util::has_overlap()` detecta conflictos en cuestión de segundos.
@@ -85,5 +94,6 @@ La comprobación de disponibilidad es el primer paso, y el más crítico, del pr
 ## Registro de cambios
 | Fecha | Versión | Nota |
 |---|---|---|
+| 27.12.2026 | 6.8.0 | Nuevo rechazo `pickup_date_refused`; `/availability` rechaza también una recogida pasada (`past_pickup`). |
 | 23.04.2026 | 4.27.2 | Se ha añadido la traducción al inglés. |
 | 19.03.2026 | 4.21.2 | Se han detallado el esquema JSON de petición/respuesta y los códigos de error. |

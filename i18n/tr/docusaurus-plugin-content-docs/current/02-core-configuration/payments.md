@@ -178,11 +178,15 @@ MHM Rentiva Pro 6.7.0 ile bir bayinin aracı, bu ayar ne olursa olsun kalan tuta
 
 WooCommerce'te ödenmiş bir siparişi iptal ettiğinizde rezervasyon da iptal edilir; siparişte hâlâ iade edilebilir para varsa rezervasyon **iade incelemesine** alınır. 6.6.0'dan beri.
 
-- Tek bir e-posta alırsınız, siparişe not düşülür ve rezervasyon geçmişine kaydedilir. İnceleme, [Rezervasyonlar](../03-features-usage/bookings.md#cancellation-and-refund) sayfasında **İnceleme gerekiyor** altında anlatılanla aynıdır: siparişi iade edin ya da incelemeyi **İade yapılmayacak** ve bir gerekçeyle kapatın.
+- Tek bir e-posta alırsınız, siparişe not düşülür ve rezervasyon geçmişine kaydedilir. İnceleme, [Rezervasyonlar](../03-features-usage/bookings.md#cancellation-and-refund) sayfasında **İnceleme gerekiyor** altında anlatılanla aynıdır: siparişi iade edin (ortak siparişte yalnız bu rezervasyonun satırını) ya da incelemeyi **İade yapılmayacak** ve bir gerekçeyle kapatın.
 - Daha önce "İade yapılmayacak" ile kapattığınız bir inceleme yeniden açılmaz; bunun yerine siparişe bir not, günlüğe bir satır eklenir.
 - İnceleme açıkken sipariş yeniden açılırsa inceleme açık kalır.
 - **Saatlik denetim.** Eklenti saatte bir, bu sürümden önce iptal edilenler dahil, hâlâ ödenmiş para tutan iptal edilmiş siparişleri arar. Rezervasyonun durumunu hiçbir zaman değiştirmez. 6.6.0'a güncelledikten sonra ilk denetimler eski iptal edilmiş siparişlerden de geçer; bu yüzden her biri için bir inceleme e-postası alabilirsiniz.
 - **Uyarı.** Bekleyen rezervasyonlar varken rezervasyon listesi ve pano kalıcı bir uyarı gösterir; örneğin "1 rezervasyon iade incelemesi bekliyor: kararınızı bekleyen ödenmiş para tutuyor", filtrelenmiş listeye bir bağlantıyla.
+
+### Birkaç rezervasyon ya da ürün içeren sipariş
+
+6.8.0'dan itibaren böyle bir siparişteki bir rezervasyonu iptal etmek **siparişi hiçbir zaman iade etmez**. Rezervasyon **İnceleme gerekiyor** durumunda bekler ve **İade** kutusu ona ait tutarı yazar. WooCommerce sipariş ekranında yalnız **o satırı** iade edin. Satır seçmeden girilen tutar hiçbir rezervasyona yazılmaz ve siparişin rezervasyonlarını incelemeye düşürür. Sonra rezervasyonda kısa bir not yazıp **İncelemeyi kapat** düğmesine basın. Adımlar [Rezervasyonlar](../03-features-usage/bookings.md#shared-orders) sayfasında.
 
 ---
 
@@ -250,6 +254,7 @@ WooCommerce ile uyumlu tüm eklentiler MHM Rentiva ile çalışır. En sık kull
 ### Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
+| 27.12.2026 | 6.8.0 | Tek siparişte birkaç rezervasyon ya da ürün: birini iptal etmek siparişi iade etmez; rezervasyonun satırını iade edin. |
 | 23.12.2026 | 6.7.0 | Açık sepette fiyat değişikliği, ödemede kiralama günü sınırları, reddedilen ödemeyi yeniden deneme, geç kalan kapora, başarısız ya da beklemedeki siparişler. |
 | 14.12.2026 | 6.6.0 | Ön ödeme bildirimi, iptal edilen ödenmiş siparişlerin iade incelemesi, saatlik denetim ve uyarı, rezervasyon anından sayılan ödeme son tarihi, gerçek ödeme yöntemi ve daha temiz WooCommerce sipariş ekranı. |
 | 03.12.2026 | 6.5.2 | Havale kartında ve rezervasyon e-postasında son ödeme saati; dekont boyut sınırı. |

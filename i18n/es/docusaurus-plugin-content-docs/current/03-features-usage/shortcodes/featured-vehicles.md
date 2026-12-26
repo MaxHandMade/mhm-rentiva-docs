@@ -77,6 +77,7 @@ Los siguientes parámetros están disponibles dentro del shortcode:
 - **Línea del vendedor (Pro):** bajo el título de un vehículo de alquiler que pertenece a un vendedor, la tarjeta muestra la etiqueta **Concesionario**, el nombre del vendedor (un enlace a su perfil) y su valoración, si la tiene. Los desarrolladores pueden imprimir ahí su propia línea con el filtro `mhmrentiva_vehicle_card_dealer_line` (consulta [Hooks y filtros](../../04-developer/core/hooks-and-filters.md)).
 - **Disposición del precio y el botón:** el propio ancho de la tarjeta determina la disposición. En una tarjeta estrecha (por ejemplo, los vehículos destacados de la página de inicio o una página de vehículos de tres columnas), el precio aparece encima del botón **Realizar reserva**; en una tarjeta ancha (por ejemplo, los resultados de búsqueda con fechas), aparecen uno al lado del otro. Las tarjetas de una misma fila siempre tienen el mismo aspecto.
 - **Formato de números:** el kilometraje y la cilindrada siguen el idioma de la página: en inglés "18,500 km" y "1.6 L", en turco "18.500 km" y "1,6 L".
+- **Columnas:** `columns` es el máximo que muestra el carrusel a la vez. Mide su propio ancho, así que en una zona de contenido estrecha se ven menos tarjetas (cada una de al menos 240 px).
 
 ## Notas para desarrolladores
 
@@ -89,6 +90,7 @@ Los siguientes parámetros están disponibles dentro del shortcode:
 ## Registro de cambios
 | Fecha | Versión | Nota |
 |---|---|---|
+| 27.12.2026 | 6.8.0 | El número de tarjetas depende del ancho del carrusel; `columns` es el máximo. |
 | 02.12.2026 | 6.5.1 | El precio por día con fechas usa el mismo cálculo que el total; línea del vendedor (Pro). |
 | 18.11.2026 | 6.4.0 | Detalles de la tarjeta del vehículo: línea de servicios obligatorios, disposición del precio y el botón, formato de números. |
 | 11.10.2026 | 6.2.0 | Se han eliminado `title`, `show_book_button`, `show_availability`, `show_badges` y `price_format`: la versión 6.2.0 ya no los lee. Se ha documentado `show_booking_button` (sustituye a `show_book_button`). |

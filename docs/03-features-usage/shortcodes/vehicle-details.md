@@ -72,6 +72,9 @@ The following parameters are available inside the shortcode:
 - **Number format:** mileage and engine size follow the page language ("18,500 km" and "1.6 L" in English, "18.500 km" and "1,6 L" in Turkish).
 - **Ask about this vehicle (Pro):** under the booking box a line says who answers: the vendor (name, rating and "Usually answers within 2 hours" once the vendor has answered at least three times) or "Have a question? Site management answers." The **Ask about this vehicle** button opens the question form in My Account > Messages; a visitor who is not signed in signs in first and comes back to the form. The line is not shown on your own listing or for a vendor who cannot be written to. See [Messaging System](../messages.md).
 - **Several languages:** on a Polylang or WPML site the availability message appears in each visitor's own language.
+- **Opened without dates:** the booking card starts on dates on which the vehicle is free.
+- **Unknown vehicle:** the address of a vehicle that does not exist, or is not published, shows your site's "page not found" (404).
+- **Sample vehicle:** visitors see **This is a sample vehicle and cannot be rented.** instead of the booking card. See [Sample vehicles](../setup-wizard.md#sample-vehicles).
 
 ## Developer Notes
 
@@ -84,6 +87,7 @@ The following parameters are available inside the shortcode:
 ## Changelog
 | Date | Version | Note |
 |---|---|---|
+| 27.12.2026 | 6.8.0 | Opens on free dates; unknown vehicle answers 404; sample vehicle notice. |
 | 15.12.2026 | 6.6.2 | The card's calendars mark days held by another booking and days closed by hand. |
 | 02.12.2026 | 6.5.1 | Booking card follows Default Rental Days. |
 | 01.12.2026 | 6.5.0 / Pro 6.7.0 | Gallery with one to four photos, vehicle name in the browser title, "Ask about this vehicle" under the booking box. |

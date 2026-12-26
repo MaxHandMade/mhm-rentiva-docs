@@ -4,11 +4,12 @@ title: "Asistente de configuración"
 sidebar_label: "Asistente de configuración"
 sidebar_position: 3
 slug: /getting-started/setup-wizard
+
 ---
 
 ![Version](https://img.shields.io/github/v/release/MaxHandMade/mhm-rentiva?style=flat-square&label=version&color=blue) ![Docs](https://img.shields.io/badge/docs-premium_standard-0f766e?style=flat-square) ![Updated](https://img.shields.io/github/release-date/MaxHandMade/mhm-rentiva?style=flat-square&label=last%20updated&color=orange)
 
-Cuando activas MHM Rentiva por primera vez, un **Asistente de configuración** interactivo te guía por los pasos esenciales de configuración. El asistente te permite completar los ajustes críticos necesarios para que el plugin funcione sin problemas con tu sitio, todo en cuestión de minutos. Cada paso es una tarjeta numerada; los pasos aparecen en la parte superior de la pantalla.
+Cuando activas MHM Rentiva por primera vez, un **Asistente de configuración** interactivo te guía por los pasos esenciales de configuración. El asistente te permite completar los ajustes críticos necesarios para que el plugin funcione sin problemas con tu sitio, todo en cuestión de minutos. Cada paso es una tarjeta numerada; los pasos aparecen en la parte superior de la pantalla. En una pantalla estrecha, la lista de pasos se sustituye por una sola línea, por ejemplo «Paso 2 de 5: Páginas obligatorias».
 
 ---
 ![Asistente de configuración, paso Comprobación del sistema](/img/docs/screens/setup-wizard.webp)
@@ -24,7 +25,7 @@ El Asistente de configuración consta de 5 pasos:
 ### 1. Comprobación del sistema
 El primer paso verifica que tu servidor está preparado para ejecutar MHM Rentiva.
 - Se comprueban el estado de WooCommerce, la **versión de PHP**, la **versión de WordPress**, la versión de la base de datos, el límite de memoria de PHP, `max_execution_time`, HTTPS, WP-Cron y el envío de correos electrónicos.
-- Las versiones mínimas de PHP y WordPress que se muestran son las que requiere el propio plugin. Si no se cumple algún requisito, recibes un aviso antes de continuar.
+- Las versiones mínimas de PHP y WordPress que se muestran son las que requiere el propio plugin. Mientras falle una comprobación marcada como **Obligatorio**, el botón para continuar está bloqueado y la pantalla explica por qué.
 - Puedes salir del asistente en cualquier momento con **Omitir asistente**.
 
 ### 2. Páginas necesarias
@@ -54,6 +55,10 @@ Se muestra una lista de comprobación final con el estado de cada paso.
 
 :::info Licencia
 El asistente no tiene ningún paso de licencia. Si usas MHM Rentiva Pro, activa tu clave desde la página **Licencia**.
+:::
+
+:::tip Vehículos de ejemplo
+Si tu tema añadió vehículos de ejemplo, los visitantes los ven pero no pueden alquilarlos. Consulta [Vehículos de ejemplo](../03-features-usage/setup-wizard.md#sample-vehicles) para eliminarlos.
 :::
 
 ---
@@ -90,6 +95,7 @@ $is_completed = get_option('mhmrentiva_setup_completed'); // '1' means completed
 ### Registro de cambios
 | Fecha | Versión | Nota |
 | :--- | :--- | :--- |
+| 27.12.2026 | 6.8.0 | Continuar queda bloqueado mientras falle una comprobación obligatoria; línea de pasos en pantallas estrechas; enlace a los vehículos de ejemplo. |
 | 02.12.2026 | 6.5.1 | Las direcciones recomendadas son las reales; las páginas creadas usan el diseño ancho. |
 | 18.11.2026 | 6.4.0 | Nuevo aspecto con pasos numerados; color de acento añadido al paso Página pública y visualización; interruptores de las tarjetas de vehículos eliminados; pasos enumerados como en el plugin (sin paso de licencia). |
 | 23.04.2026 | 4.27.2 | Traducción al inglés añadida. |

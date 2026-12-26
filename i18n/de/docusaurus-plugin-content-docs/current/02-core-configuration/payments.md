@@ -178,11 +178,15 @@ Seit 6.6.0 kannst du dem Kunden vor der Buchung den Betrag zeigen, den er als Vo
 
 Wenn du in WooCommerce eine bezahlte Bestellung stornierst, wird die Buchung mit storniert, und wenn die Bestellung noch Geld enthält, das erstattet werden kann, kommt die Buchung zur **Erstattungsprüfung**. Seit 6.6.0.
 
-- Du erhältst eine E-Mail, die Bestellung bekommt eine Notiz, und der Buchungsverlauf hält es fest. Die Prüfung ist dieselbe, die unter **Prüfung erforderlich** auf [Buchungen](../03-features-usage/bookings.md#cancellation-and-refund) beschrieben ist: die Bestellung erstatten oder die Prüfung mit **Keine Erstattung fällig** und einem Grund abschließen.
+- Du erhältst eine E-Mail, die Bestellung bekommt eine Notiz, und der Buchungsverlauf hält es fest. Die Prüfung ist dieselbe, die unter **Prüfung erforderlich** auf [Buchungen](../03-features-usage/bookings.md#cancellation-and-refund) beschrieben ist: die Bestellung erstatten (bei einer gemeinsamen Bestellung nur die Position dieser Buchung) oder die Prüfung mit **Keine Erstattung fällig** und einem Grund abschließen.
 - Eine Prüfung, die du bereits mit „Keine Erstattung fällig“ abgeschlossen hast, wird nicht wieder geöffnet; stattdessen bekommt die Bestellung eine Notiz und das Protokoll eine Zeile.
 - Wird die Bestellung wieder geöffnet, während die Prüfung offen ist, bleibt die Prüfung offen.
 - **Stündliche Kontrolle.** Einmal pro Stunde sucht das Plugin nach stornierten Bestellungen, die noch bezahltes Geld enthalten, auch nach Bestellungen, die vor dieser Version storniert wurden. Den Status einer Buchung ändert es nie. Nach dem Update auf 6.6.0 gehen die ersten Kontrollen auch ältere stornierte Bestellungen durch, sodass du für jede davon eine E-Mail zur Prüfung erhalten kannst.
 - **Hinweis.** Solange Buchungen warten, zeigen die Buchungsliste und das Dashboard einen dauerhaften Hinweis, zum Beispiel „1 Buchung wartet auf eine Erstattungsprüfung: Sie hält bezahltes Geld, über das du entscheiden musst“, mit einem Link zur gefilterten Liste.
+
+### Eine Bestellung mit mehreren Buchungen oder Produkten
+
+Seit 6.8.0 gilt: Stornierst du eine Buchung einer solchen Bestellung, **wird die Bestellung nie erstattet**. Die Buchung wartet in **Prüfung erforderlich**, und ihre Box **Erstattung** nennt den Betrag, der zu ihr gehört. Erstatte in der WooCommerce-Bestellansicht nur **diese Position**. Ein Betrag ohne Position wird bei keiner Buchung erfasst und bringt die Buchungen der Bestellung zur Prüfung. Schreibe danach in der Buchung eine kurze Notiz und klicke auf **Prüfung abschließen**. Die Schritte stehen unter [Buchungen](../03-features-usage/bookings.md#shared-orders).
 
 ---
 
@@ -250,6 +254,7 @@ Alle WooCommerce-kompatiblen Plugins funktionieren mit MHM Rentiva. Die am häuf
 ### Änderungsprotokoll
 | Datum | Version | Hinweis |
 | :--- | :--- | :--- |
+| 27.12.2026 | 6.8.0 | Mehrere Buchungen oder Produkte in einer Bestellung: eine Stornierung erstattet die Bestellung nie; erstatte die Position der Buchung. |
 | 23.12.2026 | 6.7.0 | Preisänderungen im offenen Warenkorb, Grenzen für Miettage im Checkout, Wiederholen einer abgelehnten Zahlung, späte Anzahlungen und fehlgeschlagene oder zurückgestellte Bestellungen. |
 | 14.12.2026 | 6.6.0 | Hinweis zur Vorauszahlung, Erstattungsprüfung stornierter bezahlter Bestellungen, stündliche Kontrolle und Hinweis, Zahlungsfrist ab dem Buchungszeitpunkt, tatsächliche Zahlungsmethode und aufgeräumterer WooCommerce-Bestellbildschirm. |
 | 03.12.2026 | 6.5.2 | Zahlungsfrist auf der Überweisungskarte und in der Buchungs-E-Mail; Größenlimit für Belege. |

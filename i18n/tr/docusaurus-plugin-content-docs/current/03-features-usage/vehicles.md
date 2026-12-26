@@ -24,6 +24,11 @@ Araç listesi, filonuzun genel dökümünü sunar. Listenin üstünde dört kart
 
 ![Özet kartları ve kategori çipleriyle araç listesi](/img/docs/screens/vehicles-list.webp)
 
+## Durum ve Örnek etiketleri
+
+- **Durum:** yayında olmayan bir araç, listede adının yanında durumunu gösterir, örneğin **Taslak**.
+- **Örnek:** bir tema paketinin örnek olarak eklediği araç **Örnek** etiketi taşır. Sitede örnek varken listenin üstündeki bildirim kaç tane olduğunu ve ziyaretçilerin onları kiralayamadığını söyler. İçindeki **Örnekleri sil** bağlantısı silme ekranını açar: bkz. [Örnek araçlar](./setup-wizard.md#sample-vehicles).
+
 ---
 
 ## ➕ Araç Tanımlama ve Detaylar
@@ -145,6 +150,7 @@ v4.22.0 itibarıyla `AssetManager::enqueue_admin_assets()` yalnızca MHM Rentiva
 ### Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
+| 27.12.2026 | 6.8.0 | Araç adının yanında durum; Örnek etiketi ve bildirimi. |
 | 23.12.2026 | 6.7.0 / Pro 6.9.0 | **Dönem fiyatları** kutusu (Pro). |
 | 02.12.2026 | 6.5.1 | Takvim görünümü araçları en yakın yaklaşan teslim alma tarihine göre sıralar. |
 | 14.12.2026 | 6.6.0 | Galeri kutusu 50 görsellik gerçek sınırı belirtir. |

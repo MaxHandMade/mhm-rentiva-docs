@@ -77,6 +77,15 @@ Müsaitlik sorgulama, rezervasyon sürecinin ilk ve en kritik adımıdır. `Util
 | **409** | `VEHICLE_NOT_AVAILABLE` | Araç belirtilen tarihlerde zaten dolu. |
 | **429** | `TOO_MANY_REQUESTS` | Rate limit aşıldı. |
 
+## 📅 Tarih kuralları (6.8.0'dan itibaren)
+
+`/availability` ve `/availability/with-alternatives`, aynı gün ve ileri rezervasyon ayarlarını uygular. Reddedilen istek HTTP **400**, `"ok": false`, müşteriye gösterilecek bir `message` ve `code` alanında şu değerlerden biriyle yanıtlanır:
+
+| `code` | Neden |
+|---|---|
+| `past_pickup` | Teslim alma zamanı geçmiş. `/availability` bunu da 6.8.0'dan itibaren reddeder. |
+| `pickup_date_refused` | Teslim alma tarihi sunulmuyor: kapalıyken aynı gün ya da ileri rezervasyon sınırının ötesi. |
+
 ## Bölüm Sonu Özeti
 - `availability` endpointi, hem müsaitlik hem de fiyat bilgisi sağlar.
 - `Util::has_overlap()` ile çakışmaları saniyeler içinde tespit eder.
@@ -85,4 +94,5 @@ Müsaitlik sorgulama, rezervasyon sürecinin ilk ve en kritik adımıdır. `Util
 ## Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 |---|---|---|
+| 27.12.2026 | 6.8.0 | Yeni ret kodu `pickup_date_refused`; `/availability` geçmişteki teslimi de reddeder (`past_pickup`). |
 | 19.03.2026 | 4.21.2 | JSON istek/yanıt şeması ve hata kodları detaylandırıldı. |

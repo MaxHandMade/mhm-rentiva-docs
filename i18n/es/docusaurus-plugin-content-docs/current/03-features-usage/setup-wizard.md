@@ -9,6 +9,8 @@ slug: /features-usage/setup-wizard
 
 El asistente de configuración te guía para preparar MHM Rentiva en una nueva instalación de WordPress y configurar sus ajustes. Puedes volver a abrir este asistente en cualquier momento desde **MHM Rentiva > Asistente de configuración**. Tiene cinco pasos numerados, cada uno mostrado como una tarjeta: Comprobación del sistema, Páginas necesarias, Ajustes de correo electrónico, Página pública y visualización, y Resumen y pruebas.
 
+En una pantalla estrecha (un teléfono o una ventana pequeña), la barra de pasos se sustituye por una sola línea, por ejemplo **Paso 2 de 5: Páginas obligatorias**.
+
 ---
 
 ## Paso 1: Requisitos del sistema (Comprobación del sistema)
@@ -26,6 +28,8 @@ Analiza tu entorno de WordPress para confirmar que MHM Rentiva puede funcionar d
 - **Entrega de correo electrónico:** *Advertencia* si no se detecta ningún proveedor SMTP.
 
 Las versiones mínimas de PHP y WordPress se leen del propio plugin, por lo que este paso siempre coincide con los requisitos reales del plugin.
+
+**Mientras falle una comprobación marcada como Obligatorio, no puedes continuar.** El botón aparece atenuado y a su lado se lee «Resuelva los puntos marcados como "Obligatorio" para continuar.» Corrige esas filas y vuelve a cargar la página. **Omitir asistente** sigue funcionando.
 
 ---
 
@@ -87,6 +91,34 @@ Los interruptores «Mostrar insignias de características» y «Mostrar insignia
 
 Muestra cada paso con su estado. Si tu estructura de enlaces permanentes es «Simple», un aviso te pide que la cambies (por ejemplo, a «Nombre de la entrada») para que funcionen las páginas públicas. Usa **Abrir ajustes**, **Revisar páginas de shortcodes** o **Enviar correo electrónico de prueba** para comprobarlo todo y, después, pulsa **Completar configuración**.
 
+## Vehículos de ejemplo {#sample-vehicles}
+
+Desde la 6.8.0, un paquete de tema puede añadir vehículos de ejemplo para que un sitio nuevo no parezca vacío. MHM Rentiva no añade ninguno por sí mismo.
+
+**Qué ven los visitantes.** Los ejemplos aparecen en tus listas de vehículos y tienen su propia página, pero los visitantes no pueden alquilarlos. En la página del vehículo, en lugar de la tarjeta de reserva se lee **Este es un vehículo de ejemplo y no se puede alquilar.** Las tarjetas no tienen botón de reserva y la comparación no ofrece enlace para elegirlos.
+
+**Tu reserva de prueba.** Un administrador del sitio sí puede reservar un ejemplo para probar el sitio. Un ejemplo con una reserva o un pedido no se puede eliminar hasta que borres esa reserva.
+
+**Cambiar un ejemplo no lo convierte en tu vehículo.** Sigue siendo un ejemplo y los visitantes siguen sin poder alquilarlo. Para alquilar tu propio coche, añade un vehículo nuevo.
+
+### Eliminar los vehículos de ejemplo
+
+Mientras haya ejemplos en el sitio, un aviso encima de **MHM Rentiva > Vehículos** indica cuántos hay. Pulsa en él **Eliminar los ejemplos**. La pantalla **Eliminar los vehículos de ejemplo** los separa en tres grupos:
+
+| Grupo | Qué ocurre |
+| :--- | :--- |
+| **Se eliminarán … vehículos de ejemplo** | Los ejemplos que no has tocado. **Mostrar la lista** muestra sus nombres. |
+| **Usted cambió … vehículos** | Has cambiado el nombre, el precio, las fotos o los datos. Se quedan, salvo que marques **Eliminar también este** junto al vehículo. |
+| **… vehículos no se pueden eliminar** | Tienen una reserva o están en un pedido. La pantalla enlaza a él. Si es tu propia reserva de prueba, bórrala primero (también de la papelera) y vuelve. |
+
+Pulsa el botón de eliminar y confirma con **Sí, borrar**. **No se puede deshacer:** los vehículos y sus fotos se eliminan definitivamente.
+
+Se conserva:
+- los vehículos que añadiste, tus páginas y tu menú,
+- un ejemplo con reserva o pedido,
+- una foto que se usa en otro sitio o cuyos textos cambiaste,
+- una categoría de vehículos que todavía contenga un vehículo u otra categoría, o que hayas cambiado.
+
 ---
 
 ### Resumen de la sección
@@ -96,6 +128,7 @@ Muestra cada paso con su estado. Si tu estructura de enlaces permanentes es «Si
 ### Registro de cambios
 | Fecha | Versión | Nota |
 | :--- | :--- | :--- |
+| 27.12.2026 | 6.8.0 | Continuar queda bloqueado mientras falle una comprobación obligatoria; línea de pasos en pantallas estrechas; vehículos de ejemplo y su eliminación. |
 | 24.12.2026 | 6.7.1 | La versión mínima de PHP es la 8.2. |
 | 02.12.2026 | 6.5.1 | Las direcciones recomendadas son las reales; las páginas creadas usan el diseño ancho. |
 | 18.11.2026 | 6.4.0 | El asistente refleja los cinco pasos reales (el paso de la licencia no forma parte del asistente); se añade el color de acento; se actualizan los pasos de correo electrónico y visualización; los mínimos se leen del plugin. |

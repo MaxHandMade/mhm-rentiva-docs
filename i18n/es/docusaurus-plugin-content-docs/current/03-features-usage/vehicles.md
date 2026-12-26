@@ -24,6 +24,11 @@ La lista de vehículos ofrece una visión general de tu flota. Encima de ella ha
 
 ![Lista de vehículos con tarjetas de resumen y etiquetas de categoría](/img/docs/screens/vehicles-list.webp)
 
+## Etiquetas de estado y de ejemplo
+
+- **Estado:** un vehículo sin publicar muestra en la lista su estado junto al nombre, por ejemplo **Borrador**.
+- **Ejemplo:** un vehículo añadido como muestra por un paquete de tema lleva la etiqueta **Ejemplo**. Mientras haya ejemplos en el sitio, un aviso encima de la lista indica cuántos hay y que los visitantes no pueden alquilarlos. Su enlace **Eliminar los ejemplos** abre la pantalla de eliminación: consulta [Vehículos de ejemplo](./setup-wizard.md#sample-vehicles).
+
 ---
 
 ## Añadir y editar vehículos
@@ -147,6 +152,7 @@ Desde la v4.22.0, `AssetManager::enqueue_admin_assets()` solo se ejecuta en las 
 ### Registro de cambios
 | Fecha | Versión | Nota |
 | :--- | :--- | :--- |
+| 27.12.2026 | 6.8.0 | Estado junto al nombre del vehículo; etiqueta y aviso de ejemplo. |
 | 23.12.2026 | 6.7.0 / Pro 6.9.0 | Caja **Precios por periodo** (Pro). |
 | 02.12.2026 | 6.5.1 | La vista de calendario ordena los vehículos por su próxima recogida. |
 | 14.12.2026 | 6.6.0 | La caja de la galería indica el límite real de 50 imágenes. |

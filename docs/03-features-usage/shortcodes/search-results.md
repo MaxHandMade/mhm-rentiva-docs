@@ -91,6 +91,7 @@ As of v4.22.1, the location filter uses **checkboxes** instead of radio buttons.
 
 - **Date problems:** if the dates cannot be booked (return before pickup, or a pickup time that has passed), the page says so in a notice above the list ("Return date must be after pickup date." or "The pickup time has already passed. Please choose a later date or time.") with a **Change dates** link. It does not say "no vehicles available"; for a past date the vehicles are listed without dates instead.
 - **Several languages:** on a Polylang or WPML site the filter sidebar shows fuel, transmission and category names in each visitor's own language. See [Common issues](../../06-faq/common-issues.md).
+- **Dates your settings do not allow (since 6.8.0):** the same notice appears for a same-day search while same-day booking is off, and for a pickup beyond **Advance Booking Days**. Vehicles show their daily price, without a total, and their links carry no dates.
 
 ## Developer Notes
 
@@ -105,6 +106,7 @@ As of v4.22.1, the location filter uses **checkboxes** instead of radio buttons.
 ## Changelog
 | Date | Version | Note |
 |---|---|---|
+| 27.12.2026 | 6.8.0 | Searches on dates that cannot be booked say why and show daily prices. |
 | 23.12.2026 | 6.7.0 | Vehicles that are equal in the chosen sort keep one order (newest first) across result pages. |
 | 03.12.2026 | 6.5.2 | Location filter grouped by city; long names wrap. |
 | 02.12.2026 | 6.5.1 | Daily price with dates uses the same calculation as the total; Dealer line (Pro). |

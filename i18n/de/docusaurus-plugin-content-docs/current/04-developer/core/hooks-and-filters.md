@@ -84,6 +84,14 @@ do_action( 'mhmrentiva_handover_delivered', int $booking_id, string $type, array
 
 `$row` ist die Übergabe: `method`, `at`, `to`, `delivered_to_renter`, `test_mode`, `mail_ok` und `handed_by`.
 
+### `mhmrentiva_setup_finished`
+
+Wird nach **Einrichtung abschließen** im Einrichtungsassistenten ausgelöst, bevor der Browser zum Dashboard geschickt wird. Seit 6.8.0. Keine Argumente.
+
+### `mhmrentiva_setup_skipped`
+
+Wird nach **Assistent überspringen** ausgelöst, bevor der Browser zum Dashboard geschickt wird. Seit 6.8.0. Keine Argumente.
+
 ---
 
 ## 🎚️ Filter
@@ -187,6 +195,35 @@ Die Dokumenttypen sind `rental_agreement`, `agreement_addendum`, `handover_picku
 | `mhmrentiva_prepayment_notice_text` | `string $text` (einfacher Text, Betrag eingesetzt), `array $context`: `surface` (`'checkout'` oder `'order_pay'`), `amount`, `currency` und bei order-pay `order_id`. Seit 6.6.0. | Wenn der Text des Hinweises zur Vorauszahlung erzeugt wird. |
 | `mhmrentiva_transfer_payment_methods` | `string[] $methods`, WooCommerce-Gateway-IDs, Standard `array( 'bacs' )`. Seit 6.6.0. | Wenn entschieden wird, welche Zahlungsmethoden das **Zahlungsfenster für Banküberweisung (Minuten)** erhalten. |
 
+### Einrichtungsassistent
+
+| Filter | Wert und Argumente | Wann er läuft |
+| :--- | :--- | :--- |
+| `mhmrentiva_setup_steps` | `array $steps` (Schlüssel ist die Schritt-ID), `int $api_version` (`SetupSteps::API_VERSION`, 1). Seit 6.8.0. | Beim Einlesen der Schritte des Einrichtungsassistenten. Ein Theme kann eigene Schritte an die Stelle der Plugin-Schritte setzen. |
+
+Jeder Schritt enthält `label`, `render` (callable), `is_complete` (callable), `capability` und optional `save` (den `admin_post_*`-Handler des Formulars) sowie `enqueue` (Assets, nur während der Schritt offen ist). Die ID muss das sein, was `sanitize_key()` übrig lässt, und darf keine Zahl sein. Ein Schritt ohne Label, Capability, aufrufbares `render` oder `is_complete` wird weggelassen. Bleibt kein gültiger Schritt, gelten die Schritte des Plugins.
+
+---
+
+## 🚙 Beispielfahrzeuge (für Theme-Pakete) {#sample-vehicles-api}
+
+Seit 6.8.0. Die Klassen liegen in `MHMRentiva\Admin\Vehicle\Samples`.
+
+**`SampleVehicles::create( array $record, array $image_ids )`** legt ein veröffentlichtes Beispielfahrzeug an und liefert dessen ID oder einen `WP_Error`. Schlüssel von `$record`: `token` (ID des Laufs), `key` und `title` (beide Pflicht), `content`, `excerpt`, `category`, `brand`, `model`, `year`, `price`, `seats`, `transmission`, `fuel`, `features`, `featured`. Das erste Bild ist das Titelbild, die übrigen bilden die Galerie.
+
+- Ein zweiter Aufruf mit demselben `key` liefert das vorhandene Fahrzeug und **übernimmt die übergebenen Bilder nicht**. Prüfe vor dem Hochladen, ob das Fahrzeug existiert.
+- Das Fahrzeug wird mit dem Meta-Schlüssel in `SampleVehicles::META` (`_mhmrentiva_sample`) markiert. Markiere Fahrzeuge nicht auf anderem Weg.
+- `SampleVehicles::is_sample( $vehicle_id )` und `SampleVehicles::count()` sagen, was auf der Website ist.
+
+**`SampleGate::refuses( $vehicle_id )`** ist wahr, wenn der aktuelle Benutzer das Fahrzeug nicht mieten darf, weil es ein Beispiel ist. Nur Benutzer mit `manage_options` dürfen. **`SampleGate::message()`** liefert den Satz für Besucher. Frage überall nach, wo dein eigener Code Besucher mieten lässt.
+
+**REST** (Administratoren, `manage_options`):
+
+| Methode und Route | Wirkung |
+| :--- | :--- |
+| `GET /wp-json/mhm-rentiva/v1/sample-vehicles` | Liefert `groups` (`deletable`, `changed`, `booked`), `count` und `own` (von dir angelegte Fahrzeuge). |
+| `DELETE /wp-json/mhm-rentiva/v1/sample-vehicles` | Löscht unberührte Beispiele und die in `also` (Array von IDs) genannten geänderten. Höchstens 5 pro Anfrage; rufe erneut auf, solange `remaining` über 0 ist. Liefert außerdem `deleted`, `kept`, `failed`, `kept_media` und die neue Liste. |
+
 ---
 
 ## 📐 Wichtige Änderungen
@@ -205,6 +242,7 @@ Die Dokumenttypen sind `rental_agreement`, `agreement_addendum`, `handover_picku
 ### Änderungsprotokoll
 | Datum | Version | Hinweis |
 | :--- | :--- | :--- |
+| 27.12.2026 | 6.8.0 | Filter und Actions des Einrichtungsassistenten; Klassen und REST-Route für Beispielfahrzeuge. |
 | 23.12.2026 | 6.7.0 | Neue Filter `mhmrentiva_pricing_rule_for_date` und `mhmrentiva_min_rental_days`. |
 | 14.12.2026 | 6.6.0 | Neue Actions `mhmrentiva_legal_doc_sealed`, `mhmrentiva_agreement_frozen`, `mhmrentiva_handover_sealed` und `mhmrentiva_handover_delivered`; neue Filter `mhmrentiva_business_identity`, `mhmrentiva_country_profiles`, `mhmrentiva_legal_doc_render`, `mhmrentiva_legal_doc_type_labels`, `mhmrentiva_legal_doc_export_payload`, `mhmrentiva_handover_validate`, `mhmrentiva_handover_notice`, `mhmrentiva_legal_lock_allows_delete`, `mhmrentiva_prepayment_notice_text` und `mhmrentiva_transfer_payment_methods`. |
 | 03.12.2026 | 6.5.2 / Pro 6.7.2 | Neue Filter `mhmrentiva_booking_vehicle_move_refusal`, `mhmrentiva_receipt_max_bytes` und `mhmrentiva_pro_unpaid_processing_methods`. |

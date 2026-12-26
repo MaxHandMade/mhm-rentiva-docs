@@ -99,7 +99,7 @@ Das Preisfeld zeigt die Zeile **Tagesdifferenz**, wenn eine Saison, ein Sonderze
 Öffne eine Buchung aus der Liste, um sie zu bearbeiten. Der Seitenkopf lautet „← Buchungen · Kunden-, Fahrzeug- und Zahlungsdetails“. Der Standardaufbau ist:
 
 **Rechte Spalte**
-- **Buchungsstatus:** eine kurze Zusammenfassung (Fahrzeug, Tage, Gesamtbetrag), der Button **Buchung stornieren** mit dem Hinweis „Die Stornierung startet die Erstattung des gezahlten Betrags und sendet dem Kunden eine Benachrichtigung.“ sowie die üblichen Buttons **Aktualisieren** und **In den Papierkorb verschieben**.
+- **Buchungsstatus:** eine kurze Zusammenfassung (Fahrzeug, Tage, Gesamtbetrag), der Button **Buchung stornieren** mit dem Hinweis „Die Stornierung startet die Erstattung des gezahlten Betrags und sendet dem Kunden eine Benachrichtigung.“ sowie die üblichen Buttons **Aktualisieren** und **In den Papierkorb verschieben**. Enthält die Bestellung auch andere Buchungen oder Produkte, startet keine Erstattung von selbst (siehe [unten](#shared-orders)).
 - **Kundenkonto:** Name und E-Mail des Kunden, ein Link **Kundenprofil anzeigen** und eine Zeile **Land / Bundesland** (Rechnungsland und -bundesland des Kunden in WooCommerce). Ist kein Konto verknüpft und hat die Buchung eine E-Mail-Adresse, erstellt **Kundenkonto erstellen** eines und der Kunde erhält eine E-Mail, um sein Passwort festzulegen. Die Box zeigt außerdem die Zeile **Mietvertrag**: **Akzeptiert** mit Datum und Version des Textes oder „Keine Zustimmung (Admin-Buchung)“ bei einer Buchung, die du manuell eingegeben hast.
 - **Zahlungsbeleg:** wird nur angezeigt, wenn der Kunde einen Beleg für eine Banküberweisung hochgeladen hat. Siehe [Beleg des Kunden](#customer-receipt).
 - **Erstattung:** der Erstattungsstatus und die Erstattungsaktionen. Siehe [Stornierung und Erstattung](#cancellation-and-refund).
@@ -209,11 +209,11 @@ Die Box **Zahlungsverwaltung** endet mit dem **Buchungsverlauf**.
 
 ## ❌ Stornierung und Erstattung {#cancellation-and-refund}
 
-**Buchung stornieren** in der Box **Buchungsstatus** storniert eine ausstehende oder bestätigte Buchung. Damit wird die Erstattung des gezahlten Betrags gestartet und eine Benachrichtigung an den Kunden und an den Administrator gesendet. Eine bereits begonnene Miete kann hier nicht storniert werden.
+**Buchung stornieren** in der Box **Buchungsstatus** storniert eine ausstehende oder bestätigte Buchung. Damit wird die Erstattung des gezahlten Betrags gestartet (nicht bei einer [gemeinsamen Bestellung](#shared-orders)) und eine Benachrichtigung an den Kunden und an den Administrator gesendet. Eine bereits begonnene Miete kann hier nicht storniert werden.
 
 Wenn du in der Liste **Status** die Option **Storniert** wählst und **Aktualisieren** klickst, passiert genau dasselbe. Andere gleichzeitig im Formular vorgenommene Änderungen werden nicht gespeichert, und die Ansicht weist darauf hin („bearbeite zuerst die Buchung und storniere sie dann“). Ein Benutzer ohne Berechtigungen für Zahlungen sieht **Storniert** nicht in der Statusliste.
 
-**Stornierungsfrist.** Die Frist wird ab der Abholung rückwärts gezählt (**Einstellungen › Buchung › Stornierungsfrist (Stunden)**). Danach kann ein Kunde nicht mehr stornieren. Die Stornierung durch den Administrator ignoriert die Frist und erstattet den gesamten erstattungsfähigen Betrag. In der Box Zahlungsverwaltung erscheinen die Sätze „Diese Buchung kann storniert werden.“ und „Stornierungsfrist abgelaufen.“ nur bei offenen Buchungen; stornierte, abgeschlossene und erstattete Buchungen behalten nur die Zeilen zur Frist.
+**Stornierungsfrist.** Die Frist wird ab der Abholung rückwärts gezählt (**Einstellungen › Buchung › Stornierungsfrist (Stunden)**). Danach kann ein Kunde nicht mehr stornieren. Die Stornierung durch den Administrator ignoriert die Frist und erstattet den gesamten erstattungsfähigen Betrag, außer bei einer [gemeinsamen Bestellung](#shared-orders). In der Box Zahlungsverwaltung erscheinen die Sätze „Diese Buchung kann storniert werden.“ und „Stornierungsfrist abgelaufen.“ nur bei offenen Buchungen; stornierte, abgeschlossene und erstattete Buchungen behalten nur die Zeilen zur Frist.
 
 **Box Erstattung.** Ihre erste Zeile ist **Erstattungsstatus:** (zum Beispiel Erstattung läuft, Wartet auf manuelle Auszahlung, Manuelle Auszahlung bestätigt, Über das Zahlungs-Gateway erstattet, Keine Erstattung fällig).
 - **Rückerstattung durchführen** erscheint bei einer stornierten Buchung mit erstattungsfähigem Betrag; damit wird die Erstattung abgeschlossen oder erneut versucht. Wurde bereits ein Teil des Geldes zurückgezahlt, wird der Rest angeboten.
@@ -222,9 +222,24 @@ Wenn du in der Liste **Status** die Option **Storniert** wählst und **Aktualisi
 
 **Manuelle Auszahlung (bar, Banküberweisung).** Wird die Erstattung manuell zurückgezahlt, lautet der Status **Wartet auf manuelle Auszahlung**. Sobald du das Geld ausgezahlt hast, gib optional eine **Zahlungsreferenz (optional)** ein und klicke auf **Manuelle Auszahlung bestätigen**. Der Buchungsverlauf hält dies fest, und wenn eine Referenz eingegeben wurde, erhält der Kunde eine E-Mail, dass die Erstattung mit dieser Referenz ausgezahlt wurde. Bei einer manuell ausgezahlten Erstattung erhält der Kunde die E-Mail von MHM Rentiva „die Erstattung wird dir manuell ausgezahlt“ und nicht die WooCommerce-E-Mail „Bestellung erstattet“; ist die E-Mail von MHM Rentiva deaktiviert oder gibt es keine Adresse, bleibt die von WooCommerce. Bei einer über das Zahlungs-Gateway zurückgezahlten Erstattung bleibt die E-Mail von WooCommerce.
 
-**Prüfung erforderlich.** Findet eine automatische Stornierung eine bezahlte Bestellung, ohne dass Geld bewegt wurde, lautet der Status **Prüfung erforderlich**. **Stornieren und Erstattung starten** storniert und startet die Erstattung. **Keine Erstattung fällig** schließt die Prüfung ab; du musst den Grund unter **Warum ist keine Erstattung fällig?** angeben, und er wird im Verlauf festgehalten. Ist die Buchung bereits storniert, erstatte zuerst die bezahlte Bestellung in der WooCommerce-Bestellansicht.
+**Prüfung erforderlich.** Findet eine automatische Stornierung eine bezahlte Bestellung, ohne dass Geld bewegt wurde, lautet der Status **Prüfung erforderlich**. **Stornieren und Erstattung starten** storniert und startet die Erstattung. **Keine Erstattung fällig** schließt die Prüfung ab; du musst den Grund unter **Warum ist keine Erstattung fällig?** angeben, und er wird im Verlauf festgehalten. Ist die Buchung bereits storniert, erstatte zuerst die bezahlte Bestellung in der WooCommerce-Bestellansicht. Bei einer [gemeinsamen Bestellung](#shared-orders) erstatte nur die Position dieser Buchung.
 
 Seit 6.6.0 landet eine Buchung auch dann in **Prüfung erforderlich**, wenn du ihre bezahlte Bestellung in WooCommerce stornierst (siehe [Stornierte bezahlte Bestellungen und Erstattungsprüfung](../02-core-configuration/payments.md#-cancelled-paid-orders-and-refund-review)). Solange Buchungen warten, zeigt die Buchungsliste einen dauerhaften Hinweis mit der Anzahl der wartenden, zum Beispiel „1 Buchung wartet auf eine Erstattungsprüfung: Sie hält bezahltes Geld, über das du entscheiden musst“, und einen Link zur darauf gefilterten Liste.
+
+### Eine Bestellung mit mehreren Buchungen oder Produkten {#shared-orders}
+
+Ein Kunde kann zwei Mieten oder eine Miete und ein Shop-Produkt in einer Bestellung bezahlen. Seit 6.8.0 gilt: **Stornierst du eine dieser Buchungen, wird die Bestellung nie erstattet**, und die anderen Buchungen bleiben unberührt. Die stornierte Buchung wartet in **Prüfung erforderlich** auf dich:
+
+1. Öffne die Buchung. Die Box **Erstattung** nennt jede Bestellung und den Betrag dieser Buchung, zum Beispiel „Bestellung #123, nur die Position dieser Buchung: …“.
+2. Folge dem Link zur WooCommerce-Bestellansicht und erstatte **die Position dieser Buchung** mit diesem Betrag. Erstatte nicht die ganze Bestellung.
+3. Gehe zurück zur Buchung. Was in der Box steht, hängt davon ab, wer das Geld gesendet hat:
+   - Die Zahlungsmethode hat es zurückgesendet: **Prüfung erforderlich – die Zahlung dieser Buchung wurde erstattet**. Es ist nichts mehr zu zahlen.
+   - WooCommerce hat die Erstattung nur erfasst (Schaltfläche für manuelle Erstattung, Banküberweisung): **Prüfung erforderlich – die Erstattung ist erfasst; prüfe, ob das Geld gesendet wurde**. Prüfe, ob der Betrag beim Kunden angekommen ist; falls nicht, überweise ihn von Hand. Erfasse die Erstattung nicht noch einmal.
+4. Schreibe eine kurze Notiz und klicke auf **Prüfung abschließen**. Der Buchungsverlauf hält das fest.
+
+**Erstatte immer eine Position.** Ein Betrag, den du ohne Auswahl einer Position eingibst, wird bei keiner Buchung erfasst, und die Buchungen dieser Bestellung kommen zur Erstattungsprüfung. Die Bestellung bekommt eine Notiz. War das Geld für eine bestimmte Buchung, lösche diese Erstattung und gib sie mit dem Button für die manuelle Erstattung auf der Position dieser Buchung neu ein: Er sendet kein zweites Mal Geld.
+
+Mein Konto, die E-Mails und die Buchungsansichten zeigen, was für diese Buchung bezahlt und erstattet wurde, nicht für die ganze Bestellung.
 
 **Erstattung in der WooCommerce-Bestellansicht.** Wird eine Bestellung dort vollständig erstattet:
 - Eine noch nicht begonnene Buchung (Ausstehend, Zahlung ausstehend, Bestätigt) wird storniert und ihre Daten werden freigegeben; der Zahlungsstatus wird zu Erstattet.
@@ -258,12 +273,13 @@ Buchungslisten und Widgets zeigen die WooCommerce-Bestellnummer, wenn die WooCom
 - **Neue Buchung** erfasst telefonische Anfragen und Laufkundschaft; von dir eingegebene Offline-Buchungen werden nie automatisch storniert.
 - **Aktualisieren** berechnet den Preis nur neu, wenn sich eine Preisangabe ändert, und senkt nie den eingenommenen Betrag.
 - Verfolge Anzahlungen und Restbeträge in der **Zahlungsverwaltung**; verwende **Restbetrag verarbeiten** oder **Zahlungslink senden**.
-- **Buchung stornieren** und **Storniert + Aktualisieren** bewirken dasselbe und starten die Erstattung.
+- **Buchung stornieren** und **Storniert + Aktualisieren** bewirken dasselbe und starten die Erstattung, außer bei einer Bestellung mit weiteren Buchungen oder Produkten.
 - Der **Buchungsverlauf** hält jede Zahlungs-, Status- und E-Mail-Änderung fest.
 
 ### Änderungsprotokoll
 | Datum | Version | Hinweis |
 | :--- | :--- | :--- |
+| 27.12.2026 | 6.8.0 | Die Stornierung einer Buchung aus einer gemeinsamen Bestellung erstattet die Bestellung nicht mehr: Position erstatten, dann Prüfung abschließen. |
 | 23.12.2026 | 6.7.0 | Grenzen für Miettage bei Buchungen, die Mitarbeitende eintragen oder ändern, **Außerhalb der Mietregeln speichern** und die Zeile Tagesdifferenz. |
 | 15.12.2026 | 6.6.2 | Die Warnung zu einer Zahlung über einen ersetzten Restzahlungslink sagt auch, dass die bezahlte Bestellung von Hand erfasstes Geld und Erstattungen ersetzt. |
 | 15.12.2026 | 6.6.1 | Zahlungsschaltflächen bei stornierten, erstatteten, als Nichterscheinen markierten und im Papierkorb liegenden Buchungen ausgeblendet; das Erfassen des Restbetrags lässt den Status einer übergebenen oder abgeschlossenen Buchung unverändert; **Zahlung als erhalten markieren** auch bei Buchungen, die auf Zahlung warten; Teilerstattung als Warnung; Geld aus einem ersetzten Restzahlungslink wird gezählt und erstattet; **Restbetrag bezahlt** in der Zeitleiste von Mein Konto. |

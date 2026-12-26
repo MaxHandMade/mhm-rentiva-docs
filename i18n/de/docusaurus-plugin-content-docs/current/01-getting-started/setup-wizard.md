@@ -4,11 +4,12 @@ title: "Einrichtungsassistent"
 sidebar_label: "Einrichtungsassistent"
 sidebar_position: 3
 slug: /getting-started/setup-wizard
+
 ---
 
 ![Version](https://img.shields.io/github/v/release/MaxHandMade/mhm-rentiva?style=flat-square&label=version&color=blue) ![Docs](https://img.shields.io/badge/docs-premium_standard-0f766e?style=flat-square) ![Updated](https://img.shields.io/github/release-date/MaxHandMade/mhm-rentiva?style=flat-square&label=last%20updated&color=orange)
 
-Wenn du MHM Rentiva zum ersten Mal aktivierst, führt dich ein interaktiver **Einrichtungsassistent** durch die wesentlichen Konfigurationsschritte. Mit dem Assistenten schließt du die wichtigen Einstellungen ab, die nötig sind, damit das Plugin reibungslos mit deiner Website zusammenarbeitet – und das in wenigen Minuten. Jeder Schritt ist eine nummerierte Karte; die Schritte werden oben auf dem Bildschirm aufgelistet.
+Wenn du MHM Rentiva zum ersten Mal aktivierst, führt dich ein interaktiver **Einrichtungsassistent** durch die wesentlichen Konfigurationsschritte. Mit dem Assistenten schließt du die wichtigen Einstellungen ab, die nötig sind, damit das Plugin reibungslos mit deiner Website zusammenarbeitet – und das in wenigen Minuten. Jeder Schritt ist eine nummerierte Karte; die Schritte werden oben auf dem Bildschirm aufgelistet. Auf einem schmalen Bildschirm ersetzt eine einzelne Zeile die Liste der Schritte, zum Beispiel „Schritt 2 von 5: Erforderliche Seiten“.
 
 ---
 ![Einrichtungsassistent, Schritt Systemprüfung](/img/docs/screens/setup-wizard.webp)
@@ -24,7 +25,7 @@ Der Einrichtungsassistent besteht aus 5 Schritten:
 ### 1. Systemprüfung
 Im ersten Schritt wird geprüft, ob dein Server bereit ist, MHM Rentiva auszuführen.
 - WooCommerce-Status, **PHP-Version**, **WordPress-Version**, Datenbankversion, PHP-Speicherlimit, `max_execution_time`, HTTPS, WP-Cron und E-Mail-Zustellung werden geprüft.
-- Die angezeigten Mindestversionen von PHP und WordPress sind diejenigen, die das Plugin selbst voraussetzt. Ist eine Anforderung nicht erfüllt, erhältst du eine Warnung, bevor du fortfährst.
+- Die angezeigten Mindestversionen von PHP und WordPress sind diejenigen, die das Plugin selbst voraussetzt. Solange eine als **Erforderlich** markierte Prüfung fehlschlägt, ist der Weiter-Button gesperrt, und die Ansicht nennt den Grund.
 - Mit **Assistent überspringen** kannst du den Assistenten jederzeit verlassen.
 
 ### 2. Erforderliche Seiten
@@ -54,6 +55,10 @@ Eine abschließende Checkliste zeigt den Status jedes Schritts an.
 
 :::info Lizenz
 Der Assistent enthält keinen Lizenzschritt. Wenn du MHM Rentiva Pro verwendest, aktiviere deinen Schlüssel auf der Seite **Lizenz**.
+:::
+
+:::tip Beispielfahrzeuge
+Hat dein Theme Beispielfahrzeuge hinzugefügt, sehen Besucher sie, können sie aber nicht mieten. Wie du sie löschst, steht unter [Beispielfahrzeuge](../03-features-usage/setup-wizard.md#sample-vehicles).
 :::
 
 ---
@@ -90,6 +95,7 @@ $is_completed = get_option('mhmrentiva_setup_completed'); // '1' means completed
 ### Änderungsprotokoll
 | Datum | Version | Hinweis |
 | :--- | :--- | :--- |
+| 27.12.2026 | 6.8.0 | Weiter ist gesperrt, solange eine erforderliche Prüfung fehlschlägt; Schrittzeile auf schmalen Bildschirmen; Verweis auf Beispielfahrzeuge. |
 | 02.12.2026 | 6.5.1 | Die empfohlenen Seitenadressen sind die tatsächlichen; angelegte Seiten verwenden das breite Layout. |
 | 18.11.2026 | 6.4.0 | Neues Erscheinungsbild mit nummerierten Schritten; Akzentfarbe zum Schritt „Frontend & Darstellung“ hinzugefügt; Schalter für Fahrzeugkarten entfernt; Schritte wie im Plugin aufgeführt (kein Lizenzschritt). |
 | 23.04.2026 | 4.27.2 | Englische Übersetzung hinzugefügt. |
