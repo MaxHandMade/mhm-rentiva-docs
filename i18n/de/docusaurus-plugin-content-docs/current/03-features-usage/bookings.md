@@ -266,6 +266,8 @@ Mein Konto, die E-Mails und die Buchungsansichten zeigen, was für diese Buchung
 
 **Eine Erstattung, die nur teilweise gelingt** (seit 6.6.1). Gelingt eine Erstattung über mehrere Bestellungen nur teilweise, zeigt der Bildschirm statt eines roten Fehlers eine gelbe Warnung mit dem erstatteten Betrag, und die Seite lädt sich nicht von selbst neu. Im Erstattungsfeld siehst du, was noch aussteht.
 
+**Eine noch nicht bezahlte Bestellung.** Seit 6.9.0 gilt: Stornierst du eine Buchung einer solchen Bestellung, wird nur ihre Position entfernt; der Kunde bezahlt den Rest. Die Bestellung bekommt eine Notiz. Hatte der Kunde in diesem Moment schon eine Zahlung begonnen, kann sie noch über den alten Betrag eingehen: Vergleiche die Bestellsumme mit deinem Zahlungsanbieter. WooCommerce erstattet höchstens die Bestellsumme; zahle die Differenz im Konto deines Zahlungsanbieters zurück.
+
 ---
 
 ## ✉️ E-Mail an Kunden senden {#send-email-to-customer}

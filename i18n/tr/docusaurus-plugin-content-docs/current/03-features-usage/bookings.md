@@ -266,6 +266,8 @@ Hesabım, e-postalar ve rezervasyon ekranları siparişin bütününü değil, o
 
 **Yalnızca kısmen tamamlanan iade** (6.6.1'den beri). Birden çok siparişli bir iade yalnızca kısmen gerçekleşirse ekran kırmızı hata yerine, dönen tutarı belirten sarı bir uyarı gösterir ve sayfa kendiliğinden yenilenmez. Hâlâ iade edilmesi gereken tutar için iade kutusuna bakın.
 
+**Henüz ödenmemiş sipariş.** 6.9.0'dan itibaren böyle bir siparişteki bir rezervasyonu iptal etmek yalnız onun satırını siparişten çıkarır; müşteri kalanını öder. Siparişe bir not düşer. Müşteri o sırada ödemeye başlamışsa ödeme eski tutarla gelebilir: sipariş toplamını ödeme sağlayıcınızdaki tutarla karşılaştırın. WooCommerce sipariş toplamından fazlasını iade etmez; farkı ödeme sağlayıcınızın panelinden geri verin.
+
 ---
 
 ## ✉️ Müşteriye E-posta Gönder {#send-email-to-customer}

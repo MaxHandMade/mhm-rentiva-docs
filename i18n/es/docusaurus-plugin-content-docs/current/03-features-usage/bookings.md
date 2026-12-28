@@ -266,6 +266,8 @@ Mi cuenta, los correos y las pantallas de reserva muestran lo pagado y reembolsa
 
 **Un reembolso que solo se completa en parte** (desde la 6.6.1). Cuando un reembolso repartido entre varios pedidos solo se completa en parte, la pantalla muestra un aviso amarillo con el importe devuelto, en lugar de un fallo en rojo, y la página no se recarga sola. Consulta el cuadro de reembolso para ver lo que aún falta.
 
+**Un pedido que aún no está pagado.** Desde la 6.9.0, cancelar una reserva de un pedido así quita solo su línea; el cliente paga el resto. El pedido recibe una nota. Si el cliente ya había empezado a pagar en ese momento, el pago puede llegar todavía por el importe anterior: compara el total del pedido con tu proveedor de pago. WooCommerce no reembolsa más que el total del pedido; devuelve la diferencia desde el panel de tu proveedor de pago.
+
 ---
 
 ## ✉️ Enviar correo electrónico al cliente {#send-email-to-customer}

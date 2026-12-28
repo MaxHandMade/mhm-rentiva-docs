@@ -266,6 +266,8 @@ My Account, the e-mails and the booking screens show what was paid and refunded 
 
 **A refund that only partly goes through** (since 6.6.1). When a refund across several orders only partly succeeds, the screen shows a yellow warning with the amount that was returned, instead of a red failure, and the page does not reload by itself. Check the refund box for what is still due.
 
+**An order that is not paid yet.** Since 6.9.0, cancelling one booking of such an order takes only its line off; the customer pays the rest. The order gets a note. If the customer had already started a payment at that moment, it may still arrive for the previous amount: compare the order total with your payment provider. WooCommerce refunds no more than the order total, so give the difference back in the panel of the payment provider.
+
 ---
 
 ## ✉️ Send Email to Customer {#send-email-to-customer}
