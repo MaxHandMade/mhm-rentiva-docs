@@ -106,6 +106,12 @@ They are not offered on a booking whose remaining amount is paid online, because
 ### A card was declined. Is the booking cancelled?
 No. The booking waits for payment, and the customer can pay again from WooCommerce's **Pay** link. It is cancelled automatically only if no payment arrives within **Payment Deadline (Minutes)**.
 
+### Visitors cannot send a rental request (pay at pickup).
+Open MHM Rentiva > Settings > Payment tab. The checkout page must exist and be published; the screen warns you if it is not. If the visitor reads "Please wait until your pending requests are answered before sending another one.", answer the waiting requests first. "An earlier request of yours could not be confirmed in time. Please contact us to book." means that several of their requests ran out unanswered in the last 7 days. See [Pay at Pickup](../02-core-configuration/payments.md#pay-at-pickup).
+
+### WooCommerce Analytics shows more revenue than MHM Rentiva.
+With pay at pickup, WooCommerce Analytics also counts requests that are not paid yet. Use MHM Rentiva's reports: they count a booking once you mark its payment as received.
+
 ## Checklist
 1. API key validity (Test vs Live).
 2. Firewall (WAF) blocks.
@@ -116,6 +122,7 @@ No. The booking waits for payment, and the customer can pay again from WooCommer
 ## Changelog
 | Date | Version | Note |
 |---|---|---|
+| 29.12.2026 | 6.9.0 | Questions about pay at pickup. |
 | 01.12.2026 | 6.5.0 | Remaining payment questions added. |
 | 01.12.2026 | 6.5.0 | Remaining payment questions added. |
 | 18.11.2026 | 6.4.0 | Cart, payment page and guest questions added. |

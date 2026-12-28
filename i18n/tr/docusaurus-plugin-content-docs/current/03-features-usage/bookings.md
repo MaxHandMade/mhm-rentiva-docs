@@ -171,6 +171,23 @@ Kalan tutarı çevrimiçi ödenen bir rezervasyonda **Ödeme alındı olarak iş
 - **Kalan tutarı işle** kalan tutarı kaydettiğinde, teslim edilmiş (devam eden) ya da tamamlanmış rezervasyonun durumu değişmez; bekleyen ya da onaylı rezervasyon onaylanır, kiralama süresi çoktan bittiyse tamamlandı olur. Bekleyen bir rezervasyon yalnızca araç o tarihlerde hâlâ boşsa onaylanır.
 - **Ödeme alındı olarak işaretle** düğmesi, ödeme bekleyen rezervasyonda ve dekont doğrulaması bekleyen ödemede de görünür. Rezervasyon teslim edilince ya da kapanınca görünmez.
 
+### Rezervasyon talepleri: teslimde ödeme {#rental-requests}
+
+[Teslimde ödeme](../02-core-configuration/payments.md#pay-at-pickup) seçiliyken siteden gelen rezervasyon talep olarak ulaşır, çevrimiçi ödeme alınmaz.
+
+| Listede | Anlamı |
+| :--- | :--- |
+| **Bekleyen**, altında "son: …" | Talep yanıtınızı bekliyor. Satırda **Onayla** ve **Reddet** vardır. |
+| **Teslimde ödenecek** | Henüz ödeme yok. Tutarın tamamı **Kalan tutar** sütunundadır. |
+| **Ödeme işaretlenmedi** | Teslim saati geçti, ödemeyi kimse işaretlemedi. |
+| **Ödendi** | Ödemeyi alındı olarak işaretlediniz. |
+
+**Ödeme yönetimi** kutusu yalnız sıradaki adımı gösterir: önce **Talebi onayla** ve **Talebi reddet**, sonra **Ödeme alındı olarak işaretle**, sonra **Ödeme işaretini geri al**.
+
+- **Elle girdiğiniz rezervasyonlar**, bu ödeme türü seçiliyken kendi araçlarınızda aynı kurala uyar: tutarın tamamı teslimde ödenir, kapora ya da ödeme bağlantısı sunulmaz. Süre sınırları yoktur; Bekleyen kayıt, siz değiştirene kadar aracı tutar.
+- **Ödenmiş ama onaylanamayan talep.** Tarihler dolmuşken siparişi WooCommerce'te ödenmiş yaparsanız rezervasyon Bekleyen kalır ve kutu nedenini yazar. Tarihi ya da aracı aynı tutarla değiştirip onaylayın ya da reddedip parayı elle iade edin.
+- **Birkaç araçtan biri:** talepteki bir rezervasyonu reddetmek ya da iptal etmek ötekilere dokunmaz.
+
 ### Müşteri kalan tutarı öder
 
 Kapora rezervasyonunda müşteri, **Hesabım** içinde rezervasyon ayrıntısındaki **Kalan tutarı öde** düğmesine basabilir. Ödenmemiş tutar için küçük bir WooCommerce siparişi oluşturulur ve müşteri bunu sitenizdeki etkin herhangi bir ödeme yöntemiyle öder. Kapora web sitesi dışında ödendiyse sayfa, bakiyeyi tahsil etmek için sizin müşteriyle iletişime geçeceğinizi söyler. Kalan tutar teslimde ödeniyorsa ve kapora henüz alınmadıysa (ödeme kaydı ve ödenmiş WooCommerce siparişi yoksa) düğme görünmez ve müşteri "Kaporanız henüz alınmadı. Ödeme için sizinle iletişime geçeceğiz." yazısını görür; kapora kutusundan ödeme bağlantısı göndermeye devam edebilirsiniz.
@@ -249,6 +266,8 @@ Hesabım, e-postalar ve rezervasyon ekranları siparişin bütününü değil, o
 
 **Yalnızca kısmen tamamlanan iade** (6.6.1'den beri). Birden çok siparişli bir iade yalnızca kısmen gerçekleşirse ekran kırmızı hata yerine, dönen tutarı belirten sarı bir uyarı gösterir ve sayfa kendiliğinden yenilenmez. Hâlâ iade edilmesi gereken tutar için iade kutusuna bakın.
 
+**Henüz ödenmemiş sipariş.** 6.9.0'dan itibaren böyle bir siparişteki bir rezervasyonu iptal etmek yalnız onun satırını siparişten çıkarır; müşteri kalanını öder. Siparişe bir not düşer. Müşteri o sırada ödemeye başlamışsa ödeme eski tutarla gelebilir: sipariş toplamını ödeme sağlayıcınızdaki tutarla karşılaştırın. WooCommerce sipariş toplamından fazlasını iade etmez; farkı ödeme sağlayıcınızın panelinden geri verin.
+
 ---
 
 ## ✉️ Müşteriye E-posta Gönder {#send-email-to-customer}
@@ -279,6 +298,7 @@ Rezervasyon listeleri ve widget'lar, WooCommerce entegrasyonu etkinse WooCommerc
 ### Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
+| 29.12.2026 | 6.9.0 | Rezervasyon talepleri: onaylama ya da reddetme, ödemeyi işaretleme ve işareti geri alma. |
 | 27.12.2026 | 6.8.0 | Ortak siparişte bir rezervasyonu iptal etmek artık siparişi iade etmiyor: satırını iade edip incelemeyi kapatın. |
 | 23.12.2026 | 6.7.0 | Personelin girdiği ya da değiştirdiği rezervasyonlarda kiralama günü sınırları, **Kiralama kuralları dışında kaydet** ve Gün farkı satırı. |
 | 15.12.2026 | 6.6.2 | Değiştirilen kalan ödeme bağlantısından gelen ödemenin uyarısı, elle kaydedilen para ve iadenin ödenmiş siparişle değiştiğini de söyler. |

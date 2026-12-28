@@ -171,6 +171,23 @@ On a booking whose remaining amount is paid online, **Mark Payment Received** an
 - When **Process Remaining Amount** records the remainder, a handed-over (in progress) or completed booking keeps its status; a pending or confirmed booking becomes Confirmed, or Completed if its rental has already ended. A pending booking is confirmed only while the vehicle is still free for its dates.
 - **Mark Payment Received** also shows while a booking awaits payment and while a payment receipt waits for verification. It is hidden once the booking is delivered or closed.
 
+### Rental requests: pay at pickup {#rental-requests}
+
+With [Pay at pickup](../02-core-configuration/payments.md#pay-at-pickup), a booking from the site arrives as a request and nothing is paid online.
+
+| In the list | Meaning |
+| :--- | :--- |
+| **Pending**, with "until …" under it | The request waits for your answer. The row has **Approve** and **Reject**. |
+| **Due at pickup** | Nothing is paid yet. The whole amount is under **Remaining Amount**. |
+| **Payment not marked** | The pickup time has passed and nobody has marked the payment. |
+| **Paid** | You marked the payment as received. |
+
+The **Payment Management** box shows only what the booking needs next: **Approve request** and **Reject request**, then **Mark Payment Received**, then **Take the payment mark back**.
+
+- **Bookings you enter by hand** for your own vehicles follow the same rules while this payment type is chosen: the whole amount is due at pickup, and no deposit or payment link is offered. They have no time limit; a Pending one holds the vehicle until you change it.
+- **A paid request that could not be approved.** If you mark the order as paid in WooCommerce while the dates are already taken, the booking stays Pending and the box says why. Change the dates or the vehicle for the same price and approve it, or reject it and give the money back by hand.
+- **One vehicle of several:** rejecting or cancelling one booking of a request does not touch the others.
+
 ### Customer pays the remaining amount
 
 For a deposit booking, the customer can click **Pay Remaining Amount** in **My Account**, on the booking detail. A small WooCommerce order is created for the outstanding amount and the customer pays it with any payment method active on your site. If the deposit was paid outside the website, the page says you will contact the customer to collect the balance instead. If the remaining amount is paid at pickup and the deposit has not been taken yet (no payment recorded and no paid WooCommerce order), the button is not shown and the customer reads "Your deposit has not been received yet. We will contact you about the payment."; you can still send a payment link from the deposit box.
@@ -249,6 +266,8 @@ My Account, the e-mails and the booking screens show what was paid and refunded 
 
 **A refund that only partly goes through** (since 6.6.1). When a refund across several orders only partly succeeds, the screen shows a yellow warning with the amount that was returned, instead of a red failure, and the page does not reload by itself. Check the refund box for what is still due.
 
+**An order that is not paid yet.** Since 6.9.0, cancelling one booking of such an order takes only its line off; the customer pays the rest. The order gets a note. If the customer had already started a payment at that moment, it may still arrive for the previous amount: compare the order total with your payment provider. WooCommerce refunds no more than the order total, so give the difference back in the panel of the payment provider.
+
 ---
 
 ## ✉️ Send Email to Customer {#send-email-to-customer}
@@ -279,6 +298,7 @@ Booking lists and widgets show the WooCommerce order number when the WooCommerce
 ### Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
+| 29.12.2026 | 6.9.0 | Rental requests: approve or reject, mark the payment and take the mark back. |
 | 27.12.2026 | 6.8.0 | Cancelling one booking of a shared order no longer refunds the order: refund its line, then close the review. |
 | 23.12.2026 | 6.7.0 | Rental day limits for bookings entered or changed by staff, **Save outside the rental rules**, and the Day difference line. |
 | 15.12.2026 | 6.6.2 | The warning for a payment through a replaced remaining-payment link also says that hand-recorded money and refunds are replaced by the paid order. |

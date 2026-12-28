@@ -45,6 +45,10 @@ Core messages related to the customer's rental process. Each one has its own **E
   - **Rental Agreement Copy (Customer):** the copy of the agreement the renter accepted.
   - **Vehicle Handover Record (Customer):** the record of the vehicle's condition at handover.
   - **Vehicle Return Record (Customer):** the record of the vehicle's condition at return.
+- **Rental request e-mails** (since 6.9.0): three customer e-mails for [Pay at pickup](./payments.md#pay-at-pickup). They are listed while that payment type is chosen, and you can edit their subject and text. Requests that wait when you choose another payment type still get them.
+  - **Rental Request Received (Customer):** sent instead of the new booking e-mail when a customer sends a request.
+  - **Rental Request Approved (Customer):** sent when you approve the request.
+  - **Rental Request Declined (Customer):** sent when you reject the request or do not answer it in time.
 
 The subject and content you see in these fields are exactly what is sent. If you saved the settings screen with an earlier default subject, the new default is shown and used; a subject you wrote yourself is kept.
 
@@ -94,6 +98,7 @@ Add the following codes within `{}` brackets in template content to have data po
 - `{total_price}`: Total amount.
 - `{contact_name}` / `{salutation_name}`: Customer name; the second is meant for greetings and prints "valued customer" when there is no name.
 - `{site_name}`: Your site's name.
+- Only in the three rental request e-mails: `{request_reference}` (the booking number, with the vehicle's name when several were requested together), `{request_deadline}` (the last time to answer), `{request_due_label}` and `{request_due}` (the label and the amount to pay at pickup), and `{request_note_received}`, `{request_note_approved}`, `{request_note_declined}` (a sentence that follows the payment, for example "There is nothing to pay now.").
 
 **Values are printed as text.** What a tag puts into the e-mail body (a customer's name, a vehicle title, a message) is printed as text, not as HTML, so a link or markup typed into a name does not become a link in the e-mail. Tags whose name ends in `url` (for example `{my_account_url}`) are cleaned as a link address. The subject line is unchanged. MHM Rentiva Pro's saved e-mail bodies (vendor, message, payout and vehicle e-mails) work the same from Pro 6.7.2.
 
@@ -125,6 +130,7 @@ On a booking's edit screen, the **Send Email to Customer** box lets you pick a t
 ### Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
+| 29.12.2026 | 6.9.0 | Three e-mails of a rental request and their tags. |
 | 15.12.2026 | 6.6.1 | A cancellation through MHM Rentiva's cancel flow sends the administrator one notice instead of two. |
 | 14.12.2026 | 6.6.0 | Three rental document e-mails added: Rental Agreement Copy, Vehicle Handover Record and Vehicle Return Record (Customer). |
 | 03.12.2026 | 6.5.2 / Pro 6.7.2 | Tag values printed as text; bank transfer deadline at the end of the booking e-mail. |

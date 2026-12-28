@@ -106,6 +106,12 @@ Diese werden bei einer Buchung, deren Restbetrag online bezahlt wird, nicht ange
 ### Eine Karte wurde abgelehnt. Wird die Buchung storniert?
 Nein. Die Buchung wartet auf die Zahlung, und der Kunde kann über den WooCommerce-Link **Bezahlen** erneut zahlen. Sie wird nur dann automatisch storniert, wenn innerhalb der **Zahlungsfrist (Minuten)** keine Zahlung eingeht.
 
+### Besucher können keine Mietanfrage senden (Zahlung bei Abholung).
+Öffne MHM Rentiva > Einstellungen > Tab „Zahlung“. Die Kassenseite muss vorhanden und veröffentlicht sein; sonst warnt dich der Bildschirm. Liest der Besucher „Bitte warte, bis deine offenen Anfragen beantwortet sind, bevor du eine weitere sendest.“, beantworte zuerst die wartenden Anfragen. „Eine deiner früheren Anfragen konnte nicht rechtzeitig bestätigt werden. Bitte kontaktiere uns, um zu buchen.“ bedeutet, dass mehrere seiner Anfragen in den letzten 7 Tagen unbeantwortet abgelaufen sind. Siehe [Zahlung bei Abholung](../02-core-configuration/payments.md#pay-at-pickup).
+
+### WooCommerce Analytics zeigt mehr Umsatz als MHM Rentiva.
+Bei Zahlung bei Abholung zählt WooCommerce Analytics auch Anfragen, die noch nicht bezahlt sind. Nutze die Berichte von MHM Rentiva: Sie zählen eine Buchung, sobald du ihre Zahlung als erhalten markierst.
+
 ## Checkliste
 1. Gültigkeit der API-Schlüssel (Test vs. Live).
 2. Blockaden durch die Firewall (WAF).
@@ -116,6 +122,7 @@ Nein. Die Buchung wartet auf die Zahlung, und der Kunde kann über den WooCommer
 ## Änderungsprotokoll
 | Datum | Version | Hinweis |
 |---|---|---|
+| 29.12.2026 | 6.9.0 | Fragen zur Zahlung bei Abholung. |
 | 01.12.2026 | 6.5.0 | Fragen zur Restzahlung hinzugefügt. |
 | 01.12.2026 | 6.5.0 | Fragen zur Restzahlung hinzugefügt. |
 | 18.11.2026 | 6.4.0 | Fragen zu Warenkorb, Zahlungsseite und Gästen hinzugefügt. |

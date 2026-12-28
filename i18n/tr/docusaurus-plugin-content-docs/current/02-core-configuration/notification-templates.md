@@ -45,6 +45,10 @@ Müşterinin kiralama süreciyle ilgili temel mesajlar. Her birinin kendi **Etki
   - **Kira sözleşmesi nüshası (müşteri):** kiracının kabul ettiği sözleşmenin nüshası.
   - **Araç teslim tutanağı (müşteri):** teslimde aracın durumunu gösteren tutanak.
   - **Araç iade tutanağı (müşteri):** iadede aracın durumunu gösteren tutanak.
+- **Rezervasyon talebi e-postaları** (6.9.0 sürümünden beri): [Teslimde ödeme](./payments.md#pay-at-pickup) için üç müşteri e-postası. Bu ödeme türü seçiliyken listelenir; konularını ve metinlerini değiştirebilirsiniz. Başka bir ödeme türü seçtiğinizde bekleyen talepler bu e-postaları yine alır.
+  - **Rezervasyon talebi alındı (müşteri):** müşteri talep gönderdiğinde yeni rezervasyon e-postasının yerine gider.
+  - **Rezervasyon talebi onaylandı (müşteri):** talebi onayladığınızda gider.
+  - **Rezervasyon talebi onaylanmadı (müşteri):** talebi reddettiğinizde ya da süresinde yanıtlamadığınızda gider.
 
 Bu alanlarda gördüğünüz konu ve içerik, gönderilenin kendisidir. Ayarlar ekranını eski bir varsayılan konuyla kaydettiyseniz yeni varsayılan konu görünür ve kullanılır; kendi yazdığınız konu korunur.
 
@@ -94,6 +98,7 @@ Aşağıya bakın.
 - `{total_price}`: Toplam tutar.
 - `{contact_name}` / `{salutation_name}`: Müşteri adı; ikincisi selamlama içindir ve ad yoksa "değerli müşterimiz" yazar.
 - `{site_name}`: Sitenizin adı.
+- Yalnız üç rezervasyon talebi e-postasında: `{request_reference}` (rezervasyon numarası; birden çok araç birlikte istendiyse aracın adıyla), `{request_deadline}` (son yanıt saati), `{request_due_label}` ve `{request_due}` (teslimde ödenecek tutarın etiketi ve kendisi) ile `{request_note_received}`, `{request_note_approved}`, `{request_note_declined}` (ödemenin durumuna göre değişen cümle, örneğin "Şimdi ödemeniz gereken bir tutar yok.").
 
 **Değerler düz metin olarak basılır.** Bir etiketin e-posta gövdesine koyduğu değer (müşteri adı, araç başlığı, mesaj) HTML olarak değil metin olarak basılır; bir ada yazılmış bağlantı ya da biçimlendirme e-postada bağlantıya dönüşmez. Adı `url` ile biten etiketler (örneğin `{my_account_url}`) bağlantı adresi olarak süzülür. Konu satırı değişmedi. MHM Rentiva Pro'nun kayıtlı e-posta gövdeleri (bayi, mesaj, ödeme ve araç e-postaları) Pro 6.7.2'den itibaren aynı şekilde çalışır.
 
@@ -125,6 +130,7 @@ Bir rezervasyonun düzenleme ekranındaki **Müşteriye e-posta gönder** kutusu
 ### Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
+| 29.12.2026 | 6.9.0 | Rezervasyon talebinin üç e-postası ve etiketleri. |
 | 15.12.2026 | 6.6.1 | MHM Rentiva'nın iptal akışıyla yapılan iptal, yöneticiye iki yerine tek bildirim gönderir. |
 | 14.12.2026 | 6.6.0 | Üç kiralama belgesi e-postası eklendi: Kira sözleşmesi nüshası, Araç teslim tutanağı ve Araç iade tutanağı (müşteri). |
 | 03.12.2026 | 6.5.2 / Pro 6.7.2 | Etiket değerleri düz metin olarak basılır; rezervasyon e-postasının sonunda havale son tarihi. |

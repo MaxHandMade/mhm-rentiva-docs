@@ -106,6 +106,12 @@ Kalan tutarı çevrimiçi ödenen rezervasyonda sunulmazlar; çünkü her ödeme
 ### Kart reddedildi. Rezervasyon iptal olur mu?
 Hayır. Rezervasyon ödemeyi bekler ve müşteri WooCommerce'in **Öde** bağlantısından yeniden ödeyebilir. Yalnızca **Ödeme son tarihi (dakika)** içinde ödeme gelmezse otomatik iptal edilir.
 
+### Ziyaretçiler rezervasyon talebi gönderemiyor (teslimde ödeme).
+MHM Rentiva > Ayarlar > Ödeme sekmesini açın. Ödeme sayfası var olmalı ve yayında olmalı; değilse ekran uyarır. Ziyaretçi "Yeni bir talep göndermeden önce lütfen bekleyen taleplerinizin yanıtlanmasını bekleyin." yazısını görüyorsa önce bekleyen talepleri yanıtlayın. "Önceki bir talebiniz zamanında onaylanmadı. Rezervasyon için lütfen bizimle iletişime geçin." yazısı, birkaç talebinin son 7 günde yanıtlanmadan süresinin dolduğunu gösterir. Ayrıntı: [Teslimde Ödeme](../02-core-configuration/payments.md#pay-at-pickup).
+
+### WooCommerce Analytics, MHM Rentiva'dan daha fazla gelir gösteriyor.
+Teslimde ödeme açıkken WooCommerce Analytics henüz ödenmemiş talepleri de sayar. MHM Rentiva raporlarını kullanın: rezervasyonu, ödemesini alındı olarak işaretlediğinizde sayar.
+
 ## Denetim Listesi
 1. API anahtarlarının doğruluğu (Test vs Live).
 2. Güvenlik duvarı (WAF) blokları.
@@ -116,6 +122,7 @@ Hayır. Rezervasyon ödemeyi bekler ve müşteri WooCommerce'in **Öde** bağlan
 ## Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 |---|---|---|
+| 29.12.2026 | 6.9.0 | Teslimde ödeme soruları. |
 | 01.12.2026 | 6.5.0 | Kalan ödeme soruları eklendi. |
 | 18.11.2026 | 6.4.0 | Sepet, ödeme sayfası ve misafir soruları eklendi. |
 | 19.03.2026 | 4.21.2 | API Hata Kodları, Status Mapping ve Ledger tutarlılık detayları eklendi. |

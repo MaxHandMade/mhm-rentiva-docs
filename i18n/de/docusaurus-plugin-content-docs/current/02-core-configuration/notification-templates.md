@@ -45,6 +45,10 @@ Grundlegende Nachrichten rund um den Mietvorgang des Kunden. Jede hat (sofern zu
   - **Kopie des Mietvertrags (Kunde):** die Kopie des Vertrags, den der Mieter akzeptiert hat.
   - **Fahrzeug-Übergabeprotokoll (Kunde):** das Protokoll über den Zustand des Fahrzeugs bei der Übergabe.
   - **Fahrzeug-Rückgabeprotokoll (Kunde):** das Protokoll über den Zustand des Fahrzeugs bei der Rückgabe.
+- **E-Mails zu Mietanfragen** (seit 6.9.0): drei Kunden-E-Mails für [Zahlung bei Abholung](./payments.md#pay-at-pickup). Sie werden aufgelistet, solange diese Zahlungsart gewählt ist; Betreff und Text kannst du ändern. Anfragen, die noch warten, wenn du eine andere Zahlungsart wählst, erhalten sie trotzdem.
+  - **Mietanfrage eingegangen (Kunde):** wird anstelle der E-Mail zur neuen Buchung gesendet, wenn ein Kunde eine Anfrage sendet.
+  - **Mietanfrage freigegeben (Kunde):** wird gesendet, wenn du die Anfrage freigibst.
+  - **Mietanfrage abgelehnt (Kunde):** wird gesendet, wenn du die Anfrage ablehnst oder nicht rechtzeitig beantwortest.
 
 Betreff und Inhalt, die du in diesen Feldern siehst, werden genau so gesendet. Wenn du die Einstellungsseite mit einem früheren Standard-Betreff gespeichert hast, wird der neue Standard angezeigt und verwendet; ein selbst geschriebener Betreff bleibt erhalten.
 
@@ -94,6 +98,7 @@ Füge die folgenden Codes in `{}`-Klammern in den Template-Inhalt ein, damit die
 - `{total_price}`: Gesamtbetrag.
 - `{contact_name}` / `{salutation_name}`: Kundenname; der zweite ist für Anreden gedacht und gibt „geschätzter Kunde“ aus, wenn kein Name vorhanden ist.
 - `{site_name}`: Der Name deiner Website.
+- Nur in den drei E-Mails zu Mietanfragen: `{request_reference}` (die Buchungsnummer, ergänzt um den Namen des Fahrzeugs, wenn mehrere zusammen angefragt wurden), `{request_deadline}` (letzter Zeitpunkt für die Antwort), `{request_due_label}` und `{request_due}` (Beschriftung und Betrag, der bei Abholung zu zahlen ist) sowie `{request_note_received}`, `{request_note_approved}`, `{request_note_declined}` (ein Satz, der sich nach der Zahlung richtet, zum Beispiel „Du musst jetzt nichts bezahlen.“).
 
 **Werte werden als Text ausgegeben.** Was ein Tag in den E-Mail-Text einsetzt (der Name eines Kunden, ein Fahrzeugtitel, eine Nachricht), wird als Text und nicht als HTML ausgegeben; ein Link oder Markup, das in einen Namen eingetippt wurde, wird in der E-Mail nicht zum Link. Tags, deren Name auf `url` endet (zum Beispiel `{my_account_url}`), werden als Linkadresse bereinigt. Die Betreffzeile bleibt unverändert. Die gespeicherten E-Mail-Texte von MHM Rentiva Pro (Anbieter-, Nachrichten-, Auszahlungs- und Fahrzeug-E-Mails) verhalten sich ab Pro 6.7.2 genauso.
 
@@ -125,6 +130,7 @@ Auf der Bearbeitungsseite einer Buchung kannst du in der Box **E-Mail an Kunden 
 ### Änderungsprotokoll
 | Datum | Version | Hinweis |
 | :--- | :--- | :--- |
+| 29.12.2026 | 6.9.0 | Drei E-Mails einer Mietanfrage und ihre Tags. |
 | 15.12.2026 | 6.6.1 | Eine Stornierung über den Stornierungsablauf von MHM Rentiva sendet dem Administrator eine Benachrichtigung statt zwei. |
 | 14.12.2026 | 6.6.0 | Drei E-Mails zu Mietdokumenten hinzugefügt: Kopie des Mietvertrags, Fahrzeug-Übergabeprotokoll und Fahrzeug-Rückgabeprotokoll (Kunde). |
 | 03.12.2026 | 6.5.2 / Pro 6.7.2 | Tag-Werte werden als Text ausgegeben; Überweisungsfrist am Ende der Buchungs-E-Mail. |

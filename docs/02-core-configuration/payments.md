@@ -28,7 +28,7 @@ The cart and payment pages show the booking steps and a summary of the rental (v
 
 | Where | Label | Meaning |
 | :--- | :--- | :--- |
-| Cart and payment page | **Due now** | The amount charged now (the deposit, or the full price). |
+| Cart and payment page | **Due now** | The amount charged now (the deposit, or the full price; 0 for a [rental request](#pay-at-pickup)). |
 | Booking summary | **Due at pickup** | The remaining amount paid when the vehicle is handed over. When the remaining amount is paid online, this row reads, for example, **Online by 24 December 2026 10:00** instead. |
 | Thank-you page | **Deposit paid** / **Deposit to send** | The deposit row follows how the money stands: payment received, or bank transfer still to be sent. |
 
@@ -79,7 +79,7 @@ Used for bookings created manually from the admin panel.
 ## 💰 Deposit System
 
 MHM Rentiva features an advanced deposit (upfront payment) logic.
-- **Setup:** Set the deposit per vehicle, or site-wide in MHM Rentiva > Settings > Payment tab: **Rental Payment Type** (*Full Payment Required* or *Deposit (Percentage)*) and **Deposit Rate (%)**. A vehicle with its own deposit rate uses that rate instead. The default site-wide deposit is 10%.
+- **Setup:** Set the deposit per vehicle, or site-wide in MHM Rentiva > Settings > Payment tab: **Rental Payment Type** (*Full Payment Required*, *Deposit (Percentage)* or [*Pay at pickup*](#pay-at-pickup)) and **Deposit Rate (%)**. A vehicle with its own deposit rate uses that rate instead. The default site-wide deposit is 10%.
 - **How it Works:** If the total vehicle rental cost is 1000 and the deposit is set to 20%, only 200 is reflected in the WooCommerce cart. The remaining 800 appears as **Due at pickup**, or as **Online by 24 December 2026 10:00** when the remaining amount is paid online (see below).
 - **The two parts always add up.** The remaining amount is the total minus the deposit, so a deposit booking never costs a cent more than its total.
 
@@ -159,6 +159,94 @@ Four customer e-mails belong to this flow. Each has its own **Enabled** switch u
 :::info MHM Rentiva Pro
 With MHM Rentiva Pro 6.7.0, a vendor's vehicle always collects the remaining amount online, whatever this setting says. See the vendor pages for what vendors and their customers see.
 :::
+
+---
+
+## 🤝 Pay at Pickup: No Payment on the Site {#pay-at-pickup}
+
+Since 6.9.0. If you take the whole amount when you hand over the vehicle, choose **Pay at pickup**. The site then asks for no card, bank transfer or deposit. The visitor sends a **rental request**, you approve or reject it, and the booking is final once you approve it. The setting is off by default.
+
+:::warning Before you turn it on
+- **MHM Rentiva Pro users: update Pro to its latest version first**, then turn this on. An older Pro version counts requests nobody has paid as revenue.
+- Look at the revenue in **MHM Rentiva's own reports**. WooCommerce Analytics also counts requests that are not paid yet.
+:::
+
+### Turn it on
+
+1. Go to **MHM Rentiva > Settings > Payment tab** and set **Rental Payment Type** to **Pay at pickup**.
+2. Set **Time to approve a request (hours)**: 24 by default, from 1 to 720. A request you do not approve in this time is cancelled, the vehicle can be rented again and the customer gets an e-mail. If the pickup is sooner, the time ends at the pickup.
+3. Save. If the screen says that your checkout page is missing, press **Create the checkout page**. If it says that the page is not published, open it with **Edit the page** and publish it. Without this page visitors cannot send a request.
+
+A second warning appears when some of the three customer e-mails of a request are switched off, because customers then would not hear from you.
+
+![Pay at pickup in the payment settings](/img/docs/screens/pickup-settings-en.webp)
+
+*Settings > Payment tab with "Pay at pickup"*
+
+While it is on, the deposit rates of single vehicles, the **Remaining payment** setting and the **Prepayment notice** are not used for your own vehicles. Nothing is deleted: they work again when you choose another payment type.
+
+### Where it applies
+
+It applies to rentals of **your own vehicles**. These are paid as before, whatever you choose here:
+
+- vehicles of vendors (Pro),
+- transfers,
+- other products of your shop.
+
+They cannot share a cart with a rental request. The customer is told to send or remove the request first.
+
+### What the visitor sees
+
+- **Checkout page:** the vehicle, the dates and the price, the customer's details, and the box **Payment at pickup** instead of the payment methods. **Due now** is 0 and the whole amount is **Due at pickup**. The button reads **Send rental request**.
+- **Thank-you page:** "We have received your request", with the request number, the dates and the time by which you answer.
+- **My Account:** the booking is **Pending**, with **Due at pickup** under the amount. There is no pay button.
+- **Several vehicles** can be asked for in one request. Each one is its own booking: you approve, reject and mark the payment of each one separately.
+
+![Checkout of a rental request](/img/docs/screens/pickup-checkout-en.webp)
+
+*Checkout page: the request is sent without a payment*
+
+### Answer a request
+
+A request waits in the booking list as **Pending**, with the last time to answer under its status. Use **Approve** or **Reject** in the row, or **Approve request** and **Reject request** in the **Payment Management** box of the booking.
+
+- **Approve** confirms the booking. If the dates were taken meanwhile, it is refused with the reason: move the booking to other dates or another vehicle first.
+- **Reject** cancels the booking. The vehicle can be rented again.
+- **No answer in time:** the request is cancelled by itself. This also works while **Enable Auto Cancel** is off.
+
+The customer gets one e-mail for each of these. The texts are under [Notification Templates](./notification-templates.md).
+
+![Payment Management box of a request](/img/docs/screens/pickup-box-en.webp)
+
+*Booking edit screen: the request waits for your answer*
+
+### Mark the payment
+
+Take the amount when you hand over the vehicle, then press **Mark Payment Received** in the **Payment Management** box. From then on the booking counts as revenue.
+
+- An approved booking is **not cancelled because it is unpaid**. Once the pickup time has passed, the list and the box say **Payment not marked** until you mark it.
+- **Marked by mistake?** Press **Take the payment mark back**. The status of the booking does not change and it leaves the revenue. This is possible while no refund is recorded.
+- The price of a paid booking cannot be changed. Take the mark back first.
+- **A refund is given by hand.** You record it on the booking; no money moves by itself, because the site never took any.
+
+### Protection against fake requests
+
+A request costs nothing to send and holds the vehicle until you answer, so there is a limit on requests nobody has answered:
+
+- 5 for the same e-mail address or account, 10 for the same internet address,
+- 10 vehicles in one request.
+
+Requests that ran out without an answer in the last 7 days count too. If requests were refused because of the limit in the last 7 days, their number is shown under the setting.
+
+This slows misuse down; it is no complete protection. For more, turn off guest checkout in **WooCommerce > Settings > Accounts & Privacy**.
+
+:::note Sites behind a proxy or CDN
+If your site is behind a proxy such as Cloudflare, all visitors may appear to come from the proxy's address. A hotel or office network also shares one address. Developers can name the trusted proxy headers with the `mhmrentiva_trusted_proxy_ip_headers` filter and change the limits with `mhmrentiva_pickup_request_limits`; 0 switches a limit off.
+:::
+
+### Before you go back to an older version
+
+MHM Rentiva 6.8.x does not know requests: it would count them as revenue and could cancel the ones that are not paid. Before you go back, choose another payment type, save, answer the waiting requests and mark the payments you have received.
 
 ---
 
@@ -249,11 +337,13 @@ All WooCommerce-compatible plugins work with MHM Rentiva. The most commonly used
 - Rentals use the classic cart and payment pages; **cash on delivery** is not offered for rentals.
 - The **Deposit** feature lets you collect upfront payments.
 - **Offline** payment support is available for manually created bookings.
+- **Pay at pickup** takes rental requests without a payment on the site.
 - The **Remaining payment** setting lets you collect the rest of a deposit online, before free cancellation ends.
 
 ### Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
+| 29.12.2026 | 6.9.0 | **Pay at pickup**: rental requests without a payment on the site. |
 | 27.12.2026 | 6.8.0 | Several bookings or products in one order: cancelling one never refunds the order; refund the line of the booking. |
 | 23.12.2026 | 6.7.0 | Price changes in an open cart, rental day limits at checkout, retrying a declined payment, late deposits, and failed or on-hold orders. |
 | 14.12.2026 | 6.6.0 | Prepayment notice, refund review of cancelled paid orders, hourly check and notice, payment deadline counted from the booking time, real payment method and cleaner WooCommerce order screen. |

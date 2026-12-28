@@ -28,7 +28,7 @@ Las páginas de carrito y de pago muestran los pasos de la reserva y un resumen 
 
 | Dónde | Etiqueta | Significado |
 | :--- | :--- | :--- |
-| Carrito y página de pago | **A pagar ahora** | El importe que se cobra ahora (el anticipo o el precio completo). |
+| Carrito y página de pago | **A pagar ahora** | El importe que se cobra ahora (el anticipo o el precio completo; 0 en una [solicitud de alquiler](#pay-at-pickup)). |
 | Resumen de la reserva | **A pagar en la recogida** | El importe restante que se paga cuando se entrega el vehículo. Cuando el importe restante se paga en línea, esta fila muestra en su lugar, por ejemplo, **En línea antes del 24 de diciembre de 2026 a las 10:00**. |
 | Página de agradecimiento | **Anticipo pagado** / **Anticipo a enviar** | La fila del anticipo refleja el estado del dinero: pago recibido o transferencia bancaria aún pendiente de enviar. |
 
@@ -79,7 +79,7 @@ Se usan para las reservas creadas manualmente desde el panel de administración.
 ## 💰 Sistema de anticipo
 
 MHM Rentiva incluye una lógica avanzada de anticipo (pago por adelantado).
-- **Configuración:** Establece el anticipo por vehículo o para todo el sitio en MHM Rentiva > Ajustes > pestaña Pago: **Tipo de pago del alquiler** (*Pago completo obligatorio* o *Anticipo (porcentaje)*) y **Porcentaje de anticipo (%)**. Un vehículo con su propio porcentaje de anticipo usa ese porcentaje en su lugar. El anticipo por defecto para todo el sitio es del 10 %.
+- **Configuración:** Establece el anticipo por vehículo o para todo el sitio en MHM Rentiva > Ajustes > pestaña Pago: **Tipo de pago del alquiler** (*Pago completo obligatorio*, *Anticipo (porcentaje)* o [*Pago en la recogida*](#pay-at-pickup)) y **Porcentaje de anticipo (%)**. Un vehículo con su propio porcentaje de anticipo usa ese porcentaje en su lugar. El anticipo por defecto para todo el sitio es del 10 %.
 - **Cómo funciona:** Si el coste total del alquiler del vehículo es 1000 y el anticipo está configurado al 20 %, solo se reflejan 200 en el carrito de WooCommerce. Los 800 restantes aparecen como **A pagar en la recogida**, o como **En línea antes del 24 de diciembre de 2026 a las 10:00** cuando el importe restante se paga en línea (ver más abajo).
 - **Las dos partes siempre suman el total.** El importe restante es el total menos el anticipo, así que una reserva con anticipo nunca cuesta ni un céntimo más que su total.
 
@@ -159,6 +159,94 @@ Cuatro correos para el cliente forman parte de este flujo. Cada uno tiene su pro
 :::info MHM Rentiva Pro
 Con MHM Rentiva Pro 6.7.0, el vehículo de un vendedor siempre cobra el importe restante en línea, diga lo que diga este ajuste. Consulta las páginas de vendedores para ver qué ven los vendedores y sus clientes.
 :::
+
+---
+
+## 🤝 Pago en la recogida: sin pago en el sitio {#pay-at-pickup}
+
+Desde la 6.9.0. Si cobras el importe completo al entregar el vehículo, elige **Pago en la recogida**. El sitio no pide entonces tarjeta, transferencia bancaria ni anticipo. El visitante envía una **solicitud de alquiler**, tú la apruebas o la rechazas, y la reserva es definitiva cuando la apruebas. El ajuste está desactivado por defecto.
+
+:::warning Antes de activarlo
+- **Si usas MHM Rentiva Pro, actualiza primero Pro a su última versión** y activa después este ajuste. Una versión anterior de Pro cuenta como ingresos las solicitudes sin pagar.
+- Consulta los ingresos en **los informes propios de MHM Rentiva**. WooCommerce Analytics cuenta también las solicitudes que aún no se han pagado.
+:::
+
+### Cómo activarlo
+
+1. Ve a **MHM Rentiva > Ajustes > pestaña Pago** y pon **Tipo de pago del alquiler** en **Pago en la recogida**.
+2. Indica el **Plazo para aprobar una solicitud (horas)**: 24 por defecto, de 1 a 720. La solicitud que no apruebes en este plazo se cancela, el vehículo puede volver a alquilarse y el cliente recibe un correo electrónico. Si la recogida es antes, el plazo termina en la recogida.
+3. Guarda. Si la pantalla dice que falta tu página de finalizar compra, pulsa **Crear la página de finalizar compra**. Si dice que la página no está publicada, ábrela con **Editar la página** y publícala. Sin esta página los visitantes no pueden enviar solicitudes.
+
+Aparece un segundo aviso cuando alguno de los tres correos al cliente de una solicitud está desactivado, porque entonces los clientes no sabrían nada de ti.
+
+![Pago en la recogida en los ajustes de pago](/img/docs/screens/pickup-settings-es.webp)
+
+*Ajustes > pestaña Pago con «Pago en la recogida»*
+
+Mientras está activo, los porcentajes de anticipo de cada vehículo, el ajuste **Pago restante** y el **Aviso de pago anticipado** no se usan para tus propios vehículos. No se borra nada: vuelven a funcionar cuando eliges otro tipo de pago.
+
+### Dónde se aplica
+
+Se aplica a los alquileres de **tus propios vehículos**. Lo siguiente se paga como antes, elijas lo que elijas aquí:
+
+- los vehículos de vendedores (Pro),
+- los traslados,
+- los demás productos de tu tienda.
+
+No pueden compartir carrito con una solicitud de alquiler. Se le indica al cliente que envíe o quite antes la solicitud.
+
+### Qué ve el visitante
+
+- **Página de finalizar compra:** el vehículo, las fechas y el precio, los datos del cliente y el cuadro **Pago en la recogida** en lugar de los métodos de pago. **A pagar ahora** es 0 y el importe completo aparece en **A pagar en la recogida**. El botón dice **Enviar solicitud de alquiler**.
+- **Página de agradecimiento:** «Hemos recibido tu solicitud», con el número de solicitud, las fechas y el momento límite de tu respuesta.
+- **Mi cuenta:** la reserva está **Pendiente**, con **A pagar en la recogida** bajo el importe. No hay botón de pago.
+- **Varios vehículos** pueden pedirse en una sola solicitud. Cada uno es su propia reserva: apruebas, rechazas y marcas el pago de cada uno por separado.
+
+![Página de finalizar compra de una solicitud](/img/docs/screens/pickup-checkout-es.webp)
+
+*Página de finalizar compra: la solicitud se envía sin pago*
+
+### Responder a una solicitud
+
+La solicitud espera en la lista de reservas como **Pendiente**, con el momento límite de respuesta bajo su estado. Usa **Aprobar** o **Rechazar** en la fila, o **Aprobar solicitud** y **Rechazar solicitud** en el cuadro **Gestión de pagos** de la reserva.
+
+- **Aprobar** confirma la reserva. Si las fechas se ocuparon entretanto, se deniega indicando el motivo: mueve antes la reserva a otras fechas u otro vehículo.
+- **Rechazar** cancela la reserva. El vehículo puede volver a alquilarse.
+- **Sin respuesta a tiempo:** la solicitud se cancela sola. Funciona también con la cancelación automática desactivada.
+
+El cliente recibe un correo en cada uno de estos casos. Los textos están en [Plantillas de aviso](./notification-templates.md).
+
+![Cuadro Gestión de pagos de una solicitud](/img/docs/screens/pickup-box-es.webp)
+
+*Pantalla de edición de la reserva: la solicitud espera tu respuesta*
+
+### Marcar el pago
+
+Cobra el importe al entregar el vehículo y pulsa después **Marcar como pagado** en el cuadro **Gestión de pagos**. Desde ese momento la reserva cuenta como ingreso.
+
+- Una reserva aprobada **no se cancela por no estar pagada**. Cuando pasa la hora de recogida, la lista y el cuadro dicen **Pago sin marcar** hasta que lo marques.
+- **¿Lo marcaste por error?** Pulsa **Retirar la marca de pago**. El estado de la reserva no cambia y sale de los ingresos. Se puede hacer mientras no haya un reembolso registrado.
+- El precio de una reserva pagada no se puede cambiar. Retira antes la marca.
+- **El reembolso se hace manualmente.** Lo registras en la reserva; no se mueve dinero automáticamente, porque el sitio no cobró nada.
+
+### Protección contra solicitudes falsas
+
+Enviar una solicitud no cuesta nada y retiene el vehículo hasta que respondes. Por eso hay un límite de solicitudes sin responder:
+
+- 5 para la misma dirección de correo o cuenta, 10 para la misma dirección de internet,
+- 10 vehículos en una solicitud.
+
+Las solicitudes que vencieron sin respuesta en los últimos 7 días también cuentan. Si en los últimos 7 días se rechazaron solicitudes por este límite, su número aparece bajo el ajuste.
+
+Esto frena el abuso, pero no es una protección completa. Para más protección, desactiva la compra como invitado en **WooCommerce > Ajustes > Cuentas y privacidad**.
+
+:::note Sitios detrás de un proxy o CDN
+Si tu sitio está detrás de un proxy como Cloudflare, puede parecer que todos los visitantes vienen de la dirección del proxy. La red de un hotel o de una oficina también comparte una dirección. Los desarrolladores pueden indicar las cabeceras de proxy de confianza con el filtro `mhmrentiva_trusted_proxy_ip_headers` y cambiar los límites con `mhmrentiva_pickup_request_limits`; 0 desactiva un límite.
+:::
+
+### Antes de volver a una versión anterior
+
+MHM Rentiva 6.8.x no conoce las solicitudes: las contaría como ingresos y podría cancelar las que no están pagadas. Antes de volver, elige otro tipo de pago, guarda, responde a las solicitudes que esperan y marca los pagos que hayas recibido.
 
 ---
 
@@ -249,11 +337,13 @@ Todos los plugins compatibles con WooCommerce funcionan con MHM Rentiva. Los má
 - Los alquileres usan las páginas de carrito y de pago clásicas; el **contra reembolso** no se ofrece para alquileres.
 - La función **Anticipo** te permite cobrar pagos por adelantado.
 - Hay soporte para pagos **Fuera de línea** en las reservas creadas manualmente.
+- **Pago en la recogida** acepta solicitudes de alquiler sin pago en el sitio.
 - El ajuste **Pago restante** te permite cobrar el resto de un anticipo en línea, antes de que termine la cancelación gratuita.
 
 ### Registro de cambios
 | Fecha | Versión | Nota |
 | :--- | :--- | :--- |
+| 29.12.2026 | 6.9.0 | **Pago en la recogida**: solicitudes de alquiler sin pago en el sitio. |
 | 27.12.2026 | 6.8.0 | Varias reservas o productos en un pedido: cancelar una nunca reembolsa el pedido; reembolsa la línea de la reserva. |
 | 23.12.2026 | 6.7.0 | Cambios de precio en un carrito abierto, límites de días de alquiler en el pago, repetir un pago rechazado, anticipos tardíos y pedidos fallidos o en espera. |
 | 14.12.2026 | 6.6.0 | Aviso de pago anticipado, revisión de reembolso de pedidos pagados cancelados, comprobación cada hora y aviso, plazo de pago contado desde la hora de la reserva, método de pago real y pantalla de pedido de WooCommerce más limpia. |
