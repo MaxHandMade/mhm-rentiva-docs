@@ -298,7 +298,7 @@ Rezervasyon listeleri ve widget'lar, WooCommerce entegrasyonu etkinse WooCommerc
 ### Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
-| XX.01.2027 | 6.9.0 | Rezervasyon talepleri: onaylama ya da reddetme, ödemeyi işaretleme ve işareti geri alma. |
+| 29.12.2026 | 6.9.0 | Rezervasyon talepleri: onaylama ya da reddetme, ödemeyi işaretleme ve işareti geri alma. |
 | 27.12.2026 | 6.8.0 | Ortak siparişte bir rezervasyonu iptal etmek artık siparişi iade etmiyor: satırını iade edip incelemeyi kapatın. |
 | 23.12.2026 | 6.7.0 | Personelin girdiği ya da değiştirdiği rezervasyonlarda kiralama günü sınırları, **Kiralama kuralları dışında kaydet** ve Gün farkı satırı. |
 | 15.12.2026 | 6.6.2 | Değiştirilen kalan ödeme bağlantısından gelen ödemenin uyarısı, elle kaydedilen para ve iadenin ödenmiş siparişle değiştiğini de söyler. |

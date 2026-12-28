@@ -130,7 +130,7 @@ Auf der Bearbeitungsseite einer Buchung kannst du in der Box **E-Mail an Kunden 
 ### Änderungsprotokoll
 | Datum | Version | Hinweis |
 | :--- | :--- | :--- |
-| XX.01.2027 | 6.9.0 | Drei E-Mails einer Mietanfrage und ihre Tags. |
+| 29.12.2026 | 6.9.0 | Drei E-Mails einer Mietanfrage und ihre Tags. |
 | 15.12.2026 | 6.6.1 | Eine Stornierung über den Stornierungsablauf von MHM Rentiva sendet dem Administrator eine Benachrichtigung statt zwei. |
 | 14.12.2026 | 6.6.0 | Drei E-Mails zu Mietdokumenten hinzugefügt: Kopie des Mietvertrags, Fahrzeug-Übergabeprotokoll und Fahrzeug-Rückgabeprotokoll (Kunde). |
 | 03.12.2026 | 6.5.2 / Pro 6.7.2 | Tag-Werte werden als Text ausgegeben; Überweisungsfrist am Ende der Buchungs-E-Mail. |

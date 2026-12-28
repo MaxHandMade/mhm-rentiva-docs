@@ -298,7 +298,7 @@ Buchungslisten und Widgets zeigen die WooCommerce-Bestellnummer, wenn die WooCom
 ### Änderungsprotokoll
 | Datum | Version | Hinweis |
 | :--- | :--- | :--- |
-| XX.01.2027 | 6.9.0 | Mietanfragen: freigeben oder ablehnen, Zahlung markieren und Markierung zurücknehmen. |
+| 29.12.2026 | 6.9.0 | Mietanfragen: freigeben oder ablehnen, Zahlung markieren und Markierung zurücknehmen. |
 | 27.12.2026 | 6.8.0 | Die Stornierung einer Buchung aus einer gemeinsamen Bestellung erstattet die Bestellung nicht mehr: Position erstatten, dann Prüfung abschließen. |
 | 23.12.2026 | 6.7.0 | Grenzen für Miettage bei Buchungen, die Mitarbeitende eintragen oder ändern, **Außerhalb der Mietregeln speichern** und die Zeile Tagesdifferenz. |
 | 15.12.2026 | 6.6.2 | Die Warnung zu einer Zahlung über einen ersetzten Restzahlungslink sagt auch, dass die bezahlte Bestellung von Hand erfasstes Geld und Erstattungen ersetzt. |

@@ -122,7 +122,7 @@ Teslimde ödeme açıkken WooCommerce Analytics henüz ödenmemiş talepleri de 
 ## Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 |---|---|---|
-| XX.01.2027 | 6.9.0 | Teslimde ödeme soruları. |
+| 29.12.2026 | 6.9.0 | Teslimde ödeme soruları. |
 | 01.12.2026 | 6.5.0 | Kalan ödeme soruları eklendi. |
 | 18.11.2026 | 6.4.0 | Sepet, ödeme sayfası ve misafir soruları eklendi. |
 | 19.03.2026 | 4.21.2 | API Hata Kodları, Status Mapping ve Ledger tutarlılık detayları eklendi. |

@@ -343,7 +343,7 @@ Alle WooCommerce-kompatiblen Plugins funktionieren mit MHM Rentiva. Die am häuf
 ### Änderungsprotokoll
 | Datum | Version | Hinweis |
 | :--- | :--- | :--- |
-| XX.01.2027 | 6.9.0 | **Zahlung bei Abholung**: Mietanfragen ohne Zahlung auf der Website. |
+| 29.12.2026 | 6.9.0 | **Zahlung bei Abholung**: Mietanfragen ohne Zahlung auf der Website. |
 | 27.12.2026 | 6.8.0 | Mehrere Buchungen oder Produkte in einer Bestellung: eine Stornierung erstattet die Bestellung nie; erstatte die Position der Buchung. |
 | 23.12.2026 | 6.7.0 | Preisänderungen im offenen Warenkorb, Grenzen für Miettage im Checkout, Wiederholen einer abgelehnten Zahlung, späte Anzahlungen und fehlgeschlagene oder zurückgestellte Bestellungen. |
 | 14.12.2026 | 6.6.0 | Hinweis zur Vorauszahlung, Erstattungsprüfung stornierter bezahlter Bestellungen, stündliche Kontrolle und Hinweis, Zahlungsfrist ab dem Buchungszeitpunkt, tatsächliche Zahlungsmethode und aufgeräumterer WooCommerce-Bestellbildschirm. |

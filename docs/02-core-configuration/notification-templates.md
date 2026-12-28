@@ -130,7 +130,7 @@ On a booking's edit screen, the **Send Email to Customer** box lets you pick a t
 ### Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
-| XX.01.2027 | 6.9.0 | Three e-mails of a rental request and their tags. |
+| 29.12.2026 | 6.9.0 | Three e-mails of a rental request and their tags. |
 | 15.12.2026 | 6.6.1 | A cancellation through MHM Rentiva's cancel flow sends the administrator one notice instead of two. |
 | 14.12.2026 | 6.6.0 | Three rental document e-mails added: Rental Agreement Copy, Vehicle Handover Record and Vehicle Return Record (Customer). |
 | 03.12.2026 | 6.5.2 / Pro 6.7.2 | Tag values printed as text; bank transfer deadline at the end of the booking e-mail. |

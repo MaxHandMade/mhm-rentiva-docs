@@ -122,7 +122,7 @@ Con el pago en la recogida, WooCommerce Analytics cuenta también las solicitude
 ## Registro de cambios
 | Fecha | Versión | Nota |
 |---|---|---|
-| XX.01.2027 | 6.9.0 | Preguntas sobre el pago en la recogida. |
+| 29.12.2026 | 6.9.0 | Preguntas sobre el pago en la recogida. |
 | 01.12.2026 | 6.5.0 | Se han añadido preguntas sobre el pago restante. |
 | 01.12.2026 | 6.5.0 | Se han añadido preguntas sobre el pago restante. |
 | 18.11.2026 | 6.4.0 | Se han añadido preguntas sobre el carrito, la página de pago y los invitados. |

@@ -122,7 +122,7 @@ With pay at pickup, WooCommerce Analytics also counts requests that are not paid
 ## Changelog
 | Date | Version | Note |
 |---|---|---|
-| XX.01.2027 | 6.9.0 | Questions about pay at pickup. |
+| 29.12.2026 | 6.9.0 | Questions about pay at pickup. |
 | 01.12.2026 | 6.5.0 | Remaining payment questions added. |
 | 01.12.2026 | 6.5.0 | Remaining payment questions added. |
 | 18.11.2026 | 6.4.0 | Cart, payment page and guest questions added. |

@@ -130,7 +130,7 @@ Bir rezervasyonun düzenleme ekranındaki **Müşteriye e-posta gönder** kutusu
 ### Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
-| XX.01.2027 | 6.9.0 | Rezervasyon talebinin üç e-postası ve etiketleri. |
+| 29.12.2026 | 6.9.0 | Rezervasyon talebinin üç e-postası ve etiketleri. |
 | 15.12.2026 | 6.6.1 | MHM Rentiva'nın iptal akışıyla yapılan iptal, yöneticiye iki yerine tek bildirim gönderir. |
 | 14.12.2026 | 6.6.0 | Üç kiralama belgesi e-postası eklendi: Kira sözleşmesi nüshası, Araç teslim tutanağı ve Araç iade tutanağı (müşteri). |
 | 03.12.2026 | 6.5.2 / Pro 6.7.2 | Etiket değerleri düz metin olarak basılır; rezervasyon e-postasının sonunda havale son tarihi. |

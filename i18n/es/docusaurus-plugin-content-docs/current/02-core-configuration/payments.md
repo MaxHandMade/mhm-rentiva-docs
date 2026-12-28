@@ -343,7 +343,7 @@ Todos los plugins compatibles con WooCommerce funcionan con MHM Rentiva. Los má
 ### Registro de cambios
 | Fecha | Versión | Nota |
 | :--- | :--- | :--- |
-| XX.01.2027 | 6.9.0 | **Pago en la recogida**: solicitudes de alquiler sin pago en el sitio. |
+| 29.12.2026 | 6.9.0 | **Pago en la recogida**: solicitudes de alquiler sin pago en el sitio. |
 | 27.12.2026 | 6.8.0 | Varias reservas o productos en un pedido: cancelar una nunca reembolsa el pedido; reembolsa la línea de la reserva. |
 | 23.12.2026 | 6.7.0 | Cambios de precio en un carrito abierto, límites de días de alquiler en el pago, repetir un pago rechazado, anticipos tardíos y pedidos fallidos o en espera. |
 | 14.12.2026 | 6.6.0 | Aviso de pago anticipado, revisión de reembolso de pedidos pagados cancelados, comprobación cada hora y aviso, plazo de pago contado desde la hora de la reserva, método de pago real y pantalla de pedido de WooCommerce más limpia. |

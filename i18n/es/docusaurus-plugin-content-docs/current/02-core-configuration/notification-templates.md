@@ -130,7 +130,7 @@ En la pantalla de edición de una reserva, la caja **Enviar correo electrónico 
 ### Registro de cambios
 | Fecha | Versión | Nota |
 | :--- | :--- | :--- |
-| XX.01.2027 | 6.9.0 | Tres correos de una solicitud de alquiler y sus etiquetas. |
+| 29.12.2026 | 6.9.0 | Tres correos de una solicitud de alquiler y sus etiquetas. |
 | 15.12.2026 | 6.6.1 | Una cancelación por el flujo de cancelación de MHM Rentiva envía al administrador un aviso en lugar de dos. |
 | 14.12.2026 | 6.6.0 | Se añaden tres correos de documentos de alquiler: Copia del contrato de alquiler, Acta de entrega del vehículo y Acta de devolución del vehículo (Cliente). |
 | 03.12.2026 | 6.5.2 / Pro 6.7.2 | Los valores de las etiquetas se imprimen como texto; plazo de la transferencia al final del correo de la reserva. |

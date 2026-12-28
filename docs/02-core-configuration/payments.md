@@ -343,7 +343,7 @@ All WooCommerce-compatible plugins work with MHM Rentiva. The most commonly used
 ### Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
-| XX.01.2027 | 6.9.0 | **Pay at pickup**: rental requests without a payment on the site. |
+| 29.12.2026 | 6.9.0 | **Pay at pickup**: rental requests without a payment on the site. |
 | 27.12.2026 | 6.8.0 | Several bookings or products in one order: cancelling one never refunds the order; refund the line of the booking. |
 | 23.12.2026 | 6.7.0 | Price changes in an open cart, rental day limits at checkout, retrying a declined payment, late deposits, and failed or on-hold orders. |
 | 14.12.2026 | 6.6.0 | Prepayment notice, refund review of cancelled paid orders, hourly check and notice, payment deadline counted from the booking time, real payment method and cleaner WooCommerce order screen. |

@@ -298,7 +298,7 @@ Booking lists and widgets show the WooCommerce order number when the WooCommerce
 ### Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
-| XX.01.2027 | 6.9.0 | Rental requests: approve or reject, mark the payment and take the mark back. |
+| 29.12.2026 | 6.9.0 | Rental requests: approve or reject, mark the payment and take the mark back. |
 | 27.12.2026 | 6.8.0 | Cancelling one booking of a shared order no longer refunds the order: refund its line, then close the review. |
 | 23.12.2026 | 6.7.0 | Rental day limits for bookings entered or changed by staff, **Save outside the rental rules**, and the Day difference line. |
 | 15.12.2026 | 6.6.2 | The warning for a payment through a replaced remaining-payment link also says that hand-recorded money and refunds are replaced by the paid order. |

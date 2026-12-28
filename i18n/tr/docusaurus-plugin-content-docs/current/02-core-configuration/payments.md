@@ -343,7 +343,7 @@ WooCommerce ile uyumlu tüm eklentiler MHM Rentiva ile çalışır. En sık kull
 ### Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
-| XX.01.2027 | 6.9.0 | **Teslimde ödeme**: sitede ödeme alınmadan rezervasyon talebi. |
+| 29.12.2026 | 6.9.0 | **Teslimde ödeme**: sitede ödeme alınmadan rezervasyon talebi. |
 | 27.12.2026 | 6.8.0 | Tek siparişte birkaç rezervasyon ya da ürün: birini iptal etmek siparişi iade etmez; rezervasyonun satırını iade edin. |
 | 23.12.2026 | 6.7.0 | Açık sepette fiyat değişikliği, ödemede kiralama günü sınırları, reddedilen ödemeyi yeniden deneme, geç kalan kapora, başarısız ya da beklemedeki siparişler. |
 | 14.12.2026 | 6.6.0 | Ön ödeme bildirimi, iptal edilen ödenmiş siparişlerin iade incelemesi, saatlik denetim ve uyarı, rezervasyon anından sayılan ödeme son tarihi, gerçek ödeme yöntemi ve daha temiz WooCommerce sipariş ekranı. |

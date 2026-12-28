@@ -298,7 +298,7 @@ Las listas y los widgets de reservas muestran el número de pedido de WooCommerc
 ### Registro de cambios
 | Fecha | Versión | Nota |
 | :--- | :--- | :--- |
-| XX.01.2027 | 6.9.0 | Solicitudes de alquiler: aprobar o rechazar, marcar el pago y retirar la marca. |
+| 29.12.2026 | 6.9.0 | Solicitudes de alquiler: aprobar o rechazar, marcar el pago y retirar la marca. |
 | 27.12.2026 | 6.8.0 | Cancelar una reserva de un pedido compartido ya no reembolsa el pedido: reembolsa su línea y cierra la revisión. |
 | 23.12.2026 | 6.7.0 | Límites de días de alquiler en las reservas que introduce o cambia el personal, **Guardar fuera de las reglas de alquiler** y la línea Diferencia por día. |
 | 15.12.2026 | 6.6.2 | El aviso de un pago por un enlace de pago restante sustituido indica también que el pedido pagado sustituye al dinero y a los reembolsos registrados a mano. |

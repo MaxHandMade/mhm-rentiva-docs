@@ -122,7 +122,7 @@ Bei Zahlung bei Abholung zählt WooCommerce Analytics auch Anfragen, die noch ni
 ## Änderungsprotokoll
 | Datum | Version | Hinweis |
 |---|---|---|
-| XX.01.2027 | 6.9.0 | Fragen zur Zahlung bei Abholung. |
+| 29.12.2026 | 6.9.0 | Fragen zur Zahlung bei Abholung. |
 | 01.12.2026 | 6.5.0 | Fragen zur Restzahlung hinzugefügt. |
 | 01.12.2026 | 6.5.0 | Fragen zur Restzahlung hinzugefügt. |
 | 18.11.2026 | 6.4.0 | Fragen zu Warenkorb, Zahlungsseite und Gästen hinzugefügt. |
