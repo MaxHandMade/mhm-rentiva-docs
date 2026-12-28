@@ -45,6 +45,10 @@ Mensajes principales relacionados con el proceso de alquiler del cliente. Cada u
   - **Copia del contrato de alquiler (Cliente):** la copia del contrato que aceptó el arrendatario.
   - **Acta de entrega del vehículo (Cliente):** el acta del estado del vehículo en la entrega.
   - **Acta de devolución del vehículo (Cliente):** el acta del estado del vehículo en la devolución.
+- **Correos de solicitudes de alquiler** (desde la 6.9.0): tres correos al cliente para [Pago en la recogida](./payments.md#pay-at-pickup). Aparecen mientras ese tipo de pago está elegido y puedes cambiar su asunto y su texto. Las solicitudes que aún esperan cuando eliges otro tipo de pago también los reciben.
+  - **Solicitud de alquiler recibida (cliente):** se envía en lugar del correo de nueva reserva cuando un cliente envía una solicitud.
+  - **Solicitud de alquiler aprobada (cliente):** se envía cuando apruebas la solicitud.
+  - **Solicitud de alquiler rechazada (cliente):** se envía cuando rechazas la solicitud o no la respondes a tiempo.
 
 El asunto y el contenido que ves en estos campos son exactamente lo que se envía. Si guardaste la pantalla de ajustes con un asunto predeterminado anterior, se muestra y se usa el nuevo asunto predeterminado; un asunto que hayas escrito tú se conserva.
 
@@ -94,6 +98,7 @@ Añade los siguientes códigos entre corchetes `{}` en el contenido de la planti
 - `{total_price}`: importe total.
 - `{contact_name}` / `{salutation_name}`: nombre del cliente; el segundo está pensado para saludos y muestra «estimado cliente» cuando no hay nombre.
 - `{site_name}`: el nombre de tu sitio.
+- Solo en los tres correos de solicitudes de alquiler: `{request_reference}` (el número de reserva, con el nombre del vehículo cuando se solicitaron varios a la vez), `{request_deadline}` (el momento límite de respuesta), `{request_due_label}` y `{request_due}` (la etiqueta y el importe a pagar en la recogida), y `{request_note_received}`, `{request_note_approved}`, `{request_note_declined}` (una frase que cambia según el pago, por ejemplo «Ahora no tienes que pagar nada.»).
 
 **Los valores se imprimen como texto.** Lo que una etiqueta pone en el cuerpo del correo (el nombre de un cliente, el título de un vehículo, un mensaje) se imprime como texto, no como HTML, de modo que un enlace o una marca escritos en un nombre no se convierten en un enlace en el correo. Las etiquetas cuyo nombre termina en `url` (por ejemplo, `{my_account_url}`) se limpian como dirección de enlace. La línea de asunto no cambia. Los cuerpos de correo guardados de MHM Rentiva Pro (correos de vendedores, mensajes, pagos y vehículos) funcionan igual a partir de Pro 6.7.2.
 
@@ -125,6 +130,7 @@ En la pantalla de edición de una reserva, la caja **Enviar correo electrónico 
 ### Registro de cambios
 | Fecha | Versión | Nota |
 | :--- | :--- | :--- |
+| XX.01.2027 | 6.9.0 | Tres correos de una solicitud de alquiler y sus etiquetas. |
 | 15.12.2026 | 6.6.1 | Una cancelación por el flujo de cancelación de MHM Rentiva envía al administrador un aviso en lugar de dos. |
 | 14.12.2026 | 6.6.0 | Se añaden tres correos de documentos de alquiler: Copia del contrato de alquiler, Acta de entrega del vehículo y Acta de devolución del vehículo (Cliente). |
 | 03.12.2026 | 6.5.2 / Pro 6.7.2 | Los valores de las etiquetas se imprimen como texto; plazo de la transferencia al final del correo de la reserva. |

@@ -106,6 +106,12 @@ No se ofrecen en una reserva cuyo importe restante se paga en línea, porque tod
 ### Se ha rechazado una tarjeta. ¿Se cancela la reserva?
 No. La reserva queda a la espera del pago y el cliente puede volver a pagar desde el enlace **Pagar** de WooCommerce. Solo se cancela automáticamente si no llega ningún pago dentro del **Plazo de pago (minutos)**.
 
+### Los visitantes no pueden enviar una solicitud de alquiler (pago en la recogida).
+Abre MHM Rentiva > Ajustes > pestaña Pago. La página de finalizar compra debe existir y estar publicada; si no, la pantalla te avisa. Si el visitante lee «Por favor, espera a que se respondan tus solicitudes pendientes antes de enviar otra.», responde antes a las solicitudes que esperan. «Una solicitud tuya anterior no se ha podido confirmar a tiempo. Por favor, ponte en contacto con nosotros para reservar.» significa que varias de sus solicitudes vencieron sin respuesta en los últimos 7 días. Consulta [Pago en la recogida](../02-core-configuration/payments.md#pay-at-pickup).
+
+### WooCommerce Analytics muestra más ingresos que MHM Rentiva.
+Con el pago en la recogida, WooCommerce Analytics cuenta también las solicitudes que aún no se han pagado. Usa los informes de MHM Rentiva: cuentan una reserva cuando marcas su pago como recibido.
+
 ## Lista de comprobación
 1. Validez de las claves de la API (prueba frente a real).
 2. Bloqueos del cortafuegos (WAF).
@@ -116,6 +122,7 @@ No. La reserva queda a la espera del pago y el cliente puede volver a pagar desd
 ## Registro de cambios
 | Fecha | Versión | Nota |
 |---|---|---|
+| XX.01.2027 | 6.9.0 | Preguntas sobre el pago en la recogida. |
 | 01.12.2026 | 6.5.0 | Se han añadido preguntas sobre el pago restante. |
 | 01.12.2026 | 6.5.0 | Se han añadido preguntas sobre el pago restante. |
 | 18.11.2026 | 6.4.0 | Se han añadido preguntas sobre el carrito, la página de pago y los invitados. |

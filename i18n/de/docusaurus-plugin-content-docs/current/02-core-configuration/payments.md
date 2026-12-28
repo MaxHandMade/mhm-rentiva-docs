@@ -28,7 +28,7 @@ Warenkorb und Zahlungsseite zeigen oberhalb des WooCommerce-Formulars die Buchun
 
 | Ort | Beschriftung | Bedeutung |
 | :--- | :--- | :--- |
-| Warenkorb und Zahlungsseite | **Jetzt fällig** | Der Betrag, der jetzt berechnet wird (die Anzahlung oder der volle Preis). |
+| Warenkorb und Zahlungsseite | **Jetzt fällig** | Der Betrag, der jetzt berechnet wird (die Anzahlung oder der volle Preis; 0 bei einer [Mietanfrage](#pay-at-pickup)). |
 | Buchungszusammenfassung | **Fällig bei Abholung** | Der Restbetrag, der bei der Übergabe des Fahrzeugs bezahlt wird. Wird der Restbetrag online bezahlt, steht in dieser Zeile stattdessen zum Beispiel **Online bis 24. Dezember 2026 10:00**. |
 | Danke-Seite | **Anzahlung bezahlt** / **Zu zahlende Anzahlung** | Die Anzahlungszeile richtet sich nach dem Stand des Geldes: Zahlung eingegangen oder Banküberweisung noch zu senden. |
 
@@ -79,7 +79,7 @@ Wird für Buchungen verwendet, die manuell im Admin-Bereich erstellt werden.
 ## 💰 Anzahlungssystem
 
 MHM Rentiva bietet eine fortschrittliche Logik für Anzahlungen (Vorauszahlungen).
-- **Einrichtung:** Lege die Anzahlung pro Fahrzeug fest oder websiteweit unter MHM Rentiva > Einstellungen > Tab „Zahlung“: **Zahlungsart für Mieten** (*Vollständige Zahlung erforderlich* oder *Anzahlung (Prozent)*) und **Anzahlungssatz (%)**. Ein Fahrzeug mit eigenem Anzahlungssatz verwendet stattdessen diesen Satz. Die standardmäßige websiteweite Anzahlung beträgt 10 %.
+- **Einrichtung:** Lege die Anzahlung pro Fahrzeug fest oder websiteweit unter MHM Rentiva > Einstellungen > Tab „Zahlung“: **Zahlungsart für Mieten** (*Vollständige Zahlung erforderlich*, *Anzahlung (Prozent)* oder [*Zahlung bei Abholung*](#pay-at-pickup)) und **Anzahlungssatz (%)**. Ein Fahrzeug mit eigenem Anzahlungssatz verwendet stattdessen diesen Satz. Die standardmäßige websiteweite Anzahlung beträgt 10 %.
 - **Funktionsweise:** Betragen die gesamten Mietkosten für das Fahrzeug 1000 und ist die Anzahlung auf 20 % festgelegt, werden nur 200 in den WooCommerce-Warenkorb übernommen. Die restlichen 800 erscheinen als **Fällig bei Abholung** oder als **Online bis 24. Dezember 2026 10:00**, wenn der Restbetrag online bezahlt wird (siehe unten).
 - **Die beiden Teile ergeben immer die Summe.** Der Restbetrag ist die Gesamtsumme abzüglich der Anzahlung, sodass eine Buchung mit Anzahlung nie einen Cent mehr kostet als ihre Gesamtsumme.
 
@@ -159,6 +159,94 @@ Zu diesem Ablauf gehören vier Kunden-E-Mails. Jede hat unter **MHM Rentiva > Ei
 :::info MHM Rentiva Pro
 Mit MHM Rentiva Pro 6.7.0 zieht das Fahrzeug eines Anbieters den Restbetrag immer online ein, unabhängig von dieser Einstellung. Auf den Seiten zu Anbietern erfährst du, was Anbieter und ihre Kunden sehen.
 :::
+
+---
+
+## 🤝 Zahlung bei Abholung: keine Zahlung auf der Website {#pay-at-pickup}
+
+Seit 6.9.0. Wenn du den gesamten Betrag bei der Übergabe des Fahrzeugs entgegennimmst, wähle **Zahlung bei Abholung**. Die Website verlangt dann weder Karte noch Überweisung noch Anzahlung. Der Besucher sendet eine **Mietanfrage**, du gibst sie frei oder lehnst sie ab, und die Buchung ist mit deiner Freigabe verbindlich. Die Einstellung ist standardmäßig ausgeschaltet.
+
+:::warning Vor dem Einschalten
+- **Wenn du MHM Rentiva Pro verwendest, aktualisiere zuerst Pro auf die neueste Version** und schalte die Einstellung erst danach ein. Eine ältere Pro-Version zählt unbezahlte Anfragen als Umsatz.
+- Sieh dir den Umsatz in den **eigenen Berichten von MHM Rentiva** an. WooCommerce Analytics zählt auch Anfragen, die noch nicht bezahlt sind.
+:::
+
+### Einschalten
+
+1. Öffne **MHM Rentiva > Einstellungen > Tab „Zahlung“** und stelle **Zahlungsart für Mieten** auf **Zahlung bei Abholung**.
+2. Lege **Zeit zur Freigabe einer Anfrage (Stunden)** fest: standardmäßig 24, möglich sind 1 bis 720. Eine Anfrage, die du in dieser Zeit nicht freigibst, wird storniert, das Fahrzeug kann wieder gemietet werden und der Kunde erhält eine E-Mail. Liegt die Abholung früher, endet die Zeit mit der Abholung.
+3. Speichere. Meldet der Bildschirm, dass deine Kassenseite fehlt, klicke auf **Kassenseite erstellen**. Meldet er, dass die Seite nicht veröffentlicht ist, öffne sie mit **Seite bearbeiten** und veröffentliche sie. Ohne diese Seite können Besucher keine Anfrage senden.
+
+Eine zweite Warnung erscheint, wenn eine der drei Kunden-E-Mails einer Anfrage ausgeschaltet ist, weil Kunden dann nichts von dir hören.
+
+![Zahlung bei Abholung in den Zahlungseinstellungen](/img/docs/screens/pickup-settings-de.webp)
+
+*Einstellungen > Tab „Zahlung“ mit „Zahlung bei Abholung“*
+
+Solange die Einstellung aktiv ist, werden die Anzahlungssätze einzelner Fahrzeuge, die Einstellung **Restzahlung** und der **Hinweis zur Vorauszahlung** für deine eigenen Fahrzeuge nicht verwendet. Nichts wird gelöscht: Sie gelten wieder, sobald du eine andere Zahlungsart wählst.
+
+### Wofür sie gilt
+
+Sie gilt für Mieten **deiner eigenen Fahrzeuge**. Folgendes wird wie bisher bezahlt, egal was du hier wählst:
+
+- Fahrzeuge von Anbietern (Pro),
+- Transfers,
+- andere Produkte deines Shops.
+
+Sie können nicht mit einer Mietanfrage im selben Warenkorb liegen. Der Kunde wird gebeten, die Anfrage zuerst zu senden oder zu entfernen.
+
+### Was der Besucher sieht
+
+- **Kassenseite:** das Fahrzeug, die Daten und der Preis, die Angaben des Kunden und anstelle der Zahlungsmethoden das Feld **Zahlung bei Abholung**. **Jetzt fällig** ist 0, der gesamte Betrag ist **Fällig bei Abholung**. Auf der Schaltfläche steht **Mietanfrage senden**.
+- **Danke-Seite:** „Wir haben deine Anfrage erhalten“ mit der Anfragenummer, den Daten und dem Zeitpunkt, bis zu dem du antwortest.
+- **Mein Konto:** Die Buchung ist **Ausstehend**, unter dem Betrag steht **Fällig bei Abholung**. Es gibt keine Schaltfläche zum Bezahlen.
+- **Mehrere Fahrzeuge** können in einer Anfrage stehen. Jedes ist eine eigene Buchung: Du gibst jedes einzeln frei, lehnst es einzeln ab und markierst seine Zahlung einzeln.
+
+![Kasse einer Mietanfrage](/img/docs/screens/pickup-checkout-de.webp)
+
+*Kassenseite: Die Anfrage wird ohne Zahlung gesendet*
+
+### Eine Anfrage beantworten
+
+Eine Anfrage steht in der Buchungsliste als **Ausstehend**, unter dem Status steht der letzte Zeitpunkt für deine Antwort. Nutze **Freigeben** oder **Ablehnen** in der Zeile oder **Anfrage freigeben** und **Anfrage ablehnen** im Feld **Zahlungsverwaltung** der Buchung.
+
+- **Freigeben** bestätigt die Buchung. Sind die Daten inzwischen vergeben, wird die Freigabe mit Begründung verweigert: Verschiebe die Buchung zuerst auf andere Daten oder ein anderes Fahrzeug.
+- **Ablehnen** storniert die Buchung. Das Fahrzeug kann wieder gemietet werden.
+- **Keine rechtzeitige Antwort:** Die Anfrage wird automatisch storniert. Das funktioniert auch, wenn die automatische Stornierung ausgeschaltet ist.
+
+Der Kunde erhält in jedem dieser Fälle eine E-Mail. Die Texte findest du unter [Benachrichtigungs-Templates](./notification-templates.md).
+
+![Feld „Zahlungsverwaltung“ einer Anfrage](/img/docs/screens/pickup-box-de.webp)
+
+*Bearbeitungsbildschirm der Buchung: Die Anfrage wartet auf deine Antwort*
+
+### Die Zahlung markieren
+
+Nimm den Betrag bei der Übergabe des Fahrzeugs entgegen und klicke dann im Feld **Zahlungsverwaltung** auf **Zahlung als erhalten markieren**. Ab dann zählt die Buchung zum Umsatz.
+
+- Eine freigegebene Buchung wird **nicht storniert, weil sie unbezahlt ist**. Ist die Abholzeit vorbei, steht in der Liste und im Feld **Zahlung nicht markiert**, bis du sie markierst.
+- **Versehentlich markiert?** Klicke auf **Zahlungsmarkierung zurücknehmen**. Der Status der Buchung ändert sich nicht und sie zählt nicht mehr zum Umsatz. Das geht, solange keine Erstattung erfasst ist.
+- Der Preis einer bezahlten Buchung kann nicht geändert werden. Nimm zuerst die Markierung zurück.
+- **Eine Erstattung gibst du von Hand.** Du erfasst sie in der Buchung; es fließt kein Geld automatisch, weil die Website keines eingenommen hat.
+
+### Schutz vor falschen Anfragen
+
+Eine Anfrage zu senden kostet nichts und hält das Fahrzeug, bis du antwortest. Deshalb gibt es eine Grenze für unbeantwortete Anfragen:
+
+- 5 für dieselbe E-Mail-Adresse oder dasselbe Konto, 10 für dieselbe Internetadresse,
+- 10 Fahrzeuge in einer Anfrage.
+
+Anfragen, die in den letzten 7 Tagen ohne Antwort abgelaufen sind, zählen mit. Wurden in den letzten 7 Tagen Anfragen wegen der Grenze abgewiesen, steht ihre Anzahl unter der Einstellung.
+
+Das bremst Missbrauch, ist aber kein vollständiger Schutz. Für mehr Schutz schalte die Gastbestellung unter **WooCommerce > Einstellungen > Konten & Datenschutz** aus.
+
+:::note Websites hinter einem Proxy oder CDN
+Liegt deine Website hinter einem Proxy wie Cloudflare, können alle Besucher scheinbar von dessen Adresse kommen. Auch ein Hotel- oder Büronetz teilt sich eine Adresse. Entwickler können die vertrauenswürdigen Proxy-Header mit dem Filter `mhmrentiva_trusted_proxy_ip_headers` angeben und die Grenzen mit `mhmrentiva_pickup_request_limits` ändern; 0 schaltet eine Grenze aus.
+:::
+
+### Bevor du zu einer älteren Version zurückkehrst
+
+MHM Rentiva 6.8.x kennt keine Anfragen: Es würde sie als Umsatz zählen und könnte die unbezahlten stornieren. Wähle vor der Rückkehr eine andere Zahlungsart, speichere, beantworte die wartenden Anfragen und markiere die erhaltenen Zahlungen.
 
 ---
 
@@ -249,11 +337,13 @@ Alle WooCommerce-kompatiblen Plugins funktionieren mit MHM Rentiva. Die am häuf
 - Mieten verwenden die klassischen Warenkorb- und Zahlungsseiten; **Nachnahme** wird für Mieten nicht angeboten.
 - Mit der Funktion **Anzahlung** kannst du Vorauszahlungen einziehen.
 - Für manuell erstellte Buchungen steht die Unterstützung für **Offline**-Zahlungen zur Verfügung.
+- Mit **Zahlung bei Abholung** nimmst du Mietanfragen ohne Zahlung auf der Website an.
 - Mit der Einstellung **Restzahlung** kannst du den Rest einer Anzahlung online einziehen, bevor die kostenlose Stornierung endet.
 
 ### Änderungsprotokoll
 | Datum | Version | Hinweis |
 | :--- | :--- | :--- |
+| XX.01.2027 | 6.9.0 | **Zahlung bei Abholung**: Mietanfragen ohne Zahlung auf der Website. |
 | 27.12.2026 | 6.8.0 | Mehrere Buchungen oder Produkte in einer Bestellung: eine Stornierung erstattet die Bestellung nie; erstatte die Position der Buchung. |
 | 23.12.2026 | 6.7.0 | Preisänderungen im offenen Warenkorb, Grenzen für Miettage im Checkout, Wiederholen einer abgelehnten Zahlung, späte Anzahlungen und fehlgeschlagene oder zurückgestellte Bestellungen. |
 | 14.12.2026 | 6.6.0 | Hinweis zur Vorauszahlung, Erstattungsprüfung stornierter bezahlter Bestellungen, stündliche Kontrolle und Hinweis, Zahlungsfrist ab dem Buchungszeitpunkt, tatsächliche Zahlungsmethode und aufgeräumterer WooCommerce-Bestellbildschirm. |

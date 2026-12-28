@@ -171,6 +171,23 @@ Bei einer Buchung, deren Restbetrag online bezahlt wird, werden **Zahlung als er
 - Wenn **Restbetrag verarbeiten** den Restbetrag erfasst, behält eine bereits übergebene (laufende) oder abgeschlossene Buchung ihren Status; eine ausstehende oder bestätigte Buchung wird bestätigt, oder abgeschlossen, wenn die Miete bereits beendet ist. Eine ausstehende Buchung wird nur bestätigt, solange das Fahrzeug für ihre Termine noch frei ist.
 - **Zahlung als erhalten markieren** wird auch angezeigt, solange eine Buchung auf Zahlung wartet und solange ein Zahlungsbeleg auf Prüfung wartet. Nach Übergabe oder Abschluss der Buchung wird es ausgeblendet.
 
+### Mietanfragen: Zahlung bei Abholung {#rental-requests}
+
+Mit [Zahlung bei Abholung](../02-core-configuration/payments.md#pay-at-pickup) kommt eine Buchung von der Website als Anfrage an und online wird nichts bezahlt.
+
+| In der Liste | Bedeutung |
+| :--- | :--- |
+| **Ausstehend**, darunter „bis …“ | Die Anfrage wartet auf deine Antwort. In der Zeile stehen **Freigeben** und **Ablehnen**. |
+| **Fällig bei Abholung** | Es ist noch nichts bezahlt. Der gesamte Betrag steht unter **Restbetrag**. |
+| **Zahlung nicht markiert** | Die Abholzeit ist vorbei und niemand hat die Zahlung markiert. |
+| **Bezahlt** | Du hast die Zahlung als erhalten markiert. |
+
+Das Feld **Zahlungsverwaltung** zeigt nur den nächsten Schritt: **Anfrage freigeben** und **Anfrage ablehnen**, dann **Zahlung als erhalten markieren**, dann **Zahlungsmarkierung zurücknehmen**.
+
+- **Buchungen, die du von Hand einträgst**, folgen bei deinen eigenen Fahrzeugen denselben Regeln, solange diese Zahlungsart gewählt ist: Der gesamte Betrag ist bei Abholung fällig, Anzahlung und Zahlungslink werden nicht angeboten. Sie haben keine Frist; eine ausstehende Buchung hält das Fahrzeug, bis du sie änderst.
+- **Bezahlte Anfrage, die nicht freigegeben werden konnte.** Markierst du die Bestellung in WooCommerce als bezahlt, während die Daten schon vergeben sind, bleibt die Buchung ausstehend und das Feld nennt den Grund. Ändere die Daten oder das Fahrzeug zum gleichen Preis und gib sie frei, oder lehne sie ab und gib das Geld von Hand zurück.
+- **Eines von mehreren Fahrzeugen:** Lehnst du eine Buchung einer Anfrage ab oder stornierst sie, bleiben die anderen unberührt.
+
 ### Der Kunde bezahlt den Restbetrag
 
 Bei einer Anzahlungsbuchung kann der Kunde unter **Mein Konto** in den Buchungsdetails auf **Restbetrag bezahlen** klicken. Für den offenen Betrag wird eine kleine WooCommerce-Bestellung erstellt, und der Kunde bezahlt sie mit einer beliebigen auf deiner Website aktiven Zahlungsmethode. Wurde die Anzahlung außerhalb der Website bezahlt, teilt die Seite stattdessen mit, dass du den Kunden kontaktierst, um den Restbetrag einzuziehen. Wird der Restbetrag bei der Abholung bezahlt und ist die Anzahlung noch nicht eingegangen (keine erfasste Zahlung und keine bezahlte WooCommerce-Bestellung), wird der Button nicht angezeigt und der Kunde liest „Deine Anzahlung ist noch nicht eingegangen. Wir melden uns wegen der Zahlung bei dir.“; einen Zahlungslink kannst du weiterhin über die Anzahlungsbox senden.
@@ -279,6 +296,7 @@ Buchungslisten und Widgets zeigen die WooCommerce-Bestellnummer, wenn die WooCom
 ### Änderungsprotokoll
 | Datum | Version | Hinweis |
 | :--- | :--- | :--- |
+| XX.01.2027 | 6.9.0 | Mietanfragen: freigeben oder ablehnen, Zahlung markieren und Markierung zurücknehmen. |
 | 27.12.2026 | 6.8.0 | Die Stornierung einer Buchung aus einer gemeinsamen Bestellung erstattet die Bestellung nicht mehr: Position erstatten, dann Prüfung abschließen. |
 | 23.12.2026 | 6.7.0 | Grenzen für Miettage bei Buchungen, die Mitarbeitende eintragen oder ändern, **Außerhalb der Mietregeln speichern** und die Zeile Tagesdifferenz. |
 | 15.12.2026 | 6.6.2 | Die Warnung zu einer Zahlung über einen ersetzten Restzahlungslink sagt auch, dass die bezahlte Bestellung von Hand erfasstes Geld und Erstattungen ersetzt. |

@@ -171,6 +171,23 @@ En una reserva cuyo importe restante se paga en línea, **Marcar como pagado** y
 - Cuando **Procesar importe restante** registra el importe restante, una reserva ya entregada (en curso) o completada mantiene su estado; una reserva pendiente o confirmada pasa a confirmada, o a completada si el alquiler ya ha terminado. Una reserva pendiente solo se confirma mientras el vehículo siga libre en esas fechas.
 - **Marcar como pagado** también aparece mientras una reserva espera el pago y mientras un comprobante de pago espera verificación. Deja de aparecer cuando la reserva se entrega o se cierra.
 
+### Solicitudes de alquiler: pago en la recogida {#rental-requests}
+
+Con [Pago en la recogida](../02-core-configuration/payments.md#pay-at-pickup), una reserva del sitio llega como solicitud y no se paga nada en línea.
+
+| En la lista | Significado |
+| :--- | :--- |
+| **Pendiente**, con «hasta: …» debajo | La solicitud espera tu respuesta. La fila tiene **Aprobar** y **Rechazar**. |
+| **A pagar en la recogida** | Aún no se ha pagado nada. El importe completo está en **Importe restante**. |
+| **Pago sin marcar** | La hora de recogida ha pasado y nadie ha marcado el pago. |
+| **Pagado** | Has marcado el pago como recibido. |
+
+El cuadro **Gestión de pagos** muestra solo el siguiente paso: **Aprobar solicitud** y **Rechazar solicitud**, después **Marcar como pagado** y después **Retirar la marca de pago**.
+
+- **Las reservas que introduces a mano** para tus propios vehículos siguen las mismas reglas mientras este tipo de pago está elegido: el importe completo se paga en la recogida y no se ofrece anticipo ni enlace de pago. No tienen plazo; una reserva pendiente retiene el vehículo hasta que la cambies.
+- **Solicitud pagada que no se pudo aprobar.** Si marcas el pedido como pagado en WooCommerce cuando las fechas ya están ocupadas, la reserva sigue pendiente y el cuadro explica el motivo. Cambia las fechas o el vehículo por el mismo precio y apruébala, o recházala y devuelve el dinero manualmente.
+- **Un vehículo de varios:** rechazar o cancelar una reserva de una solicitud no afecta a las demás.
+
 ### El cliente paga el importe restante
 
 En una reserva con anticipo, el cliente puede hacer clic en **Pagar el importe restante** en **Mi cuenta**, en el detalle de la reserva. Se crea un pequeño pedido de WooCommerce por el importe pendiente y el cliente lo paga con cualquier método de pago activo en tu sitio. Si el anticipo se pagó fuera de la web, la página indica que te pondrás en contacto con el cliente para cobrar el saldo. Si el importe restante se paga en la recogida y aún no se ha cobrado el anticipo (no hay pago registrado ni pedido de WooCommerce pagado), el botón no se muestra y el cliente lee «Aún no hemos recibido tu anticipo. Nos pondremos en contacto contigo para el pago.»; puedes seguir enviando un enlace de pago desde la caja del anticipo.
@@ -279,6 +296,7 @@ Las listas y los widgets de reservas muestran el número de pedido de WooCommerc
 ### Registro de cambios
 | Fecha | Versión | Nota |
 | :--- | :--- | :--- |
+| XX.01.2027 | 6.9.0 | Solicitudes de alquiler: aprobar o rechazar, marcar el pago y retirar la marca. |
 | 27.12.2026 | 6.8.0 | Cancelar una reserva de un pedido compartido ya no reembolsa el pedido: reembolsa su línea y cierra la revisión. |
 | 23.12.2026 | 6.7.0 | Límites de días de alquiler en las reservas que introduce o cambia el personal, **Guardar fuera de las reglas de alquiler** y la línea Diferencia por día. |
 | 15.12.2026 | 6.6.2 | El aviso de un pago por un enlace de pago restante sustituido indica también que el pedido pagado sustituye al dinero y a los reembolsos registrados a mano. |

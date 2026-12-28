@@ -28,7 +28,7 @@ Sepet ve ödeme sayfaları, WooCommerce formunun üstünde rezervasyon adımlar�
 
 | Nerede | Etiket | Anlamı |
 | :--- | :--- | :--- |
-| Sepet ve ödeme sayfası | **Şimdi ödenecek** | Şimdi tahsil edilen tutar (kapora ya da tam fiyat). |
+| Sepet ve ödeme sayfası | **Şimdi ödenecek** | Şimdi tahsil edilen tutar (kapora ya da tam fiyat; [rezervasyon talebinde](#pay-at-pickup) 0). |
 | Rezervasyon özeti | **Teslimde ödenecek** | Araç teslim edilirken ödenen kalan tutar. Kalan tutar çevrimiçi ödeniyorsa bu satırda bunun yerine örneğin **24 Aralık 2026 10:00 tarihine kadar çevrimiçi ödenir** yazar. |
 | Teşekkür sayfası | **Kapora ödendi** / **Gönderilecek kapora** | Kapora satırı paranın durumunu izler: ödeme alındı ya da havale henüz gönderilecek. |
 
@@ -79,7 +79,7 @@ Yönetim panelinden manuel oluşturulan rezervasyonlar için kullanılır.
 ## 💰 Depozito Sistemi
 
 MHM Rentiva, gelişmiş bir depozito (ön ödeme) mantığına sahiptir. 
-- **Ayarlama:** Kaporayı araç bazında ya da MHM Rentiva > Ayarlar > Ödeme sekmesinden tüm site için belirleyin: **Kiralama ödeme türü** (*Tam ödeme gerekli* ya da *Kapora (yüzde)*) ve **Kapora oranı (%)**. Kendi kapora oranı olan araç bu ayar yerine o oranı kullanır. Site genelindeki varsayılan kapora %10'dur.
+- **Ayarlama:** Kaporayı araç bazında ya da MHM Rentiva > Ayarlar > Ödeme sekmesinden tüm site için belirleyin: **Kiralama ödeme türü** (*Tam ödeme gerekli*, *Kapora (yüzde)* ya da [*Teslimde ödeme*](#pay-at-pickup)) ve **Kapora oranı (%)**. Kendi kapora oranı olan araç bu ayar yerine o oranı kullanır. Site genelindeki varsayılan kapora %10'dur.
 - **Çalışma Biçimi:** Araç toplam kirası 1000 TL ise ve %20 depozito aktifse, WooCommerce sepetine sadece 200 TL yansıtılır. Kalan 800 TL **Teslimde ödenecek** olarak görünür; kalan tutar çevrimiçi ödeniyorsa **24 Aralık 2026 10:00 tarihine kadar çevrimiçi ödenir** yazar (aşağıya bakın).
 - **İki parça her zaman toplamı verir.** Kalan tutar, toplamdan kaporanın çıkarılmasıyla bulunur; bu yüzden kapora ödenen bir rezervasyon toplamından bir kuruş fazla tutmaz.
 
@@ -159,6 +159,94 @@ Bu akışa dört müşteri e-postası bağlıdır. Her birinin **Bildirim şablo
 :::info MHM Rentiva Pro
 MHM Rentiva Pro 6.7.0 ile bir bayinin aracı, bu ayar ne olursa olsun kalan tutarı her zaman çevrimiçi tahsil eder. Bayilerin ve müşterilerinin ne gördüğü için bayi sayfalarına bakın.
 :::
+
+---
+
+## 🤝 Teslimde Ödeme: Sitede Ödeme Alınmaz {#pay-at-pickup}
+
+6.9.0 sürümünden beri. Tutarın tamamını aracı teslim ederken alıyorsanız **Teslimde ödeme**'yi seçin. Site o zaman kart, havale ya da kapora istemez. Ziyaretçi **rezervasyon talebi** gönderir, siz onaylar ya da reddedersiniz; rezervasyon onayınızla kesinleşir. Ayar varsayılan olarak kapalıdır.
+
+:::warning Açmadan önce
+- **MHM Rentiva Pro kullanıyorsanız önce Pro'yu son sürümüne güncelleyin**, sonra bu ayarı açın. Eski Pro sürümü ödenmemiş talepleri gelir sayar.
+- Gelir için **MHM Rentiva'nın kendi raporlarına** bakın. WooCommerce Analytics henüz ödenmemiş talepleri de sayar.
+:::
+
+### Nasıl açılır
+
+1. **MHM Rentiva > Ayarlar > Ödeme sekmesinde** **Kiralama ödeme türü**'nü **Teslimde ödeme** yapın.
+2. **Talep onay süresi (saat)** değerini girin: varsayılan 24, en az 1, en çok 720. Bu sürede onaylamadığınız talep iptal edilir, araç yeniden kiraya açılır ve müşteriye e-posta gider. Teslim saati daha yakınsa süre o saatte biter.
+3. Kaydedin. Ekran ödeme sayfanızın olmadığını söylüyorsa **Ödeme sayfasını oluştur**'a basın. Sayfanın yayında olmadığını söylüyorsa **Sayfayı düzenle** ile açıp yayımlayın. Bu sayfa olmadan ziyaretçi talep gönderemez.
+
+Talebin üç müşteri e-postasından biri kapalıysa ikinci bir uyarı çıkar, çünkü müşteriler o zaman sizden haber alamaz.
+
+![Ödeme ayarlarında Teslimde ödeme](/img/docs/screens/pickup-settings-tr.webp)
+
+*Ayarlar > Ödeme sekmesi, "Teslimde ödeme" seçili*
+
+Bu ayar açıkken kendi araçlarınızda araca özel kapora oranı, **Kalan ödeme** ayarı ve **Ön ödeme bildirimi** kullanılmaz. Hiçbiri silinmez; başka bir ödeme türü seçtiğinizde yeniden çalışır.
+
+### Nerede geçerlidir
+
+**Kendi araçlarınızın** kiralamalarında geçerlidir. Şunlar, burada ne seçerseniz seçin, eskisi gibi ödenir:
+
+- bayi araçları (Pro),
+- transferler,
+- mağazanızdaki öteki ürünler.
+
+Bunlar rezervasyon talebiyle aynı sepette durmaz. Müşteriye önce talebi göndermesi ya da kaldırması söylenir.
+
+### Ziyaretçi ne görür
+
+- **Ödeme sayfası:** araç, tarihler ve fiyat, müşterinin bilgileri ve ödeme yöntemlerinin yerinde **Ödeme araç tesliminde** kutusu. **Şimdi ödenecek** 0'dır, tutarın tamamı **Teslimde ödenecek** satırındadır. Düğmede **Rezervasyon talebi gönder** yazar.
+- **Teşekkür sayfası:** "Talebinizi aldık"; talep numarası, tarihler ve en geç ne zaman yanıt vereceğiniz yazar.
+- **Hesabım:** rezervasyon **Bekleyen** durumundadır, tutarın altında **Teslimde ödenecek** yazar. Ödeme düğmesi yoktur.
+- **Birden çok araç** tek talepte istenebilir. Her araç ayrı bir rezervasyondur: her birini ayrı onaylar, reddeder ve ödemesini ayrı işaretlersiniz.
+
+![Rezervasyon talebinin ödeme sayfası](/img/docs/screens/pickup-checkout-tr.webp)
+
+*Ödeme sayfası: talep ödeme alınmadan gönderilir*
+
+### Talebi yanıtlamak
+
+Talep, rezervasyon listesinde **Bekleyen** olarak durur; durumun altında son yanıt saati yazar. Satırdaki **Onayla** ya da **Reddet** bağlantısını veya rezervasyonun **Ödeme yönetimi** kutusundaki **Talebi onayla** ve **Talebi reddet** düğmelerini kullanın.
+
+- **Onayla** rezervasyonu kesinleştirir. Tarihler bu arada dolduysa nedeni yazarak reddeder; önce rezervasyonu başka tarihe ya da araca taşıyın.
+- **Reddet** rezervasyonu iptal eder. Araç yeniden kiraya açılır.
+- **Süresinde yanıt verilmezse** talep kendiliğinden iptal olur. Bu, **Otomatik iptali etkinleştir** kapalıyken de çalışır.
+
+Her birinde müşteriye bir e-posta gider. Metinler [Bildirim Şablonları](./notification-templates.md) sayfasındadır.
+
+![Talebin Ödeme yönetimi kutusu](/img/docs/screens/pickup-box-tr.webp)
+
+*Rezervasyon düzenleme ekranı: talep yanıtınızı bekliyor*
+
+### Ödemeyi işaretlemek
+
+Tutarı aracı teslim ederken alın, sonra **Ödeme yönetimi** kutusunda **Ödeme alındı olarak işaretle**'ye basın. Rezervasyon bundan sonra gelire sayılır.
+
+- Onaylanmış rezervasyon **ödenmedi diye iptal edilmez**. Teslim saati geçince, siz işaretleyene kadar listede ve kutuda **Ödeme işaretlenmedi** yazar.
+- **Yanlışlıkla mı işaretlediniz?** **Ödeme işaretini geri al**'a basın. Rezervasyonun durumu değişmez, gelirden düşer. Kayıtlı bir iade yokken yapılabilir.
+- Ödenmiş rezervasyonun fiyatı değiştirilemez. Önce işareti geri alın.
+- **İade elle yapılır.** İadeyi rezervasyona siz kaydedersiniz; site hiç para almadığı için para kendiliğinden geri gitmez.
+
+### Sahte taleplere karşı koruma
+
+Talep göndermek ücretsizdir ve siz yanıtlayana kadar aracı tutar. Bu yüzden yanıtlanmamış taleplerde sınır vardır:
+
+- aynı e-posta adresi ya da hesap için 5, aynı internet adresi için 10,
+- tek talepte 10 araç.
+
+Son 7 günde yanıtlanmadan süresi dolan talepler de sayılır. Son 7 günde bu sınır yüzünden geri çevrilen talep varsa sayısı ayarın altında yazar.
+
+Bu, kötüye kullanımı yavaşlatır, tam koruma değildir. Daha fazlası için **WooCommerce > Ayarlar > Hesaplar ve Gizlilik** bölümünde misafir alışverişini kapatın.
+
+:::note Vekil sunucu ya da CDN arkasındaki siteler
+Siteniz Cloudflare gibi bir vekil sunucunun arkasındaysa bütün ziyaretçiler onun adresinden geliyor görünebilir. Otel ya da ofis ağı da tek adres kullanır. Geliştiriciler güvenilen vekil başlıklarını `mhmrentiva_trusted_proxy_ip_headers` süzgeciyle tanıtabilir, sınırları `mhmrentiva_pickup_request_limits` ile değiştirebilir; 0 sınırı kapatır.
+:::
+
+### Eski sürüme dönmeden önce
+
+MHM Rentiva 6.8.x talepleri tanımaz: onları gelir sayar ve ödenmemiş olanları iptal edebilir. Dönmeden önce başka bir ödeme türü seçip kaydedin, bekleyen talepleri yanıtlayın ve aldığınız ödemeleri işaretleyin.
 
 ---
 
@@ -249,11 +337,13 @@ WooCommerce ile uyumlu tüm eklentiler MHM Rentiva ile çalışır. En sık kull
 - Kiralamalarda klasik sepet ve ödeme sayfaları kullanılır; **kapıda ödeme** kiralamada sunulmaz.
 - **Depozito** özelliği ile ön ödeme alabilirsiniz.
 - Manuel rezervasyonlar için **Offline** ödeme desteği mevcuttur.
+- **Teslimde ödeme** ile sitede ödeme almadan rezervasyon talebi toplarsınız.
 - **Kalan ödeme** ayarı, kaporanın geri kalanını ücretsiz iptal süresi bitmeden çevrimiçi tahsil etmenizi sağlar.
 
 ### Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
+| XX.01.2027 | 6.9.0 | **Teslimde ödeme**: sitede ödeme alınmadan rezervasyon talebi. |
 | 27.12.2026 | 6.8.0 | Tek siparişte birkaç rezervasyon ya da ürün: birini iptal etmek siparişi iade etmez; rezervasyonun satırını iade edin. |
 | 23.12.2026 | 6.7.0 | Açık sepette fiyat değişikliği, ödemede kiralama günü sınırları, reddedilen ödemeyi yeniden deneme, geç kalan kapora, başarısız ya da beklemedeki siparişler. |
 | 14.12.2026 | 6.6.0 | Ön ödeme bildirimi, iptal edilen ödenmiş siparişlerin iade incelemesi, saatlik denetim ve uyarı, rezervasyon anından sayılan ödeme son tarihi, gerçek ödeme yöntemi ve daha temiz WooCommerce sipariş ekranı. |
