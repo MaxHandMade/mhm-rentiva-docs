@@ -1,0 +1,94 @@
+{
+  "version.label": {
+    "message": "Próxima",
+    "description": "The label for version current"
+  },
+  "sidebar.tutorialSidebar.category.Getting Started": {
+    "message": "Primeiros passos",
+    "description": "The label for category 'Getting Started' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Core Configuration": {
+    "message": "Configuração principal",
+    "description": "The label for category 'Core Configuration' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Features & Usage": {
+    "message": "Recursos e uso",
+    "description": "The label for category 'Features & Usage' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Shortcodes": {
+    "message": "Shortcodes",
+    "description": "The label for category 'Shortcodes' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Shortcodes.link.generated-index.description": {
+    "message": "Todos os shortcodes e guias de componentes disponíveis na plataforma MHM Rentiva.",
+    "description": "The generated-index page description for category 'Shortcodes' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Developer Guide": {
+    "message": "Guia do desenvolvedor",
+    "description": "The label for category 'Developer Guide' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Core": {
+    "message": "Núcleo",
+    "description": "The label for category 'Core' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Core.link.generated-index.description": {
+    "message": "Núcleo arquitetural, framework e camada de dados.",
+    "description": "The generated-index page description for category 'Core' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Financial": {
+    "message": "Financeiro",
+    "description": "The label for category 'Financial' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Financial.link.generated-index.description": {
+    "message": "Comissão, livro-razão, governança e glossário financeiro.",
+    "description": "The generated-index page description for category 'Financial' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.UI Components": {
+    "message": "Componentes de interface",
+    "description": "The label for category 'UI Components' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.UI Components.link.generated-index.description": {
+    "message": "Documentação técnica dos componentes de interface.",
+    "description": "The generated-index page description for category 'UI Components' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Testing": {
+    "message": "Testes",
+    "description": "The label for category 'Testing' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Testing.link.generated-index.description": {
+    "message": "Estratégia de testes, suíte e listas de verificação.",
+    "description": "The generated-index page description for category 'Testing' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Operations": {
+    "message": "Operações",
+    "description": "The label for category 'Operations' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Operations.link.generated-index.description": {
+    "message": "Manuais de operação e guias de solução de problemas.",
+    "description": "The generated-index page description for category 'Operations' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Vendor Ecosystem": {
+    "message": "Ecossistema de fornecedores",
+    "description": "The label for category 'Vendor Ecosystem' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.FAQ": {
+    "message": "Perguntas frequentes",
+    "description": "The label for category 'FAQ' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.Theme Guide": {
+    "message": "Guia do tema",
+    "description": "The label for category 'Theme Guide' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.REST API & Nervous System": {
+    "message": "API REST e sistema nervoso",
+    "description": "The label for category 'REST API & Nervous System' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.v1 Endpoints (Current)": {
+    "message": "Endpoints v1 (atuais)",
+    "description": "The label for category 'v1 Endpoints (Current)' in sidebar 'tutorialSidebar'"
+  },
+  "sidebar.tutorialSidebar.category.v1 Endpoints (Current).link.generated-index.description": {
+    "message": "Endpoints atuais da API REST v1 e operações assíncronas.",
+    "description": "The generated-index page description for category 'v1 Endpoints (Current)' in sidebar 'tutorialSidebar'"
+  }
+}

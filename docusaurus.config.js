@@ -43,7 +43,7 @@ const config = {
   // may want to replace "en" with "zh-Hans".
   i18n: {
     defaultLocale: 'en',
-    locales: ['en', 'tr', 'es', 'de'],
+    locales: ['en', 'tr', 'es', 'de', 'fr', 'it', 'pt-BR', 'nl', 'pl'],
     localeConfigs: {
       en: {
         label: 'English',
@@ -60,6 +60,26 @@ const config = {
       de: {
         label: 'Deutsch',
         htmlLang: 'de-DE',
+      },
+      fr: {
+        label: 'Français',
+        htmlLang: 'fr-FR',
+      },
+      it: {
+        label: 'Italiano',
+        htmlLang: 'it-IT',
+      },
+      'pt-BR': {
+        label: 'Português (Brasil)',
+        htmlLang: 'pt-BR',
+      },
+      nl: {
+        label: 'Nederlands',
+        htmlLang: 'nl-NL',
+      },
+      pl: {
+        label: 'Polski',
+        htmlLang: 'pl-PL',
       },
     },
   },
