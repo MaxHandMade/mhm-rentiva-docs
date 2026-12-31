@@ -1,0 +1,884 @@
+<?xml version="1.0" encoding="utf-8"?><?xml-stylesheet type="text/xsl" href="atom.xsl"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+    <id>https://MaxHandMade.github.io/mhm-rentiva-docs/pt-BR/blog</id>
+    <title>MHM Rentiva Documentation Blog</title>
+    <updated>2026-12-29T12:30:00.000Z</updated>
+    <generator>https://github.com/jpmonette/feed</generator>
+    <link rel="alternate" href="https://MaxHandMade.github.io/mhm-rentiva-docs/pt-BR/blog"/>
+    <subtitle>MHM Rentiva Documentation Blog</subtitle>
+    <icon>https://MaxHandMade.github.io/mhm-rentiva-docs/pt-BR/img/favicon.png</icon>
+    <entry>
+        <title type="html"><![CDATA[MHM Rentiva 6.9.0 — Pagamento na retirada: solicitações de aluguel sem pagamento no site]]></title>
+        <id>https://MaxHandMade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.9.0-release</id>
+        <link href="https://MaxHandMade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.9.0-release"/>
+        <updated>2026-12-29T12:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Você recebe o valor total ao entregar o veículo? A 6.9.0 adiciona um tipo de pagamento para isso um Pro mais antigo conta como receita solicitações que ninguém pagou.]]></summary>
+        <content type="html"><![CDATA[<p>Você recebe o valor total ao entregar o veículo? A 6.9.0 adiciona um tipo de pagamento para isso: o visitante envia uma solicitação de aluguel, você a aprova ou recusa, e nada é pago no site. Ele fica <strong>desativado até que você o escolha</strong>, e um site que não o usa continua funcionando como antes. <strong>Nenhuma etapa de banco de dados é executada</strong> quando você atualiza a partir da 6.7.x ou 6.8.x. <strong>Usa o MHM Rentiva Pro?</strong> Atualize o Pro para a <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-pro-v6.9.1-release">6.9.1</a> antes de ativá-lo: um Pro mais antigo conta como receita solicitações que ninguém pagou.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="pagamento-na-retirada">Pagamento na retirada<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.9.0-release#pagamento-na-retirada" class="hash-link" aria-label="Link direto para Pagamento na retirada" title="Link direto para Pagamento na retirada" translate="no">​</a></h2>
+<p>Escolha <strong>Pagamento na retirada</strong> em <strong>Configurações &gt; aba Pagamento &gt; Tipo de pagamento do aluguel</strong>. O checkout então não pede cartão, transferência bancária nem sinal. O visitante envia a solicitação, para um veículo ou vários, e o valor total é devido na retirada.</p>
+<p><img decoding="async" loading="lazy" alt="Checkout de uma solicitação de aluguel" src="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/assets/images/pickup-checkout-en-9cc02917b1bce34a54f3c5ef9b9ac58b.webp" width="1220" height="1144" class="img_ev3q"></p>
+<ul>
+<li class=""><strong>Você responde:</strong> aprove ou recuse a solicitação na lista de reservas ou na caixa <strong>Gerenciamento de pagamentos</strong>. Uma solicitação que você não aprovar a tempo (24 horas por padrão) é cancelada automaticamente e o veículo pode ser alugado novamente.</li>
+<li class=""><strong>Você marca o pagamento:</strong> clique em <strong>Marcar pagamento como recebido</strong> na entrega. A partir daí, a reserva conta como receita. Uma marcação feita por engano pode ser desfeita.</li>
+<li class=""><strong>O cliente é avisado:</strong> três e-mails (recebida, aprovada, recusada), que você pode editar em Modelos de notificação.</li>
+<li class=""><strong>Solicitações falsas são contidas:</strong> há um limite de solicitações sem resposta, por cliente e por endereço de internet.</li>
+</ul>
+<p>Isso se aplica aos seus próprios veículos. Veículos de fornecedores, traslados e outros produtos são pagos como antes e não podem compartilhar um carrinho com uma solicitação de aluguel. Veja <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/docs/core-configuration/payments#pay-at-pickup">Pagamento na retirada</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="correções-para-todos-os-sites">Correções para todos os sites<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.9.0-release#corre%C3%A7%C3%B5es-para-todos-os-sites" class="hash-link" aria-label="Link direto para Correções para todos os sites" title="Link direto para Correções para todos os sites" translate="no">​</a></h2>
+<ul>
+<li class="">Cancelar um veículo de um pedido <strong>não pago</strong> que contém vários não cancela mais os outros. A linha dele sai do pedido, e o total, o sinal e o desconto são recalculados.</li>
+<li class="">Um reembolso que o método de pagamento já havia enviado não é mais excluído do pedido quando a reserva não pôde ser lida naquele momento.</li>
+<li class=""><strong>Aprovar</strong> em uma lista de reservas deixada aberta não confirma mais uma reserva que foi cancelada nesse meio-tempo.</li>
+<li class="">Uma reserva reaberta não carrega mais os dados do seu cancelamento anterior.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="bom-saber">Bom saber<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.9.0-release#bom-saber" class="hash-link" aria-label="Link direto para Bom saber" title="Link direto para Bom saber" translate="no">​</a></h2>
+<ul>
+<li class="">O WooCommerce Analytics também conta solicitações que ainda não foram pagas. Consulte a receita nos relatórios do próprio MHM Rentiva.</li>
+<li class="">Antes de voltar para a 6.8.x, leia <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/docs/core-configuration/payments#pay-at-pickup">o que fazer primeiro</a>: uma versão mais antiga não reconhece solicitações de aluguel.</li>
+</ul>
+<hr>
+<p><strong>Onde obter.</strong> O MHM Rentiva está no <a href="https://wordpress.org/plugins/mhm-rentiva/" target="_blank" rel="noopener noreferrer" class="">WordPress.org</a> e no GitHub como <a href="https://github.com/MaxHandMade/mhm-rentiva/releases/tag/v6.9.0" target="_blank" rel="noopener noreferrer" class=""><code>v6.9.0</code></a>. O WordPress o oferece como uma atualização comum. A atualização anterior está nas <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.8.0-release">notas de versão da 6.8.0</a>; a lista completa de alterações está no changelog do plugin.</p>]]></content>
+        <author>
+            <name>MaxHandMade</name>
+            <uri>https://github.com/MaxHandMade</uri>
+        </author>
+        <category label="release" term="release"/>
+        <category label="rentiva" term="rentiva"/>
+        <category label="bookings" term="bookings"/>
+        <category label="payments" term="payments"/>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[MHM Rentiva Pro 6.9.1 — Relatórios prontos para o pagamento na retirada e textos que mantêm suas quebras de linha]]></title>
+        <id>https://MaxHandMade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-pro-v6.9.1-release</id>
+        <link href="https://MaxHandMade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-pro-v6.9.1-release"/>
+        <updated>2026-12-29T12:00:00.000Z</updated>
+        <summary type="html"><![CDATA[A versão 6.9.1 prepara o Pro para o tipo de pagamento Pagamento na retirada do MHM Rentiva 6.9.0. Atualize o Pro antes de ativar esse tipo de pagamento. O Pro 6.9.1 requer o MHM Rentiva 6.7.0 ou posterior, então você pode atualizar os dois em qualquer ordem. Nenhuma etapa de banco de dados é executada. Sites licenciados veem uma linha "6.9.1 está disponível" abaixo de MHM Rentiva Pro na tela de Plugins; baixe o ZIP da sua conta em wpalemi.com e envie-o.]]></summary>
+        <content type="html"><![CDATA[<p>A versão 6.9.1 prepara o Pro para o tipo de pagamento <strong>Pagamento na retirada</strong> do <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.9.0-release">MHM Rentiva 6.9.0</a>. <strong>Atualize o Pro antes de ativar esse tipo de pagamento.</strong> O Pro 6.9.1 requer o MHM Rentiva 6.7.0 ou posterior, então você pode atualizar os dois em qualquer ordem. Nenhuma etapa de banco de dados é executada. Sites licenciados veem uma linha "6.9.1 está disponível" abaixo de MHM Rentiva Pro na tela de Plugins; baixe o ZIP da sua conta em wpalemi.com e envie-o.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="a-receita-é-contabilizada-quando-o-dinheiro-entra">A receita é contabilizada quando o dinheiro entra<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-pro-v6.9.1-release#a-receita-%C3%A9-contabilizada-quando-o-dinheiro-entra" class="hash-link" aria-label="Link direto para A receita é contabilizada quando o dinheiro entra" title="Link direto para A receita é contabilizada quando o dinheiro entra" translate="no">​</a></h2>
+<p>Os relatórios, os números de clientes e a atividade de um fornecedor contabilizam uma reserva paga na retirada <strong>assim que o pagamento dela é marcado</strong>, e não quando a solicitação é aprovada. As demais reservas são contabilizadas como antes.</p>
+<p>A configuração <strong>Pagamento na retirada</strong> agora também informa que os veículos de fornecedores e os traslados são pagos normalmente. Consulte <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/docs/core-configuration/payments#pay-at-pickup">Pagamento na retirada</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="seus-textos-mantêm-as-quebras-de-linha">Seus textos mantêm as quebras de linha<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-pro-v6.9.1-release#seus-textos-mant%C3%AAm-as-quebras-de-linha" class="hash-link" aria-label="Link direto para Seus textos mantêm as quebras de linha" title="Link direto para Seus textos mantêm as quebras de linha" translate="no">​</a></h2>
+<p>O contrato do fornecedor, o endereço da empresa nos extratos e o rodapé dos extratos não perdem mais as quebras de linha quando todas as configurações são salvas juntas, por exemplo pelo assistente de configuração. Se um texto já tiver virado uma única linha longa, adicione as quebras de linha novamente e salve.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="php-82">PHP 8.2<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-pro-v6.9.1-release#php-82" class="hash-link" aria-label="Link direto para PHP 8.2" title="Link direto para PHP 8.2" translate="no">​</a></h2>
+<p>O Pro agora requer PHP 8.2 ou mais recente, assim como o próprio MHM Rentiva desde a versão 6.7.1.</p>
+<hr>
+<p><strong>Onde obter.</strong> O MHM Rentiva Pro está disponível na sua conta em <a href="https://wpalemi.com/" target="_blank" rel="noopener noreferrer" class="">wpalemi.com</a>. A atualização anterior está nas <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-pro-v6.9.0-release">notas de versão do Pro 6.9.0</a>.</p>]]></content>
+        <author>
+            <name>MaxHandMade</name>
+            <uri>https://github.com/MaxHandMade</uri>
+        </author>
+        <category label="release" term="release"/>
+        <category label="rentiva" term="rentiva"/>
+        <category label="pro" term="pro"/>
+        <category label="reports" term="reports"/>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[MHM Rentiva 6.8.0 — Reembolsos que ficam com a sua reserva, regras de datas no servidor e veículos de exemplo]]></title>
+        <id>https://MaxHandMade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.8.0-release</id>
+        <link href="https://MaxHandMade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.8.0-release"/>
+        <updated>2026-12-27T12:00:00.000Z</updated>
+        <summary type="html"><![CDATA[A versão 6.8.0 corrige o que acontece quando você cancela uma de várias reservas pagas no mesmo pedido o Pro 6.9.0 funciona com esta versão.]]></summary>
+        <content type="html"><![CDATA[<p>A versão 6.8.0 corrige o que acontece quando você cancela uma de várias reservas pagas no mesmo pedido: as outras reservas e o dinheiro delas não são mais afetados. As regras de reserva no mesmo dia e de antecedência agora são verificadas pelo servidor, o formulário de reserva oferece meias horas e um pacote de tema pode adicionar veículos de exemplo que os visitantes veem, mas não podem alugar. <strong>Nenhuma etapa de banco de dados é executada</strong> quando você atualiza a partir da 6.7.x. <strong>Usa o MHM Rentiva Pro?</strong> Não há nada a fazer: o Pro 6.9.0 funciona com esta versão.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="cancelar-uma-reserva-de-um-pedido">Cancelar uma reserva de um pedido<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.8.0-release#cancelar-uma-reserva-de-um-pedido" class="hash-link" aria-label="Link direto para Cancelar uma reserva de um pedido" title="Link direto para Cancelar uma reserva de um pedido" translate="no">​</a></h2>
+<ul>
+<li class="">O pedido <strong>nunca é reembolsado pelo cancelamento</strong> quando ele também contém outras reservas ou produtos. A reserva cancelada fica aguardando em <strong>Requer revisão</strong>.</li>
+<li class="">A caixa <strong>Reembolso</strong> indica o valor desta reserva. Reembolse <strong>a linha dela</strong> na tela do pedido do WooCommerce, escreva uma nota curta e clique em <strong>Encerrar a revisão</strong>.</li>
+<li class="">Um valor informado sem uma linha não é registrado em nenhuma reserva e coloca as reservas do pedido em revisão.</li>
+<li class="">Minha conta, os e-mails e as telas de reserva mostram o que foi pago e reembolsado em cada reserva.</li>
+</ul>
+<p>Consulte <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/docs/features-usage/bookings#shared-orders">Reservas</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="datas-e-horários">Datas e horários<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.8.0-release#datas-e-hor%C3%A1rios" class="hash-link" aria-label="Link direto para Datas e horários" title="Link direto para Datas e horários" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>As regras de reserva no mesmo dia e de antecedência</strong> agora se aplicam ao formulário, ao preço, às respostas de disponibilidade, à busca e a um aluguel aguardando no carrinho. As reservas inseridas pela sua equipe não são limitadas.</li>
+<li class=""><strong>O formulário de reserva lista meias horas</strong>, então uma retirada às 10:30 não se perde mais.</li>
+<li class="">Uma página de veículo aberta sem datas começa em datas livres, e um formulário ou uma busca com datas que não podem ser reservadas informa o motivo.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="veículos-de-exemplo-e-o-assistente-de-configuração">Veículos de exemplo e o assistente de configuração<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.8.0-release#ve%C3%ADculos-de-exemplo-e-o-assistente-de-configura%C3%A7%C3%A3o" class="hash-link" aria-label="Link direto para Veículos de exemplo e o assistente de configuração" title="Link direto para Veículos de exemplo e o assistente de configuração" translate="no">​</a></h2>
+<ul>
+<li class="">Um pacote de tema pode adicionar <strong>veículos de exemplo</strong>. Os visitantes os veem, mas não podem alugá-los. <strong>Excluir os exemplos</strong> remove aqueles que você não alterou.</li>
+<li class="">O assistente de configuração aguarda na primeira etapa até que todas as verificações marcadas como <strong>Obrigatório</strong> sejam aprovadas. Você ainda pode pulá-lo.</li>
+</ul>
+<p>Consulte <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/docs/features-usage/setup-wizard#sample-vehicles">Assistente de configuração</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="bom-saber-antes-de-atualizar">Bom saber antes de atualizar<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.8.0-release#bom-saber-antes-de-atualizar" class="hash-link" aria-label="Link direto para Bom saber antes de atualizar" title="Link direto para Bom saber antes de atualizar" translate="no">​</a></h2>
+<ul>
+<li class="">Se você fechou o mesmo dia ou definiu um limite curto de antecedência para reservas, os visitantes não conseguem mais contorná-lo, e um aluguel aguardando em um carrinho pode ser removido.</li>
+<li class="">Um endereço de veículo que não existe ou não está publicado agora responde "página não encontrada".</li>
+<li class="">A lista de veículos mostra o status de um veículo (por exemplo, Rascunho) ao lado do nome.</li>
+</ul>
+<hr>
+<p><strong>Onde obter.</strong> O MHM Rentiva está no <a href="https://wordpress.org/plugins/mhm-rentiva/" target="_blank" rel="noopener noreferrer" class="">WordPress.org</a> e no GitHub como <a href="https://github.com/MaxHandMade/mhm-rentiva/releases/tag/v6.8.0" target="_blank" rel="noopener noreferrer" class=""><code>v6.8.0</code></a>. O WordPress o oferece como uma atualização comum. A atualização anterior está nas <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.7.1-release">notas de versão da 6.7.1</a>; a lista completa de alterações está no changelog do plugin.</p>]]></content>
+        <author>
+            <name>MaxHandMade</name>
+            <uri>https://github.com/MaxHandMade</uri>
+        </author>
+        <category label="release" term="release"/>
+        <category label="rentiva" term="rentiva"/>
+        <category label="bookings" term="bookings"/>
+        <category label="payments" term="payments"/>
+        <category label="vehicles" term="vehicles"/>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[MHM Rentiva 6.7.1 — pronto para o WooCommerce 11.4 e listas de veículos ordenadas como você escolheu]]></title>
+        <id>https://MaxHandMade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.7.1-release</id>
+        <link href="https://MaxHandMade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.7.1-release"/>
+        <updated>2026-12-24T12:00:00.000Z</updated>
+        <summary type="html"><![CDATA[A versão 6.7.1 corrige um problema raro de pagamento com o WooCommerce 11.4 e a ordenação das suas listas de veículos. O MHM Rentiva agora requer PHP 8.2 ou mais recente. Não há nada para configurar. Atualizando a partir da 6.7.0? Nenhuma etapa de banco de dados é executada, e o MHM Rentiva Pro 6.9.0 funciona com esta versão do jeito que está. Atualizando a partir da 6.6.x ou anterior? Você também recebe as mudanças da 6.7.0: uma etapa de banco de dados move suas configurações de temporada e de fim de semana para o calendário de preços e, se você usa o MHM Rentiva Pro, atualize-o para a 6.9.0 logo em seguida. Consulte as notas da versão 6.7.0.]]></summary>
+        <content type="html"><![CDATA[<p>A versão 6.7.1 corrige um problema raro de pagamento com o WooCommerce 11.4 e a ordenação das suas listas de veículos. O MHM Rentiva agora <strong>requer PHP 8.2 ou mais recente</strong>. Não há nada para configurar. <strong>Atualizando a partir da 6.7.0?</strong> Nenhuma etapa de banco de dados é executada, e o MHM Rentiva Pro 6.9.0 funciona com esta versão do jeito que está. <strong>Atualizando a partir da 6.6.x ou anterior?</strong> Você também recebe as mudanças da 6.7.0: uma etapa de banco de dados move suas configurações de temporada e de fim de semana para o calendário de preços e, se você usa o MHM Rentiva Pro, atualize-o para a 6.9.0 logo em seguida. Consulte as <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.7.0-release">notas da versão 6.7.0</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="antes-de-atualizar-php-82">Antes de atualizar: PHP 8.2<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.7.1-release#antes-de-atualizar-php-82" class="hash-link" aria-label="Link direto para Antes de atualizar: PHP 8.2" title="Link direto para Antes de atualizar: PHP 8.2" translate="no">​</a></h2>
+<p>O mínimo era o PHP 8.1, que não recebe atualizações de segurança desde o fim de 2025. Em um servidor com PHP 8.1, o WordPress lista esta atualização, mas não a instala, e seu site mantém a versão atual. Peça à sua hospedagem para mudar para um PHP mais recente; o 8.3 é uma boa escolha. O MHM Rentiva é testado no PHP 8.2, 8.3, 8.4 e 8.5.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="um-pagamento-repetido-com-o-woocommerce-114">Um pagamento repetido com o WooCommerce 11.4<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.7.1-release#um-pagamento-repetido-com-o-woocommerce-114" class="hash-link" aria-label="Link direto para Um pagamento repetido com o WooCommerce 11.4" title="Link direto para Um pagamento repetido com o WooCommerce 11.4" translate="no">​</a></h2>
+<p>Um cliente que tentava pagar novamente podia chegar à página <strong>Pedido recebido</strong> sem nada pago e sem nenhuma reserva feita. Era preciso uma sequência rara: o pedido já tinha chegado uma vez ao provedor de pagamento e depois perdia sua reserva quando uma segunda tentativa era recusada. Agora, o checkout reserva o veículo ou informa ao cliente por que não é possível. Se você usa o WooCommerce 11.4, instale esta versão.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="listas-de-veículos-ordenadas-como-você-escolheu">Listas de veículos ordenadas como você escolheu<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.7.1-release#listas-de-ve%C3%ADculos-ordenadas-como-voc%C3%AA-escolheu" class="hash-link" aria-label="Link direto para Listas de veículos ordenadas como você escolheu" title="Link direto para Listas de veículos ordenadas como você escolheu" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Mais recente</strong> na lista de veículos mostrava primeiro o veículo mais antigo. Agora começa pelo mais recente.</li>
+<li class=""><strong>Classificação</strong> deixava de fora todos os veículos sem avaliação e tratava 4,8 e 4,1 como iguais. Veículos sem avaliação agora permanecem na lista e contam como 0.</li>
+<li class=""><strong>Veículos em destaque</strong> sempre apareciam em ordem de data. Agora seguem a ordem que você escolheu: preço, classificação, popularidade ou mais recente. Se você tinha escolhido uma dessas opções, a ordem na sua página muda após a atualização.</li>
+<li class=""><strong>A ordenação por destaque</strong> era lenta: cerca de três segundos para 14 veículos no nosso site de teste, agora menos de um décimo de segundo.</li>
+</ul>
+<p>Consulte <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/docs/getting-started/installation">Instalação</a> e <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/docs/features-usage/shortcodes/vehicles-list">Lista de veículos</a>.</p>
+<hr>
+<p><strong>Onde obter.</strong> O MHM Rentiva está no <a href="https://wordpress.org/plugins/mhm-rentiva/" target="_blank" rel="noopener noreferrer" class="">WordPress.org</a> e no GitHub como <a href="https://github.com/MaxHandMade/mhm-rentiva/releases/tag/v6.7.1" target="_blank" rel="noopener noreferrer" class=""><code>v6.7.1</code></a>. O WordPress o oferece como uma atualização comum. A atualização anterior está nas <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.7.0-release">notas da versão 6.7.0</a>; a lista completa de mudanças está no changelog do plugin.</p>]]></content>
+        <author>
+            <name>MaxHandMade</name>
+            <uri>https://github.com/MaxHandMade</uri>
+        </author>
+        <category label="release" term="release"/>
+        <category label="rentiva" term="rentiva"/>
+        <category label="vehicles" term="vehicles"/>
+        <category label="payments" term="payments"/>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[MHM Rentiva Pro 6.9.0 — Preços por período para um veículo e mínimo de dias por período]]></title>
+        <id>https://MaxHandMade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-pro-v6.9.0-release</id>
+        <link href="https://MaxHandMade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-pro-v6.9.0-release"/>
+        <updated>2026-12-23T12:30:00.000Z</updated>
+        <summary type="html"><![CDATA[A 6.9.0 amplia o calendário de preços do MHM Rentiva 6.7.0 junto com um Lite mais antigo, o Pro 6.9.0 se desativa e exibe um aviso. O Pro não executa nenhuma etapa no banco de dados nesta atualização. Sites licenciados veem a linha "6.9.0 está disponível" abaixo do MHM Rentiva Pro na tela Plugins; baixe o ZIP na sua conta wpalemi.com e faça o upload.]]></summary>
+        <content type="html"><![CDATA[<p>A 6.9.0 amplia o calendário de preços do MHM Rentiva 6.7.0: um veículo pode ter um preço próprio em uma temporada ou período especial, e um período pode exigir um número mínimo de dias de aluguel. <strong>Atualize primeiro o MHM Rentiva (Lite) para a 6.7.0 e depois o Pro:</strong> junto com um Lite mais antigo, o Pro 6.9.0 se desativa e exibe um aviso. O Pro não executa nenhuma etapa no banco de dados nesta atualização. Sites licenciados veem a linha "6.9.0 está disponível" abaixo do MHM Rentiva Pro na tela Plugins; baixe o ZIP na sua conta wpalemi.com e faça o upload.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="preços-por-período-para-um-veículo">Preços por período para um veículo<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-pro-v6.9.0-release#pre%C3%A7os-por-per%C3%ADodo-para-um-ve%C3%ADculo" class="hash-link" aria-label="Link direto para Preços por período para um veículo" title="Link direto para Preços por período para um veículo" translate="no">​</a></h2>
+<p>A tela de edição do veículo tem uma nova caixa <strong>Preços por período</strong>. Para cada temporada e período especial futuro, o veículo segue a regra geral, tem seu próprio multiplicador (0,1 a 100) ou um preço diário fixo. <strong>Um dia</strong> mostra o resultado enquanto você digita.</p>
+<p><img decoding="async" loading="lazy" alt="Caixa Preços por período de um veículo: preço diário fixo no Verão e multiplicador próprio no Natal" src="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/assets/images/pricing-calendar-vehicle-periods-en-697641b3e57417ee54072b58af71e4de.webp" width="1407" height="932" class="img_ev3q"></p>
+<p>Exemplo: um veículo custa 1.950 por dia e tem um preço fixo de Verão de 2.800. Cinco dias em julho custam 14.000. O multiplicador por dia da semana não se aplica a um preço fixo, e o veículo precisa ter um preço diário próprio.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="mínimo-de-dias-de-um-período">Mínimo de dias de um período<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-pro-v6.9.0-release#m%C3%ADnimo-de-dias-de-um-per%C3%ADodo" class="hash-link" aria-label="Link direto para Mínimo de dias de um período" title="Link direto para Mínimo de dias de um período" translate="no">​</a></h2>
+<p>Os formulários de temporada e de período especial têm um campo <strong>Mínimo de dias</strong>. Um aluguel com pelo menos um dia cobrado no período precisa ter essa quantidade de dias; quando abrange mais de um período, vale o maior valor. Com 3 dias para o Verão, um aluguel de dois dias em julho é recusado.</p>
+<p>Ambos se aplicam somente enquanto os preços de temporada estiverem ativados no calendário. Consulte <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/docs/features-usage/pricing-calendar#pro">Pro: mínimo de dias e preços por período por veículo</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="trocas-de-veículo">Trocas de veículo<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-pro-v6.9.0-release#trocas-de-ve%C3%ADculo" class="hash-link" aria-label="Link direto para Trocas de veículo" title="Link direto para Trocas de veículo" translate="no">​</a></h2>
+<p>Uma troca é recusada quando o novo veículo descumpre o mínimo ou o máximo de dias de aluguel que o anterior atendia. A mensagem indica a tela de edição da reserva, onde a equipe pode salvar fora das regras. Os traslados estão isentos.</p>
+<hr>
+<p><strong>Onde obter.</strong> O MHM Rentiva Pro está disponível na sua conta <a href="https://wpalemi.com/" target="_blank" rel="noopener noreferrer" class="">wpalemi.com</a>. A atualização anterior está nas <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-pro-v6.8.1-release">notas de versão do Pro 6.8.1</a>.</p>]]></content>
+        <author>
+            <name>MaxHandMade</name>
+            <uri>https://github.com/MaxHandMade</uri>
+        </author>
+        <category label="release" term="release"/>
+        <category label="rentiva" term="rentiva"/>
+        <category label="pro" term="pro"/>
+        <category label="pricing" term="pricing"/>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[MHM Rentiva 6.7.0 — Temporadas, datas especiais e dias da semana em um único calendário de preços]]></title>
+        <id>https://MaxHandMade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.7.0-release</id>
+        <link href="https://MaxHandMade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.7.0-release"/>
+        <updated>2026-12-23T12:00:00.000Z</updated>
+        <summary type="html"><![CDATA[A versão 6.7.0 reúne seus preços em uma única tela, MHM Rentiva > Calendário de preços: temporadas que começam e terminam em qualquer dia, períodos especiais únicos e um multiplicador para cada dia da semana, com uma visualização antes de você salvar. Os dias mínimos e máximos de aluguel agora se aplicam em todos os caminhos de reserva, e um carrinho aberto acompanha o preço atual. A atualização executa uma etapa no banco de dados que move suas configurações de temporada e de fim de semana para o calendário; seus preços continuam os mesmos. Usa o MHM Rentiva Pro? Atualize primeiro o MHM Rentiva e depois o Pro para a versão 6.9.0.]]></summary>
+        <content type="html"><![CDATA[<p>A versão 6.7.0 reúne seus preços em uma única tela, <strong>MHM Rentiva &gt; Calendário de preços</strong>: temporadas que começam e terminam em qualquer dia, períodos especiais únicos e um multiplicador para cada dia da semana, com uma visualização antes de você salvar. Os dias mínimos e máximos de aluguel agora se aplicam em todos os caminhos de reserva, e um carrinho aberto acompanha o preço atual. <strong>A atualização executa uma etapa no banco de dados</strong> que move suas configurações de temporada e de fim de semana para o calendário; seus preços continuam os mesmos. <strong>Usa o MHM Rentiva Pro?</strong> Atualize primeiro o MHM Rentiva e depois o Pro para a versão 6.9.0.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="o-calendário-de-preços">O calendário de preços<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.7.0-release#o-calend%C3%A1rio-de-pre%C3%A7os" class="hash-link" aria-label="Link direto para O calendário de preços" title="Link direto para O calendário de preços" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Temporadas</strong> se repetem todos os anos e começam e terminam em qualquer dia, não apenas no início de um mês.</li>
+<li class=""><strong>Períodos especiais</strong> servem para um feriado, uma feira comercial ou o Ano-Novo. Nesses dias, eles substituem a temporada.</li>
+<li class=""><strong>Dias da semana:</strong> um multiplicador para cada dia da semana em vez de um único para o fim de semana.</li>
+<li class=""><strong>Visualizar</strong> mostra doze meses, e <strong>Consultar um dia</strong> mostra como o preço de uma data é composto, incluindo alterações que você ainda não salvou.</li>
+</ul>
+<p><img decoding="async" loading="lazy" alt="Tela do calendário de preços: visualização de doze meses, consulta de um dia, temporadas, períodos especiais e multiplicadores por dia da semana" src="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/assets/images/pricing-calendar-en-25faa0b58fee56f39d0fbb764c3cb79b.webp" width="1857" height="1904" class="img_ev3q"></p>
+<p>Se outra pessoa salvou o calendário enquanto você trabalhava, seu salvamento é recusado e você pode carregar a versão dela. Consulte <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/docs/features-usage/pricing-calendar">Calendário de preços</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="dias-de-aluguel-e-carrinhos">Dias de aluguel e carrinhos<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.7.0-release#dias-de-aluguel-e-carrinhos" class="hash-link" aria-label="Link direto para Dias de aluguel e carrinhos" title="Link direto para Dias de aluguel e carrinhos" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Os dias mínimos e máximos de aluguel</strong> são verificados no formulário de reserva, no carrinho, na finalização da compra e nas reservas inseridas ou alteradas pela equipe. A equipe pode marcar <strong>Salvar fora das regras de aluguel</strong>; o histórico da reserva registra isso.</li>
+<li class=""><strong>Um carrinho aberto acompanha o preço atual.</strong> Se o total mudou, o cliente vê o novo total antes de pagar.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="pagamentos">Pagamentos<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.7.0-release#pagamentos" class="hash-link" aria-label="Link direto para Pagamentos" title="Link direto para Pagamentos" translate="no">​</a></h2>
+<ul>
+<li class="">Após um pagamento recusado, o cliente pode tentar novamente com o mesmo sinal ou alternar entre o sinal e o pagamento integral.</li>
+<li class="">O botão do pedido aguarda até que o novo total esteja na página.</li>
+<li class="">Um pedido com falha ou em espera não altera mais um aluguel em andamento nem um pagamento que você registrou manualmente.</li>
+</ul>
+<p>Consulte <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/docs/core-configuration/payments">Pagamentos</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="o-que-saber-antes-de-atualizar">O que saber antes de atualizar<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.7.0-release#o-que-saber-antes-de-atualizar" class="hash-link" aria-label="Link direto para O que saber antes de atualizar" title="Link direto para O que saber antes de atualizar" translate="no">​</a></h2>
+<ul>
+<li class="">Um multiplicador de preço base que outro código tenha armazenado fora do intervalo de 0,1 a 100 é ajustado para o limite mais próximo.</li>
+<li class="">Se outro plugin alterar o fuso horário do PHP, o primeiro ou o último dia de um mês podia ser cobrado pela temporada do mês vizinho. Agora ele segue a data do calendário, e um aviso informa você uma única vez.</li>
+<li class="">Se você voltar para a versão 6.6, alterar lá as configurações de temporada e atualizar novamente, o calendário da primeira atualização é mantido.</li>
+</ul>
+<hr>
+<p><strong>Onde obter.</strong> O MHM Rentiva está no <a href="https://wordpress.org/plugins/mhm-rentiva/" target="_blank" rel="noopener noreferrer" class="">WordPress.org</a> e no GitHub como <a href="https://github.com/MaxHandMade/mhm-rentiva/releases/tag/v6.7.0" target="_blank" rel="noopener noreferrer" class=""><code>v6.7.0</code></a>. O WordPress o oferece como uma atualização comum. A atualização anterior está nas <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.6.3-release">notas da versão 6.6.3</a>; a lista completa de alterações está no changelog do plugin.</p>]]></content>
+        <author>
+            <name>MaxHandMade</name>
+            <uri>https://github.com/MaxHandMade</uri>
+        </author>
+        <category label="release" term="release"/>
+        <category label="rentiva" term="rentiva"/>
+        <category label="pricing" term="pricing"/>
+        <category label="bookings" term="bookings"/>
+        <category label="payments" term="payments"/>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[MHM Rentiva 6.6.3 — “Atualizar” volta a salvar reservas sem cópia do contrato]]></title>
+        <id>https://MaxHandMade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.6.3-release</id>
+        <link href="https://MaxHandMade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.6.3-release"/>
+        <updated>2026-12-22T13:00:00.000Z</updated>
+        <summary type="html"><![CDATA[A versão 6.6.3 corrige um botão o Pro 6.8.1 funciona com esta versão.]]></summary>
+        <content type="html"><![CDATA[<p>A versão 6.6.3 corrige um botão: <strong>Atualizar</strong> na tela da reserva não salvava uma reserva sem cópia do contrato. Se você usa a 6.6.0, 6.6.1 ou 6.6.2, instale-a. Não há nada a configurar e <strong>nenhuma etapa de banco de dados é executada na atualização</strong>. <strong>Usa o MHM Rentiva Pro?</strong> Nenhuma atualização do Pro é necessária: o Pro 6.8.1 funciona com esta versão.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="o-que-deu-errado">O que deu errado<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.6.3-release#o-que-deu-errado" class="hash-link" aria-label="Link direto para O que deu errado" title="Link direto para O que deu errado" translate="no">​</a></h2>
+<p>Desde a 6.6.0, clicar em <strong>Atualizar</strong> em uma reserva sem cópia do contrato, por exemplo uma inserida pela equipe, não a salvava. O navegador pedia os campos de motivo da caixa <strong>Entrega e devolução</strong>, embora eles só sejam necessários quando você emite um registro. Depois que o campo visível era preenchido, o outro, na aba oculta <strong>Devolução</strong>, interrompia o salvamento sem nenhuma mensagem.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="o-que-mudou">O que mudou<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.6.3-release#o-que-mudou" class="hash-link" aria-label="Link direto para O que mudou" title="Link direto para O que mudou" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Atualizar salva a reserva.</strong> Os campos da caixa <strong>Entrega e devolução</strong> não participam mais disso.</li>
+<li class=""><strong>Os registros ainda pedem o motivo.</strong> Emitir um registro de entrega ou de devolução sem a cópia ausente ainda exige um.</li>
+<li class=""><strong>Enter não faz mais você perder o que digitou.</strong> Pressionar Enter em um campo da caixa salvava a reserva e descartava o que havia sido digitado na caixa. Isso não acontece mais.</li>
+</ul>
+<p>Se uma alteração que você fez em uma reserva desse tipo desde a 6.6.0 estiver faltando, insira-a novamente após atualizar: ela nunca foi salva.</p>
+<p>Consulte <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/docs/features-usage/rental-documents">Documentos de aluguel</a> e <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/docs/features-usage/bookings">Reservas</a>.</p>
+<hr>
+<p><strong>Onde obter.</strong> O MHM Rentiva está no <a href="https://wordpress.org/plugins/mhm-rentiva/" target="_blank" rel="noopener noreferrer" class="">WordPress.org</a> e no GitHub como <a href="https://github.com/MaxHandMade/mhm-rentiva/releases/tag/v6.6.3" target="_blank" rel="noopener noreferrer" class=""><code>v6.6.3</code></a>. O WordPress o oferece como uma atualização comum. A atualização anterior está nas <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.6.2-release">notas da versão 6.6.2</a>; a lista completa de alterações está no changelog do plugin.</p>]]></content>
+        <author>
+            <name>MaxHandMade</name>
+            <uri>https://github.com/MaxHandMade</uri>
+        </author>
+        <category label="release" term="release"/>
+        <category label="rentiva" term="rentiva"/>
+        <category label="bookings" term="bookings"/>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[MHM Rentiva 6.6.2 — Dias reservados nos seletores de data do formulário de reserva e da página do veículo, locais de retirada agrupados por cidade e notas de danos com várias linhas]]></title>
+        <id>https://MaxHandMade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.6.2-release</id>
+        <link href="https://MaxHandMade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.6.2-release"/>
+        <updated>2026-12-15T13:00:00.000Z</updated>
+        <summary type="html"><![CDATA[A versão 6.6.2 faz com que os seletores de data do formulário de reserva e da página do veículo mostrem os dias ocupados por outra reserva, agrupa os locais de retirada da barra de busca por cidade, permite notas de danos e defeitos com várias linhas e remove a opção Require Confirmation, que nunca era aplicada. Não há nada a configurar e nenhuma etapa de banco de dados é executada na atualização. Usa o MHM Rentiva Pro? Nenhuma atualização do Pro é necessária: o Pro 6.8.1 funciona com esta versão.]]></summary>
+        <content type="html"><![CDATA[<p>A versão 6.6.2 faz com que os seletores de data do formulário de reserva e da página do veículo mostrem os dias ocupados por outra reserva, agrupa os locais de retirada da barra de busca por cidade, permite notas de danos e defeitos com várias linhas e remove a opção <strong>Require Confirmation</strong>, que nunca era aplicada. Não há nada a configurar e <strong>nenhuma etapa de banco de dados é executada na atualização</strong>. <strong>Usa o MHM Rentiva Pro?</strong> Nenhuma atualização do Pro é necessária: o Pro 6.8.1 funciona com esta versão.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="formulário-de-reserva-e-página-do-veículo-dias-reservados-nos-seletores-de-data">Formulário de reserva e página do veículo: dias reservados nos seletores de data<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.6.2-release#formul%C3%A1rio-de-reserva-e-p%C3%A1gina-do-ve%C3%ADculo-dias-reservados-nos-seletores-de-data" class="hash-link" aria-label="Link direto para Formulário de reserva e página do veículo: dias reservados nos seletores de data" title="Link direto para Formulário de reserva e página do veículo: dias reservados nos seletores de data" translate="no">​</a></h2>
+<p>Depois que um veículo é escolhido, os calendários de retirada e devolução mostram o mesmo que o calendário da página do veículo. Os dias ocupados por outra reserva e os dias que você fechou manualmente aparecem em vermelho, riscados, e não podem ser selecionados.</p>
+<ul>
+<li class=""><strong>Retirada.</strong> O dia em que outro aluguel começa não pode ser selecionado. O dia em que um aluguel termina ("livre após &lt;time&gt;") pode.</li>
+<li class=""><strong>Devolução.</strong> Depois que a retirada é escolhida, o período não pode ultrapassar o primeiro dia ocupado. Os dias livres além dele ficam em cinza: não estão reservados, apenas fora de alcance com essa retirada.</li>
+<li class=""><strong>O dia em que outro aluguel começa</strong> pode ser o último dia de devolução se o horário de devolução não for posterior ao horário até o qual o calendário mostra esse dia como livre: o início desse aluguel, ou antes, se você definiu um intervalo entre aluguéis.</li>
+</ul>
+<p>A verificação de conflitos no servidor não mudou.</p>
+<p>O cartão de reserva na página do veículo segue as mesmas regras.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="barra-de-busca-e-registros">Barra de busca e registros<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.6.2-release#barra-de-busca-e-registros" class="hash-link" aria-label="Link direto para Barra de busca e registros" title="Link direto para Barra de busca e registros" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Locais de retirada agrupados por cidade.</strong> Os locais sem cidade ficam em <strong>Outro</strong>. Quando isso resulta em um único grupo, a lista permanece sem agrupamento.</li>
+<li class=""><strong>Notas de danos com várias linhas.</strong> As notas de danos e defeitos no registro de retirada e devolução mantêm suas quebras de linha, no registro e na cópia impressa. "Onde no veículo" continua com uma única linha.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="pagamentos-e-configurações">Pagamentos e configurações<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.6.2-release#pagamentos-e-configura%C3%A7%C3%B5es" class="hash-link" aria-label="Link direto para Pagamentos e configurações" title="Link direto para Pagamentos e configurações" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Link de pagamento substituído.</strong> O aviso de um pagamento recebido por meio de um link de pagamento do valor restante que foi substituído agora também informa que, enquanto esse pedido permanecer pago, os valores registrados manualmente na reserva deixam de ser contabilizados, e um reembolso feito no pedido substitui um reembolso registrado manualmente.</li>
+<li class=""><strong>Require Confirmation removida.</strong> A opção em <strong>Configurações de serviços adicionais</strong> era salva, mas nunca aplicada, portanto nunca exigiu nenhuma confirmação. Um valor salvo por um site mais antigo permanece no banco de dados e não tem efeito.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="para-desenvolvedores">Para desenvolvedores<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.6.2-release#para-desenvolvedores" class="hash-link" aria-label="Link direto para Para desenvolvedores" title="Link direto para Para desenvolvedores" translate="no">​</a></h2>
+<p>A rota REST <code>vehicles/{id}/blocked-dates</code> também retorna <code>states</code>, o mapa por dia que o calendário da página do veículo exibe, de hoje até o fim da janela de reserva antecipada. Um dia reservado com uma ocupação curta dentro dele também inclui <code>free_until</code> e <code>free_from</code>. O <code>VehicleSettings::update_global_vehicle_settings()</code> não utilizado foi removido. Em turco, "öğe" agora é escrito "öge" em três strings.</p>
+<p>Consulte <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/docs/features-usage/shortcodes/booking-form">Formulário de reserva</a>, <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/docs/features-usage/shortcodes/unified-search">Pesquisa unificada</a>, <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/docs/features-usage/rental-documents">Documentos de aluguel</a> e <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/docs/features-usage/bookings">Reservas</a>.</p>
+<hr>
+<p><strong>Onde obter.</strong> O MHM Rentiva está disponível no <a href="https://wordpress.org/plugins/mhm-rentiva/" target="_blank" rel="noopener noreferrer" class="">WordPress.org</a> e no GitHub como <a href="https://github.com/MaxHandMade/mhm-rentiva/releases/tag/v6.6.2" target="_blank" rel="noopener noreferrer" class=""><code>v6.6.2</code></a>. O WordPress o oferece como uma atualização comum. A atualização anterior está nas <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.6.1-release">notas da versão 6.6.1</a>; a lista completa de alterações está no changelog do plugin.</p>]]></content>
+        <author>
+            <name>MaxHandMade</name>
+            <uri>https://github.com/MaxHandMade</uri>
+        </author>
+        <category label="release" term="release"/>
+        <category label="rentiva" term="rentiva"/>
+        <category label="bookings" term="bookings"/>
+        <category label="documents" term="documents"/>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[MHM Rentiva Pro 6.8.1 — Anonimização completa de contas, nomes dos status do livro-razão de fornecedores, a observação da cadeirinha infantil e contagens no plural nos relatórios]]></title>
+        <id>https://MaxHandMade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-pro-v6.8.1-release</id>
+        <link href="https://MaxHandMade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-pro-v6.8.1-release"/>
+        <updated>2026-12-15T12:30:00.000Z</updated>
+        <summary type="html"><![CDATA[A versão 6.8.1 torna completa e confiável a anonimização de contas da limpeza automática de contas, mantém fornecedores suspensos ou banidos fora dessa limpeza, dá nome a cada status do livro-razão de fornecedores, preserva as barras invertidas na observação da cadeirinha infantil e usa formas no singular e no plural nas contagens dos relatórios. O Pro não executa nenhuma etapa no banco de dados nesta atualização. Atualize o MHM Rentiva (Lite) para a 6.6.1 junto com ele: o Pro 6.8.1 exige o MHM Rentiva 6.6.0 ou posterior. Sites licenciados veem uma linha "6.8.1 está disponível" abaixo do MHM Rentiva Pro na tela Plugins; baixe o ZIP na sua conta wpalemi.com e envie-o.]]></summary>
+        <content type="html"><![CDATA[<p>A versão 6.8.1 torna completa e confiável a anonimização de contas da limpeza automática de contas, mantém fornecedores suspensos ou banidos fora dessa limpeza, dá nome a cada status do livro-razão de fornecedores, preserva as barras invertidas na observação da cadeirinha infantil e usa formas no singular e no plural nas contagens dos relatórios. <strong>O Pro não executa nenhuma etapa no banco de dados nesta atualização.</strong> <strong>Atualize o MHM Rentiva (Lite) para a 6.6.1 junto com ele:</strong> o Pro 6.8.1 exige o MHM Rentiva 6.6.0 ou posterior. Sites licenciados veem uma linha "6.8.1 está disponível" abaixo do MHM Rentiva Pro na tela Plugins; baixe o ZIP na sua conta wpalemi.com e envie-o.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="anonimização-de-contas">Anonimização de contas<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-pro-v6.8.1-release#anonimiza%C3%A7%C3%A3o-de-contas" class="hash-link" aria-label="Link direto para Anonimização de contas" title="Link direto para Anonimização de contas" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Resultado confiável.</strong> A limpeza não marca mais uma conta como anonimizada quando o WordPress recusou a atualização. Ela registra "User anonymization failed" e tenta novamente na próxima limpeza.</li>
+<li class=""><strong>Completa.</strong> Anonimizar uma conta substitui o login (<code>anonymous_&lt;id&gt;</code>), o e-mail (<code>anonymous_&lt;id&gt;@anonymized.invalid</code>) e o nome de exibição ("Anonymous User"). Ela limpa o perfil (nome e sobrenome, apelido, descrição, site), o telefone e o endereço do MHM Rentiva, os campos de cobrança e entrega do WooCommerce e os cartões de pagamento salvos, as senhas de aplicativo, as sessões e o carrinho persistente, e altera a senha. Nenhuma mensagem de "seu e-mail foi alterado" é enviada ao endereço antigo, e a opção "não me envie e-mails" é mantida.</li>
+<li class=""><strong>Multisite.</strong> Somente uma conta que pertence exclusivamente a este site e não é de um superadministrador é anonimizada.</li>
+<li class=""><strong>Contas mantidas são registradas.</strong> Uma conta mantida por retenção legal é registrada no nível de log padrão ("User retained…", uma vez por dia por usuário).</li>
+<li class=""><strong>Fornecedores permanecem.</strong> A conta de um fornecedor suspenso ou banido, mesmo que sua função tenha voltado a ser cliente, não é excluída nem anonimizada pela limpeza; o registro do fornecedor está sob retenção legal.</li>
+</ul>
+<p>Consulte <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/docs/features-usage/privacy-personal-data">Privacidade e dados pessoais</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="fornecedores-serviços-adicionais-e-relatórios">Fornecedores, serviços adicionais e relatórios<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-pro-v6.8.1-release#fornecedores-servi%C3%A7os-adicionais-e-relat%C3%B3rios" class="hash-link" aria-label="Link direto para Fornecedores, serviços adicionais e relatórios" title="Link direto para Fornecedores, serviços adicionais e relatórios" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Livro-razão de fornecedores.</strong> Cada status é exibido com seu nome traduzido e sua cor; um lançamento retido aparece como <strong>Em espera</strong>.</li>
+<li class=""><strong>Observação da cadeirinha infantil.</strong> A observação de um serviço adicional preserva as barras invertidas ao ser salva.</li>
+<li class=""><strong>Contagens nos relatórios.</strong> As contagens antes de um substantivo (dias, reservas, veículos) e a mensagem de duração mínima do relatório de fornecedores usam formas no singular e no plural em todos os idiomas incluídos.</li>
+<li class=""><strong>Espanhol.</strong> "Transfer" (o serviço de traslado de veículos) agora aparece como "Traslado"; os textos sobre transferência bancária não mudaram.</li>
+</ul>
+<hr>
+<p><strong>Onde obter.</strong> O MHM Rentiva Pro está disponível na sua conta <a href="https://wpalemi.com/" target="_blank" rel="noopener noreferrer" class="">wpalemi.com</a>. A atualização anterior está nas <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-pro-v6.8.0-release">notas de versão do Pro 6.8.0</a>.</p>]]></content>
+        <author>
+            <name>MaxHandMade</name>
+            <uri>https://github.com/MaxHandMade</uri>
+        </author>
+        <category label="release" term="release"/>
+        <category label="rentiva" term="rentiva"/>
+        <category label="pro" term="pro"/>
+        <category label="vendor" term="vendor"/>
+        <category label="privacy" term="privacy"/>
+        <category label="reports" term="reports"/>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[MHM Rentiva 6.6.1 — Botões de pagamento em reservas encerradas, valores pagos por um link de pagamento do valor restante substituído, uma página de impressão que não salva nada e um único aviso de cancelamento]]></title>
+        <id>https://MaxHandMade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.6.1-release</id>
+        <link href="https://MaxHandMade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.6.1-release"/>
+        <updated>2026-12-15T12:00:00.000Z</updated>
+        <summary type="html"><![CDATA[A versão 6.6.1 corrige o registro de pagamentos em reservas canceladas e encerradas, contabiliza valores pagos por um link de pagamento do valor restante que foi substituído após um novo cálculo de preço, impede que a página de impressão do contrato de aluguel salve qualquer coisa e envia a você um único aviso por cancelamento. Não há nada a configurar, e nenhuma etapa de banco de dados é executada na atualização. Usa o MHM Rentiva Pro? Atualize também o Pro para a versão 6.8.1: o Pro 6.8.1 requer o MHM Rentiva 6.6.0 ou posterior.]]></summary>
+        <content type="html"><![CDATA[<p>A versão 6.6.1 corrige o registro de pagamentos em reservas canceladas e encerradas, contabiliza valores pagos por um link de pagamento do valor restante que foi substituído após um novo cálculo de preço, impede que a página de impressão do contrato de aluguel salve qualquer coisa e envia a você um único aviso por cancelamento. Não há nada a configurar, e <strong>nenhuma etapa de banco de dados é executada na atualização</strong>. <strong>Usa o MHM Rentiva Pro?</strong> Atualize também o Pro para a versão 6.8.1: o Pro 6.8.1 requer o MHM Rentiva 6.6.0 ou posterior.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="pagamentos-em-reservas">Pagamentos em reservas<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.6.1-release#pagamentos-em-reservas" class="hash-link" aria-label="Link direto para Pagamentos em reservas" title="Link direto para Pagamentos em reservas" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Reservas encerradas.</strong> <strong>Processar valor restante</strong> e <strong>Marcar pagamento como recebido</strong> ficam ocultos em uma reserva cancelada, reembolsada, de não comparecimento ou na lixeira, e uma solicitação enviada mesmo assim é recusada: reabra a reserva primeiro.</li>
+<li class=""><strong>Status após registrar o restante.</strong> Quando <strong>Processar valor restante</strong> registra o restante, uma reserva entregue (em andamento) ou concluída mantém seu status. Uma reserva pendente ou confirmada passa a confirmada, ou a concluída se o aluguel já tiver terminado; uma reserva pendente só é confirmada enquanto o veículo ainda estiver livre para as suas datas.</li>
+<li class=""><strong>Marcar pagamento como recebido</strong> também aparece enquanto uma reserva aguarda pagamento e enquanto um comprovante de pagamento aguarda verificação. Ele fica oculto depois que a reserva é entregue ou encerrada.</li>
+<li class=""><strong>Um reembolso parcialmente concluído</strong> em vários pedidos aparece como um aviso amarelo com o valor devolvido, e não como uma falha em vermelho, e a página não é recarregada sozinha.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="valores-pagos-por-um-link-de-pagamento-substituído">Valores pagos por um link de pagamento substituído<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.6.1-release#valores-pagos-por-um-link-de-pagamento-substitu%C3%ADdo" class="hash-link" aria-label="Link direto para Valores pagos por um link de pagamento substituído" title="Link direto para Valores pagos por um link de pagamento substituído" translate="no">​</a></h2>
+<p>Quando um novo cálculo de preço substitui um link de pagamento do valor restante, um pagamento já iniciado pelo link antigo e concluído depois é contabilizado no valor pago e reembolsável da reserva, e a equipe vê um aviso que identifica o pedido. Reembolsar os dois pedidos no WooCommerce registra o total. Um link antigo não pago e abandonado não impede mais a troca de veículo ou de fornecedor; um pedido antigo aguardando transferência bancária ainda impede. Em <strong>Minha conta</strong>, a linha do tempo da reserva lista os pedidos de pagamento do valor restante como <strong>Saldo pago</strong>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="página-de-impressão-do-contrato-de-aluguel">Página de impressão do contrato de aluguel<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.6.1-release#p%C3%A1gina-de-impress%C3%A3o-do-contrato-de-aluguel" class="hash-link" aria-label="Link direto para Página de impressão do contrato de aluguel" title="Link direto para Página de impressão do contrato de aluguel" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Abrir a página de impressão não salva nada.</strong> Se o veículo, as datas ou o total mudaram depois que o locatário aceitou e a lista de alterações ainda não foi salva, a página avisa "Não entregue esta cópia" e oferece <strong>Salvar e imprimir</strong>. Abrir a página não restaura mais um bloqueio de retenção que foi removido; o botão informa quando salvar fará isso.</li>
+<li class=""><strong>Uma cópia em papel só é confirmada com as alterações atuais.</strong> A confirmação de entrega é recusada enquanto a lista não estiver salva ou se a cópia foi impressa antes da alteração. Uma cópia enviada por e-mail salva a lista por conta própria, como antes.</li>
+<li class=""><strong>Uma reserva na lixeira</strong> não recebe registro de retirada ou devolução, cópia do contrato nem registro de entrega. Restaure-a primeiro.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="avisos-e-pequenas-correções">Avisos e pequenas correções<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.6.1-release#avisos-e-pequenas-corre%C3%A7%C3%B5es" class="hash-link" aria-label="Link direto para Avisos e pequenas correções" title="Link direto para Avisos e pequenas correções" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Um aviso por cancelamento.</strong> Um cancelamento pelo fluxo de cancelamento do MHM Rentiva (Minha conta, a tela de sinal, a análise de reembolso) envia a você apenas o aviso de cancelamento, e não também <strong>Alteração de status (administrador)</strong>. Uma alteração de status pela tela de edição, um cancelamento automático e um pedido do WooCommerce cancelado ainda o enviam.</li>
+<li class="">Os atalhos de combustível do formulário de entrega passam juntos para a linha seguinte em telas estreitas.</li>
+<li class="">O nome de um cliente na lista <strong>Clientes</strong> abre o painel de detalhes pelo teclado.</li>
+<li class="">Novos sites em uma rede multisite são configurados pelo hook atual de criação de sites do WordPress.</li>
+<li class="">Espanhol: "Transfer" (o serviço de traslado de veículos) agora aparece como "Traslado".</li>
+</ul>
+<p>Consulte <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/docs/features-usage/bookings">Reservas</a>, <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/docs/features-usage/rental-documents">Documentos de aluguel</a> e <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/docs/core-configuration/notification-templates">Modelos de notificação</a>.</p>
+<hr>
+<p><strong>Onde obter.</strong> O MHM Rentiva está no <a href="https://wordpress.org/plugins/mhm-rentiva/" target="_blank" rel="noopener noreferrer" class="">WordPress.org</a> e no GitHub como <a href="https://github.com/MaxHandMade/mhm-rentiva/releases/tag/v6.6.1" target="_blank" rel="noopener noreferrer" class=""><code>v6.6.1</code></a>. O WordPress o oferece como uma atualização comum. A atualização anterior está nas <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.6.0-release">notas da versão 6.6.0</a>; a lista completa de alterações está no changelog do plugin.</p>]]></content>
+        <author>
+            <name>MaxHandMade</name>
+            <uri>https://github.com/MaxHandMade</uri>
+        </author>
+        <category label="release" term="release"/>
+        <category label="rentiva" term="rentiva"/>
+        <category label="payments" term="payments"/>
+        <category label="documents" term="documents"/>
+        <category label="emails" term="emails"/>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[MHM Rentiva Pro 6.8.0 — Veículos de fornecedores nos documentos de aluguel e registros mantidos durante o período de retenção]]></title>
+        <id>https://MaxHandMade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-pro-v6.8.0-release</id>
+        <link href="https://MaxHandMade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-pro-v6.8.0-release"/>
+        <updated>2026-12-14T12:30:00.000Z</updated>
+        <summary type="html"><![CDATA[A versão 6.8.0 funciona com os documentos de aluguel e o período de retenção do MHM Rentiva 6.6.0. Os documentos do veículo de um fornecedor indicam o seu site como a plataforma intermediária e trazem o fornecedor como proprietário do veículo, e a exclusão de dados pessoais, o esvaziamento da lixeira e a limpeza automática de contas mantêm o que pertence a uma reserva durante o período de retenção que você definir. Atualize primeiro o MHM Rentiva (Lite) para 6.6.0 e depois o Pro: junto com um Lite mais antigo, o Pro 6.8.0 se desativa e exibe um aviso. O Pro não executa nenhuma etapa de banco de dados nesta atualização. Sites licenciados veem uma linha "6.8.0 está disponível" abaixo de MHM Rentiva Pro na tela de Plugins; baixe o ZIP na sua conta wpalemi.com e envie-o.]]></summary>
+        <content type="html"><![CDATA[<p>A versão 6.8.0 funciona com os documentos de aluguel e o período de retenção do MHM Rentiva 6.6.0. Os documentos do veículo de um fornecedor indicam o seu site como a plataforma intermediária e trazem o fornecedor como proprietário do veículo, e a exclusão de dados pessoais, o esvaziamento da lixeira e a limpeza automática de contas mantêm o que pertence a uma reserva durante o período de retenção que você definir. <strong>Atualize primeiro o MHM Rentiva (Lite) para 6.6.0 e depois o Pro:</strong> junto com um Lite mais antigo, o Pro 6.8.0 se desativa e exibe um aviso. O Pro não executa nenhuma etapa de banco de dados nesta atualização. Sites licenciados veem uma linha "6.8.0 está disponível" abaixo de MHM Rentiva Pro na tela de Plugins; baixe o ZIP na sua conta wpalemi.com e envie-o.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="veículos-de-fornecedores-nos-documentos-de-aluguel">Veículos de fornecedores nos documentos de aluguel<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-pro-v6.8.0-release#ve%C3%ADculos-de-fornecedores-nos-documentos-de-aluguel" class="hash-link" aria-label="Link direto para Veículos de fornecedores nos documentos de aluguel" title="Link direto para Veículos de fornecedores nos documentos de aluguel" translate="no">​</a></h2>
+<p>Quando um veículo reservado pertence a um fornecedor, os documentos dele — o contrato de aluguel e os registros de retirada e devolução — continuam trazendo os dados comerciais do seu site, agora sob o título <strong>Plataforma intermediária</strong>, e acrescentam uma linha <strong>Proprietário do veículo</strong> com os dados do fornecedor: o nome do titular da conta (ou o nome de exibição), a cidade e a repartição fiscal com um número fiscal de 10 dígitos. Um número de 11 dígitos é um número de identidade pessoal e nunca entra no documento do locatário. Cada item é uma linha simples de no máximo 120 caracteres, fixada quando o documento é selado. Os dados são declarados pelo próprio fornecedor e não são verificados.</p>
+<p>A equipe vê um aviso na caixa <strong>Documentos</strong> da reserva: "Este veículo pertence a um fornecedor. Os dados comerciais nos documentos dele são os do próprio site." Sites sem fornecedores não percebem nenhuma mudança, e isso continua funcionando após o fim de uma licença. Consulte <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/docs/vendor/vendor-management">Gerenciamento de fornecedores</a> e <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/docs/features-usage/rental-documents">Documentos de aluguel</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="mantidos-durante-o-período-de-retenção-que-você-definir">Mantidos durante o período de retenção que você definir<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-pro-v6.8.0-release#mantidos-durante-o-per%C3%ADodo-de-reten%C3%A7%C3%A3o-que-voc%C3%AA-definir" class="hash-link" aria-label="Link direto para Mantidos durante o período de retenção que você definir" title="Link direto para Mantidos durante o período de retenção que você definir" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>A exclusão de dados pessoais</strong> mantém as conversas de mensagens de uma reserva durante o período de retenção e as informa como mantidas: "N conversas de mensagens são mantidas até o fim do período de retenção da reserva correspondente." Uma nova solicitação após o período as exclui. Uma conversa cuja reserva não pode ser verificada também não é excluída, e isso é informado.</li>
+<li class=""><strong>O esvaziamento automático da lixeira do WordPress</strong> mantém uma conversa enviada para a lixeira cuja reserva esteja dentro do período de retenção; ela é removida quando o período termina. Excluí-la permanentemente de forma manual continua funcionando.</li>
+<li class=""><strong>A limpeza automática de contas</strong> não exclui nem anonimiza uma conta cuja reserva esteja dentro do período de retenção ou cujas reservas não possam ser lidas.</li>
+</ul>
+<p>Consulte <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/docs/features-usage/messages">Mensagens</a> e <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/docs/features-usage/privacy-personal-data">Privacidade e dados pessoais</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="nome">Nome<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-pro-v6.8.0-release#nome" class="hash-link" aria-label="Link direto para Nome" title="Link direto para Nome" translate="no">​</a></h2>
+<p>Os textos exibidos ao usuário trazem o nome completo do produto, MHM Rentiva: avisos de licença, telas de fornecedores e a função de fornecedor. Uma função de fornecedor criada como "Rentiva Vendor" é renomeada uma única vez.</p>
+<hr>
+<p><strong>Onde obter.</strong> O MHM Rentiva Pro está disponível na sua conta <a href="https://wpalemi.com/" target="_blank" rel="noopener noreferrer" class="">wpalemi.com</a>. A atualização anterior está nas <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-pro-v6.7.2-release">notas de versão do Pro 6.7.2</a>.</p>]]></content>
+        <author>
+            <name>MaxHandMade</name>
+            <uri>https://github.com/MaxHandMade</uri>
+        </author>
+        <category label="release" term="release"/>
+        <category label="rentiva" term="rentiva"/>
+        <category label="pro" term="pro"/>
+        <category label="vendor" term="vendor"/>
+        <category label="documents" term="documents"/>
+        <category label="privacy" term="privacy"/>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[MHM Rentiva 6.6.0 — Documentos de aluguel: dados da empresa, aviso de pagamento antecipado, contrato selado, registros de retirada e devolução e período de retenção]]></title>
+        <id>https://MaxHandMade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.6.0-release</id>
+        <link href="https://MaxHandMade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.6.0-release"/>
+        <updated>2026-12-14T12:00:00.000Z</updated>
+        <summary type="html"><![CDATA[A versão 6.6.0 adiciona documentos de aluguel à tela da reserva. Você pode registrar os dados da sua empresa, exibir um aviso de pagamento antecipado no checkout, selar o texto do contrato que o cliente aceitou, emitir registros de retirada e devolução do veículo e guardar tudo isso pelo período de retenção que você definir. Tudo o que é novo começa vazio ou desativado, então seu site se comporta como antes até que você ative os recursos, e nenhuma etapa de banco de dados é executada na atualização. Usa o MHM Rentiva Pro? Atualize primeiro o MHM Rentiva para a 6.6.0 e depois o Pro para a 6.8.0, no mesmo dia: o Pro 6.8.0 exige a 6.6.0.]]></summary>
+        <content type="html"><![CDATA[<p>A versão 6.6.0 adiciona documentos de aluguel à tela da reserva. Você pode registrar os dados da sua empresa, exibir um aviso de pagamento antecipado no checkout, selar o texto do contrato que o cliente aceitou, emitir registros de retirada e devolução do veículo e guardar tudo isso pelo período de retenção que você definir. <strong>Tudo o que é novo começa vazio ou desativado</strong>, então seu site se comporta como antes até que você ative os recursos, e <strong>nenhuma etapa de banco de dados é executada na atualização</strong>. <strong>Usa o MHM Rentiva Pro?</strong> Atualize primeiro o MHM Rentiva para a 6.6.0 e depois o Pro para a 6.8.0, no mesmo dia: o Pro 6.8.0 exige a 6.6.0.</p>
+<div class="theme-admonition theme-admonition-caution admonition_xJq3 alert alert--warning"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8.893 1.5c-.183-.31-.52-.5-.887-.5s-.703.19-.886.5L.138 13.499a.98.98 0 0 0 0 1.001c.193.31.53.501.886.501h13.964c.367 0 .704-.19.877-.5a1.03 1.03 0 0 0 .01-1.002L8.893 1.5zm.133 11.497H6.987v-2.003h2.039v2.003zm0-3.004H6.987V5.987h2.039v4.006z"></path></svg></span>cuidado</div><div class="admonitionContent_BuS1"><p>O MHM Rentiva é um software. Ele registra e emite documentos; suas obrigações legais continuam sendo suas. Peça ao seu advogado que revise o texto do contrato e os avisos que você usa.</p></div></div>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="dados-da-empresa-e-período-de-retenção">Dados da empresa e período de retenção<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.6.0-release#dados-da-empresa-e-per%C3%ADodo-de-reten%C3%A7%C3%A3o" class="hash-link" aria-label="Link direto para Dados da empresa e período de retenção" title="Link direto para Dados da empresa e período de retenção" translate="no">​</a></h2>
+<p><strong>Configurações &gt; Gerenciamento de reservas</strong> tem uma nova seção, <strong>Dados da empresa e registros de reservas</strong>: razão social, endereço, números de inscrição fiscal e de registro comercial, telefone, e-mail e um contato para panes e acidentes. Os documentos identificam sua empresa com esses dados. <strong>Guardar documentos de reserva (anos)</strong> define o período de retenção, de 0 a 10 anos; 0, o padrão, não bloqueia nada. Um seletor de <strong>Perfil de país</strong> aparece somente quando um complemento registra um perfil. Consulte <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/docs/core-configuration/booking-settings">Configurações de reserva</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="aviso-de-pagamento-antecipado">Aviso de pagamento antecipado<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.6.0-release#aviso-de-pagamento-antecipado" class="hash-link" aria-label="Link direto para Aviso de pagamento antecipado" title="Link direto para Aviso de pagamento antecipado" translate="no">​</a></h2>
+<p>Um aviso opcional acima do botão de finalizar pedido no checkout informa o valor pago agora (o sinal, no modo de sinal). Ele pode ser um texto simples ou uma caixa que o cliente precisa marcar. Ele também aparece na página de pagamento do pedido para uma reserva paga posteriormente, mas não no pagamento do valor restante. Cada exibição é registrada na reserva, incluindo se a página realmente o exibiu.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="o-contrato-de-aluguel-selado">O contrato de aluguel selado<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.6.0-release#o-contrato-de-aluguel-selado" class="hash-link" aria-label="Link direto para O contrato de aluguel selado" title="Link direto para O contrato de aluguel selado" translate="no">​</a></h2>
+<p>Com <strong>Exigir contrato de aluguel</strong> ativado, o texto que o cliente aceita no checkout é selado na reserva no momento em que ela é feita, junto com a empresa, o locatário, o veículo, as datas e os locais, os serviços adicionais e os totais. Seu conteúdo fica fixo e recebe uma impressão digital. Na nova caixa <strong>Documentos</strong> da tela da reserva, você entrega uma cópia ao locatário por e-mail (modelo <strong>Cópia do contrato de aluguel (Cliente)</strong>) ou a imprime e a marca como entregue. Se o veículo, as datas ou o total mudarem após o aceite, a cópia traz um aditivo com os dois valores.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="registros-de-retirada-e-devolução-do-veículo">Registros de retirada e devolução do veículo<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.6.0-release#registros-de-retirada-e-devolu%C3%A7%C3%A3o-do-ve%C3%ADculo" class="hash-link" aria-label="Link direto para Registros de retirada e devolução do veículo" title="Link direto para Registros de retirada e devolução do veículo" translate="no">​</a></h2>
+<p>A nova caixa <strong>Entrega e devolução</strong> registra a retirada: horário e local, quilometragem, nível de combustível ou de carga, danos e defeitos existentes, a verificação de equipamentos, os motoristas (nome e se a habilitação foi vista; sem números de habilitação), o funcionário e uma observação. O registro de devolução mostra lado a lado os valores da retirada e da devolução, acrescenta novos danos e trata a devolução sem contato. Entregue cada registro por e-mail ou em papel, ambos em uma única página impressa junto com o contrato. Um registro já entregue nunca é editado: <strong>Make a correction (opens version N)</strong> abre uma nova versão. Consulte <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/docs/features-usage/rental-documents">Documentos de aluguel</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="o-bloqueio-de-retenção">O bloqueio de retenção<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.6.0-release#o-bloqueio-de-reten%C3%A7%C3%A3o" class="hash-link" aria-label="Link direto para O bloqueio de retenção" title="Link direto para O bloqueio de retenção" translate="no">​</a></h2>
+<p>Com um período de retenção definido, uma reserva que foi efetivada — um documento foi entregue ao locatário, ou ela foi paga e confirmada, está em andamento ou foi concluída — não pode ser movida para a lixeira, excluída nem anonimizada até o fim do período de retenção que você definiu. A ação em massa de mover para a lixeira e <strong>Empty Trash</strong> a ignoram, uma solicitação de exclusão de dados pessoais informa que ela será guardada até uma data, a limpeza diária do log de e-mails mantém suas entradas e a desinstalação com remoção de dados a mantém junto com seus registros. A caixa <strong>Documentos</strong> mostra a data somente enquanto a reserva estiver sendo guardada. Um administrador pode suspender o bloqueio informando um motivo por escrito, que fica registrado. Consulte <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/docs/features-usage/privacy-personal-data">Privacidade e dados pessoais</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="pagamentos">Pagamentos<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.6.0-release#pagamentos" class="hash-link" aria-label="Link direto para Pagamentos" title="Link direto para Pagamentos" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Um pedido pago cancelado vai para análise de reembolso.</strong> Quando um administrador cancela um pedido pago no WooCommerce, a reserva é cancelada e encaminhada para análise de reembolso: um e-mail para você, uma nota no pedido e uma linha no histórico. Um aviso lista as reservas que aguardam análise.</li>
+<li class=""><strong>Uma verificação a cada hora</strong> encontra pedidos cancelados que ainda retêm dinheiro e nunca altera o status de uma reserva. <strong>Após a atualização, as primeiras verificações também percorrem pedidos cancelados mais antigos que ainda retêm dinheiro, então você pode receber um e-mail de análise de reembolso para cada um deles.</strong></li>
+<li class=""><strong>Prazo para pagamento por transferência bancária (minutos):</strong> um prazo separado para transferências bancárias; se vazio, segue o prazo de pagamento. O prazo é contado a partir do horário da reserva e armazenado na reserva. Reservas abertas antes da atualização podem ser canceladas alguns minutos antes, uma única vez.</li>
+<li class="">A caixa de pagamento da reserva e a coluna da lista mostram o método de pagamento real do pedido, e a tela do pedido no WooCommerce oculta chaves internas e tem um link para a reserva.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="correções">Correções<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.6.0-release#corre%C3%A7%C3%B5es" class="hash-link" aria-label="Link direto para Correções" title="Link direto para Correções" translate="no">​</a></h2>
+<ul>
+<li class="">Os avisos de atualização, de manutenção e de PHP do próprio WordPress voltam a aparecer nas telas do MHM Rentiva; o atalho <strong>Serviços adicionais</strong> do painel abre a tela de serviços adicionais.</li>
+<li class="">A caixa da galeria do veículo informa o limite real, 50 imagens por padrão.</li>
+<li class="">Telas, notas e e-mails mencionam o nome completo do produto, MHM Rentiva.</li>
+<li class="">Testado até o WordPress 7.2.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="para-desenvolvedores">Para desenvolvedores<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.6.0-release#para-desenvolvedores" class="hash-link" aria-label="Link direto para Para desenvolvedores" title="Link direto para Para desenvolvedores" translate="no">​</a></h2>
+<p>Novos filtros e ações para dados da empresa, perfis de país, o aviso de pagamento antecipado, documentos selados, registros de entrega e o bloqueio de retenção, além de novas meta keys de reserva: consulte <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/docs/developer/core/hooks-and-filters">Hooks e filtros</a> e <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/docs/developer/post-types">Tipos de post</a>.</p>
+<hr>
+<p><strong>Onde obter.</strong> O MHM Rentiva está disponível no <a href="https://wordpress.org/plugins/mhm-rentiva/" target="_blank" rel="noopener noreferrer" class="">WordPress.org</a> e no GitHub como <a href="https://github.com/MaxHandMade/mhm-rentiva/releases/tag/v6.6.0" target="_blank" rel="noopener noreferrer" class=""><code>v6.6.0</code></a>. O WordPress o oferece como uma atualização comum. A atualização anterior está nas <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.5.2-release">notas da versão 6.5.2</a>.</p>]]></content>
+        <author>
+            <name>MaxHandMade</name>
+            <uri>https://github.com/MaxHandMade</uri>
+        </author>
+        <category label="release" term="release"/>
+        <category label="rentiva" term="rentiva"/>
+        <category label="documents" term="documents"/>
+        <category label="privacy" term="privacy"/>
+        <category label="payments" term="payments"/>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[MHM Rentiva Pro 6.7.2 — Comissões de fornecedores registradas enquanto a licença está expirada, reservas pagas mantidas com o fornecedor e correções em e-mails e relatórios]]></title>
+        <id>https://MaxHandMade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-pro-v6.7.2-release</id>
+        <link href="https://MaxHandMade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-pro-v6.7.2-release"/>
+        <updated>2026-12-03T12:30:00.000Z</updated>
+        <summary type="html"><![CDATA[A versão 6.7.2 mantém completa a conta de um fornecedor. As comissões são registradas enquanto a licença está expirada ou em renovação, uma reserva paga permanece com o seu fornecedor e um pedido com pagamento na entrega que volta para Processando retém a sua comissão. Os e-mails salvos do Pro exibem os valores das tags como texto, e o relatório de clientes conta todos os clientes. Atualize primeiro o MHM Rentiva (Lite) para a 6.5.2 e depois o Pro: junto com uma versão mais antiga do Lite, o Pro 6.7.2 se desativa sozinho e exibe um aviso. O Pro não executa nenhuma etapa no banco de dados nesta atualização. Sites licenciados veem a linha "6.7.2 está disponível" abaixo de MHM Rentiva Pro na tela Plugins; baixe o ZIP na sua conta wpalemi.com e envie-o.]]></summary>
+        <content type="html"><![CDATA[<p>A versão 6.7.2 mantém completa a conta de um fornecedor. As comissões são registradas enquanto a licença está expirada ou em renovação, uma reserva paga permanece com o seu fornecedor e um pedido com pagamento na entrega que volta para Processando retém a sua comissão. Os e-mails salvos do Pro exibem os valores das tags como texto, e o relatório de clientes conta todos os clientes. <strong>Atualize primeiro o MHM Rentiva (Lite) para a 6.5.2 e depois o Pro:</strong> junto com uma versão mais antiga do Lite, o Pro 6.7.2 se desativa sozinho e exibe um aviso. O Pro não executa nenhuma etapa no banco de dados nesta atualização. Sites licenciados veem a linha "6.7.2 está disponível" abaixo de MHM Rentiva Pro na tela Plugins; baixe o ZIP na sua conta wpalemi.com e envie-o.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="comissões-de-fornecedores">Comissões de fornecedores<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-pro-v6.7.2-release#comiss%C3%B5es-de-fornecedores" class="hash-link" aria-label="Link direto para Comissões de fornecedores" title="Link direto para Comissões de fornecedores" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Registradas enquanto a licença está expirada.</strong> Enquanto o Pro estiver ativo, créditos, reembolsos e retenções são gravados mesmo quando a licença expirou ou está em renovação, de modo que os ganhos de um fornecedor estejam completos quando você renovar. Realizar os repasses (solicitações de repasse, extratos, quitação de saldo, o painel do fornecedor) ainda exige a licença. Pedidos pagos enquanto o Pro está desativado não são registrados.</li>
+<li class=""><strong>O valor restante continua online</strong> no veículo de um fornecedor enquanto a licença está expirada, assim como com uma licença.</li>
+<li class=""><strong>Uma reserva paga permanece com o seu fornecedor.</strong> Uma reserva com dinheiro comprometido pode ser movida para outros veículos do mesmo fornecedor, mas não para o veículo de outro fornecedor: "Uma reserva paga não pode ser movida para o veículo de outro fornecedor. Cancele-a e crie uma nova reserva." Requer o MHM Rentiva 6.5.2.</li>
+<li class=""><strong>Pagamento na entrega que volta para Processando.</strong> Um pedido movido de Concluído de volta para Processando retém a comissão do fornecedor, com uma nota no pedido para liberá-la somente após o recebimento do pagamento. Concluir o pedido novamente a libera.</li>
+<li class=""><strong>Painel do fornecedor:</strong> uma comissão pendente é liberada 7 dias após o pagamento; antes, o painel informava que ela era liberada quando o aluguel terminava.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="segurança">Segurança<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-pro-v6.7.2-release#seguran%C3%A7a" class="hash-link" aria-label="Link direto para Segurança" title="Link direto para Segurança" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Os corpos de e-mail salvos do Pro</strong> (e-mails de fornecedor, de mensagem, de repasse e de veículo) exibem valores de tags, como o nome de um cliente ou uma mensagem, como texto. Requer o MHM Rentiva 6.5.2.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="fornecedores-relatórios-e-a-página-de-licença">Fornecedores, relatórios e a página de licença<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-pro-v6.7.2-release#fornecedores-relat%C3%B3rios-e-a-p%C3%A1gina-de-licen%C3%A7a" class="hash-link" aria-label="Link direto para Fornecedores, relatórios e a página de licença" title="Link direto para Fornecedores, relatórios e a página de licença" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Avatares de fornecedores:</strong> o avatar com iniciais é um arquivo real em <code>uploads/mhm-rentiva-avatars/</code>. O avatar no cabeçalho de um fornecedor conectado não mostra mais uma imagem quebrada, e os dados estruturados da vitrine do fornecedor não trazem mais um endereço <code>data:</code> como imagem.</li>
+<li class=""><strong>Relatório de clientes:</strong> em um site com mais de 100 clientes, os totais, os grupos e as contagens de novos / que alugaram novamente abrangem todos os clientes do período. A lista mostra os primeiros 50.</li>
+<li class=""><strong>Página de licença:</strong> abrir <strong>Desativar neste site</strong> não comprime mais o texto do cartão de transferência; a confirmação é aberta abaixo dele.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="para-desenvolvedores">Para desenvolvedores<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-pro-v6.7.2-release#para-desenvolvedores" class="hash-link" aria-label="Link direto para Para desenvolvedores" title="Link direto para Para desenvolvedores" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Filtrar</strong> <code>mhmrentiva_pro_unpaid_processing_methods( array $methods, WC_Order $order )</code>: métodos de pagamento para os quais <strong>Processando</strong> significa que o dinheiro ainda não foi recebido (padrão <code>cod</code>). Eles seguem as regras de pagamento na entrega acima.</li>
+<li class=""><strong>Removido:</strong> o atributo <code>hide_nav</code> não utilizado de <code>[rentiva_vendor_bookings]</code>. As páginas que o definem são exibidas como antes.</li>
+</ul>
+<hr>
+<p><strong>Onde obter.</strong> O MHM Rentiva Pro está disponível na sua conta <a href="https://wpalemi.com/" target="_blank" rel="noopener noreferrer" class="">wpalemi.com</a>. A atualização anterior está nas <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-pro-v6.7.1-release">notas de versão do Pro 6.7.1</a>.</p>]]></content>
+        <author>
+            <name>MaxHandMade</name>
+            <uri>https://github.com/MaxHandMade</uri>
+        </author>
+        <category label="release" term="release"/>
+        <category label="rentiva" term="rentiva"/>
+        <category label="pro" term="pro"/>
+        <category label="vendor" term="vendor"/>
+        <category label="security" term="security"/>
+        <category label="reports" term="reports"/>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[MHM Rentiva 6.5.2 — Valores de tags de e-mail exibidos como texto, prazo de pagamento para transferências bancárias e locais de retirada agrupados por cidade]]></title>
+        <id>https://MaxHandMade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.5.2-release</id>
+        <link href="https://MaxHandMade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.5.2-release"/>
+        <updated>2026-12-03T12:00:00.000Z</updated>
+        <summary type="html"><![CDATA[6.5.2 é uma atualização pequena com uma correção de segurança. Os valores que as tags inserem no corpo de um e-mail agora são exibidos como texto, de modo que um link digitado no nome de um cliente não chega mais ao e-mail como link. Clientes que pagam por transferência bancária veem o prazo para enviar a transferência, e o filtro de local de retirada nos resultados da busca agrupa os locais por cidade. Não há nada a configurar, e nenhuma etapa de banco de dados é executada na atualização. Usa o MHM Rentiva Pro? Atualize primeiro o MHM Rentiva para 6.5.2 e depois o Pro para 6.7.2, no mesmo dia.]]></summary>
+        <content type="html"><![CDATA[<p>6.5.2 é uma atualização pequena com uma correção de segurança. Os valores que as tags inserem no corpo de um e-mail agora são exibidos como texto, de modo que um link digitado no nome de um cliente não chega mais ao e-mail como link. Clientes que pagam por transferência bancária veem o prazo para enviar a transferência, e o filtro de local de retirada nos resultados da busca agrupa os locais por cidade. Não há nada a configurar, e <strong>nenhuma etapa de banco de dados é executada na atualização</strong>. <strong>Usa o MHM Rentiva Pro?</strong> Atualize primeiro o MHM Rentiva para 6.5.2 e depois o Pro para 6.7.2, no mesmo dia.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="segurança">Segurança<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.5.2-release#seguran%C3%A7a" class="hash-link" aria-label="Link direto para Segurança" title="Link direto para Segurança" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Os valores das tags de e-mail são exibidos como texto.</strong> O que uma tag como <code>{customer_name}</code> ou <code>{vehicle_title}</code> insere no corpo de um e-mail é exibido como texto, não como HTML. Tags cujo nome termina em <code>url</code> (por exemplo, <code>{my_account_url}</code>) são tratadas como endereços de link. A linha de assunto não muda.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="transferência-bancária">Transferência bancária<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.5.2-release#transfer%C3%AAncia-banc%C3%A1ria" class="hash-link" aria-label="Link direto para Transferência bancária" title="Link direto para Transferência bancária" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Um prazo para pagar.</strong> Enquanto <strong>Enable Auto-Cancel</strong> estiver ativado, o cliente que paga por transferência bancária vê <strong>Envie até</strong> com o horário na página de agradecimento, e a frase "Se o pagamento não for aprovado até lá, a reserva será cancelada automaticamente." O e-mail da reserva termina com o mesmo aviso, com data e hora, também quando você editou o corpo dele.</li>
+<li class=""><strong>Envios de comprovante</strong> aceitam JPG, PNG ou PDF de até 5 MB (ou o limite de upload do servidor, se for menor), com uma mensagem clara para um arquivo maior.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="resultados-da-busca">Resultados da busca<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.5.2-release#resultados-da-busca" class="hash-link" aria-label="Link direto para Resultados da busca" title="Link direto para Resultados da busca" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Locais de retirada agrupados por cidade.</strong> Quando seus locais estão em mais de uma cidade, o filtro lista as cidades com uma contagem, por exemplo "Ankara (2)", e abre uma cidade quando você clica nela. A cidade de um local selecionado abre sozinha, e os locais sem cidade aparecem por último em <strong>Outro</strong>. Um site com uma única cidade mantém a lista simples.</li>
+<li class=""><strong>Nomes longos</strong> quebram linha sem espremer a caixa de seleção, locais numerados aparecem em ordem natural (Filial 2 antes de Filial 10) e nomes de cidade longos quebram linha.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="reservas-e-minha-conta">Reservas e Minha conta<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.5.2-release#reservas-e-minha-conta" class="hash-link" aria-label="Link direto para Reservas e Minha conta" title="Link direto para Reservas e Minha conta" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Sem "Pagar valor restante" antes de o sinal ser recebido.</strong> Quando o valor restante é pago na retirada e o sinal ainda não foi recebido, o cliente lê "Seu sinal ainda não foi recebido. Entraremos em contato sobre o pagamento." Você ainda pode enviar um link de pagamento pela caixa do sinal.</li>
+<li class=""><strong>Pagamento off-line</strong> é exibido como método no Histórico de pagamentos e nos e-mails de reserva, em vez da chave bruta do método.</li>
+<li class=""><strong>Dias de aluguel padrão</strong> da barra de busca ficam dentro do mínimo e do máximo de dias de aluguel.</li>
+<li class=""><strong>Cancelar sem reembolso</strong> também exige um motivo no servidor.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="para-desenvolvedores">Para desenvolvedores<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.5.2-release#para-desenvolvedores" class="hash-link" aria-label="Link direto para Para desenvolvedores" title="Link direto para Para desenvolvedores" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Novo filtro</strong> <code>mhmrentiva_booking_vehicle_move_refusal( string $refusal, int $booking_id, int $from_vehicle, int $to_vehicle )</code>: retorne uma mensagem para recusar a transferência de uma reserva com valores comprometidos para outro veículo. O MHM Rentiva Pro 6.7.2 o utiliza para manter uma reserva paga com o respectivo fornecedor.</li>
+<li class=""><strong>Novo filtro</strong> <code>mhmrentiva_receipt_max_bytes( int $bytes )</code>: o limite de tamanho do comprovante, 5 MB por padrão, nunca acima do próprio limite de upload do WordPress.</li>
+</ul>
+<p>Consulte <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/docs/developer/core/hooks-and-filters">Hooks e filtros</a>.</p>
+<hr>
+<p><strong>Onde obter.</strong> O MHM Rentiva está no <a href="https://wordpress.org/plugins/mhm-rentiva/" target="_blank" rel="noopener noreferrer" class="">WordPress.org</a> e no GitHub como <a href="https://github.com/MaxHandMade/mhm-rentiva/releases/tag/v6.5.2" target="_blank" rel="noopener noreferrer" class=""><code>v6.5.2</code></a>. O WordPress o oferece como uma atualização comum. A atualização anterior está nas <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.5.1-release">notas de versão 6.5.1</a>; a lista completa de alterações está no changelog do plugin.</p>]]></content>
+        <author>
+            <name>MaxHandMade</name>
+            <uri>https://github.com/MaxHandMade</uri>
+        </author>
+        <category label="release" term="release"/>
+        <category label="rentiva" term="rentiva"/>
+        <category label="security" term="security"/>
+        <category label="payments" term="payments"/>
+        <category label="search" term="search"/>
+        <category label="emails" term="emails"/>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[MHM Rentiva Pro 6.7.1 — Endereço de perfil para fornecedores aprovados, fornecedores nos cards de veículos e extratos de repasse que listam reembolsos em linha própria]]></title>
+        <id>https://MaxHandMade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-pro-v6.7.1-release</id>
+        <link href="https://MaxHandMade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-pro-v6.7.1-release"/>
+        <updated>2026-12-02T12:30:00.000Z</updated>
+        <summary type="html"><![CDATA[6.7.1 é uma pequena atualização para o marketplace de fornecedores. Um fornecedor que você aprova agora recebe o endereço do seu perfil, de modo que o card dele no diretório leva à página dele, e um fornecedor aprovado mantém a função de fornecedor quando você salva o perfil de usuário dele. Os cards de veículos de aluguel mostram o fornecedor, e o extrato de repasse lista os reembolsos de clientes em uma linha própria. Atualize primeiro o MHM Rentiva (Lite) para 6.5.1, depois o Pro: junto com um Lite mais antigo, o Pro 6.7.1 se desativa com um aviso. O Pro não executa nenhuma etapa de banco de dados nesta atualização. Sites licenciados veem a linha "6.7.1 está disponível" abaixo do MHM Rentiva Pro na tela de Plugins; baixe o ZIP da sua conta em wpalemi.com e envie-o.]]></summary>
+        <content type="html"><![CDATA[<p>6.7.1 é uma pequena atualização para o marketplace de fornecedores. Um fornecedor que você aprova agora recebe o endereço do seu perfil, de modo que o card dele no diretório leva à página dele, e um fornecedor aprovado mantém a função de fornecedor quando você salva o perfil de usuário dele. Os cards de veículos de aluguel mostram o fornecedor, e o extrato de repasse lista os reembolsos de clientes em uma linha própria. <strong>Atualize primeiro o MHM Rentiva (Lite) para 6.5.1, depois o Pro:</strong> junto com um Lite mais antigo, o Pro 6.7.1 se desativa com um aviso. O Pro não executa nenhuma etapa de banco de dados nesta atualização. Sites licenciados veem a linha "6.7.1 está disponível" abaixo do MHM Rentiva Pro na tela de Plugins; baixe o ZIP da sua conta em wpalemi.com e envie-o.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="fornecedores">Fornecedores<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-pro-v6.7.1-release#fornecedores" class="hash-link" aria-label="Link direto para Fornecedores" title="Link direto para Fornecedores" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Aprovar um fornecedor lhe dá o endereço do perfil,</strong> de modo que o card do fornecedor no diretório leva à página dele.</li>
+<li class=""><strong>Um fornecedor aprovado ou com suspensão removida mantém a função de fornecedor</strong> quando um administrador salva o perfil de usuário dele.</li>
+<li class=""><strong>Os cards de veículos de aluguel mostram o fornecedor:</strong> uma etiqueta <strong>Revendedor</strong>, o nome do fornecedor como link e a avaliação.</li>
+<li class=""><strong>Livro-razão do fornecedor:</strong> a coluna <strong>Status</strong> está traduzida.</li>
+<li class=""><strong>Tela de candidatura de fornecedor:</strong> <strong>Contrato aceito</strong> mostra o horário no fuso horário do site.</li>
+<li class=""><strong>O aviso "As comissões de fornecedores não estão sendo registradas"</strong> fica oculto em um site sem fornecedores.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="extratos-de-repasse">Extratos de repasse<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-pro-v6.7.1-release#extratos-de-repasse" class="hash-link" aria-label="Link direto para Extratos de repasse" title="Link direto para Extratos de repasse" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Os reembolsos de clientes são uma linha separada "Reembolsos do período",</strong> e não são mais contados como penalidades. Os extratos anteriores mostram cada reembolso uma única vez. Os totais não mudam.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="locais">Locais<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-pro-v6.7.1-release#locais" class="hash-link" aria-label="Link direto para Locais" title="Link direto para Locais" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Locais &gt; Último transfer</strong> mostra a data da última reserva de traslado.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="licença">Licença<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-pro-v6.7.1-release#licen%C3%A7a" class="hash-link" aria-label="Link direto para Licença" title="Link direto para Licença" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>A verificação do site durante a ativação</strong> responde apenas com o hash do site. A constante <code>MHM_RENTIVA_LICENSE_PING_SECRET</code> não é mais lida, então você pode removê-la de <code>wp-config.php</code>.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="editores">Editores<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-pro-v6.7.1-release#editores" class="hash-link" aria-label="Link direto para Editores" title="Link direto para Editores" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Mensagens:</strong> a opção <strong>Ocultar navegação</strong> foi removida dos editores. Ela não tinha efeito, e as páginas existentes não mudam.</li>
+</ul>]]></content>
+        <author>
+            <name>MaxHandMade</name>
+            <uri>https://github.com/MaxHandMade</uri>
+        </author>
+        <category label="release" term="release"/>
+        <category label="rentiva" term="rentiva"/>
+        <category label="pro" term="pro"/>
+        <category label="vendor" term="vendor"/>
+        <category label="payouts" term="payouts"/>
+        <category label="license" term="license"/>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[MHM Rentiva 6.5.1 — Veículos nos calendários pela retirada mais próxima, uma barra de busca que segue os Dias de aluguel padrão e um assistente de configuração com os endereços reais das páginas]]></title>
+        <id>https://MaxHandMade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.5.1-release</id>
+        <link href="https://MaxHandMade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.5.1-release"/>
+        <updated>2026-12-02T12:00:00.000Z</updated>
+        <summary type="html"><![CDATA[6.5.1 é uma pequena atualização que organiza o que você e seus clientes veem todos os dias. Os calendários de Veículos e de Reservas agora listam os veículos pela retirada futura mais próxima. A barra de busca abre com os seus Dias de aluguel padrão em vez de 3 dias fixos, e o preço diário no cartão do veículo vem do mesmo cálculo que o total. O assistente de configuração recomenda os endereços reais das páginas e cria as páginas no layout largo. Não há nada para configurar e nenhuma etapa de banco de dados é executada na atualização. Usa o MHM Rentiva Pro? Atualize primeiro o MHM Rentiva para 6.5.1 e depois o Pro para 6.7.1.]]></summary>
+        <content type="html"><![CDATA[<p>6.5.1 é uma pequena atualização que organiza o que você e seus clientes veem todos os dias. Os calendários de Veículos e de Reservas agora listam os veículos pela retirada futura mais próxima. A barra de busca abre com os seus Dias de aluguel padrão em vez de 3 dias fixos, e o preço diário no cartão do veículo vem do mesmo cálculo que o total. O assistente de configuração recomenda os endereços reais das páginas e cria as páginas no layout largo. Não há nada para configurar e <strong>nenhuma etapa de banco de dados é executada na atualização</strong>. <strong>Usa o MHM Rentiva Pro?</strong> Atualize primeiro o MHM Rentiva para 6.5.1 e depois o Pro para 6.7.1.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="os-calendários">Os calendários<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.5.1-release#os-calend%C3%A1rios" class="hash-link" aria-label="Link direto para Os calendários" title="Link direto para Os calendários" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Os veículos são listados pela retirada futura mais próxima,</strong> as mais próximas primeiro, nas visualizações de calendário de Veículos e de Reservas. Contam as reservas pendentes e confirmadas, incluindo traslados, e a ordem se mantém em todas as páginas. Os veículos sem nada programado vêm em seguida, por nome.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="busca-e-preços">Busca e preços<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.5.1-release#busca-e-pre%C3%A7os" class="hash-link" aria-label="Link direto para Busca e preços" title="Link direto para Busca e preços" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>A barra de busca abre com Configurações &gt; Reserva &gt; Dias de aluguel padrão</strong> (nunca abaixo do aluguel mínimo). Antes, ela abria com 3 dias fixos. O cartão de reserva na página do veículo segue o mesmo valor.</li>
+<li class=""><strong>Com as datas escolhidas, o preço diário no cartão do veículo</strong> vem do mesmo cálculo que o total, então as tarifas de temporada e de fim de semana aparecem em ambos.</li>
+<li class=""><strong>Abaixo do título do cartão de um veículo para aluguel</strong> agora há espaço para uma linha sua: veja o novo filtro abaixo.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="formulário-de-reserva-e-mails-e-o-assistente">Formulário de reserva, e-mails e o assistente<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.5.1-release#formul%C3%A1rio-de-reserva-e-mails-e-o-assistente" class="hash-link" aria-label="Link direto para Formulário de reserva, e-mails e o assistente" title="Link direto para Formulário de reserva, e-mails e o assistente" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Contrato de aluguel:</strong> um cliente que envia o formulário de reserva sem aceitar o contrato vê a mensagem uma única vez, abaixo da caixa, e o foco passa para ela.</li>
+<li class=""><strong>O e-mail de cancelamento enviado a você</strong> tem um texto próprio, escrito para o administrador em vez da redação destinada ao cliente.</li>
+<li class=""><strong>Assistente de configuração:</strong> a tabela de páginas mostra o endereço real de cada página, ou o endereço que Criar páginas ausentes vai criar (links com ?page_id= com links permanentes Simples), e as páginas que ele cria usam o layout largo.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="telas-do-painel-administrativo">Telas do painel administrativo<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.5.1-release#telas-do-painel-administrativo" class="hash-link" aria-label="Link direto para Telas do painel administrativo" title="Link direto para Telas do painel administrativo" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Painel:</strong> os números no eixo do gráfico seguem o idioma do painel administrativo.</li>
+<li class=""><strong>Lista de reservas:</strong> as colunas <strong>ID da reserva</strong>, <strong>Tipo de reserva</strong> e <strong>Valor do sinal</strong> ficam ocultas por padrão; exiba-as em Opções de tela. O valor restante de uma reserva cancelada ou reembolsada é exibido riscado.</li>
+<li class=""><strong>Editores:</strong> as opções <strong>Ocultar navegação</strong> (Minhas reservas, Histórico de pagamentos) e <strong>Mostrar imagem do veículo</strong> (Minhas reservas) foram removidas. Elas não tinham efeito em nenhum site, e as páginas já existentes não são alteradas. A pré-visualização dos resultados de busca no editor de blocos não mostra mais a barra de comparação.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="a-página-de-pagamento">A página de pagamento<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.5.1-release#a-p%C3%A1gina-de-pagamento" class="hash-link" aria-label="Link direto para A página de pagamento" title="Link direto para A página de pagamento" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Um carrinho com um aluguel e outros produtos:</strong> as opções de pagamento usam a cor de destaque do cartão de sinal.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="para-desenvolvedores">Para desenvolvedores<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.5.1-release#para-desenvolvedores" class="hash-link" aria-label="Link direto para Para desenvolvedores" title="Link direto para Para desenvolvedores" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Novo filtro</strong> <code>mhmrentiva_vehicle_card_dealer_line( string $html, int $vehicle_id )</code>: marcação exibida abaixo do título dos cartões de veículos para aluguel, nos dois modelos de cartão. Ela passa por <code>wp_kses_post()</code> e fica vazia por padrão.</li>
+<li class=""><strong>Desenvolvedores de temas:</strong> em uma página de pagamento cujo carrinho contém um aluguel e outros produtos, os tokens de destaque <code>--rvs-*</code> são declarados em <code>#payment</code>. Um tema os lê em <code>#payment</code> ou em um elemento abaixo dele.</li>
+</ul>
+<hr>
+<p><strong>Onde obter.</strong> O MHM Rentiva está no <a href="https://wordpress.org/plugins/mhm-rentiva/" target="_blank" rel="noopener noreferrer" class="">WordPress.org</a> e no GitHub como <a href="https://github.com/MaxHandMade/mhm-rentiva/releases/tag/v6.5.1" target="_blank" rel="noopener noreferrer" class=""><code>v6.5.1</code></a>. O WordPress o oferece como uma atualização comum. A lista completa de alterações está nas <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.5.0-release">notas de versão da 6.5.0</a> e no changelog do plugin.</p>]]></content>
+        <author>
+            <name>MaxHandMade</name>
+            <uri>https://github.com/MaxHandMade</uri>
+        </author>
+        <category label="release" term="release"/>
+        <category label="rentiva" term="rentiva"/>
+        <category label="bookings" term="bookings"/>
+        <category label="calendar" term="calendar"/>
+        <category label="search" term="search"/>
+        <category label="setup-wizard" term="setup-wizard"/>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[MHM Rentiva Pro 6.7.0 — Painel do fornecedor reconstruído com mensagens, novas telas de Relatórios, Exportação e Locais, e planilhas que não executam fórmulas]]></title>
+        <id>https://MaxHandMade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-pro-v6.7.0-release</id>
+        <link href="https://MaxHandMade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-pro-v6.7.0-release"/>
+        <updated>2026-12-01T12:30:00.000Z</updated>
+        <summary type="html"><![CDATA[A versão 6.7.0 reconstrói as áreas em que fornecedores e administradores trabalham. O painel do fornecedor ganhou uma nova estrutura com visão geral, anúncios, reservas, ganhos, pontuação de confiança, perfil e mensagens; clientes e fornecedores trocam mensagens a partir de Minha conta e do painel do fornecedor, e os administradores podem advertir, suspender ou banir um fornecedor. Relatórios, Exportação, Locais e Solicitações de repasse são novas telas administrativas, e a tela de licença foi redesenhada. Todo arquivo CSV e XLS gerado pelo Pro agora neutraliza fórmulas de planilha, e a tela de Exportação exige a permissão "manage options". Em um veículo de fornecedor, o valor restante é pago on-line antes do fim do cancelamento gratuito, e a comissão do fornecedor é registrada para todo pedido pago. Atualize primeiro o MHM Rentiva (Lite) para a 6.5.0 e depois o Pro: junto com um Lite mais antigo, o Pro 6.7.0 se desativa e exibe um aviso. O Pro não executa nenhuma etapa de banco de dados nesta atualização. Sites licenciados veem uma linha "6.7.0 está disponível" abaixo de MHM Rentiva Pro na tela Plugins; baixe o ZIP na sua conta wpalemi.com e envie-o.]]></summary>
+        <content type="html"><![CDATA[<p>A versão 6.7.0 reconstrói as áreas em que fornecedores e administradores trabalham. O painel do fornecedor ganhou uma nova estrutura com visão geral, anúncios, reservas, ganhos, pontuação de confiança, perfil e mensagens; clientes e fornecedores trocam mensagens a partir de Minha conta e do painel do fornecedor, e os administradores podem advertir, suspender ou banir um fornecedor. Relatórios, Exportação, Locais e Solicitações de repasse são novas telas administrativas, e a tela de licença foi redesenhada. Todo arquivo CSV e XLS gerado pelo Pro agora neutraliza fórmulas de planilha, e a tela de Exportação exige a permissão "manage options". Em um veículo de fornecedor, o valor restante é pago on-line antes do fim do cancelamento gratuito, e a comissão do fornecedor é registrada para todo pedido pago. <strong>Atualize primeiro o MHM Rentiva (Lite) para a 6.5.0 e depois o Pro:</strong> junto com um Lite mais antigo, o Pro 6.7.0 se desativa e exibe um aviso. O Pro não executa nenhuma etapa de banco de dados nesta atualização. Sites licenciados veem uma linha "6.7.0 está disponível" abaixo de MHM Rentiva Pro na tela Plugins; baixe o ZIP na sua conta wpalemi.com e envie-o.</p>
+<div class="theme-admonition theme-admonition-caution admonition_xJq3 alert alert--warning"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8.893 1.5c-.183-.31-.52-.5-.887-.5s-.703.19-.886.5L.138 13.499a.98.98 0 0 0 0 1.001c.193.31.53.501.886.501h13.964c.367 0 .704-.19.877-.5a1.03 1.03 0 0 0 .01-1.002L8.893 1.5zm.133 11.497H6.987v-2.003h2.039v2.003zm0-3.004H6.987V5.987h2.039v4.006z"></path></svg></span>Perguntas de clientes sobre o veículo de um fornecedor agora vão para esse fornecedor</div><div class="admonitionContent_BuS1"><p>Após a atualização, a pergunta de um cliente sobre o veículo de um fornecedor chega ao fornecedor. Para continuar recebendo essas perguntas você mesmo, defina Configurações &gt; Mensagens &gt; Perguntas de clientes como o site. Sem o marketplace de fornecedores, tudo continua indo para o site.</p></div></div>
+<div class="theme-admonition theme-admonition-caution admonition_xJq3 alert alert--warning"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8.893 1.5c-.183-.31-.52-.5-.887-.5s-.703.19-.886.5L.138 13.499a.98.98 0 0 0 0 1.001c.193.31.53.501.886.501h13.964c.367 0 .704-.19.877-.5a1.03 1.03 0 0 0 .01-1.002L8.893 1.5zm.133 11.497H6.987v-2.003h2.039v2.003zm0-3.004H6.987V5.987h2.039v4.006z"></path></svg></span>Os números dos relatórios para o mesmo período podem diferir da 6.6.0</div><div class="admonitionContent_BuS1"><p>Vários cálculos dos relatórios estavam errados e foram corrigidos (veja Relatórios abaixo), por isso o mesmo período pode mostrar números diferentes dos anteriores.</p></div></div>
+<div class="theme-admonition theme-admonition-caution admonition_xJq3 alert alert--warning"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8.893 1.5c-.183-.31-.52-.5-.887-.5s-.703.19-.886.5L.138 13.499a.98.98 0 0 0 0 1.001c.193.31.53.501.886.501h13.964c.367 0 .704-.19.877-.5a1.03 1.03 0 0 0 .01-1.002L8.893 1.5zm.133 11.497H6.987v-2.003h2.039v2.003zm0-3.004H6.987V5.987h2.039v4.006z"></path></svg></span>A tela de Exportação exige a permissão "manage options"</div><div class="admonitionContent_BuS1"><p>Uma função que tenha apenas a permissão "export" agora é recusada (403) na tela de Exportação, nos seus downloads e nas suas rotas REST.</p></div></div>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="segurança">Segurança<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-pro-v6.7.0-release#seguran%C3%A7a" class="hash-link" aria-label="Link direto para Segurança" title="Link direto para Segurança" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Todo arquivo CSV e XLS gerado pelo Pro</strong> (exportações, arquivos de relatório, o CSV de repasses) neutraliza fórmulas de planilha, inclusive após um separador ou uma quebra de linha em localidades que usam ; como separador, como o turco e o alemão.</li>
+<li class=""><strong>A tela de Exportação, seus downloads e suas rotas REST exigem a permissão "manage options"</strong> (veja o quadro acima).</li>
+<li class=""><strong>O tipo da foto de perfil de um fornecedor é lido a partir do arquivo,</strong> e não do que o navegador informa, e a cidade, o local e a rota de um anúncio também são limitados à cidade do fornecedor no servidor.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="mensagens-entre-clientes-e-fornecedores">Mensagens entre clientes e fornecedores<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-pro-v6.7.0-release#mensagens-entre-clientes-e-fornecedores" class="hash-link" aria-label="Link direto para Mensagens entre clientes e fornecedores" title="Link direto para Mensagens entre clientes e fornecedores" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Clientes (Minha conta) e fornecedores (painel do fornecedor) têm mensagens:</strong> a lista e a conversa lado a lado, nova mensagem, pergunta a um fornecedor, denúncia ao site e um e-mail a cada nova mensagem. Abaixo do quadro de reserva na página de um veículo, uma linha informa quem responde, e "Perguntar sobre este veículo" abre o formulário de pergunta.</li>
+<li class=""><strong>Limites:</strong> um cliente pode abrir 5 novas conversas e enviar 30 mensagens por hora, cada uma com até 2.000 caracteres. Uma segunda pergunta sobre o mesmo veículo ou a mesma reserva entra na conversa aberta. Antes de uma reserva, números de telefone, endereços de e-mail e links nas mensagens ficam ocultos.</li>
+<li class=""><strong>A tela administrativa de Mensagens tem seis caixas:</strong> Todas, Veículos próprios, Perguntas gerais, Conversas com fornecedores, Denunciadas e Sem resposta há 24 horas. Um e-mail de lembrete é enviado para conversas sem resposta há 24 horas.</li>
+<li class=""><strong>As conversas não são mais incluídas no arquivo de exportação do WordPress</strong> (Ferramentas &gt; Exportar). As conversas de um cliente excluído podem ser encontradas por meio de uma solicitação de privacidade pelo último endereço de e-mail dele.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="um-painel-do-fornecedor-reconstruído">Um painel do fornecedor reconstruído<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-pro-v6.7.0-release#um-painel-do-fornecedor-reconstru%C3%ADdo" class="hash-link" aria-label="Link direto para Um painel do fornecedor reconstruído" title="Link direto para Um painel do fornecedor reconstruído" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Uma nova estrutura:</strong> o título da página é o nome da seção, o nome e a avaliação do fornecedor ficam acima dele, o menu é uma linha de abas acima do conteúdo (como em Minha conta), "+ Novo anúncio" abre o formulário dentro do painel e "Sair" fica ao lado.</li>
+<li class=""><strong>Visão geral, anúncios e reservas foram redesenhados:</strong> cartões de saldo, uma lista de tarefas, horários de retirada e devolução, uma página de detalhes da reserva e "relatar um problema". Novas telas mostram a pontuação de confiança, Meu perfil (foto, endereço público, telefone, cidade, sobre) e um arquivo de reservas (Todas, Próximas, Passadas, Canceladas).</li>
+<li class=""><strong>Um novo IBAN para repasses, com segurança:</strong> o fornecedor solicita outro IBAN em Meu perfil; um código de 6 dígitos é enviado por e-mail, o proprietário do site aprova e, até lá, os repasses continuam indo para o IBAN cadastrado.</li>
+<li class=""><strong>As páginas de diretório, perfil e candidatura de fornecedores foram redesenhadas</strong> e ficam entre o cabeçalho e o rodapé do tema em temas de blocos. O perfil de um fornecedor lista todos os veículos ativos (veículos que ninguém havia avaliado ficavam de fora), e a aba Torne-se um fornecedor em Minha conta tem a mesma largura das outras abas.</li>
+<li class=""><strong>Corrigido no painel:</strong> a janela de denúncia e recurso nunca abria; após um saque rejeitado, um recurso podia continuar aberto e ainda registrar uma penalidade; a mesma penalidade podia ser reembolsada duas vezes; uma denúncia aceita tornava o anúncio permanentemente isento; um fornecedor podia denunciar o anúncio, a reserva ou a penalidade de outro fornecedor, ou assumir o endereço de perfil antigo de outro fornecedor. A tabela de reservas não corta mais seus botões, a página de detalhes da reserva tem seus estilos e o formato de valores da loja, os movimentos do livro-razão mostram nomes legíveis, nenhum formulário de repasse é exibido para uma solicitação que seria recusada, as mensagens do formulário de novo anúncio podem ser traduzidas, uma segunda foto não descarta mais a primeira e uma cilindrada vazia não aparece mais como "0".</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="repasses-e-contas-de-fornecedores">Repasses e contas de fornecedores<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-pro-v6.7.0-release#repasses-e-contas-de-fornecedores" class="hash-link" aria-label="Link direto para Repasses e contas de fornecedores" title="Link direto para Repasses e contas de fornecedores" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>A tela Solicitações de repasse.</strong> As solicitações são aprovadas uma a uma com o número da transferência do banco, que é impresso no comprovante, ou rejeitadas com um motivo; o gerenciamento de fornecedores tem "Redefinir o IBAN". O fornecedor vê o link do comprovante e o motivo da rejeição, e um fornecedor pode ter apenas uma solicitação de repasse aberta por vez.</li>
+<li class=""><strong>Advertir um fornecedor</strong> a partir de uma conversa ou da página do fornecedor: o fornecedor recebe um e-mail e vê a advertência no painel, e as advertências contam por doze meses para uma sugestão de suspensão. Suspender funciona apenas em um fornecedor ativo e remover a suspensão apenas em um suspenso; caso contrário, a solicitação é recusada (409).</li>
+<li class=""><strong>Cancelar e banir a conta de um fornecedor:</strong> os anúncios são retirados, as conversas abertas são encerradas, o saldo restante vai para uma única solicitação de repasse e o fornecedor recebe um e-mail. Uma aba Banidos lista essas contas, um fornecedor banido não pode se candidatar novamente, e Ferramentas &gt; Exportar dados pessoais inclui as advertências e o registro do banimento.</li>
+<li class=""><strong>Corrigido:</strong> a configuração "congelar todos os repasses de fornecedores" agora interrompe os repasses, uma solicitação de repasse pode ser rejeitada, uma solicitação pendente mostra a data correta e um modelo de e-mail que nunca era enviado agora é enviado.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="dinheiro-nas-reservas-de-fornecedores">Dinheiro nas reservas de fornecedores<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-pro-v6.7.0-release#dinheiro-nas-reservas-de-fornecedores" class="hash-link" aria-label="Link direto para Dinheiro nas reservas de fornecedores" title="Link direto para Dinheiro nas reservas de fornecedores" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Em um veículo de fornecedor, o valor restante é sempre pago on-line antes do fim do cancelamento gratuito;</strong> a configuração Pagamento restante do Lite se aplica aos veículos do próprio site. Um traslado de fornecedor reservado tarde demais para um sinal é pago integralmente. A página de reserva do painel do fornecedor mostra a situação do valor restante (a pagar até uma data, transferência bancária pendente, em espera, não pago, pago) em vez de "A pagar na retirada".</li>
+<li class=""><strong>A comissão do fornecedor é registrada para todo pedido pago</strong> de uma reserva (sinal, valor restante, alteração de preço) quando o pedido está Processando, em vez de apenas quando está Concluído; o pagamento na entrega continua sendo registrado em Concluído.</li>
+<li class=""><strong>Um pedido pago que deixa o status de pago sem um reembolso total</strong> tem sua comissão retida do saldo, dos valores pendentes e dos repasses do fornecedor, e um aviso administrativo oferece liberá-la ou reembolsar o pedido no WooCommerce.</li>
+<li class=""><strong>Uma reserva com um pagamento feito ou em andamento não pode ser trocada</strong> entre os veículos do site e os veículos de fornecedores; do mesmo lado, ela mantém suas condições.</li>
+<li class=""><strong>Os fornecedores recebem um e-mail</strong> quando uma reserva é feita em seu veículo ou quando o status dela muda, inclusive quando a alteração ocorre na própria visita do fornecedor à página em sites com <code>ALTERNATE_WP_CRON</code>. O e-mail contém apenas o nome do cliente, o número visível da reserva e a moeda da loja, não exibe mais "Status do pagamento: Desconhecido", e um corpo salvo no editor de modelos não congela mais o valor, a situação do pagamento ou "Aluguel de carro" como texto fixo.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="relatórios">Relatórios<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-pro-v6.7.0-release#relat%C3%B3rios" class="hash-link" aria-label="Link direto para Relatórios" title="Link direto para Relatórios" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>A tela de Relatórios foi reconstruída:</strong> um único controle de período para todas as abas, uma comparação com o período anterior e gráficos com um resumo para leitores de tela e uma versão em tabela.</li>
+<li class=""><strong>Cálculos corrigidos:</strong> a receita média diária era dividida apenas pelos dias com faturamento; a ocupação média ignorava veículos nunca alugados; o último dia do período não era contado como alugado; o total de receita por veículo parava em 20 veículos; "novo cliente" contava clientes recorrentes; um método de pagamento não registrado aparecia como "Unknown" sem tradução.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="exportação">Exportação<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-pro-v6.7.0-release#exporta%C3%A7%C3%A3o" class="hash-link" aria-label="Link direto para Exportação" title="Link direto para Exportação" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>A tela de Exportação foi reconstruída</strong> com as abas Reservas, Veículos e Logs do aplicativo, filtros, uma pré-visualização, uma caixa de arquivo e um histórico. As datas no CSV estão no horário do site em vez de GMT; os arquivos de reservas passam a incluir o veículo, os horários de retirada e devolução e os locais do traslado; os cabeçalhos do CSV seguem o idioma do site. O histórico mantém as últimas 50 exportações em vez de uma semana. Um administrador licenciado ganha um atalho de Exportação na lista de reservas.</li>
+<li class=""><strong>Corrigido:</strong> os arquivos JSON de veículos não incluem mais campos de log do aplicativo, as exportações JSON não são mais cortadas em 50 linhas, a contagem da pré-visualização é igual à do arquivo, e uma exportação sem registros não baixa nada e informa isso.</li>
+<li class=""><strong>Obsoleto:</strong> nas exportações JSON, as chaves antigas de data e contato permanecem ao lado das novas chaves <code>created</code> e <code>customer_*</code> e serão removidas na 7.0. O número vazio de "distribuição regional" do relatório também será removido na 7.0.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="locais-rotas-e-traslados-vip">Locais, rotas e traslados VIP<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-pro-v6.7.0-release#locais-rotas-e-traslados-vip" class="hash-link" aria-label="Link direto para Locais, rotas e traslados VIP" title="Link direto para Locais, rotas e traslados VIP" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Locais e Rotas de traslado são uma única tela com duas abas;</strong> o antigo item de menu Rotas de traslado foi removido e seu endereço abre a aba Rotas. Uma rota pode adicionar seu trajeto de volta, mostra uma pré-visualização do preço por km e lista seus veículos.</li>
+<li class=""><strong>Corrigido:</strong> um local ou uma rota ainda usados por anúncios, veículos, fornecedores ou reservas passadas podiam ser excluídos, e estes perdiam o nome do lugar; agora Excluir fica desativado e o servidor recusa a ação. Uma segunda rota entre os mesmos dois lugares e uma rota que começa onde termina são recusadas. Uma rota salva com preço vazio não aparece mais como gratuita.</li>
+<li class=""><strong>A barra de busca, os resultados, a janela de serviços adicionais e as rotas populares do traslado VIP foram redesenhados,</strong> com uma configuração de cadeirinha infantil e uma linha do fornecedor. Um serviço adicional de traslado pode ser escolhido mais de uma vez, até o seu próprio máximo.</li>
+<li class=""><strong>Traslados de aeroporto incluem um número de voo e um período de espera gratuito.</strong> Um atraso de voo informado desloca a retirada dentro da reserva, avisa o administrador e o fornecedor, alerta sobre sobreposições e aparece em uma caixa do painel. Quando um atraso invade a reserva seguinte no mesmo veículo, um administrador ou o fornecedor pode atribuir a essa reserva outro veículo da mesma categoria ou superior, e o cliente aprova ou recusa por um link enviado por e-mail.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="tela-de-licença-traduções-e-visual-administrativo">Tela de licença, traduções e visual administrativo<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-pro-v6.7.0-release#tela-de-licen%C3%A7a-tradu%C3%A7%C3%B5es-e-visual-administrativo" class="hash-link" aria-label="Link direto para Tela de licença, traduções e visual administrativo" title="Link direto para Tela de licença, traduções e visual administrativo" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>A tela de licença foi redesenhada,</strong> com a chave exibida mascarada, dez estados claros (nenhuma, ativa, expirando, carência, expirada e outros) e um layout que se adapta ao celular. Ela não mostra mais uma chave expirada como "Edição Lite ativa" e, após o período de carência, informa que o site ficou off-line por tempo demais em vez de "mais 0 dias".</li>
+<li class=""><strong>As traduções para alemão, espanhol, francês, italiano e português do Brasil acompanham o Pro,</strong> além do turco.</li>
+<li class=""><strong>As telas administrativas do Pro compartilham o visual administrativo do MHM Rentiva:</strong> cartões de 4 px, selos de status arredondados, um espaçamento de bloco único e avisos abaixo do título da página. No celular, tabelas largas rolam dentro da sua caixa e os valores dos Relatórios não transbordam mais. Em temas com coluna de conteúdo estreita, a tela de Mensagens do painel do fornecedor mostra a lista ou a conversa, em vez de espremer a conversa a uma palavra por linha.</li>
+<li class=""><strong>Também:</strong> a recomendação de dar aos IBANs e documentos de identidade uma chave de criptografia própria pode ser dispensada ("Entendi, não mostrar novamente") e permanece em Ferramentas &gt; Saúde do site. Textos escritos por uma pessoa (marca do anúncio, observações, mensagens, denúncias, motivos de rejeição, comprovantes, o texto Sobre) mantêm "%10" e barras invertidas; textos salvos anteriormente não são restaurados. Após uma importação do WordPress, o painel administrativo não exibe mais um aviso apontando para uma página "Transfer Import" que nunca existiu, e a tela de Licença em alemão não diz mais "noch" duas vezes.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="para-desenvolvedores-e-proprietários-de-sites">Para desenvolvedores e proprietários de sites<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-pro-v6.7.0-release#para-desenvolvedores-e-propriet%C3%A1rios-de-sites" class="hash-link" aria-label="Link direto para Para desenvolvedores e proprietários de sites" title="Link direto para Para desenvolvedores e proprietários de sites" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Removido:</strong> as rotas REST <code>/customer/messages*</code> e <code>/customer/bookings</code>. Os locais e rotas do painel administrativo usam novas rotas REST <code>admin/places</code>; os antigos manipuladores de formulário permanecem nesta versão.</li>
+<li class=""><strong>O novo filtro</strong> <code>mhmrentiva_pro_unpaid_processing_methods</code> lista os métodos de pagamento cuja comissão aguarda o status Concluído (pagamento na entrega por padrão). As linhas do livro-razão podem ter o novo status <code>held</code>, que nenhum saldo ou repasse contabiliza.</li>
+<li class=""><strong>Na atualização:</strong> o histórico de exportações passa do cache de uma semana para uma opção armazenada na primeira leitura, os caches de relatórios são reconstruídos na primeira visualização e uma tarefa horária de lembrete para conversas sem resposta é agendada no próximo carregamento de página.</li>
+</ul>]]></content>
+        <author>
+            <name>MaxHandMade</name>
+            <uri>https://github.com/MaxHandMade</uri>
+        </author>
+        <category label="release" term="release"/>
+        <category label="rentiva" term="rentiva"/>
+        <category label="pro" term="pro"/>
+        <category label="vendor" term="vendor"/>
+        <category label="messages" term="messages"/>
+        <category label="reports" term="reports"/>
+        <category label="export" term="export"/>
+        <category label="transfer" term="transfer"/>
+        <category label="security" term="security"/>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[MHM Rentiva 6.5.0 — O valor restante pago online antes do fim do cancelamento gratuito, cinco traduções incluídas e um CSV de clientes mais seguro]]></title>
+        <id>https://MaxHandMade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.5.0-release</id>
+        <link href="https://MaxHandMade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.5.0-release"/>
+        <updated>2026-12-01T12:00:00.000Z</updated>
+        <summary type="html"><![CDATA[A versão 6.5.0 permite que você receba online o restante de uma reserva com sinal. Com Configurações > Reserva > Pagamento restante definido como Online, o cliente paga o valor restante por meio de um link de pagamento antes do fim do cancelamento gratuito; uma reserva ainda não paga nesse prazo é cancelada sem reembolso. O padrão, Na retirada, funciona como antes, e as reservas feitas antes desta atualização não são alteradas. As traduções para alemão, francês, italiano, português do Brasil e espanhol agora acompanham o plugin, a exportação CSV de clientes escapa fórmulas em todos os pontos em que uma planilha as executaria, e um cartão recusado não cancela mais a reserva. A versão está publicada no WordPress.org, então o WordPress a oferece a você como uma atualização comum. Nenhuma etapa de banco de dados é executada na atualização. Usa o MHM Rentiva Pro? Atualize o Pro para a 6.7.0 após esta versão; o Pro 6.6.0 continua funcionando até lá.]]></summary>
+        <content type="html"><![CDATA[<p>A versão 6.5.0 permite que você receba online o restante de uma reserva com sinal. Com Configurações &gt; Reserva &gt; Pagamento restante definido como Online, o cliente paga o valor restante por meio de um link de pagamento antes do fim do cancelamento gratuito; uma reserva ainda não paga nesse prazo é cancelada sem reembolso. O padrão, Na retirada, funciona como antes, e as reservas feitas antes desta atualização não são alteradas. As traduções para alemão, francês, italiano, português do Brasil e espanhol agora acompanham o plugin, a exportação CSV de clientes escapa fórmulas em todos os pontos em que uma planilha as executaria, e um cartão recusado não cancela mais a reserva. A versão está publicada no WordPress.org, então o WordPress a oferece a você como uma atualização comum. <strong>Nenhuma etapa de banco de dados é executada na atualização. Usa o MHM Rentiva Pro?</strong> Atualize o Pro para a 6.7.0 após esta versão; o Pro 6.6.0 continua funcionando até lá.</p>
+<div class="theme-admonition theme-admonition-caution admonition_xJq3 alert alert--warning"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8.893 1.5c-.183-.31-.52-.5-.887-.5s-.703.19-.886.5L.138 13.499a.98.98 0 0 0 0 1.001c.193.31.53.501.886.501h13.964c.367 0 .704-.19.877-.5a1.03 1.03 0 0 0 .01-1.002L8.893 1.5zm.133 11.497H6.987v-2.003h2.039v2.003zm0-3.004H6.987V5.987h2.039v4.006z"></path></svg></span>Limpe o cache de páginas após atualizar</div><div class="admonitionContent_BuS1"><p>Limpe o cache da sua hospedagem, do LiteSpeed Cache, do WP Rocket e similares, para que as páginas armazenadas em cache pela 6.4.x recebam o novo cartão de reserva e a nova marcação de Minha conta.</p></div></div>
+<div class="theme-admonition theme-admonition-caution admonition_xJq3 alert alert--warning"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8.893 1.5c-.183-.31-.52-.5-.887-.5s-.703.19-.886.5L.138 13.499a.98.98 0 0 0 0 1.001c.193.31.53.501.886.501h13.964c.367 0 .704-.19.877-.5a1.03 1.03 0 0 0 .01-1.002L8.893 1.5zm.133 11.497H6.987v-2.003h2.039v2.003zm0-3.004H6.987V5.987h2.039v4.006z"></path></svg></span>Se o seu tema sobrescreve templates do MHM Rentiva</div><div class="admonitionContent_BuS1"><p><code>templates/partials/vehicle-details/booking-card.php</code>, <code>templates/partials/rvs/account-booking-detail.php</code>, <code>templates/partials/rvs/breakdown.php</code>, <code>templates/partials/rvs/checkout-bank-transfer.php</code> e <code>templates/account/booking-detail.php</code> foram alterados. Um tema que os sobrescreve mantém a cópia antiga, sem as linhas do pagamento restante e os novos hooks: atualize a sobrescrita.</p></div></div>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="o-valor-restante-pago-online">O valor restante, pago online<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.5.0-release#o-valor-restante-pago-online" class="hash-link" aria-label="Link direto para O valor restante, pago online" title="Link direto para O valor restante, pago online" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Uma nova configuração: Configurações &gt; Reserva &gt; Pagamento restante.</strong> "Na retirada", o padrão, funciona como antes. Com "Online, até o fim do prazo de cancelamento gratuito", um cliente que paga um sinal paga o restante por meio de um link de pagamento antes do fim do cancelamento gratuito: com "Pagar valor restante" em Minha conta, pelo e-mail de lembrete enviado 24 horas antes do prazo ou por um link que você envia. Uma reserva cujo valor restante ainda não foi pago no prazo é cancelada sem reembolso, e somente antes da retirada. Ao salvar a configuração como Online, é exibido um aviso que explica isso.</li>
+<li class=""><strong>Uma reserva mantém suas condições.</strong> A política, as horas de cancelamento gratuito e o prazo são armazenados com cada reserva feita sob Online, portanto alterar a configuração depois não altera as reservas existentes. As reservas feitas antes da 6.5.0 são pagas na retirada, como antes.</li>
+<li class=""><strong>Um sinal só é oferecido quando há tempo para pagar o restante.</strong> Quando a retirada está mais próxima do que as horas de cancelamento gratuito mais 24 horas, o cliente paga o valor integral. Um pedido por transferência bancária aguardando em espera adia o cancelamento; um pedido pendente, não.</li>
+<li class=""><strong>A reserva é paga sozinha.</strong> Sob Online, ela não pode ser adicionada a um carrinho que contenha outros itens, nada pode ser adicionado junto a ela e, por enquanto, cupons não podem ser usados nesse carrinho. Todo pagamento passa por um pedido do WooCommerce, então marcar manualmente o valor restante como pago, aprovar um comprovante bancário e o envio do comprovante pelo cliente não são oferecidos nessas reservas.</li>
+<li class=""><strong>Cancelar sem reembolso, manualmente.</strong> Quando o prazo do cliente se esgota, a caixa de sinal de uma reserva sob Online oferece "Cancelar sem reembolso". É obrigatório informar um motivo, e o cliente recebe o mesmo e-mail do cancelamento automático. Uma reserva cujos registros não batem (uma moeda misturada ou um valor restante que não corresponde aos seus pedidos) fica retida para você em vez de ser cancelada.</li>
+<li class=""><strong>Quatro novos e-mails para o cliente,</strong> cada um com sua própria chave nas configurações de e-mail: Lembrete de pagamento restante; Cancelada: pagamento restante não recebido; Reserva alterada: pagamento restante (a reserva foi alterada sem que o cliente pedisse, então não é cancelada automaticamente); e Pagamento recebido após o cancelamento. Um pagamento que chega depois que sua reserva foi cancelada não é aplicado nem pode reabrir a reserva: você o reembolsa ou reabre a reserva.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="mais-cinco-idiomas-incluídos">Mais cinco idiomas incluídos<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.5.0-release#mais-cinco-idiomas-inclu%C3%ADdos" class="hash-link" aria-label="Link direto para Mais cinco idiomas incluídos" title="Link direto para Mais cinco idiomas incluídos" translate="no">​</a></h2>
+<p>As traduções para alemão, francês, italiano, português do Brasil e espanhol acompanham o plugin, ao lado do turco. A interface, os avisos e os e-mails estão totalmente traduzidos nesses seis idiomas.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="segurança">Segurança<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.5.0-release#seguran%C3%A7a" class="hash-link" aria-label="Link direto para Segurança" title="Link direto para Segurança" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>A exportação CSV de clientes escapa fórmulas em todos os pontos em que uma planilha as executaria:</strong> após um separador ou uma quebra de linha (em localidades com separador ;, como turco e alemão), atrás de caracteres invisíveis no início e com os sinais de largura total ＝ ＋ － ＠. Uma célula que começa com um deles inicia com <code>'</code> no arquivo. As colunas Reservas e Total gasto continuam como números simples.</li>
+<li class=""><strong>O texto do botão de envio de comprovante e o endereço da imagem do visualizador da galeria do veículo não são mais lidos como HTML;</strong> o visualizador aceita apenas endereços http(s).</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="pagamentos-e-reservas">Pagamentos e reservas<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.5.0-release#pagamentos-e-reservas" class="hash-link" aria-label="Link direto para Pagamentos e reservas" title="Link direto para Pagamentos e reservas" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Um cartão recusado não cancela mais a reserva.</strong> A reserva aguarda o pagamento, o cliente pode pagar novamente pelo link Pagar do WooCommerce, e a reserva só é cancelada automaticamente se nenhum pagamento chegar a tempo.</li>
+<li class=""><strong>Uma reserva com sinal não custa mais um centavo a mais do que o seu total.</strong> O sinal não muda; o valor restante agora é o restante do total.</li>
+<li class=""><strong>Lojas que informam preços sem imposto:</strong> reprecificar uma reserva cujo sinal foi pago deixava o valor restante menor no valor do imposto do sinal, e a tela de edição recusava alguns novos totais válidos. Os reembolsos nesses pedidos também são considerados sem o imposto quando o MHM Rentiva calcula quanto dinheiro reteve.</li>
+<li class=""><strong>Links antigos de pagamento restante:</strong> um link criado pela 6.3 ou anterior podia apagar uma dívida adicionada após o pagamento quando o pedido era concluído, e um link antigo ou curto podia quitar todo o saldo. Um pedido pago anteriormente que volta para pago não apaga mais uma nova dívida de mesmo valor.</li>
+<li class=""><strong>Mover uma reserva enquanto o pagamento do sinal está em andamento</strong> (por exemplo, uma transferência bancária em espera) mantém seu valor restante e suas condições. Uma movimentação entre os veículos do site e os veículos de fornecedores aguarda até que o pagamento seja concluído ou que o pedido seja cancelado.</li>
+<li class=""><strong>A página de agradecimento de um aluguel cancelado ou reembolsado</strong> não diz mais que a reserva foi recebida nem mostra mais dados bancários para pagá-la.</li>
+<li class=""><strong>Os e-mails voltam a exibir suas caixas e botões</strong> em vez de links simples.</li>
+<li class=""><strong>Textos com um sinal de porcentagem seguido de dígitos</strong> (por exemplo, "%10 de desconto") não são mais cortados ao serem salvos. Os textos salvos anteriormente não são restaurados; digite-os novamente.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="minha-conta-e-as-telas-administrativas">Minha conta e as telas administrativas<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.5.0-release#minha-conta-e-as-telas-administrativas" class="hash-link" aria-label="Link direto para Minha conta e as telas administrativas" title="Link direto para Minha conta e as telas administrativas" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>O menu de Minha conta é uma única linha de abas acima do conteúdo.</strong> As abas que não cabem ficam em "Mais" e, no celular, a linha rola para os lados.</li>
+<li class=""><strong>As telas administrativas têm uma aparência única:</strong> cartões de 4 px, botões do WordPress, títulos com peso normal e um único espaçamento entre blocos. Os avisos aparecem abaixo do título da página em todas as telas do MHM Rentiva, incluindo o painel, e as telas de detalhes, edição e adição de clientes têm um link para voltar.</li>
+<li class=""><strong>O título da página do veículo no navegador mostra o nome do veículo.</strong> O calendário Datas bloqueadas no editor de veículos mostra dois meses lado a lado no desktop e, em telas largas, a coluna Disponível da lista de Veículos se estreita até o tamanho do conteúdo.</li>
+<li class=""><strong>Celulares:</strong> a lista de Serviços adicionais, a lista de Clientes, a tabela de Reservas recentes do painel e outras tabelas administrativas largas não cortam mais o conteúdo nem fazem a página inteira rolar para os lados; a tabela rola dentro da sua caixa. Os valores do painel e os cartões de estatísticas não transbordam mais do cartão. Um serviço adicional com quantidade (uma cadeirinha infantil, por exemplo) mantém o nome em uma linha, com o seletor de quantidade em uma segunda linha.</li>
+<li class=""><strong>Também corrigido:</strong> uma reserva de traslado em Minha conta mostra a origem e o destino em vez de mostrar duas vezes a localização do veículo, e o carrinho não mostra mais uma data de devolução para um traslado. No WordPress 7.2, o ícone de status da reserva e o link Ver em Minha conta não desaparecem mais. Em temas de blocos, a página de reserva não mostra mais um pop-up de data aberto e sem estilo na parte inferior. Em veículos com menos de cinco fotos, a galeria não ganha mais uma terceira linha que empurra a caixa de reserva para baixo. Na lista de Veículos, os dias vazios da faixa da semana não são mais desenhados maiores que os reservados, e o cabeçalho da coluna Destaque não quebra mais no meio de uma palavra. O título do painel não se sobrepõe mais ao subtítulo, e os botões de ação de Páginas de shortcode não ficam mais encostados nos cartões de KPI. Desinstalar o plugin também exclui as conversas armazenadas pelo MHM Rentiva Pro.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="para-desenvolvedores">Para desenvolvedores<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.5.0-release#para-desenvolvedores" class="hash-link" aria-label="Link direto para Para desenvolvedores" title="Link direto para Para desenvolvedores" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Novos hooks:</strong> <code>mhmrentiva_vehicle_booking_box_after</code>, <code>mhmrentiva_booking_detail_rows</code>, <code>mhmrentiva_booking_detail_notice</code>, <code>mhmrentiva_booking_detail_notice_allowed_html</code>, <code>mhmrentiva_booking_shown_end</code>, <code>mhmrentiva_account_menu_counts</code>, <code>mhmrentiva_account_rvs_screens</code>, <code>mhmrentiva_answer_page_handled</code>, <code>mhmrentiva_email_layout_allowed_html</code>, <code>mhmrentiva_vehicle_remaining_policy</code>, <code>mhmrentiva_vehicle_owner_side</code> e <code>mhmrentiva_booking_lock_wait</code>. Uma requisição com a query var <code>mhmrentiva_answer</code> recebe uma página "Este link não é mais válido." (status 410), a menos que um complemento a trate.</li>
+<li class=""><code>Payment\Refunds\Service::process()</code> e <code>processFullRefund()</code> podem retornar um <code>WP_Error</code> quando a reserva está ocupada. <code>RemainingPaymentHandler::is_stamped()</code> foi removido. As subpáginas de Clientes não imprimem mais os wrappers <code>mhm-customer-view-wrap</code>, <code>mhm-customer-edit-wrap</code> e <code>rv-cust-detail-page</code>.</li>
+</ul>]]></content>
+        <author>
+            <name>MaxHandMade</name>
+            <uri>https://github.com/MaxHandMade</uri>
+        </author>
+        <category label="release" term="release"/>
+        <category label="rentiva" term="rentiva"/>
+        <category label="payments" term="payments"/>
+        <category label="booking" term="booking"/>
+        <category label="translations" term="translations"/>
+        <category label="security" term="security"/>
+        <category label="account" term="account"/>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[MHM Rentiva 6.4.1 — Um único e-mail de boas-vindas para uma nova conta, e o resumo do calendário de reservas e as datas do painel exibidos corretamente]]></title>
+        <id>https://MaxHandMade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.4.1-release</id>
+        <link href="https://MaxHandMade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.4.1-release"/>
+        <updated>2026-11-19T18:00:00.000Z</updated>
+        <summary type="html"><![CDATA[A 6.4.1 é uma pequena atualização que corrige o que um administrador lê em três telas e o que um novo cliente recebe. O resumo do calendário de reservas agora mostra os horários de retirada e devolução, o total com a moeda da sua loja e as datas no formato do seu site. Próximas operações no painel exibe as datas no idioma do seu painel administrativo. Um cliente cuja conta é criada pelo WooCommerce recebe um e-mail de boas-vindas em vez de dois. Nada para configurar, nenhuma etapa no banco de dados. Usa o MHM Rentiva Pro? Não é preciso fazer nada: o Pro 6.5.1 funciona com a 6.4.1.]]></summary>
+        <content type="html"><![CDATA[<p>A 6.4.1 é uma pequena atualização que corrige o que um administrador lê em três telas e o que um novo cliente recebe. O resumo do calendário de reservas agora mostra os horários de retirada e devolução, o total com a moeda da sua loja e as datas no formato do seu site. <strong>Próximas operações</strong> no painel exibe as datas no idioma do seu painel administrativo. Um cliente cuja conta é criada pelo WooCommerce recebe um e-mail de boas-vindas em vez de dois. Nada para configurar, nenhuma etapa no banco de dados. <strong>Usa o MHM Rentiva Pro?</strong> Não é preciso fazer nada: o Pro 6.5.1 funciona com a 6.4.1.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="um-único-e-mail-de-boas-vindas-para-uma-nova-conta">Um único e-mail de boas-vindas para uma nova conta<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.4.1-release#um-%C3%BAnico-e-mail-de-boas-vindas-para-uma-nova-conta" class="hash-link" aria-label="Link direto para Um único e-mail de boas-vindas para uma nova conta" title="Link direto para Um único e-mail de boas-vindas para uma nova conta" translate="no">​</a></h2>
+<p>Quando o WooCommerce criava a conta de um cliente, na finalização da compra ou em Minha conta, o cliente recebia duas mensagens de boas-vindas: o e-mail de nova conta do próprio WooCommerce e o e-mail "Bem-vindo(a) a …" do MHM Rentiva. Agora as boas-vindas do MHM Rentiva são omitidas para essas contas, então o cliente recebe apenas uma.</p>
+<p>Se você desativou o e-mail de nova conta do WooCommerce (<strong>WooCommerce &gt; Configurações &gt; E-mails</strong>), as boas-vindas do MHM Rentiva continuam sendo enviadas, para que ninguém fique sem elas. Os clientes cujas contas foram criadas antes desta atualização não são alterados.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="o-resumo-do-calendário-de-reservas">O resumo do calendário de reservas<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.4.1-release#o-resumo-do-calend%C3%A1rio-de-reservas" class="hash-link" aria-label="Link direto para O resumo do calendário de reservas" title="Link direto para O resumo do calendário de reservas" translate="no">​</a></h2>
+<p>Clique em um dia reservado em <strong>Reservas &gt; Calendário</strong> para abrir o resumo.</p>
+<ul>
+<li class=""><strong>Os horários de retirada e devolução</strong> agora aparecem abaixo das datas. Eles sempre foram armazenados com a reserva, mas o resumo mostrava "—".</li>
+<li class=""><strong>O total</strong> traz a moeda da sua loja e é formatado como na lista de reservas (por exemplo, $237.60 em vez de 237.6).</li>
+<li class=""><strong>As datas e o horário de criação</strong> seguem o formato de data e hora do seu site (<strong>Configurações &gt; Geral</strong>).</li>
+</ul>
+<p>Em um dia com várias reservas, a lista no resumo mostra as datas de cada reserva com seus horários.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="datas-no-painel">Datas no painel<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.4.1-release#datas-no-painel" class="hash-link" aria-label="Link direto para Datas no painel" title="Link direto para Datas no painel" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Próximas operações</strong> exibe as datas no idioma do seu painel administrativo. Antes, usava o idioma do navegador, então uma tela administrativa em inglês em um navegador em turco mostrava "20 Kas".</li>
+<li class="">Uma reserva não aparece mais <strong>um dia antes</strong> quando seu navegador está a oeste do UTC (por exemplo, nas Américas).</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="correções-menores">Correções menores<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.4.1-release#corre%C3%A7%C3%B5es-menores" class="hash-link" aria-label="Link direto para Correções menores" title="Link direto para Correções menores" translate="no">​</a></h2>
+<ul>
+<li class="">A <strong>lista de dias bloqueados</strong> no editor de veículos não deixa mais de funcionar para um administrador cujo idioma é o português (AO90).</li>
+<li class="">Uma <strong>instalação nova</strong> não grava mais no log um erro de banco de dados "Table … doesn't exist".</li>
+</ul>
+<hr>
+<p><strong>Onde obter.</strong> O MHM Rentiva está no <a href="https://wordpress.org/plugins/mhm-rentiva/" target="_blank" rel="noopener noreferrer" class="">WordPress.org</a> e no GitHub como <a href="https://github.com/MaxHandMade/mhm-rentiva/releases/tag/v6.4.1" target="_blank" rel="noopener noreferrer" class=""><code>v6.4.1</code></a>. O WordPress o oferece como uma atualização comum. A lista completa de alterações está nas <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.4.0-release">notas de versão da 6.4.0</a> e no changelog do plugin.</p>]]></content>
+        <author>
+            <name>MaxHandMade</name>
+            <uri>https://github.com/MaxHandMade</uri>
+        </author>
+        <category label="release" term="release"/>
+        <category label="rentiva" term="rentiva"/>
+        <category label="bookings" term="bookings"/>
+        <category label="email" term="email"/>
+        <category label="woocommerce" term="woocommerce"/>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[MHM Rentiva Pro 6.5.0 — Comissão creditada ao fornecedor correto, solicitações de privacidade por e-mail, contrato de fornecedor funcional e relatórios no fuso horário do site]]></title>
+        <id>https://MaxHandMade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-pro-v6.5.0-release</id>
+        <link href="https://MaxHandMade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-pro-v6.5.0-release"/>
+        <updated>2026-11-18T22:30:00.000Z</updated>
+        <summary type="html"><![CDATA[A versão 6.5.0 corrige a forma como o dinheiro dos fornecedores, os cancelamentos e os dados pessoais são tratados. A comissão agora vai para o fornecedor dono do veículo reservado; antes, ela podia ir para o cliente que fez a reserva. Um reembolso só estorna uma comissão que foi de fato creditada. Mensagens, dados de fornecedores e registros de consentimento agora aparecem nas ferramentas de privacidade do WordPress, e os botões "Solicitar exportação de dados" e "Solicitar remoção de dados" de Minha conta iniciam uma solicitação de privacidade confirmada por e-mail. Ativar "Exigir contrato de fornecedor" agora sempre exibe um contrato, com um modelo inicial quando o texto está vazio. Os relatórios e as análises de fornecedores seguem o fuso horário do site. O Pro 6.5.0 exige WordPress 7.0 ou mais recente e MHM Rentiva (Lite) 6.4.0 ou mais recente: atualize primeiro o Lite e depois o Pro.]]></summary>
+        <content type="html"><![CDATA[<p>A versão 6.5.0 corrige a forma como o dinheiro dos fornecedores, os cancelamentos e os dados pessoais são tratados. A comissão agora vai para o fornecedor dono do veículo reservado; antes, ela podia ir para o cliente que fez a reserva. Um reembolso só estorna uma comissão que foi de fato creditada. Mensagens, dados de fornecedores e registros de consentimento agora aparecem nas ferramentas de privacidade do WordPress, e os botões "Solicitar exportação de dados" e "Solicitar remoção de dados" de Minha conta iniciam uma solicitação de privacidade confirmada por e-mail. Ativar "Exigir contrato de fornecedor" agora sempre exibe um contrato, com um modelo inicial quando o texto está vazio. Os relatórios e as análises de fornecedores seguem o fuso horário do site. <strong>O Pro 6.5.0 exige WordPress 7.0 ou mais recente e MHM Rentiva (Lite) 6.4.0 ou mais recente: atualize primeiro o Lite e depois o Pro.</strong></p>
+<div class="theme-admonition theme-admonition-caution admonition_xJq3 alert alert--warning"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8.893 1.5c-.183-.31-.52-.5-.887-.5s-.703.19-.886.5L.138 13.499a.98.98 0 0 0 0 1.001c.193.31.53.501.886.501h13.964c.367 0 .704-.19.877-.5a1.03 1.03 0 0 0 .01-1.002L8.893 1.5zm.133 11.497H6.987v-2.003h2.039v2.003zm0-3.004H6.987V5.987h2.039v4.006z"></path></svg></span>As linhas de comissão gravadas antes desta atualização não são corrigidas</div><div class="admonitionContent_BuS1"><p>A comissão agora vai para o dono do veículo reservado, e os veículos do próprio site não geram nenhuma linha de comissão. As linhas gravadas antes desta atualização não são corrigidas.</p></div></div>
+<div class="theme-admonition theme-admonition-caution admonition_xJq3 alert alert--warning"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8.893 1.5c-.183-.31-.52-.5-.887-.5s-.703.19-.886.5L.138 13.499a.98.98 0 0 0 0 1.001c.193.31.53.501.886.501h13.964c.367 0 .704-.19.877-.5a1.03 1.03 0 0 0 .01-1.002L8.893 1.5zm.133 11.497H6.987v-2.003h2.039v2.003zm0-3.004H6.987V5.987h2.039v4.006z"></path></svg></span>Os botões de privacidade de Minha conta não agem mais imediatamente</div><div class="admonitionContent_BuS1"><p>"Solicitar exportação de dados" e "Solicitar remoção de dados" agora abrem uma solicitação de privacidade do WordPress que o cliente confirma por e-mail. Nada é baixado nem excluído a partir do botão.</p></div></div>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="a-comissão-vai-para-o-fornecedor-correto">A comissão vai para o fornecedor correto<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-pro-v6.5.0-release#a-comiss%C3%A3o-vai-para-o-fornecedor-correto" class="hash-link" aria-label="Link direto para A comissão vai para o fornecedor correto" title="Link direto para A comissão vai para o fornecedor correto" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>A comissão é creditada ao fornecedor dono do veículo.</strong> Ela era creditada ao cliente que fez a reserva (ou a ninguém), e um reembolso em um veículo do próprio site debitava o cliente. Agora um reembolso debita o fornecedor cujo crédito ele estorna, e os ganhos e as "reservas, últimos 30 dias" do painel do fornecedor contam as reservas corretas.</li>
+<li class=""><strong>Um reembolso só cria uma linha quando há um crédito existente.</strong> Um reembolso que chegava antes de o pedido ser pago (por exemplo, uma transferência bancária reembolsada ainda em processamento) deixava o fornecedor com um débito de um dinheiro que nunca foi creditado. Um reembolso pendente agora é gravado quando o pagamento é concluído, com a taxa de comissão desse crédito.</li>
+<li class=""><strong>Os bloqueios por cancelamento se aplicam apenas a veículos de fornecedores.</strong> Um administrador que cancelava uma reserva de um veículo próprio na tela de edição da reserva bloqueava as datas desse veículo por 30 dias. O bloqueio agora se aplica apenas a veículos anunciados por um fornecedor.</li>
+<li class=""><strong>A pontuação de confiabilidade conta os cancelamentos corretos.</strong> Ela contava qualquer cancelamento que tivesse o ID de usuário do fornecedor, incluindo um feito por um administrador que depois se tornou fornecedor ou por um fornecedor cancelando o próprio aluguel em Minha conta, e contava pela data de criação da reserva, de modo que uma reserva feita há sete meses e cancelada ontem era ignorada. Agora ela conta apenas os cancelamentos feitos como fornecedor, pela data do cancelamento, no fuso horário do site. As datas não são mais bloqueadas quando um fornecedor cancela o próprio aluguel em Minha conta.</li>
+<li class=""><strong>Configurações ocultas:</strong> "Período de rebloqueio de reserva cancelada (dias)" e "Pontos deduzidos por cancelamento" ficam ocultas nas configurações do Marketplace de fornecedores, porque ainda não há nenhuma tela que permita a um fornecedor cancelar a reserva de um cliente. Os valores salvos são mantidos e continuam valendo.</li>
+<li class=""><strong>Dias de penalidade:</strong> os dias de penalidade por cancelamento do fornecedor agora contam como reservados na busca de veículos e são liberados automaticamente após 30 dias (o dia do cancelamento mais 29). "Aplicar a todos" e "Remover de todos" não copiam nem apagam mais os dias de penalidade. As datas que você bloqueou manualmente são mantidas.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="ferramentas-de-privacidade">Ferramentas de privacidade<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-pro-v6.5.0-release#ferramentas-de-privacidade" class="hash-link" aria-label="Link direto para Ferramentas de privacidade" title="Link direto para Ferramentas de privacidade" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Três entradas do Pro nas ferramentas de privacidade do WordPress.</strong> Ferramentas &gt; Exportar dados pessoais e Apagar dados pessoais agora incluem Mensagens (as conversas do cliente), Dados do fornecedor (solicitações, perfil, repasses, relatórios e pontuação de confiabilidade, incluindo candidatos recusados) e Registros de consentimento. Elas funcionam mesmo quando a licença expirou. As contas bancárias são exportadas apenas com os quatro últimos dígitos. Os registros de fornecedores são mantidos na remoção (retenção legal), e o resultado informa isso. O texto sugerido para a política de privacidade ganha uma seção do Pro.</li>
+<li class=""><strong>A exportação do fornecedor é completa.</strong> Agora ela percorre todas as solicitações, repasses e relatórios; antes, parava em 20 solicitações e 500 repasses ou relatórios e sempre informava que havia terminado, e os repasses recusados ficavam de fora.</li>
+<li class=""><strong>As solicitações de Minha conta são confirmadas por e-mail</strong> (veja o quadro acima). O e-mail de confirmação não é reenviado em até 10 minutos para a mesma conta e ação, e a exportação antiga, que também incluía tokens de sessão e o IBAN criptografado, foi removida.</li>
+<li class=""><strong>Uma única resposta de consentimento.</strong> O cartão de consentimento de privacidade em Minha conta e a verificação da reserva liam respostas diferentes, então um cliente que aceitou o cartão ainda podia ser tratado como se não tivesse consentido. Agora ambos leem uma única resposta.</li>
+<li class=""><strong>Turco:</strong> o aviso de consentimento cita a KVKK (Lei nº 6698) em vez do GDPR.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="um-contrato-de-fornecedor-que-sempre-aparece">Um contrato de fornecedor que sempre aparece<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-pro-v6.5.0-release#um-contrato-de-fornecedor-que-sempre-aparece" class="hash-link" aria-label="Link direto para Um contrato de fornecedor que sempre aparece" title="Link direto para Um contrato de fornecedor que sempre aparece" translate="no">​</a></h2>
+<p>Com "Exigir contrato de fornecedor" ativado e o texto vazio, os candidatos não viam nenhum contrato e o administrador não via nenhum aviso. Um texto vazio agora exibe um modelo integrado e traduzível que abrange anúncios, reservas, comissão e repasses, cancelamentos, danos e seguro, dados pessoais, suspensão e rescisão, e alterações. Ele é um ponto de partida para revisão, não aconselhamento jurídico. O contrato também exibe formatação simples (títulos com #, <strong>negrito</strong>, listas com -, linhas divisórias com ---) em vez dos símbolos brutos.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="relatórios-no-fuso-horário-do-site">Relatórios no fuso horário do site<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-pro-v6.5.0-release#relat%C3%B3rios-no-fuso-hor%C3%A1rio-do-site" class="hash-link" aria-label="Link direto para Relatórios no fuso horário do site" title="Link direto para Relatórios no fuso horário do site" translate="no">​</a></h2>
+<p>As datas das reservas nos relatórios de Clientes e de Reservas e na exportação CSV, os dias reservados do relatório de veículos, os intervalos padrão dos relatórios, o vencimento do bloqueio por cancelamento e os agrupamentos diários das análises de fornecedores agora seguem o fuso horário do site, então uma reserva perto da meia-noite não cai mais no dia errado.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="correções-e-ajustes">Correções e ajustes<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-pro-v6.5.0-release#corre%C3%A7%C3%B5es-e-ajustes" class="hash-link" aria-label="Link direto para Correções e ajustes" title="Link direto para Correções e ajustes" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>As barras invertidas são mantidas.</strong> Uma barra invertida digitada no formulário de veículo do fornecedor (título, descrição, marca, modelo, cor, quilometragem, placa, cidade), nos campos da solicitação de fornecedor e na nota de recusa, na referência externa de um repasse ("BANK\6" era salvo como "BANK6"), nas linhas de serviços adicionais do traslado e no histórico de pontuação do fornecedor era perdida ao salvar.</li>
+<li class=""><strong>A tabela de fornecedores:</strong> alterar um filtro na página 2 enviava a página 2 com o novo filtro e depois a página 1, e uma resposta lenta podia sobrescrever uma mais recente. Agora a página e os filtros mudam juntos em uma única requisição, a tabela e a paginação continuam visíveis durante o carregamento, e "Carregando…" aparece apenas antes da primeira resposta.</li>
+<li class=""><strong>Tela de edição do veículo.</strong> Ela exibe as caixas do Pro na ordem do novo design, depois das caixas laterais do Lite (a menos que você mesmo tenha organizado as caixas), cada uma com o rótulo "Pro". A caixa Ciclo de vida exibe o status como uma etiqueta colorida com um aviso quando faltam 10 dias ou menos, e suas cores são legíveis sobre o branco. As caixas Documentos e Traslado usam os mesmos estilos, e "somente aluguel" oculta os campos de traslado imediatamente em vez de deslizar.</li>
+<li class=""><strong>O cartão de um veículo exclusivo para traslado</strong> não tem mais botão de comparação, então a comparação contém apenas veículos que podem ser alugados.</li>
+<li class=""><strong>Funciona com o Lite 6.4.0.</strong> O Pro funciona com o formulário de reserva, Minha conta, comparação, calendário, contato e avaliações redesenhados no Lite 6.4.0. A janela de serviços adicionais do traslado exibe o símbolo da moeda do site sozinho, e a página de reservas do fornecedor carrega seus próprios estilos. Alterar locais ou executar uma importação de traslados atualiza a lista de locais em cache.</li>
+<li class=""><strong>Lembrete de licença.</strong> Nos últimos 14 dias, ele informa a data de vencimento, tem um link para a página da licença e oferece "Lembrar-me em 3 dias"; ele aparece nas telas do MHM Rentiva, em Plugins e no painel do WordPress, em vez de em todas as páginas do admin.</li>
+<li class=""><strong>Turco:</strong> "Details" é "Ayrıntı" em todos os lugares, como no Lite, o título do painel de filtros do diretório de fornecedores diz "Filtre" e o botão de aplicar do extrato do fornecedor diz "Filtrele".</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="o-que-verificar-após-atualizar">O que verificar após atualizar<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-pro-v6.5.0-release#o-que-verificar-ap%C3%B3s-atualizar" class="hash-link" aria-label="Link direto para O que verificar após atualizar" title="Link direto para O que verificar após atualizar" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Ordem de atualização:</strong> primeiro o MHM Rentiva (Lite) 6.4.0, depois o Pro 6.5.0. Ambos precisam do WordPress 7.0 ou mais recente (antes era o 6.7).</li>
+<li class=""><strong>Comissão:</strong> as linhas gravadas antes desta atualização não são corrigidas; revise os ganhos anteriores dos fornecedores levando isso em conta.</li>
+<li class=""><strong>Contrato de fornecedor:</strong> se "Exigir contrato de fornecedor" estiver ativado, leia o texto que os candidatos agora veem, especialmente se o seu estava vazio.</li>
+<li class=""><strong>Solicitações de privacidade:</strong> avise seus clientes de que os botões de Minha conta agora enviam um e-mail de confirmação.</li>
+<li class=""><strong>Configurações do Marketplace de fornecedores:</strong> as duas configurações de cancelamento estão ocultas, mas seus valores salvos continuam valendo.</li>
+</ul>
+<hr>
+<p><strong>Onde obter.</strong> O Pro 6.5.0 está disponível no mesmo lugar de antes, para quem tem licença, em wpalemi.com. Atualize primeiro o <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/pt-BR/blog/rentiva-v6.4.0-release">MHM Rentiva para a versão 6.4.0</a>. O changelog completo acompanha o plugin nos dois idiomas.</p>]]></content>
+        <author>
+            <name>MaxHandMade</name>
+            <uri>https://github.com/MaxHandMade</uri>
+        </author>
+        <category label="release" term="release"/>
+        <category label="rentiva" term="rentiva"/>
+        <category label="pro" term="pro"/>
+        <category label="vendor" term="vendor"/>
+        <category label="privacy" term="privacy"/>
+        <category label="security" term="security"/>
+    </entry>
+</feed>

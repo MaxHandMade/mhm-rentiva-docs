@@ -1,0 +1,1 @@
+"use strict";(globalThis.webpackChunkwebsite=globalThis.webpackChunkwebsite||[]).push([[81903],{1912(s){s.exports=JSON.parse('{"blogBasePath":"/mhm-rentiva-docs/pl/blog","blogTitle":"Blog","authorsListPath":"/mhm-rentiva-docs/pl/blog/authors"}')}}]);
