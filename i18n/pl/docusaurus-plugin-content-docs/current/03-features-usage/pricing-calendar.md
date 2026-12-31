@@ -128,7 +128,7 @@ Jeśli wrócisz do wersji 6.6, zmienisz tam ustawienia sezonów, a następnie po
 
 ---
 
-## Jeśli nie można obliczyć cen
+## Jeśli nie można obliczyć cen {#if-prices-cannot-be-calculated}
 
 | Komunikat | Co zrobić |
 | --- | --- |

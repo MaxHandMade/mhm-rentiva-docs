@@ -128,7 +128,7 @@ Als je teruggaat naar 6.6, daar de seizoensinstellingen wijzigt en daarna opnieu
 
 ---
 
-## Als prijzen niet kunnen worden berekend
+## Als prijzen niet kunnen worden berekend {#if-prices-cannot-be-calculated}
 
 | Melding | Wat te doen |
 | --- | --- |

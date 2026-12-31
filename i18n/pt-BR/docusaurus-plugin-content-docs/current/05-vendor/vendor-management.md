@@ -249,7 +249,7 @@ Na tela de edição do veículo, são exibidos a cidade do fornecedor e os locai
 
 ---
 
-## 🔄 Gerenciamento do ciclo de vida do veículo (v4.24.0)
+## 🔄 Gerenciamento do ciclo de vida do veículo (v4.24.0) {#-vehicle-lifecycle-management-v4240}
 
 | Recurso | Detalhe |
 |---------|-------|
@@ -264,7 +264,7 @@ O fornecedor vê tudo isso em **Meus anúncios** e **Pontuação de confiança**
 
 ---
 
-## 💰 Sistema de anúncios pagos (v4.24.1)
+## 💰 Sistema de anúncios pagos (v4.24.1) {#-paid-listing-system-v4241}
 
 Os fornecedores podem ser obrigados a pagar pelo WooCommerce para publicar um anúncio de veículo. Você pode ativar ou desativar isso.
 

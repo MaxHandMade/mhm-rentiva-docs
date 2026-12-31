@@ -130,7 +130,7 @@ Puoi spostare una prenotazione su un altro veicolo con **Aggiorna**. Cosa succed
 
 La data e l'ora di riconsegna devono essere successive al ritiro. In caso contrario il browser blocca il salvataggio e, se un intervallo errato arriva comunque al server, non viene salvato e le date restano invariate. Se il veicolo ha giorni di chiusura nel periodo, la prenotazione viene salvata e un avviso li indica.
 
-### Ricevuta del cliente
+### Ricevuta del cliente {#customer-receipt}
 
 Quando il cliente ha caricato una ricevuta di bonifico bancario, il riquadro **Ricevuta di pagamento** mostra il file (**Visualizza / Scarica**), il suo stato (Inviata, Approvata o Rifiutata), una **Nota dell'amministratore** e i pulsanti **Approva ricevuta** e **Rifiuta ricevuta**.
 

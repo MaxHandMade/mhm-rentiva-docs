@@ -262,7 +262,7 @@ Dalla 6.6.0 puoi mostrare al cliente l'importo che accetta di pagare in anticipo
 
 ---
 
-## 🔎 Ordini pagati annullati e verifica del rimborso
+## 🔎 Ordini pagati annullati e verifica del rimborso {#-cancelled-paid-orders-and-refund-review}
 
 Quando annulli un ordine pagato in WooCommerce, anche la prenotazione viene annullata e, se l'ordine contiene ancora denaro rimborsabile, la prenotazione viene messa in **verifica del rimborso**. Dalla 6.6.0.
 

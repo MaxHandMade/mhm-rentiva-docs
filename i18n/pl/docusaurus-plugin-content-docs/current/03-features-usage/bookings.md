@@ -130,7 +130,7 @@ Możesz przenieść rezerwację na inny pojazd przyciskiem **Aktualizuj**. To, c
 
 Data i godzina zwrotu pojazdu muszą być późniejsze niż odbiór. Jeśli nie są, przeglądarka wstrzymuje zapis, a jeśli błędny zakres mimo to dotrze do serwera, nie zostanie zapisany i daty pozostaną bez zmian. Jeśli pojazd ma w tym okresie dni zamknięte, rezerwacja zostaje zapisana, a komunikat je wymienia.
 
-### Potwierdzenie od klienta
+### Potwierdzenie od klienta {#customer-receipt}
 
 Gdy klient przesłał potwierdzenie przelewu bankowego, pole **Potwierdzenie płatności** pokazuje plik (**Zobacz / pobierz**), jego status (Przesłano, Zatwierdzono lub Odrzucono), **Notatkę administratora** oraz przyciski **Zatwierdź potwierdzenie** i **Odrzuć potwierdzenie**.
 

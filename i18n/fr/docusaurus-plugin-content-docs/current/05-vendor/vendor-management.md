@@ -249,7 +249,7 @@ Sur l’écran de modification du véhicule, la ville du vendeur ainsi que les l
 
 ---
 
-## 🔄 Gestion du cycle de vie des véhicules (v4.24.0)
+## 🔄 Gestion du cycle de vie des véhicules (v4.24.0) {#-vehicle-lifecycle-management-v4240}
 
 | Fonctionnalité | Détail |
 |---------|-------|
@@ -264,7 +264,7 @@ Le vendeur voit tout cela dans **Mes annonces** et **Score de confiance**, comme
 
 ---
 
-## 💰 Système d’annonces payantes (v4.24.1)
+## 💰 Système d’annonces payantes (v4.24.1) {#-paid-listing-system-v4241}
 
 Les vendeurs peuvent être tenus de payer via WooCommerce pour publier une annonce de véhicule. Vous pouvez activer ou désactiver cette option.
 

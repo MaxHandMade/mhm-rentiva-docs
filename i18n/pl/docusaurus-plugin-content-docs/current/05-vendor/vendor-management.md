@@ -249,7 +249,7 @@ Na ekranie edycji pojazdu wyświetlane są miasto sprzedawcy oraz wybrane przez 
 
 ---
 
-## 🔄 Zarządzanie cyklem życia pojazdu (v4.24.0)
+## 🔄 Zarządzanie cyklem życia pojazdu (v4.24.0) {#-vehicle-lifecycle-management-v4240}
 
 | Funkcja | Szczegóły |
 |---------|-------|
@@ -264,7 +264,7 @@ Sprzedawca widzi to wszystko w **Moje ogłoszenia** i **Wskaźnik zaufania**, ja
 
 ---
 
-## 💰 System płatnych ogłoszeń (v4.24.1)
+## 💰 System płatnych ogłoszeń (v4.24.1) {#-paid-listing-system-v4241}
 
 Sprzedawcy mogą być zobowiązani do zapłaty przez WooCommerce za opublikowanie ogłoszenia pojazdu. Możesz to włączyć lub wyłączyć.
 

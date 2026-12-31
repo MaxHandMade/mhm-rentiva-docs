@@ -262,7 +262,7 @@ Desde a 6.6.0, você pode mostrar ao cliente o valor que ele concorda em pagar a
 
 ---
 
-## 🔎 Pedidos pagos cancelados e revisão de reembolso
+## 🔎 Pedidos pagos cancelados e revisão de reembolso {#-cancelled-paid-orders-and-refund-review}
 
 Quando você cancela um pedido pago no WooCommerce, a reserva é cancelada junto e, se o pedido ainda contiver dinheiro que pode ser reembolsado, a reserva é enviada para **revisão de reembolso**. Desde a 6.6.0.
 

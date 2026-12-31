@@ -68,7 +68,7 @@ Ce qui se passe lorsque l’option est activée :
 
 ---
 
-## 🧾 Avis de prépaiement
+## 🧾 Avis de prépaiement {#-prepayment-notice}
 
 ![Réglages > Gestion des réservations : Avis de prépaiement](/img/docs/screens/settings-prepayment-notice.webp)
 

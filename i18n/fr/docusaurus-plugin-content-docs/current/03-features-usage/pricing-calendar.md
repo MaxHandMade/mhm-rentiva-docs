@@ -128,7 +128,7 @@ Si vous revenez à la version 6.6, y modifiez les réglages des saisons, puis ef
 
 ---
 
-## Si les prix ne peuvent pas être calculés
+## Si les prix ne peuvent pas être calculés {#if-prices-cannot-be-calculated}
 
 | Message | Que faire |
 | --- | --- |

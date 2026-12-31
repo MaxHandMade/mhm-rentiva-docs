@@ -130,7 +130,7 @@ Você pode mover uma reserva para outro veículo com **Atualizar**. O que aconte
 
 A data e a hora de devolução devem ser posteriores à retirada. Caso contrário, o navegador impede o salvamento e, se um intervalo inválido ainda assim chegar ao servidor, ele não é salvo e as datas permanecem inalteradas. Se o veículo tiver dias fechados no período, a reserva é salva e um aviso os informa.
 
-### Comprovante do cliente
+### Comprovante do cliente {#customer-receipt}
 
 Quando o cliente envia um comprovante de transferência bancária, a caixa **Comprovante de pagamento** mostra o arquivo (**Ver / Baixar**), seu status (Enviado, Aprovado ou Rejeitado), uma **Nota do administrador** e os botões **Aprovar comprovante** e **Rejeitar comprovante**.
 

@@ -68,7 +68,7 @@ O que acontece quando está ativado:
 
 ---
 
-## 🧾 Aviso de pagamento antecipado
+## 🧾 Aviso de pagamento antecipado {#-prepayment-notice}
 
 ![Configurações > Gerenciamento de reservas: Aviso de pagamento antecipado](/img/docs/screens/settings-prepayment-notice.webp)
 

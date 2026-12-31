@@ -262,7 +262,7 @@ Sinds 6.6.0 kun je de klant het bedrag tonen waarvan hij akkoord gaat het voorui
 
 ---
 
-## 🔎 Geannuleerde betaalde bestellingen en controle van terugbetaling
+## 🔎 Geannuleerde betaalde bestellingen en controle van terugbetaling {#-cancelled-paid-orders-and-refund-review}
 
 Wanneer je een betaalde bestelling in WooCommerce annuleert, wordt de boeking mee geannuleerd, en als de bestelling nog geld bevat dat kan worden terugbetaald, wordt de boeking voorgelegd voor **controle van terugbetaling**. Sinds 6.6.0.
 

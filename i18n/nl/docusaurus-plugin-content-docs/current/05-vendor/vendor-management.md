@@ -249,7 +249,7 @@ In het bewerkscherm van het voertuig worden de plaats van de aanbieder en de doo
 
 ---
 
-## 🔄 Beheer van de levenscyclus van voertuigen (v4.24.0)
+## 🔄 Beheer van de levenscyclus van voertuigen (v4.24.0) {#-vehicle-lifecycle-management-v4240}
 
 | Functie | Detail |
 |---------|-------|
@@ -264,7 +264,7 @@ De aanbieder ziet dit allemaal in **Mijn advertenties** en **Vertrouwensscore**,
 
 ---
 
-## 💰 Systeem voor betaalde advertenties (v4.24.1)
+## 💰 Systeem voor betaalde advertenties (v4.24.1) {#-paid-listing-system-v4241}
 
 Aanbieders kan worden gevraagd via WooCommerce te betalen om een voertuigadvertentie te publiceren. Je kunt dit in- of uitschakelen.
 

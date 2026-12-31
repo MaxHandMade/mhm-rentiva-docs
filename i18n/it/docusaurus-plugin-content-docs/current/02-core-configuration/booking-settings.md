@@ -68,7 +68,7 @@ Cosa succede quando è attivo:
 
 ---
 
-## 🧾 Avviso di pagamento anticipato
+## 🧾 Avviso di pagamento anticipato {#-prepayment-notice}
 
 ![Impostazioni > Gestione prenotazioni: Avviso di pagamento anticipato](/img/docs/screens/settings-prepayment-notice.webp)
 

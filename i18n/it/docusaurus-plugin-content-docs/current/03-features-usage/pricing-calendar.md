@@ -128,7 +128,7 @@ Se torni alla 6.6, modifichi lì le impostazioni delle stagioni e poi aggiorni d
 
 ---
 
-## Se i prezzi non possono essere calcolati
+## Se i prezzi non possono essere calcolati {#if-prices-cannot-be-calculated}
 
 | Messaggio | Cosa fare |
 | --- | --- |

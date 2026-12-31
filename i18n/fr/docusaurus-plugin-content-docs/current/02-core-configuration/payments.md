@@ -262,7 +262,7 @@ Depuis la version 6.6.0, vous pouvez indiquer au client le montant qu’il accep
 
 ---
 
-## 🔎 Commandes payées annulées et vérification de remboursement
+## 🔎 Commandes payées annulées et vérification de remboursement {#-cancelled-paid-orders-and-refund-review}
 
 Lorsque vous annulez une commande payée dans WooCommerce, la réservation est annulée avec elle et, si la commande contient encore de l’argent remboursable, la réservation est soumise à une **vérification de remboursement**. Depuis la version 6.6.0.
 

@@ -68,7 +68,7 @@ Co się dzieje, gdy opcja jest włączona:
 
 ---
 
-## 🧾 Informacja o przedpłacie
+## 🧾 Informacja o przedpłacie {#-prepayment-notice}
 
 ![Settings > Booking Management: Prepayment notice](/img/docs/screens/settings-prepayment-notice.webp)
 

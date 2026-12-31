@@ -128,7 +128,7 @@ Se você voltar para a 6.6, alterar as configurações de temporada lá e depois
 
 ---
 
-## Se os preços não puderem ser calculados
+## Se os preços não puderem ser calculados {#if-prices-cannot-be-calculated}
 
 | Mensagem | O que fazer |
 | --- | --- |

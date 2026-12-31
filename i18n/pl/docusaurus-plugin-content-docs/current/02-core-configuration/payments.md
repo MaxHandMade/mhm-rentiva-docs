@@ -262,7 +262,7 @@ Od wersji 6.6.0 możesz pokazać klientowi kwotę przedpłaty, na którą się z
 
 ---
 
-## 🔎 Anulowane opłacone zamówienia i sprawdzanie zwrotu środków
+## 🔎 Anulowane opłacone zamówienia i sprawdzanie zwrotu środków {#-cancelled-paid-orders-and-refund-review}
 
 Gdy anulujesz opłacone zamówienie w WooCommerce, rezerwacja zostaje anulowana razem z nim, a jeśli zamówienie nadal zawiera pieniądze, które można zwrócić, rezerwacja trafia do **sprawdzenia zwrotu środków**. Od wersji 6.6.0.
 

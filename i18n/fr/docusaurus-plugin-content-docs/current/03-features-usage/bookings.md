@@ -130,7 +130,7 @@ Vous pouvez transférer une réservation vers un autre véhicule avec **Mettre �
 
 La date et l’heure de restitution doivent être postérieures à la prise en charge. Si ce n’est pas le cas, le navigateur bloque l’enregistrement, et si une plage incorrecte parvient malgré tout au serveur, elle n’est pas enregistrée et les dates restent inchangées. Si le véhicule a des jours fermés pendant la période, la réservation est enregistrée et un avis les indique.
 
-### Justificatif du client
+### Justificatif du client {#customer-receipt}
 
 Lorsque le client a téléversé un justificatif de virement bancaire, le bloc **Justificatif de paiement** affiche le fichier (**Voir / Télécharger**), son état (Envoyé, Approuvé ou Rejeté), une **Note de l’administration** et les boutons **Approuver le justificatif** et **Rejeter le justificatif**.
 

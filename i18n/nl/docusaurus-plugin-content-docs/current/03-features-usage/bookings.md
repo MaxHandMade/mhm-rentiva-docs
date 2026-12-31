@@ -130,7 +130,7 @@ Je kunt een boeking met **Update** naar een ander voertuig verplaatsen. Wat er g
 
 De inleverdatum en -tijd moeten na het ophalen liggen. Als dat niet zo is, stopt de browser het opslaan, en als een ongeldig bereik toch de server bereikt, wordt het niet opgeslagen en blijven de datums ongewijzigd. Als het voertuig gesloten dagen in de periode heeft, wordt de boeking opgeslagen en noemt een melding die dagen.
 
-### Betaalbewijs van de klant
+### Betaalbewijs van de klant {#customer-receipt}
 
 Wanneer de klant een betaalbewijs van een bankoverschrijving heeft geüpload, toont het vak **Betaalbewijs** het bestand (**Bekijken / downloaden**), de status ervan (Ingediend, Goedgekeurd of Afgewezen), een **Beheerdersnotitie** en de knoppen **Betaalbewijs goedkeuren** en **Betaalbewijs afwijzen**.
 

@@ -68,7 +68,7 @@ Wat er gebeurt als dit aan staat:
 
 ---
 
-## 🧾 Melding vooruitbetaling
+## 🧾 Melding vooruitbetaling {#-prepayment-notice}
 
 ![Instellingen > Boekingsbeheer: Melding vooruitbetaling](/img/docs/screens/settings-prepayment-notice.webp)
 
