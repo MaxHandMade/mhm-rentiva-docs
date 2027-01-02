@@ -2,11 +2,95 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://MaxHandMade.github.io/mhm-rentiva-docs/nl/blog</id>
     <title>MHM Rentiva Documentation Blog</title>
-    <updated>2026-12-29T12:30:00.000Z</updated>
+    <updated>2027-01-02T16:30:00.000Z</updated>
     <generator>https://github.com/jpmonette/feed</generator>
     <link rel="alternate" href="https://MaxHandMade.github.io/mhm-rentiva-docs/nl/blog"/>
     <subtitle>MHM Rentiva Documentation Blog</subtitle>
     <icon>https://MaxHandMade.github.io/mhm-rentiva-docs/nl/img/favicon.png</icon>
+    <entry>
+        <title type="html"><![CDATA[MHM Rentiva 6.10.0 — Meertalige sites, boeken op één pagina en negen talen]]></title>
+        <id>https://MaxHandMade.github.io/mhm-rentiva-docs/nl/blog/rentiva-v6.10.0-release</id>
+        <link href="https://MaxHandMade.github.io/mhm-rentiva-docs/nl/blog/rentiva-v6.10.0-release"/>
+        <updated>2027-01-02T16:30:00.000Z</updated>
+        <summary type="html"><![CDATA[6.10.0 is er voor sites die meer dan één taal spreken, en voor bezoekers die in minder stappen willen boeken. Op een site met een taalplugin leidt nu elke link naar de pagina in de taal van de bezoeker. Datums, aanvullende diensten en betaling kunnen op één checkoutpagina staan. Een geannuleerde boeking betaalt alleen haar eigen deel van een gedeelde bestelling terug. Er wordt geen databasestap uitgevoerd wanneer je bijwerkt vanaf 6.7.x of nieuwer. Gebruik je MHM Rentiva Pro? Werk eerst Pro bij naar 6.10.0 en daarna MHM Rentiva.]]></summary>
+        <content type="html"><![CDATA[<p>6.10.0 is er voor sites die meer dan één taal spreken, en voor bezoekers die in minder stappen willen boeken. Op een site met een taalplugin leidt nu elke link naar de pagina in de taal van de bezoeker. Datums, aanvullende diensten en betaling kunnen op één checkoutpagina staan. Een geannuleerde boeking betaalt alleen haar eigen deel van een gedeelde bestelling terug. Er <strong>wordt geen databasestap uitgevoerd</strong> wanneer je bijwerkt vanaf 6.7.x of nieuwer. <strong>Gebruik je MHM Rentiva Pro?</strong> Werk eerst Pro bij naar <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/nl/blog/rentiva-pro-v6.10.0-release">6.10.0</a> en daarna MHM Rentiva.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="sites-in-meer-dan-één-taal">Sites in meer dan één taal<a href="https://maxhandmade.github.io/mhm-rentiva-docs/nl/blog/rentiva-v6.10.0-release#sites-in-meer-dan-%C3%A9%C3%A9n-taal" class="hash-link" aria-label="Direct link naar Sites in meer dan één taal" title="Direct link naar Sites in meer dan één taal" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>De juiste pagina voor elke bezoeker:</strong> links, voertuigadressen, het taalmenu en hreflang leiden naar de pagina in de taal van de bezoeker. Voorheen kon een Duitse bezoeker naar de Poolse boekingspagina worden gestuurd. Dit is getest met Polylang. Zonder taalplugin verandert er niets.</li>
+<li class=""><strong>Boeken in het Pools en Russisch:</strong> de datumvelden van het boekingsformulier bleven op deze sites vergrendeld, zodat niemand kon boeken. Ze werken nu.</li>
+<li class=""><strong>Eén agenda per voertuig:</strong> MHM Rentiva waarschuwt je wanneer je taalplugin van elk voertuig een vertaalde kopie bijhoudt. Elke kopie heeft haar eigen agenda, zodat één auto twee keer verhuurd kan worden.</li>
+<li class=""><strong>Nederlands, Pools en Russisch</strong> komen bij de vertalingen. De plugin wordt nu naast Engels in negen talen geleverd.</li>
+</ul>
+<p>Hoe je zo'n site instelt, staat in <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/nl/docs/faq/common-issues#multilingual-site">Veelvoorkomende problemen</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="boeken-op-één-pagina">Boeken op één pagina<a href="https://maxhandmade.github.io/mhm-rentiva-docs/nl/blog/rentiva-v6.10.0-release#boeken-op-%C3%A9%C3%A9n-pagina" class="hash-link" aria-label="Direct link naar Boeken op één pagina" title="Direct link naar Boeken op één pagina" translate="no">​</a></h2>
+<p>Schakel <strong>Boeken op één pagina</strong> in onder <strong>Instellingen &gt; tabblad Betaling</strong>, en <strong>Nu boeken</strong> bij een auto met datums leidt rechtstreeks naar de checkout. De klant kiest de datums en aanvullende diensten, accepteert de huurovereenkomst en betaalt op die pagina. Het staat aan bij een eerste installatie en <strong>uit op een site die de plugin al gebruikt</strong>. Zie <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/nl/docs/core-configuration/payments#one-page-booking">Boeken op één pagina</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="betalingen-en-terugbetalingen">Betalingen en terugbetalingen<a href="https://maxhandmade.github.io/mhm-rentiva-docs/nl/blog/rentiva-v6.10.0-release#betalingen-en-terugbetalingen" class="hash-link" aria-label="Direct link naar Betalingen en terugbetalingen" title="Direct link naar Betalingen en terugbetalingen" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Gedeelde bestellingen:</strong> het annuleren van een boeking die haar bestelling deelt met andere boekingen of producten, betaalt haar eigen deel terug via de betaalmethode van de bestelling. Kan het deel niet met zekerheid worden berekend, dan beslist nog steeds een mens.</li>
+<li class=""><strong>Niet twee keer terugbetalen:</strong> heeft de betaalmethode een terugbetaling verstuurd, maar kon WooCommerce die niet registreren, dan start MHM Rentiva geen nieuwe terugbetaling op die bestelling totdat de ontbrekende handmatig is vastgelegd.</li>
+<li class=""><strong>Meer tijd voor bankoverschrijvingen:</strong> bij een eerste installatie krijgen ze 24 uur, en de tijd eindigt uiterlijk bij het ophalen. Een bestaande site houdt haar eigen getal, en het dashboard vraagt het één keer.</li>
+<li class=""><strong>Je bankrekeningen</strong> staan in de bevestigingsmail en in Mijn account, met de referentie en het over te maken bedrag.</li>
+<li class=""><strong>Geen dubbele boeking bij late betalingen:</strong> bij het goedkeuren van een boeking waarvan de betalingstermijn is verstreken, worden eerst de datums gecontroleerd.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="zoeken-en-voertuigpaginas">Zoeken en voertuigpagina's<a href="https://maxhandmade.github.io/mhm-rentiva-docs/nl/blog/rentiva-v6.10.0-release#zoeken-en-voertuigpaginas" class="hash-link" aria-label="Direct link naar Zoeken en voertuigpagina's" title="Direct link naar Zoeken en voertuigpagina's" translate="no">​</a></h2>
+<ul>
+<li class="">Een zoekopdracht met datums wordt gefilterd en gesorteerd op de totaalprijs die de kaarten tonen, niet op de dagprijs.</li>
+<li class="">Elke voertuigpagina geeft zoekmachines haar eigen adres door. Voorheen noemden ze allemaal één gedeelde pagina. Dit werkt ook met Yoast SEO en Rank Math.</li>
+<li class="">Een voertuig met een wachtwoord wordt niet meer genoemd in lijsten, zoekresultaten, feeds en de sitemap.</li>
+<li class="">Het boekingsformulier werkt weer na de terugknop van de browser, en gekozen aanvullende diensten blijven behouden na opnieuw laden.</li>
+<li class="">Formuliervelden hebben een duidelijk zichtbare rand, en voertuigpagina's laden kleinere foto's op telefoons.</li>
+</ul>
+<hr>
+<p><strong>Waar je het kunt krijgen.</strong> MHM Rentiva staat op <a href="https://wordpress.org/plugins/mhm-rentiva/" target="_blank" rel="noopener noreferrer" class="">WordPress.org</a> en op GitHub als <a href="https://github.com/MaxHandMade/mhm-rentiva/releases/tag/v6.10.0" target="_blank" rel="noopener noreferrer" class=""><code>v6.10.0</code></a>. WordPress biedt het aan als gewone update. De vorige update staat in de <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/nl/blog/rentiva-v6.9.0-release">release notes van 6.9.0</a>; de volledige lijst met wijzigingen staat in de changelog van de plugin.</p>]]></content>
+        <author>
+            <name>MaxHandMade</name>
+            <uri>https://github.com/MaxHandMade</uri>
+        </author>
+        <category label="release" term="release"/>
+        <category label="rentiva" term="rentiva"/>
+        <category label="bookings" term="bookings"/>
+        <category label="multilingual" term="multilingual"/>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[MHM Rentiva Pro 6.10.0 — Transfers die in het voertuig worden betaald, en aanbiederspagina's in elke taal]]></title>
+        <id>https://MaxHandMade.github.io/mhm-rentiva-docs/nl/blog/rentiva-pro-v6.10.0-release</id>
+        <link href="https://MaxHandMade.github.io/mhm-rentiva-docs/nl/blog/rentiva-pro-v6.10.0-release"/>
+        <updated>2027-01-02T16:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Met 6.10.0 kan een transfer in het voertuig worden betaald, en de transfer vraagt waar de passagier wordt opgehaald. Aanbiederspagina's werken in elke taal van een meertalige site. Werk eerst Pro bij en daarna MHM Rentiva 6.10.0. Pro 6.10.0 vereist MHM Rentiva 6.7.0 of hoger; het taalgedeelte, betalen in het voertuig en terugbetalingen van een gedeelde bestelling vereisen MHM Rentiva 6.10.0. Twee databasestappen worden vanzelf uitgevoerd en behouden je gegevens. Sites met een licentie zien op het scherm Plugins onder MHM Rentiva Pro de regel "6.10.0 is beschikbaar"; download de ZIP vanuit je wpalemi.com-account en upload deze.]]></summary>
+        <content type="html"><![CDATA[<p>Met 6.10.0 kan een transfer in het voertuig worden betaald, en de transfer vraagt waar de passagier wordt opgehaald. Aanbiederspagina's werken in elke taal van een meertalige site. <strong>Werk eerst Pro bij en daarna <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/nl/blog/rentiva-v6.10.0-release">MHM Rentiva 6.10.0</a>.</strong> Pro 6.10.0 vereist MHM Rentiva 6.7.0 of hoger; het taalgedeelte, betalen in het voertuig en terugbetalingen van een gedeelde bestelling vereisen MHM Rentiva 6.10.0. Twee databasestappen worden vanzelf uitgevoerd en behouden je gegevens. Sites met een licentie zien op het scherm Plugins onder MHM Rentiva Pro de regel "6.10.0 is beschikbaar"; download de ZIP vanuit je wpalemi.com-account en upload deze.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="transfers">Transfers<a href="https://maxhandmade.github.io/mhm-rentiva-docs/nl/blog/rentiva-pro-v6.10.0-release#transfers" class="hash-link" aria-label="Direct link naar Transfers" title="Direct link naar Transfers" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Betalen in het voertuig:</strong> een nieuw betalingstype voor transfers met je eigen voertuigen. De bezoeker stuurt een aanvraag, jij keurt die goed en de passagier betaalt in het voertuig. Het staat uit totdat je het kiest; voertuigen van aanbieders worden betaald zoals voorheen.</li>
+<li class=""><strong>Het adres van de passagier:</strong> een transfer vraagt om het adres bij elk uiteinde dat geen luchthaven is. Je ziet het op het boekingsscherm en in de transferlijst.</li>
+<li class=""><strong>Adressuggesties:</strong> met je eigen Geoapify-sleutel worden adressen voorgesteld terwijl de passagier typt. De browser van de bezoeker krijgt de sleutel nooit, en Geoapify krijgt nooit het IP-adres van de bezoeker.</li>
+<li class=""><strong>Een zoekfunctie die aanbiedt wat er is:</strong> geen tijden in het verleden, geen voertuigen in onderhoud en alleen plaatsen die door een route zijn verbonden. Op een site met veel voertuigen antwoordt die in een fractie van een seconde.</li>
+<li class=""><strong>Bagage in duidelijke woorden:</strong> de kaarten vermelden hoeveel grote en kleine koffers er passen. Passagiers, bagage en het vluchtnummer staan in de winkelwagen, de bestelling en de e-mails ervan.</li>
+</ul>
+<p>Zie <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/nl/docs/core-configuration/transfer-settings">Transferinstellingen</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="aanbieders-en-talen">Aanbieders en talen<a href="https://maxhandmade.github.io/mhm-rentiva-docs/nl/blog/rentiva-pro-v6.10.0-release#aanbieders-en-talen" class="hash-link" aria-label="Direct link naar Aanbieders en talen" title="Direct link naar Aanbieders en talen" translate="no">​</a></h2>
+<ul>
+<li class="">Het aanbiedersoverzicht en de aanbiederspagina's hebben in elke taal een adres, en het taalmenu leidt naar dezelfde aanbieder.</li>
+<li class="">In het menu van een taalplugin leek Pro uitgeschakeld, omdat de licentie de taal in het adres voor een andere site aanzag. Dat is opgelost, en sites die nu een licentie hebben, behouden die.</li>
+<li class="">Pro wordt nu naast Engels in negen talen geleverd: Nederlands, Pools en Russisch zijn nieuw.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="boekingen">Boekingen<a href="https://maxhandmade.github.io/mhm-rentiva-docs/nl/blog/rentiva-pro-v6.10.0-release#boekingen" class="hash-link" aria-label="Direct link naar Boekingen" title="Direct link naar Boekingen" translate="no">​</a></h2>
+<ul>
+<li class="">Een voertuigwissel, een vluchtvertraging of een verkoop die op hetzelfde moment wordt opgeslagen, kan niet langer twee boekingen op één voertuig zetten.</li>
+<li class="">Deelt een geannuleerde boeking haar bestelling met de boeking van een andere aanbieder, dan wordt haar deel niet vanzelf terugbetaald; jij beslist.</li>
+<li class="">Een locatie kan een adres, een telefoonnummer, openingstijden en een positie op de kaart voor bezoekers hebben. Zie <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/nl/docs/features-usage/locations">Locaties</a>.</li>
+</ul>
+<hr>
+<p><strong>Waar je het krijgt.</strong> MHM Rentiva Pro is beschikbaar via je <a href="https://wpalemi.com/" target="_blank" rel="noopener noreferrer" class="">wpalemi.com</a>-account. De vorige update staat in de <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/nl/blog/rentiva-pro-v6.9.1-release">release notes van Pro 6.9.1</a>.</p>]]></content>
+        <author>
+            <name>MaxHandMade</name>
+            <uri>https://github.com/MaxHandMade</uri>
+        </author>
+        <category label="release" term="release"/>
+        <category label="rentiva" term="rentiva"/>
+        <category label="pro" term="pro"/>
+        <category label="transfer" term="transfer"/>
+        <category label="multilingual" term="multilingual"/>
+    </entry>
     <entry>
         <title type="html"><![CDATA[MHM Rentiva 6.9.0 — Betalen bij ophalen: huuraanvragen zonder betaling op de site]]></title>
         <id>https://MaxHandMade.github.io/mhm-rentiva-docs/nl/blog/rentiva-v6.9.0-release</id>
@@ -779,106 +863,5 @@
         <category label="translations" term="translations"/>
         <category label="security" term="security"/>
         <category label="account" term="account"/>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[MHM Rentiva 6.4.1 — Eén welkomstmail voor een nieuw account, en de samenvatting van de boekingskalender en de datums op het dashboard correct weergegeven]]></title>
-        <id>https://MaxHandMade.github.io/mhm-rentiva-docs/nl/blog/rentiva-v6.4.1-release</id>
-        <link href="https://MaxHandMade.github.io/mhm-rentiva-docs/nl/blog/rentiva-v6.4.1-release"/>
-        <updated>2026-11-19T18:00:00.000Z</updated>
-        <summary type="html"><![CDATA[6.4.1 is een kleine update die herstelt wat een beheerder op drie schermen ziet en wat een nieuwe klant ontvangt. De samenvatting in de boekingskalender toont nu de ophaal- en inlevertijden, het totaal in de valuta van je winkel en datums in de notatie van je site. Aankomende activiteiten op het dashboard toont de datums in je beheertaal. Een klant van wie WooCommerce het account aanmaakt, krijgt één welkomstmail in plaats van twee. Er is niets in te stellen en er is geen databasestap nodig. Gebruik je MHM Rentiva Pro? Je hoeft niets te doen: Pro 6.5.1 werkt met 6.4.1.]]></summary>
-        <content type="html"><![CDATA[<p>6.4.1 is een kleine update die herstelt wat een beheerder op drie schermen ziet en wat een nieuwe klant ontvangt. De samenvatting in de boekingskalender toont nu de ophaal- en inlevertijden, het totaal in de valuta van je winkel en datums in de notatie van je site. <strong>Aankomende activiteiten</strong> op het dashboard toont de datums in je beheertaal. Een klant van wie WooCommerce het account aanmaakt, krijgt één welkomstmail in plaats van twee. Er is niets in te stellen en er is geen databasestap nodig. <strong>Gebruik je MHM Rentiva Pro?</strong> Je hoeft niets te doen: Pro 6.5.1 werkt met 6.4.1.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="eén-welkomstmail-voor-een-nieuw-account">Eén welkomstmail voor een nieuw account<a href="https://maxhandmade.github.io/mhm-rentiva-docs/nl/blog/rentiva-v6.4.1-release#e%C3%A9n-welkomstmail-voor-een-nieuw-account" class="hash-link" aria-label="Direct link naar Eén welkomstmail voor een nieuw account" title="Direct link naar Eén welkomstmail voor een nieuw account" translate="no">​</a></h2>
-<p>Als WooCommerce het account van een klant aanmaakte, bij het afrekenen of in Mijn account, ontving de klant twee welkomstberichten: de eigen nieuw-accountmail van WooCommerce en de mail "Welkom bij …" van MHM Rentiva. Nu wordt de welkomstmail van MHM Rentiva voor deze accounts overgeslagen, zodat de klant er één krijgt.</p>
-<p>Als je de nieuw-accountmail van WooCommerce hebt uitgeschakeld (<strong>WooCommerce &gt; Instellingen &gt; E-mails</strong>), wordt de welkomstmail van MHM Rentiva nog steeds verstuurd, zodat niemand er zonder komt te zitten. Klanten van wie het account vóór deze update is aangemaakt, worden niet gewijzigd.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="de-samenvatting-in-de-boekingskalender">De samenvatting in de boekingskalender<a href="https://maxhandmade.github.io/mhm-rentiva-docs/nl/blog/rentiva-v6.4.1-release#de-samenvatting-in-de-boekingskalender" class="hash-link" aria-label="Direct link naar De samenvatting in de boekingskalender" title="Direct link naar De samenvatting in de boekingskalender" translate="no">​</a></h2>
-<p>Klik op een geboekte dag in <strong>Boekingen &gt; Kalender</strong> om de samenvatting te openen.</p>
-<ul>
-<li class=""><strong>Ophaal- en inlevertijden</strong> verschijnen nu onder de datums. Ze werden altijd al bij de boeking opgeslagen, maar de samenvatting toonde "—".</li>
-<li class=""><strong>Het totaal</strong> bevat de valuta van je winkel en wordt opgemaakt zoals in de boekingenlijst (bijvoorbeeld $237.60 in plaats van 237.6).</li>
-<li class=""><strong>Datums en het aanmaaktijdstip</strong> volgen de datum- en tijdnotatie van je site (<strong>Instellingen &gt; Algemeen</strong>).</li>
-</ul>
-<p>Op een dag met meerdere boekingen toont de lijst in de samenvatting de datums van elke boeking met de bijbehorende tijden.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="datums-op-het-dashboard">Datums op het dashboard<a href="https://maxhandmade.github.io/mhm-rentiva-docs/nl/blog/rentiva-v6.4.1-release#datums-op-het-dashboard" class="hash-link" aria-label="Direct link naar Datums op het dashboard" title="Direct link naar Datums op het dashboard" translate="no">​</a></h2>
-<ul>
-<li class=""><strong>Aankomende activiteiten</strong> toont de datums in je beheertaal. Voorheen werd de taal van de browser gebruikt, waardoor een Engelstalig beheerscherm in een Turkse browser "20 Kas" liet zien.</li>
-<li class="">Een boeking wordt niet langer <strong>een dag te vroeg</strong> getoond als je browser zich ten westen van UTC bevindt (bijvoorbeeld in Noord- en Zuid-Amerika).</li>
-</ul>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="kleinere-oplossingen">Kleinere oplossingen<a href="https://maxhandmade.github.io/mhm-rentiva-docs/nl/blog/rentiva-v6.4.1-release#kleinere-oplossingen" class="hash-link" aria-label="Direct link naar Kleinere oplossingen" title="Direct link naar Kleinere oplossingen" translate="no">​</a></h2>
-<ul>
-<li class="">De <strong>lijst met geblokkeerde dagen</strong> in de voertuigeditor werkt weer voor een beheerder van wie de taal Portugees (AO90) is.</li>
-<li class="">Een <strong>nieuwe installatie</strong> schrijft niet langer een databasefout "Table … doesn't exist" naar het logboek.</li>
-</ul>
-<hr>
-<p><strong>Waar je het krijgt.</strong> MHM Rentiva staat op <a href="https://wordpress.org/plugins/mhm-rentiva/" target="_blank" rel="noopener noreferrer" class="">WordPress.org</a> en op GitHub als <a href="https://github.com/MaxHandMade/mhm-rentiva/releases/tag/v6.4.1" target="_blank" rel="noopener noreferrer" class=""><code>v6.4.1</code></a>. WordPress biedt het aan als een gewone update. De volledige lijst met wijzigingen staat in de <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/nl/blog/rentiva-v6.4.0-release">release notes van 6.4.0</a> en in de changelog van de plugin.</p>]]></content>
-        <author>
-            <name>MaxHandMade</name>
-            <uri>https://github.com/MaxHandMade</uri>
-        </author>
-        <category label="release" term="release"/>
-        <category label="rentiva" term="rentiva"/>
-        <category label="bookings" term="bookings"/>
-        <category label="email" term="email"/>
-        <category label="woocommerce" term="woocommerce"/>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[MHM Rentiva Pro 6.5.0 — Commissie naar de juiste aanbieder, privacyverzoeken per e-mail, een werkende aanbiedersovereenkomst en rapporten in de tijdzone van de site]]></title>
-        <id>https://MaxHandMade.github.io/mhm-rentiva-docs/nl/blog/rentiva-pro-v6.5.0-release</id>
-        <link href="https://MaxHandMade.github.io/mhm-rentiva-docs/nl/blog/rentiva-pro-v6.5.0-release"/>
-        <updated>2026-11-18T22:30:00.000Z</updated>
-        <summary type="html"><![CDATA[6.5.0 verbetert hoe er wordt omgegaan met geld van aanbieders, annuleringen en persoonsgegevens. De commissie gaat nu naar de aanbieder die eigenaar is van het geboekte voertuig; voorheen kon die naar de klant gaan die de boeking had gemaakt. Een terugbetaling draait alleen een commissie terug die daadwerkelijk is bijgeschreven. Berichten, aanbiedersgegevens en toestemmingsregistraties verschijnen nu in de privacytools van WordPress, en de knoppen "Gegevensexport aanvragen" en "Gegevenswissing aanvragen" in Mijn account starten een privacyverzoek dat per e-mail wordt bevestigd. Als je "Aanbiedersovereenkomst vereisen" inschakelt, wordt er nu altijd een overeenkomst getoond, met een starttemplate als de tekst leeg is. Rapporten en aanbiedersanalyses volgen de tijdzone van de site. Pro 6.5.0 vereist WordPress 7.0 of nieuwer en MHM Rentiva (Lite) 6.4.0 of nieuwer: werk eerst Lite bij, daarna Pro.]]></summary>
-        <content type="html"><![CDATA[<p>6.5.0 verbetert hoe er wordt omgegaan met geld van aanbieders, annuleringen en persoonsgegevens. De commissie gaat nu naar de aanbieder die eigenaar is van het geboekte voertuig; voorheen kon die naar de klant gaan die de boeking had gemaakt. Een terugbetaling draait alleen een commissie terug die daadwerkelijk is bijgeschreven. Berichten, aanbiedersgegevens en toestemmingsregistraties verschijnen nu in de privacytools van WordPress, en de knoppen "Gegevensexport aanvragen" en "Gegevenswissing aanvragen" in Mijn account starten een privacyverzoek dat per e-mail wordt bevestigd. Als je "Aanbiedersovereenkomst vereisen" inschakelt, wordt er nu altijd een overeenkomst getoond, met een starttemplate als de tekst leeg is. Rapporten en aanbiedersanalyses volgen de tijdzone van de site. <strong>Pro 6.5.0 vereist WordPress 7.0 of nieuwer en MHM Rentiva (Lite) 6.4.0 of nieuwer: werk eerst Lite bij, daarna Pro.</strong></p>
-<div class="theme-admonition theme-admonition-caution admonition_xJq3 alert alert--warning"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8.893 1.5c-.183-.31-.52-.5-.887-.5s-.703.19-.886.5L.138 13.499a.98.98 0 0 0 0 1.001c.193.31.53.501.886.501h13.964c.367 0 .704-.19.877-.5a1.03 1.03 0 0 0 .01-1.002L8.893 1.5zm.133 11.497H6.987v-2.003h2.039v2.003zm0-3.004H6.987V5.987h2.039v4.006z"></path></svg></span>Commissieregels die vóór deze update zijn geschreven, worden niet gecorrigeerd</div><div class="admonitionContent_BuS1"><p>De commissie gaat nu naar de eigenaar van het geboekte voertuig, en voor de eigen voertuigen van de site wordt geen commissieregel geschreven. Regels die vóór deze update zijn geschreven, worden niet gecorrigeerd.</p></div></div>
-<div class="theme-admonition theme-admonition-caution admonition_xJq3 alert alert--warning"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8.893 1.5c-.183-.31-.52-.5-.887-.5s-.703.19-.886.5L.138 13.499a.98.98 0 0 0 0 1.001c.193.31.53.501.886.501h13.964c.367 0 .704-.19.877-.5a1.03 1.03 0 0 0 .01-1.002L8.893 1.5zm.133 11.497H6.987v-2.003h2.039v2.003zm0-3.004H6.987V5.987h2.039v4.006z"></path></svg></span>De privacyknoppen in Mijn account werken niet meer direct</div><div class="admonitionContent_BuS1"><p>"Gegevensexport aanvragen" en "Gegevenswissing aanvragen" openen nu een WordPress-privacyverzoek dat de klant per e-mail bevestigt. Via de knop wordt niets gedownload of verwijderd.</p></div></div>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="commissie-gaat-naar-de-juiste-aanbieder">Commissie gaat naar de juiste aanbieder<a href="https://maxhandmade.github.io/mhm-rentiva-docs/nl/blog/rentiva-pro-v6.5.0-release#commissie-gaat-naar-de-juiste-aanbieder" class="hash-link" aria-label="Direct link naar Commissie gaat naar de juiste aanbieder" title="Direct link naar Commissie gaat naar de juiste aanbieder" translate="no">​</a></h2>
-<ul>
-<li class=""><strong>Commissie wordt bijgeschreven bij de aanbieder die eigenaar is van het voertuig.</strong> Die werd bijgeschreven bij de klant die de boeking had gemaakt (of bij niemand), en een terugbetaling op een eigen voertuig van de site werd afgeschreven bij de klant. Nu wordt een terugbetaling afgeschreven bij de aanbieder van wie de bijschrijving wordt teruggedraaid, en tellen de inkomsten en "boekingen, laatste 30 dagen" in het aanbiederspaneel de juiste boekingen.</li>
-<li class=""><strong>Een terugbetaling maakt alleen een regel aan tegenover een bestaande bijschrijving.</strong> Een terugbetaling die binnenkwam voordat de bestelling was betaald (bijvoorbeeld een bankoverschrijving die werd terugbetaald terwijl die nog in behandeling was), liet de aanbieder achter met een afschrijving voor geld dat nooit was bijgeschreven. Een wachtende terugbetaling wordt nu geschreven wanneer de betaling is voltooid, tegen het commissiepercentage van die bijschrijving.</li>
-<li class=""><strong>Annuleringsblokkades gelden alleen voor voertuigen van aanbieders.</strong> Als een beheerder een boeking op een eigen voertuig annuleerde via het bewerkscherm van de boeking, werden de datums van dat voertuig 30 dagen geblokkeerd. De blokkade geldt nu alleen voor voertuigen die door een aanbieder zijn aangeboden.</li>
-<li class=""><strong>De vertrouwensscore telt de juiste annuleringen.</strong> Die telde elke annulering met het gebruikers-ID van de aanbieder, ook een annulering door een beheerder die later aanbieder werd of door een aanbieder die zijn eigen huur annuleerde via Mijn account, en telde op basis van de aanmaakdatum van de boeking, waardoor een boeking die zeven maanden geleden was gemaakt en gisteren werd geannuleerd, werd gemist. Nu worden alleen annuleringen geteld die als aanbieder zijn gedaan, op basis van de annuleringsdatum, in de tijdzone van de site. De datums worden niet meer geblokkeerd wanneer een aanbieder zijn eigen huur annuleert via Mijn account.</li>
-<li class=""><strong>Verborgen instellingen:</strong> "Herblokkeringsperiode geannuleerde boeking (dagen)" en "Afgetrokken punten per annulering" zijn verborgen in de instellingen van de aanbiedersmarktplaats, omdat er nog geen scherm is waarmee een aanbieder de boeking van een klant kan annuleren. Opgeslagen waarden blijven behouden en zijn nog steeds van toepassing.</li>
-<li class=""><strong>Strafdagen:</strong> strafdagen voor annuleringen door aanbieders tellen nu als geboekt bij het zoeken naar voertuigen en worden na 30 dagen automatisch opgeheven (de annuleringsdag plus 29). "Op alles toepassen" en "Van alles verwijderen" kopiëren of wissen geen strafdagen meer. Datums die je handmatig hebt geblokkeerd, blijven behouden.</li>
-</ul>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="privacytools">Privacytools<a href="https://maxhandmade.github.io/mhm-rentiva-docs/nl/blog/rentiva-pro-v6.5.0-release#privacytools" class="hash-link" aria-label="Direct link naar Privacytools" title="Direct link naar Privacytools" translate="no">​</a></h2>
-<ul>
-<li class=""><strong>Drie Pro-items in de privacytools van WordPress.</strong> Gereedschap &gt; Persoonlijke gegevens exporteren en Persoonlijke gegevens wissen bevatten nu Berichten (de gesprekken van de klant), Aanbiedersgegevens (aanmeldingen, profiel, uitbetalingen, meldingen en vertrouwensscore, ook van afgewezen aanmelders) en Toestemmingsregistraties. Ze werken ook als de licentie is verlopen. Bankrekeningen worden alleen met hun laatste vier cijfers geëxporteerd. Aanbiedersgegevens blijven bij het wissen behouden (wettelijke bewaarplicht) en het resultaat vermeldt dat. De voorgestelde tekst voor de privacyverklaring krijgt een Pro-sectie.</li>
-<li class=""><strong>De aanbiedersexport is volledig.</strong> Die doorloopt nu elke aanmelding, uitbetaling en melding; voorheen stopte die bij 20 aanmeldingen en 500 uitbetalingen of meldingen en meldde die altijd dat hij klaar was, en afgewezen uitbetalingen werden weggelaten.</li>
-<li class=""><strong>Verzoeken via Mijn account worden per e-mail bevestigd</strong> (zie het kader hierboven). De bevestigingsmail wordt binnen 10 minuten niet opnieuw verstuurd voor hetzelfde account en dezelfde actie, en de oude export die ook sessietokens en het versleutelde IBAN bevatte, is verdwenen.</li>
-<li class=""><strong>Eén toestemmingsantwoord.</strong> De privacytoestemmingskaart in Mijn account en de controle bij de boeking lazen verschillende antwoorden, waardoor een klant die de kaart had geaccepteerd toch kon worden behandeld alsof hij geen toestemming had gegeven. Beide lezen nu één antwoord.</li>
-<li class=""><strong>Turks:</strong> de toestemmingsmelding noemt KVKK (Wet nr. 6698) in plaats van de AVG.</li>
-</ul>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="een-aanbiedersovereenkomst-die-altijd-wordt-getoond">Een aanbiedersovereenkomst die altijd wordt getoond<a href="https://maxhandmade.github.io/mhm-rentiva-docs/nl/blog/rentiva-pro-v6.5.0-release#een-aanbiedersovereenkomst-die-altijd-wordt-getoond" class="hash-link" aria-label="Direct link naar Een aanbiedersovereenkomst die altijd wordt getoond" title="Direct link naar Een aanbiedersovereenkomst die altijd wordt getoond" translate="no">​</a></h2>
-<p>Met "Aanbiedersovereenkomst vereisen" ingeschakeld en een lege tekst zagen aanmelders geen overeenkomst en zag de beheerder geen waarschuwing. Een lege tekst toont nu een ingebouwde, vertaalbare template over aanbiedingen, boekingen, commissie en uitbetalingen, annuleringen, schade en verzekering, persoonsgegevens, schorsing en beëindiging, en wijzigingen. Het is een startpunt om te controleren, geen juridisch advies. De overeenkomst toont ook eenvoudige opmaak (# koppen, <strong>vet</strong>, - lijsten, --- lijnen) in plaats van ruwe symbolen.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="rapporten-in-de-tijdzone-van-de-site">Rapporten in de tijdzone van de site<a href="https://maxhandmade.github.io/mhm-rentiva-docs/nl/blog/rentiva-pro-v6.5.0-release#rapporten-in-de-tijdzone-van-de-site" class="hash-link" aria-label="Direct link naar Rapporten in de tijdzone van de site" title="Direct link naar Rapporten in de tijdzone van de site" translate="no">​</a></h2>
-<p>Boekingsdatums in de rapporten Klanten en Boekingen en de CSV-export, de geboekte dagen in het voertuigrapport, de standaardperiodes van rapporten, de vervaldatum van de annuleringsblokkade en de dagindeling van de aanbiedersanalyses volgen nu de tijdzone van de site, zodat een boeking rond middernacht niet meer op de verkeerde dag terechtkomt.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="oplossingen-en-opschoning">Oplossingen en opschoning<a href="https://maxhandmade.github.io/mhm-rentiva-docs/nl/blog/rentiva-pro-v6.5.0-release#oplossingen-en-opschoning" class="hash-link" aria-label="Direct link naar Oplossingen en opschoning" title="Direct link naar Oplossingen en opschoning" translate="no">​</a></h2>
-<ul>
-<li class=""><strong>Backslashes blijven behouden.</strong> Een backslash die werd getypt in het voertuigformulier voor aanbieders (titel, beschrijving, merk, model, kleur, kilometerstand, kenteken, plaats), in velden van de aanbiedersaanmelding en de afwijzingsnotitie, in de externe referentie van een uitbetaling ("BANK\6" werd opgeslagen als "BANK6"), in regels van transfer-extra diensten en in de scoregeschiedenis van aanbieders, ging bij het opslaan verloren.</li>
-<li class=""><strong>De aanbiederstabel:</strong> als je op pagina 2 een filter wijzigde, werd pagina 2 met het nieuwe filter verstuurd en daarna pagina 1, en een traag antwoord kon een nieuwer antwoord overschrijven. Pagina en filters veranderen nu samen in één verzoek, de tabel en paginering blijven zichtbaar tijdens het laden, en "Aan het laden…" wordt alleen vóór het eerste antwoord getoond.</li>
-<li class=""><strong>Scherm Voertuig bewerken.</strong> Dit toont de Pro-boxen in de volgorde van het nieuwe ontwerp, na de zijboxen van Lite (tenzij je de boxen zelf hebt geordend), elk met een label "Pro". De box Levenscyclus toont de status als een gekleurd label met een waarschuwing bij 10 of minder resterende dagen, en de kleuren zijn leesbaar op wit. De boxen Documenten en Transfer gebruiken dezelfde stijlen, en "alleen verhuur" verbergt de transfervelden direct in plaats van met een schuifanimatie.</li>
-<li class=""><strong>De kaart van een voertuig dat alleen voor transfers is</strong> heeft geen vergelijkknop meer, zodat de vergelijking alleen voertuigen bevat die gehuurd kunnen worden.</li>
-<li class=""><strong>Werkt met Lite 6.4.0.</strong> Pro werkt met het vernieuwde boekingsformulier, Mijn account, de vergelijking, de kalender, het contactformulier en de beoordelingen in Lite 6.4.0. Het venster voor transfer-extra diensten toont het valutasymbool van de site afzonderlijk, en de pagina met aanbiedersboekingen laadt zijn eigen stijlen. Het wijzigen van locaties of het uitvoeren van een transferimport ververst de gecachete locatielijst.</li>
-<li class=""><strong>Licentieherinnering.</strong> In de laatste 14 dagen noemt deze de vervaldatum, linkt naar de licentiepagina en biedt "Herinner me over 3 dagen" aan; de herinnering verschijnt op de MHM Rentiva-schermen, Plugins en het WordPress-dashboard in plaats van op elke beheerpagina.</li>
-<li class=""><strong>Turks:</strong> "Details" is overal "Ayrıntı", net als in Lite, en de kop van het filterpaneel in de aanbiedersgids luidt "Filtre" en de toepassingsknop in het aanbiedersgrootboek "Filtrele".</li>
-</ul>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="wat-je-na-het-bijwerken-moet-controleren">Wat je na het bijwerken moet controleren<a href="https://maxhandmade.github.io/mhm-rentiva-docs/nl/blog/rentiva-pro-v6.5.0-release#wat-je-na-het-bijwerken-moet-controleren" class="hash-link" aria-label="Direct link naar Wat je na het bijwerken moet controleren" title="Direct link naar Wat je na het bijwerken moet controleren" translate="no">​</a></h2>
-<ul>
-<li class=""><strong>Volgorde van bijwerken:</strong> eerst MHM Rentiva (Lite) 6.4.0, daarna Pro 6.5.0. Beide vereisen WordPress 7.0 of nieuwer (dit was 6.7).</li>
-<li class=""><strong>Commissie:</strong> regels die vóór deze update zijn geschreven, worden niet gecorrigeerd; bekijk eerdere inkomsten van aanbieders met dat in gedachten.</li>
-<li class=""><strong>Aanbiedersovereenkomst:</strong> als "Aanbiedersovereenkomst vereisen" is ingeschakeld, lees dan de tekst die aanmelders nu zien, vooral als die van jou leeg was.</li>
-<li class=""><strong>Privacyverzoeken:</strong> laat je klanten weten dat de knoppen in Mijn account nu een bevestigingsmail versturen.</li>
-<li class=""><strong>Instellingen van de aanbiedersmarktplaats:</strong> de twee annuleringsinstellingen zijn verborgen, maar hun opgeslagen waarden zijn nog steeds van toepassing.</li>
-</ul>
-<hr>
-<p><strong>Waar je het kunt krijgen.</strong> Pro 6.5.0 is beschikbaar op dezelfde plek als voorheen, voor licentiehouders op wpalemi.com. Werk eerst <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/nl/blog/rentiva-v6.4.0-release">MHM Rentiva bij naar 6.4.0</a>. De volledige changelog wordt in beide talen met de plugin meegeleverd.</p>]]></content>
-        <author>
-            <name>MaxHandMade</name>
-            <uri>https://github.com/MaxHandMade</uri>
-        </author>
-        <category label="release" term="release"/>
-        <category label="rentiva" term="rentiva"/>
-        <category label="pro" term="pro"/>
-        <category label="vendor" term="vendor"/>
-        <category label="privacy" term="privacy"/>
-        <category label="security" term="security"/>
     </entry>
 </feed>

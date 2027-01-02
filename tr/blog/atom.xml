@@ -2,11 +2,95 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://MaxHandMade.github.io/mhm-rentiva-docs/tr/blog</id>
     <title>MHM Rentiva Documentation Blog</title>
-    <updated>2026-12-29T12:30:00.000Z</updated>
+    <updated>2027-01-02T16:30:00.000Z</updated>
     <generator>https://github.com/jpmonette/feed</generator>
     <link rel="alternate" href="https://MaxHandMade.github.io/mhm-rentiva-docs/tr/blog"/>
     <subtitle>MHM Rentiva Documentation Blog</subtitle>
     <icon>https://MaxHandMade.github.io/mhm-rentiva-docs/tr/img/favicon.png</icon>
+    <entry>
+        <title type="html"><![CDATA[MHM Rentiva 6.10.0 — Çok dilli siteler, tek sayfada rezervasyon ve dokuz dil]]></title>
+        <id>https://MaxHandMade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.10.0-release</id>
+        <link href="https://MaxHandMade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.10.0-release"/>
+        <updated>2027-01-02T16:30:00.000Z</updated>
+        <summary type="html"><![CDATA[6.10.0, birden çok dil konuşan siteler ve daha az adımda rezervasyon yapmak isteyen ziyaretçiler içindir. Dil eklentisi kullanan sitede her bağlantı artık ziyaretçinin dilindeki sayfaya gider. Tarihler, ek hizmetler ve ödeme tek bir ödeme sayfasında durabilir. İptal edilen rezervasyon, ortak siparişte yalnız kendi payını iade eder. 6.7.x veya daha yeni bir sürümden güncellerken veritabanı adımı çalışmaz. MHM Rentiva Pro kullanıyor musunuz? Önce Pro'yu 6.10.0'a, sonra MHM Rentiva'yı güncelleyin.]]></summary>
+        <content type="html"><![CDATA[<p>6.10.0, birden çok dil konuşan siteler ve daha az adımda rezervasyon yapmak isteyen ziyaretçiler içindir. Dil eklentisi kullanan sitede her bağlantı artık ziyaretçinin dilindeki sayfaya gider. Tarihler, ek hizmetler ve ödeme tek bir ödeme sayfasında durabilir. İptal edilen rezervasyon, ortak siparişte yalnız kendi payını iade eder. 6.7.x veya daha yeni bir sürümden güncellerken <strong>veritabanı adımı çalışmaz</strong>. <strong>MHM Rentiva Pro kullanıyor musunuz?</strong> Önce Pro'yu <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-pro-v6.10.0-release">6.10.0</a>'a, sonra MHM Rentiva'yı güncelleyin.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="birden-çok-dilde-siteler">Birden çok dilde siteler<a href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.10.0-release#birden-%C3%A7ok-dilde-siteler" class="hash-link" aria-label="Birden çok dilde siteler doğrudan bağlantı" title="Birden çok dilde siteler doğrudan bağlantı" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Her ziyaretçiye doğru sayfa:</strong> bağlantılar, araç adresleri, dil menüsü ve hreflang ziyaretçinin dilindeki sayfaya gider. Önceden Alman bir ziyaretçi Lehçe rezervasyon sayfasına düşebiliyordu. Polylang ile denendi. Dil eklentisi yoksa hiçbir şey değişmez.</li>
+<li class=""><strong>Lehçe ve Rusça rezervasyon:</strong> bu sitelerde rezervasyon formunun tarih alanları kilitli kalıyor, kimse rezervasyon yapamıyordu. Artık çalışıyor.</li>
+<li class=""><strong>Araç başına tek takvim:</strong> dil eklentiniz her aracın çevrilmiş bir kopyasını tutuyorsa MHM Rentiva sizi uyarır. Her kopyanın kendi takvimi olduğu için aynı araç iki kez kiralanabilirdi.</li>
+<li class=""><strong>Felemenkçe, Lehçe ve Rusça</strong> çevirilere katıldı. Eklenti artık İngilizcenin yanında dokuz dille geliyor.</li>
+</ul>
+<p>Böyle bir sitenin nasıl kurulacağı <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/docs/faq/common-issues#multilingual-site">Yaygın Sorunlar</a> sayfasında.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="tek-sayfada-rezervasyon">Tek sayfada rezervasyon<a href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.10.0-release#tek-sayfada-rezervasyon" class="hash-link" aria-label="Tek sayfada rezervasyon doğrudan bağlantı" title="Tek sayfada rezervasyon doğrudan bağlantı" translate="no">​</a></h2>
+<p><strong>Ayarlar &gt; Ödeme sekmesi</strong> altında <strong>Tek sayfada rezervasyon</strong>'u açın; tarihi seçilmiş bir araçta <strong>Rezervasyon yap</strong> doğrudan ödeme sayfasına götürür. Müşteri tarihleri ve ek hizmetleri seçer, kiralama sözleşmesini kabul eder ve o sayfada öder. İlk kurulumda açıktır, <strong>eklentiyi zaten kullanan sitede kapalıdır</strong>. Bkz. <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/docs/core-configuration/payments#one-page-booking">Tek Sayfada Rezervasyon</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="ödeme-ve-iade">Ödeme ve iade<a href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.10.0-release#%C3%B6deme-ve-iade" class="hash-link" aria-label="Ödeme ve iade doğrudan bağlantı" title="Ödeme ve iade doğrudan bağlantı" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Ortak siparişler:</strong> siparişini başka rezervasyon ya da ürünlerle paylaşan bir rezervasyon iptal edilince kendi payı, siparişin ödeme yöntemiyle iade edilir. Pay kesin olarak hesaplanamazsa karar yine bir insanındır.</li>
+<li class=""><strong>Aynı iade iki kez gitmez:</strong> ödeme yöntemi iadeyi göndermiş ama WooCommerce kaydını tutamamışsa, eksik iade siparişe elle yazılana kadar MHM Rentiva o siparişte yeni iade başlatmaz.</li>
+<li class=""><strong>Havaleye daha çok süre:</strong> ilk kurulum havaleye 24 saat verir ve süre en geç alış saatinde biter. Çalışan site kendi süresini korur; yönetim ekranı bir kez sorar.</li>
+<li class=""><strong>Banka hesaplarınız</strong>, açıklama numarası ve gönderilecek tutarla birlikte onay e-postasında ve Hesabım'da görünür.</li>
+<li class=""><strong>Geç ödemede çifte rezervasyon yok:</strong> ödeme süresi geçmiş bir rezervasyonu onaylamak önce tarihleri kontrol eder.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="arama-ve-araç-sayfaları">Arama ve araç sayfaları<a href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.10.0-release#arama-ve-ara%C3%A7-sayfalar%C4%B1" class="hash-link" aria-label="Arama ve araç sayfaları doğrudan bağlantı" title="Arama ve araç sayfaları doğrudan bağlantı" translate="no">​</a></h2>
+<ul>
+<li class="">Tarihli arama, günlük fiyata göre değil kartlarda yazan toplam fiyata göre süzülür ve sıralanır.</li>
+<li class="">Her araç sayfası arama motorlarına kendi adresini bildirir. Önceden hepsi ortak tek bir sayfayı gösteriyordu. Yoast SEO ve Rank Math ile de çalışır.</li>
+<li class="">Parola konmuş bir aracın adı artık listelerde, aramada, akışlarda ve site haritasında geçmez.</li>
+<li class="">Tarayıcının geri düğmesinden sonra rezervasyon formu yeniden çalışır ve seçilen ek hizmetler sayfa yenilenince kaybolmaz.</li>
+<li class="">Form alanlarının kenarı açıkça görünür, araç sayfaları telefonda daha küçük fotoğraf yükler.</li>
+</ul>
+<hr>
+<p><strong>Nereden alınır?</strong> MHM Rentiva <a href="https://wordpress.org/plugins/mhm-rentiva/" target="_blank" rel="noopener noreferrer" class="">WordPress.org</a>'da ve GitHub'da <a href="https://github.com/MaxHandMade/mhm-rentiva/releases/tag/v6.10.0" target="_blank" rel="noopener noreferrer" class=""><code>v6.10.0</code></a> olarak yayındadır. WordPress bunu olağan bir güncelleme olarak sunar. Önceki güncelleme <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.9.0-release">6.9.0 sürüm notlarındadır</a>; değişikliklerin tam listesi eklentinin değişiklik günlüğündedir.</p>]]></content>
+        <author>
+            <name>MaxHandMade</name>
+            <uri>https://github.com/MaxHandMade</uri>
+        </author>
+        <category label="release" term="release"/>
+        <category label="rentiva" term="rentiva"/>
+        <category label="bookings" term="bookings"/>
+        <category label="multilingual" term="multilingual"/>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[MHM Rentiva Pro 6.10.0 — Araçta ödenen transferler ve her dilde bayi sayfaları]]></title>
+        <id>https://MaxHandMade.github.io/mhm-rentiva-docs/tr/blog/rentiva-pro-v6.10.0-release</id>
+        <link href="https://MaxHandMade.github.io/mhm-rentiva-docs/tr/blog/rentiva-pro-v6.10.0-release"/>
+        <updated>2027-01-02T16:00:00.000Z</updated>
+        <summary type="html"><![CDATA[6.10.0 ile transfer araçta ödenebilir ve yolcunun nereden alınacağı sorulur. Bayi sayfaları çok dilli sitenin her dilinde açılır. Önce Pro'yu, sonra MHM Rentiva 6.10.0'ı güncelleyin. Pro 6.10.0, MHM Rentiva 6.7.0 veya üstünü ister; dil bölümü, araçta ödeme ve ortak sipariş iadesi için MHM Rentiva 6.10.0 gerekir. İki veritabanı adımı kendiliğinden çalışır, verileriniz korunur. Lisanslı siteler Eklentiler ekranında MHM Rentiva Pro'nun altında 6.10.0'ın hazır olduğunu görür; ZIP'i wpalemi.com hesabınızdan indirip yükleyin.]]></summary>
+        <content type="html"><![CDATA[<p>6.10.0 ile transfer araçta ödenebilir ve yolcunun nereden alınacağı sorulur. Bayi sayfaları çok dilli sitenin her dilinde açılır. <strong>Önce Pro'yu, sonra <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.10.0-release">MHM Rentiva 6.10.0</a>'ı güncelleyin.</strong> Pro 6.10.0, MHM Rentiva 6.7.0 veya üstünü ister; dil bölümü, araçta ödeme ve ortak sipariş iadesi için MHM Rentiva 6.10.0 gerekir. İki veritabanı adımı kendiliğinden çalışır, verileriniz korunur. Lisanslı siteler Eklentiler ekranında MHM Rentiva Pro'nun altında 6.10.0'ın hazır olduğunu görür; ZIP'i wpalemi.com hesabınızdan indirip yükleyin.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="transferler">Transferler<a href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-pro-v6.10.0-release#transferler" class="hash-link" aria-label="Transferler doğrudan bağlantı" title="Transferler doğrudan bağlantı" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Araçta ödeme:</strong> kendi araçlarınızla yapılan transferler için yeni ödeme türü. Ziyaretçi talep gönderir, siz onaylarsınız, yolcu araçta öder. Siz seçene kadar kapalıdır; bayi araçları eskisi gibi ödenir.</li>
+<li class=""><strong>Yolcunun adresi:</strong> transfer, havaalanı olmayan her uç için adres sorar. Adresi rezervasyon ekranında ve transfer listesinde görürsünüz.</li>
+<li class=""><strong>Adres önerileri:</strong> kendi Geoapify anahtarınızla, yolcu yazarken adres önerilir. Anahtar ziyaretçinin tarayıcısına, ziyaretçinin IP adresi de Geoapify'a hiç gitmez.</li>
+<li class=""><strong>Gerçekten alınabilecekleri gösteren arama:</strong> geçmiş saatler ve bakımdaki araçlar çıkmaz, yalnız aralarında güzergâh olan yerler sunulur. Çok araçlı bir sitede yanıt saniyeden kısa sürede gelir.</li>
+<li class=""><strong>Anlaşılır bagaj bilgisi:</strong> kartlar kaç büyük ve kaç küçük bavul sığdığını yazar. Yolcu sayısı, bagaj ve uçuş numarası sepette, siparişte ve e-postalarında görünür.</li>
+</ul>
+<p>Bkz. <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/docs/core-configuration/transfer-settings">Transfer Ayarları</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="bayiler-ve-diller">Bayiler ve diller<a href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-pro-v6.10.0-release#bayiler-ve-diller" class="hash-link" aria-label="Bayiler ve diller doğrudan bağlantı" title="Bayiler ve diller doğrudan bağlantı" translate="no">​</a></h2>
+<ul>
+<li class="">Bayi dizininin ve bayi sayfalarının her dilde bir adresi vardır; dil menüsü aynı bayiye götürür.</li>
+<li class="">Dil eklentisinin menüsü içindeyken Pro kapalı görünüyordu, çünkü lisans adresteki dili başka bir site sanıyordu. Düzeltildi; bugün lisanslı siteler lisansını korur.</li>
+<li class="">Pro artık İngilizcenin yanında dokuz dille geliyor: Felemenkçe, Lehçe ve Rusça yeni.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="rezervasyonlar">Rezervasyonlar<a href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-pro-v6.10.0-release#rezervasyonlar" class="hash-link" aria-label="Rezervasyonlar doğrudan bağlantı" title="Rezervasyonlar doğrudan bağlantı" translate="no">​</a></h2>
+<ul>
+<li class="">Aynı anda kaydedilen araç değişikliği, uçuş gecikmesi ya da satış artık bir araca iki rezervasyon yazamaz.</li>
+<li class="">İptal edilen rezervasyon siparişini başka bir bayinin rezervasyonuyla paylaşıyorsa payı kendiliğinden iade edilmez; kararı siz verirsiniz.</li>
+<li class="">Konum, ziyaretçi için adres, telefon, çalışma saatleri ve harita konumu taşıyabilir. Bkz. <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/docs/features-usage/locations">Konumlar</a>.</li>
+</ul>
+<hr>
+<p><strong>Nereden alınır?</strong> MHM Rentiva Pro'yu <a href="https://wpalemi.com/" target="_blank" rel="noopener noreferrer" class="">wpalemi.com</a> hesabınızdan indirebilirsiniz. Önceki güncelleme <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-pro-v6.9.1-release">Pro 6.9.1 sürüm notlarındadır</a>.</p>]]></content>
+        <author>
+            <name>MaxHandMade</name>
+            <uri>https://github.com/MaxHandMade</uri>
+        </author>
+        <category label="release" term="release"/>
+        <category label="rentiva" term="rentiva"/>
+        <category label="pro" term="pro"/>
+        <category label="transfer" term="transfer"/>
+        <category label="multilingual" term="multilingual"/>
+    </entry>
     <entry>
         <title type="html"><![CDATA[MHM Rentiva 6.9.0 — Teslimde ödeme: sitede ödeme almadan rezervasyon talebi]]></title>
         <id>https://MaxHandMade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.9.0-release</id>
@@ -779,106 +863,5 @@
         <category label="translations" term="translations"/>
         <category label="security" term="security"/>
         <category label="account" term="account"/>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[MHM Rentiva 6.4.1 — Yeni hesaba tek karşılama e-postası; rezervasyon takvimi özeti ve pano tarihleri doğru biçimde]]></title>
-        <id>https://MaxHandMade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.4.1-release</id>
-        <link href="https://MaxHandMade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.4.1-release"/>
-        <updated>2026-11-19T18:00:00.000Z</updated>
-        <summary type="html"><![CDATA[6.4.1, yöneticinin üç ekranda okuduklarını ve yeni müşterinin aldığı e-postayı düzelten küçük bir güncelleme. Rezervasyon takvimi özeti artık alış ve dönüş saatlerini, toplamı mağazanızın para birimiyle ve tarihleri sitenizin biçiminde gösteriyor. Panodaki Yaklaşan işlemler kutusu tarihleri yönetici dilinizde yazıyor. Hesabını WooCommerce'in açtığı müşteri iki değil tek karşılama e-postası alıyor. Ayarlanacak bir şey yok, veritabanı adımı yok. MHM Rentiva Pro kullanıyor musunuz? Yapmanız gereken bir şey yok: Pro 6.5.1, 6.4.1 ile çalışıyor.]]></summary>
-        <content type="html"><![CDATA[<p>6.4.1, yöneticinin üç ekranda okuduklarını ve yeni müşterinin aldığı e-postayı düzelten küçük bir güncelleme. Rezervasyon takvimi özeti artık alış ve dönüş saatlerini, toplamı mağazanızın para birimiyle ve tarihleri sitenizin biçiminde gösteriyor. Panodaki Yaklaşan işlemler kutusu tarihleri yönetici dilinizde yazıyor. Hesabını WooCommerce'in açtığı müşteri iki değil tek karşılama e-postası alıyor. Ayarlanacak bir şey yok, veritabanı adımı yok. <strong>MHM Rentiva Pro kullanıyor musunuz?</strong> Yapmanız gereken bir şey yok: Pro 6.5.1, 6.4.1 ile çalışıyor.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="yeni-hesaba-tek-karşılama-e-postası">Yeni hesaba tek karşılama e-postası<a href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.4.1-release#yeni-hesaba-tek-kar%C5%9F%C4%B1lama-e-postas%C4%B1" class="hash-link" aria-label="Yeni hesaba tek karşılama e-postası doğrudan bağlantı" title="Yeni hesaba tek karşılama e-postası doğrudan bağlantı" translate="no">​</a></h2>
-<p>Müşterinin hesabını WooCommerce açtığında (ödeme sırasında ya da Hesabım'da) müşteri iki karşılama alıyordu: WooCommerce'in kendi yeni hesap e-postası ve MHM Rentiva'nın "… sitesine hoş geldiniz" e-postası. Artık bu hesaplarda MHM Rentiva'nın karşılaması atlanıyor; müşteri tek e-posta alıyor.</p>
-<p>WooCommerce'in yeni hesap e-postasını kapattıysanız (<strong>WooCommerce &gt; Ayarlar &gt; E-postalar</strong>) MHM Rentiva'nın karşılaması yine gönderilir; kimse karşılamasız kalmaz. Bu güncellemeden önce açılmış hesaplar değişmez.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="rezervasyon-takvimi-özeti">Rezervasyon takvimi özeti<a href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.4.1-release#rezervasyon-takvimi-%C3%B6zeti" class="hash-link" aria-label="Rezervasyon takvimi özeti doğrudan bağlantı" title="Rezervasyon takvimi özeti doğrudan bağlantı" translate="no">​</a></h2>
-<p>Özeti açmak için <strong>Rezervasyonlar &gt; Takvim</strong>'de dolu bir güne tıklayın.</p>
-<ul>
-<li class=""><strong>Alış ve dönüş saatleri</strong> artık tarihlerin altında görünüyor. Saatler rezervasyonla birlikte hep kayıtlıydı, ama özet "—" gösteriyordu.</li>
-<li class=""><strong>Toplam</strong> mağazanızın para birimini taşıyor ve rezervasyon listesindeki gibi biçimleniyor (örneğin 237.6 yerine $237.60).</li>
-<li class=""><strong>Tarihler ve oluşturma zamanı</strong> sitenizin tarih ve saat biçimini izliyor (<strong>Ayarlar &gt; Genel</strong>).</li>
-</ul>
-<p>Birkaç rezervasyonun olduğu bir günde özetteki liste her rezervasyonun tarihlerini saatleriyle birlikte gösteriyor.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="panodaki-tarihler">Panodaki tarihler<a href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.4.1-release#panodaki-tarihler" class="hash-link" aria-label="Panodaki tarihler doğrudan bağlantı" title="Panodaki tarihler doğrudan bağlantı" translate="no">​</a></h2>
-<ul>
-<li class=""><strong>Yaklaşan işlemler</strong> tarihleri yönetici dilinizde yazıyor. Önceden tarayıcının dilini kullanıyordu; Türkçe bir tarayıcıda İngilizce yönetici ekranı "20 Kas" gösteriyordu.</li>
-<li class="">Tarayıcınız UTC'nin batısındaysa (örneğin Amerika kıtasında) bir rezervasyon artık <strong>bir gün önce</strong> görünmüyor.</li>
-</ul>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="küçük-düzeltmeler">Küçük düzeltmeler<a href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.4.1-release#k%C3%BC%C3%A7%C3%BCk-d%C3%BCzeltmeler" class="hash-link" aria-label="Küçük düzeltmeler doğrudan bağlantı" title="Küçük düzeltmeler doğrudan bağlantı" translate="no">​</a></h2>
-<ul>
-<li class="">Araç düzenleme ekranındaki <strong>kapalı günler listesi</strong>, dili Portekizce (AO90) olan yöneticide artık çalışmayı durdurmuyor.</li>
-<li class=""><strong>Yeni kurulum</strong> günlüğe artık "Table … doesn't exist" veritabanı hatası yazmıyor.</li>
-</ul>
-<hr>
-<p><strong>Nereden alınır.</strong> MHM Rentiva <a href="https://wordpress.org/plugins/mhm-rentiva/" target="_blank" rel="noopener noreferrer" class="">WordPress.org</a>'da ve GitHub'da <a href="https://github.com/MaxHandMade/mhm-rentiva/releases/tag/v6.4.1" target="_blank" rel="noopener noreferrer" class=""><code>v6.4.1</code></a> olarak yayında. WordPress onu sıradan bir güncelleme olarak sunar. Değişikliklerin tamamı <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.4.0-release">6.4.0 sürüm notlarında</a> ve eklentinin değişiklik günlüğünde.</p>]]></content>
-        <author>
-            <name>MaxHandMade</name>
-            <uri>https://github.com/MaxHandMade</uri>
-        </author>
-        <category label="release" term="release"/>
-        <category label="rentiva" term="rentiva"/>
-        <category label="bookings" term="bookings"/>
-        <category label="email" term="email"/>
-        <category label="woocommerce" term="woocommerce"/>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[MHM Rentiva Pro 6.5.0 — Komisyon doğru bayiye yazılıyor, gizlilik talepleri e-postayla, çalışan bayi sözleşmesi ve site saat dilimine göre raporlar]]></title>
-        <id>https://MaxHandMade.github.io/mhm-rentiva-docs/tr/blog/rentiva-pro-v6.5.0-release</id>
-        <link href="https://MaxHandMade.github.io/mhm-rentiva-docs/tr/blog/rentiva-pro-v6.5.0-release"/>
-        <updated>2026-11-18T22:30:00.000Z</updated>
-        <summary type="html"><![CDATA[6.5.0 bayi parasının, iptallerin ve kişisel verilerin ele alınışını düzeltiyor. Komisyon artık rezervasyon yapılan aracın sahibi olan bayiye yazılıyor; önceden rezervasyonu yapan müşteriye yazılabiliyordu. İade yalnızca gerçekten yazılmış bir komisyonu geri alıyor. İletiler, bayi verileri ve onay kayıtları WordPress gizlilik araçlarında görünüyor; Hesabım'daki "Veri Dışa Aktarma Talebi" ve "Veri Silme Talebi" düğmeleri e-postayla onaylanan bir gizlilik talebi başlatıyor. "Bayi sözleşmesini zorunlu kıl" açıldığında artık her zaman bir sözleşme gösteriliyor; metin boşsa hazır bir şablon çıkıyor. Raporlar ve bayi analizleri site saat dilimini izliyor. Pro 6.5.0, WordPress 7.0 ve üstünü ile MHM Rentiva (Lite) 6.4.0 ve üstünü gerektiriyor: önce Lite'ı, sonra Pro'yu güncelleyin.]]></summary>
-        <content type="html"><![CDATA[<p>6.5.0 bayi parasının, iptallerin ve kişisel verilerin ele alınışını düzeltiyor. Komisyon artık rezervasyon yapılan aracın sahibi olan bayiye yazılıyor; önceden rezervasyonu yapan müşteriye yazılabiliyordu. İade yalnızca gerçekten yazılmış bir komisyonu geri alıyor. İletiler, bayi verileri ve onay kayıtları WordPress gizlilik araçlarında görünüyor; Hesabım'daki "Veri Dışa Aktarma Talebi" ve "Veri Silme Talebi" düğmeleri e-postayla onaylanan bir gizlilik talebi başlatıyor. "Bayi sözleşmesini zorunlu kıl" açıldığında artık her zaman bir sözleşme gösteriliyor; metin boşsa hazır bir şablon çıkıyor. Raporlar ve bayi analizleri site saat dilimini izliyor. <strong>Pro 6.5.0, WordPress 7.0 ve üstünü ile MHM Rentiva (Lite) 6.4.0 ve üstünü gerektiriyor: önce Lite'ı, sonra Pro'yu güncelleyin.</strong></p>
-<div class="theme-admonition theme-admonition-caution admonition_xJq3 alert alert--warning"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8.893 1.5c-.183-.31-.52-.5-.887-.5s-.703.19-.886.5L.138 13.499a.98.98 0 0 0 0 1.001c.193.31.53.501.886.501h13.964c.367 0 .704-.19.877-.5a1.03 1.03 0 0 0 .01-1.002L8.893 1.5zm.133 11.497H6.987v-2.003h2.039v2.003zm0-3.004H6.987V5.987h2.039v4.006z"></path></svg></span>Bu güncellemeden önce yazılmış komisyon satırları düzeltilmez</div><div class="admonitionContent_BuS1"><p>Komisyon artık rezervasyon yapılan aracın sahibine yazılıyor ve sitenin kendi araçları komisyon satırı yazmıyor. Bu güncellemeden önce yazılmış satırlar düzeltilmez.</p></div></div>
-<div class="theme-admonition theme-admonition-caution admonition_xJq3 alert alert--warning"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8.893 1.5c-.183-.31-.52-.5-.887-.5s-.703.19-.886.5L.138 13.499a.98.98 0 0 0 0 1.001c.193.31.53.501.886.501h13.964c.367 0 .704-.19.877-.5a1.03 1.03 0 0 0 .01-1.002L8.893 1.5zm.133 11.497H6.987v-2.003h2.039v2.003zm0-3.004H6.987V5.987h2.039v4.006z"></path></svg></span>Hesabım'daki gizlilik düğmeleri artık hemen işlem yapmıyor</div><div class="admonitionContent_BuS1"><p>"Veri Dışa Aktarma Talebi" ve "Veri Silme Talebi" artık müşterinin e-postayla onayladığı bir WordPress gizlilik talebi açıyor. Düğmeden hiçbir şey indirilmiyor ya da silinmiyor.</p></div></div>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="komisyon-doğru-bayiye-gidiyor">Komisyon doğru bayiye gidiyor<a href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-pro-v6.5.0-release#komisyon-do%C4%9Fru-bayiye-gidiyor" class="hash-link" aria-label="Komisyon doğru bayiye gidiyor doğrudan bağlantı" title="Komisyon doğru bayiye gidiyor doğrudan bağlantı" translate="no">​</a></h2>
-<ul>
-<li class=""><strong>Komisyon, aracın sahibi olan bayiye yazılıyor.</strong> Önceden rezervasyonu yapan müşteriye (ya da kimseye) yazılıyordu; sitenin kendi aracındaki bir iade de müşteriyi borçlandırıyordu. Artık iade, geri aldığı alacağın bayisini borçlandırıyor; bayi panelindeki kazanç ve "son 30 gündeki rezervasyonlar" doğru rezervasyonları sayıyor.</li>
-<li class=""><strong>İade yalnızca var olan bir alacağa karşı satır oluşturuyor.</strong> Siparişin ödemesinden önce gelen bir iade (örneğin işlemdeyken iade edilen bir havale), bayide hiç alacak yazılmamış para için borç bırakıyordu. Bekleyen iade artık ödeme tamamlandığında o alacağın komisyon oranıyla yazılıyor.</li>
-<li class=""><strong>İptal kilidi yalnızca bayi araçlarında.</strong> Yöneticinin kendi aracındaki bir rezervasyonu rezervasyon düzenleme ekranından iptal etmesi, o aracın tarihlerini 30 gün kilitliyordu. Kilit artık yalnızca bayinin listelediği araçlarda uygulanıyor.</li>
-<li class=""><strong>Güvenilirlik puanı doğru iptalleri sayıyor.</strong> Bayinin kullanıcı kimliğini taşıyan her iptali sayıyordu; sonradan bayi olan bir yöneticinin ya da kendi kiralamasını Hesabım'dan iptal eden bayinin iptali de buna dahildi. Ayrıca rezervasyonun oluşturulma tarihine bakıyordu; yedi ay önce yapılıp dün iptal edilen rezervasyon sayılmıyordu. Artık yalnızca bayi olarak yapılan iptaller, iptal tarihine göre ve site saat diliminde sayılıyor. Bayi kendi kiralamasını Hesabım'dan iptal ettiğinde tarihler artık kilitlenmiyor.</li>
-<li class=""><strong>Gizlenen ayarlar:</strong> "İptal Edilen Rezervasyon Yeniden Engelleme Süresi (Gün)" ve "İptal Başına Düşülen Puan" ayarları Bayi Pazar Yeri ayarlarından gizlendi; çünkü bayinin müşteri rezervasyonunu iptal edebileceği bir ekran henüz yok. Kayıtlı değerler korunuyor ve geçerli olmaya devam ediyor.</li>
-<li class=""><strong>Ceza günleri:</strong> bayi iptali ceza günleri artık araç aramasında dolu sayılıyor ve 30 gün sonra (iptal günü artı 29) kendiliğinden kalkıyor. "Tümüne uygula" ve "Tümünden kaldır" ceza günlerini artık kopyalamıyor ya da silmiyor. Elle kilitlediğiniz günler korunuyor.</li>
-</ul>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="gizlilik-araçları">Gizlilik araçları<a href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-pro-v6.5.0-release#gizlilik-ara%C3%A7lar%C4%B1" class="hash-link" aria-label="Gizlilik araçları doğrudan bağlantı" title="Gizlilik araçları doğrudan bağlantı" translate="no">​</a></h2>
-<ul>
-<li class=""><strong>WordPress gizlilik araçlarında üç Pro girdisi.</strong> Araçlar &gt; Kişisel veriyi dışa aktar ve Kişisel veriyi sil artık İletiler (müşterinin yazışmaları), Bayi verileri (başvurular, profil, ödemeler, raporlar ve güvenilirlik puanı; reddedilen başvuranlar dahil) ve Onay kayıtlarını içeriyor. Lisansın süresi dolsa da çalışıyorlar. Banka hesapları yalnızca son dört haneyle dışa aktarılıyor. Silme sırasında bayi kayıtları saklanıyor (yasal saklama) ve sonuç bunu söylüyor. Önerilen gizlilik politikası metnine bir Pro bölümü eklendi.</li>
-<li class=""><strong>Bayi dışa aktarımı eksiksiz.</strong> Artık her başvuruyu, ödemeyi ve raporu sayfa sayfa veriyor; önceden 20 başvuru ve 500 ödeme ya da raporda duruyor ve her zaman bitti diyordu, reddedilen ödemeler de dışarıda kalıyordu.</li>
-<li class=""><strong>Hesabım talepleri e-postayla onaylanıyor</strong> (yukarıdaki kutuya bakın). Aynı hesap ve eylem için onay e-postası 10 dakika içinde yeniden gönderilmiyor; oturum anahtarlarını ve şifreli IBAN'ı da içeren eski dışa aktarım kaldırıldı.</li>
-<li class=""><strong>Tek onay yanıtı.</strong> Hesabım'daki gizlilik onayı kartı ile rezervasyon denetimi farklı yanıtları okuyordu; kartı kabul eden müşteri yine de onay vermemiş sayılabiliyordu. İkisi de artık tek bir yanıtı okuyor.</li>
-<li class=""><strong>Türkçe:</strong> onay bildirimi GDPR yerine 6698 sayılı KVKK'yı anıyor.</li>
-</ul>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="her-zaman-görünen-bayi-sözleşmesi">Her zaman görünen bayi sözleşmesi<a href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-pro-v6.5.0-release#her-zaman-g%C3%B6r%C3%BCnen-bayi-s%C3%B6zle%C5%9Fmesi" class="hash-link" aria-label="Her zaman görünen bayi sözleşmesi doğrudan bağlantı" title="Her zaman görünen bayi sözleşmesi doğrudan bağlantı" translate="no">​</a></h2>
-<p>"Bayi sözleşmesini zorunlu kıl" açık ve metin boşken başvuranlar sözleşme görmüyor, yönetici de uyarı görmüyordu. Boş metin artık hazır, çevrilebilir bir şablon gösteriyor: ilanlar, rezervasyonlar, komisyon ve ödemeler, iptaller, hasar ve sigorta, kişisel veriler, askıya alma ve fesih, değişiklikler. Şablon gözden geçirilecek bir başlangıç noktasıdır, hukuki danışmanlık değildir. Sözleşme ayrıca ham işaretler yerine hafif biçimlendirmeyi (# başlıklar, <strong>kalın</strong>, - listeler, --- çizgiler) gösteriyor.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="site-saat-dilimine-göre-raporlar">Site saat dilimine göre raporlar<a href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-pro-v6.5.0-release#site-saat-dilimine-g%C3%B6re-raporlar" class="hash-link" aria-label="Site saat dilimine göre raporlar doğrudan bağlantı" title="Site saat dilimine göre raporlar doğrudan bağlantı" translate="no">​</a></h2>
-<p>Müşteri ve Rezervasyon raporlarındaki rezervasyon tarihleri ve CSV dışa aktarımı, araç raporunun rezerve gün sayısı, varsayılan rapor aralıkları, iptal kilidinin bitişi ve bayi analizlerinin gün kovaları artık site saat dilimini izliyor; gece yarısına yakın bir rezervasyon yanlış güne düşmüyor.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="düzeltmeler-ve-düzenlemeler">Düzeltmeler ve düzenlemeler<a href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-pro-v6.5.0-release#d%C3%BCzeltmeler-ve-d%C3%BCzenlemeler" class="hash-link" aria-label="Düzeltmeler ve düzenlemeler doğrudan bağlantı" title="Düzeltmeler ve düzenlemeler doğrudan bağlantı" translate="no">​</a></h2>
-<ul>
-<li class=""><strong>Ters bölü korunuyor.</strong> Bayi araç formunda (başlık, açıklama, marka, model, renk, kilometre, plaka, şehir), bayi başvuru alanlarında ve ret notunda, ödemenin dış referansında ("BANK\6" "BANK6" olarak kaydediliyordu), transfer ek hizmet satırlarında ve bayi puan geçmişinde yazılan ters bölü kaydederken kayboluyordu.</li>
-<li class=""><strong>Bayi tablosu:</strong> 2. sayfadayken süzgeç değiştirmek önce yeni süzgeçle 2. sayfayı, sonra 1. sayfayı istiyordu; yavaş gelen bir yanıt daha yeni olanın üstüne yazabiliyordu. Sayfa ve süzgeçler artık tek istekte birlikte değişiyor, yüklenirken tablo ve sayfalama görünür kalıyor, "Yükleniyor…" yalnızca ilk yanıttan önce görünüyor.</li>
-<li class=""><strong>Araç düzenleme ekranı.</strong> Pro kutularını yeni tasarımın sırasıyla, Lite'ın yan kutularından sonra gösteriyor (kutuları kendiniz düzenlemediyseniz) ve her birinde "Pro" etiketi var. Yaşam döngüsü kutusu durumu renkli bir rozet olarak gösteriyor, 10 gün ya da daha az kaldığında uyarı veriyor ve renkleri beyaz üstünde okunuyor. Belgeler ve Transfer kutuları aynı stilleri kullanıyor, "yalnız kiralama" transfer alanlarını kayarak değil hemen gizliyor.</li>
-<li class=""><strong>Yalnızca transfer için sunulan bir aracın kartında</strong> artık karşılaştır düğmesi yok; karşılaştırma yalnızca kiralanabilen araçları tutuyor.</li>
-<li class=""><strong>Lite 6.4.0 ile uyumlu.</strong> Pro, Lite 6.4.0'daki yenilenen rezervasyon formu, Hesabım, karşılaştırma, takvim, iletişim ve yorumlarla uyumlu çalışıyor. Transfer ek hizmet penceresi site para birimi simgesini kendisi gösteriyor, bayi rezervasyonları sayfası kendi stillerini yüklüyor. Konumlar değiştiğinde ya da transfer içe aktarıldığında önbellekteki konum listesi yenileniyor.</li>
-<li class=""><strong>Lisans hatırlatması.</strong> Son 14 gündeki hatırlatma bitiş tarihini yazıyor, lisans sayfasına bağlantı veriyor ve "3 gün sonra hatırlat" seçeneği sunuyor; her yönetici sayfası yerine MHM Rentiva ekranlarında, Eklentiler'de ve WordPress panosunda çıkıyor.</li>
-<li class=""><strong>Türkçe:</strong> "Details" her yerde Lite'taki gibi "Ayrıntı"; bayi dizininin süzgeç paneli başlığı "Filtre", bayi hesap dökümünün uygula düğmesi "Filtrele".</li>
-</ul>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="güncellemeden-sonra-neye-bakmalı">Güncellemeden sonra neye bakmalı<a href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-pro-v6.5.0-release#g%C3%BCncellemeden-sonra-neye-bakmal%C4%B1" class="hash-link" aria-label="Güncellemeden sonra neye bakmalı doğrudan bağlantı" title="Güncellemeden sonra neye bakmalı doğrudan bağlantı" translate="no">​</a></h2>
-<ul>
-<li class=""><strong>Güncelleme sırası:</strong> önce MHM Rentiva (Lite) 6.4.0, sonra Pro 6.5.0. İkisi de WordPress 7.0 ve üstünü gerektiriyor (önceden 6.7).</li>
-<li class=""><strong>Komisyon:</strong> bu güncellemeden önce yazılmış satırlar düzeltilmez; geçmiş bayi kazançlarına bunu aklınızda tutarak bakın.</li>
-<li class=""><strong>Bayi sözleşmesi:</strong> "Bayi sözleşmesini zorunlu kıl" açıksa, özellikle metniniz boştuysa, başvuranların artık gördüğü metni okuyun.</li>
-<li class=""><strong>Gizlilik talepleri:</strong> müşterilerinize Hesabım düğmelerinin artık bir onay e-postası gönderdiğini söyleyin.</li>
-<li class=""><strong>Bayi Pazar Yeri ayarları:</strong> iki iptal ayarı gizli ama kayıtlı değerleri geçerli.</li>
-</ul>
-<hr>
-<p><strong>Nereden alınır.</strong> Pro 6.5.0, daha önce olduğu gibi lisans sahipleri için wpalemi.com üzerinden sunuluyor. Önce <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/tr/blog/rentiva-v6.4.0-release">MHM Rentiva'yı 6.4.0'a</a> güncelleyin. Tam sürüm notu eklentiyle birlikte iki dilde geliyor.</p>]]></content>
-        <author>
-            <name>MaxHandMade</name>
-            <uri>https://github.com/MaxHandMade</uri>
-        </author>
-        <category label="release" term="release"/>
-        <category label="rentiva" term="rentiva"/>
-        <category label="pro" term="pro"/>
-        <category label="vendor" term="vendor"/>
-        <category label="privacy" term="privacy"/>
-        <category label="security" term="security"/>
     </entry>
 </feed>

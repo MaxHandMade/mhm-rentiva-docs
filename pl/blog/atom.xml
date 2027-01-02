@@ -2,11 +2,95 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://MaxHandMade.github.io/mhm-rentiva-docs/pl/blog</id>
     <title>MHM Rentiva Documentation Blog</title>
-    <updated>2026-12-29T12:30:00.000Z</updated>
+    <updated>2027-01-02T16:30:00.000Z</updated>
     <generator>https://github.com/jpmonette/feed</generator>
     <link rel="alternate" href="https://MaxHandMade.github.io/mhm-rentiva-docs/pl/blog"/>
     <subtitle>MHM Rentiva Documentation Blog</subtitle>
     <icon>https://MaxHandMade.github.io/mhm-rentiva-docs/pl/img/favicon.png</icon>
+    <entry>
+        <title type="html"><![CDATA[MHM Rentiva 6.10.0 — Witryny wielojęzyczne, rezerwacja na jednej stronie i dziewięć języków]]></title>
+        <id>https://MaxHandMade.github.io/mhm-rentiva-docs/pl/blog/rentiva-v6.10.0-release</id>
+        <link href="https://MaxHandMade.github.io/mhm-rentiva-docs/pl/blog/rentiva-v6.10.0-release"/>
+        <updated>2027-01-02T16:30:00.000Z</updated>
+        <summary type="html"><![CDATA[Wersja 6.10.0 jest dla witryn, które mówią więcej niż jednym językiem, i dla odwiedzających, którzy chcą zarezerwować w mniejszej liczbie kroków. W witrynie z wtyczką językową każdy odnośnik prowadzi teraz do strony w języku odwiedzającego. Daty, dodatki i płatność mogą znajdować się na jednej stronie płatności. Anulowana rezerwacja zwraca tylko swoją część wspólnego zamówienia. Przy aktualizacji z 6.7.x lub nowszej nie jest wykonywany żaden krok w bazie danych. Używasz MHM Rentiva Pro? Najpierw zaktualizuj Pro do wersji 6.10.0, a potem MHM Rentiva.]]></summary>
+        <content type="html"><![CDATA[<p>Wersja 6.10.0 jest dla witryn, które mówią więcej niż jednym językiem, i dla odwiedzających, którzy chcą zarezerwować w mniejszej liczbie kroków. W witrynie z wtyczką językową każdy odnośnik prowadzi teraz do strony w języku odwiedzającego. Daty, dodatki i płatność mogą znajdować się na jednej stronie płatności. Anulowana rezerwacja zwraca tylko swoją część wspólnego zamówienia. Przy aktualizacji z 6.7.x lub nowszej <strong>nie jest wykonywany żaden krok w bazie danych</strong>. <strong>Używasz MHM Rentiva Pro?</strong> Najpierw zaktualizuj Pro do wersji <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/pl/blog/rentiva-pro-v6.10.0-release">6.10.0</a>, a potem MHM Rentiva.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="witryny-w-więcej-niż-jednym-języku">Witryny w więcej niż jednym języku<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pl/blog/rentiva-v6.10.0-release#witryny-w-wi%C4%99cej-ni%C5%BC-jednym-j%C4%99zyku" class="hash-link" aria-label="Bezpośredni link do Witryny w więcej niż jednym języku" title="Bezpośredni link do Witryny w więcej niż jednym języku" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Właściwa strona dla każdego odwiedzającego:</strong> odnośniki, adresy pojazdów, menu języków i hreflang prowadzą do strony w języku odwiedzającego. Wcześniej odwiedzający z Niemiec mógł trafić na polską stronę rezerwacji. Przetestowano to z Polylang. Bez wtyczki językowej nic się nie zmienia.</li>
+<li class=""><strong>Rezerwacja po polsku i rosyjsku:</strong> w takich witrynach pola dat w formularzu rezerwacji pozostawały zablokowane, więc nikt nie mógł zarezerwować. Teraz działają.</li>
+<li class=""><strong>Jeden kalendarz na pojazd:</strong> MHM Rentiva ostrzega, gdy Twoja wtyczka językowa przechowuje przetłumaczoną kopię każdego pojazdu. Każda kopia ma własny kalendarz, więc jeden samochód mógłby zostać wynajęty dwa razy.</li>
+<li class=""><strong>Niderlandzki, polski i rosyjski</strong> dołączają do tłumaczeń. Wtyczka jest teraz dostarczana w dziewięciu językach oprócz angielskiego.</li>
+</ul>
+<p>Jak skonfigurować taką witrynę, opisano w <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/pl/docs/faq/common-issues#multilingual-site">Typowych problemach</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="rezerwacja-na-jednej-stronie">Rezerwacja na jednej stronie<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pl/blog/rentiva-v6.10.0-release#rezerwacja-na-jednej-stronie" class="hash-link" aria-label="Bezpośredni link do Rezerwacja na jednej stronie" title="Bezpośredni link do Rezerwacja na jednej stronie" translate="no">​</a></h2>
+<p>Włącz <strong>Rezerwacja na jednej stronie</strong> w <strong>Ustawienia &gt; karta Płatność</strong>, a przycisk <strong>Zarezerwuj teraz</strong> przy samochodzie z wybranymi datami prowadzi prosto na stronę płatności. Klient wybiera na niej daty i dodatki, akceptuje umowę wynajmu i płaci. Opcja jest włączona przy pierwszej instalacji, a <strong>wyłączona w witrynie, która już korzysta z wtyczki</strong>. Zobacz <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/pl/docs/core-configuration/payments#one-page-booking">Rezerwacja na jednej stronie</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="płatności-i-zwroty-środków">Płatności i zwroty środków<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pl/blog/rentiva-v6.10.0-release#p%C5%82atno%C5%9Bci-i-zwroty-%C5%9Brodk%C3%B3w" class="hash-link" aria-label="Bezpośredni link do Płatności i zwroty środków" title="Bezpośredni link do Płatności i zwroty środków" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Wspólne zamówienia:</strong> anulowanie rezerwacji, która dzieli zamówienie z innymi rezerwacjami lub produktami, zwraca jej część przez metodę płatności zamówienia. Gdy tej części nie da się ustalić z całą pewnością, nadal decyduje człowiek.</li>
+<li class=""><strong>Bez podwójnego zwrotu:</strong> gdy metoda płatności wysłała zwrot środków, ale WooCommerce nie mógł go zapisać, MHM Rentiva nie rozpoczyna w tym zamówieniu kolejnego zwrotu, dopóki brakujący nie zostanie w nim zapisany ręcznie.</li>
+<li class=""><strong>Więcej czasu na przelewy bankowe:</strong> przy pierwszej instalacji mają 24 godziny, a czas kończy się najpóźniej w chwili odbioru. Istniejąca witryna zachowuje swoją wartość, a kokpit pyta o to jeden raz.</li>
+<li class=""><strong>Twoje konta bankowe</strong> są w e-mailu z potwierdzeniem i w Moje konto, razem z tytułem przelewu i kwotą do wysłania.</li>
+<li class=""><strong>Bez podwójnych rezerwacji przy spóźnionych płatnościach:</strong> zatwierdzenie rezerwacji, której termin płatności minął, najpierw sprawdza daty.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="wyszukiwanie-i-strony-pojazdów">Wyszukiwanie i strony pojazdów<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pl/blog/rentiva-v6.10.0-release#wyszukiwanie-i-strony-pojazd%C3%B3w" class="hash-link" aria-label="Bezpośredni link do Wyszukiwanie i strony pojazdów" title="Bezpośredni link do Wyszukiwanie i strony pojazdów" translate="no">​</a></h2>
+<ul>
+<li class="">Wyszukiwanie z datami jest filtrowane i sortowane według ceny całkowitej widocznej na kartach, a nie według ceny dziennej.</li>
+<li class="">Każda strona pojazdu podaje wyszukiwarkom własny adres. Wcześniej wszystkie podawały jedną wspólną stronę. Działa to również z Yoast SEO i Rank Math.</li>
+<li class="">Pojazd chroniony hasłem nie jest już wymieniany na listach, w wyszukiwaniu, w kanałach i w mapie witryny.</li>
+<li class="">Formularz rezerwacji znów działa po użyciu przycisku „wstecz” w przeglądarce, a wybrane dodatki pozostają po ponownym załadowaniu strony.</li>
+<li class="">Pola formularzy mają dobrze widoczne obramowanie, a strony pojazdów ładują na telefonach mniejsze zdjęcia.</li>
+</ul>
+<hr>
+<p><strong>Gdzie ją pobrać.</strong> MHM Rentiva jest dostępna na <a href="https://wordpress.org/plugins/mhm-rentiva/" target="_blank" rel="noopener noreferrer" class="">WordPress.org</a> oraz na GitHubie jako <a href="https://github.com/MaxHandMade/mhm-rentiva/releases/tag/v6.10.0" target="_blank" rel="noopener noreferrer" class=""><code>v6.10.0</code></a>. WordPress proponuje ją jako zwykłą aktualizację. Poprzednia aktualizacja jest opisana w <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/pl/blog/rentiva-v6.9.0-release">informacjach o wydaniu 6.9.0</a>; pełna lista zmian znajduje się w dzienniku zmian wtyczki.</p>]]></content>
+        <author>
+            <name>MaxHandMade</name>
+            <uri>https://github.com/MaxHandMade</uri>
+        </author>
+        <category label="release" term="release"/>
+        <category label="rentiva" term="rentiva"/>
+        <category label="bookings" term="bookings"/>
+        <category label="multilingual" term="multilingual"/>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[MHM Rentiva Pro 6.10.0 — Transfery płatne w pojeździe i strony sprzedawców w każdym języku]]></title>
+        <id>https://MaxHandMade.github.io/mhm-rentiva-docs/pl/blog/rentiva-pro-v6.10.0-release</id>
+        <link href="https://MaxHandMade.github.io/mhm-rentiva-docs/pl/blog/rentiva-pro-v6.10.0-release"/>
+        <updated>2027-01-02T16:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Od wersji 6.10.0 za transfer można płacić w pojeździe, a przy zamawianiu pada pytanie, skąd odebrać pasażera. Strony sprzedawców działają w każdym języku wielojęzycznej witryny. Najpierw zaktualizuj Pro, a potem MHM Rentiva 6.10.0. Pro 6.10.0 wymaga MHM Rentiva 6.7.0 lub nowszej; część językowa, płatność w pojeździe i zwroty ze wspólnego zamówienia wymagają MHM Rentiva 6.10.0. Dwa kroki w bazie danych wykonują się same i zachowują Twoje dane. Witryny z licencją widzą na ekranie Wtyczki, pod MHM Rentiva Pro, wiersz „Dostępna jest wersja 6.10.0”; pobierz plik ZIP ze swojego konta na wpalemi.com i prześlij go.]]></summary>
+        <content type="html"><![CDATA[<p>Od wersji 6.10.0 za transfer można płacić w pojeździe, a przy zamawianiu pada pytanie, skąd odebrać pasażera. Strony sprzedawców działają w każdym języku wielojęzycznej witryny. <strong>Najpierw zaktualizuj Pro, a potem <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/pl/blog/rentiva-v6.10.0-release">MHM Rentiva 6.10.0</a>.</strong> Pro 6.10.0 wymaga MHM Rentiva 6.7.0 lub nowszej; część językowa, płatność w pojeździe i zwroty ze wspólnego zamówienia wymagają MHM Rentiva 6.10.0. Dwa kroki w bazie danych wykonują się same i zachowują Twoje dane. Witryny z licencją widzą na ekranie Wtyczki, pod MHM Rentiva Pro, wiersz „Dostępna jest wersja 6.10.0”; pobierz plik ZIP ze swojego konta na wpalemi.com i prześlij go.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="transfery">Transfery<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pl/blog/rentiva-pro-v6.10.0-release#transfery" class="hash-link" aria-label="Bezpośredni link do Transfery" title="Bezpośredni link do Transfery" translate="no">​</a></h2>
+<ul>
+<li class=""><strong>Płatność w pojeździe:</strong> nowy rodzaj płatności za transfery Twoimi własnymi pojazdami. Odwiedzający wysyła zapytanie, Ty je zatwierdzasz, a pasażer płaci w pojeździe. Jest wyłączony, dopóki go nie wybierzesz; pojazdy sprzedawców są opłacane tak jak wcześniej.</li>
+<li class=""><strong>Adres pasażera:</strong> przy transferze pada pytanie o adres na każdym końcu, który nie jest lotniskiem. Widzisz go na ekranie rezerwacji i na liście transferów.</li>
+<li class=""><strong>Podpowiedzi adresów:</strong> z Twoim własnym kluczem Geoapify adresy są podpowiadane, gdy pasażer pisze. Przeglądarka odwiedzającego nigdy nie dostaje klucza, a Geoapify nigdy nie dostaje adresu IP odwiedzającego.</li>
+<li class=""><strong>Wyszukiwanie, które proponuje to, co można dostać:</strong> bez minionych godzin i pojazdów w serwisie, tylko miejsca połączone trasą. W witrynie z wieloma pojazdami odpowiada w ułamku sekundy.</li>
+<li class=""><strong>Bagaż prostymi słowami:</strong> karty podają, ile mieści się dużych i małych walizek. Pasażerowie, bagaż i numer lotu są widoczne w koszyku, w zamówieniu i w jego e-mailach.</li>
+</ul>
+<p>Zobacz <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/pl/docs/core-configuration/transfer-settings">Ustawienia transferu</a>.</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="sprzedawcy-i-języki">Sprzedawcy i języki<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pl/blog/rentiva-pro-v6.10.0-release#sprzedawcy-i-j%C4%99zyki" class="hash-link" aria-label="Bezpośredni link do Sprzedawcy i języki" title="Bezpośredni link do Sprzedawcy i języki" translate="no">​</a></h2>
+<ul>
+<li class="">Katalog sprzedawców i strony sprzedawców mają adres w każdym języku, a menu języków prowadzi do tego samego sprzedawcy.</li>
+<li class="">W menu wtyczki językowej Pro wyglądała na wyłączoną, ponieważ licencja uznawała język w adresie za inną witrynę. Zostało to naprawione, a witryny mające dziś licencję ją zachowują.</li>
+<li class="">Pro jest teraz dostarczana w dziewięciu językach oprócz angielskiego: niderlandzki, polski i rosyjski są nowe.</li>
+</ul>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="rezerwacje">Rezerwacje<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pl/blog/rentiva-pro-v6.10.0-release#rezerwacje" class="hash-link" aria-label="Bezpośredni link do Rezerwacje" title="Bezpośredni link do Rezerwacje" translate="no">​</a></h2>
+<ul>
+<li class="">Zmiana pojazdu, opóźnienie lotu lub sprzedaż zapisane w tej samej chwili nie mogą już umieścić dwóch rezerwacji na jednym pojeździe.</li>
+<li class="">Gdy anulowana rezerwacja dzieli zamówienie z rezerwacją innego sprzedawcy, jej część nie jest zwracana automatycznie; decydujesz Ty.</li>
+<li class="">Lokalizacja może mieć adres, numer telefonu, godziny otwarcia i położenie na mapie dla odwiedzających. Zobacz <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/pl/docs/features-usage/locations">Lokalizacje</a>.</li>
+</ul>
+<hr>
+<p><strong>Skąd ją pobrać.</strong> MHM Rentiva Pro jest dostępna na Twoim koncie <a href="https://wpalemi.com/" target="_blank" rel="noopener noreferrer" class="">wpalemi.com</a>. Poprzednią aktualizację opisują <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/pl/blog/rentiva-pro-v6.9.1-release">informacje o wydaniu Pro 6.9.1</a>.</p>]]></content>
+        <author>
+            <name>MaxHandMade</name>
+            <uri>https://github.com/MaxHandMade</uri>
+        </author>
+        <category label="release" term="release"/>
+        <category label="rentiva" term="rentiva"/>
+        <category label="pro" term="pro"/>
+        <category label="transfer" term="transfer"/>
+        <category label="multilingual" term="multilingual"/>
+    </entry>
     <entry>
         <title type="html"><![CDATA[MHM Rentiva 6.9.0 — Płatność przy odbiorze: zapytania o wynajem bez płatności na stronie]]></title>
         <id>https://MaxHandMade.github.io/mhm-rentiva-docs/pl/blog/rentiva-v6.9.0-release</id>
@@ -779,106 +863,5 @@
         <category label="translations" term="translations"/>
         <category label="security" term="security"/>
         <category label="account" term="account"/>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[MHM Rentiva 6.4.1 — jeden e-mail powitalny dla nowego konta oraz poprawnie wyświetlane podsumowanie kalendarza rezerwacji i daty w kokpicie]]></title>
-        <id>https://MaxHandMade.github.io/mhm-rentiva-docs/pl/blog/rentiva-v6.4.1-release</id>
-        <link href="https://MaxHandMade.github.io/mhm-rentiva-docs/pl/blog/rentiva-v6.4.1-release"/>
-        <updated>2026-11-19T18:00:00.000Z</updated>
-        <summary type="html"><![CDATA[6.4.1 to niewielka aktualizacja, która poprawia to, co administrator widzi na trzech ekranach, oraz to, co otrzymuje nowy klient. Podsumowanie kalendarza rezerwacji pokazuje teraz godziny odbioru i zwrotu pojazdu, sumę w walucie twojego sklepu oraz daty w formacie twojej witryny. Sekcja Nadchodzące operacje w kokpicie zapisuje daty w języku twojego panelu administracyjnego. Klient, którego konto tworzy WooCommerce, otrzymuje jeden e-mail powitalny zamiast dwóch. Nie musisz niczego konfigurować ani wykonywać żadnych operacji na bazie danych. Używasz MHM Rentiva Pro? Nie musisz nic robić: Pro 6.5.1 działa z wersją 6.4.1.]]></summary>
-        <content type="html"><![CDATA[<p>6.4.1 to niewielka aktualizacja, która poprawia to, co administrator widzi na trzech ekranach, oraz to, co otrzymuje nowy klient. Podsumowanie kalendarza rezerwacji pokazuje teraz godziny odbioru i zwrotu pojazdu, sumę w walucie twojego sklepu oraz daty w formacie twojej witryny. Sekcja Nadchodzące operacje w kokpicie zapisuje daty w języku twojego panelu administracyjnego. Klient, którego konto tworzy WooCommerce, otrzymuje jeden e-mail powitalny zamiast dwóch. Nie musisz niczego konfigurować ani wykonywać żadnych operacji na bazie danych. <strong>Używasz MHM Rentiva Pro?</strong> Nie musisz nic robić: Pro 6.5.1 działa z wersją 6.4.1.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="jeden-e-mail-powitalny-dla-nowego-konta">Jeden e-mail powitalny dla nowego konta<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pl/blog/rentiva-v6.4.1-release#jeden-e-mail-powitalny-dla-nowego-konta" class="hash-link" aria-label="Bezpośredni link do Jeden e-mail powitalny dla nowego konta" title="Bezpośredni link do Jeden e-mail powitalny dla nowego konta" translate="no">​</a></h2>
-<p>Gdy WooCommerce tworzył konto klienta, podczas składania zamówienia lub w Moim koncie, klient otrzymywał dwa powitania: własny e-mail WooCommerce o nowym koncie oraz e-mail MHM Rentiva „Witamy w …”. Teraz powitanie MHM Rentiva jest pomijane dla takich kont, więc klient otrzymuje jedno.</p>
-<p>Jeśli wyłączysz e-mail WooCommerce o nowym koncie (<strong>WooCommerce &gt; Ustawienia &gt; E-maile</strong>), powitanie MHM Rentiva nadal jest wysyłane, więc nikt nie zostanie bez niego. Klienci, których konta utworzono przed tą aktualizacją, nie są objęci zmianą.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="podsumowanie-kalendarza-rezerwacji">Podsumowanie kalendarza rezerwacji<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pl/blog/rentiva-v6.4.1-release#podsumowanie-kalendarza-rezerwacji" class="hash-link" aria-label="Bezpośredni link do Podsumowanie kalendarza rezerwacji" title="Bezpośredni link do Podsumowanie kalendarza rezerwacji" translate="no">​</a></h2>
-<p>Kliknij zarezerwowany dzień w <strong>Rezerwacje &gt; Kalendarz</strong>, aby otworzyć podsumowanie.</p>
-<ul>
-<li class=""><strong>Godziny odbioru i zwrotu pojazdu</strong> pojawiają się teraz pod datami. Zawsze były zapisywane razem z rezerwacją, ale podsumowanie pokazywało „—”.</li>
-<li class=""><strong>Suma</strong> zawiera walutę twojego sklepu i jest sformatowana tak jak na liście rezerwacji (na przykład 237,60 $ zamiast 237.6).</li>
-<li class=""><strong>Daty i godzina utworzenia</strong> są zgodne z formatem daty i godziny twojej witryny (<strong>Ustawienia &gt; Ogólne</strong>).</li>
-</ul>
-<p>W dniu z kilkoma rezerwacjami lista w podsumowaniu pokazuje daty każdej rezerwacji wraz z godzinami.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="daty-w-kokpicie">Daty w kokpicie<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pl/blog/rentiva-v6.4.1-release#daty-w-kokpicie" class="hash-link" aria-label="Bezpośredni link do Daty w kokpicie" title="Bezpośredni link do Daty w kokpicie" translate="no">​</a></h2>
-<ul>
-<li class=""><strong>Nadchodzące operacje</strong> zapisują daty w języku twojego panelu administracyjnego. Wcześniej używany był język przeglądarki, więc angielski ekran administracyjny w tureckiej przeglądarce pokazywał „20 Kas”.</li>
-<li class="">Rezerwacja nie jest już wyświetlana <strong>o jeden dzień wcześniej</strong>, gdy twoja przeglądarka znajduje się na zachód od UTC (na przykład w obu Amerykach).</li>
-</ul>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="drobniejsze-poprawki">Drobniejsze poprawki<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pl/blog/rentiva-v6.4.1-release#drobniejsze-poprawki" class="hash-link" aria-label="Bezpośredni link do Drobniejsze poprawki" title="Bezpośredni link do Drobniejsze poprawki" translate="no">​</a></h2>
-<ul>
-<li class=""><strong>Lista zablokowanych dni</strong> w edytorze pojazdu nie przestaje już działać u administratora, którego językiem jest portugalski (AO90).</li>
-<li class=""><strong>Nowa instalacja</strong> nie zapisuje już w logu błędu bazy danych „Table … doesn't exist”.</li>
-</ul>
-<hr>
-<p><strong>Skąd ją pobrać.</strong> MHM Rentiva jest dostępna na <a href="https://wordpress.org/plugins/mhm-rentiva/" target="_blank" rel="noopener noreferrer" class="">WordPress.org</a> oraz na GitHubie jako <a href="https://github.com/MaxHandMade/mhm-rentiva/releases/tag/v6.4.1" target="_blank" rel="noopener noreferrer" class=""><code>v6.4.1</code></a>. WordPress zaproponuje ją jako zwykłą aktualizację. Pełna lista zmian znajduje się w <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/pl/blog/rentiva-v6.4.0-release">informacjach o wydaniu 6.4.0</a> oraz w dzienniku zmian wtyczki.</p>]]></content>
-        <author>
-            <name>MaxHandMade</name>
-            <uri>https://github.com/MaxHandMade</uri>
-        </author>
-        <category label="release" term="release"/>
-        <category label="rentiva" term="rentiva"/>
-        <category label="bookings" term="bookings"/>
-        <category label="email" term="email"/>
-        <category label="woocommerce" term="woocommerce"/>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[MHM Rentiva Pro 6.5.0 — prowizja trafia do właściwego sprzedawcy, wnioski o prywatność potwierdzane e-mailem, działająca umowa sprzedawcy i raporty w strefie czasowej witryny]]></title>
-        <id>https://MaxHandMade.github.io/mhm-rentiva-docs/pl/blog/rentiva-pro-v6.5.0-release</id>
-        <link href="https://MaxHandMade.github.io/mhm-rentiva-docs/pl/blog/rentiva-pro-v6.5.0-release"/>
-        <updated>2026-11-18T22:30:00.000Z</updated>
-        <summary type="html"><![CDATA[Wersja 6.5.0 poprawia obsługę pieniędzy sprzedawców, anulowań i danych osobowych. Prowizja trafia teraz do sprzedawcy, który jest właścicielem zarezerwowanego pojazdu; wcześniej mogła trafić do klienta, który dokonał rezerwacji. Zwrot środków cofa wyłącznie prowizję, która faktycznie została zaksięgowana. Wiadomości, dane sprzedawców i zapisy zgód pojawiają się teraz w narzędziach prywatności WordPressa, a przyciski „Poproś o eksport danych” i „Poproś o usunięcie danych” w Moim koncie uruchamiają wniosek dotyczący prywatności potwierdzany e-mailem. Włączenie opcji „Wymagaj umowy sprzedawcy” zawsze wyświetla teraz umowę, a gdy jej treść jest pusta — szablon wyjściowy. Raporty i analityka sprzedawców korzystają ze strefy czasowej witryny. Pro 6.5.0 wymaga WordPressa 7.0 lub nowszego oraz MHM Rentiva (Lite) 6.4.0 lub nowszego: najpierw zaktualizuj Lite, a potem Pro.]]></summary>
-        <content type="html"><![CDATA[<p>Wersja 6.5.0 poprawia obsługę pieniędzy sprzedawców, anulowań i danych osobowych. Prowizja trafia teraz do sprzedawcy, który jest właścicielem zarezerwowanego pojazdu; wcześniej mogła trafić do klienta, który dokonał rezerwacji. Zwrot środków cofa wyłącznie prowizję, która faktycznie została zaksięgowana. Wiadomości, dane sprzedawców i zapisy zgód pojawiają się teraz w narzędziach prywatności WordPressa, a przyciski „Poproś o eksport danych” i „Poproś o usunięcie danych” w Moim koncie uruchamiają wniosek dotyczący prywatności potwierdzany e-mailem. Włączenie opcji „Wymagaj umowy sprzedawcy” zawsze wyświetla teraz umowę, a gdy jej treść jest pusta — szablon wyjściowy. Raporty i analityka sprzedawców korzystają ze strefy czasowej witryny. <strong>Pro 6.5.0 wymaga WordPressa 7.0 lub nowszego oraz MHM Rentiva (Lite) 6.4.0 lub nowszego: najpierw zaktualizuj Lite, a potem Pro.</strong></p>
-<div class="theme-admonition theme-admonition-caution admonition_xJq3 alert alert--warning"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8.893 1.5c-.183-.31-.52-.5-.887-.5s-.703.19-.886.5L.138 13.499a.98.98 0 0 0 0 1.001c.193.31.53.501.886.501h13.964c.367 0 .704-.19.877-.5a1.03 1.03 0 0 0 .01-1.002L8.893 1.5zm.133 11.497H6.987v-2.003h2.039v2.003zm0-3.004H6.987V5.987h2.039v4.006z"></path></svg></span>Wiersze prowizji zapisane przed tą aktualizacją nie są korygowane</div><div class="admonitionContent_BuS1"><p>Prowizja trafia teraz do właściciela zarezerwowanego pojazdu, a dla własnych pojazdów witryny nie jest zapisywany żaden wiersz prowizji. Wiersze zapisane przed tą aktualizacją nie są korygowane.</p></div></div>
-<div class="theme-admonition theme-admonition-caution admonition_xJq3 alert alert--warning"><div class="admonitionHeading_Gvgb"><span class="admonitionIcon_Rf37"><svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8.893 1.5c-.183-.31-.52-.5-.887-.5s-.703.19-.886.5L.138 13.499a.98.98 0 0 0 0 1.001c.193.31.53.501.886.501h13.964c.367 0 .704-.19.877-.5a1.03 1.03 0 0 0 .01-1.002L8.893 1.5zm.133 11.497H6.987v-2.003h2.039v2.003zm0-3.004H6.987V5.987h2.039v4.006z"></path></svg></span>Przyciski prywatności w Moim koncie nie działają już natychmiast</div><div class="admonitionContent_BuS1"><p>„Poproś o eksport danych” i „Poproś o usunięcie danych” otwierają teraz wniosek dotyczący prywatności w WordPressie, który klient potwierdza e-mailem. Kliknięcie przycisku niczego nie pobiera ani nie usuwa.</p></div></div>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="prowizja-trafia-do-właściwego-sprzedawcy">Prowizja trafia do właściwego sprzedawcy<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pl/blog/rentiva-pro-v6.5.0-release#prowizja-trafia-do-w%C5%82a%C5%9Bciwego-sprzedawcy" class="hash-link" aria-label="Bezpośredni link do Prowizja trafia do właściwego sprzedawcy" title="Bezpośredni link do Prowizja trafia do właściwego sprzedawcy" translate="no">​</a></h2>
-<ul>
-<li class=""><strong>Prowizja jest księgowana na rzecz sprzedawcy, który jest właścicielem pojazdu.</strong> Wcześniej była księgowana na rzecz klienta, który dokonał rezerwacji (albo nikogo), a zwrot środków za własny pojazd witryny obciążał klienta. Teraz zwrot środków obciąża sprzedawcę, którego uznanie cofa, a zarobki i licznik „rezerwacje, ostatnie 30 dni” w panelu sprzedawcy uwzględniają właściwe rezerwacje.</li>
-<li class=""><strong>Zwrot środków tworzy wiersz tylko wtedy, gdy istnieje uznanie.</strong> Zwrot środków, który nadszedł przed opłaceniem zamówienia (np. przelew bankowy zwrócony jeszcze w trakcie przetwarzania), zostawiał sprzedawcy obciążenie za pieniądze, które nigdy nie zostały zaksięgowane. Oczekujący zwrot środków jest teraz zapisywany po zakończeniu płatności, według stawki prowizji tego uznania.</li>
-<li class=""><strong>Blokady po anulowaniu dotyczą tylko pojazdów sprzedawców.</strong> Administrator anulujący rezerwację własnego pojazdu na ekranie edycji rezerwacji blokował daty tego pojazdu na 30 dni. Blokada dotyczy teraz wyłącznie pojazdów wystawionych przez sprzedawcę.</li>
-<li class=""><strong>Wskaźnik wiarygodności liczy właściwe anulowania.</strong> Liczył każde anulowanie z identyfikatorem użytkownika sprzedawcy, w tym anulowanie dokonane przez administratora, który później został sprzedawcą, albo przez sprzedawcę anulującego własny wynajem w Moim koncie, a liczył według daty utworzenia rezerwacji, więc rezerwacja złożona siedem miesięcy temu i anulowana wczoraj była pomijana. Teraz liczy tylko anulowania dokonane jako sprzedawca, według daty anulowania, w strefie czasowej witryny. Daty nie są już blokowane, gdy sprzedawca anuluje własny wynajem w Moim koncie.</li>
-<li class=""><strong>Ukryte ustawienia:</strong> „Okres ponownej blokady anulowanej rezerwacji (dni)” i „Punkty odejmowane za anulowanie” są ukryte w ustawieniach Marketplace sprzedawców, ponieważ żaden ekran nie pozwala jeszcze sprzedawcy anulować rezerwacji klienta. Zapisane wartości są zachowywane i nadal obowiązują.</li>
-<li class=""><strong>Dni kary:</strong> dni kary za anulowanie przez sprzedawcę są teraz traktowane w wyszukiwarce pojazdów jako zarezerwowane i znoszone automatycznie po 30 dniach (dzień anulowania plus 29). „Zastosuj do wszystkich” i „Usuń ze wszystkich” nie kopiują już ani nie czyszczą dni kary. Daty zablokowane ręcznie są zachowywane.</li>
-</ul>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="narzędzia-prywatności">Narzędzia prywatności<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pl/blog/rentiva-pro-v6.5.0-release#narz%C4%99dzia-prywatno%C5%9Bci" class="hash-link" aria-label="Bezpośredni link do Narzędzia prywatności" title="Bezpośredni link do Narzędzia prywatności" translate="no">​</a></h2>
-<ul>
-<li class=""><strong>Trzy pozycje Pro w narzędziach prywatności WordPressa.</strong> Narzędzia &gt; Eksport danych osobistych i Usuwanie danych osobistych obejmują teraz Wiadomości (wątki klienta), Dane sprzedawcy (wnioski, profil, wypłaty, raporty i wskaźnik wiarygodności, w tym odrzuconych kandydatów) oraz Zapisy zgód. Działają nawet po wygaśnięciu licencji. Konta bankowe są eksportowane wyłącznie jako ostatnie cztery cyfry. Przy usuwaniu dane sprzedawców są zachowywane (obowiązek prawny przechowywania), o czym informuje wynik. Proponowany tekst polityki prywatności zyskuje sekcję Pro.</li>
-<li class=""><strong>Eksport danych sprzedawcy jest kompletny.</strong> Teraz przechodzi stronami przez wszystkie wnioski, wypłaty i raporty; wcześniej zatrzymywał się na 20 wnioskach i 500 wypłatach lub raportach, zawsze zgłaszał zakończenie, a odrzucone wypłaty były pomijane.</li>
-<li class=""><strong>Wnioski z Mojego konta są potwierdzane e-mailem</strong> (patrz ramka powyżej). E-mail z potwierdzeniem nie jest wysyłany ponownie w ciągu 10 minut dla tego samego konta i tej samej czynności, a stary eksport, który obejmował również tokeny sesji i zaszyfrowany IBAN, został usunięty.</li>
-<li class=""><strong>Jedna odpowiedź dotycząca zgody.</strong> Karta zgody na przetwarzanie danych w Moim koncie i sprawdzanie przy rezerwacji odczytywały różne odpowiedzi, więc klient, który zaakceptował kartę, mógł nadal być traktowany jak osoba, która nie wyraziła zgody. Teraz obie odczytują jedną odpowiedź.</li>
-<li class=""><strong>Turecki:</strong> informacja o zgodzie powołuje się na KVKK (ustawa nr 6698) zamiast RODO.</li>
-</ul>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="umowa-sprzedawcy-która-zawsze-się-wyświetla">Umowa sprzedawcy, która zawsze się wyświetla<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pl/blog/rentiva-pro-v6.5.0-release#umowa-sprzedawcy-kt%C3%B3ra-zawsze-si%C4%99-wy%C5%9Bwietla" class="hash-link" aria-label="Bezpośredni link do Umowa sprzedawcy, która zawsze się wyświetla" title="Bezpośredni link do Umowa sprzedawcy, która zawsze się wyświetla" translate="no">​</a></h2>
-<p>Przy włączonej opcji „Wymagaj umowy sprzedawcy” i pustej treści kandydaci nie widzieli żadnej umowy, a administrator żadnego ostrzeżenia. Pusta treść wyświetla teraz wbudowany, przetłumaczalny szablon obejmujący oferty, rezerwacje, prowizję i wypłaty, anulowania, szkody i ubezpieczenie, dane osobowe, zawieszenie i rozwiązanie umowy oraz zmiany. To punkt wyjścia do przejrzenia, a nie porada prawna. Umowa wyświetla też proste formatowanie (nagłówki #, <strong>pogrubienie</strong>, listy -, linie ---) zamiast surowych symboli.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="raporty-w-strefie-czasowej-witryny">Raporty w strefie czasowej witryny<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pl/blog/rentiva-pro-v6.5.0-release#raporty-w-strefie-czasowej-witryny" class="hash-link" aria-label="Bezpośredni link do Raporty w strefie czasowej witryny" title="Bezpośredni link do Raporty w strefie czasowej witryny" translate="no">​</a></h2>
-<p>Daty rezerwacji w raportach klientów i rezerwacji oraz w eksporcie CSV, zarezerwowane dni w raporcie pojazdów, domyślne zakresy raportów, wygaśnięcie blokady po anulowaniu i dzienne przedziały analityki sprzedawców korzystają teraz ze strefy czasowej witryny, więc rezerwacja złożona około północy nie trafia już do niewłaściwego dnia.</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="poprawki-i-porządki">Poprawki i porządki<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pl/blog/rentiva-pro-v6.5.0-release#poprawki-i-porz%C4%85dki" class="hash-link" aria-label="Bezpośredni link do Poprawki i porządki" title="Bezpośredni link do Poprawki i porządki" translate="no">​</a></h2>
-<ul>
-<li class=""><strong>Ukośniki wsteczne są zachowywane.</strong> Ukośnik wsteczny wpisany w formularzu pojazdu sprzedawcy (tytuł, opis, marka, model, kolor, przebieg, numer rejestracyjny, miasto), w polach wniosku sprzedawcy i notatce o odrzuceniu, w zewnętrznym numerze referencyjnym wypłaty („BANK\6” był zapisywany jako „BANK6”), w wierszach usług dodatkowych transferu oraz w historii wskaźnika sprzedawcy był tracony przy zapisie.</li>
-<li class=""><strong>Tabela sprzedawców:</strong> zmiana filtra na stronie 2 wysyłała stronę 2 z nowym filtrem, a potem stronę 1, a wolna odpowiedź mogła nadpisać nowszą. Strona i filtry zmieniają się teraz razem w jednym żądaniu, tabela i paginacja pozostają widoczne podczas wczytywania, a „Wczytywanie…” wyświetla się tylko przed pierwszą odpowiedzią.</li>
-<li class=""><strong>Ekran edycji pojazdu.</strong> Wyświetla pola Pro w kolejności nowego projektu, po bocznych polach Lite (chyba że samodzielnie ułożyłeś pola), każde z etykietą „Pro”. Pole cyklu życia pokazuje status jako kolorową plakietkę z ostrzeżeniem, gdy zostało 10 dni lub mniej, a jego kolory są czytelne na białym tle. Pola Dokumenty i Transfer korzystają z tych samych stylów, a „tylko wynajem” ukrywa pola transferu natychmiast zamiast je zwijać.</li>
-<li class=""><strong>Karta pojazdu tylko do transferu</strong> nie ma już przycisku porównania, więc porównanie zawiera wyłącznie pojazdy, które można wynająć.</li>
-<li class=""><strong>Współpraca z Lite 6.4.0.</strong> Pro współpracuje z przeprojektowanym formularzem rezerwacji, Moim kontem, porównaniem, kalendarzem, formularzem kontaktowym i opiniami w Lite 6.4.0. Okno usług dodatkowych transferu pokazuje sam symbol waluty witryny, a strona rezerwacji sprzedawcy wczytuje własne style. Zmiana lokalizacji lub uruchomienie importu transferów odświeża zapisaną w pamięci podręcznej listę lokalizacji.</li>
-<li class=""><strong>Przypomnienie o licencji.</strong> W ostatnich 14 dniach podaje datę wygaśnięcia, zawiera odnośnik do strony licencji i oferuje „Przypomnij mi za 3 dni”; wyświetla się na ekranach MHM Rentiva, na stronie Wtyczki i w kokpicie WordPressa zamiast na każdej stronie panelu administracyjnego.</li>
-<li class=""><strong>Turecki:</strong> „Szczegóły” to wszędzie „Ayrıntı”, tak jak w Lite, nagłówek panelu filtrów w katalogu sprzedawców brzmi „Filtre”, a przycisk zastosowania w rejestrze sprzedawcy „Filtrele”.</li>
-</ul>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="co-sprawdzić-po-aktualizacji">Co sprawdzić po aktualizacji<a href="https://maxhandmade.github.io/mhm-rentiva-docs/pl/blog/rentiva-pro-v6.5.0-release#co-sprawdzi%C4%87-po-aktualizacji" class="hash-link" aria-label="Bezpośredni link do Co sprawdzić po aktualizacji" title="Bezpośredni link do Co sprawdzić po aktualizacji" translate="no">​</a></h2>
-<ul>
-<li class=""><strong>Kolejność aktualizacji:</strong> najpierw MHM Rentiva (Lite) 6.4.0, potem Pro 6.5.0. Obie wymagają WordPressa 7.0 lub nowszego (wcześniej 6.7).</li>
-<li class=""><strong>Prowizja:</strong> wiersze zapisane przed tą aktualizacją nie są korygowane; przejrzyj z tą świadomością wcześniejsze zarobki sprzedawców.</li>
-<li class=""><strong>Umowa sprzedawcy:</strong> jeśli opcja „Wymagaj umowy sprzedawcy” jest włączona, przeczytaj tekst, który teraz widzą kandydaci, zwłaszcza jeśli Twój był pusty.</li>
-<li class=""><strong>Wnioski dotyczące prywatności:</strong> poinformuj klientów, że przyciski w Moim koncie wysyłają teraz e-mail z potwierdzeniem.</li>
-<li class=""><strong>Ustawienia Marketplace sprzedawców:</strong> dwa ustawienia dotyczące anulowania są ukryte, ale ich zapisane wartości nadal obowiązują.</li>
-</ul>
-<hr>
-<p><strong>Skąd ją pobrać.</strong> Pro 6.5.0 jest dostępna w tym samym miejscu co wcześniej, dla posiadaczy licencji na wpalemi.com. Najpierw zaktualizuj <a class="" href="https://maxhandmade.github.io/mhm-rentiva-docs/pl/blog/rentiva-v6.4.0-release">MHM Rentiva do 6.4.0</a>. Pełny dziennik zmian jest dołączony do wtyczki w obu językach.</p>]]></content>
-        <author>
-            <name>MaxHandMade</name>
-            <uri>https://github.com/MaxHandMade</uri>
-        </author>
-        <category label="release" term="release"/>
-        <category label="rentiva" term="rentiva"/>
-        <category label="pro" term="pro"/>
-        <category label="vendor" term="vendor"/>
-        <category label="privacy" term="privacy"/>
-        <category label="security" term="security"/>
     </entry>
 </feed>

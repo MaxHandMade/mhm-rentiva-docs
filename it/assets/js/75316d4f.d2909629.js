@@ -1,0 +1,1 @@
+"use strict";(globalThis.webpackChunkwebsite=globalThis.webpackChunkwebsite||[]).push([[91407],{80215(e){e.exports=JSON.parse('{"metadata":{"permalink":"/mhm-rentiva-docs/it/blog","page":1,"postsPerPage":10,"totalPages":13,"totalCount":127,"nextPage":"/mhm-rentiva-docs/it/blog/page/2","blogDescription":"Blog","blogTitle":"Blog"}}')}}]);
