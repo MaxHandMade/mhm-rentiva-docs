@@ -67,12 +67,21 @@ Wird für Buchungen verwendet, die manuell im Admin-Bereich erstellt werden.
 - **Barzahlung:** Wenn du bei der Fahrzeugübergabe bar kassierst, kannst du dies in den Buchungsdetails als „Offline-Zahlung“ markieren.
 - **Banküberweisung:** Funktioniert integriert mit der Methode „BACS“ (Banküberweisung) in WooCommerce. Nach einer Bestellung per Überweisung zeigt die Danke-Seite eine Karte **Deine Überweisung** mit der Bestellnummer als Verwendungszweck, dem zu überweisenden Betrag (die Bestellsumme, wie WooCommerce sie berechnet, einschließlich Steuern, Gutscheinen und Gebühren) und dem bei der Abholung fälligen Betrag. Ein angemeldeter Kunde lädt den Überweisungsbeleg über die Buchung unter „Mein Konto“ hoch (**Beleg hochladen**); ein Gast wird gebeten, den Beleg mit der Bestellnummer an die E-Mail-Adresse des Shops zu senden. Die Buchung wird bestätigt, sobald du die Zahlung freigibst.
   - **Zahlungsfrist:** Solange **Automatische Stornierung aktivieren** eingeschaltet ist, zeigt die Karte zusätzlich **Senden bis** mit der Uhrzeit (Buchungszeitpunkt plus **Zahlungsfrist (Minuten)**) und den Satz „Wird die Zahlung bis dahin nicht bestätigt, wird die Buchung automatisch storniert.“ Die Buchungs-E-Mail an den Kunden endet mit demselben Hinweis, mit Datum und Uhrzeit („Überweisung senden bis: …“); er wird auch angehängt, wenn du den E-Mail-Text bearbeitet hast, und wenn du die E-Mail im Buchungsbildschirm erneut sendest. Er erscheint nicht bei einer Überweisung des Restbetrags, bei ausgeschalteter automatischer Stornierung und bei einer Buchung, die nicht automatisch storniert wird (zum Beispiel eine von Hand als offline erfasste oder eine, die auf eine Erstattungsprüfung wartet).
+  - **Deine Bankdaten (seit 6.10.0):** Auch die Bestätigungs-E-Mail und die Buchung unter Mein Konto zeigen deine Bankkonten, den Verwendungszweck und den zu überweisenden Betrag, für die erste Zahlung und für den Restbetrag.
   - **Belegdatei:** JPG, PNG oder PDF, bis 5 MB (oder das Upload-Limit des Servers, falls es niedriger ist). Eine größere Datei wird mit „Der Beleg ist zu groß. Die maximale Größe beträgt 5 MB.“ abgelehnt.
 - **Unbezahlte Bestellungen:** Eine Bestellung ohne zugehörige Buchung (zum Beispiel von einer abgebrochenen Zahlungsseite) kann nicht bezahlt werden, sodass kein Geld ohne Buchung eingehen kann.
 
 ![Überweisungskarte auf der Dankeseite](/img/docs/screens/thankyou-transfer-send-by.webp)
 
 *Dankeseite: Bankdaten und die Überweisungskarte mit „Senden bis“*
+
+### 8. Buchung auf einer Seite {#one-page-booking}
+
+Seit 6.10.0. Ist **Buchung auf einer Seite** unter **MHM Rentiva > Einstellungen > Tab „Zahlung“** eingeschaltet, führt **Jetzt buchen** bei einem Fahrzeug mit Daten direkt zur Kasse. Dort wählt der Kunde die Daten und die Zusatzleistungen, akzeptiert den Mietvertrag, gibt seine Angaben ein und bezahlt. Es gibt keinen eigenen Buchungsschritt.
+
+- Es ist **bei einer ersten Installation eingeschaltet und auf einer Website, die MHM Rentiva bereits nutzt, ausgeschaltet**, bis du es einschaltest.
+- Der Warenkorb enthält dann immer nur eine Miete.
+- Mieten mit Zahlung bei Abholung, Transfers und Warenkörbe mit anderen Produkten behalten die zwei Schritte.
 
 ---
 
@@ -274,13 +283,20 @@ Wenn du in WooCommerce eine bezahlte Bestellung stornierst, wird die Buchung mit
 
 ### Eine Bestellung mit mehreren Buchungen oder Produkten
 
-Seit 6.8.0 gilt: Stornierst du eine Buchung einer solchen Bestellung, **wird die Bestellung nie erstattet**. Die Buchung wartet in **Prüfung erforderlich**, und ihre Box **Erstattung** nennt den Betrag, der zu ihr gehört. Erstatte in der WooCommerce-Bestellansicht nur **diese Position**. Ein Betrag ohne Position wird bei keiner Buchung erfasst und bringt die Buchungen der Bestellung zur Prüfung. Schreibe danach in der Buchung eine kurze Notiz und klicke auf **Prüfung abschließen**. Die Schritte stehen unter [Buchungen](../03-features-usage/bookings.md#shared-orders).
+Seit 6.10.0 gilt: Stornierst du eine Buchung einer solchen Bestellung, **wird nur ihr eigener Anteil erstattet**, über die Zahlungsmethode der Bestellung. Die anderen Buchungen und Produkte bleiben unberührt. Lässt sich der Anteil nicht sicher berechnen, wird nichts von selbst erstattet: Die Buchung wartet in **Prüfung erforderlich**, und ihre Box **Erstattung** nennt, was zu tun ist. Die Schritte stehen unter [Buchungen](../03-features-usage/bookings.md#shared-orders).
+
+### Eine gesendete Erstattung, die in der Bestellung fehlt {#refund-without-record}
+
+Es kann vorkommen, dass die Zahlungsmethode eine Erstattung sendet, WooCommerce sie aber nicht in der Bestellung speichern kann. Seit 6.10.0 steht dann in der Box **Erstattung** der Buchung **Die Erstattung wurde gesendet, aber die Bestellung enthält keinen Eintrag dazu**, und MHM Rentiva startet für diese Bestellung keine weitere Erstattung.
+
+**Erstatte sie nicht noch einmal.** Prüfe die Erstattung bei deiner Zahlungsmethode und trage sie dann von Hand in der WooCommerce-Bestellung ein.
 
 ---
 
 ## ⏱️ Zahlungsfrist und Zahlungsmethode
 
 - **Die Zahlungsfrist wird ab dem Buchungszeitpunkt gerechnet** und mit der Buchung gespeichert. Die automatische Stornierung liest diesen gespeicherten Zeitpunkt. Ein Kunde, dessen Karte fehlschlägt und der dann zur Banküberweisung wechselt, erhält eine längere Frist, nie eine kürzere. Banküberweisungen nutzen das **Zahlungsfenster für Banküberweisung (Minuten)**, wenn du es festlegst (siehe [Buchungseinstellungen](./booking-settings.md)).
+- **Eine Banküberweisung wartet nie länger als bis zur Abholung** (seit 6.10.0). Liegt die Abholung vor dem Ende des Zahlungsfensters, endet die Zeit mit der Abholung.
 - **Die tatsächliche Zahlungsmethode wird angezeigt.** Das Feld **Zahlungsverwaltung** und die Buchungsliste zeigen die Zahlungsmethode der WooCommerce-Bestellung, zum Beispiel den Titel deines Überweisungs-Gateways, statt eines allgemeinen „Online“.
 - **Der WooCommerce-Bestellbildschirm** listet die internen Schlüssel von MHM Rentiva nicht mehr unter den benutzerdefinierten Feldern auf; ein Link **Buchung: #N** führt dich zur Buchung.
 
@@ -343,6 +359,7 @@ Alle WooCommerce-kompatiblen Plugins funktionieren mit MHM Rentiva. Die am häuf
 ### Änderungsprotokoll
 | Datum | Version | Hinweis |
 | :--- | :--- | :--- |
+| 02.01.2027 | 6.10.0 | Buchung auf einer Seite; eine stornierte Buchung erstattet ihren eigenen Anteil an einer gemeinsamen Bestellung; Erstattungen ohne Eintrag; Bankdaten in der E-Mail und unter Mein Konto; die Überweisungsfrist endet mit der Abholung. |
 | 29.12.2026 | 6.9.0 | **Zahlung bei Abholung**: Mietanfragen ohne Zahlung auf der Website. |
 | 27.12.2026 | 6.8.0 | Mehrere Buchungen oder Produkte in einer Bestellung: eine Stornierung erstattet die Bestellung nie; erstatte die Position der Buchung. |
 | 23.12.2026 | 6.7.0 | Preisänderungen im offenen Warenkorb, Grenzen für Miettage im Checkout, Wiederholen einer abgelehnten Zahlung, späte Anzahlungen und fehlgeschlagene oder zurückgestellte Bestellungen. |

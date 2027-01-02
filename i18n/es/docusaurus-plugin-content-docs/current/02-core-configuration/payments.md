@@ -67,12 +67,21 @@ Se usan para las reservas creadas manualmente desde el panel de administración.
 - **Cobro en efectivo:** Si cobras en efectivo al entregar el vehículo, puedes marcarlo como «Pago fuera de línea» desde los detalles de la reserva.
 - **Transferencia bancaria:** Funciona integrada con el método «BACS» (transferencia bancaria) de WooCommerce. Tras un pedido por transferencia, la página de agradecimiento muestra una tarjeta **Tu transferencia** con el número de pedido como referencia, el importe a enviar (el total del pedido tal como lo cobra WooCommerce, incluidos impuestos, cupones y cargos) y el importe a pagar en la recogida. Un cliente con sesión iniciada sube el justificante de la transferencia desde la reserva en Mi cuenta (**Subir comprobante**); a un invitado se le pide que envíe el justificante por correo electrónico, con el número de pedido, a la dirección de correo de la tienda. La reserva se confirma cuando apruebas el pago.
   - **Hora límite de pago:** mientras **Activar cancelación automática** está activa, la tarjeta muestra además **Enviar antes de** con la hora (la hora de la reserva más el **Plazo de pago (minutos)**) y la frase «Si el pago no se aprueba antes de esa hora, la reserva se cancela automáticamente.». El correo de la reserva del cliente termina con el mismo aviso, con fecha y hora («Envía tu transferencia antes de: …»); se añade aunque hayas editado el cuerpo del correo, y también cuando vuelves a enviar el correo desde la pantalla de la reserva. No se muestra en una transferencia del importe restante, con la cancelación automática desactivada ni en una reserva que no se cancela automáticamente (por ejemplo, una que introdujiste a mano como fuera de línea o una que espera una revisión de reembolso).
+  - **Los datos de tu cuenta (desde la 6.10.0):** el correo de confirmación y la reserva en Mi cuenta muestran además tus cuentas bancarias, la referencia y el importe a enviar, para el primer pago y para el importe restante.
   - **Archivo del comprobante:** JPG, PNG o PDF, de hasta 5 MB (o el límite de subida del servidor, si es menor). Un archivo mayor se rechaza con «El comprobante es demasiado grande. El tamaño máximo es 5 MB.»
 - **Pedidos no pagados:** Un pedido que no tiene una reserva detrás (por ejemplo, una página de pago que se interrumpió) no se puede pagar, así que no puede llegar dinero sin una reserva.
 
 ![Tarjeta de transferencia en la página de agradecimiento](/img/docs/screens/thankyou-transfer-send-by.webp)
 
 *Página de agradecimiento: datos bancarios y la tarjeta de transferencia con "Enviar antes de"*
+
+### 8. Reserva en una sola página {#one-page-booking}
+
+Desde la 6.10.0. Con **Reserva en una sola página** activada en **MHM Rentiva > Ajustes > pestaña Pago**, el botón **Reservar ahora** de un coche con fechas lleva directamente a la página de finalizar compra. Allí el cliente elige las fechas y los extras, acepta el contrato de alquiler, introduce sus datos y paga. No hay un paso de reserva aparte.
+
+- Está **activada en una primera instalación y desactivada en un sitio que ya usa MHM Rentiva**, hasta que la actives.
+- En ese caso, el carrito contiene un solo alquiler cada vez.
+- Los alquileres que se pagan en la recogida, los traslados y los carritos con otros productos mantienen los dos pasos.
 
 ---
 
@@ -274,13 +283,20 @@ Cuando cancelas un pedido pagado en WooCommerce, la reserva se cancela con él y
 
 ### Un pedido con varias reservas o productos
 
-Desde la 6.8.0, cancelar una reserva de un pedido así **nunca reembolsa el pedido**. La reserva espera en **Requiere revisión** y su caja **Reembolso** indica el importe que le corresponde. En la pantalla del pedido de WooCommerce, reembolsa solo **esa línea**. Un importe sin línea no se anota en ninguna reserva y manda a revisión las reservas del pedido. Después escribe una nota breve en la reserva y pulsa **Cerrar la revisión**. Los pasos están en [Reservas](../03-features-usage/bookings.md#shared-orders).
+Desde la 6.10.0, cancelar una reserva de un pedido así **reembolsa solo su parte**, a través del método de pago del pedido. Las demás reservas y productos no se tocan. Cuando la parte no se puede calcular con seguridad, no se reembolsa nada por sí solo: la reserva espera en **Requiere revisión** y su caja **Reembolsar** indica qué hacer. Los pasos están en [Reservas](../03-features-usage/bookings.md#shared-orders).
+
+### Un reembolso que se envió pero no consta en el pedido {#refund-without-record}
+
+Puede ocurrir que el método de pago envíe un reembolso, pero WooCommerce no pueda guardarlo en el pedido. Desde la 6.10.0, la caja **Reembolsar** de la reserva dice entonces **El reembolso se envió, pero el pedido no tiene constancia de él**, y MHM Rentiva no inicia ningún otro reembolso en ese pedido.
+
+**No lo reembolses de nuevo.** Comprueba el reembolso en tu método de pago y luego regístralo manualmente en el pedido de WooCommerce.
 
 ---
 
 ## ⏱️ Plazo de pago y método de pago
 
 - **El plazo de pago se cuenta desde la hora de la reserva** y se guarda con la reserva. La cancelación automática lee esa hora guardada. Un cliente cuya tarjeta falla y que cambia después a transferencia bancaria recibe un plazo más largo, nunca más corto. Las transferencias bancarias usan **Plazo de pago por transferencia bancaria (minutos)** cuando lo has configurado (consulta [Ajustes de reservas](./booking-settings.md)).
+- **Una transferencia bancaria nunca espera más allá de la recogida** (desde la 6.10.0). Cuando la recogida llega antes que el plazo de pago, el tiempo termina en la recogida.
 - **Se muestra el método de pago real.** El cuadro **Gestión de pagos** y la lista de reservas muestran el método de pago del pedido de WooCommerce, por ejemplo el título de tu pasarela de transferencia bancaria, en lugar de un genérico «En línea».
 - **La pantalla de pedido de WooCommerce** ya no muestra las claves internas de MHM Rentiva entre los campos personalizados; un enlace **Reserva: #N** te lleva a la reserva.
 
@@ -343,6 +359,7 @@ Todos los plugins compatibles con WooCommerce funcionan con MHM Rentiva. Los má
 ### Registro de cambios
 | Fecha | Versión | Nota |
 | :--- | :--- | :--- |
+| 02.01.2027 | 6.10.0 | Reserva en una sola página; una reserva cancelada reembolsa su parte de un pedido compartido; reembolsos sin constancia; datos bancarios en el correo y en Mi cuenta; el plazo de la transferencia termina en la recogida. |
 | 29.12.2026 | 6.9.0 | **Pago en la recogida**: solicitudes de alquiler sin pago en el sitio. |
 | 27.12.2026 | 6.8.0 | Varias reservas o productos en un pedido: cancelar una nunca reembolsa el pedido; reembolsa la línea de la reserva. |
 | 23.12.2026 | 6.7.0 | Cambios de precio en un carrito abierto, límites de días de alquiler en el pago, repetir un pago rechazado, anticipos tardíos y pedidos fallidos o en espera. |

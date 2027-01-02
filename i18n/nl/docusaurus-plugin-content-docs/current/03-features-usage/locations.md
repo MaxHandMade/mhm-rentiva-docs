@@ -41,6 +41,7 @@ Gebruik het formulier naast de lijst (op een telefoon klapt het boven de lijst).
 - **Type:** Luchthaven, Hotel, Haven / Cruise, Trein- / Busstation, Stadscentrum, Ziekenhuis / Kliniek, of een van je eigen types (zie [Transferinstellingen](../02-core-configuration/transfer-settings.md)). Een transfer die begint op een locatie van het type **Luchthaven** krijgt de functies voor [ophalen op de luchthaven](./vip-transfer.md#airport-pickup).
 - **Volgorde:** Lagere nummers komen als eerste in lijsten.
 - **Waar het wordt getoond:** Vink **Zoekopdrachten autoverhuur** aan als de plaats een ophaal- en inleverpunt voor verhuur kan zijn, en **Zoekopdrachten transfer** als het het vertrek- of aankomstpunt van een transferroute kan zijn. Een locatie waarvoor transfer is uitgeschakeld, kan niet worden gebruikt op een nieuwe route. Een route die de locatie al gebruikt blijft bestaan, wordt gemarkeerd met "Locatie gesloten voor transfers" en wordt niet meer getoond in zoekopdrachten.
+- **Informatie voor bezoekers (optioneel)** (sinds Pro 6.10.0): **Straatadres**, **Telefoon**, **Openingstijden** en **Positie op de kaart**. Voor de positie klik je met de rechtermuisknop op de plek op een kaart, kopieer je de twee getallen en plak je ze. Een thema dat dit ondersteunt, toont deze informatie aan bezoekers.
 
 Een nieuwe locatie verschijnt pas in zoekopdrachten voor transfers als je haar aan een route koppelt.
 
@@ -94,6 +95,7 @@ Elke locatie heeft een **stad**. Zo blijven aanbieders binnen hun eigen gebied:
 ### Wijzigingslogboek
 | Datum | Versie | Opmerking |
 | :--- | :--- | :--- |
+| 02.01.2027 | Pro 6.10.0 | Adres, telefoon, openingstijden en positie op de kaart voor bezoekers. |
 | 01.12.2026 | Pro 6.7.0 | Locaties en Routes vormen één scherm met twee tabbladen; een locatie die in gebruik is kan niet worden verwijderd; velden die het formulier niet heeft, zijn van deze pagina verwijderd. |
 | 23.04.2026 | 4.27.2 | Documentatie gesynchroniseerd met de huidige pluginversie. |
 | 26.03.2026 | 4.23.0 | Documentatie voor het veld Stad en de hiërarchie Stad→Punt toegevoegd. |

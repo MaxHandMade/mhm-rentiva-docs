@@ -41,6 +41,7 @@ Use o formulário ao lado da lista (no celular, ele aparece acima da lista). Ele
 - **Tipo:** Aeroporto, Hotel, Porto / Cruzeiro, Estação de trem / ônibus, Centro da cidade, Hospital / Clínica ou um dos seus próprios tipos (consulte [Configurações de traslado](../02-core-configuration/transfer-settings.md)). Um traslado que começa em um local do tipo **Aeroporto** recebe os recursos de [retirada no aeroporto](./vip-transfer.md#airport-pickup).
 - **Ordem:** Números menores aparecem primeiro nas listas.
 - **Onde aparece:** Marque **Buscas de aluguel de carro** se o lugar puder ser um ponto de retirada e devolução para aluguéis, e **Buscas de transfer** se puder ser a partida ou a chegada de uma rota de traslado. Um local com traslado desativado não pode ser usado em uma nova rota. Uma rota que já o utiliza permanece, é marcada como "Local fechado para transfers" e deixa de aparecer nas buscas.
+- **Informações para os visitantes (opcional)** (desde o Pro 6.10.0): **Endereço**, **Telefone**, **Horário de funcionamento** e **Posição no mapa**. Para a posição, clique com o botão direito no lugar em um mapa, copie os dois números e cole-os. Um tema compatível mostra essas informações aos visitantes.
 
 Um novo local não aparece nas buscas de traslado até que você o vincule a uma rota.
 
@@ -94,6 +95,7 @@ Todo local tem uma **cidade**. Isso mantém os fornecedores restritos à própri
 ### Registro de alterações
 | Data | Versão | Observação |
 | :--- | :--- | :--- |
+| 02.01.2027 | Pro 6.10.0 | Endereço, telefone, horário de funcionamento e posição no mapa para os visitantes. |
 | 01.12.2026 | Pro 6.7.0 | Locais e Rotas são uma única tela com duas abas; um local em uso não pode ser excluído; campos que o formulário não tem foram removidos desta página. |
 | 23.04.2026 | 4.27.2 | Documentação sincronizada com a versão atual do plugin. |
 | 26.03.2026 | 4.23.0 | Adicionada a documentação do campo Cidade e da hierarquia Cidade→Ponto. |

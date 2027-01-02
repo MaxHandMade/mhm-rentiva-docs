@@ -80,6 +80,13 @@ The topics below are organized around the scenarios most frequently seen in supp
 - **Since 6.4.0:** the vehicle page's availability message and the search sidebar's fuel, transmission and category names appear in each visitor's own language. MHM Rentiva's shared caches hold no text; category names are read from your translation plugin's terms.
 - **Fix if one language still shows wrong names:** translate the vehicle categories in your translation plugin, and clear your page cache.
 
+### How do I set up a site in more than one language? {#multilingual-site}
+Since 6.10.0, links, vehicle addresses, the language menu and hreflang lead to the page in the visitor's language. This was tested with Polylang.
+1. **Pages:** create each MHM Rentiva page once per language, and link the pages as translations of each other in your language plugin.
+2. **Vehicles:** do not translate them. Keep one copy of each vehicle; it is shown in every language. If your language plugin keeps a copy for every language, each copy has its own calendar and the same vehicle can be rented twice. MHM Rentiva warns you about this.
+3. **Cart, checkout and My Account:** these pages belong to WooCommerce, so the WooCommerce add-on of your language plugin maps them. With free Polylang alone, the checkout appears in the main language.
+4. **Vendor pages (Pro):** the vendor directory and every vendor page have an address in each language. The word in the address is the same in every language.
+
 ### Map or Location services are not working?
 - **Reason:** Invalid Google Maps API key or restricted HTTP referer.
 - **Fix:** Test the key from MHM Rentiva > Settings > API tab.
@@ -95,6 +102,7 @@ If the issue persists, follow these steps:
 ## Changelog
 | Date | Version | Note |
 |---|---|---|
+| 02.01.2027 | 6.10.0 | Setting up a multilingual site. |
 | 23.12.2026 | 6.7.0 | Prices that cannot be calculated and bookings refused for the number of days. |
 | 01.12.2026 | 6.5.0 | Remaining payment question added. |
 | 18.11.2026 | 6.4.0 | Multilingual (Polylang/WPML) note added. |

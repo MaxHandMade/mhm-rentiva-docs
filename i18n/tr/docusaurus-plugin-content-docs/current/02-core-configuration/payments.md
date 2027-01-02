@@ -67,12 +67,21 @@ Yönetim panelinden manuel oluşturulan rezervasyonlar için kullanılır.
 - **Elden Tahsilat:** Aracı teslim ederken nakit ödeme alıyorsanız, rezervasyon detayından "Offline Payment" olarak işaretleyebilirsiniz.
 - **Banka Havalesi:** WooCommerce üzerindeki "BACS" (Banka Havalesi) yöntemiyle entegre çalışır. Havale siparişinden sonra teşekkür sayfasında, sipariş numarasını referans olarak, gönderilecek tutarı (WooCommerce'in tahsil ettiği sipariş toplamı; vergi, kupon ve ücretler dahil) ve teslimde ödenecek tutarı gösteren **Havaleniz** kartı çıkar. Giriş yapmış müşteri dekontu Hesabım'daki rezervasyondan yükler (**Dekont yükle**); misafirden dekontu sipariş numarasıyla birlikte mağazanın e-posta adresine göndermesi istenir. Ödemeyi onayladığınızda rezervasyon kesinleşir.
   - **Son ödeme saati:** **Otomatik iptali etkinleştir** açıkken kartta ayrıca saatle birlikte **Son gönderim** satırı (rezervasyon anı + **Ödeme son tarihi (dakika)**) ve "Ödeme bu saate kadar onaylanmazsa rezervasyon otomatik olarak iptal edilir." cümlesi görünür. Müşterinin rezervasyon e-postası da aynı bilgiyle, tarih ve saatle biter ("Havale için son gönderim: …"); e-posta gövdesini değiştirmiş olsanız da ve e-postayı rezervasyon ekranından yeniden gönderdiğinizde de eklenir. Kalan tutarın havalesinde, otomatik iptal kapalıyken ve otomatik iptal edilmeyen bir rezervasyonda (örneğin elle çevrim dışı girdiğiniz ya da iade incelemesi bekleyen bir rezervasyon) görünmez.
+  - **Hesap bilgileriniz (6.10.0'dan beri):** onay e-postası ve Hesabım'daki rezervasyon da banka hesaplarınızı, açıklama numarasını ve gönderilecek tutarı gösterir; hem ilk ödeme hem kalan tutar için.
   - **Dekont dosyası:** JPG, PNG ya da PDF, en fazla 5 MB (sunucunun yükleme sınırı daha düşükse o). Daha büyük dosya "Dekont çok büyük. En fazla 5 MB yükleyebilirsiniz." mesajıyla reddedilir.
 - **Ödenmemiş siparişler:** Arkasında rezervasyon olmayan bir sipariş (örneğin yarıda kesilen bir ödeme sayfası) ödenemez; böylece rezervasyonsuz para gelmez.
 
 ![Teşekkür sayfasında havale kartı](/img/docs/screens/thankyou-transfer-send-by.webp)
 
 *Teşekkür sayfası: banka bilgileri ve "Son gönderim" satırıyla havale kartı*
+
+### 8. Tek Sayfada Rezervasyon {#one-page-booking}
+
+6.10.0'dan beri. **MHM Rentiva > Ayarlar > Ödeme sekmesi** altındaki **Tek sayfada rezervasyon** açıkken, tarihi seçilmiş bir araçta **Rezervasyon yap** doğrudan ödeme sayfasına götürür. Müşteri tarihleri ve ek hizmetleri orada seçer, kiralama sözleşmesini kabul eder, bilgilerini girer ve öder. Ayrı bir rezervasyon adımı yoktur.
+
+- **İlk kurulumda açık, MHM Rentiva'yı zaten kullanan sitede kapalıdır**; siz açana kadar kapalı kalır.
+- Sepet o zaman aynı anda tek kiralama tutar.
+- Teslimde ödenen kiralamalar, transferler ve başka ürün taşıyan sepetler iki adımı korur.
 
 ---
 
@@ -274,13 +283,20 @@ WooCommerce'te ödenmiş bir siparişi iptal ettiğinizde rezervasyon da iptal e
 
 ### Birkaç rezervasyon ya da ürün içeren sipariş
 
-6.8.0'dan itibaren böyle bir siparişteki bir rezervasyonu iptal etmek **siparişi hiçbir zaman iade etmez**. Rezervasyon **İnceleme gerekiyor** durumunda bekler ve **İade** kutusu ona ait tutarı yazar. WooCommerce sipariş ekranında yalnız **o satırı** iade edin. Satır seçmeden girilen tutar hiçbir rezervasyona yazılmaz ve siparişin rezervasyonlarını incelemeye düşürür. Sonra rezervasyonda kısa bir not yazıp **İncelemeyi kapat** düğmesine basın. Adımlar [Rezervasyonlar](../03-features-usage/bookings.md#shared-orders) sayfasında.
+6.10.0'dan itibaren böyle bir siparişteki bir rezervasyonu iptal etmek **yalnız onun payını iade eder**; iade siparişin ödeme yöntemiyle yapılır. Öteki rezervasyonlara ve ürünlere dokunulmaz. Pay kesin olarak hesaplanamazsa hiçbir tutar kendiliğinden iade edilmez: rezervasyon **İnceleme gerekiyor** durumunda bekler ve **İade** kutusu ne yapılacağını yazar. Adımlar [Rezervasyonlar](../03-features-usage/bookings.md#shared-orders) sayfasında.
+
+### Gönderilmiş ama siparişte kaydı olmayan iade {#refund-without-record}
+
+Ödeme yöntemi iadeyi gönderdiği hâlde WooCommerce onu siparişe kaydedemeyebilir. 6.10.0'dan itibaren rezervasyonun **İade** kutusu bu durumda **İade gönderildi ama siparişte kaydı yok** yazar ve MHM Rentiva o siparişte yeni iade başlatmaz.
+
+**Tekrar iade etmeyin.** İadeyi ödeme yönteminizde kontrol edin, sonra WooCommerce siparişine elle kaydedin.
 
 ---
 
 ## ⏱️ Ödeme Son Tarihi ve Ödeme Yöntemi
 
 - **Ödeme son tarihi rezervasyon anından itibaren sayılır** ve rezervasyonla birlikte saklanır. Otomatik iptal bu saklanan zamanı okur. Kartı reddedilip banka havalesine geçen müşteri daha uzun bir son tarih alır, hiçbir zaman daha kısa değil. Banka havaleleri, belirlediyseniz **Banka havalesi ödeme süresi (dakika)** değerini kullanır (bkz. [Rezervasyon Yönetimi (Ayarlar)](./booking-settings.md)).
+- **Banka havalesi, aracın alış saatinden daha uzun beklemez** (6.10.0'dan beri). Alış saati ödeme süresinden önceyse süre alış saatinde biter.
 - **Gerçek ödeme yöntemi gösterilir.** **Ödeme yönetimi** kutusu ve rezervasyon listesi, genel bir "Çevrimiçi" yerine WooCommerce siparişinin ödeme yöntemini, örneğin banka havalesi ağ geçidinizin başlığını gösterir.
 - **WooCommerce sipariş ekranı** artık MHM Rentiva'nın iç anahtarlarını özel alanlar arasında listelemez; bir **Rezervasyon: #N** bağlantısı sizi rezervasyona götürür.
 
@@ -343,6 +359,7 @@ WooCommerce ile uyumlu tüm eklentiler MHM Rentiva ile çalışır. En sık kull
 ### Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
+| 02.01.2027 | 6.10.0 | Tek sayfada rezervasyon; iptal edilen rezervasyon ortak siparişte yalnız kendi payını iade eder; kaydı olmayan iade; e-postada ve Hesabım'da banka bilgileri; havale süresi alış saatinde biter. |
 | 29.12.2026 | 6.9.0 | **Teslimde ödeme**: sitede ödeme alınmadan rezervasyon talebi. |
 | 27.12.2026 | 6.8.0 | Tek siparişte birkaç rezervasyon ya da ürün: birini iptal etmek siparişi iade etmez; rezervasyonun satırını iade edin. |
 | 23.12.2026 | 6.7.0 | Açık sepette fiyat değişikliği, ödemede kiralama günü sınırları, reddedilen ödemeyi yeniden deneme, geç kalan kapora, başarısız ya da beklemedeki siparişler. |

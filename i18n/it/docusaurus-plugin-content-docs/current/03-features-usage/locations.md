@@ -41,6 +41,7 @@ Usa il modulo accanto all'elenco (su un telefono viene spostato sopra l'elenco).
 - **Tipo:** Aeroporto, Hotel, Porto / Crociera, Stazione ferroviaria / degli autobus, Centro città, Ospedale / Clinica, oppure uno dei tuoi tipi personalizzati (vedi [Impostazioni transfer](../02-core-configuration/transfer-settings.md)). Un transfer che parte da una località di tipo **Aeroporto** ottiene le funzionalità di [ritiro in aeroporto](./vip-transfer.md#airport-pickup).
 - **Ordine:** I numeri più bassi vengono mostrati per primi negli elenchi.
 - **Dove viene mostrata:** Spunta **Ricerche di noleggio auto** se il luogo può essere un punto di ritiro e riconsegna per i noleggi, e **Ricerche di trasferimento** se può essere la partenza o l'arrivo di un percorso transfer. Una località con il transfer disattivato non può essere usata in un nuovo percorso. Un percorso che la usa già resta, viene contrassegnato con "Località chiusa ai trasferimenti" e non compare più nelle ricerche.
+- **Informazioni per i visitatori (facoltativo)** (da Pro 6.10.0): **Indirizzo**, **Telefono**, **Orari di apertura** e **Posizione sulla mappa**. Per la posizione, fai clic con il tasto destro sul luogo in una mappa, copia i due numeri e incollali. Un tema che lo supporta mostra queste informazioni ai visitatori.
 
 Una nuova località non compare nelle ricerche di transfer finché non la colleghi a un percorso.
 
@@ -94,6 +95,7 @@ Ogni località ha una **città**. Questo mantiene i venditori nella propria zona
 ### Registro delle modifiche
 | Data | Versione | Nota |
 | :--- | :--- | :--- |
+| 02.01.2027 | Pro 6.10.0 | Indirizzo, telefono, orari di apertura e posizione sulla mappa per i visitatori. |
 | 01.12.2026 | Pro 6.7.0 | Località e Percorsi sono un'unica schermata con due schede; una località in uso non può essere eliminata; rimossi da questa pagina i campi che il modulo non ha. |
 | 23.04.2026 | 4.27.2 | Documentazione sincronizzata con la versione attuale del plugin. |
 | 26.03.2026 | 4.23.0 | Aggiunta la documentazione del campo Città e della gerarchia Città→Punto. |

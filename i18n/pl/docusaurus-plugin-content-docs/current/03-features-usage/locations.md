@@ -41,6 +41,7 @@ Użyj formularza obok listy (na telefonie jest on wyświetlany nad listą). Zawi
 - **Rodzaj:** Lotnisko, Hotel, Port / Terminal wycieczkowy, Dworzec kolejowy / autobusowy, Centrum miasta, Szpital / Klinika lub jeden z Twoich własnych rodzajów (zobacz [Ustawienia transferu](../02-core-configuration/transfer-settings.md)). Transfer rozpoczynający się w lokalizacji typu **Lotnisko** otrzymuje funkcje [odbioru z lotniska](./vip-transfer.md#airport-pickup).
 - **Kolejność:** Niższe liczby są wyświetlane na listach jako pierwsze.
 - **Gdzie jest wyświetlana:** Zaznacz **Wyszukiwanie samochodów do wynajęcia**, jeśli miejsce może być punktem odbioru i zwrotu pojazdu przy wynajmie, oraz **Wyszukiwanie transferów**, jeśli może być punktem wyjazdu lub przyjazdu trasy transferu. Lokalizacji z wyłączonym transferem nie można użyć w nowej trasie. Trasa, która już jej używa, pozostaje, jest oznaczona jako „Lokalizacja niedostępna dla transferów” i nie jest już wyświetlana w wynikach wyszukiwania.
+- **Informacje dla odwiedzających (opcjonalnie)** (od wersji Pro 6.10.0): **Ulica i numer**, **Numer telefonu**, **Godziny otwarcia** i **Położenie na mapie**. Aby podać położenie, kliknij miejsce na mapie prawym przyciskiem myszy, skopiuj dwie liczby i wklej je. Motyw, który to obsługuje, pokazuje te informacje odwiedzającym.
 
 Nowa lokalizacja nie jest wyświetlana w wyszukiwaniu transferów, dopóki nie połączysz jej z trasą.
 
@@ -94,6 +95,7 @@ Każda lokalizacja ma przypisane **miasto**. Dzięki temu sprzedawcy pozostają 
 ### Historia zmian
 | Data | Wersja | Uwagi |
 | :--- | :--- | :--- |
+| 02.01.2027 | Pro 6.10.0 | Adres, numer telefonu, godziny otwarcia i położenie na mapie dla odwiedzających. |
 | 01.12.2026 | Pro 6.7.0 | Lokalizacje i Trasy są jednym ekranem z dwiema zakładkami; używanej lokalizacji nie można usunąć; usunięto z tej strony pola, których nie ma w formularzu. |
 | 23.04.2026 | 4.27.2 | Dokumentacja zsynchronizowana z bieżącym wydaniem wtyczki. |
 | 26.03.2026 | 4.23.0 | Dodano dokumentację pola Miasto i hierarchii Miasto→Punkt. |

@@ -99,7 +99,7 @@ Il pannello del prezzo mostra una riga **Differenza giornaliera** quando una sta
 Apri una prenotazione dall'elenco per modificarla. L'intestazione riporta "← Prenotazioni · Dettagli di cliente, veicolo e pagamento". Il layout predefinito è:
 
 **Colonna destra**
-- **Stato prenotazione:** un breve riepilogo (veicolo, giorni, totale), il pulsante **Annulla prenotazione** con la nota "L'annullamento avvia il rimborso dell'importo pagato e invia una notifica al cliente.", e i consueti pulsanti **Aggiorna** e **Sposta nel cestino**. Per un ordine che contiene anche altre prenotazioni o prodotti, nessun rimborso parte automaticamente (consulta [più sotto](#shared-orders)).
+- **Stato prenotazione:** un breve riepilogo (veicolo, giorni, totale), il pulsante **Annulla prenotazione** con la nota "L'annullamento avvia il rimborso dell'importo pagato e invia una notifica al cliente.", e i consueti pulsanti **Aggiorna** e **Sposta nel cestino**. Per un ordine che contiene anche altre prenotazioni o prodotti, viene rimborsata solo la quota di questa prenotazione (consulta [più sotto](#shared-orders)).
 - **Account cliente:** nome ed email del cliente, un link **Visualizza il profilo del cliente** e una riga **Paese / provincia** (il paese e la provincia di fatturazione WooCommerce del cliente). Se non è collegato alcun account e la prenotazione ha un'email, **Crea account cliente** ne crea uno e il cliente riceve un'email per impostare la password. Il riquadro mostra anche la riga **Contratto di noleggio**: **Accettato** con la data e la versione del testo, oppure "Nessuna accettazione (prenotazione dell'amministratore)" per una prenotazione che hai inserito manualmente.
 - **Ricevuta di pagamento:** mostrato solo quando il cliente ha caricato una ricevuta di bonifico bancario. Consulta [Ricevuta del cliente](#customer-receipt).
 - **Rimborso:** lo stato del rimborso e le azioni di rimborso. Consulta [Annullamento e rimborso](#cancellation-and-refund).
@@ -245,7 +245,9 @@ Dalla 6.6.0, una prenotazione finisce in **Da verificare** anche quando annulli 
 
 ### Un ordine con più prenotazioni o prodotti {#shared-orders}
 
-Un cliente può pagare due noleggi, oppure un noleggio e un prodotto del negozio, in un unico ordine. Dalla 6.8.0, **annullare una di queste prenotazioni non rimborsa mai l'ordine** e non tocca le altre prenotazioni. La prenotazione annullata ti attende in **Da verificare**:
+Un cliente può pagare due noleggi, oppure un noleggio e un prodotto del negozio, in un unico ordine. Dalla 6.10.0, **annullare una di queste prenotazioni rimborsa solo la sua quota**, tramite il metodo di pagamento dell'ordine, e non tocca le altre prenotazioni. Il riquadro **Rimborso** mostra l'importo prima dell'annullamento. Un metodo di pagamento che non può restituire il denaro da solo, come il bonifico bancario, lascia la quota nello stato **In attesa di consegna a mano**.
+
+**Quando decide una persona.** Se la quota non può essere calcolata con certezza, nulla viene rimborsato automaticamente. Con Pro, succede anche quando l'ordine contiene la prenotazione di un altro venditore. La prenotazione annullata ti attende allora in **Da verificare**:
 
 1. Apri la prenotazione. Il riquadro **Rimborso** indica ciascun ordine e l'importo che appartiene a questa prenotazione, ad esempio "Ordine #123, solo la riga di questa prenotazione: …".
 2. Segui quel link fino alla schermata dell'ordine WooCommerce e rimborsa **la riga di questa prenotazione**, con quell'importo. Non rimborsare l'intero ordine.
@@ -257,6 +259,8 @@ Un cliente può pagare due noleggi, oppure un noleggio e un prodotto del negozio
 **Rimborsa sempre una riga.** Un importo inserito senza scegliere una riga non viene assegnato a nessuna prenotazione, e le prenotazioni di quell'ordine vengono messe in verifica del rimborso. L'ordine riceve una nota. Se il denaro era destinato a una prenotazione, elimina quel rimborso e inseriscilo di nuovo sulla riga di quella prenotazione con il pulsante di rimborso manuale: non invia denaro una seconda volta.
 
 Il mio account, le email e le schermate delle prenotazioni mostrano quanto è stato pagato e rimborsato per quella prenotazione, non per l'intero ordine.
+
+**Il rimborso è stato inviato, ma nell'ordine non risulta registrato.** Lo vedi quando il metodo di pagamento ha inviato il denaro e WooCommerce non è riuscito a salvare il rimborso. Non rimborsarlo di nuovo: verifica con il metodo di pagamento, poi registralo manualmente nell'ordine. Fino ad allora MHM Rentiva non avvia altri rimborsi su quell'ordine.
 
 **Rimborso dalla schermata dell'ordine WooCommerce.** Se lì un ordine viene rimborsato completamente:
 - Una prenotazione non ancora iniziata (In attesa, In attesa di pagamento, Confermata) viene annullata e le sue date vengono liberate; lo stato del pagamento diventa Rimborsato.
@@ -298,6 +302,7 @@ Gli elenchi e i widget delle prenotazioni mostrano il numero dell'ordine WooComm
 ### Registro delle modifiche
 | Data | Versione | Nota |
 | :--- | :--- | :--- |
+| 02.01.2027 | 6.10.0 | Una prenotazione annullata rimborsa la sua quota di un ordine condiviso; un rimborso inviato ma assente nell'ordine viene segnalato e non inviato di nuovo. |
 | 29.12.2026 | 6.9.0 | Richieste di noleggio: approva o rifiuta, segna il pagamento e annulla il segno. |
 | 27.12.2026 | 6.8.0 | Annullare una prenotazione di un ordine condiviso non rimborsa più l'ordine: rimborsa la sua riga, poi chiudi la verifica. |
 | 23.12.2026 | 6.7.0 | Limiti dei giorni di noleggio per le prenotazioni inserite o modificate dallo staff, **Salva al di fuori delle regole di noleggio** e la riga Differenza giornaliera. |

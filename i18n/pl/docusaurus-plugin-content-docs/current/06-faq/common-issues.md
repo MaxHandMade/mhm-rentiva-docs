@@ -80,6 +80,13 @@ Poniższe tematy uporządkowano według scenariuszy najczęściej pojawiających
 - **Od wersji 6.4.0:** komunikat o dostępności na stronie pojazdu oraz nazwy rodzajów paliwa, skrzyń biegów i kategorii w pasku bocznym wyszukiwania są wyświetlane w języku danego odwiedzającego. Współdzielone pamięci podręczne MHM Rentiva nie przechowują tekstu; nazwy kategorii są odczytywane z terminów Twojej wtyczki tłumaczeniowej.
 - **Rozwiązanie, jeśli w jednym języku nadal widać błędne nazwy:** przetłumacz kategorie pojazdów we wtyczce tłumaczeniowej i wyczyść pamięć podręczną stron.
 
+### Jak skonfigurować witrynę w więcej niż jednym języku? {#multilingual-site}
+Od wersji 6.10.0 odnośniki, adresy pojazdów, menu języków i hreflang prowadzą do strony w języku odwiedzającego. Przetestowano to z Polylang.
+1. **Strony:** utwórz każdą stronę MHM Rentiva osobno dla każdego języka i połącz te strony jako swoje tłumaczenia we wtyczce językowej.
+2. **Pojazdy:** nie tłumacz ich. Zachowaj jedną kopię każdego pojazdu; jest ona wyświetlana w każdym języku. Jeśli Twoja wtyczka językowa przechowuje kopię dla każdego języka, każda kopia ma własny kalendarz i ten sam pojazd może zostać wynajęty dwa razy. MHM Rentiva ostrzega o tym.
+3. **Koszyk, strona płatności i Moje konto:** te strony należą do WooCommerce, więc przypisuje je dodatek WooCommerce do Twojej wtyczki językowej. Z samym darmowym Polylang strona płatności pojawia się w języku głównym.
+4. **Strony sprzedawców (Pro):** katalog sprzedawców i każda strona sprzedawcy mają adres w każdym języku. Słowo w adresie jest takie samo we wszystkich językach.
+
 ### Mapa lub usługi lokalizacji nie działają?
 - **Powód:** Nieprawidłowy klucz API Google Maps lub ograniczony HTTP referer.
 - **Rozwiązanie:** Przetestuj klucz w MHM Rentiva > Ustawienia > karta API.
@@ -95,6 +102,7 @@ Jeśli problem nie ustępuje, wykonaj następujące kroki:
 ## Historia zmian
 | Data | Wersja | Uwagi |
 |---|---|---|
+| 02.01.2027 | 6.10.0 | Konfiguracja witryny wielojęzycznej. |
 | 23.12.2026 | 6.7.0 | Ceny, których nie można obliczyć, oraz rezerwacje odrzucane z powodu liczby dni. |
 | 01.12.2026 | 6.5.0 | Dodano pytanie dotyczące płatności pozostałej kwoty. |
 | 18.11.2026 | 6.4.0 | Dodano uwagę o wielojęzyczności (Polylang/WPML). |

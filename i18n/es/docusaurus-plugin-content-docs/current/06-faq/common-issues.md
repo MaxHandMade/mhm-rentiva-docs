@@ -80,6 +80,13 @@ Los temas siguientes están organizados en torno a los escenarios que aparecen c
 - **Desde la 6.4.0:** el mensaje de disponibilidad de la página del vehículo y los nombres de combustible, transmisión y categoría de la barra lateral de búsqueda aparecen en el idioma de cada visitante. Las cachés compartidas de MHM Rentiva no almacenan texto; los nombres de las categorías se leen de los términos de tu plugin de traducción.
 - **Solución si un idioma sigue mostrando nombres incorrectos:** traduce las categorías de vehículos en tu plugin de traducción y vacía la caché de página.
 
+### ¿Cómo configuro un sitio en más de un idioma? {#multilingual-site}
+Desde la 6.10.0, los enlaces, las direcciones de los vehículos, el menú de idiomas y hreflang llevan a la página en el idioma del visitante. Se ha probado con Polylang.
+1. **Páginas:** crea cada página de MHM Rentiva una vez por idioma y enlaza las páginas como traducciones entre sí en tu plugin de idiomas.
+2. **Vehículos:** no los traduzcas. Mantén una sola copia de cada vehículo; se muestra en todos los idiomas. Si tu plugin de idiomas mantiene una copia para cada idioma, cada copia tiene su propio calendario y el mismo vehículo puede alquilarse dos veces. MHM Rentiva te avisa de ello.
+3. **Carrito, finalizar compra y Mi cuenta:** estas páginas pertenecen a WooCommerce, así que las asigna el complemento para WooCommerce de tu plugin de idiomas. Solo con Polylang gratuito, la página de finalizar compra aparece en el idioma principal.
+4. **Páginas de vendedores (Pro):** el directorio de vendedores y cada página de vendedor tienen una dirección en cada idioma. La palabra de la dirección es la misma en todos los idiomas.
+
 ### ¿No funcionan el mapa o los servicios de ubicación?
 - **Motivo:** Clave de la API de Google Maps no válida o HTTP referer restringido.
 - **Solución:** Prueba la clave desde MHM Rentiva > Ajustes > pestaña API.
@@ -95,6 +102,7 @@ Si el problema continúa, sigue estos pasos:
 ## Registro de cambios
 | Fecha | Versión | Nota |
 |---|---|---|
+| 02.01.2027 | 6.10.0 | Configurar un sitio multilingüe. |
 | 23.12.2026 | 6.7.0 | Precios que no se pueden calcular y reservas rechazadas por el número de días. |
 | 01.12.2026 | 6.5.0 | Se ha añadido la pregunta sobre el pago restante. |
 | 18.11.2026 | 6.4.0 | Se ha añadido la nota sobre multilingüismo (Polylang/WPML). |

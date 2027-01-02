@@ -99,7 +99,7 @@ Eklentiyi ilk kez etkinleştirdiğinizde sistem sizi otomatik olarak **Kurulum S
 Eğer sihirbaz otomatik açılmazsa, WordPress admin menüsünden **MHM Rentiva > Kurulum sihirbazı** yolunu izleyerek manuel olarak başlatabilirsiniz.
 :::
 
-**Diller:** MHM Rentiva Türkçe, Almanca, İspanyolca, Fransızca, İtalyanca ve Brezilya Portekizcesi için tam çevrilmiş olarak gelir (arayüz, uyarılar ve e-postalar). WordPress'te **Ayarlar > Genel** altında seçili **Site Dili**'ni izler; başka diller çevrilebilir.
+**Diller:** MHM Rentiva Türkçe, Almanca, İspanyolca, Fransızca, İtalyanca, Brezilya Portekizcesi, Felemenkçe, Lehçe ve Rusça için tam çevrilmiş olarak gelir (arayüz, uyarılar ve e-postalar). WordPress'te **Ayarlar > Genel** altında seçili **Site Dili**'ni izler; başka diller çevrilebilir.
 
 ---
 
@@ -114,6 +114,10 @@ Geliştirme aşamasında `WP_DEBUG` açıksa, kurulum hataları PHP loglarına v
 ## Güncelleme
 
 WordPress, MHM Rentiva'yı dizindeki diğer eklentiler gibi günceller. **MHM Rentiva Pro** da kullanıyorsanız önce MHM Rentiva'yı (Lite), sonra Pro'yu güncelleyin.
+
+:::info 6.10.0'a güncelleme
+MHM Rentiva Pro kullanıyorsanız **önce Pro'yu 6.10.0'a**, sonra MHM Rentiva'yı güncelleyin. 6.7.x veya daha yeni bir sürümden güncellerken MHM Rentiva veritabanı adımı çalıştırmaz; Pro iki adım çalıştırır ve verileriniz korunur. Ardından sayfa önbelleğinizi temizleyin. Çalışan bir sitede **Tek sayfada rezervasyon** kapalı kalır, ödeme süreleriniz de değişmez.
+:::
 
 :::info 6.4.0'da değişti
 MHM Rentiva artık WordPress 7.0 veya üstünü gerektirir (önceden 6.7). Güncellemeden sonra **sayfa önbelleğinizi temizleyin** (barındırma firmanız, LiteSpeed Cache, WP Rocket vb.): 6.3.x'in önbelleğe aldığı bir sayfa eski rezervasyon formu ve takvim işaretlemesini tutar, yeni betikler onun üzerinde çalışmaz. MHM Rentiva'nın kendi kısa süreli önbelleği kendiliğinden yenilenir.
@@ -157,6 +161,7 @@ Bu güncellemede veritabanı adımı çalışmaz. Sonrasında **sayfa önbelleğ
 ### Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
+| 02.01.2027 | 6.10.0 | 6.10.0 güncelleme notu; birlikte gelen dillere Felemenkçe, Lehçe ve Rusça eklendi. |
 | 24.12.2026 | 6.7.1 | En düşük PHP sürümü 8.2 oldu; 6.7.1 ve 6.7.0 güncelleme notları; MHM Rentiva Pro 6.9.0, MHM Rentiva 6.7.0 veya üstünü gerektirir. |
 | 15.12.2026 | 6.6.1 | 6.6.1 güncelleme notu; MHM Rentiva Pro 6.8.1, MHM Rentiva 6.6.0 ya da daha yenisini ister ve onunla birlikte güncellenmesi önerilir. |
 | 14.12.2026 | 6.6.0 | WordPress 7.2'ye kadar test edildi; 6.6.0 güncelleme notu; MHM Rentiva Pro 6.8.0, MHM Rentiva 6.6.0 veya daha yenisini gerektirir. |

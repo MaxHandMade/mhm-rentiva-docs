@@ -99,7 +99,7 @@ Bir sezon, özel dönem ya da haftanın günü çarpanı günlük fiyatı deği�
 Düzenlemek için listeden bir rezervasyon açın. Başlık "← Rezervasyonlar · Müşteri, araç ve ödeme bilgileri" biçimindedir. Varsayılan düzen:
 
 **Sağ sütun**
-- **Rezervasyon durumu:** kısa bir özet (araç, gün sayısı, toplam), "İptal, ödenmiş tutarın iadesini başlatır ve müşteriye bildirim gönderir." notuyla **Rezervasyonu iptal et** düğmesi ve her zamanki **Güncelle** ile **Çöpe taşı** düğmeleri. Siparişte başka rezervasyon ya da ürün de varsa iade kendiliğinden başlamaz (bkz. [aşağıda](#shared-orders)).
+- **Rezervasyon durumu:** kısa bir özet (araç, gün sayısı, toplam), "İptal, ödenmiş tutarın iadesini başlatır ve müşteriye bildirim gönderir." notuyla **Rezervasyonu iptal et** düğmesi ve her zamanki **Güncelle** ile **Çöpe taşı** düğmeleri. Siparişte başka rezervasyon ya da ürün de varsa yalnız bu rezervasyonun payı iade edilir (bkz. [aşağıda](#shared-orders)).
 - **Müşteri hesabı:** müşterinin adı, e-postası, **Müşteri profilini görüntüle** bağlantısı ve **Ülke / il** satırı (müşterinin WooCommerce fatura ülkesi ve ili). Bağlı hesap yoksa ve rezervasyonda e-posta varsa **Müşteri hesabı oluştur** düğmesi hesap açar; müşteriye parolasını belirleyeceği bir e-posta gider. Kutuda ayrıca **Kiralama sözleşmesi** satırı görünür: tarih ve metin sürümüyle **Kabul edildi**, ya da elle girdiğiniz rezervasyonda "Kabul kaydı yok (yönetici rezervasyonu)".
 - **Ödeme dekontu:** yalnızca müşteri havale dekontu yüklediyse görünür. Bkz. [Müşteri dekontu](#müşteri-dekontu).
 - **İade:** iade durumu ve iade işlemleri. Bkz. [İptal ve İade](#cancellation-and-refund).
@@ -245,7 +245,9 @@ Yükseltmeden önce oluşturulmuş bir kalan ödeme bağlantısı, vergi ya da k
 
 ### Birkaç rezervasyon ya da ürün içeren sipariş {#shared-orders}
 
-Müşteri iki kiralamayı ya da bir kiralama ile bir mağaza ürününü tek siparişte ödeyebilir. 6.8.0'dan itibaren **bu rezervasyonlardan birini iptal etmek siparişi hiçbir zaman iade etmez** ve öteki rezervasyonlara dokunmaz. İptal edilen rezervasyon **İnceleme gerekiyor** durumunda sizi bekler:
+Müşteri iki kiralamayı ya da bir kiralama ile bir mağaza ürününü tek siparişte ödeyebilir. 6.10.0'dan itibaren **bu rezervasyonlardan birini iptal etmek yalnız onun payını iade eder**; iade siparişin ödeme yöntemiyle yapılır ve öteki rezervasyonlara dokunmaz. **İade** kutusu tutarı iptalden önce gösterir. Parayı kendisi geri gönderemeyen bir ödeme yönteminde (örneğin banka havalesi) pay **Elden transfer bekleniyor** olarak kalır.
+
+**Kararı siz verdiğinizde.** Pay kesin olarak hesaplanamazsa hiçbir tutar kendiliğinden iade edilmez. Pro'da, siparişte başka bir bayinin rezervasyonu da varsa yine böyledir. İptal edilen rezervasyon o zaman **İnceleme gerekiyor** durumunda sizi bekler:
 
 1. Rezervasyonu açın. **İade** kutusu her siparişi ve bu rezervasyona ait tutarı yazar, örneğin "Sipariş #123, yalnız bu rezervasyonun satırı: …".
 2. Bağlantıyla WooCommerce sipariş ekranına gidin ve **bu rezervasyonun satırını** o tutarla iade edin. Siparişin tamamını iade etmeyin.
@@ -257,6 +259,8 @@ Müşteri iki kiralamayı ya da bir kiralama ile bir mağaza ürününü tek sip
 **Her zaman bir satırı iade edin.** Satır seçmeden girilen tutar hiçbir rezervasyona yazılmaz ve o siparişin rezervasyonları iade incelemesine düşer. Siparişe bir not eklenir. Para tek bir rezervasyon içinse o iadeyi silin ve aynı rezervasyonun satırına, elle iade düğmesiyle yeniden girin: bu düğme ikinci kez para göndermez.
 
 Hesabım, e-postalar ve rezervasyon ekranları siparişin bütününü değil, o rezervasyon için ödenen ve iade edilen tutarı gösterir.
+
+**İade gönderildi ama siparişte kaydı yok.** Ödeme yöntemi parayı göndermiş ama WooCommerce iadeyi kaydedememişse bunu görürsünüz. Tekrar iade etmeyin: ödeme yönteminde kontrol edin, sonra siparişe elle kaydedin. O zamana kadar MHM Rentiva o siparişte yeni iade başlatmaz.
 
 **WooCommerce sipariş ekranından iade.** Bir sipariş orada tamamen iade edilirse:
 - Başlamamış bir rezervasyon (Bekleyen, Bekleyen ödeme, Onaylandı) iptal edilir ve tarihleri serbest kalır; ödeme durumu İade edilen olur.
@@ -298,6 +302,7 @@ Rezervasyon listeleri ve widget'lar, WooCommerce entegrasyonu etkinse WooCommerc
 ### Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
+| 02.01.2027 | 6.10.0 | İptal edilen rezervasyon ortak siparişte yalnız kendi payını iade eder; gönderilmiş ama siparişte kaydı olmayan iade adıyla gösterilir ve yeniden gönderilmez. |
 | 29.12.2026 | 6.9.0 | Rezervasyon talepleri: onaylama ya da reddetme, ödemeyi işaretleme ve işareti geri alma. |
 | 27.12.2026 | 6.8.0 | Ortak siparişte bir rezervasyonu iptal etmek artık siparişi iade etmiyor: satırını iade edip incelemeyi kapatın. |
 | 23.12.2026 | 6.7.0 | Personelin girdiği ya da değiştirdiği rezervasyonlarda kiralama günü sınırları, **Kiralama kuralları dışında kaydet** ve Gün farkı satırı. |

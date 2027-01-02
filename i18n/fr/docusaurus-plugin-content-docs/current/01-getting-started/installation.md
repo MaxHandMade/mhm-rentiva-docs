@@ -99,7 +99,7 @@ La première fois que vous activez l’extension, le système vous redirige auto
 Si l’assistant ne s’ouvre pas automatiquement, vous pouvez le lancer manuellement via **MHM Rentiva > Assistant de configuration** dans le menu d’administration de WordPress.
 :::
 
-**Langues :** MHM Rentiva est livrée entièrement traduite en turc, allemand, espagnol, français, italien et portugais du Brésil (interface, notifications et e-mails). Elle suit la **Langue du site** définie dans **Réglages > Général** de WordPress ; toute autre langue peut être traduite.
+**Langues :** MHM Rentiva est livrée entièrement traduite en turc, allemand, espagnol, français, italien, portugais du Brésil, néerlandais, polonais et russe (interface, notifications et e-mails). Elle suit la **Langue du site** définie dans **Réglages > Général** de WordPress ; toute autre langue peut être traduite.
 
 ---
 
@@ -114,6 +114,10 @@ Lorsque `WP_DEBUG` est activé pendant le développement, les erreurs d’instal
 ## Mise à jour
 
 WordPress met à jour MHM Rentiva comme n’importe quelle extension du répertoire. Si vous utilisez également **MHM Rentiva Pro**, mettez d’abord à jour MHM Rentiva (Lite), puis Pro.
+
+:::info Mise à jour vers la version 6.10.0
+Si vous utilisez MHM Rentiva Pro, mettez d’abord **Pro à jour vers la version 6.10.0**, puis MHM Rentiva. Depuis la version 6.7.x ou plus récente, MHM Rentiva lui-même n’exécute aucune étape de base de données ; Pro en exécute deux et conserve vos données. Videz ensuite le cache de vos pages. Sur un site existant, **Réservation sur une seule page** reste désactivée et vos délais de paiement restent inchangés.
+:::
 
 :::info Modifié dans la version 6.4.0
 MHM Rentiva nécessite désormais WordPress 7.0 ou une version ultérieure (auparavant 6.7). Après la mise à jour, **videz votre cache de pages** (celui de votre hébergeur, LiteSpeed Cache, WP Rocket, etc.) : une page mise en cache par la version 6.3.x conserve l’ancien balisage du formulaire de réservation et du calendrier, et les nouveaux scripts ne s’y exécuteront pas. Le cache de courte durée propre à MHM Rentiva s’actualise de lui-même.
@@ -157,6 +161,7 @@ Aucune étape de base de données ne s’exécute lors de cette mise à jour. **
 ### Journal des modifications
 | Date | Version | Remarque |
 | :--- | :--- | :--- |
+| 02.01.2027 | 6.10.0 | Note de mise à jour pour la version 6.10.0 ; néerlandais, polonais et russe ajoutés aux langues fournies. |
 | 24.12.2026 | 6.7.1 | Version minimale de PHP relevée à 8.2 ; remarques de mise à jour pour les versions 6.7.1 et 6.7.0 ; MHM Rentiva Pro 6.9.0 nécessite MHM Rentiva 6.7.0 ou une version ultérieure. |
 | 15.12.2026 | 6.6.1 | Remarque de mise à jour pour la version 6.6.1 ; MHM Rentiva Pro 6.8.1 nécessite MHM Rentiva 6.6.0 ou une version ultérieure et est conçu pour être mis à jour en même temps. |
 | 14.12.2026 | 6.6.0 | Testé jusqu’à WordPress 7.2 ; remarque de mise à jour pour la version 6.6.0 ; MHM Rentiva Pro 6.8.0 nécessite MHM Rentiva 6.6.0 ou une version ultérieure. |

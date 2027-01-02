@@ -99,7 +99,7 @@ Panel ceny pokazuje wiersz **Różnica dni**, gdy sezon, okres specjalny lub mno
 Otwórz rezerwację z listy, aby ją edytować. Nagłówek brzmi „← Rezerwacje · Dane klienta, pojazdu i płatności”. Domyślny układ wygląda następująco:
 
 **Prawa kolumna**
-- **Status rezerwacji:** krótkie podsumowanie (pojazd, dni, suma), przycisk **Anuluj rezerwację** z informacją „Anulowanie rozpoczyna zwrot zapłaconej kwoty i wysyła klientowi powiadomienie.” oraz standardowe przyciski **Aktualizuj** i **Przenieś do kosza**. W przypadku zamówienia, które zawiera także inne rezerwacje lub produkty, zwrot środków nie rozpoczyna się automatycznie (zobacz [poniżej](#shared-orders)).
+- **Status rezerwacji:** krótkie podsumowanie (pojazd, dni, suma), przycisk **Anuluj rezerwację** z informacją „Anulowanie rozpoczyna zwrot zapłaconej kwoty i wysyła klientowi powiadomienie.” oraz standardowe przyciski **Aktualizuj** i **Przenieś do kosza**. W przypadku zamówienia, które zawiera także inne rezerwacje lub produkty, zwracana jest tylko część przypadająca na tę rezerwację (zobacz [poniżej](#shared-orders)).
 - **Konto klienta:** imię i nazwisko klienta, adres e-mail, odnośnik **Zobacz profil klienta** i wiersz **Kraj / województwo** (kraj i województwo rozliczeniowe klienta w WooCommerce). Jeśli żadne konto nie jest powiązane, a rezerwacja ma adres e-mail, **Utwórz konto klienta** tworzy konto, a klient otrzymuje e-mail z prośbą o ustawienie hasła. Pole pokazuje też wiersz **Umowa wynajmu**: **Zaakceptowano** z datą i wersją tekstu albo „Brak akceptacji (rezerwacja utworzona przez administratora)” w przypadku rezerwacji wprowadzonej ręcznie.
 - **Potwierdzenie płatności:** wyświetlane tylko wtedy, gdy klient przesłał potwierdzenie przelewu bankowego. Zobacz [Potwierdzenie od klienta](#customer-receipt).
 - **Zwrot środków:** stan zwrotu środków i działania związane ze zwrotem. Zobacz [Anulowanie i zwrot środków](#cancellation-and-refund).
@@ -245,7 +245,9 @@ Od wersji 6.6.0 rezerwacja trafia do stanu **Wymaga sprawdzenia** także wtedy, 
 
 ### Jedno zamówienie z kilkoma rezerwacjami lub produktami {#shared-orders}
 
-Klient może opłacić dwa wynajmy lub wynajem i produkt ze sklepu w jednym zamówieniu. Od wersji 6.8.0 **anulowanie jednej z tych rezerwacji nigdy nie zwraca środków za zamówienie** i nie wpływa na pozostałe rezerwacje. Anulowana rezerwacja czeka na ciebie w stanie **Wymaga sprawdzenia**:
+Klient może opłacić dwa wynajmy lub wynajem i produkt ze sklepu w jednym zamówieniu. Od wersji 6.10.0 **anulowanie jednej z tych rezerwacji zwraca tylko przypadającą na nią część**, przez metodę płatności zamówienia, i nie wpływa na pozostałe rezerwacje. Pole **Zwrot środków** pokazuje kwotę, zanim anulujesz. Metoda płatności, która nie potrafi sama odesłać pieniędzy, na przykład przelew bankowy, pozostawia tę część ze statusem **Oczekuje na przekazanie do rąk własnych**.
+
+**Gdy decyduje człowiek.** Jeśli tej części nie da się ustalić z całą pewnością, nic nie jest zwracane automatycznie. W wersji Pro dotyczy to także zamówienia, które zawiera rezerwację innego sprzedawcy. Anulowana rezerwacja czeka wtedy na Ciebie w stanie **Wymaga sprawdzenia**:
 
 1. Otwórz rezerwację. Pole **Zwrot środków** wymienia każde zamówienie i kwotę należącą do tej rezerwacji, na przykład „Zamówienie #123, tylko pozycja tej rezerwacji: …”.
 2. Przejdź pod ten odnośnik do ekranu zamówienia WooCommerce i zwróć środki za **pozycję tej rezerwacji**, w tej kwocie. Nie zwracaj środków za całe zamówienie.
@@ -257,6 +259,8 @@ Klient może opłacić dwa wynajmy lub wynajem i produkt ze sklepu w jednym zam�
 **Zawsze zwracaj środki za pozycję.** Kwota wpisana bez wybrania pozycji nie jest przypisywana do żadnej rezerwacji, a rezerwacje z tego zamówienia trafiają do sprawdzania zwrotu środków. Zamówienie otrzymuje notatkę. Jeśli pieniądze były przeznaczone dla jednej rezerwacji, usuń ten zwrot środków i wpisz go ponownie w pozycji tej rezerwacji za pomocą przycisku ręcznego zwrotu środków: nie wysyła on pieniędzy po raz drugi.
 
 Moje konto, e-maile i ekrany rezerwacji pokazują, co zapłacono i zwrócono za tę rezerwację, a nie za całe zamówienie.
+
+**Zwrot środków został wysłany, ale w zamówieniu nie ma jego zapisu.** Widzisz to, gdy metoda płatności wysłała pieniądze, a WooCommerce nie mógł zapisać zwrotu. Nie zwracaj środków ponownie: sprawdź to w metodzie płatności, a następnie zapisz zwrot ręcznie w zamówieniu. Do tego czasu MHM Rentiva nie rozpoczyna w tym zamówieniu kolejnego zwrotu.
 
 **Zwrot środków na ekranie zamówienia WooCommerce.** Jeśli zamówienie zostanie tam w całości zwrócone:
 - Rezerwacja, która się nie rozpoczęła (Oczekuje, Oczekuje na płatność, Potwierdzone), zostaje anulowana, a jej daty zwolnione; status płatności zmienia się na Zwrócono środki.
@@ -298,6 +302,7 @@ Listy i widżety rezerwacji pokazują numer zamówienia WooCommerce, gdy integra
 ### Historia zmian
 | Data | Wersja | Uwagi |
 | :--- | :--- | :--- |
+| 02.01.2027 | 6.10.0 | Anulowana rezerwacja zwraca swoją część wspólnego zamówienia; zwrot, który został wysłany, ale brakuje go w zamówieniu, jest wskazywany i nie jest wysyłany ponownie. |
 | 29.12.2026 | 6.9.0 | Zapytania o wynajem: zatwierdzanie lub odrzucanie, oznaczanie płatności i cofanie oznaczenia. |
 | 27.12.2026 | 6.8.0 | Anulowanie jednej rezerwacji ze wspólnego zamówienia nie zwraca już środków za zamówienie: zwróć środki za jej pozycję, a następnie zamknij sprawdzanie. |
 | 23.12.2026 | 6.7.0 | Limity dni wynajmu dla rezerwacji wprowadzanych lub zmienianych przez personel, **Zapisz z pominięciem zasad wynajmu** oraz wiersz Różnica dni. |

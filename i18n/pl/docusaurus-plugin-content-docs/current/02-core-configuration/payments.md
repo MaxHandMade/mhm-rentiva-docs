@@ -67,12 +67,21 @@ Używane dla rezerwacji tworzonych ręcznie z panelu administracyjnego.
 - **Pobranie gotówki:** Jeśli pobierasz gotówkę przy wydaniu pojazdu, możesz oznaczyć ją jako "Płatność offline" w szczegółach rezerwacji.
 - **Przelew bankowy:** Działa w integracji z metodą "BACS" (przelew bankowy) w WooCommerce. Po zamówieniu z przelewem strona podziękowania pokazuje kartę **Twój przelew** z numerem zamówienia jako tytułem przelewu, kwotą do wysłania (suma zamówienia naliczona przez WooCommerce, z podatkiem, kuponami i opłatami) oraz kwotą do zapłaty przy odbiorze. Zalogowany klient przesyła potwierdzenie przelewu z poziomu rezerwacji w Moje konto (**Prześlij potwierdzenie**); gość jest proszony o wysłanie potwierdzenia e-mailem, z numerem zamówienia, na adres e-mail sklepu. Rezerwacja zostaje potwierdzona, gdy zatwierdzisz płatność.
   - **Termin płatności:** gdy opcja **Włącz automatyczne anulowanie** jest włączona (Ustawienia > Rezerwacja), karta pokazuje również **Wyślij do dnia** z godziną (czas rezerwacji plus **Termin płatności (minuty)**) oraz zdanie "Jeśli płatność nie zostanie do tego czasu zatwierdzona, rezerwacja zostanie automatycznie anulowana." E-mail z rezerwacją do klienta kończy się tą samą informacją, z datą i godziną ("Wyślij przelew do: …"); jest ona dodawana nawet wtedy, gdy edytowałeś treść e-maila, a także gdy ponownie wysyłasz e-mail z ekranu rezerwacji. Nie jest pokazywana przy przelewie pozostałej kwoty, gdy automatyczne anulowanie jest wyłączone, ani dla rezerwacji, która nie jest anulowana automatycznie (na przykład wprowadzonej ręcznie jako offline lub oczekującej na sprawdzenie zwrotu środków).
+  - **Dane Twojego konta (od wersji 6.10.0):** e-mail z potwierdzeniem i rezerwacja w Moje konto pokazują również Twoje konta bankowe, tytuł przelewu i kwotę do wysłania, dla pierwszej płatności i dla pozostałej kwoty.
   - **Plik potwierdzenia:** JPG, PNG lub PDF, do 5 MB (lub do limitu przesyłania serwera, jeśli jest niższy). Większy plik zostaje odrzucony komunikatem "Potwierdzenie jest za duże. Maksymalny rozmiar to 5 MB."
 - **Nieopłacone zamówienia:** Zamówienia, za którym nie stoi żadna rezerwacja (na przykład strony płatności, która została przerwana), nie można opłacić, więc żadne pieniądze nie mogą wpłynąć bez rezerwacji.
 
 ![Karta przelewu bankowego na stronie podziękowania](/img/docs/screens/thankyou-transfer-send-by.webp)
 
 *Strona podziękowania: dane bankowe i karta przelewu z "Wyślij do dnia"*
+
+### 8. Rezerwacja na jednej stronie {#one-page-booking}
+
+Od wersji 6.10.0. Gdy opcja **Rezerwacja na jednej stronie** w **MHM Rentiva > Ustawienia > zakładka Płatność** jest włączona, przycisk **Zarezerwuj teraz** przy samochodzie z wybranymi datami prowadzi prosto na stronę płatności. Tam klient wybiera daty i dodatki, akceptuje umowę wynajmu, wpisuje swoje dane i płaci. Nie ma osobnego kroku rezerwacji.
+
+- Opcja jest **włączona przy pierwszej instalacji, a wyłączona w witrynie, która już korzysta z MHM Rentiva**, dopóki jej nie włączysz.
+- W koszyku jest wtedy jeden wynajem naraz.
+- Wynajmy opłacane przy odbiorze, transfery i koszyki z innymi produktami zachowują dwa kroki.
 
 ---
 
@@ -274,13 +283,20 @@ Gdy anulujesz opłacone zamówienie w WooCommerce, rezerwacja zostaje anulowana 
 
 ### Jedno zamówienie z kilkoma rezerwacjami lub produktami
 
-Od wersji 6.8.0 anulowanie jednej rezerwacji takiego zamówienia **nigdy nie powoduje zwrotu środków za całe zamówienie**. Rezerwacja czeka w **Wymaga sprawdzenia**, a jej pole **Zwrot środków** podaje kwotę, która do niej należy. Na ekranie zamówienia WooCommerce zwróć środki tylko za **tę pozycję**. Kwota wpisana bez wskazania pozycji nie jest przypisywana do żadnej rezerwacji i powoduje, że rezerwacje zamówienia trafiają do sprawdzenia. Następnie wpisz krótką notatkę w rezerwacji i naciśnij **Zamknij sprawdzanie**. Kroki opisano na stronie [Rezerwacje](../03-features-usage/bookings.md#shared-orders).
+Od wersji 6.10.0 anulowanie jednej rezerwacji takiego zamówienia **zwraca tylko przypadającą na nią część**, przez metodę płatności zamówienia. Pozostałe rezerwacje i produkty pozostają bez zmian. Gdy tej części nie da się ustalić z całą pewnością, nic nie jest zwracane automatycznie: rezerwacja czeka w **Wymaga sprawdzenia**, a jej pole **Zwrot środków** podaje, co zrobić. Kroki opisano na stronie [Rezerwacje](../03-features-usage/bookings.md#shared-orders).
+
+### Zwrot środków wysłany, ale brakuje go w zamówieniu {#refund-without-record}
+
+Może się zdarzyć, że metoda płatności wyśle zwrot środków, ale WooCommerce nie może go zapisać w zamówieniu. Od wersji 6.10.0 pole **Zwrot środków** rezerwacji pokazuje wtedy **Zwrot środków został wysłany, ale w zamówieniu nie ma jego zapisu**, a MHM Rentiva nie rozpoczyna w tym zamówieniu kolejnego zwrotu.
+
+**Nie zwracaj środków ponownie.** Sprawdź zwrot w swojej metodzie płatności, a następnie zapisz go ręcznie w zamówieniu WooCommerce.
 
 ---
 
 ## ⏱️ Termin płatności i metoda płatności
 
 - **Termin płatności jest liczony od czasu rezerwacji** i zapisywany wraz z rezerwacją. Automatyczne anulowanie odczytuje ten zapisany czas. Klient, którego karta zostanie odrzucona i który przejdzie na przelew bankowy, otrzymuje dłuższy termin, nigdy krótszy. Przelewy bankowe używają ustawienia **Czas na płatność przelewem bankowym (minuty)**, jeśli je ustawisz (zobacz [Ustawienia rezerwacji](./booking-settings.md)).
+- **Przelew bankowy nigdy nie czeka dłużej niż do odbioru** (od wersji 6.10.0). Gdy odbiór następuje przed upływem terminu płatności, czas kończy się w chwili odbioru.
 - **Wyświetlana jest rzeczywista metoda płatności.** Pole **Zarządzanie płatnościami** i lista rezerwacji pokazują metodę płatności zamówienia WooCommerce, na przykład nazwę twojej bramki przelewu bankowego, zamiast ogólnego "Online".
 - **Ekran zamówienia WooCommerce** nie wyświetla już wewnętrznych kluczy MHM Rentiva wśród pól własnych; odnośnik **Rezerwacja: #N** prowadzi do rezerwacji.
 
@@ -343,6 +359,7 @@ Wszystkie wtyczki zgodne z WooCommerce działają z MHM Rentiva. Najczęściej u
 ### Dziennik zmian
 | Data | Wersja | Uwaga |
 | :--- | :--- | :--- |
+| 02.01.2027 | 6.10.0 | Rezerwacja na jednej stronie; anulowana rezerwacja zwraca swoją część wspólnego zamówienia; zwroty bez zapisu; dane bankowe w e-mailu i w Moje konto; czas na przelew kończy się w chwili odbioru. |
 | 29.12.2026 | 6.9.0 | **Płatność przy odbiorze**: zapytania o wynajem bez płatności w witrynie. |
 | 27.12.2026 | 6.8.0 | Kilka rezerwacji lub produktów w jednym zamówieniu: anulowanie jednej nigdy nie powoduje zwrotu środków za zamówienie; zwróć środki za pozycję rezerwacji. |
 | 23.12.2026 | 6.7.0 | Zmiany cen w otwartym koszyku, limity dni wynajmu przy składaniu zamówienia, ponawianie odrzuconej płatności, spóźnione zaliczki oraz zamówienia nieudane lub wstrzymane. |

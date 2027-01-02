@@ -99,7 +99,7 @@ Wanneer je de plugin voor het eerst activeert, stuurt het systeem je automatisch
 Als de wizard niet automatisch opent, kun je hem handmatig starten via **MHM Rentiva > Setup wizard** in het WordPress-beheermenu.
 :::
 
-**Talen:** MHM Rentiva wordt volledig vertaald geleverd in het Turks, Duits, Spaans, Frans, Italiaans en Braziliaans Portugees (interface, meldingen en e-mails). De plugin volgt de **Taal van site** die is ingesteld onder **Instellingen > Algemeen** in WordPress; elke andere taal kan worden vertaald.
+**Talen:** MHM Rentiva wordt volledig vertaald geleverd in het Turks, Duits, Spaans, Frans, Italiaans, Braziliaans Portugees, Nederlands, Pools en Russisch (interface, meldingen en e-mails). De plugin volgt de **Taal van site** die is ingesteld onder **Instellingen > Algemeen** in WordPress; elke andere taal kan worden vertaald.
 
 ---
 
@@ -114,6 +114,10 @@ Als `WP_DEBUG` tijdens de ontwikkeling is ingeschakeld, verschijnen installatief
 ## Bijwerken
 
 WordPress werkt MHM Rentiva bij zoals elke plugin uit de directory. Gebruik je ook **MHM Rentiva Pro**, werk dan eerst MHM Rentiva (Lite) bij en daarna Pro.
+
+:::info Bijwerken naar 6.10.0
+Gebruik je MHM Rentiva Pro, werk dan **eerst Pro bij naar 6.10.0** en daarna MHM Rentiva. Kom je van 6.7.x of nieuwer, dan voert MHM Rentiva zelf geen databasestap uit; Pro voert er twee uit en behoudt je gegevens. Leeg daarna je paginacache. Op een bestaande site blijft **Boeken op één pagina** uit en blijven je betalingstermijnen zoals ze zijn.
+:::
 
 :::info Gewijzigd in 6.4.0
 MHM Rentiva vereist nu WordPress 7.0 of nieuwer (dat was 6.7). **Leeg na het bijwerken je paginacache** (van je host, LiteSpeed Cache, WP Rocket enzovoort): een pagina die door 6.3.x in de cache is gezet, behoudt de oude markup van het boekingsformulier en de kalender, en de nieuwe scripts werken daar niet op. De eigen kortlevende cache van MHM Rentiva vernieuwt zichzelf.
@@ -157,6 +161,7 @@ Bij deze update wordt geen databasestap uitgevoerd. **Leeg daarna je paginacache
 ### Wijzigingslog
 | Datum | Versie | Opmerking |
 | :--- | :--- | :--- |
+| 02.01.2027 | 6.10.0 | Opmerking over het bijwerken naar 6.10.0; Nederlands, Pools en Russisch toegevoegd aan de meegeleverde talen. |
 | 24.12.2026 | 6.7.1 | Minimale PHP-versie verhoogd naar 8.2; updateopmerkingen voor 6.7.1 en 6.7.0; MHM Rentiva Pro 6.9.0 heeft MHM Rentiva 6.7.0 of nieuwer nodig. |
 | 15.12.2026 | 6.6.1 | Updateopmerking voor 6.6.1; MHM Rentiva Pro 6.8.1 heeft MHM Rentiva 6.6.0 of nieuwer nodig en is bedoeld om samen daarmee te worden bijgewerkt. |
 | 14.12.2026 | 6.6.0 | Getest tot en met WordPress 7.2; updateopmerking voor 6.6.0; MHM Rentiva Pro 6.8.0 heeft MHM Rentiva 6.6.0 of nieuwer nodig. |

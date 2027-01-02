@@ -34,8 +34,11 @@ Regole che determinano come i clienti pagano le prenotazioni di transfer:
 - **Tipo di pagamento:**
     - **Pagamento completo richiesto:** l'importo completo viene riscosso al momento della prenotazione.
     - **Acconto (percentuale):** online viene riscossa solo una percentuale definita; il resto viene pagato in seguito. Un veicolo con una propria percentuale di acconto usa quella percentuale al posto di questa impostazione.
+    - **Pagamento a bordo** (da Pro 6.10.0): sul sito non si paga nulla. Il visitatore invia una richiesta, tu la approvi e il passeggero paga a bordo. Si applica ai tuoi veicoli; i transfer con il veicolo di un venditore si pagano come prima. Richiede MHM Rentiva 6.10.0.
 - **Percentuale di acconto (%):** se il tipo di pagamento è un acconto, è la percentuale riscossa online quando il veicolo non ha una propria percentuale di acconto (da 1 a 100, valore predefinito 20).
 - **Tipi di località personalizzati:** inserisci i nomi di categorie personalizzate oltre ai tipi standard (Aeroporto, Hotel, Porto / Crociera, Stazione ferroviaria / degli autobus, Centro città, Ospedale / Clinica), ad esempio Stadio o Centro espositivo. Inseriscine uno per riga. Vengono aggiunti all'elenco **Tipo** quando crei una località in **MHM Rentiva > Località**.
+- **Chiedi l’indirizzo** (da Pro 6.10.0): mostra un campo indirizzo facoltativo per ogni estremità del transfer che non è un aeroporto, ad esempio l'hotel o l'abitazione in cui il passeggero viene preso o lasciato. Attivo per impostazione predefinita. L'indirizzo è mostrato nella schermata della prenotazione e nell'elenco dei transfer.
+- **Suggerimenti di indirizzi (chiave API Geoapify)** (da Pro 6.10.0): suggerisce indirizzi mentre il passeggero scrive. Inserisci la tua chiave di Geoapify, un servizio di mappe con un piano gratuito. Il testo digitato arriva a Geoapify tramite il tuo sito: il browser del visitatore non riceve mai la chiave e Geoapify non riceve mai l'indirizzo IP del visitatore. Lascia vuoto per non avere suggerimenti.
 
 ---
 
@@ -73,6 +76,7 @@ Per un utilizzo completo del sistema di transfer, consulta la seguente documenta
 ### Registro delle modifiche
 | Data | Versione | Nota |
 | :--- | :--- | :--- |
+| 02.01.2027 | Pro 6.10.0 | Aggiunti Pagamento a bordo, Chiedi l’indirizzo e Suggerimenti di indirizzi. |
 | 01.12.2026 | Pro 6.7.0 | Aggiunta la sezione Ritiro in aeroporto; i pulsanti di accesso rapido aprono le schede della schermata Località; i tipi di pagamento corrispondono al plugin. |
 | 23.04.2026 | 4.27.2 | Aggiunta la traduzione inglese. |
 | 19.03.2026 | 4.21.2 | Documentazione delle Impostazioni transfer aggiornata in base allo screenshot del pannello e all'analisi del codice. |

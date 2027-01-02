@@ -80,6 +80,13 @@ Die folgenden Themen sind nach den Szenarien gegliedert, die in Support-Anfragen
 - **Seit 6.4.0:** Die Verfügbarkeitsmeldung auf der Fahrzeugseite sowie die Namen für Kraftstoff, Getriebe und Kategorie in der Such-Seitenleiste erscheinen in der jeweiligen Sprache des Besuchers. Die gemeinsam genutzten Caches von MHM Rentiva enthalten keinen Text; Kategorienamen werden aus den Begriffen deines Übersetzungs-Plugins gelesen.
 - **Lösung, falls eine Sprache weiterhin falsche Namen anzeigt:** Übersetze die Fahrzeugkategorien in deinem Übersetzungs-Plugin und leere deinen Seiten-Cache.
 
+### Wie richte ich eine Website in mehr als einer Sprache ein? {#multilingual-site}
+Seit 6.10.0 führen Links, Fahrzeugadressen, das Sprachmenü und hreflang zur Seite in der Sprache des Besuchers. Getestet wurde das mit Polylang.
+1. **Seiten:** Lege jede MHM Rentiva-Seite einmal pro Sprache an und verknüpfe die Seiten in deinem Sprach-Plugin als Übersetzungen voneinander.
+2. **Fahrzeuge:** Übersetze sie nicht. Behalte von jedem Fahrzeug nur ein Exemplar; es wird in jeder Sprache angezeigt. Führt dein Sprach-Plugin für jede Sprache eine Kopie, hat jede Kopie ihren eigenen Kalender, und dasselbe Fahrzeug kann zweimal gemietet werden. MHM Rentiva warnt dich davor.
+3. **Warenkorb, Kasse und Mein Konto:** Diese Seiten gehören zu WooCommerce, deshalb ordnet sie das WooCommerce-Add-on deines Sprach-Plugins zu. Nur mit dem kostenlosen Polylang erscheint die Kasse in der Hauptsprache.
+4. **Anbieterseiten (Pro):** Das Anbieterverzeichnis und jede Anbieterseite haben in jeder Sprache eine Adresse. Das Wort in der Adresse ist in jeder Sprache dasselbe.
+
 ### Karten- oder Standortdienste funktionieren nicht?
 - **Grund:** Ungültiger Google-Maps-API-Schlüssel oder eingeschränkter HTTP-Referer.
 - **Lösung:** Teste den Schlüssel unter MHM Rentiva > Einstellungen > Tab „API“.
@@ -95,6 +102,7 @@ Wenn das Problem weiterhin besteht, gehe wie folgt vor:
 ## Änderungsprotokoll
 | Datum | Version | Hinweis |
 |---|---|---|
+| 02.01.2027 | 6.10.0 | Einrichtung einer mehrsprachigen Website. |
 | 23.12.2026 | 6.7.0 | Nicht berechenbare Preise und wegen der Tagesanzahl abgelehnte Buchungen. |
 | 01.12.2026 | 6.5.0 | Frage zur Restzahlung hinzugefügt. |
 | 18.11.2026 | 6.4.0 | Hinweis zur Mehrsprachigkeit (Polylang/WPML) hinzugefügt. |

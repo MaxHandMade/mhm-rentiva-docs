@@ -19,7 +19,7 @@ Cerchi una funzionalità specifica? Usa le categorie principali qui sotto per ra
 
 ## Edizioni — Lite e Pro
 
-**MHM Rentiva (Lite)** è l'edizione gratuita pubblicata su WordPress.org. Copre l'intero nucleo del noleggio — gestione della flotta, disponibilità, prenotazioni, clienti, checkout WooCommerce, notifiche email, le pagine dell'account cliente e tutti gli shortcode, i blocchi e i widget Elementor — **senza limiti su veicoli, prenotazioni o annunci, senza funzionalità a tempo e senza schermate bloccate**. Viene fornita completamente tradotta in sei lingue (turco, tedesco, spagnolo, francese, italiano e portoghese brasiliano): l'interfaccia, gli avvisi e le email.
+**MHM Rentiva (Lite)** è l'edizione gratuita pubblicata su WordPress.org. Copre l'intero nucleo del noleggio — gestione della flotta, disponibilità, prenotazioni, clienti, checkout WooCommerce, notifiche email, le pagine dell'account cliente e tutti gli shortcode, i blocchi e i widget Elementor — **senza limiti su veicoli, prenotazioni o annunci, senza funzionalità a tempo e senza schermate bloccate**. Viene fornita completamente tradotta in nove lingue (turco, tedesco, spagnolo, francese, italiano, portoghese brasiliano, olandese, polacco e russo): l'interfaccia, gli avvisi e le email.
 
 **MHM Rentiva Pro** è un *add-on a pagamento separato* installato insieme a Lite. Non sostituisce Lite; vi aggiunge sopra il livello marketplace, transfer e conformità:
 

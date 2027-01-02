@@ -67,12 +67,21 @@ Used for bookings created manually from the admin panel.
 - **Cash Collection:** If you collect cash on vehicle handover, you can mark it as "Offline Payment" from the booking details.
 - **Bank Transfer:** Works integrated with the "BACS" (Bank Transfer) method in WooCommerce. After a transfer order, the thank-you page shows a **Your transfer** card with the order number as the reference, the amount to send (the order total as WooCommerce charges it, including tax, coupons and fees) and the amount due at pickup. A logged-in customer uploads the transfer receipt from the booking in My Account (**Upload receipt**); a guest is asked to email the receipt, with the order number, to the shop's email address. The booking is confirmed once you approve the payment.
   - **Time to pay by:** while **Enable Auto Cancel** is on (Settings > Booking), the card also shows **Send by** with the time (the booking time plus **Payment Deadline (Minutes)**) and the sentence "If the payment is not approved by then, the booking is cancelled automatically." The customer's booking e-mail ends with the same notice, with date and time ("Send your transfer by: …"); it is added even when you edited the e-mail body, and also when you send the e-mail again from the booking screen. It is not shown for a transfer of the remaining amount, while auto-cancel is off, or for a booking that is not cancelled automatically (for example one you entered by hand as offline, or one waiting for a refund review).
+  - **Your account details (since 6.10.0):** the confirmation e-mail and the booking in My Account also show your bank accounts, the reference and the amount to send, for the first payment and for the remaining amount.
   - **Receipt file:** JPG, PNG or PDF, up to 5 MB (or the server's upload limit, if that is lower). A larger file is refused with "The receipt is too large. The maximum size is 5 MB."
 - **Unpaid orders:** An order that has no booking behind it (for example a payment page that was halted) cannot be paid, so no money can arrive without a booking.
 
 ![Bank transfer card on the thank-you page](/img/docs/screens/thankyou-transfer-send-by.webp)
 
 *Thank-you page: bank details and the transfer card with "Send by"*
+
+### 8. One-Page Booking {#one-page-booking}
+
+Since 6.10.0. With **One-page booking** under **MHM Rentiva > Settings > Payment tab**, **Book Now** on a car with dates leads straight to the checkout page. There the customer chooses the dates and the extras, accepts the rental agreement, enters their details and pays. There is no separate booking step.
+
+- It is **on for a first installation and off on a site that already runs MHM Rentiva**, until you turn it on.
+- The cart then holds one rental at a time.
+- Rentals paid at pickup, transfers and carts with other products keep the two steps.
 
 ---
 
@@ -274,13 +283,20 @@ When you cancel a paid order in WooCommerce, the booking is cancelled with it, a
 
 ### One order with several bookings or products
 
-Since 6.8.0, cancelling one booking of such an order **never refunds the order**. The booking waits in **Needs review**, and its **Refund** box names the amount that belongs to it. On the WooCommerce order screen, refund **that line** only. An amount entered without a line is written to no booking and puts the order's bookings up for review. Then write a short note in the booking and press **Close the review**. The steps are on [Bookings](../03-features-usage/bookings.md#shared-orders).
+Since 6.10.0, cancelling one booking of such an order **refunds only its own share**, through the payment method of the order. The other bookings and products are not touched. When the share cannot be worked out for certain, nothing is refunded by itself: the booking waits in **Needs review**, and its **Refund** box names what to do. The steps are on [Bookings](../03-features-usage/bookings.md#shared-orders).
+
+### A refund that was sent but is missing on the order {#refund-without-record}
+
+It can happen that the payment method sends a refund, but WooCommerce cannot save it on the order. Since 6.10.0, the **Refund** box of the booking then says **The refund was sent, but the order has no record of it**, and MHM Rentiva starts no further refund on that order.
+
+**Do not refund it again.** Check the refund with your payment method, then record it by hand on the WooCommerce order.
 
 ---
 
 ## ⏱️ Payment Deadline and Payment Method
 
 - **The payment deadline is counted from the booking time** and is stored with the booking. Automatic cancellation reads that stored time. A customer whose card fails and who then switches to bank transfer gets a longer deadline, never a shorter one. Bank transfers use **Bank transfer payment window (minutes)** when you set it (see [Booking Settings](./booking-settings.md)).
+- **A bank transfer never waits longer than the pickup** (since 6.10.0). When the pickup comes sooner than the payment window, the time ends at the pickup.
 - **The real payment method is shown.** The **Payment Management** box and the booking list show the payment method of the WooCommerce order, for example the title of your bank transfer gateway, instead of a generic "Online".
 - **The WooCommerce order screen** no longer lists MHM Rentiva's internal keys among the custom fields; a **Booking: #N** link takes you to the booking.
 
@@ -343,6 +359,7 @@ All WooCommerce-compatible plugins work with MHM Rentiva. The most commonly used
 ### Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
+| 02.01.2027 | 6.10.0 | One-page booking; a cancelled booking refunds its own share of a shared order; refunds without a record; bank details in the e-mail and My Account; transfer time ends at the pickup. |
 | 29.12.2026 | 6.9.0 | **Pay at pickup**: rental requests without a payment on the site. |
 | 27.12.2026 | 6.8.0 | Several bookings or products in one order: cancelling one never refunds the order; refund the line of the booking. |
 | 23.12.2026 | 6.7.0 | Price changes in an open cart, rental day limits at checkout, retrying a declined payment, late deposits, and failed or on-hold orders. |

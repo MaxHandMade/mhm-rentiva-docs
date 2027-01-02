@@ -41,6 +41,7 @@ Utilisez le formulaire situé à côté de la liste (sur un téléphone, il se r
 - **Type :** Aéroport, Hôtel, Port / Croisière, Gare ferroviaire / routière, Centre-ville, Hôpital / Clinique, ou l’un de vos propres types (voir [Réglages des transferts](../02-core-configuration/transfer-settings.md)). Un transfert qui commence à une localisation de type **Aéroport** bénéficie des fonctionnalités de [prise en charge à l’aéroport](./vip-transfer.md#airport-pickup).
 - **Ordre :** Les numéros les plus bas apparaissent en premier dans les listes.
 - **Où cela s’affiche :** Cochez **Recherches de location de voiture** si le lieu peut servir de point de prise en charge et de restitution pour les locations, et **Recherches de transfert** s’il peut être le départ ou l’arrivée d’un itinéraire de transfert. Une localisation dont le transfert est désactivé ne peut pas être utilisée sur un nouvel itinéraire. Un itinéraire qui l’utilise déjà est conservé, est marqué « Localisation fermée aux transferts » et n’apparaît plus dans les recherches.
+- **Informations pour les visiteurs (facultatif)** (depuis Pro 6.10.0) : **Adresse**, **Téléphone**, **Horaires d’ouverture** et **Position sur la carte**. Pour la position, faites un clic droit sur le lieu dans une carte, copiez les deux nombres et collez-les. Un thème qui le prend en charge affiche ces informations aux visiteurs.
 
 Une nouvelle localisation n’apparaît pas dans les recherches de transfert tant que vous ne l’avez pas associée à un itinéraire.
 
@@ -94,6 +95,7 @@ Chaque localisation possède une **ville**. Cela limite les vendeurs à leur pro
 ### Journal des modifications
 | Date | Version | Remarque |
 | :--- | :--- | :--- |
+| 02.01.2027 | Pro 6.10.0 | Adresse, téléphone, horaires d’ouverture et position sur la carte pour les visiteurs. |
 | 01.12.2026 | Pro 6.7.0 | Localisations et Itinéraires forment un seul écran à deux onglets ; une localisation utilisée ne peut pas être supprimée ; les champs absents du formulaire ont été retirés de cette page. |
 | 23.04.2026 | 4.27.2 | Documentation synchronisée avec la version actuelle de l’extension. |
 | 26.03.2026 | 4.23.0 | Ajout de la documentation du champ Ville et de la hiérarchie Ville → Point. |
