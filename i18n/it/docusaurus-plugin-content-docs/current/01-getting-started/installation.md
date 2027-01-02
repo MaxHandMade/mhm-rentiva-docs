@@ -99,7 +99,7 @@ La prima volta che attivi il plugin, il sistema ti reindirizza automaticamente a
 Se la procedura guidata non si apre automaticamente, puoi avviarla manualmente da **MHM Rentiva > Configurazione guidata** nel menu di amministrazione di WordPress.
 :::
 
-**Lingue:** MHM Rentiva è fornito completamente tradotto in turco, tedesco, spagnolo, francese, italiano e portoghese brasiliano (interfaccia, avvisi ed e-mail). Segue la **Lingua del sito** impostata in **Impostazioni > Generale** di WordPress; qualsiasi altra lingua può essere tradotta.
+**Lingue:** MHM Rentiva è fornito completamente tradotto in turco, tedesco, spagnolo, francese, italiano, portoghese brasiliano, olandese, polacco e russo (interfaccia, avvisi ed e-mail). Segue la **Lingua del sito** impostata in **Impostazioni > Generale** di WordPress; qualsiasi altra lingua può essere tradotta.
 
 ---
 
@@ -114,6 +114,10 @@ Se durante lo sviluppo `WP_DEBUG` è abilitato, gli errori di installazione comp
 ## Aggiornamento
 
 WordPress aggiorna MHM Rentiva come qualsiasi plugin della directory. Se usi anche **MHM Rentiva Pro**, aggiorna prima MHM Rentiva (Lite), poi Pro.
+
+:::info Aggiornamento alla 6.10.0
+Se usi MHM Rentiva Pro, aggiorna prima **Pro alla 6.10.0**, poi MHM Rentiva. Dalla 6.7.x o successiva, MHM Rentiva stesso non esegue alcun passaggio sul database; Pro ne esegue due e conserva i tuoi dati. Poi svuota la cache delle pagine. In un sito esistente **Prenotazione su una sola pagina** resta disattivata e i tuoi termini di pagamento restano invariati.
+:::
 
 :::info Modificato nella 6.4.0
 MHM Rentiva ora richiede WordPress 7.0 o successivo (prima era la 6.7). Dopo l'aggiornamento, **svuota la cache delle pagine** (quella del tuo hosting, LiteSpeed Cache, WP Rocket e così via): una pagina memorizzata in cache dalla 6.3.x mantiene il vecchio markup del modulo di prenotazione e del calendario, e i nuovi script non funzioneranno su di essa. La cache a breve durata di MHM Rentiva si aggiorna da sola.
@@ -157,6 +161,7 @@ Con questo aggiornamento non viene eseguito alcun passaggio sul database. Al ter
 ### Registro delle modifiche
 | Data | Versione | Nota |
 | :--- | :--- | :--- |
+| 02.01.2027 | 6.10.0 | Nota di aggiornamento per la 6.10.0; olandese, polacco e russo aggiunti alle lingue incluse. |
 | 24.12.2026 | 6.7.1 | Versione minima di PHP portata a 8.2; note di aggiornamento per la 6.7.1 e la 6.7.0; MHM Rentiva Pro 6.9.0 richiede MHM Rentiva 6.7.0 o successivo. |
 | 15.12.2026 | 6.6.1 | Nota di aggiornamento per la 6.6.1; MHM Rentiva Pro 6.8.1 richiede MHM Rentiva 6.6.0 o successivo ed è pensato per essere aggiornato insieme a esso. |
 | 14.12.2026 | 6.6.0 | Testato fino a WordPress 7.2; nota di aggiornamento per la 6.6.0; MHM Rentiva Pro 6.8.0 richiede MHM Rentiva 6.6.0 o successivo. |

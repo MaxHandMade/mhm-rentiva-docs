@@ -67,12 +67,21 @@ Gebruikt voor boekingen die handmatig vanuit het beheerpaneel worden aangemaakt.
 - **Contante inning:** Als je bij de overdracht van het voertuig contant geld ontvangt, kun je dat in de boekingsgegevens markeren als "Offline betaling".
 - **Bankoverschrijving:** Werkt geïntegreerd met de methode "BACS" (bankoverschrijving) in WooCommerce. Na een bestelling per overschrijving toont de bedankpagina een kaart **Je overschrijving** met het bestelnummer als referentie, het over te maken bedrag (het besteltotaal zoals WooCommerce het in rekening brengt, inclusief btw, kortingsbonnen en toeslagen) en het bedrag dat bij het ophalen moet worden betaald. Een ingelogde klant uploadt het betaalbewijs van de overschrijving bij de boeking in Mijn account (**Betaalbewijs uploaden**); een gast wordt gevraagd het betaalbewijs, met het bestelnummer, te e-mailen naar het e-mailadres van de winkel. De boeking wordt bevestigd zodra je de betaling goedkeurt.
   - **Uiterste betaaltijd:** zolang **Automatisch annuleren inschakelen** aan staat (Instellingen > Boeking), toont de kaart ook **Verzenden vóór** met het tijdstip (het boekingstijdstip plus **Betalingstermijn (minuten)**) en de zin "Als de betaling dan niet is goedgekeurd, wordt de boeking automatisch geannuleerd." De boekingse-mail van de klant eindigt met dezelfde melding, met datum en tijd ("Verstuur je overschrijving vóór: …"); deze wordt ook toegevoegd als je de tekst van de e-mail hebt bewerkt, en ook als je de e-mail opnieuw verstuurt vanuit het boekingsscherm. Ze wordt niet getoond voor een overschrijving van het restbedrag, zolang automatisch annuleren uit staat, of voor een boeking die niet automatisch wordt geannuleerd (bijvoorbeeld een die je handmatig als offline hebt ingevoerd, of een die wacht op een controle van de terugbetaling).
+  - **Je bankgegevens (sinds 6.10.0):** ook de bevestigingsmail en de boeking in Mijn account tonen je bankrekeningen, de referentie en het over te maken bedrag, voor de eerste betaling en voor het restbedrag.
   - **Bestand betaalbewijs:** JPG, PNG of PDF, tot 5 MB (of de uploadlimiet van de server, als die lager is). Een groter bestand wordt geweigerd met "Het betaalbewijs is te groot. De maximale grootte is 5 MB."
 - **Onbetaalde bestellingen:** Een bestelling zonder onderliggende boeking (bijvoorbeeld een betaalpagina die werd onderbroken) kan niet worden betaald, zodat er geen geld zonder boeking kan binnenkomen.
 
 ![Kaart voor bankoverschrijving op de bedankpagina](/img/docs/screens/thankyou-transfer-send-by.webp)
 
 *Bedankpagina: bankgegevens en de overschrijvingskaart met "Verzenden vóór"*
+
+### 8. Boeken op één pagina {#one-page-booking}
+
+Sinds 6.10.0. Met **Boeken op één pagina** onder **MHM Rentiva > Instellingen > tabblad Betaling** leidt **Nu boeken** bij een auto met datums rechtstreeks naar de checkout. Daar kiest de klant de datums en de aanvullende diensten, accepteert de huurovereenkomst, vult zijn gegevens in en betaalt. Er is geen aparte boekingsstap.
+
+- Het staat **aan bij een eerste installatie en uit op een site die MHM Rentiva al gebruikt**, totdat je het inschakelt.
+- De winkelwagen bevat dan één huur tegelijk.
+- Huurboekingen die bij ophalen worden betaald, transfers en winkelwagens met andere producten houden de twee stappen.
 
 ---
 
@@ -274,13 +283,20 @@ Wanneer je een betaalde bestelling in WooCommerce annuleert, wordt de boeking me
 
 ### Eén bestelling met meerdere boekingen of producten
 
-Sinds 6.8.0 wordt bij het annuleren van één boeking van zo'n bestelling **de bestelling nooit terugbetaald**. De boeking wacht in **Controle nodig** en het vak **Terugbetaling** ervan vermeldt het bedrag dat erbij hoort. Betaal op het bestelscherm van WooCommerce alleen **die regel** terug. Een bedrag dat zonder regel wordt ingevoerd, wordt aan geen enkele boeking toegeschreven en zet de boekingen van de bestelling op controle. Schrijf daarna een korte notitie in de boeking en druk op **Controle afsluiten**. De stappen staan op [Boekingen](../03-features-usage/bookings.md#shared-orders).
+Sinds 6.10.0 **wordt bij het annuleren van één boeking van zo'n bestelling alleen haar eigen deel terugbetaald**, via de betaalmethode van de bestelling. De andere boekingen en producten blijven ongemoeid. Kan het deel niet met zekerheid worden berekend, dan wordt er niets vanzelf terugbetaald: de boeking wacht in **Controle nodig** en het vak **Terugbetaling** ervan vermeldt wat je moet doen. De stappen staan op [Boekingen](../03-features-usage/bookings.md#shared-orders).
+
+### Een verstuurde terugbetaling die bij de bestelling ontbreekt {#refund-without-record}
+
+Het kan gebeuren dat de betaalmethode een terugbetaling verstuurt, maar WooCommerce die niet bij de bestelling kan opslaan. Sinds 6.10.0 staat er dan in het vak **Terugbetaling** van de boeking **De terugbetaling is verstuurd, maar staat niet geregistreerd bij de bestelling**, en MHM Rentiva start geen nieuwe terugbetaling op die bestelling.
+
+**Betaal het niet nog een keer terug.** Controleer de terugbetaling bij je betaalmethode en leg die daarna handmatig vast bij de WooCommerce-bestelling.
 
 ---
 
 ## ⏱️ Betalingstermijn en betaalmethode
 
 - **De betalingstermijn wordt gerekend vanaf het boekingstijdstip** en wordt bij de boeking opgeslagen. Automatisch annuleren leest dat opgeslagen tijdstip. Een klant van wie de kaart wordt geweigerd en die daarna overstapt op bankoverschrijving, krijgt een langere termijn, nooit een kortere. Bankoverschrijvingen gebruiken **Betalingsvenster voor bankoverschrijving (minuten)** als je dat instelt (zie [Boekingsinstellingen](./booking-settings.md)).
+- **Een bankoverschrijving wacht nooit langer dan tot het ophalen** (sinds 6.10.0). Valt het ophalen vóór het einde van het betalingsvenster, dan eindigt de tijd bij het ophalen.
 - **De werkelijke betaalmethode wordt getoond.** Het vak **Betalingsbeheer** en de boekingslijst tonen de betaalmethode van de WooCommerce-bestelling, bijvoorbeeld de titel van je gateway voor bankoverschrijving, in plaats van een algemeen "Online".
 - **Het bestelscherm van WooCommerce** toont de interne sleutels van MHM Rentiva niet meer tussen de aangepaste velden; een link **Boeking: #N** brengt je naar de boeking.
 
@@ -343,6 +359,7 @@ Alle WooCommerce-compatibele plugins werken met MHM Rentiva. De meest gebruikte:
 ### Wijzigingslogboek
 | Datum | Versie | Opmerking |
 | :--- | :--- | :--- |
+| 02.01.2027 | 6.10.0 | Boeken op één pagina; een geannuleerde boeking betaalt haar eigen deel van een gedeelde bestelling terug; terugbetalingen zonder registratie; bankgegevens in de e-mail en Mijn account; de termijn voor overschrijvingen eindigt bij het ophalen. |
 | 29.12.2026 | 6.9.0 | **Betalen bij ophalen**: huuraanvragen zonder betaling op de site. |
 | 27.12.2026 | 6.8.0 | Meerdere boekingen of producten in één bestelling: het annuleren van één boeking betaalt de bestelling nooit terug; betaal de regel van de boeking terug. |
 | 23.12.2026 | 6.7.0 | Prijswijzigingen in een open winkelwagen, limieten voor huurdagen bij het afrekenen, opnieuw proberen van een geweigerde betaling, late aanbetalingen, en mislukte bestellingen of bestellingen in de wacht. |

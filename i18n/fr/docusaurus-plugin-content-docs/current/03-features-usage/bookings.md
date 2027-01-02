@@ -99,7 +99,7 @@ Le panneau de prix affiche une ligne **Différence selon le jour** lorsqu’une 
 Ouvrez une réservation depuis la liste pour la modifier. L’en-tête indique « ← Réservations · Détails du client, du véhicule et du paiement ». La disposition par défaut est la suivante :
 
 **Colonne de droite**
-- **État de la réservation :** un bref récapitulatif (véhicule, jours, total), le bouton **Annuler la réservation** accompagné de la note « L’annulation lance le remboursement du montant payé et envoie une notification au client. », ainsi que les boutons habituels **Mettre à jour** et **Déplacer dans la corbeille**. Pour une commande qui contient aussi d’autres réservations ou produits, aucun remboursement ne démarre automatiquement (voir [ci-dessous](#shared-orders)).
+- **État de la réservation :** un bref récapitulatif (véhicule, jours, total), le bouton **Annuler la réservation** accompagné de la note « L’annulation lance le remboursement du montant payé et envoie une notification au client. », ainsi que les boutons habituels **Mettre à jour** et **Déplacer dans la corbeille**. Pour une commande qui contient aussi d’autres réservations ou produits, seule la part de cette réservation est remboursée (voir [ci-dessous](#shared-orders)).
 - **Compte client :** le nom et l’adresse e-mail du client, un lien **Voir le profil client** et une ligne **Pays / région** (le pays et la région de facturation WooCommerce du client). Si aucun compte n’est lié et que la réservation comporte une adresse e-mail, **Créer un compte client** en crée un et le client reçoit un e-mail pour définir son mot de passe. Le bloc affiche aussi la ligne **Contrat de location** : **Accepté** avec la date et la version du texte, ou « Aucune acceptation (réservation par l’administration) » pour une réservation que vous avez saisie manuellement.
 - **Justificatif de paiement :** affiché uniquement lorsque le client a téléversé un justificatif de virement bancaire. Voir [Justificatif du client](#customer-receipt).
 - **Remboursement :** l’état du remboursement et les actions de remboursement. Voir [Annulation et remboursement](#cancellation-and-refund).
@@ -245,7 +245,9 @@ Depuis la version 6.6.0, une réservation passe aussi à l’état **À vérifie
 
 ### Une commande avec plusieurs réservations ou produits {#shared-orders}
 
-Un client peut payer deux locations, ou une location et un produit de la boutique, dans une seule commande. Depuis la version 6.8.0, **l’annulation de l’une de ces réservations ne rembourse jamais la commande** et n’affecte pas les autres réservations. La réservation annulée vous attend à l’état **À vérifier** :
+Un client peut payer deux locations, ou une location et un produit de la boutique, dans une seule commande. Depuis la version 6.10.0, **l’annulation de l’une de ces réservations ne rembourse que sa propre part**, par le moyen de paiement de la commande, et n’affecte pas les autres réservations. Le bloc **Remboursement** affiche le montant avant l’annulation. Un moyen de paiement qui ne peut pas renvoyer l’argent lui-même, comme un virement bancaire, laisse la part à l’état **En attente de remise en main propre**.
+
+**Quand une personne décide.** Si la part ne peut pas être déterminée avec certitude, rien n’est remboursé automatiquement. Avec Pro, c’est aussi le cas lorsque la commande contient la réservation d’un autre vendeur. La réservation annulée vous attend alors à l’état **À vérifier** :
 
 1. Ouvrez la réservation. Le bloc **Remboursement** indique chaque commande et le montant qui correspond à cette réservation, par exemple « Commande n° 123, uniquement la ligne de cette réservation : … ».
 2. Suivez ce lien vers l’écran de commande WooCommerce et remboursez **la ligne de cette réservation**, de ce montant. Ne remboursez pas la commande entière.
@@ -257,6 +259,8 @@ Un client peut payer deux locations, ou une location et un produit de la boutiqu
 **Remboursez toujours une ligne.** Un montant saisi sans choisir de ligne n’est attribué à aucune réservation, et les réservations de cette commande sont placées en vérification de remboursement. La commande reçoit une note. Si l’argent était destiné à une réservation, supprimez ce remboursement et saisissez-le de nouveau sur la ligne de cette réservation avec le bouton de remboursement manuel : il n’envoie pas d’argent une seconde fois.
 
 Mon compte, les e-mails et les écrans de réservation affichent ce qui a été payé et remboursé pour cette réservation, et non pour la commande entière.
+
+**Le remboursement a été envoyé, mais la commande n’en garde aucune trace.** Vous voyez ce message lorsque le moyen de paiement a envoyé l’argent et que WooCommerce n’a pas pu enregistrer le remboursement. Ne remboursez pas une seconde fois : vérifiez auprès du moyen de paiement, puis enregistrez-le manuellement sur la commande. D’ici là, MHM Rentiva ne lance aucun autre remboursement sur cette commande.
 
 **Remboursement depuis l’écran de commande WooCommerce.** Si une commande y est intégralement remboursée :
 - Une réservation qui n’a pas commencé (En attente, En attente de paiement, Confirmée) est annulée et ses dates sont libérées ; l’état du paiement devient Remboursé.
@@ -298,6 +302,7 @@ Les listes et widgets de réservation affichent le numéro de commande WooCommer
 ### Journal des modifications
 | Date | Version | Note |
 | :--- | :--- | :--- |
+| 02.01.2027 | 6.10.0 | Une réservation annulée rembourse sa propre part d’une commande partagée ; un remboursement envoyé mais absent de la commande est signalé et n’est pas renvoyé. |
 | 29.12.2026 | 6.9.0 | Demandes de location : approuver ou refuser, marquer le paiement et retirer la marque. |
 | 27.12.2026 | 6.8.0 | L’annulation d’une réservation d’une commande partagée ne rembourse plus la commande : remboursez sa ligne, puis clôturez la vérification. |
 | 23.12.2026 | 6.7.0 | Limites de jours de location pour les réservations saisies ou modifiées par le personnel, **Enregistrer en dehors des règles de location**, et ligne Différence selon le jour. |

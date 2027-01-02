@@ -99,7 +99,7 @@ The first time you activate the plugin, the system automatically redirects you t
 If the wizard does not open automatically, you can start it manually via **MHM Rentiva > Setup Wizard** in the WordPress admin menu.
 :::
 
-**Languages:** MHM Rentiva ships fully translated into Turkish, German, Spanish, French, Italian and Brazilian Portuguese (interface, notices and e-mails). It follows the **Site Language** set in **Settings > General** in WordPress; any other language can be translated.
+**Languages:** MHM Rentiva ships fully translated into Turkish, German, Spanish, French, Italian, Brazilian Portuguese, Dutch, Polish and Russian (interface, notices and e-mails). It follows the **Site Language** set in **Settings > General** in WordPress; any other language can be translated.
 
 ---
 
@@ -114,6 +114,10 @@ When `WP_DEBUG` is enabled during development, installation errors will surface 
 ## Updating
 
 WordPress updates MHM Rentiva like any directory plugin. If you also use **MHM Rentiva Pro**, update MHM Rentiva (Lite) first, then Pro.
+
+:::info Updating to 6.10.0
+If you use MHM Rentiva Pro, update **Pro to 6.10.0 first**, then MHM Rentiva. Coming from 6.7.x or newer, MHM Rentiva itself runs no database step; Pro runs two and keeps your data. Clear your page cache afterwards. On an existing site **One-page booking** stays off and your payment times stay as they are.
+:::
 
 :::info Changed in 6.4.0
 MHM Rentiva now requires WordPress 7.0 or newer (it was 6.7). After updating, **clear your page cache** (your host, LiteSpeed Cache, WP Rocket and so on): a page cached by 6.3.x keeps the old booking form and calendar markup, and the new scripts will not run on it. MHM Rentiva's own short-lived cache refreshes by itself.
@@ -157,6 +161,7 @@ No database step runs on this update. **Clear your page cache** afterwards, so p
 ### Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
+| 02.01.2027 | 6.10.0 | Update note for 6.10.0; Dutch, Polish and Russian added to the bundled languages. |
 | 24.12.2026 | 6.7.1 | Minimum PHP raised to 8.2; update notes for 6.7.1 and 6.7.0; MHM Rentiva Pro 6.9.0 needs MHM Rentiva 6.7.0 or newer. |
 | 15.12.2026 | 6.6.1 | Update note for 6.6.1; MHM Rentiva Pro 6.8.1 needs MHM Rentiva 6.6.0 or newer and is meant to be updated together with it. |
 | 14.12.2026 | 6.6.0 | Tested up to WordPress 7.2; update note for 6.6.0; MHM Rentiva Pro 6.8.0 needs MHM Rentiva 6.6.0 or newer. |

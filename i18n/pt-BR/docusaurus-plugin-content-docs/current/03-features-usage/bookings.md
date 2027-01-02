@@ -99,7 +99,7 @@ O painel de preço mostra uma linha **Diferença por dia** quando uma temporada,
 Abra uma reserva na lista para editá-la. O cabeçalho mostra "← Reservas · Dados do cliente, do veículo e do pagamento". O layout padrão é:
 
 **Coluna da direita**
-- **Status da reserva:** um breve resumo (veículo, dias, total), o botão **Cancelar reserva** com a nota "O cancelamento inicia o reembolso do valor pago e envia uma notificação ao cliente." e os habituais botões **Atualizar** e **Mover para a lixeira**. Para um pedido que também contém outras reservas ou produtos, nenhum reembolso é iniciado automaticamente (veja [abaixo](#shared-orders)).
+- **Status da reserva:** um breve resumo (veículo, dias, total), o botão **Cancelar reserva** com a nota "O cancelamento inicia o reembolso do valor pago e envia uma notificação ao cliente." e os habituais botões **Atualizar** e **Mover para a lixeira**. Para um pedido que também contém outras reservas ou produtos, apenas a parte desta reserva é reembolsada (veja [abaixo](#shared-orders)).
 - **Conta do cliente:** o nome e o e-mail do cliente, um link **Ver perfil do cliente** e uma linha **País / estado** (o país e o estado de cobrança do cliente no WooCommerce). Se nenhuma conta estiver vinculada e a reserva tiver um e-mail, **Criar conta de cliente** cria uma, e o cliente recebe um e-mail para definir a senha. A caixa também mostra a linha **Contrato de aluguel**: **Aceito** com a data e a versão do texto, ou "Sem aceite (reserva do administrador)" para uma reserva que você inseriu manualmente.
 - **Comprovante de pagamento:** exibido somente quando o cliente enviou um comprovante de transferência bancária. Consulte [Comprovante do cliente](#customer-receipt).
 - **Reembolso:** o estado do reembolso e as ações de reembolso. Consulte [Cancelamento e reembolso](#cancellation-and-refund).
@@ -245,7 +245,9 @@ Desde a 6.6.0, uma reserva também passa para **Requer revisão** quando você c
 
 ### Um pedido com várias reservas ou produtos {#shared-orders}
 
-Um cliente pode pagar dois aluguéis, ou um aluguel e um produto da loja, em um único pedido. Desde a 6.8.0, **cancelar uma dessas reservas nunca reembolsa o pedido** e não afeta as outras reservas. A reserva cancelada aguarda você em **Requer revisão**:
+Um cliente pode pagar dois aluguéis, ou um aluguel e um produto da loja, em um único pedido. Desde a 6.10.0, **cancelar uma dessas reservas reembolsa apenas a parte dela**, pela forma de pagamento do pedido, e não afeta as outras reservas. A caixa **Reembolso** mostra o valor antes de você cancelar. Uma forma de pagamento que não consegue devolver o dinheiro sozinha, como uma transferência bancária, deixa a parte como **Aguardando entrega em mãos**.
+
+**Quando uma pessoa decide.** Se a parte não puder ser calculada com certeza, nada é reembolsado automaticamente. Com o Pro, isso também acontece quando o pedido contém a reserva de outro fornecedor. A reserva cancelada então aguarda você em **Requer revisão**:
 
 1. Abra a reserva. A caixa **Reembolso** identifica cada pedido e o valor que pertence a esta reserva, por exemplo "Pedido #123, apenas a linha desta reserva: …".
 2. Siga esse link até a tela do pedido do WooCommerce e reembolse **a linha desta reserva**, com esse valor. Não reembolse o pedido inteiro.
@@ -257,6 +259,8 @@ Um cliente pode pagar dois aluguéis, ou um aluguel e um produto da loja, em um 
 **Sempre reembolse uma linha.** Um valor informado sem escolher uma linha não é atribuído a nenhuma reserva, e as reservas desse pedido são colocadas em revisão de reembolso. O pedido recebe uma nota. Se o dinheiro era destinado a uma reserva, exclua esse reembolso e informe-o novamente na linha dessa reserva com o botão de reembolso manual: ele não envia o dinheiro uma segunda vez.
 
 Minha conta, os e-mails e as telas de reserva mostram o que foi pago e reembolsado para aquela reserva, não para o pedido inteiro.
+
+**O reembolso foi enviado, mas não há registro dele no pedido.** Você vê isso quando a forma de pagamento enviou o dinheiro e o WooCommerce não conseguiu salvar o reembolso. Não reembolse de novo: confira na forma de pagamento e depois registre manualmente no pedido. Até lá, o MHM Rentiva não inicia nenhum outro reembolso nesse pedido.
 
 **Reembolso pela tela do pedido do WooCommerce.** Se um pedido for reembolsado integralmente ali:
 - Uma reserva que não começou (Pendente, Pagamento pendente, Confirmado) é cancelada e as datas dela são liberadas; o status do pagamento passa a Reembolsado.
@@ -298,6 +302,7 @@ As listas e os widgets de reservas mostram o número do pedido do WooCommerce qu
 ### Histórico de alterações
 | Data | Versão | Nota |
 | :--- | :--- | :--- |
+| 02.01.2027 | 6.10.0 | Uma reserva cancelada reembolsa a parte dela em um pedido compartilhado; um reembolso que foi enviado, mas não está no pedido, é indicado e não é enviado de novo. |
 | 29.12.2026 | 6.9.0 | Solicitações de aluguel: aprovar ou recusar, marcar o pagamento e desfazer a marcação. |
 | 27.12.2026 | 6.8.0 | Cancelar uma reserva de um pedido compartilhado não reembolsa mais o pedido: reembolse a linha dela e depois encerre a revisão. |
 | 23.12.2026 | 6.7.0 | Limites de dias de aluguel para reservas inseridas ou alteradas pela equipe, **Salvar fora das regras de aluguel** e a linha Diferença por dia. |

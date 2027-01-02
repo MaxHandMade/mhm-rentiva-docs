@@ -34,8 +34,11 @@ Regels die bepalen hoe klanten betalen voor transferboekingen:
 - **Betalingstype:**
     - **Volledige betaling vereist:** Het volledige bedrag wordt geïnd op het moment van boeken.
     - **Aanbetaling (percentage):** Alleen een vastgesteld percentage wordt online geïnd; de rest wordt later betaald. Een voertuig met een eigen aanbetalingspercentage gebruikt dat percentage in plaats van deze instelling.
+    - **Betalen in het voertuig** (sinds Pro 6.10.0): er wordt niets op de site betaald. De bezoeker stuurt een aanvraag, jij keurt die goed en de passagier betaalt in het voertuig. Het geldt voor je eigen voertuigen; transfers met het voertuig van een aanbieder worden betaald zoals voorheen. Vereist MHM Rentiva 6.10.0.
 - **Aanbetalingspercentage (%):** Als het betalingstype een aanbetaling is, is dit het percentage dat online wordt geïnd wanneer het voertuig geen eigen aanbetalingspercentage heeft (1 tot 100, standaard 20).
 - **Aangepaste locatietypes:** Voer namen in voor aangepaste categorieën naast de standaardtypes (Luchthaven, Hotel, Haven / Cruise, Trein- / busstation, Stadscentrum, Ziekenhuis / Kliniek), bijvoorbeeld Stadion of Expositiecentrum. Voer er één per regel in. Ze worden toegevoegd aan de lijst **Type** wanneer je een locatie aanmaakt onder **MHM Rentiva > Locaties**.
+- **Om het adres vragen** (sinds Pro 6.10.0): toont een optioneel adresveld voor elk uiteinde van de transfer dat geen luchthaven is, zoals het hotel of de woning waar de passagier wordt opgehaald of afgezet. Standaard ingeschakeld. Het adres wordt getoond op het boekingsscherm en in de transferlijst.
+- **Adressuggesties (Geoapify API-sleutel)** (sinds Pro 6.10.0): stelt adressen voor terwijl de passagier typt. Voer je eigen sleutel in van Geoapify, een kaartdienst met een gratis abonnement. De getypte tekst gaat via je site naar Geoapify: de browser van de bezoeker krijgt de sleutel nooit, en Geoapify krijgt nooit het IP-adres van de bezoeker. Laat het leeg als je geen suggesties wilt.
 
 ---
 
@@ -73,6 +76,7 @@ Zie de volgende documentatie om het transfersysteem volledig te benutten:
 ### Wijzigingslog
 | Datum | Versie | Opmerking |
 | :--- | :--- | :--- |
+| 02.01.2027 | Pro 6.10.0 | Betalen in het voertuig, Om het adres vragen en Adressuggesties toegevoegd. |
 | 01.12.2026 | Pro 6.7.0 | Sectie Ophalen op luchthaven toegevoegd; knoppen voor snelle toegang openen de tabbladen van het scherm Locaties; betalingstypes komen overeen met de plugin. |
 | 23.04.2026 | 4.27.2 | Engelse vertaling toegevoegd. |
 | 19.03.2026 | 4.21.2 | Documentatie van Transferinstellingen bijgewerkt op basis van een schermafbeelding van het paneel en code-analyse. |

@@ -41,6 +41,7 @@ Usa el formulario situado junto a la lista (en un móvil se pliega encima de la 
 - **Tipo:** Aeropuerto, Hotel, Puerto / Crucero, Estación de tren / autobús, Centro urbano, Hospital / Clínica, o uno de tus propios tipos (consulta [Ajustes de transferencia](../02-core-configuration/transfer-settings.md)). Una transferencia que empieza en una ubicación de tipo **Aeropuerto** obtiene las funciones de [recogida en el aeropuerto](./vip-transfer.md#airport-pickup).
 - **Orden:** Los números más bajos aparecen primero en las listas.
 - **Dónde se muestra:** Marca **Búsquedas de alquiler de coches** si el lugar puede ser un punto de recogida y devolución para alquileres, y **Búsquedas de traslado** si puede ser la salida o la llegada de una ruta de transferencia. Una ubicación con la transferencia desactivada no puede usarse en una ruta nueva. Una ruta que ya la utiliza se mantiene, se marca como "Ubicación cerrada a traslados" y deja de mostrarse en las búsquedas.
+- **Información para los visitantes (opcional)** (desde Pro 6.10.0): **Dirección**, **Teléfono**, **Horario** y **Posición en el mapa**. Para la posición, haz clic con el botón derecho sobre el lugar en un mapa, copia los dos números y pégalos. Un tema que lo admita muestra esta información a los visitantes.
 
 Una ubicación nueva no aparece en las búsquedas de transferencia hasta que la vinculas a una ruta.
 
@@ -94,6 +95,7 @@ Cada ubicación tiene una **ciudad**. Esto mantiene a los vendedores en su propi
 ### Registro de cambios
 | Fecha | Versión | Nota |
 | :--- | :--- | :--- |
+| 02.01.2027 | Pro 6.10.0 | Dirección, teléfono, horario y posición en el mapa para los visitantes. |
 | 01.12.2026 | Pro 6.7.0 | Ubicaciones y Rutas forman una sola pantalla con dos pestañas; una ubicación en uso no se puede borrar; se han eliminado de esta página los campos que el formulario no tiene. |
 | 23.04.2026 | 4.27.2 | Documentación sincronizada con la versión actual del plugin. |
 | 26.03.2026 | 4.23.0 | Se ha añadido la documentación del campo Ciudad y de la jerarquía Ciudad→Punto. |

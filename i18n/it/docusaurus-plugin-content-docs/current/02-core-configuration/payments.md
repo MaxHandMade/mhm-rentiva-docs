@@ -67,12 +67,21 @@ Usati per le prenotazioni create manualmente dal pannello di amministrazione.
 - **Incasso in contanti:** se incassi in contanti alla consegna del veicolo, puoi segnarlo come "Pagamento offline" dai dettagli della prenotazione.
 - **Bonifico bancario:** funziona integrato con il metodo "BACS" (bonifico bancario) di WooCommerce. Dopo un ordine con bonifico, la pagina di ringraziamento mostra una scheda **Il tuo bonifico** con il numero d'ordine come riferimento, l'importo da inviare (il totale dell'ordine come lo addebita WooCommerce, comprese imposte, coupon e commissioni) e l'importo da pagare al ritiro. Un cliente che ha effettuato l'accesso carica la ricevuta del bonifico dalla prenotazione in Il mio account (**Carica ricevuta**); a un ospite viene chiesto di inviare la ricevuta via email, con il numero d'ordine, all'indirizzo email del negozio. La prenotazione viene confermata quando approvi il pagamento.
   - **Termine per pagare:** finché **Abilita annullamento automatico** è attivo (Impostazioni > Prenotazione), la scheda mostra anche **Invia entro** con l'orario (l'orario della prenotazione più **Termine di pagamento (minuti)**) e la frase "Se il pagamento non viene approvato entro quell’ora, la prenotazione viene annullata automaticamente." L'e-mail di prenotazione del cliente termina con lo stesso avviso, con data e ora ("Invia il tuo bonifico entro: …"); viene aggiunto anche se hai modificato il corpo dell'e-mail, e anche quando invii di nuovo l'e-mail dalla schermata della prenotazione. Non viene mostrato per un bonifico dell'importo residuo, quando l'annullamento automatico è disattivato o per una prenotazione che non viene annullata automaticamente (ad esempio una che hai inserito a mano come offline o una in attesa di verifica del rimborso).
+  - **Le tue coordinate bancarie (dalla 6.10.0):** anche l'e-mail di conferma e la prenotazione in Il mio account mostrano i tuoi conti bancari, la causale di riferimento e l'importo da inviare, per il primo pagamento e per l'importo residuo.
   - **File della ricevuta:** JPG, PNG o PDF, fino a 5 MB (o il limite di caricamento del server, se inferiore). Un file più grande viene rifiutato con "La ricevuta è troppo grande. La dimensione massima è 5 MB."
 - **Ordini non pagati:** un ordine che non ha una prenotazione alle spalle (ad esempio una pagina di pagamento interrotta) non può essere pagato, quindi non può arrivare denaro senza una prenotazione.
 
 ![Scheda del bonifico bancario nella pagina di ringraziamento](/img/docs/screens/thankyou-transfer-send-by.webp)
 
 *Pagina di ringraziamento: coordinate bancarie e scheda del bonifico con "Invia entro"*
+
+### 8. Prenotazione su una sola pagina {#one-page-booking}
+
+Dalla 6.10.0. Con **Prenotazione su una sola pagina** in **MHM Rentiva > Impostazioni > scheda Pagamento**, il pulsante **Prenota ora** di un'auto con le date porta direttamente alla pagina di checkout. Lì il cliente sceglie le date e gli extra, accetta il contratto di noleggio, inserisce i suoi dati e paga. Non c'è un passaggio di prenotazione separato.
+
+- È **attiva in una prima installazione e disattivata in un sito che usa già MHM Rentiva**, finché non la attivi.
+- Il carrello contiene allora un solo noleggio alla volta.
+- I noleggi pagati al ritiro, i transfer e i carrelli con altri prodotti mantengono i due passaggi.
 
 ---
 
@@ -274,13 +283,20 @@ Quando annulli un ordine pagato in WooCommerce, anche la prenotazione viene annu
 
 ### Un ordine con più prenotazioni o prodotti
 
-Dalla 6.8.0, annullare una prenotazione di un ordine di questo tipo **non rimborsa mai l'ordine**. La prenotazione attende in **Da verificare** e il suo riquadro **Rimborso** indica l'importo che le spetta. Nella schermata dell'ordine WooCommerce, rimborsa solo **quella riga**. Un importo inserito senza riga non viene attribuito ad alcuna prenotazione e mette in verifica le prenotazioni dell'ordine. Poi scrivi una breve nota nella prenotazione e premi **Chiudi la verifica**. I passaggi si trovano nella pagina [Prenotazioni](../03-features-usage/bookings.md#shared-orders).
+Dalla 6.10.0, annullare una prenotazione di un ordine di questo tipo **rimborsa solo la sua quota**, tramite il metodo di pagamento dell'ordine. Le altre prenotazioni e gli altri prodotti non vengono toccati. Quando la quota non può essere calcolata con certezza, nulla viene rimborsato automaticamente: la prenotazione attende in **Da verificare** e il suo riquadro **Rimborso** indica cosa fare. I passaggi si trovano nella pagina [Prenotazioni](../03-features-usage/bookings.md#shared-orders).
+
+### Un rimborso inviato ma assente nell'ordine {#refund-without-record}
+
+Può succedere che il metodo di pagamento invii un rimborso, ma che WooCommerce non riesca a salvarlo nell'ordine. Dalla 6.10.0, il riquadro **Rimborso** della prenotazione indica allora **Il rimborso è stato inviato, ma nell'ordine non risulta registrato** e MHM Rentiva non avvia altri rimborsi su quell'ordine.
+
+**Non rimborsarlo di nuovo.** Verifica il rimborso con il tuo metodo di pagamento, poi registralo manualmente nell'ordine WooCommerce.
 
 ---
 
 ## ⏱️ Termine di pagamento e metodo di pagamento
 
 - **Il termine di pagamento si calcola dall'orario della prenotazione** e viene memorizzato con la prenotazione. L'annullamento automatico legge quell'orario memorizzato. Un cliente la cui carta non va a buon fine e che passa poi al bonifico bancario ottiene un termine più lungo, mai più breve. I bonifici bancari usano **Termine di pagamento con bonifico bancario (minuti)** quando lo imposti (vedi [Impostazioni di prenotazione](./booking-settings.md)).
+- **Un bonifico bancario non attende mai oltre il ritiro** (dalla 6.10.0). Quando il ritiro avviene prima della scadenza del termine di pagamento, il tempo termina al momento del ritiro.
 - **Viene mostrato il metodo di pagamento reale.** Il riquadro **Gestione pagamenti** e l'elenco delle prenotazioni mostrano il metodo di pagamento dell'ordine WooCommerce, ad esempio il titolo del tuo gateway per il bonifico bancario, invece di un generico "Online".
 - **La schermata dell'ordine WooCommerce** non elenca più le chiavi interne di MHM Rentiva tra i campi personalizzati; un link **Prenotazione: #N** ti porta alla prenotazione.
 
@@ -343,6 +359,7 @@ Tutti i plugin compatibili con WooCommerce funzionano con MHM Rentiva. I più us
 ### Registro delle modifiche
 | Data | Versione | Nota |
 | :--- | :--- | :--- |
+| 02.01.2027 | 6.10.0 | Prenotazione su una sola pagina; una prenotazione annullata rimborsa la sua quota di un ordine condiviso; rimborsi senza registrazione; coordinate bancarie nell'e-mail e in Il mio account; il termine del bonifico finisce al ritiro. |
 | 29.12.2026 | 6.9.0 | **Pagamento al ritiro**: richieste di noleggio senza un pagamento sul sito. |
 | 27.12.2026 | 6.8.0 | Più prenotazioni o prodotti in un ordine: annullarne una non rimborsa mai l'ordine; rimborsa la riga della prenotazione. |
 | 23.12.2026 | 6.7.0 | Variazioni di prezzo in un carrello aperto, limiti di giorni di noleggio al checkout, nuovo tentativo di un pagamento rifiutato, acconti tardivi e ordini non riusciti o in sospeso. |

@@ -41,6 +41,7 @@ Use the form next to the list (on a phone it folds above the list). It has these
 - **Type:** Airport, Hotel, Port / Cruise, Train / Bus Station, City Center, Hospital / Clinic, or one of your own types (see [Transfer Settings](../02-core-configuration/transfer-settings.md)). A transfer that starts at an **Airport** location gets the [airport pick-up](./vip-transfer.md#airport-pickup) features.
 - **Order:** Lower numbers come first in lists.
 - **Where it shows:** Tick **Car rental searches** if the place can be a pick-up and return point for rentals, and **Transfer searches** if it can be the departure or arrival of a transfer route. A location with transfer turned off cannot be used on a new route. A route that already uses it stays, is marked "Location closed to transfers", and no longer shows in searches.
+- **Information for visitors (optional)** (since Pro 6.10.0): **Street address**, **Phone**, **Opening hours** and **Map position**. For the position, right-click the place on a map, copy the two numbers and paste them. A theme that supports it shows this information to visitors.
 
 A new location does not show in transfer searches until you link it to a route.
 
@@ -94,6 +95,7 @@ Every location has a **city**. This keeps vendors to their own area:
 ### Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
+| 02.01.2027 | Pro 6.10.0 | Address, phone, opening hours and map position for visitors. |
 | 01.12.2026 | Pro 6.7.0 | Locations and Routes are one screen with two tabs; a location in use cannot be deleted; fields the form does not have removed from this page. |
 | 23.04.2026 | 4.27.2 | Documentation synchronized with the current plugin release. |
 | 26.03.2026 | 4.23.0 | City field and City→Point hierarchy documentation added. |

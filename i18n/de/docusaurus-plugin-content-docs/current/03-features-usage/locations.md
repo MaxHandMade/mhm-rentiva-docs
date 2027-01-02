@@ -41,6 +41,7 @@ Verwende das Formular neben der Liste (auf einem Smartphone wird es über der Li
 - **Typ:** Flughafen, Hotel, Hafen / Kreuzfahrt, Bahnhof / Busbahnhof, Stadtzentrum, Krankenhaus / Klinik oder einer deiner eigenen Typen (siehe [Transfer-Einstellungen](../02-core-configuration/transfer-settings.md)). Ein Transfer, der an einem Standort vom Typ **Flughafen** beginnt, erhält die Funktionen für die [Abholung am Flughafen](./vip-transfer.md#airport-pickup).
 - **Reihenfolge:** Niedrigere Zahlen erscheinen in Listen zuerst.
 - **Wo es angezeigt wird:** Aktiviere **Autovermietungssuchen**, wenn der Ort ein Abhol- und Rückgabepunkt für Mieten sein kann, und **Transfersuchen**, wenn er Start- oder Zielpunkt einer Transferroute sein kann. Ein Standort, bei dem Transfer deaktiviert ist, kann nicht für eine neue Route verwendet werden. Eine Route, die ihn bereits verwendet, bleibt bestehen, wird als „Standort für Transfers gesperrt“ gekennzeichnet und erscheint nicht mehr in Suchen.
+- **Informationen für Besucher (optional)** (seit Pro 6.10.0): **Adresse**, **Telefon**, **Öffnungszeiten** und **Kartenposition**. Für die Position klickst du mit der rechten Maustaste auf den Ort in einer Karte, kopierst die beiden Zahlen und fügst sie ein. Ein Theme, das dies unterstützt, zeigt diese Informationen den Besuchern.
 
 Ein neuer Standort erscheint erst dann in Transfersuchen, wenn du ihn mit einer Route verknüpfst.
 
@@ -94,6 +95,7 @@ Jeder Standort hat eine **Stadt**. Dadurch bleiben Anbieter auf ihr eigenes Gebi
 ### Änderungsprotokoll
 | Datum | Version | Hinweis |
 | :--- | :--- | :--- |
+| 02.01.2027 | Pro 6.10.0 | Adresse, Telefon, Öffnungszeiten und Kartenposition für Besucher. |
 | 01.12.2026 | Pro 6.7.0 | Standorte und Routen sind ein Bildschirm mit zwei Tabs; ein verwendeter Standort kann nicht gelöscht werden; Felder, die das Formular nicht enthält, von dieser Seite entfernt. |
 | 23.04.2026 | 4.27.2 | Dokumentation mit der aktuellen Plugin-Version synchronisiert. |
 | 26.03.2026 | 4.23.0 | Dokumentation zum Feld „Stadt“ und zur Hierarchie Stadt→Punkt hinzugefügt. |

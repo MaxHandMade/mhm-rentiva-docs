@@ -99,7 +99,7 @@ Het prijspaneel toont een regel **Verschil in dagen** wanneer een seizoen, een s
 Open een boeking vanuit de lijst om deze te bewerken. De kop luidt "← Boekingen · Gegevens van klant, voertuig en betaling". De standaardindeling is:
 
 **Rechterkolom**
-- **Boekingsstatus:** een korte samenvatting (voertuig, dagen, totaal), de knop **Boeking annuleren** met de opmerking "Annuleren start de terugbetaling van het betaalde bedrag en stuurt de klant een melding.", en de gebruikelijke knoppen **Update** en **Naar prullenbak verplaatsen**. Bij een bestelling die ook andere boekingen of producten bevat, start er niet vanzelf een terugbetaling (zie [hieronder](#shared-orders)).
+- **Boekingsstatus:** een korte samenvatting (voertuig, dagen, totaal), de knop **Boeking annuleren** met de opmerking "Annuleren start de terugbetaling van het betaalde bedrag en stuurt de klant een melding.", en de gebruikelijke knoppen **Update** en **Naar prullenbak verplaatsen**. Bij een bestelling die ook andere boekingen of producten bevat, wordt alleen het deel van deze boeking terugbetaald (zie [hieronder](#shared-orders)).
 - **Klantaccount:** de naam en het e-mailadres van de klant, een link **Klantprofiel bekijken** en een regel **Land / provincie** (het factuurland en de factuurprovincie van de klant in WooCommerce). Als er geen account is gekoppeld en de boeking een e-mailadres heeft, maakt **Klantaccount aanmaken** er een aan en ontvangt de klant een e-mail om een wachtwoord in te stellen. Het vak toont ook de regel **Huurovereenkomst**: **Geaccepteerd** met de datum en versie van de tekst, of "Geen acceptatie (boeking door beheerder)" voor een boeking die je handmatig hebt ingevoerd.
 - **Betaalbewijs:** alleen getoond als de klant een betaalbewijs van een bankoverschrijving heeft geüpload. Zie [Betaalbewijs van de klant](#customer-receipt).
 - **Terugbetaling:** de terugbetalingsstatus en terugbetalingsacties. Zie [Annulering en terugbetaling](#cancellation-and-refund).
@@ -245,7 +245,9 @@ Sinds 6.6.0 komt een boeking ook in **Controle nodig** terecht wanneer je de bet
 
 ### Eén bestelling met meerdere boekingen of producten {#shared-orders}
 
-Een klant kan twee huurboekingen, of een huurboeking en een winkelproduct, in één bestelling betalen. Sinds 6.8.0 **betaalt het annuleren van een van die boekingen de bestelling nooit terug** en heeft het geen invloed op de andere boekingen. De geannuleerde boeking wacht voor jou in **Controle nodig**:
+Een klant kan twee huurboekingen, of een huurboeking en een winkelproduct, in één bestelling betalen. Sinds 6.10.0 **wordt bij het annuleren van een van die boekingen alleen haar eigen deel terugbetaald**, via de betaalmethode van de bestelling, en blijven de andere boekingen ongemoeid. Het vak **Terugbetaling** toont het bedrag voordat je annuleert. Een betaalmethode die zelf geen geld kan terugsturen, zoals een bankoverschrijving, laat het deel op **Wacht op persoonlijke overhandiging** staan.
+
+**Wanneer een mens beslist.** Kan het deel niet met zekerheid worden berekend, dan wordt er niets vanzelf terugbetaald. Met Pro is dat ook zo wanneer de bestelling de boeking van een andere aanbieder bevat. De geannuleerde boeking wacht dan voor jou in **Controle nodig**:
 
 1. Open de boeking. Het vak **Terugbetaling** noemt elke bestelling en het bedrag dat bij deze boeking hoort, bijvoorbeeld "Bestelling #123, alleen de regel van deze boeking: …".
 2. Volg die link naar het WooCommerce-bestelscherm en betaal **de regel van deze boeking** terug, met dat bedrag. Betaal niet de hele bestelling terug.
@@ -257,6 +259,8 @@ Een klant kan twee huurboekingen, of een huurboeking en een winkelproduct, in é
 **Betaal altijd een regel terug.** Een bedrag dat wordt ingevoerd zonder een regel te kiezen, wordt aan geen enkele boeking toegewezen, en de boekingen van die bestelling worden ter controle van de terugbetaling voorgelegd. De bestelling krijgt een notitie. Als het geld voor één boeking bedoeld was, verwijder dan die terugbetaling en voer haar opnieuw in op de regel van die boeking met de knop voor handmatige terugbetaling: die verstuurt niet nogmaals geld.
 
 Mijn account, de e-mails en de boekingsschermen tonen wat er voor die boeking is betaald en terugbetaald, niet voor de hele bestelling.
+
+**De terugbetaling is verstuurd, maar staat niet geregistreerd bij de bestelling.** Je ziet dit wanneer de betaalmethode het geld heeft verstuurd en WooCommerce de terugbetaling niet kon opslaan. Betaal het niet nog een keer terug: controleer het bij de betaalmethode en leg het daarna handmatig vast bij de bestelling. Tot die tijd start MHM Rentiva geen nieuwe terugbetaling op die bestelling.
 
 **Terugbetaling via het WooCommerce-bestelscherm.** Als een bestelling daar volledig wordt terugbetaald:
 - Een boeking die nog niet is begonnen (In afwachting, Wacht op betaling, Bevestigd) wordt geannuleerd en de datums ervan worden vrijgegeven; de betalingsstatus wordt Terugbetaald.
@@ -298,6 +302,7 @@ Boekingslijsten en widgets tonen het WooCommerce-bestelnummer als de WooCommerce
 ### Wijzigingslogboek
 | Datum | Versie | Opmerking |
 | :--- | :--- | :--- |
+| 02.01.2027 | 6.10.0 | Een geannuleerde boeking betaalt haar eigen deel van een gedeelde bestelling terug; een verstuurde terugbetaling die bij de bestelling ontbreekt, wordt gemeld en niet opnieuw verstuurd. |
 | 29.12.2026 | 6.9.0 | Huuraanvragen: goedkeuren of afwijzen, de betaling markeren en de markering intrekken. |
 | 27.12.2026 | 6.8.0 | Het annuleren van één boeking van een gedeelde bestelling betaalt de bestelling niet meer terug: betaal de regel ervan terug en sluit daarna de controle af. |
 | 23.12.2026 | 6.7.0 | Limieten voor huurdagen bij boekingen die door medewerkers worden ingevoerd of gewijzigd, **Opslaan buiten de huurregels** en de regel Verschil in dagen. |

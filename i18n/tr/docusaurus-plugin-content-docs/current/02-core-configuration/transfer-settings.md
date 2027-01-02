@@ -34,8 +34,11 @@ Müşterilerin transfer rezervasyonları için nasıl ödeme yapacağını belir
 - **Ödeme türü:**
     - **Tam ödeme gerekli:** Rezervasyon sırasında tutarın tamamı tahsil edilir.
     - **Kapora (yüzde):** Yalnızca belirlenen yüzde çevrimiçi tahsil edilir; kalanı daha sonra ödenir. Kendi kapora oranı olan araç, bu ayar yerine o oranı kullanır.
+    - **Araçta ödeme** (Pro 6.10.0'dan beri): Sitede ödeme yapılmaz. Ziyaretçi talep gönderir, siz onaylarsınız, yolcu araçta öder. Kendi araçlarınızda geçerlidir; bayi aracıyla yapılan transferler eskisi gibi ödenir. MHM Rentiva 6.10.0 gerekir.
 - **Kapora oranı (%):** Ödeme türü kapora ise, aracın kendi kapora oranı yoksa çevrimiçi tahsil edilecek yüzdeyi belirler (1 ile 100 arası, varsayılan 20).
 - **Özel Konum Türleri:** Standart türlerin (Havaalanı, Otel, Liman / Kruvaziyer, Tren / Otobüs Terminali, Şehir Merkezi, Hastane / Klinik) dışındaki özel kategori adlarını buraya girin, örneğin Stadyum ya da Fuar Merkezi. Her satıra bir tane yazın. **MHM Rentiva > Konumlar** altında konum oluştururken **Tür** listesine eklenirler.
+- **Adresi sor** (Pro 6.10.0'dan beri): Transferin havaalanı olmayan her ucu için isteğe bağlı bir adres alanı gösterir; örneğin yolcunun alınacağı ya da bırakılacağı otel veya ev. Varsayılan olarak açıktır. Adres, rezervasyon ekranında ve transfer listesinde görünür.
+- **Adres önerileri (Geoapify API anahtarı)** (Pro 6.10.0'dan beri): Yolcu yazarken adres önerir. Ücretsiz planı olan harita hizmeti Geoapify'dan aldığınız kendi anahtarınızı girin. Yazılan metin Geoapify'a siteniz üzerinden gider: anahtar ziyaretçinin tarayıcısına, ziyaretçinin IP adresi de Geoapify'a hiç gitmez. Öneri istemiyorsanız boş bırakın.
 
 ---
 
@@ -73,5 +76,6 @@ Transfer sisteminden tam yararlanmak için şu belgelere bakın:
 ### Değişiklik günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
+| 02.01.2027 | Pro 6.10.0 | Araçta ödeme, Adresi sor ve Adres önerileri eklendi. |
 | 01.12.2026 | Pro 6.7.0 | Havalimanı alışı bölümü eklendi; hızlı erişim düğmeleri Konumlar ekranının sekmelerini açıyor; ödeme türleri eklentiyle uyumlu hale getirildi. |
 | 19.03.2026 | 4.21.2 | Transfer Ayarları belgesi panel ekran görüntüsüne ve kod analizine göre güncellendi. |

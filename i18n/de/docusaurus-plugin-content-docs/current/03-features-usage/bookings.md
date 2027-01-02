@@ -99,7 +99,7 @@ Das Preisfeld zeigt die Zeile **Tagesdifferenz**, wenn eine Saison, ein Sonderze
 Öffne eine Buchung aus der Liste, um sie zu bearbeiten. Der Seitenkopf lautet „← Buchungen · Kunden-, Fahrzeug- und Zahlungsdetails“. Der Standardaufbau ist:
 
 **Rechte Spalte**
-- **Buchungsstatus:** eine kurze Zusammenfassung (Fahrzeug, Tage, Gesamtbetrag), der Button **Buchung stornieren** mit dem Hinweis „Die Stornierung startet die Erstattung des gezahlten Betrags und sendet dem Kunden eine Benachrichtigung.“ sowie die üblichen Buttons **Aktualisieren** und **In den Papierkorb verschieben**. Enthält die Bestellung auch andere Buchungen oder Produkte, startet keine Erstattung von selbst (siehe [unten](#shared-orders)).
+- **Buchungsstatus:** eine kurze Zusammenfassung (Fahrzeug, Tage, Gesamtbetrag), der Button **Buchung stornieren** mit dem Hinweis „Die Stornierung startet die Erstattung des gezahlten Betrags und sendet dem Kunden eine Benachrichtigung.“ sowie die üblichen Buttons **Aktualisieren** und **In den Papierkorb verschieben**. Enthält die Bestellung auch andere Buchungen oder Produkte, wird nur der Anteil dieser Buchung erstattet (siehe [unten](#shared-orders)).
 - **Kundenkonto:** Name und E-Mail des Kunden, ein Link **Kundenprofil anzeigen** und eine Zeile **Land / Bundesland** (Rechnungsland und -bundesland des Kunden in WooCommerce). Ist kein Konto verknüpft und hat die Buchung eine E-Mail-Adresse, erstellt **Kundenkonto erstellen** eines und der Kunde erhält eine E-Mail, um sein Passwort festzulegen. Die Box zeigt außerdem die Zeile **Mietvertrag**: **Akzeptiert** mit Datum und Version des Textes oder „Keine Zustimmung (Admin-Buchung)“ bei einer Buchung, die du manuell eingegeben hast.
 - **Zahlungsbeleg:** wird nur angezeigt, wenn der Kunde einen Beleg für eine Banküberweisung hochgeladen hat. Siehe [Beleg des Kunden](#customer-receipt).
 - **Erstattung:** der Erstattungsstatus und die Erstattungsaktionen. Siehe [Stornierung und Erstattung](#cancellation-and-refund).
@@ -245,7 +245,9 @@ Seit 6.6.0 landet eine Buchung auch dann in **Prüfung erforderlich**, wenn du i
 
 ### Eine Bestellung mit mehreren Buchungen oder Produkten {#shared-orders}
 
-Ein Kunde kann zwei Mieten oder eine Miete und ein Shop-Produkt in einer Bestellung bezahlen. Seit 6.8.0 gilt: **Stornierst du eine dieser Buchungen, wird die Bestellung nie erstattet**, und die anderen Buchungen bleiben unberührt. Die stornierte Buchung wartet in **Prüfung erforderlich** auf dich:
+Ein Kunde kann zwei Mieten oder eine Miete und ein Shop-Produkt in einer Bestellung bezahlen. Seit 6.10.0 gilt: **Stornierst du eine dieser Buchungen, wird nur ihr eigener Anteil erstattet**, über die Zahlungsmethode der Bestellung, und die anderen Buchungen bleiben unberührt. Die Box **Erstattung** zeigt den Betrag, bevor du stornierst. Bei einer Zahlungsmethode, die Geld nicht selbst zurücksenden kann, etwa einer Banküberweisung, bleibt der Anteil auf **Wartet auf manuelle Auszahlung**.
+
+**Wenn ein Mensch entscheidet.** Lässt sich der Anteil nicht sicher berechnen, wird nichts von selbst erstattet. Mit Pro ist das auch der Fall, wenn die Bestellung die Buchung eines anderen Anbieters enthält. Die stornierte Buchung wartet dann in **Prüfung erforderlich** auf dich:
 
 1. Öffne die Buchung. Die Box **Erstattung** nennt jede Bestellung und den Betrag dieser Buchung, zum Beispiel „Bestellung #123, nur die Position dieser Buchung: …“.
 2. Folge dem Link zur WooCommerce-Bestellansicht und erstatte **die Position dieser Buchung** mit diesem Betrag. Erstatte nicht die ganze Bestellung.
@@ -257,6 +259,8 @@ Ein Kunde kann zwei Mieten oder eine Miete und ein Shop-Produkt in einer Bestell
 **Erstatte immer eine Position.** Ein Betrag, den du ohne Auswahl einer Position eingibst, wird bei keiner Buchung erfasst, und die Buchungen dieser Bestellung kommen zur Erstattungsprüfung. Die Bestellung bekommt eine Notiz. War das Geld für eine bestimmte Buchung, lösche diese Erstattung und gib sie mit dem Button für die manuelle Erstattung auf der Position dieser Buchung neu ein: Er sendet kein zweites Mal Geld.
 
 Mein Konto, die E-Mails und die Buchungsansichten zeigen, was für diese Buchung bezahlt und erstattet wurde, nicht für die ganze Bestellung.
+
+**Die Erstattung wurde gesendet, aber die Bestellung enthält keinen Eintrag dazu.** Das siehst du, wenn die Zahlungsmethode das Geld gesendet hat und WooCommerce die Erstattung nicht speichern konnte. Erstatte sie nicht noch einmal: Prüfe sie bei der Zahlungsmethode und trage sie dann von Hand in der Bestellung ein. Bis dahin startet MHM Rentiva für diese Bestellung keine weitere Erstattung.
 
 **Erstattung in der WooCommerce-Bestellansicht.** Wird eine Bestellung dort vollständig erstattet:
 - Eine noch nicht begonnene Buchung (Ausstehend, Zahlung ausstehend, Bestätigt) wird storniert und ihre Daten werden freigegeben; der Zahlungsstatus wird zu Erstattet.
@@ -298,6 +302,7 @@ Buchungslisten und Widgets zeigen die WooCommerce-Bestellnummer, wenn die WooCom
 ### Änderungsprotokoll
 | Datum | Version | Hinweis |
 | :--- | :--- | :--- |
+| 02.01.2027 | 6.10.0 | Eine stornierte Buchung erstattet ihren eigenen Anteil an einer gemeinsamen Bestellung; eine gesendete Erstattung, die in der Bestellung fehlt, wird benannt und nicht noch einmal gesendet. |
 | 29.12.2026 | 6.9.0 | Mietanfragen: freigeben oder ablehnen, Zahlung markieren und Markierung zurücknehmen. |
 | 27.12.2026 | 6.8.0 | Die Stornierung einer Buchung aus einer gemeinsamen Bestellung erstattet die Bestellung nicht mehr: Position erstatten, dann Prüfung abschließen. |
 | 23.12.2026 | 6.7.0 | Grenzen für Miettage bei Buchungen, die Mitarbeitende eintragen oder ändern, **Außerhalb der Mietregeln speichern** und die Zeile Tagesdifferenz. |

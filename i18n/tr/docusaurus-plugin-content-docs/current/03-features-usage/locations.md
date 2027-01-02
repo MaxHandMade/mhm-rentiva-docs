@@ -41,6 +41,7 @@ Listenin yanındaki formu kullanın (telefonda liste üstünde katlı durur). Al
 - **Tür:** Havaalanı, Otel, Liman / Kruvaziyer, Tren / Otobüs Terminali, Şehir Merkezi, Hastane / Klinik ya da kendi eklediğiniz türler ([Transfer Ayarları](../02-core-configuration/transfer-settings.md) sayfasına bakın). **Havaalanı** konumundan başlayan bir transfer, [havalimanı alışı](./vip-transfer.md#airport-pickup) özelliklerini alır.
 - **Sıra:** Küçük sayılar listelerde önce gelir.
 - **Nerede görünsün:** Yer kiralamada teslim alma ve iade noktası olabilecekse **Araç kiralama aramaları** seçeneğini, bir transfer güzergâhının kalkış ya da varış noktası olabilecekse **Transfer aramaları** seçeneğini işaretleyin. Transferi kapalı bir konum yeni güzergâhta kullanılamaz. Onu zaten kullanan güzergâh kalır, "Konum transferde kapalı" etiketi alır ve aramalarda görünmez.
+- **Ziyaretçiye bilgi (isteğe bağlı)** (Pro 6.10.0'dan beri): **Açık adres**, **Telefon**, **Çalışma saatleri** ve **Harita konumu**. Konum için haritada yere sağ tıklayın, iki sayıyı kopyalayıp buraya yapıştırın. Bunu destekleyen tema bu bilgileri ziyaretçiye gösterir.
 
 Yeni bir konum, bir güzergâha bağlanana kadar transfer aramalarında görünmez.
 
@@ -94,6 +95,7 @@ Her konumun bir **şehri** vardır. Bu, bayileri kendi bölgeleriyle sınırlar:
 ### Değişiklik günlüğü
 | Tarih | Sürüm | Not |
 | :--- | :--- | :--- |
+| 02.01.2027 | Pro 6.10.0 | Ziyaretçi için adres, telefon, çalışma saatleri ve harita konumu. |
 | 01.12.2026 | Pro 6.7.0 | Konumlar ve Güzergâhlar tek ekranda iki sekme oldu; kullanımdaki konum silinemez; formda bulunmayan alanlar bu sayfadan kaldırıldı. |
 | 26.03.2026 | 4.23.0 | Şehir (city) alanı ve Şehir→Nokta hiyerarşisi dokümantasyonu eklendi. |
 | 19.03.2026 | 4.21.2 | Konum Yönetimi (Locations) kullanım rehberi oluşturuldu. |

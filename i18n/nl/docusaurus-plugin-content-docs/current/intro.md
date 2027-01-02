@@ -19,7 +19,7 @@ Zoek je een specifieke functie? Gebruik de hoofdcategorieën hieronder om direct
 
 ## Edities — Lite vs Pro
 
-**MHM Rentiva (Lite)** is de gratis editie die op WordPress.org is gepubliceerd. Deze omvat de volledige verhuurkern — vlootbeheer, beschikbaarheid, boekingen, klanten, WooCommerce-afrekenen, e-mailmeldingen, de accountpagina's voor klanten en alle shortcodes, blokken en Elementor-widgets — met **geen limieten op voertuigen, boekingen of advertenties, geen tijdslimieten op functies en geen vergrendelde schermen**. De plugin wordt volledig vertaald geleverd in zes talen (Turks, Duits, Spaans, Frans, Italiaans en Braziliaans-Portugees): de interface, de meldingen en de e-mails.
+**MHM Rentiva (Lite)** is de gratis editie die op WordPress.org is gepubliceerd. Deze omvat de volledige verhuurkern — vlootbeheer, beschikbaarheid, boekingen, klanten, WooCommerce-afrekenen, e-mailmeldingen, de accountpagina's voor klanten en alle shortcodes, blokken en Elementor-widgets — met **geen limieten op voertuigen, boekingen of advertenties, geen tijdslimieten op functies en geen vergrendelde schermen**. De plugin wordt volledig vertaald geleverd in negen talen (Turks, Duits, Spaans, Frans, Italiaans, Braziliaans-Portugees, Nederlands, Pools en Russisch): de interface, de meldingen en de e-mails.
 
 **MHM Rentiva Pro** is een *aparte betaalde add-on* die naast Lite wordt geïnstalleerd. Het vervangt Lite niet; het voegt er de marktplaats-, transfer- en compliancelaag aan toe:
 

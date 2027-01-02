@@ -80,6 +80,13 @@ De onderwerpen hieronder zijn ingedeeld rond de scenario's die het vaakst in sup
 - **Sinds 6.4.0:** de beschikbaarheidsmelding op de voertuigpagina en de namen van brandstof, transmissie en categorie in de zoekzijbalk verschijnen in de eigen taal van elke bezoeker. De gedeelde caches van MHM Rentiva bevatten geen tekst; categorienamen worden gelezen uit de termen van je vertaalplugin.
 - **Oplossing als één taal nog steeds verkeerde namen toont:** vertaal de voertuigcategorieën in je vertaalplugin en leeg je paginacache.
 
+### Hoe stel ik een site in meer dan één taal in? {#multilingual-site}
+Sinds 6.10.0 leiden links, voertuigadressen, het taalmenu en hreflang naar de pagina in de taal van de bezoeker. Dit is getest met Polylang.
+1. **Pagina's:** maak elke MHM Rentiva-pagina één keer per taal aan en koppel de pagina's in je taalplugin als vertalingen van elkaar.
+2. **Voertuigen:** vertaal ze niet. Houd van elk voertuig één exemplaar; het wordt in elke taal getoond. Houdt je taalplugin voor elke taal een kopie bij, dan heeft elke kopie haar eigen agenda en kan hetzelfde voertuig twee keer worden verhuurd. MHM Rentiva waarschuwt je hiervoor.
+3. **Winkelwagen, checkout en Mijn account:** deze pagina's horen bij WooCommerce, dus de WooCommerce-add-on van je taalplugin koppelt ze. Met alleen het gratis Polylang verschijnt de checkout in de hoofdtaal.
+4. **Aanbiederspagina's (Pro):** het aanbiedersoverzicht en elke aanbiederspagina hebben in elke taal een adres. Het woord in het adres is in elke taal hetzelfde.
+
 ### Werken de kaart- of locatiediensten niet?
 - **Reden:** Ongeldige Google Maps API-sleutel of beperkte HTTP-referer.
 - **Oplossing:** Test de sleutel via MHM Rentiva > Instellingen > tabblad API.
@@ -95,6 +102,7 @@ Als het probleem blijft bestaan, volg dan deze stappen:
 ## Wijzigingslog
 | Datum | Versie | Opmerking |
 |---|---|---|
+| 02.01.2027 | 6.10.0 | Een meertalige site instellen. |
 | 23.12.2026 | 6.7.0 | Prijzen die niet kunnen worden berekend en boekingen die worden geweigerd vanwege het aantal dagen. |
 | 01.12.2026 | 6.5.0 | Vraag over resterende betaling toegevoegd. |
 | 18.11.2026 | 6.4.0 | Opmerking over meertaligheid (Polylang/WPML) toegevoegd. |

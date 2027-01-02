@@ -34,8 +34,11 @@ Reglas que determinan cómo pagan los clientes las reservas de transferencias:
 - **Tipo de pago:**
     - **Pago completo obligatorio:** El importe total se cobra en el momento de la reserva.
     - **Anticipo (porcentaje):** Solo se cobra en línea un porcentaje definido; el resto se paga más tarde. Un vehículo con su propio porcentaje de anticipo usa ese porcentaje en lugar de este ajuste.
+    - **Pago en el vehículo** (desde Pro 6.10.0): no se paga nada en el sitio. El visitante envía una solicitud, tú la apruebas y el pasajero paga en el vehículo. Se aplica a tus propios vehículos; los traslados con el vehículo de un vendedor se pagan como antes. Necesita MHM Rentiva 6.10.0.
 - **Porcentaje de anticipo (%):** Si el tipo de pago es un anticipo, este es el porcentaje que se cobra en línea cuando el vehículo no tiene un porcentaje de anticipo propio (de 1 a 100, 20 por defecto).
 - **Tipos de ubicación personalizados:** Introduce nombres para categorías personalizadas además de los tipos estándar (Aeropuerto, Hotel, Puerto / Crucero, Estación de tren / autobús, Centro de la ciudad, Hospital / Clínica), por ejemplo, Estadio o Recinto ferial. Introduce uno por línea. Se añaden a la lista **Tipo** cuando creas una ubicación en **MHM Rentiva > Ubicaciones**.
+- **Pedir la dirección** (desde Pro 6.10.0): muestra un campo de dirección opcional para cada extremo del traslado que no sea un aeropuerto, como el hotel o la casa donde se recoge o se deja al pasajero. Activado por defecto. La dirección se muestra en la pantalla de la reserva y en la lista de traslados.
+- **Sugerencias de direcciones (clave API de Geoapify)** (desde Pro 6.10.0): sugiere direcciones mientras el pasajero escribe. Introduce tu propia clave de Geoapify, un servicio de mapas con un plan gratuito. El texto escrito llega a Geoapify a través de tu sitio: el navegador del visitante nunca recibe la clave y Geoapify nunca recibe la dirección IP del visitante. Déjalo vacío para no tener sugerencias.
 
 ---
 
@@ -73,6 +76,7 @@ Para sacar el máximo partido al sistema de transferencias, consulta la siguient
 ### Registro de cambios
 | Fecha | Versión | Nota |
 | :--- | :--- | :--- |
+| 02.01.2027 | Pro 6.10.0 | Se añaden Pago en el vehículo, Pedir la dirección y las sugerencias de direcciones. |
 | 01.12.2026 | Pro 6.7.0 | Se añade la sección Recogida en el aeropuerto; los botones de acceso rápido abren las pestañas de la pantalla Ubicaciones; los tipos de pago coinciden con el plugin. |
 | 23.04.2026 | 4.27.2 | Se añade la traducción al inglés. |
 | 19.03.2026 | 4.21.2 | Documentación de Ajustes de transferencias actualizada a partir de una captura de pantalla del panel y del análisis del código. |

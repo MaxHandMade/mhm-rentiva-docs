@@ -80,6 +80,13 @@ Aşağıdaki başlıklar, destek taleplerinde en sık karşılaşılan senaryola
 - **6.4.0'dan beri:** araç sayfasının müsaitlik mesajı ile arama kenar çubuğunun yakıt, vites ve kategori adları her ziyaretçiye kendi dilinde gösterilir. MHM Rentiva'nın paylaşılan önbellekleri metin tutmaz; kategori adları çeviri eklentinizin terimlerinden okunur.
 - **Bir dilde hâlâ yanlış ad görünüyorsa:** araç kategorilerini çeviri eklentinizde çevirin ve sayfa önbelleğinizi temizleyin.
 
+### Birden çok dilde bir site nasıl kurulur? {#multilingual-site}
+6.10.0'dan itibaren bağlantılar, araç adresleri, dil menüsü ve hreflang ziyaretçiyi kendi dilindeki sayfaya götürür. Polylang ile denendi.
+1. **Sayfalar:** her MHM Rentiva sayfasını her dil için bir kez oluşturun ve dil eklentinizde birbirinin çevirisi olarak bağlayın.
+2. **Araçlar:** çevirmeyin. Her araçtan tek kopya tutun; araç her dilde görünür. Dil eklentiniz her dil için ayrı kopya tutarsa her kopyanın kendi takvimi olur ve aynı araç iki kez kiralanabilir. MHM Rentiva bu durumda sizi uyarır.
+3. **Sepet, ödeme ve Hesabım:** bu sayfalar WooCommerce'indir; onları dil eklentinizin WooCommerce eki eşler. Yalnız ücretsiz Polylang varsa ödeme sayfası ana dilde açılır.
+4. **Bayi sayfaları (Pro):** bayi dizininin ve her bayi sayfasının her dilde bir adresi vardır. Adresteki kelime her dilde aynıdır.
+
 ### Harita veya Konum servisleri çalışmıyor?
 - **Neden:** Geçersiz Google Maps API anahtarı veya kısıtlanmış HTTP referer.
 - **Çözüm:** MHM Rentiva > Ayarlar > API sekmesinden anahtarı test edin.
@@ -95,6 +102,7 @@ Sorun devam ederse şu adımları izleyin:
 ## Değişiklik Günlüğü
 | Tarih | Sürüm | Not |
 |---|---|---|
+| 02.01.2027 | 6.10.0 | Birden çok dilde site kurulumu. |
 | 23.12.2026 | 6.7.0 | Hesaplanamayan fiyat ve gün sayısı yüzünden reddedilen rezervasyon. |
 | 01.12.2026 | 6.5.0 | Kalan ödeme sorusu eklendi. |
 | 18.11.2026 | 6.4.0 | Çok dilli (Polylang/WPML) notu eklendi. |

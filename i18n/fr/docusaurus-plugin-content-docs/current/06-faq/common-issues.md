@@ -80,6 +80,13 @@ Les sujets ci-dessous sont organisés autour des scénarios les plus fréquemmen
 - **Depuis la version 6.4.0 :** le message de disponibilité de la page du véhicule ainsi que les noms de carburant, de transmission et de catégorie de la barre latérale de recherche s’affichent dans la langue de chaque visiteur. Les caches partagés de MHM Rentiva ne contiennent aucun texte ; les noms de catégories sont lus depuis les termes de votre extension de traduction.
 - **Solution si une langue affiche encore des noms erronés :** traduisez les catégories de véhicules dans votre extension de traduction, puis videz le cache de vos pages.
 
+### Comment configurer un site en plusieurs langues ? {#multilingual-site}
+Depuis la version 6.10.0, les liens, les adresses des véhicules, le menu des langues et le hreflang mènent à la page dans la langue du visiteur. Cela a été testé avec Polylang.
+1. **Pages :** créez chaque page MHM Rentiva une fois par langue et liez les pages comme traductions les unes des autres dans votre extension de traduction.
+2. **Véhicules :** ne les traduisez pas. Conservez un seul exemplaire de chaque véhicule ; il est affiché dans toutes les langues. Si votre extension de traduction conserve une copie pour chaque langue, chaque copie a son propre calendrier et le même véhicule peut être loué deux fois. MHM Rentiva vous en avertit.
+3. **Panier, validation de la commande et Mon compte :** ces pages appartiennent à WooCommerce, c’est donc le module WooCommerce de votre extension de traduction qui les associe. Avec Polylang gratuit seul, la page de commande s’affiche dans la langue principale.
+4. **Pages des vendeurs (Pro) :** l’annuaire des vendeurs et chaque page de vendeur ont une adresse dans chaque langue. Le mot dans l’adresse est le même dans toutes les langues.
+
 ### Les services de carte ou de localisation ne fonctionnent pas ?
 - **Motif :** clé d’API Google Maps non valide ou référent HTTP restreint.
 - **Solution :** testez la clé depuis MHM Rentiva > Réglages > onglet API.
@@ -95,6 +102,7 @@ Si le problème persiste, suivez ces étapes :
 ## Journal des modifications
 | Date | Version | Remarque |
 |---|---|---|
+| 02.01.2027 | 6.10.0 | Configuration d’un site multilingue. |
 | 23.12.2026 | 6.7.0 | Prix impossibles à calculer et réservations refusées en raison du nombre de jours. |
 | 01.12.2026 | 6.5.0 | Ajout de la question sur le solde restant. |
 | 18.11.2026 | 6.4.0 | Ajout d’une remarque sur le multilingue (Polylang/WPML). |

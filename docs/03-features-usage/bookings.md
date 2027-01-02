@@ -99,7 +99,7 @@ The price panel shows a **Day difference** line when a season, a special period 
 Open a booking from the list to edit it. The header reads "← Bookings · Customer, vehicle and payment details". The default layout is:
 
 **Right column**
-- **Booking Status:** a short summary (vehicle, days, total), the **Cancel Booking** button with the note "Cancelling starts the refund of the amount paid and sends the customer a notification.", and the usual **Update** and **Move to Trash** buttons. For an order that also holds other bookings or products, no refund starts by itself (see [below](#shared-orders)).
+- **Booking Status:** a short summary (vehicle, days, total), the **Cancel Booking** button with the note "Cancelling starts the refund of the amount paid and sends the customer a notification.", and the usual **Update** and **Move to Trash** buttons. For an order that also holds other bookings or products, only the share of this booking is refunded (see [below](#shared-orders)).
 - **Customer Account:** the customer's name, email, a **View customer profile** link and a **Country / state** line (the customer's WooCommerce billing country and state). If no account is linked and the booking has an email, **Create Customer Account** creates one and the customer receives an email to set their password. The box also shows the **Rental agreement** line: **Accepted** with the date and version of the text, or "No acceptance (admin booking)" for a booking you entered by hand.
 - **Payment Receipt:** shown only when the customer has uploaded a bank transfer receipt. See [Customer receipt](#customer-receipt).
 - **Refund:** the refund state and refund actions. See [Cancellation and Refund](#cancellation-and-refund).
@@ -245,7 +245,9 @@ Since 6.6.0, a booking also lands in **Needs review** when you cancel its paid o
 
 ### One order with several bookings or products {#shared-orders}
 
-A customer can pay for two rentals, or a rental and a shop product, in one order. Since 6.8.0, **cancelling one of those bookings never refunds the order** and does not touch the other bookings. The cancelled booking waits in **Needs review** for you:
+A customer can pay for two rentals, or a rental and a shop product, in one order. Since 6.10.0, **cancelling one of those bookings refunds only its own share**, through the payment method of the order, and does not touch the other bookings. The **Refund** box shows the amount before you cancel. A payment method that cannot send money back by itself, such as a bank transfer, leaves the share as **Awaiting hand transfer**.
+
+**When a person decides.** If the share cannot be worked out for certain, nothing is refunded by itself. With Pro, this is also the case when the order holds another vendor's booking. The cancelled booking then waits in **Needs review** for you:
 
 1. Open the booking. The **Refund** box names each order and the amount that belongs to this booking, for example "Order #123, only the line of this booking: …".
 2. Follow that link to the WooCommerce order screen and refund **the line of this booking**, with that amount. Do not refund the whole order.
@@ -257,6 +259,8 @@ A customer can pay for two rentals, or a rental and a shop product, in one order
 **Always refund a line.** An amount entered without choosing a line is written to no booking, and the bookings of that order are put up for refund review. The order gets a note. If the money was meant for one booking, delete that refund and enter it again on the line of that booking with the manual refund button: it sends no money a second time.
 
 My Account, the e-mails and the booking screens show what was paid and refunded for that booking, not for the whole order.
+
+**The refund was sent, but the order has no record of it.** You see this when the payment method sent the money and WooCommerce could not save the refund. Do not refund it again: check it with the payment method, then record it by hand on the order. Until then MHM Rentiva starts no further refund on that order.
 
 **Refund from the WooCommerce order screen.** If an order is refunded in full there:
 - A booking that has not started (Pending, Pending Payment, Confirmed) is cancelled and its dates are freed; the payment status becomes Refunded.
@@ -298,6 +302,7 @@ Booking lists and widgets show the WooCommerce order number when the WooCommerce
 ### Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
+| 02.01.2027 | 6.10.0 | A cancelled booking refunds its own share of a shared order; a refund that was sent but is missing on the order is named and not sent again. |
 | 29.12.2026 | 6.9.0 | Rental requests: approve or reject, mark the payment and take the mark back. |
 | 27.12.2026 | 6.8.0 | Cancelling one booking of a shared order no longer refunds the order: refund its line, then close the review. |
 | 23.12.2026 | 6.7.0 | Rental day limits for bookings entered or changed by staff, **Save outside the rental rules**, and the Day difference line. |

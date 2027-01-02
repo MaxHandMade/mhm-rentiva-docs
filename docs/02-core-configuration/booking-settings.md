@@ -25,6 +25,8 @@ The lifecycle and operational lead times of bookings are managed here.
 - **Cancellation Deadline (Hours):** Defines how many hours before the booking start time the customer retains the right to cancel (e.g., 24 Hours).
 - **Payment Deadline (Minutes):** The time allowed to complete payment after a booking is created, counted from the moment the booking is made. At least 5 minutes. To stop bookings from being cancelled for late payment, turn off **Enable Auto Cancel** instead of entering a number.
 - **Bank transfer payment window (minutes):** The time a customer paying by bank transfer is given for the payment to be confirmed (5 to 10080 minutes). Left empty, it follows the payment deadline. The vehicle is held during this time, and the booking is cancelled automatically if the payment is not confirmed (while auto-cancel is on). If you confirm transfers during the working day, make it longer (for example 1440 = 24 hours), or payments that arrive at night are cancelled; a longer window also means someone who does not pay can hold the vehicle for longer. Since 6.6.0. See [Payments](./payments.md).
+    - Since 6.10.0, a **first installation** starts with 1440 minutes (24 hours). A site that already runs MHM Rentiva keeps its own value; while it is shorter than a day, the dashboard asks once, with the buttons **Give bank transfers 24 hours** and **Keep … minutes**.
+    - When the pickup comes sooner, the time ends at the pickup.
 - **Enable Auto Cancel:** Automatically moves bookings whose payment period has expired to "Cancelled" status. While it is on, a bank-transfer customer sees the time to send the transfer by (booking time plus **Payment Deadline (Minutes)**) on the thank-you page and at the end of the booking e-mail. See [Payments](./payments.md).
 - **Remaining payment:** How the rest of a deposit booking is collected. **At pickup** (default) works as before. **Online, by the end of the free cancellation period** makes the customer pay the rest through a payment link before free cancellation ends; a booking still unpaid at that deadline is cancelled and the deposit is not refunded. Saving the setting as Online shows a notice that explains what changes. Bookings that already exist keep the terms they were made under. See [Remaining Payment](./payments.md#remaining-payment).
 - **Buffer Time (Minutes):** A "preparation and cleaning" gap inserted between two bookings. During this period the vehicle appears as busy in the calendar.
@@ -113,6 +115,7 @@ The "Auto-Cancel" and "Reminder Emails" features require the WordPress Cron syst
 ### Changelog
 | Date | Version | Note |
 | :--- | :--- | :--- |
+| 02.01.2027 | 6.10.0 | Bank transfers get 24 hours on a first installation; the time ends at the pickup at the latest. |
 | 14.12.2026 | 6.6.0 | Prepayment notice, Business details and booking records (with the retention period) and Bank transfer payment window added; the accepted agreement is sealed; the payment deadline no longer accepts 0. |
 | 03.12.2026 | 6.5.2 | Default Rental Days stays within the minimum and maximum; bank-transfer customers see the time to pay by while auto-cancel is on. |
 | 02.12.2026 | 6.5.1 | Default Rental Days also sets the search bar and the vehicle page's booking card. |

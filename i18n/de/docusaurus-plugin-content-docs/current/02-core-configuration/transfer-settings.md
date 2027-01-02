@@ -34,8 +34,11 @@ Regeln, die festlegen, wie Kunden für Transfer-Buchungen bezahlen:
 - **Zahlungsart:**
     - **Vollständige Zahlung erforderlich:** Der volle Betrag wird zum Zeitpunkt der Buchung eingezogen.
     - **Anzahlung (Prozentsatz):** Online wird nur ein festgelegter Prozentsatz eingezogen; der Rest wird später bezahlt. Hat ein Fahrzeug einen eigenen Anzahlungssatz, wird dieser statt dieser Einstellung verwendet.
+    - **Zahlung im Fahrzeug** (seit Pro 6.10.0): Auf der Website wird nichts bezahlt. Der Besucher sendet eine Anfrage, du gibst sie frei, und der Fahrgast bezahlt im Fahrzeug. Das gilt für deine eigenen Fahrzeuge; Transfers mit dem Fahrzeug eines Anbieters werden wie bisher bezahlt. Benötigt MHM Rentiva 6.10.0.
 - **Anzahlungssatz (%):** Ist die Zahlungsart eine Anzahlung, ist dies der Prozentsatz, der online eingezogen wird, wenn das Fahrzeug keinen eigenen Anzahlungssatz hat (1 bis 100, Standard 20).
 - **Individuelle Standorttypen:** Gib Namen für individuelle Kategorien ein, die über die Standardtypen (Flughafen, Hotel, Hafen / Kreuzfahrt, Bahnhof / Busbahnhof, Stadtzentrum, Krankenhaus / Klinik) hinausgehen, zum Beispiel Stadion oder Messezentrum. Gib einen pro Zeile ein. Sie werden der Liste **Typ** hinzugefügt, wenn du einen Standort unter **MHM Rentiva > Standorte** anlegst.
+- **Nach der Adresse fragen** (seit Pro 6.10.0): Zeigt für jedes Ende des Transfers, das kein Flughafen ist, ein optionales Adressfeld, etwa für das Hotel oder die Wohnung, wo der Fahrgast abgeholt oder abgesetzt wird. Standardmäßig eingeschaltet. Die Adresse wird im Buchungsbildschirm und in der Transferliste angezeigt.
+- **Adressvorschläge (Geoapify-API-Schlüssel)** (seit Pro 6.10.0): Schlägt Adressen vor, während der Fahrgast tippt. Gib deinen eigenen Schlüssel von Geoapify ein, einem Kartendienst mit kostenlosem Tarif. Der getippte Text geht über deine Website an Geoapify: Der Browser des Besuchers erhält den Schlüssel nie, und Geoapify erhält nie die IP-Adresse des Besuchers. Lass das Feld leer, wenn du keine Vorschläge möchtest.
 
 ---
 
@@ -73,6 +76,7 @@ Um das Transfer-System vollständig zu nutzen, sieh dir die folgende Dokumentati
 ### Änderungsprotokoll
 | Datum | Version | Hinweis |
 | :--- | :--- | :--- |
+| 02.01.2027 | Pro 6.10.0 | Zahlung im Fahrzeug, Nach der Adresse fragen und Adressvorschläge hinzugefügt. |
 | 01.12.2026 | Pro 6.7.0 | Abschnitt „Flughafenabholung“ hinzugefügt; Schnellzugriffs-Buttons öffnen die Tabs des Standorte-Bildschirms; Zahlungsarten entsprechen dem Plugin. |
 | 23.04.2026 | 4.27.2 | Englische Übersetzung hinzugefügt. |
 | 19.03.2026 | 4.21.2 | Dokumentation der Transfer-Einstellungen auf Basis eines Panel-Screenshots und einer Code-Analyse aktualisiert. |

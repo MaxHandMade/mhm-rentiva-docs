@@ -99,7 +99,7 @@ Przy pierwszym włączeniu wtyczki system automatycznie przekierowuje cię do **
 Jeśli kreator nie otworzy się automatycznie, możesz uruchomić go ręcznie w menu administracyjnym WordPressa: **MHM Rentiva > Kreator konfiguracji**.
 :::
 
-**Języki:** MHM Rentiva jest dostarczana w pełni przetłumaczona na turecki, niemiecki, hiszpański, francuski, włoski i portugalski brazylijski (interfejs, komunikaty i e-maile). Wtyczka korzysta z **Języka witryny** ustawionego w WordPressie w **Ustawienia > Ogólne**; każdy inny język można przetłumaczyć.
+**Języki:** MHM Rentiva jest dostarczana w pełni przetłumaczona na turecki, niemiecki, hiszpański, francuski, włoski, portugalski brazylijski, niderlandzki, polski i rosyjski (interfejs, komunikaty i e-maile). Wtyczka korzysta z **Języka witryny** ustawionego w WordPressie w **Ustawienia > Ogólne**; każdy inny język można przetłumaczyć.
 
 ---
 
@@ -114,6 +114,10 @@ Gdy podczas prac programistycznych włączona jest opcja `WP_DEBUG`, błędy ins
 ## Aktualizacja
 
 WordPress aktualizuje MHM Rentiva tak jak każdą wtyczkę z katalogu. Jeśli korzystasz także z **MHM Rentiva Pro**, najpierw zaktualizuj MHM Rentiva (Lite), a potem Pro.
+
+:::info Aktualizacja do 6.10.0
+Jeśli korzystasz z MHM Rentiva Pro, **najpierw zaktualizuj Pro do 6.10.0**, a potem MHM Rentiva. Przy aktualizacji z 6.7.x lub nowszej sama MHM Rentiva nie wykonuje żadnego kroku w bazie danych; Pro wykonuje dwa i zachowuje Twoje dane. Potem wyczyść pamięć podręczną stron. W istniejącej witrynie opcja **Rezerwacja na jednej stronie** pozostaje wyłączona, a Twoje terminy płatności pozostają bez zmian.
+:::
 
 :::info Zmiana w wersji 6.4.0
 MHM Rentiva wymaga teraz WordPressa 7.0 lub nowszego (wcześniej 6.7). Po aktualizacji **wyczyść pamięć podręczną stron** (u swojego dostawcy hostingu, w LiteSpeed Cache, WP Rocket itp.): strona zapisana w pamięci podręcznej przez wersję 6.3.x zachowuje stary kod formularza rezerwacji i kalendarza, a nowe skrypty nie będą na niej działać. Własna krótkotrwała pamięć podręczna MHM Rentiva odświeża się sama.
@@ -157,6 +161,7 @@ Przy tej aktualizacji nie jest wykonywany żaden krok w bazie danych. Następnie
 ### Historia zmian
 | Data | Wersja | Uwaga |
 | :--- | :--- | :--- |
+| 02.01.2027 | 6.10.0 | Uwaga dotycząca aktualizacji do 6.10.0; do dołączonych języków dodano niderlandzki, polski i rosyjski. |
 | 24.12.2026 | 6.7.1 | Minimalna wersja PHP podniesiona do 8.2; uwagi dotyczące aktualizacji do 6.7.1 i 6.7.0; MHM Rentiva Pro 6.9.0 wymaga MHM Rentiva 6.7.0 lub nowszej. |
 | 15.12.2026 | 6.6.1 | Uwaga dotycząca aktualizacji do 6.6.1; MHM Rentiva Pro 6.8.1 wymaga MHM Rentiva 6.6.0 lub nowszej i należy ją aktualizować razem z nią. |
 | 14.12.2026 | 6.6.0 | Testowano do WordPressa 7.2; uwaga dotycząca aktualizacji do 6.6.0; MHM Rentiva Pro 6.8.0 wymaga MHM Rentiva 6.6.0 lub nowszej. |

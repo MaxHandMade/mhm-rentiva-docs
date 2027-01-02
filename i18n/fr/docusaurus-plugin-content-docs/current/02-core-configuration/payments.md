@@ -67,12 +67,21 @@ Utilisés pour les réservations créées manuellement depuis le panneau d’adm
 - **Encaissement en espèces :** si vous encaissez des espèces lors de la remise du véhicule, vous pouvez l’indiquer comme « Paiement hors ligne » depuis les détails de la réservation.
 - **Virement bancaire :** fonctionne de manière intégrée avec le moyen « BACS » (virement bancaire) de WooCommerce. Après une commande par virement, la page de remerciement affiche une carte **Votre virement** avec le numéro de commande comme référence, le montant à envoyer (le total de la commande tel que WooCommerce le facture, taxes, codes promo et frais inclus) et le montant à régler à la prise en charge. Un client connecté téléverse le justificatif de virement depuis la réservation dans Mon compte (**Téléverser le justificatif**) ; il est demandé à un invité d’envoyer le justificatif par e-mail, avec le numéro de commande, à l’adresse e-mail de la boutique. La réservation est confirmée dès que vous approuvez le paiement.
   - **Date limite de paiement :** tant que **Activer l’annulation automatique** est activé (Réglages > Réservation), la carte affiche également **À envoyer avant** avec l’heure (l’heure de réservation plus le **Délai de paiement (minutes)**) et la phrase « Si le paiement n’est pas approuvé d’ici là, la réservation est annulée automatiquement. » L’e-mail de réservation du client se termine par le même avis, avec la date et l’heure (« Envoyez votre virement avant : … ») ; il est ajouté même si vous avez modifié le corps de l’e-mail, ainsi que lorsque vous renvoyez l’e-mail depuis l’écran de la réservation. Il n’est pas affiché pour un virement du solde restant, lorsque l’annulation automatique est désactivée, ni pour une réservation qui n’est pas annulée automatiquement (par exemple une réservation saisie manuellement comme hors ligne, ou en attente d’une vérification de remboursement).
+  - **Vos coordonnées bancaires (depuis la version 6.10.0) :** l’e-mail de confirmation et la réservation dans Mon compte affichent aussi vos comptes bancaires, la référence et le montant à envoyer, pour le premier paiement et pour le solde restant.
   - **Fichier du justificatif :** JPG, PNG ou PDF, jusqu’à 5 Mo (ou la limite de téléversement du serveur, si elle est inférieure). Un fichier plus volumineux est refusé avec le message « Le justificatif est trop volumineux. La taille maximale est de 5 Mo. »
 - **Commandes impayées :** une commande sans réservation associée (par exemple une page de paiement interrompue) ne peut pas être payée ; aucun argent ne peut donc arriver sans réservation.
 
 ![Carte de virement bancaire sur la page de remerciement](/img/docs/screens/thankyou-transfer-send-by.webp)
 
 *Page de remerciement : coordonnées bancaires et carte de virement avec « À envoyer avant »*
+
+### 8. Réservation sur une seule page {#one-page-booking}
+
+Depuis la version 6.10.0. Avec **Réservation sur une seule page** sous **MHM Rentiva > Réglages > onglet Paiement**, le bouton **Réserver** d’une voiture avec des dates mène directement à la page de commande. Le client y choisit les dates et les options, accepte le contrat de location, saisit ses informations et paie. Il n’y a pas d’étape de réservation séparée.
+
+- Elle est **activée lors d’une première installation et désactivée sur un site qui utilise déjà MHM Rentiva**, jusqu’à ce que vous l’activiez.
+- Le panier contient alors une seule location à la fois.
+- Les locations payées à la prise en charge, les transferts et les paniers contenant d’autres produits conservent les deux étapes.
 
 ---
 
@@ -274,13 +283,20 @@ Lorsque vous annulez une commande payée dans WooCommerce, la réservation est a
 
 ### Une commande avec plusieurs réservations ou produits
 
-Depuis la version 6.8.0, l’annulation d’une réservation d’une telle commande **ne rembourse jamais la commande**. La réservation attend dans **À vérifier**, et sa boîte **Remboursement** indique le montant qui lui revient. Sur l’écran de commande WooCommerce, remboursez uniquement **cette ligne**. Un montant saisi sans ligne n’est imputé à aucune réservation et soumet les réservations de la commande à une vérification. Rédigez ensuite une courte note dans la réservation et cliquez sur **Clôturer la vérification**. Les étapes sont décrites dans [Réservations](../03-features-usage/bookings.md#shared-orders).
+Depuis la version 6.10.0, l’annulation d’une réservation d’une telle commande **ne rembourse que sa propre part**, par le moyen de paiement de la commande. Les autres réservations et produits ne sont pas touchés. Lorsque la part ne peut pas être déterminée avec certitude, rien n’est remboursé automatiquement : la réservation attend dans **À vérifier**, et sa boîte **Remboursement** indique ce qu’il faut faire. Les étapes sont décrites dans [Réservations](../03-features-usage/bookings.md#shared-orders).
+
+### Un remboursement envoyé mais absent de la commande {#refund-without-record}
+
+Il peut arriver que le moyen de paiement envoie un remboursement, mais que WooCommerce ne puisse pas l’enregistrer sur la commande. Depuis la version 6.10.0, le bloc **Remboursement** de la réservation indique alors **Le remboursement a été envoyé, mais la commande n’en garde aucune trace**, et MHM Rentiva ne lance aucun autre remboursement sur cette commande.
+
+**Ne remboursez pas une seconde fois.** Vérifiez le remboursement auprès de votre moyen de paiement, puis enregistrez-le manuellement sur la commande WooCommerce.
 
 ---
 
 ## ⏱️ Date limite de paiement et moyen de paiement
 
 - **La date limite de paiement est calculée à partir de l’heure de réservation** et est enregistrée avec la réservation. L’annulation automatique lit cette heure enregistrée. Un client dont la carte échoue et qui passe ensuite au virement bancaire obtient une date limite plus longue, jamais plus courte. Les virements bancaires utilisent le **Délai de paiement par virement bancaire (minutes)** lorsque vous le définissez (voir [Réglages de réservation](./booking-settings.md)).
+- **Un virement bancaire n’attend jamais au-delà de la prise en charge** (depuis la version 6.10.0). Lorsque la prise en charge a lieu avant la fin du délai de paiement, le délai se termine à la prise en charge.
 - **Le moyen de paiement réel est affiché.** La boîte **Gestion des paiements** et la liste des réservations affichent le moyen de paiement de la commande WooCommerce, par exemple le titre de votre passerelle de virement bancaire, au lieu d’un « En ligne » générique.
 - **L’écran de commande WooCommerce** ne liste plus les clés internes de MHM Rentiva parmi les champs personnalisés ; un lien **Réservation : #N** vous mène à la réservation.
 
@@ -343,6 +359,7 @@ Toutes les extensions compatibles avec WooCommerce fonctionnent avec MHM Rentiva
 ### Historique des modifications
 | Date | Version | Note |
 | :--- | :--- | :--- |
+| 02.01.2027 | 6.10.0 | Réservation sur une seule page ; une réservation annulée rembourse sa propre part d’une commande partagée ; remboursements sans trace ; coordonnées bancaires dans l’e-mail et dans Mon compte ; le délai de virement se termine à la prise en charge. |
 | 29.12.2026 | 6.9.0 | **Paiement à la prise en charge** : demandes de location sans paiement sur le site. |
 | 27.12.2026 | 6.8.0 | Plusieurs réservations ou produits dans une même commande : l’annulation de l’une d’elles ne rembourse jamais la commande ; remboursez la ligne de la réservation. |
 | 23.12.2026 | 6.7.0 | Changements de prix dans un panier ouvert, limites de jours de location lors de la validation de commande, nouvelle tentative après un paiement refusé, acomptes tardifs, et commandes échouées ou en attente. |

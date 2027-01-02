@@ -34,8 +34,11 @@ Zasady określające, jak klienci płacą za rezerwacje transferów:
 - **Rodzaj płatności:**
     - **Wymagana pełna płatność:** Cała kwota jest pobierana w momencie rezerwacji.
     - **Zaliczka (procentowa):** Online pobierany jest tylko określony procent; reszta jest opłacana później. Pojazd z własną stawką zaliczki używa tej stawki zamiast tego ustawienia.
+    - **Płatność w pojeździe** (od wersji Pro 6.10.0): w witrynie nic nie jest płacone. Odwiedzający wysyła zapytanie, Ty je zatwierdzasz, a pasażer płaci w pojeździe. Dotyczy to Twoich własnych pojazdów; transfery pojazdem sprzedawcy są opłacane tak jak wcześniej. Wymaga MHM Rentiva 6.10.0.
 - **Stawka zaliczki (%):** Jeśli rodzajem płatności jest zaliczka, jest to procent pobierany online, gdy pojazd nie ma własnej stawki zaliczki (od 1 do 100, domyślnie 20).
 - **Własne rodzaje lokalizacji:** Wpisz nazwy własnych kategorii wykraczających poza standardowe typy (Lotnisko, Hotel, Port / Rejs, Dworzec kolejowy / autobusowy, Centrum miasta, Szpital / Klinika), na przykład Stadion lub Centrum wystawiennicze. Wpisz po jednej w każdym wierszu. Zostaną one dodane do listy **Typ** podczas tworzenia lokalizacji w **MHM Rentiva > Lokalizacje**.
+- **Pytaj o adres** (od wersji Pro 6.10.0): Pokazuje opcjonalne pole adresu dla każdego końca transferu, który nie jest lotniskiem, na przykład dla hotelu lub domu, z którego pasażer jest odbierany albo do którego jest dowożony. Domyślnie włączone. Adres jest widoczny na ekranie rezerwacji i na liście transferów.
+- **Podpowiedzi adresów (klucz API Geoapify)** (od wersji Pro 6.10.0): Podpowiada adresy, gdy pasażer pisze. Wpisz własny klucz z Geoapify, usługi mapowej z darmowym planem. Wpisywany tekst trafia do Geoapify przez Twoją witrynę: przeglądarka odwiedzającego nigdy nie dostaje klucza, a Geoapify nigdy nie dostaje adresu IP odwiedzającego. Zostaw pole puste, aby nie było podpowiedzi.
 
 ---
 
@@ -73,6 +76,7 @@ Aby w pełni korzystać z systemu transferów, zapoznaj się z następującą do
 ### Historia zmian
 | Data | Wersja | Uwagi |
 | :--- | :--- | :--- |
+| 02.01.2027 | Pro 6.10.0 | Dodano opcje Płatność w pojeździe, Pytaj o adres i Podpowiedzi adresów. |
 | 01.12.2026 | Pro 6.7.0 | Dodano sekcję Odbiór z lotniska; przyciski szybkiego dostępu otwierają zakładki ekranu Lokalizacje; rodzaje płatności są zgodne z wtyczką. |
 | 23.04.2026 | 4.27.2 | Dodano tłumaczenie na język angielski. |
 | 19.03.2026 | 4.21.2 | Zaktualizowano dokumentację Ustawień transferów na podstawie zrzutu ekranu panelu i analizy kodu. |
